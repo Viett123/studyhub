@@ -1,1499 +1,1928 @@
 {
-"topics": {
-"U1": {
-"objectives": [
-"Name the 32 MIPS registers by group and say which ones survive a procedure call",
-"Explain the load–store model: why arithmetic only uses registers",
-"Trace one fetch–execute cycle and the PC update"
-],
-"cards": [
-[
-"How many general-purpose registers does MIPS have, and how wide is each?",
-"**32 registers**, each **32 bits** (one word)."
-],
-[
-"Which register numbers are $t0–$t7?",
-"**$8–$15** (temporaries, not preserved across calls)."
-],
-[
-"Which register numbers are $s0–$s7?",
-"**$16–$23** (saved registers, preserved across calls)."
-],
-[
-"What is special about $zero ($0)?",
-"It always reads **0**; writes to it are ignored."
-],
-[
-"What does the PC hold, and how does it change after a non-branch instruction?",
-"The address of the current instruction; **PC ← PC + 4**."
-],
-[
-"Why is MIPS called a load–store architecture?",
-"Only **lw/sw** (loads and stores) touch memory; arithmetic works on registers only."
-],
-[
-"Memory is byte-addressed. How far apart are consecutive words?",
-"**4 bytes** (word addresses are multiples of 4)."
-]
-],
-"pairs": [
-[
-"$zero",
-"always 0"
-],
-[
-"$t0–$t7",
-"temporaries, $8–$15"
-],
-[
-"$s0–$s7",
-"saved values, $16–$23"
-],
-[
-"$a0–$a3",
-"procedure arguments, $4–$7"
-],
-[
-"$v0–$v1",
-"return values, $2–$3"
-],
-[
-"$ra",
-"return address, $31"
-],
-[
-"$sp",
-"stack pointer, $29"
-]
-],
-"mistakes": [
-"Writing a memory variable directly in add (add $s0, x, y): arithmetic needs registers; load first.",
-"Adding 1 to the PC: instructions are 4 bytes, so PC + 4.",
-"Mixing register names and numbers in the encoding: $t0 is 8, not 0."
-]
-},
-"U2": {
-"objectives": [
-"Translate any C arithmetic expression into add/sub/addi with temporaries",
-"Respect operator precedence and reuse temporaries",
-"Count instructions in a translation"
-],
-"cards": [
-[
-"Translate f = (g + h) − (i + j) with f..j in $s0..$s4.",
-"add $t0,$s1,$s2 · add $t1,$s3,$s4 · sub $s0,$t0,$t1"
-],
-[
-"Is there a subi instruction?",
-"No. Use **addi** with a negative immediate: addi $t0,$t0,−5."
-],
-[
-"What range does the 16-bit immediate of addi cover?",
-"**−32 768 … 32 767** (sign-extended)."
-],
-[
-"add vs addu: what is the difference?",
-"add **traps on signed overflow**; addu never traps."
-],
-[
-"Translate a = b − 7 with a in $s0, b in $s1.",
-"addi $s0, $s1, −7"
-],
-[
-"How do you copy a register (move $t0,$t1) in real instructions?",
-"add $t0, $t1, $zero"
-]
-],
-"pairs": [
-[
-"add",
-"rd = rs + rt, traps on overflow"
-],
-[
-"addu",
-"rd = rs + rt, no overflow trap"
-],
-[
-"addi",
-"rt = rs + sign-extended imm"
-],
-[
-"sub",
-"rd = rs − rt"
-],
-[
-"move",
-"pseudo: add rd, rs, $zero"
-],
-[
-"li",
-"pseudo: load an immediate constant"
-]
-],
-"mistakes": [
-"Reversing operands of sub: sub rd, rs, rt computes rs − rt.",
-"Forgetting that a C expression like a + b + c needs two adds through a temporary.",
-"Overwriting an input register before it is used again."
-]
-},
-"U3": {
-"objectives": [
-"Use sll/srl/sra for multiply and divide by powers of 2",
-"Build masks with and/or/andi/ori and invert with nor",
-"Load any 32-bit constant with lui + ori"
-],
-"cards": [
-[
-"sll $t0,$t1,3 computes…",
-"$t1 × **8** (shift left by 3 = × 2³)."
-],
-[
-"srl vs sra on a negative number?",
-"srl fills with **0s** (wrong for signed); sra copies the **sign bit** (divides signed by 2ⁿ, rounding down)."
-],
-[
-"How is NOT done in MIPS?",
-"nor $t0, $t1, $zero"
-],
-[
-"Do andi/ori sign-extend their immediate?",
-"No: andi/ori/xori **zero-extend**; addi/slti sign-extend."
-],
-[
-"Load 0x12345678 into $t0.",
-"lui $t0, 0x1234 · ori $t0, $t0, 0x5678"
-],
-[
-"Isolate bits 4–7 of $t1 into $t0 (right-aligned).",
-"srl $t0,$t1,4 · andi $t0,$t0,0xF"
-],
-[
-"Set bit 3 of $t0 without touching the others.",
-"ori $t0, $t0, 0x8"
-]
-],
-"pairs": [
-[
-"sll",
-"shift left, × 2ⁿ"
-],
-[
-"srl",
-"shift right, fill 0s"
-],
-[
-"sra",
-"shift right, copy sign bit"
-],
-[
-"andi",
-"clear bits (mask), zero-extended imm"
-],
-[
-"ori",
-"set bits, zero-extended imm"
-],
-[
-"nor with $zero",
-"bitwise NOT"
-],
-[
-"lui",
-"put imm in the upper 16 bits"
-]
-],
-"mistakes": [
-"Using addi instead of ori after lui: addi sign-extends, so 0x8000–0xFFFF in the low half corrupts the upper half.",
-"Using srl to divide a negative number.",
-"Forgetting that the shamt field is only 5 bits (0–31)."
-]
-},
-"U4": {
-"objectives": [
-"Compute the byte offset of A[i] and use lw/sw with base + offset",
-"Translate array reads and writes with constant and variable indices",
-"Explain byte addressing and alignment"
-],
-"cards": [
-[
-"Offset of A[8] for a word array?",
-"8 × 4 = **32** → lw $t0, 32($s3)."
-],
-[
-"Translate g = h + A[8] (g $s1, h $s2, base $s3).",
-"lw $t0,32($s3) · add $s1,$s2,$t0"
-],
-[
-"Address of A[i] when i is in $s4 and base in $s3?",
-"sll $t1,$s4,2 · add $t1,$t1,$s3 → 0($t1)"
-],
-[
-"Why multiply i by 4?",
-"Memory is **byte-addressed** and each word is 4 bytes."
-],
-[
-"What does sw $t0, 12($s3) do?",
-"Stores $t0 into memory at address $s3 + 12 (A[3])."
-],
-[
-"lb vs lbu?",
-"lb **sign-extends** the byte; lbu **zero-extends** it."
-],
-[
-"What does alignment mean for lw?",
-"The address must be a **multiple of 4**."
-]
-],
-"pairs": [
-[
-"lw rt, off(rs)",
-"rt = Mem[rs + off]"
-],
-[
-"sw rt, off(rs)",
-"Mem[rs + off] = rt"
-],
-[
-"lb",
-"load byte, sign-extended"
-],
-[
-"lbu",
-"load byte, zero-extended"
-],
-[
-"sb",
-"store the low byte"
-],
-[
-"A[i] offset",
-"4 × i"
-]
-],
-"mistakes": [
-"Using the index as the offset: lw $t0, 8($s3) is A[2], not A[8].",
-"Forgetting sll by 2 for a variable index.",
-"Writing the result of A[12] = h + A[8] with lw instead of sw."
-]
-},
-"U5": {
-"objectives": [
-"Translate if and if-else with beq/bne and j",
-"Use slt/slti for <, >, ≤ and ≥",
-"Choose the inverted condition so the then-part falls through"
-],
-"cards": [
-[
-"Translate if (i == j) f = g + h; (f..j = $s0..$s4)",
-"bne $s3,$s4,Else · add $s0,$s1,$s2 · Else:"
-],
-[
-"Why do we usually branch on the opposite condition?",
-"So the **then-block falls through** and the branch skips it."
-],
-[
-"How do you test i < j?",
-"slt $t0,$s3,$s4 · bne $t0,$zero,Less (or beq … to skip)."
-],
-[
-"How do you test i ≥ j?",
-"slt $t0,$s3,$s4 · **beq $t0,$zero**, GE (i ≥ j ⇔ not (i < j))."
-],
-[
-"How do you test i > j?",
-"slt $t0,$s4,$s3 (swap the operands)."
-],
-[
-"What closes an if-else after the then-part?",
-"j Exit, to jump over the else-part."
-]
-],
-"pairs": [
-[
-"beq",
-"branch if equal"
-],
-[
-"bne",
-"branch if not equal"
-],
-[
-"slt",
-"rd = 1 if rs < rt (signed)"
-],
-[
-"sltu",
-"rd = 1 if rs < rt (unsigned)"
-],
-[
-"slti",
-"rt = 1 if rs < imm"
-],
-[
-"j",
-"jump to a label (unconditional)"
-]
-],
-"mistakes": [
-"Forgetting j Exit at the end of the then-part, so the else-part also runs.",
-"Testing the wrong direction with slt (i > j needs the operands swapped).",
-"Using blt/bgt in an exam that asks for real instructions: they are pseudo-instructions."
-]
-},
-"U6": {
-"objectives": [
-"Translate while and for loops with arrays",
-"Count how many instructions execute for a given input",
-"Spot the loop-exit test and the index update"
-],
-"cards": [
-[
-"Translate while (save[i] == k) i += 1; (i $s3, k $s5, base $s6).",
-"Loop: sll $t1,$s3,2 · add $t1,$t1,$s6 · lw $t0,0($t1) · bne $t0,$s5,Exit · addi $s3,$s3,1 · j Loop · Exit:"
-],
-[
-"In a loop with a test at the top of k instructions and a body of b, run n times: executed instructions?",
-"n·(k + b) for the full passes + k for the final failing test (if the test is at the top)."
-],
-[
-"Lecture formula for the nested loop: total = 3 + a(7 + 8b). With a = 10, b = 1?",
-"3 + 10·15 = **153**."
-],
-[
-"Why put the condition at the bottom of a loop?",
-"It saves one jump per iteration (one branch instead of branch + j)."
-],
-[
-"for (i = 0; i < n; i++) — where does i++ go?",
-"At the end of the body, before jumping back to the test."
-]
-],
-"pairs": [
-[
-"Loop label",
-"start of the test"
-],
-[
-"Exit label",
-"first instruction after the loop"
-],
-[
-"addi $s3,$s3,1",
-"i = i + 1"
-],
-[
-"sll $t1,$s3,2",
-"byte offset of element i"
-],
-[
-"j Loop",
-"back to the test"
-]
-],
-"mistakes": [
-"Counting the final failed test as zero instructions: it still executes.",
-"Incrementing the byte address by 1 instead of 4 when walking a word array with a pointer.",
-"Re-loading the base address inside the loop when it never changes."
-]
-},
-"U7": {
-"objectives": [
-"Encode R- and I-format instructions to binary and hex",
-"Decode a hex word back into assembly",
-"Know the field widths and which register goes in which field"
-],
-"cards": [
-[
-"R-format fields and widths?",
-"op 6 · rs 5 · rt 5 · rd 5 · shamt 5 · funct 6"
-],
-[
-"I-format fields and widths?",
-"op 6 · rs 5 · rt 5 · immediate 16"
-],
-[
-"In add $t0,$s1,$s2, which register goes in rd?",
-"**$t0** (destination); rs = $s1, rt = $s2."
-],
-[
-"In lw $t0, 32($s3), which is rs and which is rt?",
-"rs = **$s3** (base), rt = **$t0** (destination)."
-],
-[
-"funct of add / sub / and / or / slt?",
-"32 / 34 / 36 / 37 / 42 (0x20, 0x22, 0x24, 0x25, 0x2A)"
-],
-[
-"opcode of lw / sw / beq / bne / addi?",
-"35 / 43 / 4 / 5 / 8"
-],
-[
-"Encode add $t0,$s1,$s2.",
-"000000 10001 10010 01000 00000 100000 = **0x02324020**"
-],
-[
-"Where does the shift amount go in sll?",
-"In **shamt**; rs = 0, rt = source, rd = destination."
-]
-],
-"pairs": [
-[
-"op 000000",
-"R-format"
-],
-[
-"funct 100000",
-"add"
-],
-[
-"funct 100010",
-"sub"
-],
-[
-"op 100011",
-"lw"
-],
-[
-"op 101011",
-"sw"
-],
-[
-"op 000100",
-"beq"
-],
-[
-"op 001000",
-"addi"
-]
-],
-"mistakes": [
-"Putting the destination of an R-format in rt: it goes in rd.",
-"Using sub's funct as 100101 (that is or); sub is 100010. The Lec13 slide has this typo.",
-"Writing the immediate in decimal bits without sign-extending negative values to 16 bits."
-]
-},
-"U8": {
-"objectives": [
-"Compute a beq/bne immediate from the branch and target addresses",
-"Compute a j target field and reconstruct the jump address",
-"Explain why both use word offsets"
-],
-"cards": [
-[
-"Branch target formula?",
-"target = **PC + 4 + imm × 4**"
-],
-[
-"beq at 0x400 jumps to 0x3F0. imm?",
-"(0x3F0 − 0x404) / 4 = **−5**"
-],
-[
-"Jump target address formula?",
-"(PC + 4)[31:28] ∘ **address × 4** (26-bit field shifted left 2)."
-],
-[
-"Why is the branch offset counted in words?",
-"Instructions are word-aligned, so the low 2 bits are always 00 and need not be stored."
-],
-[
-"Range of a beq offset?",
-"±2¹⁵ words ≈ ±128 KiB from PC + 4."
-],
-[
-"j Loop with Loop at 0x00400008: the 26-bit field?",
-"0x00400008 / 4 = **0x100002**."
-]
-],
-"pairs": [
-[
-"beq imm",
-"(target − (PC + 4)) / 4"
-],
-[
-"j field",
-"target / 4, low 26 bits"
-],
-[
-"PC + 4",
-"base of a branch"
-],
-[
-"upper 4 bits",
-"kept from PC + 4 in a jump"
-],
-[
-"imm < 0",
-"backward branch (loop)"
-]
-],
-"mistakes": [
-"Measuring the offset from the branch itself instead of PC + 4 (off by one word).",
-"Forgetting to divide by 4.",
-"Using the full 32-bit address in the j field."
-]
-},
-"V1": {
-"objectives": [
-"Compare stack, accumulator, register–memory and load–store ISAs",
-"Name and recognise the addressing modes",
-"Design an expanding-opcode scheme and count its instructions"
-],
-"cards": [
-[
-"Four ISA classes by operand storage?",
-"**Stack, accumulator, register–memory, load–store (register–register)**."
-],
-[
-"Immediate addressing?",
-"The operand is a constant **inside the instruction** (addi)."
-],
-[
-"Register addressing?",
-"The operand is **in a register** (add)."
-],
-[
-"Base (displacement) addressing?",
-"Address = **register + constant** (lw $t0, 8($s0))."
-],
-[
-"PC-relative addressing?",
-"Address = **PC + 4 + offset × 4** (beq)."
-],
-[
-"Pseudo-direct addressing?",
-"26-bit field × 4 joined with the upper 4 bits of PC + 4 (j)."
-],
-[
-"What is an expanding opcode?",
-"Short opcodes for instructions with many operands; unused codes **extend** the opcode for instructions with fewer operands."
-],
-[
-"RISC in one line?",
-"Few, simple, fixed-length instructions; load–store; many registers."
-]
-],
-"pairs": [
-[
-"Immediate",
-"constant in the instruction"
-],
-[
-"Register",
-"operand in a register"
-],
-[
-"Base",
-"register + offset"
-],
-[
-"PC-relative",
-"PC + 4 + offset·4"
-],
-[
-"Pseudo-direct",
-"jump field·4 with PC's top bits"
-],
-[
-"Stack ISA",
-"operands on top of a stack"
-],
-[
-"Accumulator",
-"one implicit register"
-]
-],
-"mistakes": [
-"Counting expanding opcodes without reserving the escape codes for the next group.",
-"Calling lw's addressing mode immediate: it is base/displacement.",
-"Mixing up RISC (fixed length) with CISC (variable length)."
-]
-},
-"V2": {
-"objectives": [
-"Build the single-cycle datapath from the fetch unit upward",
-"Say which units R-type, lw, sw and beq use",
-"Explain each multiplexer and why it is there"
-],
-"cards": [
-[
-"Units in instruction fetch?",
-"**PC, instruction memory, adder (PC + 4)**."
-],
-[
-"Why a mux before the register file's write register?",
-"RegDst: R-type writes **rd**, lw writes **rt**."
-],
-[
-"Why a mux before the ALU's second input?",
-"ALUSrc: register **rt** for R-type/beq or **sign-extended imm** for lw/sw/addi."
-],
-[
-"Why a mux after data memory?",
-"MemtoReg: write back the **ALU result** or the **loaded word**."
-],
-[
-"What computes the branch target?",
-"A separate adder: **PC + 4 + (sign-ext imm << 2)**."
-],
-[
-"Which units does sw not use?",
-"The register **write** path (RegWrite = 0) and the MemtoReg mux output."
-],
-[
-"Why single-cycle is slow?",
-"The clock period must fit the **slowest instruction (lw)**."
-]
-],
-"pairs": [
-[
-"RegDst",
-"choose rd or rt to write"
-],
-[
-"ALUSrc",
-"choose rt or immediate"
-],
-[
-"MemtoReg",
-"choose ALU or memory result"
-],
-[
-"PCSrc",
-"choose PC + 4 or branch target"
-],
-[
-"Sign extend",
-"16 → 32 bits"
-],
-[
-"Shift left 2",
-"word offset → byte offset"
-]
-],
-"mistakes": [
-"Forgetting the shift-left-2 before the branch adder.",
-"Saying sw writes a register: it does not.",
-"Thinking instruction and data memory are one unit in the single-cycle design: they are separate."
-]
-},
-"V3": {
-"objectives": [
-"Fill the lecturer's A–K table for any instruction",
-"Find each probe value from the instruction word and register contents",
-"Spot when a probe is 'don't care'"
-],
-"cards": [
-[
-"Probe A?",
-"Inst[15:0], the **16-bit immediate field**."
-],
-[
-"Probe B?",
-"Output of the **RegDst mux** (write register number)."
-],
-[
-"Probe C?",
-"**Sign-extended** immediate (32 bits)."
-],
-[
-"Probe D?",
-"C **shifted left 2**."
-],
-[
-"Probe E?",
-"**PC + 4 + D**, the branch target."
-],
-[
-"Probe F and G?",
-"F = **rs** number, G = **Read data 1** (value of rs)."
-],
-[
-"Probe H?",
-"Output of the **ALUSrc mux** (second ALU input)."
-],
-[
-"Probes I, J, K?",
-"I = **ALU result**, J = **MemtoReg mux** output, K = **PCSrc mux** output (next PC)."
-]
-],
-"pairs": [
-[
-"A",
-"Inst[15:0]"
-],
-[
-"B",
-"RegDst mux out"
-],
-[
-"C",
-"sign-extend out"
-],
-[
-"D",
-"C << 2"
-],
-[
-"E",
-"PC + 4 + D"
-],
-[
-"G",
-"Read data 1"
-],
-[
-"I",
-"ALU result"
-],
-[
-"K",
-"next PC"
-]
-],
-"mistakes": [
-"For an R-type, A still has a value (the low 16 bits: rd, shamt, funct), it is just not used.",
-"K for beq depends on Zero: PC + 4 when not taken, E when taken.",
-"Writing register names where the table expects numbers or values."
-]
-},
-"V4": {
-"objectives": [
-"Fill the main control table for R-type, lw, sw, beq and addi",
-"Derive the 4-bit ALU control from ALUOp and funct",
-"Explain don't-care entries"
-],
-"cards": [
-[
-"Control for R-type?",
-"RegDst 1, ALUSrc 0, MemtoReg 0, RegWrite 1, MemRead 0, MemWrite 0, Branch 0, ALUOp 10"
-],
-[
-"Control for lw?",
-"RegDst 0, ALUSrc 1, MemtoReg 1, RegWrite 1, MemRead 1, MemWrite 0, Branch 0, ALUOp 00"
-],
-[
-"Control for sw?",
-"RegDst X, ALUSrc 1, MemtoReg X, RegWrite 0, MemRead 0, MemWrite 1, Branch 0, ALUOp 00"
-],
-[
-"Control for beq?",
-"RegDst X, ALUSrc 0, MemtoReg X, RegWrite 0, MemRead 0, MemWrite 0, Branch 1, ALUOp 01"
-],
-[
-"ALUOp 00 / 01 / 10 mean?",
-"**add** (lw/sw) / **subtract** (beq) / **look at funct** (R-type)"
-],
-[
-"ALU control codes: AND, OR, add, sub, slt?",
-"0000, 0001, 0010, 0110, 0111"
-],
-[
-"Why is RegDst X for sw?",
-"sw writes no register (RegWrite = 0), so the choice does not matter."
-]
-],
-"pairs": [
-[
-"ALUOp 00",
-"add for lw/sw"
-],
-[
-"ALUOp 01",
-"subtract for beq"
-],
-[
-"ALUOp 10",
-"use the funct field"
-],
-[
-"0010",
-"ALU add"
-],
-[
-"0110",
-"ALU subtract"
-],
-[
-"0111",
-"ALU set-on-less-than"
-],
-[
-"0000",
-"ALU AND"
-]
-],
-"mistakes": [
-"sub's funct is 10 0010; the Lec13 slide prints 10 0101 by mistake.",
-"Setting MemRead for sw.",
-"Giving beq ALUOp 00: beq needs subtract (01) to set Zero."
-]
-},
-"V5": {
-"objectives": [
-"Use CPU time = IC × CPI × T in every direction",
-"Compute weighted CPI from an instruction mix",
-"Apply Amdahl's law and judge which machine is faster"
-],
-"cards": [
-[
-"CPU time equation?",
-"**CPU time = IC × CPI × clock cycle time = IC × CPI / clock rate**."
-],
-[
-"Weighted CPI?",
-"Σ (CPIᵢ × fractionᵢ) over instruction classes."
-],
-[
-"Speedup of A over B?",
-"time_B / time_A (or performance_A / performance_B)."
-],
-[
-"Amdahl's law?",
-"time_new = time_unaffected + time_affected / speedup_of_part."
-],
-[
-"1 GHz clock: cycle time?",
-"**1 ns**."
-],
-[
-"Why is MIPS rating misleading?",
-"It ignores **instruction count** and differs by instruction mix and ISA."
-],
-[
-"A program spends 80 s of 100 s in multiply. Can it run 5× faster by speeding up multiply?",
-"Need 20 = 20 + 80/n → impossible (**n → ∞**)."
-]
-],
-"pairs": [
-[
-"IC",
-"instruction count"
-],
-[
-"CPI",
-"cycles per instruction"
-],
-[
-"T",
-"clock cycle time = 1/f"
-],
-[
-"Speedup",
-"old time / new time"
-],
-[
-"Amdahl",
-"unaffected part limits the gain"
-],
-[
-"MIPS rating",
-"IC / (time × 10⁶)"
-]
-],
-"mistakes": [
-"Inverting speedup (new/old instead of old/new).",
-"Averaging CPIs without weighting by frequency.",
-"Mixing MHz and ns: 400 MHz is 2.5 ns, not 0.4 ns."
-]
-},
-"V6": {
-"objectives": [
-"Name the 5 pipeline stages and what each does",
-"Count cycles for n instructions with and without hazards",
-"Find data hazards, apply forwarding and count the load-use stall"
-],
-"cards": [
-[
-"The 5 stages?",
-"**IF, ID, EX, MEM, WB**."
-],
-[
-"Cycles for n instructions on an ideal k-stage pipeline?",
-"**k + (n − 1)**."
-],
-[
-"Ideal speedup of pipelining?",
-"About the **number of stages** (for many instructions, balanced stages)."
-],
-[
-"Three hazard types?",
-"**Structural, data, control**."
-],
-[
-"What is forwarding (bypassing)?",
-"Passing a result from a later pipeline register straight to the ALU input, before WB."
-],
-[
-"Load-use hazard: stall needed with forwarding?",
-"**1 stall cycle** (the value is ready only after MEM)."
-],
-[
-"Ways to handle a branch hazard?",
-"Stall, **predict** (not taken / dynamic), or a delayed branch."
-],
-[
-"Pipeline clock period is set by…",
-"the **slowest stage** (plus register overhead)."
-]
-],
-"pairs": [
-[
-"IF",
-"fetch from instruction memory"
-],
-[
-"ID",
-"decode and read registers"
-],
-[
-"EX",
-"ALU operation"
-],
-[
-"MEM",
-"data memory access"
-],
-[
-"WB",
-"write the register file"
-],
-[
-"Forwarding",
-"bypass a result before WB"
-],
-[
-"Load-use",
-"needs 1 stall even with forwarding"
-]
-],
-"mistakes": [
-"Computing n × k cycles instead of k + n − 1.",
-"Saying forwarding removes all stalls: load-use still needs one.",
-"Using the average stage time instead of the slowest stage for the clock."
-]
-},
-"U0": {
-"tutorial": true,
-"exercises": []
-}
-},
-"newTopics": [
-{
-"id": "V7",
-"part": "Processor course",
-"title": "Lesson 14: Pipelining 1 — stages, pipeline registers, control, performance (Lec 14)",
-"nutshell": "Pipelining overlaps instructions like a laundry line: while one instruction is in **EX**, the next is in **ID** and the one after in **IF**. It does **not** make one instruction faster (latency); it raises **throughput**. MIPS has 5 stages (**IF, ID, EX, MEM, WB**), separated by **pipeline registers** IF/ID, ID/EX, EX/MEM, MEM/WB that carry each instruction's data and control signals forward. Cycle time = **longest stage + register overhead**; I instructions take **I + N − 1** cycles.",
-"objectives": [
-"Explain throughput vs latency with the laundry example (4 loads: 8 h sequential, 3.5 h pipelined)",
-"Say what each pipeline register stores at the end of each stage",
-"Explain why the write-register number must travel with the instruction to WB",
-"Group the control signals into EX, MEM and WB",
-"Compute single-cycle vs pipelined time and speedup with the lecturer's formulas"
-],
-"explain": [
-{
-"h": "The laundry analogy (Lec 14 p. 4–9)"
-},
-{
-"table": {
-"head": [
-"Situation",
-"Time for 4 loads",
-"Lesson"
-],
-"rows": [
-[
-"Sequential, 4 × 30 min stages",
-"8 h",
-"one load every 2 h"
-],
-[
-"Pipelined",
-"3.5 h",
-"one load every 30 min; ideal speedup = 4 = number of stages"
-],
-[
-"Slow dryer (60 min)",
-"5.5 h",
-"rate limited by the **slowest stage**"
-],
-[
-"Brian waits for one cycle first",
-"4 h",
-"a **dependency** causes a **stall**"
-]
-]
-}
-},
-{
-"h": "Five stages, one clock cycle each"
-},
-{
-"table": {
-"head": [
-"Stage",
-"Does"
-],
-"rows": [
-[
-"IF",
-"Instruction fetch from instruction memory; PC + 4"
-],
-[
-"ID",
-"Decode and read registers; sign-extend the immediate"
-],
-[
-"EX",
-"Execute an ALU operation or calculate an address; branch target"
-],
-[
-"MEM",
-"Access an operand in data memory"
-],
-[
-"WB",
-"Write the result back into a register"
-]
-]
-}
-},
-{
-"h": "Pipeline registers: what each one stores (end of the cycle)"
-},
-{
-"table": {
-"head": [
-"Register",
-"Receives"
-],
-"rows": [
-[
-"IF/ID",
-"the instruction from InstMemory[PC]; PC + 4"
-],
-[
-"ID/EX",
-"the two register values read; the 32-bit sign-extended immediate; PC + 4 (+ write-register number, after the fix)"
-],
-[
-"EX/MEM",
-"(PC + 4) + (imm × 4); ALU result; isZero; Read data 2 (for sw)"
-],
-[
-"MEM/WB",
-"ALU result; memory read data"
-]
-]
-}
-},
-{
-"note": "**Why no register after WB?** The result goes into the register file, which is programmer-visible state, so nothing else needs to be stored. **The bug on p. 21:** the write-register number is taken from IF/ID, which by then holds a *newer* instruction. Fix: pass the write-register number through ID/EX → EX/MEM → MEM/WB so it arrives in WB with its own instruction."
-},
-{
-"h": "Control: same signals as single-cycle, grouped by the stage that uses them"
-},
-{
-"table": {
-"head": [
-"",
-"RegDst",
-"ALUSrc",
-"ALUOp",
-"MemRead",
-"MemWrite",
-"Branch",
-"MemtoReg",
-"RegWrite"
-],
-"rows": [
-[
-"Stage",
-"EX",
-"EX",
-"EX",
-"MEM",
-"MEM",
-"MEM",
-"WB",
-"WB"
-],
-[
-"R-type",
-"1",
-"0",
-"10",
-"0",
-"0",
-"0",
-"0",
-"1"
-],
-[
-"lw",
-"0",
-"1",
-"00",
-"1",
-"0",
-"0",
-"1",
-"1"
-],
-[
-"sw",
-"X",
-"1",
-"00",
-"0",
-"1",
-"0",
-"X",
-"0"
-],
-[
-"beq",
-"X",
-"0",
-"01",
-"0",
-"0",
-"1",
-"X",
-"0"
-]
-]
-}
-},
-"Control signals are **generated in ID** and carried in ID/EX as three groups (EX, M, WB). Each group is dropped once its stage has used it: ID/EX holds EX+M+WB, EX/MEM holds M+WB, MEM/WB holds WB.",
-{
-"h": "Performance formulas (Lec 14 p. 30–35)"
-},
-"Single-cycle: cycle time = Σ Tₖ (the slowest instruction), so **Time_seq = I × Σ Tₖ**.",
-"Pipelined: cycle time = **max Tₖ + T_d** (T_d = pipeline-register overhead); cycles = **I + N − 1**; **Time_pipe = (I + N − 1) × (max Tₖ + T_d)**.",
-"Ideal speedup (equal stages, T_d = 0, I ≫ N): Time_seq / Time_pipe ≈ (I × N × Tₖ) / (I × Tₖ) = **N**.",
-{
-"table": {
-"head": [
-"Instruction",
-"Inst Mem",
-"Reg read",
-"ALU",
-"Data Mem",
-"Reg write",
-"Total (ns)"
-],
-"rows": [
-[
-"ALU (R-type)",
-"2",
-"1",
-"2",
-"–",
-"1",
-"6"
-],
-[
-"lw",
-"2",
-"1",
-"2",
-"2",
-"1",
-"**8**"
-],
-[
-"sw",
-"2",
-"1",
-"2",
-"2",
-"–",
-"7"
-],
-[
-"beq",
-"2",
-"1",
-"2",
-"–",
-"–",
-"5"
-]
-]
-}
-}
-],
-"example": [
-"**Lecturer's example, 100 instructions.** Single-cycle: cycle = longest instruction = lw = **8 ns**, time = 100 × 8 = **800 ns**. Pipelined: cycle = longest stage + overhead = 2 + 0.5 = **2.5 ns**, cycles = 100 + 5 − 1 = 104, time = 104 × 2.5 = **260 ns**. Speedup = 800 / 260 ≈ **3.08**, less than the ideal 5 because stages are unequal (1 ns vs 2 ns) and of the 0.5 ns overhead.",
-"**Summary (p. 36).** Single-cycle: every instruction takes one long cycle, short ones waste time. Multi-cycle: each instruction takes as many short cycles as it needs. Pipelined: a new instruction starts every cycle; each takes 5 cycles but one finishes per cycle."
-],
-"exercises": [
-{
-"q": "Lec 14 review question. Code: add $t0,$s0,$s1 · sub $t1,$s0,$s1 · sll $t2,$s0,2 · srl $t3,$s1,2. (a) Cycles on a single-cycle datapath? (b) Time at 100 MHz? (c) Cycles on a 5-stage MIPS pipeline? (d) Time on the pipeline at 400 MHz?",
-"hint": [
-"Single-cycle: one cycle per instruction. Pipeline: I + N − 1.",
-"100 MHz → 10 ns per cycle; 400 MHz → 2.5 ns."
-],
-"a": [
-"(a) **4 cycles** (one per instruction).",
-"(b) cycle = 1 / 100 MHz = 10 ns → 4 × 10 = **40 ns**.",
-"(c) I + N − 1 = 4 + 5 − 1 = **8 cycles**.",
-"(d) cycle = 1 / 400 MHz = 2.5 ns → 8 × 2.5 = **20 ns** (speedup 2× for this short program because filling the pipe costs 4 cycles)."
-],
-"src": "Lec 14 p. 37"
-},
-{
-"q": "Using the Lec 14 stage times (IM 2, Reg read 1, ALU 2, DM 2, Reg write 1 ns) and a pipeline-register overhead of 0.2 ns: time for 1000 instructions on the single-cycle and the 5-stage pipelined processor, and the speedup.",
-"a": [
-"Single-cycle cycle = lw total = 8 ns → 1000 × 8 = **8000 ns**.",
-"Pipelined cycle = 2 + 0.2 = 2.2 ns; cycles = 1000 + 4 = 1004 → 1004 × 2.2 = **2208.8 ns**.",
-"Speedup = 8000 / 2208.8 ≈ **3.62**."
-]
-},
-{
-"q": "Which pipeline register holds each item at the end of its cycle: (1) Read data 2 needed by sw, (2) memory read data, (3) PC + 4 from fetch, (4) the 32-bit sign-extended immediate, (5) the branch target (PC + 4) + imm × 4?",
-"a": [
-"(1) **EX/MEM**",
-"(2) **MEM/WB**",
-"(3) **IF/ID** (and passed on into ID/EX)",
-"(4) **ID/EX**",
-"(5) **EX/MEM**"
-],
-"src": "Lec 14 p. 17–21"
-},
-{
-"q": "Explain the bug in the datapath on Lec 14 p. 21 and how it is fixed.",
-"a": [
-"In WB the 'Write register' input comes from the IF/ID register, which by then holds the instruction fetched 3 cycles later, so the result would be written to the wrong register.",
-"Fix: carry the write-register number (output of the RegDst mux) through ID/EX → EX/MEM → MEM/WB so it reaches WB together with its own instruction."
-],
-"src": "Lec 14 p. 21–23"
-},
-{
-"q": "Associate each control signal with its stage: RegDst, ALUSrc, ALUOp, MemRead, MemWrite, Branch, MemtoReg, RegWrite. Which group is still stored in EX/MEM?",
-"a": [
-"EX: **RegDst, ALUSrc, ALUOp**.",
-"MEM: **MemRead, MemWrite, Branch (PCSrc)**.",
-"WB: **MemtoReg, RegWrite**.",
-"EX/MEM still stores **M and WB** (EX signals were used up)."
-],
-"src": "Lec 14 p. 25–27"
-},
-{
-"q": "Laundry with stages wash 30, dry 60, fold 30, stash 30 min, 4 loads, pipelined. How long, and what limits the rate?",
-"a": [
-"The dryer (60 min) sets the pace: the pipeline delivers one load per hour.",
-"Total from the slides: **5.5 h**. The rate is limited by the slowest stage."
-],
-"src": "Lec 14 p. 7"
-},
-{
-"q": "Why doesn't pipelining reduce the time of a single instruction? What does it improve?",
-"a": [
-"Each instruction still passes through all 5 stages, and each stage now takes the longest stage time plus register overhead, so **latency stays the same or gets slightly worse**.",
-"It improves **throughput**: after the pipe fills, one instruction completes per cycle."
-],
-"src": "Lec 14 p. 9"
-}
-],
-"cards": [
-[
-"Pipelining improves latency or throughput?",
-"**Throughput** (latency of one task is not reduced)."
-],
-[
-"Pipelined cycle time formula?",
-"**max Tₖ + T_d** (longest stage + pipeline-register overhead)."
-],
-[
-"Cycles for I instructions in an N-stage pipeline?",
-"**I + N − 1** (N − 1 cycles fill the pipeline)."
-],
-[
-"Single-cycle execution time?",
-"**I × Σ Tₖ** (cycle = the slowest instruction)."
-],
-[
-"Ideal pipeline speedup and its three assumptions?",
-"≈ **N**; equal stage times, no overhead (T_d = 0), I ≫ N."
-],
-[
-"What does IF/ID store?",
-"The **instruction** and **PC + 4**."
-],
-[
-"What does MEM/WB store?",
-"The **ALU result** and the **memory read data**."
-],
-[
-"Why is there no pipeline register after WB?",
-"The result is written into the **register file** (programmer-visible state)."
-],
-[
-"Why must the write-register number travel down the pipeline?",
-"Otherwise WB uses IF/ID's register number, which belongs to a **newer instruction**."
-],
-[
-"Lec 14 example: 100 instructions, single-cycle vs pipelined?",
-"**800 ns** (8 ns × 100) vs **260 ns** ((100 + 4) × 2.5 ns)."
-]
-],
-"pairs": [
-[
-"IF/ID",
-"instruction, PC + 4"
-],
-[
-"ID/EX",
-"register values, sign-extended imm, PC + 4"
-],
-[
-"EX/MEM",
-"branch target, ALU result, Zero, Read data 2"
-],
-[
-"MEM/WB",
-"ALU result, memory read data"
-],
-[
-"RegDst, ALUSrc, ALUOp",
-"used in EX"
-],
-[
-"MemRead, MemWrite, Branch",
-"used in MEM"
-],
-[
-"MemtoReg, RegWrite",
-"used in WB"
-]
-],
-"mistakes": [
-"Using the single-cycle cycle time (8 ns) for the pipeline: the pipelined cycle is the longest **stage** (2 ns) plus overhead.",
-"Counting I × N cycles instead of **I + N − 1**.",
-"Forgetting the 0.5 ns register overhead when the question gives it.",
-"Saying pipelining makes each instruction faster: it raises throughput only.",
-"Placing Branch in EX: in the lecturer's grouping, Branch (PCSrc) belongs to **MEM**."
-],
-"visual": [
-{
-"blocks": {
-"w": 620,
-"h": 120,
-"cap": "Five stages separated by the four pipeline registers (Lec 14 p. 16).",
-"nodes": [
-{
-"id": "if",
-"label": "IF",
-"x": 10,
-"y": 40,
-"w": 70,
-"h": 40
-},
-{
-"id": "r1",
-"label": "IF/ID",
-"x": 100,
-"y": 30,
-"w": 56,
-"h": 60,
-"hi": 1
-},
-{
-"id": "id",
-"label": "ID",
-"x": 176,
-"y": 40,
-"w": 70,
-"h": 40
-},
-{
-"id": "r2",
-"label": "ID/EX",
-"x": 266,
-"y": 30,
-"w": 56,
-"h": 60,
-"hi": 1
-},
-{
-"id": "ex",
-"label": "EX",
-"x": 342,
-"y": 40,
-"w": 60,
-"h": 40
-},
-{
-"id": "r3",
-"label": "EX/MEM",
-"x": 418,
-"y": 30,
-"w": 62,
-"h": 60,
-"hi": 1
-},
-{
-"id": "mem",
-"label": "MEM",
-"x": 494,
-"y": 40,
-"w": 56,
-"h": 40
-},
-{
-"id": "wb",
-"label": "WB",
-"x": 564,
-"y": 40,
-"w": 50,
-"h": 40
-}
-],
-"wires": [
-[
-"if",
-"r1"
-],
-[
-"r1",
-"id"
-],
-[
-"id",
-"r2"
-],
-[
-"r2",
-"ex"
-],
-[
-"ex",
-"r3"
-],
-[
-"r3",
-"mem"
-],
-[
-"mem",
-"wb",
-"MEM/WB"
-]
-]
-}
-}
-],
-"real": "Every modern CPU is pipelined; phone and laptop cores use 10–20 stages so each stage is short and the clock can be fast."
-}
-],
-"prereq": {
-"V7": [
-"V2",
-"V4",
-"V5",
-"V6"
-]
-}
+ "topics": {
+  "U1": {
+   "objectives": [
+    "Name the 32 MIPS registers by group and say which ones survive a procedure call",
+    "Explain the load–store model: why arithmetic only uses registers",
+    "Trace one fetch–execute cycle and the PC update"
+   ],
+   "cards": [
+    [
+     "How many general-purpose registers does MIPS have, and how wide is each?",
+     "**32 registers**, each **32 bits** (one word)."
+    ],
+    [
+     "Which register numbers are $t0–$t7?",
+     "**$8–$15** (temporaries, not preserved across calls)."
+    ],
+    [
+     "Which register numbers are $s0–$s7?",
+     "**$16–$23** (saved registers, preserved across calls)."
+    ],
+    [
+     "What is special about $zero ($0)?",
+     "It always reads **0**; writes to it are ignored."
+    ],
+    [
+     "What does the PC hold, and how does it change after a non-branch instruction?",
+     "The address of the current instruction; **PC ← PC + 4**."
+    ],
+    [
+     "Why is MIPS called a load–store architecture?",
+     "Only **lw/sw** (loads and stores) touch memory; arithmetic works on registers only."
+    ],
+    [
+     "Memory is byte-addressed. How far apart are consecutive words?",
+     "**4 bytes** (word addresses are multiples of 4)."
+    ]
+   ],
+   "pairs": [
+    [
+     "$zero",
+     "always 0"
+    ],
+    [
+     "$t0–$t7",
+     "temporaries, $8–$15"
+    ],
+    [
+     "$s0–$s7",
+     "saved values, $16–$23"
+    ],
+    [
+     "$a0–$a3",
+     "procedure arguments, $4–$7"
+    ],
+    [
+     "$v0–$v1",
+     "return values, $2–$3"
+    ],
+    [
+     "$ra",
+     "return address, $31"
+    ],
+    [
+     "$sp",
+     "stack pointer, $29"
+    ]
+   ],
+   "mistakes": [
+    "Writing a memory variable directly in add (add $s0, x, y): arithmetic needs registers; load first.",
+    "Adding 1 to the PC: instructions are 4 bytes, so PC + 4.",
+    "Mixing register names and numbers in the encoding: $t0 is 8, not 0."
+   ]
+  },
+  "U2": {
+   "objectives": [
+    "Translate any C arithmetic expression into add/sub/addi with temporaries",
+    "Respect operator precedence and reuse temporaries",
+    "Count instructions in a translation"
+   ],
+   "cards": [
+    [
+     "Translate f = (g + h) − (i + j) with f..j in $s0..$s4.",
+     "add $t0,$s1,$s2 · add $t1,$s3,$s4 · sub $s0,$t0,$t1"
+    ],
+    [
+     "Is there a subi instruction?",
+     "No. Use **addi** with a negative immediate: addi $t0,$t0,−5."
+    ],
+    [
+     "What range does the 16-bit immediate of addi cover?",
+     "**−32 768 … 32 767** (sign-extended)."
+    ],
+    [
+     "add vs addu: what is the difference?",
+     "add **traps on signed overflow**; addu never traps."
+    ],
+    [
+     "Translate a = b − 7 with a in $s0, b in $s1.",
+     "addi $s0, $s1, −7"
+    ],
+    [
+     "How do you copy a register (move $t0,$t1) in real instructions?",
+     "add $t0, $t1, $zero"
+    ]
+   ],
+   "pairs": [
+    [
+     "add",
+     "rd = rs + rt, traps on overflow"
+    ],
+    [
+     "addu",
+     "rd = rs + rt, no overflow trap"
+    ],
+    [
+     "addi",
+     "rt = rs + sign-extended imm"
+    ],
+    [
+     "sub",
+     "rd = rs − rt"
+    ],
+    [
+     "move",
+     "pseudo: add rd, rs, $zero"
+    ],
+    [
+     "li",
+     "pseudo: load an immediate constant"
+    ]
+   ],
+   "mistakes": [
+    "Reversing operands of sub: sub rd, rs, rt computes rs − rt.",
+    "Forgetting that a C expression like a + b + c needs two adds through a temporary.",
+    "Overwriting an input register before it is used again."
+   ]
+  },
+  "U3": {
+   "objectives": [
+    "Use sll/srl/sra for multiply and divide by powers of 2",
+    "Build masks with and/or/andi/ori and invert with nor",
+    "Load any 32-bit constant with lui + ori"
+   ],
+   "cards": [
+    [
+     "sll $t0,$t1,3 computes…",
+     "$t1 × **8** (shift left by 3 = × 2³)."
+    ],
+    [
+     "srl vs sra on a negative number?",
+     "srl fills with **0s** (wrong for signed); sra copies the **sign bit** (divides signed by 2ⁿ, rounding down)."
+    ],
+    [
+     "How is NOT done in MIPS?",
+     "nor $t0, $t1, $zero"
+    ],
+    [
+     "Do andi/ori sign-extend their immediate?",
+     "No: andi/ori/xori **zero-extend**; addi/slti sign-extend."
+    ],
+    [
+     "Load 0x12345678 into $t0.",
+     "lui $t0, 0x1234 · ori $t0, $t0, 0x5678"
+    ],
+    [
+     "Isolate bits 4–7 of $t1 into $t0 (right-aligned).",
+     "srl $t0,$t1,4 · andi $t0,$t0,0xF"
+    ],
+    [
+     "Set bit 3 of $t0 without touching the others.",
+     "ori $t0, $t0, 0x8"
+    ]
+   ],
+   "pairs": [
+    [
+     "sll",
+     "shift left, × 2ⁿ"
+    ],
+    [
+     "srl",
+     "shift right, fill 0s"
+    ],
+    [
+     "sra",
+     "shift right, copy sign bit"
+    ],
+    [
+     "andi",
+     "clear bits (mask), zero-extended imm"
+    ],
+    [
+     "ori",
+     "set bits, zero-extended imm"
+    ],
+    [
+     "nor with $zero",
+     "bitwise NOT"
+    ],
+    [
+     "lui",
+     "put imm in the upper 16 bits"
+    ]
+   ],
+   "mistakes": [
+    "Using addi instead of ori after lui: addi sign-extends, so 0x8000–0xFFFF in the low half corrupts the upper half.",
+    "Using srl to divide a negative number.",
+    "Forgetting that the shamt field is only 5 bits (0–31)."
+   ]
+  },
+  "U4": {
+   "objectives": [
+    "Compute the byte offset of A[i] and use lw/sw with base + offset",
+    "Translate array reads and writes with constant and variable indices",
+    "Explain byte addressing and alignment"
+   ],
+   "cards": [
+    [
+     "Offset of A[8] for a word array?",
+     "8 × 4 = **32** → lw $t0, 32($s3)."
+    ],
+    [
+     "Translate g = h + A[8] (g $s1, h $s2, base $s3).",
+     "lw $t0,32($s3) · add $s1,$s2,$t0"
+    ],
+    [
+     "Address of A[i] when i is in $s4 and base in $s3?",
+     "sll $t1,$s4,2 · add $t1,$t1,$s3 → 0($t1)"
+    ],
+    [
+     "Why multiply i by 4?",
+     "Memory is **byte-addressed** and each word is 4 bytes."
+    ],
+    [
+     "What does sw $t0, 12($s3) do?",
+     "Stores $t0 into memory at address $s3 + 12 (A[3])."
+    ],
+    [
+     "lb vs lbu?",
+     "lb **sign-extends** the byte; lbu **zero-extends** it."
+    ],
+    [
+     "What does alignment mean for lw?",
+     "The address must be a **multiple of 4**."
+    ]
+   ],
+   "pairs": [
+    [
+     "lw rt, off(rs)",
+     "rt = Mem[rs + off]"
+    ],
+    [
+     "sw rt, off(rs)",
+     "Mem[rs + off] = rt"
+    ],
+    [
+     "lb",
+     "load byte, sign-extended"
+    ],
+    [
+     "lbu",
+     "load byte, zero-extended"
+    ],
+    [
+     "sb",
+     "store the low byte"
+    ],
+    [
+     "A[i] offset",
+     "4 × i"
+    ]
+   ],
+   "mistakes": [
+    "Using the index as the offset: lw $t0, 8($s3) is A[2], not A[8].",
+    "Forgetting sll by 2 for a variable index.",
+    "Writing the result of A[12] = h + A[8] with lw instead of sw."
+   ]
+  },
+  "U5": {
+   "objectives": [
+    "Translate if and if-else with beq/bne and j",
+    "Use slt/slti for <, >, ≤ and ≥",
+    "Choose the inverted condition so the then-part falls through"
+   ],
+   "cards": [
+    [
+     "Translate if (i == j) f = g + h; (f..j = $s0..$s4)",
+     "bne $s3,$s4,Else · add $s0,$s1,$s2 · Else:"
+    ],
+    [
+     "Why do we usually branch on the opposite condition?",
+     "So the **then-block falls through** and the branch skips it."
+    ],
+    [
+     "How do you test i < j?",
+     "slt $t0,$s3,$s4 · bne $t0,$zero,Less (or beq … to skip)."
+    ],
+    [
+     "How do you test i ≥ j?",
+     "slt $t0,$s3,$s4 · **beq $t0,$zero**, GE (i ≥ j ⇔ not (i < j))."
+    ],
+    [
+     "How do you test i > j?",
+     "slt $t0,$s4,$s3 (swap the operands)."
+    ],
+    [
+     "What closes an if-else after the then-part?",
+     "j Exit, to jump over the else-part."
+    ]
+   ],
+   "pairs": [
+    [
+     "beq",
+     "branch if equal"
+    ],
+    [
+     "bne",
+     "branch if not equal"
+    ],
+    [
+     "slt",
+     "rd = 1 if rs < rt (signed)"
+    ],
+    [
+     "sltu",
+     "rd = 1 if rs < rt (unsigned)"
+    ],
+    [
+     "slti",
+     "rt = 1 if rs < imm"
+    ],
+    [
+     "j",
+     "jump to a label (unconditional)"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting j Exit at the end of the then-part, so the else-part also runs.",
+    "Testing the wrong direction with slt (i > j needs the operands swapped).",
+    "Using blt/bgt in an exam that asks for real instructions: they are pseudo-instructions."
+   ]
+  },
+  "U6": {
+   "objectives": [
+    "Translate while and for loops with arrays",
+    "Count how many instructions execute for a given input",
+    "Spot the loop-exit test and the index update"
+   ],
+   "cards": [
+    [
+     "Translate while (save[i] == k) i += 1; (i $s3, k $s5, base $s6).",
+     "Loop: sll $t1,$s3,2 · add $t1,$t1,$s6 · lw $t0,0($t1) · bne $t0,$s5,Exit · addi $s3,$s3,1 · j Loop · Exit:"
+    ],
+    [
+     "In a loop with a test at the top of k instructions and a body of b, run n times: executed instructions?",
+     "n·(k + b) for the full passes + k for the final failing test (if the test is at the top)."
+    ],
+    [
+     "Lecture formula for the nested loop: total = 3 + a(7 + 8b). With a = 10, b = 1?",
+     "3 + 10·15 = **153**."
+    ],
+    [
+     "Why put the condition at the bottom of a loop?",
+     "It saves one jump per iteration (one branch instead of branch + j)."
+    ],
+    [
+     "for (i = 0; i < n; i++) — where does i++ go?",
+     "At the end of the body, before jumping back to the test."
+    ]
+   ],
+   "pairs": [
+    [
+     "Loop label",
+     "start of the test"
+    ],
+    [
+     "Exit label",
+     "first instruction after the loop"
+    ],
+    [
+     "addi $s3,$s3,1",
+     "i = i + 1"
+    ],
+    [
+     "sll $t1,$s3,2",
+     "byte offset of element i"
+    ],
+    [
+     "j Loop",
+     "back to the test"
+    ]
+   ],
+   "mistakes": [
+    "Counting the final failed test as zero instructions: it still executes.",
+    "Incrementing the byte address by 1 instead of 4 when walking a word array with a pointer.",
+    "Re-loading the base address inside the loop when it never changes."
+   ]
+  },
+  "U7": {
+   "objectives": [
+    "Encode R- and I-format instructions to binary and hex",
+    "Decode a hex word back into assembly",
+    "Know the field widths and which register goes in which field"
+   ],
+   "cards": [
+    [
+     "R-format fields and widths?",
+     "op 6 · rs 5 · rt 5 · rd 5 · shamt 5 · funct 6"
+    ],
+    [
+     "I-format fields and widths?",
+     "op 6 · rs 5 · rt 5 · immediate 16"
+    ],
+    [
+     "In add $t0,$s1,$s2, which register goes in rd?",
+     "**$t0** (destination); rs = $s1, rt = $s2."
+    ],
+    [
+     "In lw $t0, 32($s3), which is rs and which is rt?",
+     "rs = **$s3** (base), rt = **$t0** (destination)."
+    ],
+    [
+     "funct of add / sub / and / or / slt?",
+     "32 / 34 / 36 / 37 / 42 (0x20, 0x22, 0x24, 0x25, 0x2A)"
+    ],
+    [
+     "opcode of lw / sw / beq / bne / addi?",
+     "35 / 43 / 4 / 5 / 8"
+    ],
+    [
+     "Encode add $t0,$s1,$s2.",
+     "000000 10001 10010 01000 00000 100000 = **0x02324020**"
+    ],
+    [
+     "Where does the shift amount go in sll?",
+     "In **shamt**; rs = 0, rt = source, rd = destination."
+    ]
+   ],
+   "pairs": [
+    [
+     "op 000000",
+     "R-format"
+    ],
+    [
+     "funct 100000",
+     "add"
+    ],
+    [
+     "funct 100010",
+     "sub"
+    ],
+    [
+     "op 100011",
+     "lw"
+    ],
+    [
+     "op 101011",
+     "sw"
+    ],
+    [
+     "op 000100",
+     "beq"
+    ],
+    [
+     "op 001000",
+     "addi"
+    ]
+   ],
+   "mistakes": [
+    "Putting the destination of an R-format in rt: it goes in rd.",
+    "Using sub's funct as 100101 (that is or); sub is 100010. The Lec13 slide has this typo.",
+    "Writing the immediate in decimal bits without sign-extending negative values to 16 bits."
+   ]
+  },
+  "U8": {
+   "objectives": [
+    "Compute a beq/bne immediate from the branch and target addresses",
+    "Compute a j target field and reconstruct the jump address",
+    "Explain why both use word offsets"
+   ],
+   "cards": [
+    [
+     "Branch target formula?",
+     "target = **PC + 4 + imm × 4**"
+    ],
+    [
+     "beq at 0x400 jumps to 0x3F0. imm?",
+     "(0x3F0 − 0x404) / 4 = **−5**"
+    ],
+    [
+     "Jump target address formula?",
+     "(PC + 4)[31:28] ∘ **address × 4** (26-bit field shifted left 2)."
+    ],
+    [
+     "Why is the branch offset counted in words?",
+     "Instructions are word-aligned, so the low 2 bits are always 00 and need not be stored."
+    ],
+    [
+     "Range of a beq offset?",
+     "±2¹⁵ words ≈ ±128 KiB from PC + 4."
+    ],
+    [
+     "j Loop with Loop at 0x00400008: the 26-bit field?",
+     "0x00400008 / 4 = **0x100002**."
+    ]
+   ],
+   "pairs": [
+    [
+     "beq imm",
+     "(target − (PC + 4)) / 4"
+    ],
+    [
+     "j field",
+     "target / 4, low 26 bits"
+    ],
+    [
+     "PC + 4",
+     "base of a branch"
+    ],
+    [
+     "upper 4 bits",
+     "kept from PC + 4 in a jump"
+    ],
+    [
+     "imm < 0",
+     "backward branch (loop)"
+    ]
+   ],
+   "mistakes": [
+    "Measuring the offset from the branch itself instead of PC + 4 (off by one word).",
+    "Forgetting to divide by 4.",
+    "Using the full 32-bit address in the j field."
+   ]
+  },
+  "V1": {
+   "objectives": [
+    "Compare stack, accumulator, register–memory and load–store ISAs",
+    "Name and recognise the addressing modes",
+    "Design an expanding-opcode scheme and count its instructions"
+   ],
+   "cards": [
+    [
+     "Four ISA classes by operand storage?",
+     "**Stack, accumulator, register–memory, load–store (register–register)**."
+    ],
+    [
+     "Immediate addressing?",
+     "The operand is a constant **inside the instruction** (addi)."
+    ],
+    [
+     "Register addressing?",
+     "The operand is **in a register** (add)."
+    ],
+    [
+     "Base (displacement) addressing?",
+     "Address = **register + constant** (lw $t0, 8($s0))."
+    ],
+    [
+     "PC-relative addressing?",
+     "Address = **PC + 4 + offset × 4** (beq)."
+    ],
+    [
+     "Pseudo-direct addressing?",
+     "26-bit field × 4 joined with the upper 4 bits of PC + 4 (j)."
+    ],
+    [
+     "What is an expanding opcode?",
+     "Short opcodes for instructions with many operands; unused codes **extend** the opcode for instructions with fewer operands."
+    ],
+    [
+     "RISC in one line?",
+     "Few, simple, fixed-length instructions; load–store; many registers."
+    ]
+   ],
+   "pairs": [
+    [
+     "Immediate",
+     "constant in the instruction"
+    ],
+    [
+     "Register",
+     "operand in a register"
+    ],
+    [
+     "Base",
+     "register + offset"
+    ],
+    [
+     "PC-relative",
+     "PC + 4 + offset·4"
+    ],
+    [
+     "Pseudo-direct",
+     "jump field·4 with PC's top bits"
+    ],
+    [
+     "Stack ISA",
+     "operands on top of a stack"
+    ],
+    [
+     "Accumulator",
+     "one implicit register"
+    ]
+   ],
+   "mistakes": [
+    "Counting expanding opcodes without reserving the escape codes for the next group.",
+    "Calling lw's addressing mode immediate: it is base/displacement.",
+    "Mixing up RISC (fixed length) with CISC (variable length)."
+   ]
+  },
+  "V2": {
+   "objectives": [
+    "Build the single-cycle datapath from the fetch unit upward",
+    "Say which units R-type, lw, sw and beq use",
+    "Explain each multiplexer and why it is there"
+   ],
+   "cards": [
+    [
+     "Units in instruction fetch?",
+     "**PC, instruction memory, adder (PC + 4)**."
+    ],
+    [
+     "Why a mux before the register file's write register?",
+     "RegDst: R-type writes **rd**, lw writes **rt**."
+    ],
+    [
+     "Why a mux before the ALU's second input?",
+     "ALUSrc: register **rt** for R-type/beq or **sign-extended imm** for lw/sw/addi."
+    ],
+    [
+     "Why a mux after data memory?",
+     "MemtoReg: write back the **ALU result** or the **loaded word**."
+    ],
+    [
+     "What computes the branch target?",
+     "A separate adder: **PC + 4 + (sign-ext imm << 2)**."
+    ],
+    [
+     "Which units does sw not use?",
+     "The register **write** path (RegWrite = 0) and the MemtoReg mux output."
+    ],
+    [
+     "Why single-cycle is slow?",
+     "The clock period must fit the **slowest instruction (lw)**."
+    ]
+   ],
+   "pairs": [
+    [
+     "RegDst",
+     "choose rd or rt to write"
+    ],
+    [
+     "ALUSrc",
+     "choose rt or immediate"
+    ],
+    [
+     "MemtoReg",
+     "choose ALU or memory result"
+    ],
+    [
+     "PCSrc",
+     "choose PC + 4 or branch target"
+    ],
+    [
+     "Sign extend",
+     "16 → 32 bits"
+    ],
+    [
+     "Shift left 2",
+     "word offset → byte offset"
+    ]
+   ],
+   "mistakes": [
+    "Forgetting the shift-left-2 before the branch adder.",
+    "Saying sw writes a register: it does not.",
+    "Thinking instruction and data memory are one unit in the single-cycle design: they are separate."
+   ]
+  },
+  "V3": {
+   "objectives": [
+    "Fill the lecturer's A–K table for any instruction",
+    "Find each probe value from the instruction word and register contents",
+    "Spot when a probe is 'don't care'"
+   ],
+   "cards": [
+    [
+     "Probe A?",
+     "Inst[15:0], the **16-bit immediate field**."
+    ],
+    [
+     "Probe B?",
+     "Output of the **RegDst mux** (write register number)."
+    ],
+    [
+     "Probe C?",
+     "**Sign-extended** immediate (32 bits)."
+    ],
+    [
+     "Probe D?",
+     "C **shifted left 2**."
+    ],
+    [
+     "Probe E?",
+     "**PC + 4 + D**, the branch target."
+    ],
+    [
+     "Probe F and G?",
+     "F = **rs** number, G = **Read data 1** (value of rs)."
+    ],
+    [
+     "Probe H?",
+     "Output of the **ALUSrc mux** (second ALU input)."
+    ],
+    [
+     "Probes I, J, K?",
+     "I = **ALU result**, J = **MemtoReg mux** output, K = **PCSrc mux** output (next PC)."
+    ]
+   ],
+   "pairs": [
+    [
+     "A",
+     "Inst[15:0]"
+    ],
+    [
+     "B",
+     "RegDst mux out"
+    ],
+    [
+     "C",
+     "sign-extend out"
+    ],
+    [
+     "D",
+     "C << 2"
+    ],
+    [
+     "E",
+     "PC + 4 + D"
+    ],
+    [
+     "G",
+     "Read data 1"
+    ],
+    [
+     "I",
+     "ALU result"
+    ],
+    [
+     "K",
+     "next PC"
+    ]
+   ],
+   "mistakes": [
+    "For an R-type, A still has a value (the low 16 bits: rd, shamt, funct), it is just not used.",
+    "K for beq depends on Zero: PC + 4 when not taken, E when taken.",
+    "Writing register names where the table expects numbers or values."
+   ]
+  },
+  "V4": {
+   "objectives": [
+    "Fill the main control table for R-type, lw, sw, beq and addi",
+    "Derive the 4-bit ALU control from ALUOp and funct",
+    "Explain don't-care entries"
+   ],
+   "cards": [
+    [
+     "Control for R-type?",
+     "RegDst 1, ALUSrc 0, MemtoReg 0, RegWrite 1, MemRead 0, MemWrite 0, Branch 0, ALUOp 10"
+    ],
+    [
+     "Control for lw?",
+     "RegDst 0, ALUSrc 1, MemtoReg 1, RegWrite 1, MemRead 1, MemWrite 0, Branch 0, ALUOp 00"
+    ],
+    [
+     "Control for sw?",
+     "RegDst X, ALUSrc 1, MemtoReg X, RegWrite 0, MemRead 0, MemWrite 1, Branch 0, ALUOp 00"
+    ],
+    [
+     "Control for beq?",
+     "RegDst X, ALUSrc 0, MemtoReg X, RegWrite 0, MemRead 0, MemWrite 0, Branch 1, ALUOp 01"
+    ],
+    [
+     "ALUOp 00 / 01 / 10 mean?",
+     "**add** (lw/sw) / **subtract** (beq) / **look at funct** (R-type)"
+    ],
+    [
+     "ALU control codes: AND, OR, add, sub, slt?",
+     "0000, 0001, 0010, 0110, 0111"
+    ],
+    [
+     "Why is RegDst X for sw?",
+     "sw writes no register (RegWrite = 0), so the choice does not matter."
+    ]
+   ],
+   "pairs": [
+    [
+     "ALUOp 00",
+     "add for lw/sw"
+    ],
+    [
+     "ALUOp 01",
+     "subtract for beq"
+    ],
+    [
+     "ALUOp 10",
+     "use the funct field"
+    ],
+    [
+     "0010",
+     "ALU add"
+    ],
+    [
+     "0110",
+     "ALU subtract"
+    ],
+    [
+     "0111",
+     "ALU set-on-less-than"
+    ],
+    [
+     "0000",
+     "ALU AND"
+    ]
+   ],
+   "mistakes": [
+    "sub's funct is 10 0010; the Lec13 slide prints 10 0101 by mistake.",
+    "Setting MemRead for sw.",
+    "Giving beq ALUOp 00: beq needs subtract (01) to set Zero."
+   ]
+  },
+  "V5": {
+   "objectives": [
+    "Use CPU time = IC × CPI × T in every direction",
+    "Compute weighted CPI from an instruction mix",
+    "Apply Amdahl's law and judge which machine is faster"
+   ],
+   "cards": [
+    [
+     "CPU time equation?",
+     "**CPU time = IC × CPI × clock cycle time = IC × CPI / clock rate**."
+    ],
+    [
+     "Weighted CPI?",
+     "Σ (CPIᵢ × fractionᵢ) over instruction classes."
+    ],
+    [
+     "Speedup of A over B?",
+     "time_B / time_A (or performance_A / performance_B)."
+    ],
+    [
+     "Amdahl's law?",
+     "time_new = time_unaffected + time_affected / speedup_of_part."
+    ],
+    [
+     "1 GHz clock: cycle time?",
+     "**1 ns**."
+    ],
+    [
+     "Why is MIPS rating misleading?",
+     "It ignores **instruction count** and differs by instruction mix and ISA."
+    ],
+    [
+     "A program spends 80 s of 100 s in multiply. Can it run 5× faster by speeding up multiply?",
+     "Need 20 = 20 + 80/n → impossible (**n → ∞**)."
+    ]
+   ],
+   "pairs": [
+    [
+     "IC",
+     "instruction count"
+    ],
+    [
+     "CPI",
+     "cycles per instruction"
+    ],
+    [
+     "T",
+     "clock cycle time = 1/f"
+    ],
+    [
+     "Speedup",
+     "old time / new time"
+    ],
+    [
+     "Amdahl",
+     "unaffected part limits the gain"
+    ],
+    [
+     "MIPS rating",
+     "IC / (time × 10⁶)"
+    ]
+   ],
+   "mistakes": [
+    "Inverting speedup (new/old instead of old/new).",
+    "Averaging CPIs without weighting by frequency.",
+    "Mixing MHz and ns: 400 MHz is 2.5 ns, not 0.4 ns."
+   ]
+  },
+  "V6": {
+   "objectives": [
+    "Name the 5 pipeline stages and what each does",
+    "Count cycles for n instructions with and without hazards",
+    "Find data hazards, apply forwarding and count the load-use stall"
+   ],
+   "cards": [
+    [
+     "The 5 stages?",
+     "**IF, ID, EX, MEM, WB**."
+    ],
+    [
+     "Cycles for n instructions on an ideal k-stage pipeline?",
+     "**k + (n − 1)**."
+    ],
+    [
+     "Ideal speedup of pipelining?",
+     "About the **number of stages** (for many instructions, balanced stages)."
+    ],
+    [
+     "Three hazard types?",
+     "**Structural, data, control**."
+    ],
+    [
+     "What is forwarding (bypassing)?",
+     "Passing a result from a later pipeline register straight to the ALU input, before WB."
+    ],
+    [
+     "Load-use hazard: stall needed with forwarding?",
+     "**1 stall cycle** (the value is ready only after MEM)."
+    ],
+    [
+     "Ways to handle a branch hazard?",
+     "Stall, **predict** (not taken / dynamic), or a delayed branch."
+    ],
+    [
+     "Pipeline clock period is set by…",
+     "the **slowest stage** (plus register overhead)."
+    ]
+   ],
+   "pairs": [
+    [
+     "IF",
+     "fetch from instruction memory"
+    ],
+    [
+     "ID",
+     "decode and read registers"
+    ],
+    [
+     "EX",
+     "ALU operation"
+    ],
+    [
+     "MEM",
+     "data memory access"
+    ],
+    [
+     "WB",
+     "write the register file"
+    ],
+    [
+     "Forwarding",
+     "bypass a result before WB"
+    ],
+    [
+     "Load-use",
+     "needs 1 stall even with forwarding"
+    ]
+   ],
+   "mistakes": [
+    "Computing n × k cycles instead of k + n − 1.",
+    "Saying forwarding removes all stalls: load-use still needs one.",
+    "Using the average stage time instead of the slowest stage for the clock."
+   ]
+  },
+  "U0": {
+   "tutorial": true,
+   "exercises": []
+  }
+ },
+ "newTopics": [
+  {
+   "id": "V7",
+   "part": "Processor course",
+   "title": "Lesson 14: Pipelining 1 — stages, pipeline registers, control, performance (Lec 14)",
+   "nutshell": "Pipelining overlaps instructions like a laundry line: while one instruction is in **EX**, the next is in **ID** and the one after in **IF**. It does **not** make one instruction faster (latency); it raises **throughput**. MIPS has 5 stages (**IF, ID, EX, MEM, WB**), separated by **pipeline registers** IF/ID, ID/EX, EX/MEM, MEM/WB that carry each instruction's data and control signals forward. Cycle time = **longest stage + register overhead**; I instructions take **I + N − 1** cycles.",
+   "objectives": [
+    "Explain throughput vs latency with the laundry example (4 loads: 8 h sequential, 3.5 h pipelined)",
+    "Say what each pipeline register stores at the end of each stage",
+    "Explain why the write-register number must travel with the instruction to WB",
+    "Group the control signals into EX, MEM and WB",
+    "Compute single-cycle vs pipelined time and speedup with the lecturer's formulas"
+   ],
+   "explain": [
+    {
+     "h": "The laundry analogy (Lec 14 p. 4–9)"
+    },
+    {
+     "table": {
+      "head": [
+       "Situation",
+       "Time for 4 loads",
+       "Lesson"
+      ],
+      "rows": [
+       [
+        "Sequential, 4 × 30 min stages",
+        "8 h",
+        "one load every 2 h"
+       ],
+       [
+        "Pipelined",
+        "3.5 h",
+        "one load every 30 min; ideal speedup = 4 = number of stages"
+       ],
+       [
+        "Slow dryer (60 min)",
+        "5.5 h",
+        "rate limited by the **slowest stage**"
+       ],
+       [
+        "Brian waits for one cycle first",
+        "4 h",
+        "a **dependency** causes a **stall**"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Five stages, one clock cycle each"
+    },
+    {
+     "table": {
+      "head": [
+       "Stage",
+       "Does"
+      ],
+      "rows": [
+       [
+        "IF",
+        "Instruction fetch from instruction memory; PC + 4"
+       ],
+       [
+        "ID",
+        "Decode and read registers; sign-extend the immediate"
+       ],
+       [
+        "EX",
+        "Execute an ALU operation or calculate an address; branch target"
+       ],
+       [
+        "MEM",
+        "Access an operand in data memory"
+       ],
+       [
+        "WB",
+        "Write the result back into a register"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Pipeline registers: what each one stores (end of the cycle)"
+    },
+    {
+     "table": {
+      "head": [
+       "Register",
+       "Receives"
+      ],
+      "rows": [
+       [
+        "IF/ID",
+        "the instruction from InstMemory[PC]; PC + 4"
+       ],
+       [
+        "ID/EX",
+        "the two register values read; the 32-bit sign-extended immediate; PC + 4 (+ write-register number, after the fix)"
+       ],
+       [
+        "EX/MEM",
+        "(PC + 4) + (imm × 4); ALU result; isZero; Read data 2 (for sw)"
+       ],
+       [
+        "MEM/WB",
+        "ALU result; memory read data"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "**Why no register after WB?** The result goes into the register file, which is programmer-visible state, so nothing else needs to be stored. **The bug on p. 21:** the write-register number is taken from IF/ID, which by then holds a *newer* instruction. Fix: pass the write-register number through ID/EX → EX/MEM → MEM/WB so it arrives in WB with its own instruction."
+    },
+    {
+     "h": "Control: same signals as single-cycle, grouped by the stage that uses them"
+    },
+    {
+     "table": {
+      "head": [
+       "",
+       "RegDst",
+       "ALUSrc",
+       "ALUOp",
+       "MemRead",
+       "MemWrite",
+       "Branch",
+       "MemtoReg",
+       "RegWrite"
+      ],
+      "rows": [
+       [
+        "Stage",
+        "EX",
+        "EX",
+        "EX",
+        "MEM",
+        "MEM",
+        "MEM",
+        "WB",
+        "WB"
+       ],
+       [
+        "R-type",
+        "1",
+        "0",
+        "10",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "lw",
+        "0",
+        "1",
+        "00",
+        "1",
+        "0",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "sw",
+        "X",
+        "1",
+        "00",
+        "0",
+        "1",
+        "0",
+        "X",
+        "0"
+       ],
+       [
+        "beq",
+        "X",
+        "0",
+        "01",
+        "0",
+        "0",
+        "1",
+        "X",
+        "0"
+       ]
+      ]
+     }
+    },
+    "Control signals are **generated in ID** and carried in ID/EX as three groups (EX, M, WB). Each group is dropped once its stage has used it: ID/EX holds EX+M+WB, EX/MEM holds M+WB, MEM/WB holds WB.",
+    {
+     "h": "Performance formulas (Lec 14 p. 30–35)"
+    },
+    "Single-cycle: cycle time = Σ Tₖ (the slowest instruction), so **Time_seq = I × Σ Tₖ**.",
+    "Pipelined: cycle time = **max Tₖ + T_d** (T_d = pipeline-register overhead); cycles = **I + N − 1**; **Time_pipe = (I + N − 1) × (max Tₖ + T_d)**.",
+    "Ideal speedup (equal stages, T_d = 0, I ≫ N): Time_seq / Time_pipe ≈ (I × N × Tₖ) / (I × Tₖ) = **N**.",
+    {
+     "table": {
+      "head": [
+       "Instruction",
+       "Inst Mem",
+       "Reg read",
+       "ALU",
+       "Data Mem",
+       "Reg write",
+       "Total (ns)"
+      ],
+      "rows": [
+       [
+        "ALU (R-type)",
+        "2",
+        "1",
+        "2",
+        "–",
+        "1",
+        "6"
+       ],
+       [
+        "lw",
+        "2",
+        "1",
+        "2",
+        "2",
+        "1",
+        "**8**"
+       ],
+       [
+        "sw",
+        "2",
+        "1",
+        "2",
+        "2",
+        "–",
+        "7"
+       ],
+       [
+        "beq",
+        "2",
+        "1",
+        "2",
+        "–",
+        "–",
+        "5"
+       ]
+      ]
+     }
+    }
+   ],
+   "example": [
+    "**Lecturer's example, 100 instructions.** Single-cycle: cycle = longest instruction = lw = **8 ns**, time = 100 × 8 = **800 ns**. Pipelined: cycle = longest stage + overhead = 2 + 0.5 = **2.5 ns**, cycles = 100 + 5 − 1 = 104, time = 104 × 2.5 = **260 ns**. Speedup = 800 / 260 ≈ **3.08**, less than the ideal 5 because stages are unequal (1 ns vs 2 ns) and of the 0.5 ns overhead.",
+    "**Summary (p. 36).** Single-cycle: every instruction takes one long cycle, short ones waste time. Multi-cycle: each instruction takes as many short cycles as it needs. Pipelined: a new instruction starts every cycle; each takes 5 cycles but one finishes per cycle."
+   ],
+   "exercises": [
+    {
+     "q": "Lec 14 review question. Code: add $t0,$s0,$s1 · sub $t1,$s0,$s1 · sll $t2,$s0,2 · srl $t3,$s1,2. (a) Cycles on a single-cycle datapath? (b) Time at 100 MHz? (c) Cycles on a 5-stage MIPS pipeline? (d) Time on the pipeline at 400 MHz?",
+     "hint": [
+      "Single-cycle: one cycle per instruction. Pipeline: I + N − 1.",
+      "100 MHz → 10 ns per cycle; 400 MHz → 2.5 ns."
+     ],
+     "a": [
+      "(a) **4 cycles** (one per instruction).",
+      "(b) cycle = 1 / 100 MHz = 10 ns → 4 × 10 = **40 ns**.",
+      "(c) I + N − 1 = 4 + 5 − 1 = **8 cycles**.",
+      "(d) cycle = 1 / 400 MHz = 2.5 ns → 8 × 2.5 = **20 ns** (speedup 2× for this short program because filling the pipe costs 4 cycles)."
+     ],
+     "src": "Lec 14 p. 37"
+    },
+    {
+     "q": "Using the Lec 14 stage times (IM 2, Reg read 1, ALU 2, DM 2, Reg write 1 ns) and a pipeline-register overhead of 0.2 ns: time for 1000 instructions on the single-cycle and the 5-stage pipelined processor, and the speedup.",
+     "a": [
+      "Single-cycle cycle = lw total = 8 ns → 1000 × 8 = **8000 ns**.",
+      "Pipelined cycle = 2 + 0.2 = 2.2 ns; cycles = 1000 + 4 = 1004 → 1004 × 2.2 = **2208.8 ns**.",
+      "Speedup = 8000 / 2208.8 ≈ **3.62**."
+     ]
+    },
+    {
+     "q": "Which pipeline register holds each item at the end of its cycle: (1) Read data 2 needed by sw, (2) memory read data, (3) PC + 4 from fetch, (4) the 32-bit sign-extended immediate, (5) the branch target (PC + 4) + imm × 4?",
+     "a": [
+      "(1) **EX/MEM**",
+      "(2) **MEM/WB**",
+      "(3) **IF/ID** (and passed on into ID/EX)",
+      "(4) **ID/EX**",
+      "(5) **EX/MEM**"
+     ],
+     "src": "Lec 14 p. 17–21"
+    },
+    {
+     "q": "Explain the bug in the datapath on Lec 14 p. 21 and how it is fixed.",
+     "a": [
+      "In WB the 'Write register' input comes from the IF/ID register, which by then holds the instruction fetched 3 cycles later, so the result would be written to the wrong register.",
+      "Fix: carry the write-register number (output of the RegDst mux) through ID/EX → EX/MEM → MEM/WB so it reaches WB together with its own instruction."
+     ],
+     "src": "Lec 14 p. 21–23"
+    },
+    {
+     "q": "Associate each control signal with its stage: RegDst, ALUSrc, ALUOp, MemRead, MemWrite, Branch, MemtoReg, RegWrite. Which group is still stored in EX/MEM?",
+     "a": [
+      "EX: **RegDst, ALUSrc, ALUOp**.",
+      "MEM: **MemRead, MemWrite, Branch (PCSrc)**.",
+      "WB: **MemtoReg, RegWrite**.",
+      "EX/MEM still stores **M and WB** (EX signals were used up)."
+     ],
+     "src": "Lec 14 p. 25–27"
+    },
+    {
+     "q": "Laundry with stages wash 30, dry 60, fold 30, stash 30 min, 4 loads, pipelined. How long, and what limits the rate?",
+     "a": [
+      "The dryer (60 min) sets the pace: the pipeline delivers one load per hour.",
+      "Total from the slides: **5.5 h**. The rate is limited by the slowest stage."
+     ],
+     "src": "Lec 14 p. 7"
+    },
+    {
+     "q": "Why doesn't pipelining reduce the time of a single instruction? What does it improve?",
+     "a": [
+      "Each instruction still passes through all 5 stages, and each stage now takes the longest stage time plus register overhead, so **latency stays the same or gets slightly worse**.",
+      "It improves **throughput**: after the pipe fills, one instruction completes per cycle."
+     ],
+     "src": "Lec 14 p. 9"
+    }
+   ],
+   "cards": [
+    [
+     "Pipelining improves latency or throughput?",
+     "**Throughput** (latency of one task is not reduced)."
+    ],
+    [
+     "Pipelined cycle time formula?",
+     "**max Tₖ + T_d** (longest stage + pipeline-register overhead)."
+    ],
+    [
+     "Cycles for I instructions in an N-stage pipeline?",
+     "**I + N − 1** (N − 1 cycles fill the pipeline)."
+    ],
+    [
+     "Single-cycle execution time?",
+     "**I × Σ Tₖ** (cycle = the slowest instruction)."
+    ],
+    [
+     "Ideal pipeline speedup and its three assumptions?",
+     "≈ **N**; equal stage times, no overhead (T_d = 0), I ≫ N."
+    ],
+    [
+     "What does IF/ID store?",
+     "The **instruction** and **PC + 4**."
+    ],
+    [
+     "What does MEM/WB store?",
+     "The **ALU result** and the **memory read data**."
+    ],
+    [
+     "Why is there no pipeline register after WB?",
+     "The result is written into the **register file** (programmer-visible state)."
+    ],
+    [
+     "Why must the write-register number travel down the pipeline?",
+     "Otherwise WB uses IF/ID's register number, which belongs to a **newer instruction**."
+    ],
+    [
+     "Lec 14 example: 100 instructions, single-cycle vs pipelined?",
+     "**800 ns** (8 ns × 100) vs **260 ns** ((100 + 4) × 2.5 ns)."
+    ]
+   ],
+   "pairs": [
+    [
+     "IF/ID",
+     "instruction, PC + 4"
+    ],
+    [
+     "ID/EX",
+     "register values, sign-extended imm, PC + 4"
+    ],
+    [
+     "EX/MEM",
+     "branch target, ALU result, Zero, Read data 2"
+    ],
+    [
+     "MEM/WB",
+     "ALU result, memory read data"
+    ],
+    [
+     "RegDst, ALUSrc, ALUOp",
+     "used in EX"
+    ],
+    [
+     "MemRead, MemWrite, Branch",
+     "used in MEM"
+    ],
+    [
+     "MemtoReg, RegWrite",
+     "used in WB"
+    ]
+   ],
+   "mistakes": [
+    "Using the single-cycle cycle time (8 ns) for the pipeline: the pipelined cycle is the longest **stage** (2 ns) plus overhead.",
+    "Counting I × N cycles instead of **I + N − 1**.",
+    "Forgetting the 0.5 ns register overhead when the question gives it.",
+    "Saying pipelining makes each instruction faster: it raises throughput only.",
+    "Placing Branch in EX: in the lecturer's grouping, Branch (PCSrc) belongs to **MEM**."
+   ],
+   "visual": [
+    {
+     "blocks": {
+      "w": 620,
+      "h": 120,
+      "cap": "Five stages separated by the four pipeline registers (Lec 14 p. 16).",
+      "nodes": [
+       {
+        "id": "if",
+        "label": "IF",
+        "x": 10,
+        "y": 40,
+        "w": 70,
+        "h": 40
+       },
+       {
+        "id": "r1",
+        "label": "IF/ID",
+        "x": 100,
+        "y": 30,
+        "w": 56,
+        "h": 60,
+        "hi": 1
+       },
+       {
+        "id": "id",
+        "label": "ID",
+        "x": 176,
+        "y": 40,
+        "w": 70,
+        "h": 40
+       },
+       {
+        "id": "r2",
+        "label": "ID/EX",
+        "x": 266,
+        "y": 30,
+        "w": 56,
+        "h": 60,
+        "hi": 1
+       },
+       {
+        "id": "ex",
+        "label": "EX",
+        "x": 342,
+        "y": 40,
+        "w": 60,
+        "h": 40
+       },
+       {
+        "id": "r3",
+        "label": "EX/MEM",
+        "x": 418,
+        "y": 30,
+        "w": 62,
+        "h": 60,
+        "hi": 1
+       },
+       {
+        "id": "mem",
+        "label": "MEM",
+        "x": 494,
+        "y": 40,
+        "w": 56,
+        "h": 40
+       },
+       {
+        "id": "wb",
+        "label": "WB",
+        "x": 564,
+        "y": 40,
+        "w": 50,
+        "h": 40
+       }
+      ],
+      "wires": [
+       [
+        "if",
+        "r1"
+       ],
+       [
+        "r1",
+        "id"
+       ],
+       [
+        "id",
+        "r2"
+       ],
+       [
+        "r2",
+        "ex"
+       ],
+       [
+        "ex",
+        "r3"
+       ],
+       [
+        "r3",
+        "mem"
+       ],
+       [
+        "mem",
+        "wb",
+        "MEM/WB"
+       ]
+      ]
+     }
+    }
+   ],
+   "real": "Every modern CPU is pipelined; phone and laptop cores use 10–20 stages so each stage is short and the clock can be fast."
+  },
+  {
+   "id": "U4b",
+   "after": "U4",
+   "part": "MIPS course (start here)",
+   "title": "Lesson 4b: register groups and the calling convention ($t, $s, $a, $v, $ra, $sp)",
+   "nutshell": "MIPS has **32 registers** because each register field in an instruction is **5 bits** (2⁵ = 32). The names are a **software convention**: **$a0–$a3** carry arguments, **$v0–$v1** return results, **$t0–$t9** are scratch (the called function may destroy them), **$s0–$s7** are saved (the called function must give them back unchanged), **$ra** holds the return address and **$sp** the stack. `lw $t0, 4($s0)` loads the word at address **$s0 + 4**: the register in brackets is a **pointer**, and 4 is bytes (one word).",
+   "objectives": [
+    "Explain why MIPS has exactly 32 registers (5-bit register fields)",
+    "Name the register group for an argument, a result, a temporary and a value kept across a call",
+    "State the difference between caller-saved ($t) and callee-saved ($s) registers",
+    "Write a procedure that calls another and saves $ra, $s and any needed $a on the stack",
+    "Read lw/sw lines: base register, byte offset, alignment"
+   ],
+   "explain": [
+    {
+     "h": "Why exactly 32 registers? (hardware)"
+    },
+    "An R-type instruction has three register fields, **rs, rt, rd**, each **5 bits**: 2⁵ = **32** registers, numbered 0–31. More registers would need more bits per field, but the instruction is only 32 bits wide, and a bigger register file is also slower (*smaller is faster*).",
+    {
+     "code": {
+      "text": "R-type:  | op 6 | rs 5 | rt 5 | rd 5 | shamt 5 | funct 6 |   = 32 bits"
+     }
+    },
+    {
+     "h": "Why $t0–$t9, $s0–$s7, $a0–$a3? (convention)"
+    },
+    "The **hardware only sees numbers 0–31** (except $zero, which is wired to 0, and $ra, which `jal` writes). The groups are an agreement so that code written by different people can call each other. The sizes are a budget: most procedures take 4 or fewer arguments, so 4 argument registers; the rest go on the stack.",
+    {
+     "table": {
+      "head": [
+       "Number",
+       "Name",
+       "Count",
+       "Use"
+      ],
+      "rows": [
+       [
+        "0",
+        "$zero",
+        "1",
+        "constant 0, writes ignored"
+       ],
+       [
+        "1",
+        "$at",
+        "1",
+        "reserved for the assembler"
+       ],
+       [
+        "2–3",
+        "$v0–$v1",
+        "2",
+        "return values (and syscall number in $v0)"
+       ],
+       [
+        "4–7",
+        "$a0–$a3",
+        "4",
+        "first four arguments"
+       ],
+       [
+        "8–15",
+        "$t0–$t7",
+        "8",
+        "temporaries"
+       ],
+       [
+        "16–23",
+        "$s0–$s7",
+        "8",
+        "saved registers"
+       ],
+       [
+        "24–25",
+        "$t8–$t9",
+        "2",
+        "more temporaries (so $t0–$t9 is 10 registers)"
+       ],
+       [
+        "26–27",
+        "$k0–$k1",
+        "2",
+        "reserved for the operating system"
+       ],
+       [
+        "28",
+        "$gp",
+        "1",
+        "global pointer"
+       ],
+       [
+        "29",
+        "$sp",
+        "1",
+        "stack pointer"
+       ],
+       [
+        "30",
+        "$fp",
+        "1",
+        "frame pointer"
+       ],
+       [
+        "31",
+        "$ra",
+        "1",
+        "return address (written by jal)"
+       ]
+      ]
+     }
+    },
+    "The number after the letter is only an **index**: $t0 and $t1 are two different boxes. $t0 is also register **8**.",
+    {
+     "h": "The real difference: who protects the value across a call?"
+    },
+    {
+     "table": {
+      "head": [
+       "Registers",
+       "Rule",
+       "In plain words"
+      ],
+      "rows": [
+       [
+        "$t0–$t9",
+        "**caller-saved**",
+        "The called procedure may overwrite them. If the caller needs a value after the call, the **caller** saves it."
+       ],
+       [
+        "$s0–$s7",
+        "**callee-saved**",
+        "The called procedure must return them **unchanged**. If it uses one, it saves it on the stack first and restores it before `jr $ra`."
+       ],
+       [
+        "$a0–$a3",
+        "not preserved",
+        "carry arguments in; the callee may overwrite them"
+       ],
+       [
+        "$v0–$v1",
+        "not preserved",
+        "carry results out"
+       ],
+       [
+        "$ra",
+        "you must save it",
+        "`jal` overwrites it, so any procedure that calls another saves $ra first"
+       ],
+       [
+        "$sp",
+        "preserved",
+        "must have the same value on return as on entry"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Rule of thumb: a value that **must survive a jal** goes in **$s** (and you save the old $s on entry). A value used only between two instructions goes in **$t**. A leaf procedure (calls nobody) that uses only $a, $v and $t needs **no stack frame** at all."
+    },
+    {
+     "h": "lw in detail: lw $t0, 0($s0) and lw $t1, 4($s0)"
+    },
+    "`lw $t0, 0($s0)`: **address = $s0 + 0**; read the **4 bytes** there; write them into $t0. $s0 is a **pointer**: it holds *where* the data is, not the data. The second line is identical with offset **4**, so it loads the **next word** because a word is 4 bytes and memory is numbered by byte.",
+    {
+     "table": {
+      "head": [
+       "Address (if $s0 = 1000)",
+       "Word",
+       "Instruction"
+      ],
+      "rows": [
+       [
+        "1000–1003",
+        "word 0",
+        "lw $t0, 0($s0)"
+       ],
+       [
+        "1004–1007",
+        "word 1",
+        "lw $t1, 4($s0)"
+       ],
+       [
+        "1008–1011",
+        "word 2",
+        "lw $t2, 8($s0)"
+       ]
+      ]
+     }
+    },
+    "Two facts: the address must be a **multiple of 4** (aligned) or the CPU raises an address error; and **$s0 does not change**, only the destination register does. `sw` is the mirror image: `sw $t0, 0($s0)` copies $t0 into memory."
+   ],
+   "example": [
+    "**C:** `int sq(int x){return x*x;}  int sumSq(int a,int b){return sq(a)+sq(b);}`",
+    "**Plan.** sumSq calls sq twice, so it must (1) save **$ra** (the first jal overwrites it), (2) keep sq(a) alive across the second call → put it in **$s0**, so it must save the caller's $s0, (3) keep **b** alive across the first call, but $a1 is not preserved → save it on the stack itself.",
+    {
+     "code": {
+      "text": "sq:\n    mult $a0, $a0         # x * x\n    mflo $v0              # result in $v0\n    jr   $ra              # leaf: no stack frame needed\n\nsumSq:                    # a in $a0, b in $a1\n    addi $sp, $sp, -12    # 3 words of stack\n    sw   $ra, 8($sp)      # jal will overwrite $ra\n    sw   $s0, 4($sp)      # I use $s0, so I save it\n    sw   $a1, 0($sp)      # $a1 is not preserved: save b\n    jal  sq               # sq(a), a already in $a0\n    move $s0, $v0         # keep sq(a) in a saved register\n    lw   $a0, 0($sp)      # reload b as the argument\n    jal  sq               # sq(b)\n    add  $v0, $s0, $v0    # sq(a) + sq(b)\n    lw   $s0, 4($sp)      # restore the caller's $s0\n    lw   $ra, 8($sp)      # restore return address\n    addi $sp, $sp, 12     # free the frame\n    jr   $ra"
+     }
+    },
+    "If sumSq had kept sq(a) in **$t0**, the second `jal sq` would be allowed to destroy it. If b had been in **$s1**, sumSq would still have to save and restore $s1, but it would not need to save b separately, because sq must give $s1 back unchanged."
+   ],
+   "exercises": [
+    {
+     "q": "Why does MIPS have 32 registers and not 64? Use the R-type format in your answer.",
+     "hint": [
+      "Count the bits in the register fields, then in the whole instruction."
+     ],
+     "a": [
+      "Each register field (rs, rt, rd) is **5 bits**, so 2⁵ = **32** registers.",
+      "With 64 registers each field would need **6 bits**. Three fields would grow by 3 bits, so op (6) + 3×6 + shamt (5) + funct (6) = 35 bits: it no longer fits in a 32-bit instruction without shrinking another field. A bigger register file is also slower."
+     ]
+    },
+    {
+     "q": "Which register do you use for: (a) the 3rd argument of a procedure, (b) the result of a procedure, (c) a loop counter that must survive a `jal`, (d) a value used only by the next instruction, (e) the address to return to?",
+     "a": [
+      "(a) **$a2**   (b) **$v0**   (c) **$s0–$s7** (callee-saved, survives the call)   (d) **$t0–$t9**   (e) **$ra**."
+     ]
+    },
+    {
+     "q": "Is this safe? Explain.\n  li  $t0, 5\n  jal foo\n  add $t1, $t0, $t0     # expects $t0 = 5",
+     "hint": [
+      "Who is allowed to change $t registers during foo?"
+     ],
+     "a": [
+      "**Not safe.** $t registers are **caller-saved**: foo may overwrite $t0. The caller must either save $t0 on the stack before `jal foo` and reload it after, or keep the 5 in **$s0** (then foo must preserve it)."
+     ]
+    },
+    {
+     "q": "A procedure uses $s0 and $s1 and calls another procedure. How many bytes of stack does it need, and which three registers does it save?",
+     "a": [
+      "It saves **$ra, $s0, $s1** = 3 words = **12 bytes**: `addi $sp, $sp, -12`, three `sw`, and the mirror `lw` + `addi $sp, $sp, 12` before `jr $ra`."
+     ]
+    },
+    {
+     "q": "$s0 = 2000 and the memory word at address 2008 contains 42. (a) Which line loads 42 into $t3? (b) Which line loads A[3] if $s0 holds the base of int A[]? (c) What happens with `lw $t0, 6($s0)`?",
+     "a": [
+      "(a) `lw $t3, 8($s0)`: address 2000 + 8 = 2008.",
+      "(b) `lw $t0, 12($s0)`: offset = 4 × 3.",
+      "(c) address 2006 is **not a multiple of 4** → **address error** (misaligned word)."
+     ]
+    },
+    {
+     "q": "Write int triple(int x){ return 3*x; } in MIPS (x in $a0).",
+     "hint": [
+      "Leaf procedure: no stack frame needed.",
+      "3x = 2x + x."
+     ],
+     "a": [
+      {
+       "code": {
+        "text": "triple:\n    sll $t0, $a0, 1      # 2x\n    add $v0, $t0, $a0    # 2x + x\n    jr  $ra"
+       }
+      },
+      "It calls nobody and uses only $a0, $t0, $v0, so it needs no stack."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Why does MIPS have 32 registers?",
+     "Register fields are **5 bits** (2⁵ = 32) in a 32-bit instruction."
+    ],
+    [
+     "Which registers carry the first four arguments?",
+     "**$a0–$a3** (registers 4–7); more go on the stack."
+    ],
+    [
+     "Which registers carry the result?",
+     "**$v0–$v1** (registers 2–3)."
+    ],
+    [
+     "$t registers: who must save them across a call?",
+     "The **caller** (they are caller-saved; the callee may overwrite them)."
+    ],
+    [
+     "$s registers: who must save them across a call?",
+     "The **callee** (it must return them unchanged: save on entry, restore on exit)."
+    ],
+    [
+     "What does jal do to $ra?",
+     "Writes **PC + 4** into $ra, so the callee can return with `jr $ra`."
+    ],
+    [
+     "Why must a procedure that calls another save $ra?",
+     "The inner `jal` **overwrites $ra**, losing its own return address."
+    ],
+    [
+     "Which register numbers are $t0–$t7, $s0–$s7, $a0–$a3?",
+     "**8–15, 16–23, 4–7**."
+    ],
+    [
+     "lw $t0, 4($s0): what is the address?",
+     "**$s0 + 4** (offset in bytes). $s0 is unchanged."
+    ],
+    [
+     "Why is the offset between consecutive words 4?",
+     "A word is **4 bytes** and memory is addressed **by byte**."
+    ],
+    [
+     "What happens with lw at an address that is not a multiple of 4?",
+     "A **misaligned access**: address error."
+    ],
+    [
+     "A procedure that calls nobody and uses only $a, $v, $t: does it need a stack frame?",
+     "**No** (a leaf procedure just does `jr $ra`)."
+    ]
+   ],
+   "pairs": [
+    [
+     "$a0–$a3",
+     "arguments"
+    ],
+    [
+     "$v0–$v1",
+     "results"
+    ],
+    [
+     "$t0–$t9",
+     "caller-saved temporaries"
+    ],
+    [
+     "$s0–$s7",
+     "callee-saved, survive calls"
+    ],
+    [
+     "$ra",
+     "return address (written by jal)"
+    ],
+    [
+     "$sp",
+     "top of the stack"
+    ],
+    [
+     "$zero",
+     "always 0"
+    ]
+   ],
+   "mistakes": [
+    "Keeping a value in a **$t** register across a `jal` and expecting it to survive.",
+    "Forgetting to save **$ra** in a procedure that itself calls another one (infinite loop or wrong return).",
+    "Using an **$s** register without saving and restoring it: the caller's value is destroyed.",
+    "Thinking `$t0` means 'register 0': the number is only an index; $t0 is register **8**.",
+    "Using offset 1 for the next word: it is **4**, and `lw` needs an **aligned** address."
+   ],
+   "visual": [
+    {
+     "blocks": {
+      "w": 620,
+      "h": 150,
+      "cap": "A call: arguments in $a, result in $v, return address in $ra, saved registers on the stack.",
+      "nodes": [
+       {
+        "id": "caller",
+        "label": "Caller",
+        "x": 10,
+        "y": 40,
+        "w": 90,
+        "h": 50,
+        "hi": 1
+       },
+       {
+        "id": "callee",
+        "label": "Callee",
+        "x": 260,
+        "y": 40,
+        "w": 90,
+        "h": 50
+       },
+       {
+        "id": "stack",
+        "label": "Stack ($sp)",
+        "x": 490,
+        "y": 40,
+        "w": 110,
+        "h": 50
+       }
+      ],
+      "wires": [
+       [
+        "caller",
+        "callee",
+        "$a0–$a3, jal ($ra)"
+       ],
+       [
+        "callee",
+        "stack",
+        "save $ra, $s"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Group",
+       "Across a call",
+       "Who saves"
+      ],
+      "rows": [
+       [
+        "$t0–$t9",
+        "may change",
+        "caller"
+       ],
+       [
+        "$s0–$s7",
+        "unchanged",
+        "callee"
+       ],
+       [
+        "$a0–$a3, $v0–$v1",
+        "not preserved",
+        "nobody (they carry data)"
+       ],
+       [
+        "$ra",
+        "overwritten by jal",
+        "callee, if it calls another"
+       ]
+      ]
+     }
+    }
+   ],
+   "real": "Real compilers follow exactly this convention (MIPS o32). It is why a library compiled years ago can still be called by your code: both sides agree on which registers are scratch and which are kept."
+  }
+ ],
+ "prereq": {
+  "V7": [
+   "V2",
+   "V4",
+   "V5",
+   "V6"
+  ],
+  "U4b": [
+   "U1",
+   "U4"
+  ]
+ }
 }
