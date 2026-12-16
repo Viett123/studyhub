@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { readSaved, sigOf, writeSaved } from '../lib/saved';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Exercise as Ex } from '../lib/types';
 import { plain, tkey, bodyHTML } from '../lib/learn';
@@ -17,12 +18,19 @@ function Step({ a }: { a: any }) { return typeof a === 'string' ? <F s={a} /> : 
 export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; course: string; topic: string; level?: number }) {
   const s = useAppState();
   const prev = s.topics[tkey(course, topic)]?.ex?.[String(i)];
-  const [attempt, setAttempt] = useState('');
-  const [hints, setHints] = useState(0);
-  const [mode, setMode] = useState<null | 'steps' | 'full'>(null);
-  const [k, setK] = useState(0);
-  const [stuck, setStuck] = useState<number | null>(null);
-  const [wrongAt, setWrongAt] = useState<number | null>(null);
+  // what you typed / revealed survives a refresh; it resets only if this question is edited
+  const sid = `ex:${course}:${topic}:${i}`;
+  const sig = useMemo(() => sigOf([ex.q, ex.a]), [ex]);
+  const saved = useMemo(() => readSaved<any>(sid, sig) || {}, [sid, sig]);
+  const [attempt, setAttempt] = useState<string>(saved.attempt || '');
+  const [hints, setHints] = useState<number>(saved.hints || 0);
+  const [mode, setMode] = useState<null | 'steps' | 'full'>(saved.mode || null);
+  const [k, setK] = useState<number>(saved.k || 0);
+  const [stuck, setStuck] = useState<number | null>(saved.stuck ?? null);
+  const [wrongAt, setWrongAt] = useState<number | null>(saved.wrongAt ?? null);
+  useEffect(() => {
+    writeSaved(sid, sig, attempt || hints || mode ? { attempt, hints, mode, k, stuck, wrongAt } : null);
+  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt]);
   const hl = ex.hint ? (Array.isArray(ex.hint) ? ex.hint : [ex.hint]) : [];
   const ans = Array.isArray(ex.a) ? ex.a : [ex.a];
   const done = mode === 'steps' && k >= ans.length;

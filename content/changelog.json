@@ -44,5 +44,17 @@
    "327 exercises and 16 mock questions now have a detailed key: idea, steps, check, common trap",
    "Check yourself, flashcards, matching and multiple choice now show the key after you answer"
   ]
+ },
+ {
+  "n": 5,
+  "date": "2026-12-16",
+  "title": "Your answers now stay after a refresh",
+  "parts": [
+   "All courses"
+  ],
+  "items": [
+   "Typed work, hints, revealed solutions, Check yourself answers and an open mock exam are kept",
+   "A saved answer resets only when that question is updated"
+  ]
  }
 ]

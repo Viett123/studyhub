@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { clearSaved, readSaved, sigOf, writeSaved } from '../lib/saved';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course, Mcq, Mock } from '../lib/types';
 import { cardsFor, dueCards, newCards, pairsFor, plain, shuffle, tkey, type Card } from '../lib/learn';
@@ -141,7 +142,10 @@ function ExercisePractice({ course }: { course: Course }) {
 
 // ---------- mocks ----------
 export function MocksPage({ course }: { course: Course }) {
-  const s = useAppState(); const [run, setRun] = useState<Mock | null>(null);
+  const s = useAppState();
+  const openKey = `mock-open:${course.id}`;
+  const [run, setRunRaw] = useState<Mock | null>(() => { const id = readSaved<string>(openKey, '1'); return course.mocks.find(m => m.id === id) || null; });
+  const setRun = (m: Mock | null) => { writeSaved(openKey, '1', m ? m.id : null); if (!m) clearSaved(`mock:${course.id}:`); setRunRaw(m); };
   if (run) return <Frame course={course} tab="mocks"><MockRun course={course} mock={run} onExit={() => setRun(null)} /></Frame>;
   return (
     <Frame course={course} tab="mocks">
@@ -155,7 +159,10 @@ export function MocksPage({ course }: { course: Course }) {
   );
 }
 function MockRun({ course, mock, onExit }: { course: Course; mock: Mock; onExit: () => void }) {
-  const [t0] = useState(Date.now()); const [now, setNow] = useState(Date.now()); const [submitted, setSub] = useState(false); const [pts, setPts] = useState<Record<number, number>>({});
+  const sid = `mock:${course.id}:${mock.id}`; const sig = useMemo(() => sigOf(mock.questions.map(q => [q.q, q.a, q.points])), [mock]);
+  const saved = useMemo(() => readSaved<any>(sid, sig) || {}, [sid, sig]);
+  const [t0] = useState<number>(saved.t0 || Date.now()); const [now, setNow] = useState(Date.now()); const [submitted, setSub] = useState<boolean>(!!saved.submitted); const [pts, setPts] = useState<Record<number, number>>(saved.pts || {});
+  useEffect(() => { writeSaved(sid, sig, { t0, submitted, pts }); }, [sid, sig, t0, submitted, pts]);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
   const left = Math.max(0, mock.minutes * 60 - Math.floor((now - t0) / 1000)); const max = mock.questions.reduce((a, q) => a + (q.points || 1), 0);
   useEffect(() => { if (left === 0 && !submitted) setSub(true); }, [left, submitted]);

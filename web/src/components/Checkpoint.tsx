@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { readSaved, sigOf, writeSaved } from '../lib/saved';
 import { motion } from 'motion/react';
 import type { Card } from '../lib/learn';
 import { plain, schedule, shuffle } from '../lib/learn';
@@ -28,13 +29,28 @@ function build(cards: Card[], n = 5): Q[] {
 }
 
 /** Retrieval checkpoint inside the lesson: auto-marked, feeds the flashcard schedule. */
-export function Checkpoint({ cards }: { course: string; topic: string; cards: Card[] }) {
+export function Checkpoint({ course, topic, cards }: { course: string; topic: string; cards: Card[] }) {
+  // the questions, their option order and your answers survive a refresh; any edit to this lesson's cards starts fresh
+  const sid = `cq:${course}:${topic}`;
+  const sig = useMemo(() => sigOf(cards.map(c => c.id + c.back)), [cards]);
+  const saved = useMemo(() => readSaved<any>(sid, sig), [sid, sig]);
   const [seed, setSeed] = useState(0);
-  const qs = useMemo(() => build(cards), [cards, seed]);
-  const [res, setRes] = useState<Record<number, { ok: boolean; pick?: string }>>({});
-  const [typed, setTyped] = useState<Record<number, string>>({});
+  const qs = useMemo<Q[]>(() => {
+    if (seed === 0 && saved?.qs) {
+      const by = new Map(cards.map(c => [c.id, c]));
+      const back = (saved.qs as any[]).map(x => by.get(x.id) ? { ...x, card: by.get(x.id)! } : null);
+      if (back.every(Boolean)) return back.map(({ id, ...q }: any) => q) as Q[];
+    }
+    return build(cards);
+  }, [cards, seed]);
+  const first = seed === 0 && saved?.qs ? saved : null;
+  const [res, setRes] = useState<Record<number, { ok: boolean; pick?: string }>>(first?.res || {});
+  const [typed, setTyped] = useState<Record<number, string>>(first?.typed || {});
   const answered = Object.keys(res).length, right = Object.values(res).filter(r => r.ok).length;
-  const [tried, setTried] = useState<Record<number, 1>>({});
+  const [tried, setTried] = useState<Record<number, 1>>(first?.tried || {});
+  useEffect(() => {
+    writeSaved(sid, sig, { qs: qs.map(q => ({ id: q.card.id, type: q.type, answer: q.answer, ...(q.type === 'mcq' ? { options: q.options } : {}) })), res, typed, tried });
+  }, [sid, sig, qs, res, typed, tried]);
   const retry = (i: number) => { setRes(r => { const n = { ...r }; delete n[i]; return n; }); setTyped(t => ({ ...t, [i]: '' })); };
   const retryWrong = () => Object.entries(res).forEach(([i, r]) => { if (!r.ok) retry(+i); });
   function mark(i: number, ok: boolean, pick?: string) {
