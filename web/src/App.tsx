@@ -110,7 +110,7 @@ function ModuleTree({ course, tid }: { course: Course; tid?: string }) {
     <li key={p} className={open === p ? 'open' : ''}>
       <button className="mt-h" onClick={() => setOpen(open === p ? undefined : p)} aria-expanded={open === p}><span className="mod-n">{String.fromCharCode(65 + i)}</span>{p}</button>
       {open === p && <ul>{course.topics.filter(t => t.part === p).map(t => <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={t.id === tid ? 'on' : ''}>
-        <span className="tid">{t.id}</span><span className="tt">{plain(t.title)}</span><MasteryDots m={mastery(s, course.id, t, cardsFor(course.id, t))} /></a></li>)}</ul>}
+        <span className="tid">{t.id}</span><span className="tt">{plain(t.title)}</span>{t.tutorial ? <span /> : <MasteryDots m={mastery(s, course.id, t, cardsFor(course.id, t))} />}</a></li>)}</ul>}
     </li>))}</ul>;
 }
 

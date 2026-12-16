@@ -30,7 +30,7 @@ export function CourseHome({ course }: { course: Course }) {
   const s = useAppState();
   const due = useMemo(() => dueCards(s, course).length, [s, course]);
   const ms = useMemo(() => Object.fromEntries(course.topics.map(t => [t.id, mastery(s, course.id, t, cardsFor(course.id, t))])), [s, course]);
-  const nextT = course.topics.find(t => ms[t.id] < 3 && (course.prereq[t.id] || []).every(p => (ms[p] ?? 3) >= 2)) || course.topics.find(t => ms[t.id] < 4);
+  const nextT = course.topics.find(t => !t.tutorial && ms[t.id] < 3 && (course.prereq[t.id] || []).every(p => (ms[p] ?? 3) >= 2)) || course.topics.find(t => ms[t.id] < 4);
   const last = s.last?.course === course.id ? course.topics.find(t => t.id === s.last!.topic) : undefined;
   return (
     <div className="page">
@@ -52,7 +52,7 @@ export function CourseHome({ course }: { course: Course }) {
               const st = s.topics[tkey(course.id, t.id)]; const n = t.exercises?.length || 0; const ex = st?.ex ? Object.keys(st.ex).length : 0;
               return <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={'trow m' + ms[t.id]}>
                 <span className="tid">{t.id}</span><F s={t.title} className="tt" />
-                <span className="tmeta">{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></span>
+                <span className="tmeta">{t.tutorial ? <span className="exc">Read first</span> : <>{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></>}</span>
               </a></li>;
             })}</ol>
           </motion.section>);

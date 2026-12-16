@@ -31,6 +31,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
     goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
     examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, summary: true, cards: cards.length > 0, match: pairs.length >= 3,
   };
+  if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'summary', 'cards', 'match']) has[k] = false;
   const stages = STAGES.filter(x => has[x.k]);
   const [active, setActive] = useState('goals');
   const main = useRef<HTMLDivElement>(null);
@@ -63,7 +64,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
       <nav className="rail" aria-label="Lesson parts">
         <ol>{stages.map((x, j) => <li key={x.k} className={(active === x.k ? 'on ' : '') + (ts?.seen?.[x.k] ? 'seen' : '')}>
           <a href={'#st-' + x.k} onClick={e => { e.preventDefault(); document.getElementById('st-' + x.k)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}><i>{j + 1}</i>{x.n}</a></li>)}</ol>
-        <div className="rail-m"><MasteryDots m={m} /><small>{MASTERY_NAMES[m]}</small></div>
+        {!topic.tutorial && <div className="rail-m"><MasteryDots m={m} /><small>{MASTERY_NAMES[m]}</small></div>}
       </nav>
       <div className="lesson-main" ref={main}>
         <motion.header className="lesson-head" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>

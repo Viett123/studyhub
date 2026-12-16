@@ -21,6 +21,7 @@ function sentences(s: string) { return s.split(/(?<=[.!?])\s+(?=[A-Z(*“"])/).m
 const short = (s: string, n: number) => plain(s).length <= n;
 
 export function cardsFor(course: string, t: Topic): Card[] {
+  if (t.tutorial) return [];
   const out: Card[] = []; const seen = new Set<string>();
   const add = (front: string, back: string, kind: Card['kind'], hint?: string) => {
     const f = front.trim(), b = back.trim(); if (!f || !b || seen.has(f)) return; seen.add(f);
@@ -54,6 +55,7 @@ export function cardsFor(course: string, t: Topic): Card[] {
 }
 
 export function pairsFor(t: Topic): [string, string][] {
+  if (t.tutorial) return [];
   const out: [string, string][] = [...(t.pairs || [])]; const L = new Set(out.map(p => plain(p[0]))), R = new Set(out.map(p => plain(p[1])));
   if (out.length >= 5) return out;
   for (const it of (t.explain || []).concat(t.example || [])) {
@@ -131,8 +133,9 @@ export function mastery(s: AppState, course: string, t: Topic, cards?: Card[]): 
 
 export function courseStats(s: AppState, c: Course) {
   let sum = 0, started = 0;
-  for (const t of c.topics) { const m = mastery(s, c.id, t, cardsFor(c.id, t)); sum += m; if (m > 0) started++; }
-  return { avg: c.topics.length ? sum / c.topics.length : 0, started, total: c.topics.length, pct: c.topics.length ? sum / (c.topics.length * 5) : 0 };
+  const ts = c.topics.filter(t => !t.tutorial);
+  for (const t of ts) { const m = mastery(s, c.id, t, cardsFor(c.id, t)); sum += m; if (m > 0) started++; }
+  return { avg: ts.length ? sum / ts.length : 0, started, total: ts.length, pct: ts.length ? sum / (ts.length * 5) : 0 };
 }
 export function dueCards(s: AppState, c: Course) {
   const out: Card[] = [];

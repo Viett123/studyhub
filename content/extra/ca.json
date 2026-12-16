@@ -971,6 +971,10 @@
 "Saying forwarding removes all stalls: load-use still needs one.",
 "Using the average stage time instead of the slowest stage for the clock."
 ]
+},
+"U0": {
+"tutorial": true,
+"exercises": []
 }
 },
 "newTopics": [
