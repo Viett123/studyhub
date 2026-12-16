@@ -1,0 +1,144 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import type { Course } from './lib/types';
+import { courseIndex, loadCourse, loadState, useAppState, isLoaded } from './lib/store';
+import { useRoute, href, go } from './lib/router';
+import { cardsFor, daysUntil, mastery, plain, courseStats, dueCards } from './lib/learn';
+import { Today, ProgressPage } from './pages/Today';
+import { CourseHome } from './pages/CourseHome';
+import { Lesson } from './pages/Lesson';
+import { CardsPage, MatchPage, PracticePage, MocksPage, LabPage, RunPage } from './pages/Study';
+import { TimerClock } from './components/Timer';
+import { CalendarPage } from './pages/Calendar';
+import { PALETTES, DARK } from './lib/palettes';
+import { MasteryDots, Ring, Kbd } from './components/ui';
+
+function setTheme(k: string) {
+  const D = document.documentElement; if (k === 'auto') D.removeAttribute('data-reading'); else D.setAttribute('data-reading', k);
+  D.setAttribute('data-mode', (k === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : DARK.has(k)) ? 'dark' : 'light');
+  try { localStorage.setItem('guide-theme', JSON.stringify(k)); } catch { }
+}
+
+export default function App() {
+  const route = useRoute();
+  const s = useAppState();
+  const [courses, setCourses] = useState<Course[] | null>(null);
+  const [search, setSearch] = useState(false);
+  const [side, setSide] = useState(false);
+  useEffect(() => { loadState(); courseIndex().then((ix: { id: string }[]) => Promise.all(ix.map(c => loadCourse(c.id)))).then(setCourses); }, []);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(x => !x); }
+      else if (e.key === 'Escape') { setSearch(false); }
+    };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  }, []);
+  useEffect(() => { setSide(false); }, [route.join('/')]);
+
+  const [r0, cid, r2, tid] = route;
+  const course = courses?.find(c => c.id === cid);
+  const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
+
+  let page: React.ReactNode = <div className="loading"><span /><span /><span /></div>;
+  if (courses && isLoaded()) {
+    if (!r0) page = <Today courses={courses} />;
+    else if (r0 === 'progress') page = <ProgressPage courses={courses} />;
+    else if (r0 === 'calendar') page = <CalendarPage courses={courses} />;
+    else if (r0 === 'c' && course) {
+      if (!r2) page = <CourseHome course={course} />;
+      else if (r2 === 't' && topic) page = <Lesson course={course} topic={topic} />;
+      else if (r2 === 'cards') page = <CardsPage course={course} />;
+      else if (r2 === 'match') page = <MatchPage course={course} />;
+      else if (r2 === 'practice') page = <PracticePage course={course} />;
+      else if (r2 === 'mocks') page = <MocksPage course={course} />;
+      else if (r2 === 'lab') page = <LabPage course={course} />;
+      else if (r2 === 'run') page = <RunPage course={course} />;
+      else page = <div className="page"><h1>Not found</h1></div>;
+    } else page = <div className="page"><h1>Not found</h1><a href="#/">Back to today</a></div>;
+  }
+
+  return (
+    <div className={'app' + (side ? ' side-open' : '')}>
+      <aside className="side" aria-label="Courses">
+        <a className="brand" href="#/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden><rect width="32" height="32" rx="8" className="b-bg" /><path d="M9 11h14M9 16h10M9 21h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="b-ln" /></svg><span>Study Hub</span></a>
+        <nav className="snav">
+          <a href="#/" className={!r0 ? 'on' : ''}><span className="ic">◎</span>Today</a>
+          <a href="#/calendar" className={r0 === 'calendar' ? 'on' : ''}><span className="ic">▤</span>Calendar</a>
+          <a href="#/progress" className={r0 === 'progress' ? 'on' : ''}><span className="ic">▦</span>Progress</a>
+        </nav>
+        <div className="side-h">Courses</div>
+        <ul className="clist">
+          {(courses || []).slice().sort((a, b) => a.exam.localeCompare(b.exam)).map(c => {
+            const on = c.id === cid; const d = daysUntil(c.exam); const st = courseStats(s, c); const due = dueCards(s, c).length;
+            return <li key={c.id} className={on ? 'on' : ''}>
+              <a href={href('/c/' + c.id)} className={'cl hue-' + c.hue}><span className="mono">{c.mono}</span><span className="cn">{c.short}</span>
+                {due > 0 && <span className="due" title={`${due} flashcards due`}>{due}</span>}
+                <span className={'cd' + (d >= 0 && d <= 3 ? ' soon' : '')}>{d > 0 ? d + 'd' : d === 0 ? 'today' : '✓'}</span></a>
+              {on && <ModuleTree course={c} tid={topic?.id} />}
+              {!on && <span className="cbar"><i style={{ width: st.pct * 100 + '%' }} /></span>}
+            </li>;
+          })}
+        </ul>
+        <ThemePicker />
+      </aside>
+      <div className="main">
+        <header className="topbar">
+          <button className="icon menu" onClick={() => setSide(x => !x)} aria-label="Menu">☰</button>
+          <button className="searchbtn" onClick={() => setSearch(true)}><span>Search lessons</span><Kbd>Ctrl K</Kbd></button>
+          <TimerClock course={course?.id} />
+        </header>
+        <motion.main key={route.slice(0, 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
+      </div>
+      {search && courses && <Search courses={courses} onClose={() => setSearch(false)} />}
+    </div>
+  );
+}
+
+function ModuleTree({ course, tid }: { course: Course; tid?: string }) {
+  const s = useAppState();
+  const cur = course.topics.find(t => t.id === tid)?.part;
+  const [open, setOpen] = useState<string | undefined>(cur);
+  useEffect(() => { if (cur) setOpen(cur); }, [cur]);
+  const ref = useRef<HTMLUListElement>(null);
+  useEffect(() => { ref.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest' }); }, [tid]);
+  return <ul className="mtree" ref={ref}>{course.parts.filter(p => course.topics.some(t => t.part === p)).map((p, i) => (
+    <li key={p} className={open === p ? 'open' : ''}>
+      <button className="mt-h" onClick={() => setOpen(open === p ? undefined : p)} aria-expanded={open === p}><span className="mod-n">{String.fromCharCode(65 + i)}</span>{p}</button>
+      {open === p && <ul>{course.topics.filter(t => t.part === p).map(t => <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={t.id === tid ? 'on' : ''}>
+        <span className="tid">{t.id}</span><span className="tt">{plain(t.title)}</span><MasteryDots m={mastery(s, course.id, t, cardsFor(course.id, t))} /></a></li>)}</ul>}
+    </li>))}</ul>;
+}
+
+function ThemePicker() {
+  const [cur, setCur] = useState(() => { try { return JSON.parse(localStorage.getItem('guide-theme') || '"auto"') || 'auto'; } catch { return 'auto'; } });
+  const [open, setOpen] = useState(false); const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { const f = (e: MouseEvent) => { if (open && ref.current && !ref.current.contains(e.target as Node)) setOpen(false); }; addEventListener('mousedown', f); return () => removeEventListener('mousedown', f); }, [open]);
+  const p = PALETTES.find(x => x.k === cur);
+  const pick = (k: string) => { setTheme(k); setCur(k); };
+  const Sw = ({ sw }: { sw: string[] }) => <span className="pal-sw" aria-hidden><i style={{ background: sw[0] }} /><i style={{ background: sw[1] }} /><i style={{ background: sw[2] }} /></span>;
+  return <div className="palbox" ref={ref}>
+    <button className="pal-btn" onClick={() => setOpen(o => !o)} aria-expanded={open}>{p ? <Sw sw={p.sw} /> : <span className="pal-auto" />}<span>{p ? p.n : 'Auto (system)'}</span><span className="muted">▴</span></button>
+    <AnimatePresence>{open && <motion.div className="pal-pop" role="radiogroup" aria-label="Colour palette" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: .15 }}>
+      <button role="radio" aria-checked={cur === 'auto'} className={'pal-opt' + (cur === 'auto' ? ' on' : '')} onClick={() => pick('auto')}><span className="pal-auto" />Auto (follows system)</button>
+      {(['light', 'dark'] as const).map(m => <div key={m}><div className="pal-h">{m === 'light' ? 'Light' : 'Dark'}</div>
+        {PALETTES.filter(x => x.mode === m).map(x => <button key={x.k} role="radio" aria-checked={cur === x.k} className={'pal-opt' + (cur === x.k ? ' on' : '')} onClick={() => pick(x.k)}><Sw sw={x.sw} />{x.n}</button>)}</div>)}
+      <p className="pal-note">Every palette: neutral canvas, one-step surfaces, a single accent; text contrast ≥ 4.5:1.</p>
+    </motion.div>}</AnimatePresence>
+  </div>;
+}
+
+function Search({ courses, onClose }: { courses: Course[]; onClose: () => void }) {
+  const [q, setQ] = useState(''); const [i, setI] = useState(0);
+  const all = useMemo(() => courses.flatMap(c => c.topics.map(t => ({ c, t, hay: (t.id + ' ' + plain(t.title) + ' ' + plain(t.nutshell || '') + ' ' + t.part).toLowerCase() }))), [courses]);
+  const res = useMemo(() => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) return []; return all.filter(x => w.every(k => x.hay.includes(k))).slice(0, 12); }, [q, all]);
+  useEffect(() => setI(0), [q]);
+  const open = (x: typeof all[0]) => { go(`/c/${x.c.id}/t/${x.t.id}`); onClose(); };
+  return <div className="search-wrap" onClick={onClose}>
+    <motion.div className="search" onClick={e => e.stopPropagation()} initial={{ opacity: 0, y: -10, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
+      <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search every lesson: pipelining, Cramer, GDPR Art. 9, malloc…"
+        onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); setI(x => Math.min(res.length - 1, x + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setI(x => Math.max(0, x - 1)); } if (e.key === 'Enter' && res[i]) open(res[i]); }} />
+      <ul>{res.map((x, j) => <li key={x.c.id + x.t.id}><button className={j === i ? 'on' : ''} onMouseEnter={() => setI(j)} onClick={() => open(x)}><span className={'mono hue-' + x.c.hue}>{x.c.mono}</span><b>{x.t.id}</b><span>{plain(x.t.title)}</span><small>{x.t.part}</small></button></li>)}
+        {q && !res.length && <li className="none">No lesson matches “{q}”.</li>}</ul>
+    </motion.div>
+  </div>;
+}

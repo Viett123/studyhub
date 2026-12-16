@@ -1,0 +1,74 @@
+[
+ {
+  "id": "ca",
+  "name": "Computer Architecture",
+  "short": "Comp. Arch.",
+  "mono": "CA",
+  "hue": "indigo",
+  "exam": "2026-12-23",
+  "time": "9:30",
+  "len": 120,
+  "topics": 62,
+  "mcq": 0
+ },
+ {
+  "id": "algebra",
+  "name": "Algebra",
+  "short": "Algebra",
+  "mono": "Σ",
+  "hue": "violet",
+  "exam": "2026-12-28",
+  "time": "9:30",
+  "len": 90,
+  "topics": 49,
+  "mcq": 0
+ },
+ {
+  "id": "ics",
+  "name": "Introduction to CS",
+  "short": "Intro CS",
+  "mono": "CS",
+  "hue": "amber",
+  "exam": "2026-12-30",
+  "time": "9:30",
+  "len": 90,
+  "topics": 26,
+  "mcq": 208
+ },
+ {
+  "id": "calc",
+  "name": "Calculus",
+  "short": "Calculus",
+  "mono": "∫",
+  "hue": "teal",
+  "exam": "2027-01-04",
+  "time": "9:30",
+  "len": 90,
+  "topics": 36,
+  "mcq": 0
+ },
+ {
+  "id": "law",
+  "name": "Law and Data Protection",
+  "short": "Law",
+  "mono": "§",
+  "hue": "rose",
+  "exam": "2027-01-05",
+  "time": "13:30",
+  "len": 90,
+  "topics": 23,
+  "mcq": 124
+ },
+ {
+  "id": "prog",
+  "name": "Programming 1 (C)",
+  "short": "Programming",
+  "mono": "C",
+  "hue": "sky",
+  "exam": "2027-01-07",
+  "time": "13:30",
+  "len": 90,
+  "topics": 19,
+  "mcq": 94
+ }
+]

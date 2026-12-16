@@ -1,0 +1,63 @@
+import { useMemo } from 'react';
+import { motion } from 'motion/react';
+import type { Course } from '../lib/types';
+import { cardsFor, courseStats, daysUntil, dueCards, mastery, plain, tkey, MASTERY_NAMES } from '../lib/learn';
+import { useAppState, isStatic } from '../lib/store';
+import { href } from '../lib/router';
+import { F, MasteryDots, Ring } from '../components/ui';
+
+export function CourseTabs({ course, on }: { course: Course; on: string }) {
+  const tabs: [string, string][] = [['', 'Lessons'], ['cards', 'Flashcards'], ['match', 'Nối từ'], ['practice', 'Practice'], ['mocks', 'Mock exams'], ['lab', 'Workbench']];
+  if (course.id === 'prog' && !isStatic()) tabs.splice(5, 0, ['run', 'C runner']);
+  return <nav className="ctabs" aria-label="Course sections">{tabs.map(([k, n]) => <a key={k} href={href(`/c/${course.id}${k ? '/' + k : ''}`)} className={on === k ? 'on' : ''} aria-current={on === k ? 'page' : undefined}>{n}{on === k && <motion.span layoutId="ctab-u" className="u" />}</a>)}</nav>;
+}
+
+export function CourseHeader({ course }: { course: Course }) {
+  const s = useAppState(); const st = courseStats(s, course); const d = daysUntil(course.exam);
+  return (
+    <header className={'course-head hue-' + course.hue}>
+      <div className="ch-l">
+        <span className="mono">{course.mono}</span>
+        <div><h1>{course.name}</h1>
+          <p>{d > 0 ? `Exam in ${d} day${d > 1 ? 's' : ''}` : d === 0 ? 'Exam today' : 'Exam done'} · {new Date(course.exam).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, {course.time} · {course.len} min</p></div>
+      </div>
+      <div className="ch-r"><Ring value={st.pct} size={56} stroke={5} label={<b>{Math.round(st.pct * 100)}%</b>} /><small>{st.started}/{st.total} lessons started</small></div>
+    </header>
+  );
+}
+
+export function CourseHome({ course }: { course: Course }) {
+  const s = useAppState();
+  const due = useMemo(() => dueCards(s, course).length, [s, course]);
+  const ms = useMemo(() => Object.fromEntries(course.topics.map(t => [t.id, mastery(s, course.id, t, cardsFor(course.id, t))])), [s, course]);
+  const nextT = course.topics.find(t => ms[t.id] < 3 && (course.prereq[t.id] || []).every(p => (ms[p] ?? 3) >= 2)) || course.topics.find(t => ms[t.id] < 4);
+  const last = s.last?.course === course.id ? course.topics.find(t => t.id === s.last!.topic) : undefined;
+  return (
+    <div className="page">
+      <CourseHeader course={course} />
+      <CourseTabs course={course} on="" />
+      <div className="cta-row">
+        {last && <a className="cta" href={href(`/c/${course.id}/t/${last.id}`)}><small>Continue</small><b>{last.id} · {plain(last.title)}</b></a>}
+        {nextT && nextT !== last && <a className="cta" href={href(`/c/${course.id}/t/${nextT.id}`)}><small>Next by the roadmap</small><b>{nextT.id} · {plain(nextT.title)}</b></a>}
+        <a className={'cta' + (due ? ' due' : '')} href={href(`/c/${course.id}/cards`)}><small>Flashcards due</small><b>{due} card{due === 1 ? '' : 's'}</b></a>
+      </div>
+      {course.intro && <F s={course.intro} as="p" className="intro" />}
+      {course.parts.map((p, pi) => {
+        const ts = course.topics.filter(t => t.part === p); if (!ts.length) return null;
+        const avg = ts.reduce((a, t) => a + ms[t.id], 0) / ts.length;
+        return (
+          <motion.section key={p} className="module" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(pi * .04, .3) }}>
+            <h2><span className="mod-n">{String.fromCharCode(65 + pi)}</span>{p}<span className="mod-m"><Ring value={avg / 5} size={22} stroke={3} /></span></h2>
+            <ol className="tlist">{ts.map(t => {
+              const st = s.topics[tkey(course.id, t.id)]; const n = t.exercises?.length || 0; const ex = st?.ex ? Object.keys(st.ex).length : 0;
+              return <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={'trow m' + ms[t.id]}>
+                <span className="tid">{t.id}</span><F s={t.title} className="tt" />
+                <span className="tmeta">{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></span>
+              </a></li>;
+            })}</ol>
+          </motion.section>);
+      })}
+      <p className="legend">Mastery: {MASTERY_NAMES.map((n, i) => <span key={i}><MasteryDots m={i} /> {i} {n}</span>)}</p>
+    </div>
+  );
+}

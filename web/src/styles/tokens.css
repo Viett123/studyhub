@@ -1,0 +1,100 @@
+
+:root{
+  --bg:#e9efe7; --sheet:#f7f9f5; --ink:#1c231f; --muted:#4a564e; --rule:#d3ddd1; --rule2:#e4ebe2;
+  --accent:#28508f; --wash:#e3ebf6; --on-accent:#f7f9f5;
+  --amber:#835000; --amber-wash:#f6ecd9;
+  --T:#1b6644; --T-wash:#dcefe3; --F:#9c3426; --F-wash:#f6e2dc;
+  --shade:rgba(40,80,143,.24); --shade2:rgba(131,80,0,.22);
+  --serif:"Newsreader","STIX Two Text","Noto Sans Math","Cambria Math",Georgia,serif;
+  --math:"STIX Two Text","Noto Sans Math","Cambria Math","Newsreader",serif;
+  --ui:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-reading="paper"]{
+  --bg:#efe9dd; --sheet:#fbf8f2; --ink:#231f1a; --muted:#57503f; --rule:#ddd4c3; --rule2:#ebe4d6;
+  --accent:#2a4f8a; --wash:#e6ebf3; --on-accent:#fbf8f2;
+  --amber:#7f4c00; --amber-wash:#f5ead6; --T:#1d6343; --T-wash:#dfeee2; --F:#9a3324; --F-wash:#f5e1da;
+  --shade:rgba(42,79,138,.22); --shade2:rgba(127,76,0,.2); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-reading]){
+    --bg:#151a17; --sheet:#1c221f; --ink:#dfe6e1; --muted:#a7b2aa; --rule:#323c36; --rule2:#28302b;
+    --accent:#9cb9ef; --wash:#243246; --on-accent:#151a17;
+    --amber:#e2b56c; --amber-wash:#352b1b; --T:#82d3a8; --T-wash:#1d3328; --F:#f19d90; --F-wash:#3b231f;
+    --shade:rgba(156,185,239,.25); --shade2:rgba(226,181,108,.22); color-scheme:dark;
+  }:root:not([data-reading]){--g0:#8fb1f5;--g1:#f0be62;--g2:#7fd6a9;--g3:#f39ac6;--g4:#b9aef7}
+  :root:not([data-reading]){
+    --bg:#0d0f24; --sheet:#161936; --ink:#e7e9ff; --muted:#a7acd6; --rule:#2a2e58; --rule2:#1f2247;
+    --accent:#a5b4fc; --accent2:#818cf8; --wash:#232861; --on-accent:#0d0f24;
+    --amber:#f5c681; --amber-wash:#33280f; --T:#6ee7b7; --T-wash:#10352b; --F:#fca5a5; --F-wash:#3b1a22;
+    --shade:rgba(165,180,252,.24); --shade2:rgba(245,198,129,.22);
+    --glass:rgba(22,25,54,.8); --lift:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28); --lift2:0 4px 10px rgba(0,0,0,.35),0 18px 40px rgba(79,70,229,.25);
+    --grad:linear-gradient(135deg,#818cf8 0%,#6366f1 55%,#4f46e5 100%); color-scheme:dark;
+  }
+  :root:not([data-reading]){
+    --bg:#0F172A; --sheet:#1E293B; --sheet2:#172235; --ink:#E2E8F0; --muted:#94A3B8; --rule:#2B3A52; --rule2:#1A2538;
+    --accent:#60A5FA; --accent2:#60A5FA; --accent-strong:#93C5FD; --wash:rgba(96,165,250,.12); --on-accent:#0F172A;
+    --sage:#7FB8A4; --sage-wash:rgba(127,184,164,.14);
+    --amber:#FBBF24; --amber-wash:rgba(251,191,36,.12); --T:#86CDB0; --T-wash:rgba(127,184,164,.14); --F:#F28B8B; --F-wash:rgba(242,139,139,.12);
+    --shade:rgba(96,165,250,.22); --shade2:rgba(251,191,36,.18);
+    --glass:rgba(15,23,42,.86);
+    --lift:inset 0 1px 0 rgba(255,255,255,.05); --lift2:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.28);
+    --edge:inset 0 1px 0 rgba(255,255,255,.05);
+    --grad:var(--accent); color-scheme:dark;
+  }
+}
+:root[data-reading="night"]{
+  --bg:#151a17; --sheet:#1c221f; --ink:#dfe6e1; --muted:#a7b2aa; --rule:#323c36; --rule2:#28302b;
+  --accent:#9cb9ef; --wash:#243246; --on-accent:#151a17;
+  --amber:#e2b56c; --amber-wash:#352b1b; --T:#82d3a8; --T-wash:#1d3328; --F:#f19d90; --F-wash:#3b231f;
+  --shade:rgba(156,185,239,.25); --shade2:rgba(226,181,108,.22); color-scheme:dark;
+}
+:root{--g0:#2f6fd0;--g1:#c27a00;--g2:#1f8a5a;--g3:#b23a7a;--g4:#6b5bd6}
+:root[data-reading="night"]{--g0:#8fb1f5;--g1:#f0be62;--g2:#7fd6a9;--g3:#f39ac6;--g4:#b9aef7}
+:root,:root[data-reading="light"]{
+  --bg:#f3f4fb; --sheet:#ffffff; --ink:#1a1c3a; --muted:#585d84; --rule:#e1e3f2; --rule2:#eceefa;
+  --accent:#4f46e5; --accent2:#6366f1; --wash:#eef0ff; --on-accent:#ffffff;
+  --amber:#9a5a00; --amber-wash:#fff4e0;
+  --T:#047a55; --T-wash:#e2f6ee; --F:#b42318; --F-wash:#fdebe9;
+  --shade:rgba(79,70,229,.2); --shade2:rgba(154,90,0,.2);
+  --glass:rgba(255,255,255,.78); --lift:0 1px 2px rgba(26,28,58,.05),0 6px 18px rgba(26,28,58,.06); --lift2:0 2px 6px rgba(26,28,58,.07),0 14px 34px rgba(79,70,229,.14);
+  --grad:linear-gradient(135deg,#6366f1 0%,#4f46e5 55%,#4338ca 100%);
+  --ui:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-reading="night"]{
+  --bg:#0d0f24; --sheet:#161936; --ink:#e7e9ff; --muted:#a7acd6; --rule:#2a2e58; --rule2:#1f2247;
+  --accent:#a5b4fc; --accent2:#818cf8; --wash:#232861; --on-accent:#0d0f24;
+  --amber:#f5c681; --amber-wash:#33280f; --T:#6ee7b7; --T-wash:#10352b; --F:#fca5a5; --F-wash:#3b1a22;
+  --shade:rgba(165,180,252,.24); --shade2:rgba(245,198,129,.22);
+  --glass:rgba(22,25,54,.8); --lift:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28); --lift2:0 4px 10px rgba(0,0,0,.35),0 18px 40px rgba(79,70,229,.25);
+  --grad:linear-gradient(135deg,#818cf8 0%,#6366f1 55%,#4f46e5 100%); color-scheme:dark;
+}
+
+:root,:root[data-reading="light"]{
+  --bg:#F8F9FA; --sheet:#FFFFFF; --sheet2:#F3F5F8; --ink:#1E293B; --muted:#5B6B82; --rule:#E3E7EE; --rule2:#EEF1F5;
+  --accent:#4A6FA5; --accent2:#4A6FA5; --accent-strong:#3B5C8C; --wash:#EDF2F9; --on-accent:#FFFFFF;
+  --sage:#52796F; --sage-wash:#E9F1EE;
+  --amber:#A15C07; --amber-wash:#FDF3E1; --T:#3F6B5F; --T-wash:#E9F1EE; --F:#C24141; --F-wash:#FCEDED;
+  --shade:rgba(74,111,165,.18); --shade2:rgba(161,92,7,.16);
+  --glass:rgba(248,249,250,.86);
+  --lift:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);
+  --lift2:0 2px 4px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.07);
+  --edge:none;
+  --grad:var(--accent);
+  --ui:"Inter","Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --serif:"Inter","Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-reading="night"]{
+  --bg:#0F172A; --sheet:#1E293B; --sheet2:#172235; --ink:#E2E8F0; --muted:#94A3B8; --rule:#2B3A52; --rule2:#1A2538;
+  --accent:#60A5FA; --accent2:#60A5FA; --accent-strong:#93C5FD; --wash:rgba(96,165,250,.12); --on-accent:#0F172A;
+  --sage:#7FB8A4; --sage-wash:rgba(127,184,164,.14);
+  --amber:#FBBF24; --amber-wash:rgba(251,191,36,.12); --T:#86CDB0; --T-wash:rgba(127,184,164,.14); --F:#F28B8B; --F-wash:rgba(242,139,139,.12);
+  --shade:rgba(96,165,250,.22); --shade2:rgba(251,191,36,.18);
+  --glass:rgba(15,23,42,.86);
+  --lift:inset 0 1px 0 rgba(255,255,255,.05); --lift2:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.28);
+  --edge:inset 0 1px 0 rgba(255,255,255,.05);
+  --grad:var(--accent); color-scheme:dark;
+}
+:root[data-mode="dark"]{--g0:#8fb1f5;--g1:#f0be62;--g2:#7fd6a9;--g3:#f39ac6;--g4:#b9aef7}

@@ -1,0 +1,74 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
+import type { Card } from '../lib/learn';
+import { plain, schedule, shuffle } from '../lib/learn';
+import { update } from '../lib/store';
+import { F } from './ui';
+
+type Q = { card: Card; type: 'mcq'; options: string[]; answer: string } | { card: Card; type: 'type'; answer: string };
+const norm = (s: string) => plain(s).toLowerCase().replace(/[\s.,;:'"()\[\]]+/g, ' ').trim();
+const firstLine = (s: string) => s.split('\n')[0];
+
+function build(cards: Card[], n = 5): Q[] {
+  // distractors only come from the same family: authored terms with terms, rows of one table with rows of that table
+  const fam = (c: Card) => c.kind === 'table' ? 'table:' + (c.hint || '') : c.kind;
+  const pool = cards.filter(c => c.kind !== 'problem');
+  const out: Q[] = [];
+  const order = [...shuffle(pool.filter(c => c.kind === 'term' || c.kind === 'cloze')), ...shuffle(pool.filter(c => c.kind === 'table'))];
+  for (const c of order) {
+    if (out.length >= n) break;
+    const ans = firstLine(c.back);
+    if (c.kind === 'cloze') { if (plain(ans).length <= 40) out.push({ card: c, type: 'type', answer: ans }); continue; }
+    if (plain(ans).length > 160) continue;
+    const others = shuffle([...new Set(pool.filter(x => x !== c && fam(x) === fam(c)).map(x => firstLine(x.back)))].filter(b => norm(b) !== norm(ans) && plain(b).length <= 160)).slice(0, 3);
+    if (others.length < 2) continue;
+    out.push({ card: c, type: 'mcq', answer: ans, options: shuffle([ans, ...others]) });
+  }
+  return out;
+}
+
+/** Retrieval checkpoint inside the lesson: auto-marked, feeds the flashcard schedule. */
+export function Checkpoint({ cards }: { course: string; topic: string; cards: Card[] }) {
+  const [seed, setSeed] = useState(0);
+  const qs = useMemo(() => build(cards), [cards, seed]);
+  const [res, setRes] = useState<Record<number, { ok: boolean; pick?: string }>>({});
+  const [typed, setTyped] = useState<Record<number, string>>({});
+  const answered = Object.keys(res).length, right = Object.values(res).filter(r => r.ok).length;
+  const [tried, setTried] = useState<Record<number, 1>>({});
+  const retry = (i: number) => { setRes(r => { const n = { ...r }; delete n[i]; return n; }); setTyped(t => ({ ...t, [i]: '' })); };
+  const retryWrong = () => Object.entries(res).forEach(([i, r]) => { if (!r.ok) retry(+i); });
+  function mark(i: number, ok: boolean, pick?: string) {
+    if (res[i]) return; setRes(r => ({ ...r, [i]: { ok, pick } }));
+    const c = qs[i].card;
+    if (tried[i]) return; setTried(t => ({ ...t, [i]: 1 }));   // only the first attempt counts for the flashcard schedule
+    update(st => { st.cards[c.id] = schedule(st.cards[c.id], ok ? 'good' : 'again'); st.log.push({ at: Date.now(), course: c.course, kind: 'check', topic: c.topic, ok: ok ? 1 : 0 }); });
+  }
+  function checkTyped(i: number, ans: string) {
+    const t = norm(typed[i] || ''); const a = norm(ans);
+    mark(i, !!t && (t === a || (a.length > 3 && (a.includes(t) && t.length >= a.length * .6 || t.includes(a)))));
+  }
+  if (!qs.length) return null;
+  return (
+    <div className="checkpoint">
+      {qs.map((q, i) => { const r = res[i]; return (
+        <div key={seed + ':' + i} className={'cq' + (r ? (r.ok ? ' ok' : ' no') : '')}>
+          <div className="cq-q"><span className="cq-n">{i + 1}</span><F s={q.card.front} />{q.card.hint && q.type === 'mcq' && <small className="muted"> ({plain(q.card.hint)})</small>}</div>
+          {q.type === 'mcq' ? <div className="cq-opts">{q.options.map(o => (
+            <button key={o} disabled={!!r} className={'cq-opt' + (r ? (o === q.answer ? ' right' : o === r.pick ? ' wrong' : ' dim') : '')} onClick={() => mark(i, o === q.answer, o)}><F s={o} /></button>))}</div>
+            : <form className="cq-type" onSubmit={e => { e.preventDefault(); checkTyped(i, q.answer); }}>
+              <input value={typed[i] || ''} disabled={!!r} onChange={e => setTyped({ ...typed, [i]: e.target.value })} placeholder="Type the missing term" aria-label="Missing term" />
+              {!r && <><button className="btn">Check</button><button type="button" className="btn ghost" onClick={() => mark(i, false)}>I don't know</button></>}
+            </form>}
+          {r && <motion.div className="cq-fb" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
+            {r.ok ? <b>Right.</b> : q.type === 'mcq' || tried[i] && !typed[i] ? <><b>Not quite.</b> <span className="muted">Re-read the explanation above, then try again.</span> <button className="btn sm" onClick={() => retry(i)}>Try again</button> <details className="cq-show"><summary>Show answer</summary><F s={q.answer} /></details></>
+              : <><b>Not quite.</b> <button className="btn sm" onClick={() => retry(i)}>Try again</button> <details className="cq-show"><summary>Show answer</summary><F s={q.answer} /></details></>}
+          </motion.div>}
+        </div>); })}
+      <div className="cq-end">
+        <span>{answered < qs.length ? `${answered}/${qs.length} answered` : right === qs.length ? `All ${qs.length} right. Move on.` : `${right}/${qs.length} right. Re-read, then try a new set.`}</span>
+        <span className="row" style={{ margin: 0 }}>{answered > right && <button className="btn" onClick={retryWrong}>Try the wrong ones again</button>}
+        <button className="btn ghost" onClick={() => { setSeed(x => x + 1); setRes({}); setTyped({}); setTried({}); }}>New questions</button></span>
+      </div>
+    </div>
+  );
+}

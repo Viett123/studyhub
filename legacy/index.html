@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Math&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="theme.css">
+<script>(function(){var D=document.documentElement,DARK={night:1,carbon:1,peach:1,ocean:1,graphite:1,fjord:1};
+function mode(){var r=D.getAttribute("data-reading");var dark=r?!!DARK[r]:window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;D.setAttribute("data-mode",dark?"dark":"light");
+var pb=document.getElementById("palBox");if(pb){pb.classList.toggle("on",!!r&&!/^(light|night)$/.test(r));pb.open=false;}}
+try{var t=JSON.parse(localStorage.getItem("guide-theme"));if(t==="sage"||t==="paper")t="light";if(t)D.setAttribute("data-reading",t);}catch(e){}
+mode();new MutationObserver(mode).observe(D,{attributes:true,attributeFilter:["data-reading"]});
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",mode);
+document.addEventListener("click",function(e){var pb=document.getElementById("palBox");if(pb&&pb.open&&!pb.contains(e.target))pb.open=false;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var pb=document.getElementById("palBox");if(pb)pb.open=false;}});})();</script>
+</head>
+<body class="booting">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Topics</button>
+  <button type="button" class="brand" id="brandHome" aria-label="Study Hub home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9 21.5l7-12 7 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21.5" r="2" fill="#fff"/></svg></span>
+    <span class="brand-t"><h1>Study Hub</h1><p id="brandSub">Việt · VGU Computer Science</p></span>
+  </button>
+  <nav class="subjects" id="subjTabs" aria-label="Subjects"></nav>
+  <div class="theme" id="themeBox" role="group" aria-label="Colour mode">
+    <button type="button" data-t="auto" aria-pressed="true" title="Follow your device">Auto</button>
+    <button type="button" data-t="light" aria-pressed="false" title="Light">Light</button>
+    <button type="button" data-t="night" aria-pressed="false" title="Dark">Dark</button>
+    <details class="pal" id="palBox">
+      <summary aria-label="More colour palettes" title="More colour palettes"><span class="pal-ico" aria-hidden="true"></span></summary>
+      <div class="pal-menu" role="menu">
+        <p class="pal-h">Light</p>
+        <button type="button" data-t="linen" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#F7F1E3 0 34%,#706FD3 34% 67%,#F6B93B 67%)"></span><span>Solar Violet &amp; Warm Linen<small>Quiet, creamy, violet accent</small></span></button>
+        <button type="button" data-t="matcha" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#F3EFE6 0 34%,#4A7C59 34% 67%,#D96B43 67%)"></span><span>Matcha &amp; Terracotta<small>Notebook paper, calm greens</small></span></button>
+        <p class="pal-h">Dark</p>
+        <button type="button" data-t="carbon" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#121619 0 34%,#26DE81 34% 67%,#FF7E5F 67%)"></span><span>Carbon &amp; Mint<small>Late-night STEM focus</small></span></button>
+        <button type="button" data-t="peach" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#191A32 0 34%,#FF8C69 34% 67%,#A29BFE 67%)"></span><span>Peach &amp; Midnight Indigo<small>Warm, deep contrast</small></span></button>
+      </div>
+    </details>
+  </div>
+  <div class="prog" aria-label="Exercise progress">
+    <div class="prog-bar"><span id="progFill"></span></div>
+    <span id="progText">0 of 0 exercises done</span>
+  </div>
+</header>
+
+<div class="shell" id="shell" hidden>
+  <nav class="side" id="side" aria-label="Topics"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="hubwrap" id="hub" hidden></div>
+<div class="boot" id="boot" aria-live="polite"><div class="boot-card"><span class="spin" aria-hidden="true"></span><span id="bootText">Opening your study hub…</span></div></div>
+
+<button class="ask-fab" id="askFab" hidden>Ask Claude</button>
+
+<aside class="ask" id="askPanel" role="dialog" aria-label="Ask Claude" aria-modal="false" hidden>
+  <div class="ask-head">
+    <strong>Ask Claude</strong>
+    <button class="icon" id="askClose" aria-label="Close the chat panel">Close</button>
+  </div>
+  <div class="ask-ctx">
+    <span id="askCtxLabel">About: the whole guide</span>
+    <label class="ask-cave"><input type="checkbox" id="askCave" checked> Caveman: short, direct answers</label>
+    <button class="linkish" id="askCtxClear">Clear topic</button>
+  </div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <div class="ask-chips" id="askChips"></div>
+  <form class="ask-form" id="askForm">
+    <label for="askInput" class="sr">Your question</label>
+    <textarea id="askInput" rows="2" placeholder="Ask about a definition, an example, or check your own answer"></textarea>
+    <div class="ask-actions">
+      <button type="button" class="btn ghost" id="askStop" hidden>Stop</button>
+      <button type="submit" class="btn" id="askSend">Send</button>
+    </div>
+  </form>
+</aside>
+
+<script src="claude-shim.js"></script>
+<script src="plan.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

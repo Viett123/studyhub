@@ -1,0 +1,31 @@
+export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
+export interface Exercise { q: string; hint?: string | string[]; a: string[] | string; src?: string; board?: boolean; }
+export interface Topic {
+  id: string; part: string; title: string; nutshell?: string;
+  explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
+  // authored extras (content/extra/<course>.json)
+  objectives?: string[]; mistakes?: string[]; cards?: [string, string][]; pairs?: [string, string][]; summary?: string[];
+}
+export interface Mcq { id: string; topic: string; q: string; options: string[]; why?: string; code?: string; }
+export interface Mock { id: string; title: string; minutes: number; source?: string; questions: { topic: string; points: number; q: string; a: string[] | string }[] }
+export interface Course {
+  id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; sub?: string; method?: string;
+  intro?: string; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
+  toolLinks: Record<string, [string, string]>; topics: Topic[]; mcq: Mcq[];
+}
+export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
+
+export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; }
+export interface TopicState { opened?: number; seen?: Record<string, 1>; ex?: Record<string, number>; exAt?: number; matchBest?: number; }
+export interface AppState {
+  v: 1;
+  topics: Record<string, TopicState>;      // key course:topic
+  cards: Record<string, CardState>;        // key card id
+  mcq: Record<string, { n: number; ok: number; last: number; wrong?: number }>; // key course:mcqid
+  mocks: { course: string; id: string; score: number; max: number; at: number }[];
+  log: { at: number; course: string; kind: string; topic?: string; ok?: number }[];
+  last?: { course: string; topic: string };
+  mistakes: { at: number; course: string; topic: string; text: string }[];
+  focus?: { at: number; min: number; course?: string; label?: string }[];
+  notes?: Record<string, { text: string; done?: boolean }[]>;
+}
