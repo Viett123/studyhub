@@ -23,7 +23,7 @@ function memop(t){var m=/^(-?(?:0x[0-9a-f]+|\d+))?\s*\(\s*(\$\w+)\s*\)$/i.exec(S
 var OPS={
   add:"rrr",addu:"rrr",sub:"rrr",subu:"rrr",and:"rrr",or:"rrr",nor:"rrr",xor:"rrr",slt:"rrr",sltu:"rrr",
   sll:"rri",srl:"rri",sra:"rri",addi:"rri",addiu:"rri",andi:"rri",ori:"rri",xori:"rri",slti:"rri",
-  lui:"ri",lw:"rm",sw:"rm",lb:"rm",lbu:"rm",sb:"rm",mul:"rrr",mult:"rr",mflo:"q",mfhi:"q",sltiu:"rri",beq:"rrl",bne:"rrl",j:"l",jr:"r",
+  lui:"ri",lw:"rm",sw:"rm",lb:"rm",lbu:"rm",sb:"rm",mul:"rrr",mult:"rr",mflo:"q",mfhi:"q",sltiu:"rri",beq:"rrl",bne:"rrl",j:"l",jal:"l",jr:"r",
   move:"rr",li:"ri",blt:"rrl",bgt:"rrl",ble:"rrl",bge:"rrl",b:"l",nop:""
 };
 var PSEUDO={move:1,li:1,blt:1,bgt:1,ble:1,bge:1,b:1};
@@ -114,7 +114,8 @@ function step(P,st){
       msg=(PSEUDO[p.op]?"(pseudo) ":"")+"Is "+S+" "+sg+" "+T+"?  "+show(a)+" "+sg+" "+show(b)+" → "+(c?"YES: jump to "+p.L:"no: go on to the next line");
       if(c)n=P.labels[p.L];break;
     case "j":case "b":n=P.labels[p.L];msg="Always jump to "+p.L;break;
-    case "jr":if(a===0){st.done=true;msg="jr "+S+": return (end of this program)";}else{msg="jr: jump to the address in "+S;n=-1;}break;
+    case "jal":set(31,BASE+4*(st.pc+1));n=P.labels[p.L];msg="jal "+p.L+": save the address of the NEXT instruction in $ra ("+hx(R[31])+"), then jump to "+p.L;break;
+    case "jr":if(a===0){st.done=true;msg="jr "+S+": return (end of this program)";}else{var ix=(u32(a)-BASE)/4;if(!(ix>=0&&ix<=P.prog.length&&ix===Math.floor(ix)))throw new Error("jr "+S+": "+hx(a)+" is not an instruction address in this program.");n=ix;msg="jr "+S+": jump back to the address in "+S+" ("+hx(a)+"), the line after the jal that called us";}break;
     case "nop":msg="Do nothing";break;
   }
   st.pc=n;st.steps++;st.changed=ch;st.memChanged=mch;st.lastRow=p.row;

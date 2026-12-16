@@ -12,6 +12,7 @@ import { TimerClock } from './components/Timer';
 import { CalendarPage } from './pages/Calendar';
 import { PALETTES, DARK } from './lib/palettes';
 import { MasteryDots, Ring, Kbd } from './components/ui';
+import { UpdateToast } from './components/UpdateToast';
 
 function setTheme(k: string) {
   const D = document.documentElement; if (k === 'auto') D.removeAttribute('data-reading'); else D.setAttribute('data-reading', k);
@@ -95,6 +96,7 @@ export default function App() {
         <motion.main key={route.slice(0, 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
       </div>
       {search && courses && <Search courses={courses} onClose={() => setSearch(false)} />}
+      <UpdateToast />
     </div>
   );
 }

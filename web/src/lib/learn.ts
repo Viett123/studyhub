@@ -4,7 +4,16 @@ declare global { interface Window { LR: any; VIZ: any; } }
 export const LR = () => window.LR;
 export const plain = (s: any) => (window.LR ? window.LR.plain(String(s ?? '')) : String(s ?? '')).trim();
 export const fmt = (s: any) => (window.LR ? window.LR.fmt(String(s ?? '')) : String(s ?? ''));
-export const bodyHTML = (items?: Item[]) => (window.LR ? window.LR.bodyHTML(items || []) : '');
+// Cached per item list: a re-render must hand React the same HTML, otherwise step-through widgets are rebuilt (and reset) on the first click.
+const bodyCache = new WeakMap<object, string>();
+export const bodyHTML = (items?: Item[]) => {
+  if (!window.LR) return '';
+  const key: object | null = items && items.length === 1 && typeof items[0] === 'object' ? (items[0] as object) : items || null;
+  if (key && bodyCache.has(key)) return bodyCache.get(key)!;
+  const html = window.LR.bodyHTML(items || []);
+  if (key) bodyCache.set(key, html);
+  return html;
+};
 export const bodyText = (items?: Item[]) => (window.LR ? window.LR.bodyText(items || []) : '');
 
 export const DAY = 86400000;

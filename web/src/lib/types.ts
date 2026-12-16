@@ -5,7 +5,7 @@ export interface Topic {
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
   // authored extras (content/extra/<course>.json)
   tutorial?: boolean;
-  after?: string;
+  after?: string; beforePart?: string;
   objectives?: string[]; mistakes?: string[]; cards?: [string, string][]; pairs?: [string, string][]; summary?: string[];
 }
 export interface Mcq { id: string; topic: string; q: string; options: string[]; why?: string; code?: string; }

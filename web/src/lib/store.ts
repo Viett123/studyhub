@@ -47,7 +47,7 @@ export function loadCourse(id: string): Promise<Course> {
     fetch(`content/extra/${id}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))
   ]).then(([c, extra]: [Course, any]) => {
     for (const t of c.topics) { const x = extra.topics?.[t.id]; if (x) Object.assign(t, x); }
-    if (extra.newTopics) for (const t of extra.newTopics) { const ai = t.after ? c.topics.findIndex(x => x.id === t.after) : -1; if (ai >= 0) { c.topics.splice(ai + 1, 0, t); continue; } const i = c.topics.map(x => x.part).lastIndexOf(t.part); c.topics.splice(i >= 0 ? i + 1 : c.topics.length, 0, t); if (!c.parts.includes(t.part)) c.parts.splice(c.parts.length - 1, 0, t.part); }
+    if (extra.newTopics) for (const t of extra.newTopics) { const ai = t.after ? c.topics.findIndex(x => x.id === t.after) : -1; if (ai >= 0) { c.topics.splice(ai + 1, 0, t); continue; } const i = c.topics.map(x => x.part).lastIndexOf(t.part); const bi = t.beforePart ? c.topics.findIndex(x => x.part === t.beforePart) : -1; c.topics.splice(i >= 0 ? i + 1 : bi >= 0 ? bi : c.topics.length, 0, t); if (!c.parts.includes(t.part)) { const pi = t.beforePart ? c.parts.indexOf(t.beforePart) : -1; c.parts.splice(pi >= 0 ? pi : c.parts.length - 1, 0, t.part); } }
     if (extra.mcq) c.mcq = c.mcq.concat(extra.mcq);
     if (extra.mocks) c.mocks = c.mocks.concat(extra.mocks);
     if (extra.prereq) Object.assign(c.prereq, extra.prereq);

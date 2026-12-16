@@ -1,0 +1,5 @@
+[
+ {"n":1,"date":"2026-12-16","title":"Lesson 14: Pipelining 1","parts":["Processor course"],"items":["New lesson V7 with the laundry example, pipeline registers and the performance formulas"]},
+ {"n":2,"date":"2026-12-16","title":"Lesson 4b: register groups and calling convention","parts":["MIPS course"],"items":["Why 32 registers, $t vs $s, $a/$v/$ra/$sp, and lw explained in detail"]},
+ {"n":3,"date":"2026-12-16","title":"MIPS from zero: 7 beginner lessons","parts":["MIPS from zero"],"items":["Z1 to Z7: computer basics, bits and addresses, registers, first instructions, memory, decisions and loops, functions and the stack","The step-through simulator now understands jal and jr"]}
+]
