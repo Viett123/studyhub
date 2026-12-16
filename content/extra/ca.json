@@ -70,7 +70,23 @@
     "Writing a memory variable directly in add (add $s0, x, y): arithmetic needs registers; load first.",
     "Adding 1 to the PC: instructions are 4 bytes, so PC + 4.",
     "Mixing register names and numbers in the encoding: $t0 is 8, not 0."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Rule.** A word address must be a multiple of 4: its last two bits are 00, i.e. the last hex digit is 0, 4, 8 or C.",
+     "**Check each.** 0x1000 → 0 ✓. 0x1006 → 6 ✗. 0x100C → C ✓. 0x1013 → 3 ✗."
+    ],
+    "1": [
+     "**Idea.** Element k starts 4k bytes after the base.",
+     "**Steps.** 6 × 4 = 24 = 0x18. 0x10010000 + 0x18 = 0x10010018.",
+     "**Trap.** Adding 6 or 7 instead of 24, or using index 7 for the 7th word (the 7th word has index 6)."
+    ],
+    "2": [
+     "**Idea.** Each instruction is 4 bytes, so after a normal instruction PC = PC + 4.",
+     "**Steps.** 0x00400008 + 4 = 0x0040000C (8 + 4 = 12 = C in hex).",
+     "**Trap.** Writing 0x00400012 (adding in decimal)."
+    ]
+   }
   },
   "U2": {
    "objectives": [
@@ -134,7 +150,37 @@
     "Reversing operands of sub: sub rd, rs, rt computes rs − rt.",
     "Forgetting that a C expression like a + b + c needs two adds through a temporary.",
     "Overwriting an input register before it is used again."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Method.** One instruction per operation; destination first; a half-result goes into a $t register.",
+     "**a = b + c − d.** Two operations → two lines; $t0 holds b + c.",
+     "**f = (g + h) − (i + j).** Two half-results ($t0, $t1), then one sub.",
+     "**Constants and copies.** addi adds a constant; adding $zero copies a register."
+    ],
+    "1": [
+     "**Idea.** Three additions need three instructions; keep a running total.",
+     "**Why z as total is safe.** z's old value is not used, so overwriting $s4 early is fine.",
+     "**Check.** a = 1, b = 2, c = 3, d = 4 → $s4: 3, 6, 10."
+    ],
+    "2": [
+     "**Steps.** First a − b into z, then add c.",
+     "**Order matters.** `sub $s3, $s0, $s1` is a − b; swapping the sources gives b − a."
+    ],
+    "3": [
+     "**Steps.** sub for b − c, then addi for + 10.",
+     "**Check.** b = 20, c = 5 → 15 → 25."
+    ],
+    "4": [
+     "**Idea.** addi has a 16-bit signed immediate: −32 768 … 32 767.",
+     "**−1000.** Fits, so one addi with a negative constant.",
+     "**70000.** Does not fit; build it with lui (upper 16 bits) and ori (lower 16 bits) into a register, then add."
+    ],
+    "5": [
+     "**Trace.** `sub $t0, $s2, $s1`: destination $t0 = $s2 − $s1 = 3 − 7 = −4. `add $s0, $t0, $t0` = −4 + −4 = −8.",
+     "**Trap.** Reading sub as $s1 − $s2: the first source is the one subtracted from."
+    ]
+   }
   },
   "U3": {
    "objectives": [
@@ -206,7 +252,42 @@
     "Using addi instead of ori after lui: addi sign-extends, so 0x8000–0xFFFF in the low half corrupts the upper half.",
     "Using srl to divide a negative number.",
     "Forgetting that the shamt field is only 5 bits (0–31)."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Idea.** Shift left by k = multiply by 2ᵏ; shift right by k = divide by 2ᵏ.",
+     "**a·16.** 16 = 2⁴ → sll by 4. **b·32.** 2⁵ → sll by 5, then sub c.",
+     "**/16.** Right shift by 4. srl fills with 0s (only correct for non-negative values); sra copies the sign bit, so it keeps negative numbers negative."
+    ],
+    "1": [
+     "**Idea.** AND with a mask keeps the bits where the mask is 1 and clears the rest.",
+     "**Mask.** Last 12 bits = 0x0FFF. andi zero-extends the immediate, so the upper 20 bits of the mask are 0.",
+     "**Result.** Keep the last three hex digits of 0x09C35D9C → 0x00000D9C."
+    ],
+    "2": [
+     "**NOR trick.** NOR(x, 0) = NOT(x OR 0) = NOT x.",
+     "**XOR.** x XOR 1 = NOT x bit by bit, so XOR with all ones flips everything; but xori only supplies 16 bits, so the 32-bit mask must be built first."
+    ],
+    "3": [
+     "**×8.** 8 = 2³ → one shift.",
+     "**×10.** 10 = 8 + 2 → shift by 3 and by 1, then add.",
+     "**Check.** a = 7: 56 + 14 = 70."
+    ],
+    "4": [
+     "**Idea.** An I-type instruction has only 16 bits for a constant, so a 32-bit constant takes two steps.",
+     "**lui** puts 0x1234 in the upper half and zeros the lower half → 0x12340000. **ori** fills the lower half → 0x12345678.",
+     "**Trap.** Using addi for the second step works here, but fails when the low half ≥ 0x8000 (sign extension)."
+    ],
+    "5": [
+     "**Set a bit.** OR with a mask that has a 1 there: ori with 1.",
+     "**Clear a bit.** AND with a mask that is 1 everywhere except there. andi zero-extends 0xFFFE to 0x0000FFFE, which would also clear the upper 16 bits, so build the 32-bit mask 0xFFFFFFFE (−2) in a register and use and."
+    ],
+    "6": [
+     "**Idea.** x is divisible by 4 exactly when its last two bits are 00.",
+     "**Steps.** andi with 3 (binary 11) keeps only the last two bits; the result is 0 ⇔ divisible by 4.",
+     "**Use.** The same test checks word alignment."
+    ]
+   }
   },
   "U4": {
    "objectives": [
@@ -274,7 +355,48 @@
     "Using the index as the offset: lw $t0, 8($s3) is A[2], not A[8].",
     "Forgetting sll by 2 for a variable index.",
     "Writing the result of A[12] = h + A[8] with lw instead of sw."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Idea.** The index i − j is a variable, so compute the address: base + 4·(i − j).",
+     "**Steps.** sub → i − j; sll by 2 → ×4; add the base $s6 → address of A[i − j]; lw from offset 0.",
+     "**B[8].** Constant index → offset 8 × 4 = 32 in the sw.",
+     "**Trap.** `lw $t1, $t0($s6)` is not valid MIPS: the offset must be a constant."
+    ],
+    "1": [
+     "**Idea.** Two variable indices → build two addresses, load both, add, store.",
+     "**Steps.** For each index: sll by 2, add base, lw 0(...). Then add, and sw to offset 32 of B.",
+     "**Check.** 8 instructions; you can reuse $t0 because the address is no longer needed after its lw."
+    ],
+    "2": [
+     "**Method.** Translate each line into a short comment ('$t0 = &A[f]'), then read the whole thing back as one C statement.",
+     "**Key observation.** `lw $s0, 0($t0)` overwrites $s0, which held f; the next address A[f+1] is computed from $t0 (already the address), not from $s0, so the result still uses the old f.",
+     "**Pattern.** sll by 2 + add base = address of an element; addi 4 to an address = next element."
+    ],
+    "3": [
+     "**Offsets.** A[10] → 10 × 4 = 40; A[7] → 7 × 4 = 28.",
+     "**Order.** Load first (memory → register), compute on registers, store last (register → memory).",
+     "**Trap.** Writing lw for the destination A[7]: the result must be stored with sw."
+    ],
+    "4": [
+     "**Offsets.** A[8] → 32, A[12] → 48 (index × 4).",
+     "**Steps.** lw A[8], add h, sw to A[12]."
+    ],
+    "5": [
+     "**Idea.** Variable index → compute the address: base + 4i.",
+     "**Steps.** sll $s4 by 2 (×4), add the base, lw 0(...), then add h.",
+     "**Check.** $s3 = 0x10010000, i = 2 → address 0x10010008 = A[2]."
+    ],
+    "6": [
+     "**Idea.** Compute the address of A[i] once; A[i+1] is the next word, at offset 4 from the same address.",
+     "**Steps.** address → lw 0 and lw 4 → add → sw 0.",
+     "**Saves work.** No second sll/add is needed for i + 1."
+    ],
+    "7": [
+     "**Rule.** Offset in bytes = index × 4.",
+     "**Here.** A[3] → 12. Offset 3 gives address $s3 + 3, which is not a multiple of 4: the lw raises an alignment exception."
+    ]
+   }
   },
   "U5": {
    "objectives": [
@@ -338,7 +460,31 @@
     "Forgetting j Exit at the end of the then-part, so the else-part also runs.",
     "Testing the wrong direction with slt (i > j needs the operands swapped).",
     "Using blt/bgt in an exam that asks for real instructions: they are pseudo-instructions."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Idea.** The compiler branches around the body on the **opposite** condition.",
+     "**Read it.** 'If i == j skip the next line' means the line runs only when i != j.",
+     "**So.** if (i != j) f = 0;"
+    ],
+    "1": [
+     "**Pattern.** if (cond) body → branch on NOT cond to Exit, then body, then Exit:.",
+     "**Here.** cond is i != j, so branch with beq (i == j) over the sub."
+    ],
+    "2": [
+     "**Steps.** slt makes $t0 = 1 when a < b. beq $t0, $zero jumps to Else when it is false. Then-part, then j Exit so it does not fall into Else.",
+     "**Check.** a = 1, b = 5: $t0 = 1, no branch, c = 1, jump to Exit. a = 5, b = 1: $t0 = 0, branch to Else, c = 2."
+    ],
+    "3": [
+     "**Idea.** A branch whose condition is always true behaves like an unconditional jump.",
+     "**Difference.** beq has a 16-bit relative range; j has a 26-bit absolute field, so j reaches much further."
+    ],
+    "4": [
+     "**Idea.** MIPS hardware has no blt; the assembler expands it into slt + bne.",
+     "**Steps.** slt gives 1 when $s1 < $s2; bne $t0, $zero jumps when that 1 is set.",
+     "**Note.** The assembler uses $at (register 1, reserved for it) so it cannot clobber your $t registers."
+    ]
+   }
   },
   "U6": {
    "objectives": [
@@ -394,7 +540,51 @@
     "Counting the final failed test as zero instructions: it still executes.",
     "Incrementing the byte address by 1 instead of 4 when walking a word array with a pointer.",
     "Re-loading the base address inside the loop when it never changes."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Shape.** Two nested loops, each: init, test with slt/beq, body, increment, j back.",
+     "**Offset of D[4j].** Index 4j × 4 bytes = 16j → sll by 4.",
+     "**Counting.** Outer setup 1; per outer iteration: test 2, j = 0 1, inner exit test 2, increment + j back 2 → 7; per inner iteration 8 (test 2, add, sll, add, sw, addi, j); final outer test 2. Total 1 + 2 + a(7 + 8b) = 3 + a(7 + 8b).",
+     "**Check.** a = 10, b = 1: 3 + 10 × 15 = 153."
+    ],
+    "1": [
+     "**Plan.** Loop over i; load A[i]; slt gives 1 when A[i] < number; add that 1 or 0 to the count (no branch needed).",
+     "**Assumption.** The sheet gives no length; state yours (n in $s1).",
+     "**Check.** A = [3, 9, −2, 5, 4, 7], number 5: 3, −2, 4 are smaller → 3."
+    ],
+    "2": [
+     "**Idea.** Copy one byte at a time until the copied byte is 0 (the string terminator).",
+     "**Bytes.** Characters are 1 byte, so the address of y[i] is y + i (no × 4) and you use lbu / sb.",
+     "**Order.** Store first, then test for 0, so the terminator itself is copied.",
+     "**$s0.** It is callee-saved, so the procedure saves and restores it on the stack."
+    ],
+    "3": [
+     "**Trace.** $t1 = 10 → 20; $t2 = 10. Body: $t2 = 20, $t1 = 19. beq 19 == 0? No → fall through and stop.",
+     "**Count.** 3 setup + 3 in the body = 6.",
+     "**Trap.** Reading beq as 'loop until zero': beq only jumps back while $t1 == 0, which is never true here."
+    ],
+    "4": [
+     "**Trace.** $t0 = 0, $t1 = 0, $t2 = 4. The loop runs for $t0 = 0, 1, 2, 3 (bne exits when $t0 reaches 4).",
+     "**Count.** 3 + 4 × 3 = 15. **$t1** = 0 + 0 + 1 + 2 + 3 = 6.",
+     "**CPI.** 11 instructions of 1 cycle + 4 bne of 4 cycles = 27 cycles; 27 / 15 = 1.8."
+    ],
+    "5": [
+     "**Count.** Setup 2. Each of the 10 iterations runs beq, addi, addi, j = 4. The final test that exits is 1 more beq.",
+     "**Total.** 2 + 40 + 1 = 43.",
+     "**Trap.** Forgetting the last beq that leaves the loop."
+    ],
+    "6": [
+     "**Code.** Loop: bne j, k, Exit / addi i / j Loop / Exit.",
+     "**j ≠ k.** The very first bne branches out, so only 1 instruction runs."
+    ],
+    "7": [
+     "**Idea.** A pointer walks through the array: add 4 each time instead of recomputing base + 4i.",
+     "**Stop condition.** Compute end = base + 4n once; loop while the pointer != end.",
+     "**Check.** 3 elements 4, 5, 6 → 15.",
+     "**Why.** One fewer instruction per iteration than the index version."
+    ]
+   }
   },
   "U7": {
    "objectives": [
@@ -470,7 +660,50 @@
     "Putting the destination of an R-format in rt: it goes in rd.",
     "Using sub's funct as 100101 (that is or); sub is 100010. The Lec13 slide has this typo.",
     "Writing the immediate in decimal bits without sign-extending negative values to 16 bits."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Method.** Opcode → instruction and format. 0x23 = 35 = lw (I-type: op, rs, rt, imm).",
+     "**Assembly.** lw rt, imm(rs) → rt = 2 ($v0), rs = 1 ($at), imm 4.",
+     "**Binary to hex.** 100011 00001 00010 0000…0100 → regroup in 4 bits: 1000 1100 0010 0010 0000 0000 0000 0100 = 0x8C220004."
+    ],
+    "1": [
+     "**Idea.** The same 32 bits mean different things depending on how you read them.",
+     "**Unsigned.** Plain binary value. **2s complement.** The top bit is 1, so subtract 2³². **Sign-magnitude.** Top bit = sign, the other 31 bits = magnitude (0x0FEFC000).",
+     "**Instruction.** Split 6 | 5 | 5 | 16: op 35 → lw; the 16-bit immediate 0xC000 has its top bit set, so it is negative when sign-extended: −16384."
+    ],
+    "2": [
+     "**R-format fields.** op | rs | rt | rd | shamt | funct = 0 | 7 | 5 | 10 | 0 | 32.",
+     "**Order trap.** In `add rd, rs, rt` the destination is written first but stored third.",
+     "**Hex.** Write the 32 bits, regroup by 4: 0000 0000 1110 0101 0101 0000 0010 0000 = 0x00E55020."
+    ],
+    "3": [
+     "**I-format.** op | rs | rt | imm; for lw, rs is the base (8) and rt is the destination (9).",
+     "**Hex.** 1000 1101 0000 1001 0000 0000 0000 1100 = 0x8D09000C."
+    ],
+    "4": [
+     "**Fields.** rs = $t0 = 8, rt = $s3 = 19, rd = $s0 = 16, funct of sub = 34.",
+     "**Bits.** 000000 01000 10011 10000 00000 100010 → 0000 0001 0001 0011 1000 0000 0010 0010 = 0x01138022."
+    ],
+    "5": [
+     "**Shifts.** rs is unused (0); the source goes in rt; the amount goes in shamt; funct of srl = 2.",
+     "**Fields.** 0 | 0 | 16 ($s0) | 10 ($t2) | 4 | 2 → 0x00105102."
+    ],
+    "6": [
+     "**sw.** op 43, rs = base $s3 = 19, rt = data $t0 = 8, imm 28 → 101011 10011 01000 0000000000011100 = 0xAE68001C.",
+     "**andi.** op 12, rs = $t1 = 9, rt = $t0 = 8, imm 0x0FFF → 0x31280FFF."
+    ],
+    "7": [
+     "**Method.** Hex → binary → split 6 | 5 | 5 | 16.",
+     "**Here.** 0x8D2B0000 = 100011 01001 01011 0000…: op 35 (lw), rs 9, rt 11, imm 0.",
+     "**Read it.** lw rt, imm(rs) → lw $t3, 0($t1)."
+    ],
+    "8": [
+     "**Method.** op 0 → R-format: split 6 | 5 | 5 | 5 | 5 | 6 and look up funct.",
+     "**Here.** 0x0232402A = 000000 10001 10010 01000 00000 101010: rs 17, rt 18, rd 8, funct 42 = slt.",
+     "**Write it.** slt rd, rs, rt."
+    ]
+   }
   },
   "U8": {
    "objectives": [
@@ -530,7 +763,44 @@
     "Measuring the offset from the branch itself instead of PC + 4 (off by one word).",
     "Forgetting to divide by 4.",
     "Using the full 32-bit address in the j field."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Decoding method.** For each word: hex → binary, op first; op 0 → use funct; otherwise look up the opcode (9 addiu, 4 beq, 2 j).",
+     "**Branch target.** (PC + 4) + imm × 4. **Jump target.** top 4 bits of PC + 4, then the 26-bit field × 4.",
+     "**Why the trap matters.** Tracing a few iterations is the only safe way to tell what the loop does; the sheet's version never meets its exit condition in a sensible time."
+    ],
+    "1": [
+     "**Formula.** imm = (target − (PC + 4)) / 4.",
+     "**Steps.** Branch at 12 → PC + 4 = 16; target 0 → (0 − 16)/4 = −4.",
+     "**Encoding.** −4 in 16-bit 2s complement = 0xFFFC; op 4, rs 0, rt 0 → 0x1000FFFC."
+    ],
+    "2": [
+     "**Formula.** (target − (PC + 4)) / 4 = (0x24 − 0x10) / 4 = 0x14 / 4 = 20 / 4 = 5.",
+     "**Encode.** op 4, rs 9, rt 10, imm 5 → 0x112A0005."
+    ],
+    "3": [
+     "**Steps.** PC + 4 = 0x18; skip at 0x1C → difference 4 bytes = 1 instruction.",
+     "**Encode.** bne = op 5, rs 11 ($t3), rt 0, imm 1 → 0001 0101 0110 0000 0000 0000 0000 0001 = 0x15600001."
+    ],
+    "4": [
+     "**Idea.** The j field stores the target address divided by 4 (the two low bits are always 00).",
+     "**Steps.** 8 / 4 = 2 → field 2; op 2 → 000010 followed by 26 bits of 2 → 0x08000002.",
+     "**Note.** The jump's own address (20) does not matter: j is absolute."
+    ],
+    "5": [
+     "**Steps.** PC + 4 = 0x104. 0xE8 − 0x104 = −0x1C = −28 bytes = −7 instructions.",
+     "**16-bit.** −7 = 0xFFF9 (invert 0x0007 → 0xFFF8, +1)."
+    ],
+    "6": [
+     "**Idea.** Invert the condition to hop over a jump; the jump reaches far.",
+     "**Why it works.** If $s0 == $s1, bne does not branch, so j L1 runs. If they differ, bne skips the jump."
+    ],
+    "7": [
+     "**Relative.** A branch stores the distance (in instructions) from PC + 4 to the target. Only lines between the branch and the target change that distance.",
+     "**Absolute.** A j stores the target address itself, so moving the target anywhere changes the field."
+    ]
+   }
   },
   "V1": {
    "objectives": [
@@ -606,7 +876,36 @@
     "Counting expanding opcodes without reserving the escape codes for the next group.",
     "Calling lw's addressing mode immediate: it is base/displacement.",
     "Mixing up RISC (fixed length) with CISC (variable length)."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Stack.** Operands are pushed; operations pop their inputs and push the result.",
+     "**Accumulator.** One implicit register: every instruction combines it with one memory operand.",
+     "**Load–store.** Only Load/Store touch memory; arithmetic works on registers (this is MIPS's style)."
+    ],
+    "1": [
+     "**Big-endian.** The most significant byte (0x12) goes at the lowest address.",
+     "**Little-endian.** The least significant byte (0x78) goes at the lowest address.",
+     "**Address 101.** Second byte: 0x34 in big-endian, 0x56 in little-endian."
+    ],
+    "2": [
+     "**Displacement.** Constant + register: address = 12 + $s2. **Immediate.** The constant is the operand. **Register.** All operands are registers.",
+     "**Memory indirect (@).** The memory word at R3 holds the address of the operand. **Auto-increment.** Use Mem[R2], then advance R2."
+    ],
+    "3": [
+     "**Fixed opcode.** 6 bits → 2⁶ = 64 codes, whatever the type.",
+     "**Expanding opcode.** Type-A uses 6-bit opcodes. Each unused 6-bit code can be extended with the 5 bits Type-B does not need: 32 Type-B codes per unused prefix.",
+     "**Numbers.** (64 − 60) × 32 = 128. Maximum total with at least one Type-A: 1 + 63 × 32 = 2017."
+    ],
+    "4": [
+     "**Idea.** Each level reserves one unused prefix and extends it with the next free 4-bit field.",
+     "**Steps.** Type-A: 4-bit opcode → 16 codes, use 15, 1 left. Type-B: 1 × 16 = 16, use 15, 1 left. Type-C: 1 × 16 = 16."
+    ],
+    "5": [
+     "**CISC.** Complex instructions (e.g. memory operands, string operations), variable length, fewer instructions per program, complex decoding.",
+     "**RISC.** Few simple instructions, fixed length, load–store, easy to pipeline; more instructions per program but each is fast."
+    ]
+   }
   },
   "V2": {
    "objectives": [
@@ -674,7 +973,29 @@
     "Forgetting the shift-left-2 before the branch adder.",
     "Saying sw writes a register: it does not.",
     "Thinking instruction and data memory are one unit in the single-cycle design: they are separate."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Method.** Follow each instruction's data path: IM (all fetch), reg read (all read rs/rt), ALU (all compute something), data memory (lw, sw only), reg write (add, lw only).",
+     "**Result.** lw uses all five units, so in a single-cycle design it sets the clock period."
+    ],
+    "1": [
+     "**PC + 4.** The branch target is relative to the next instruction because PC + 4 is already computed during fetch.",
+     "**× 4.** The imm counts instructions; a shift left by 2 turns it into bytes and lets 16 bits reach 4 × as far."
+    ],
+    "2": [
+     "**j.** Needs a new target: {PC+4[31:28], Inst[25:0], 00}, plus a mux and a Jump control signal to select it.",
+     "**sll.** Needs the shamt field (Inst[10:6]) as an ALU input and a shift operation in the ALU and its control."
+    ],
+    "3": [
+     "**I-format fields.** rs = 22 (base) goes to Read register 1; rt = 21 is the destination, chosen as Write register by RegDst = 0.",
+     "**ALU input 2.** The sign-extended immediate: −50 = 0xFFCE → 0xFFFFFFCE; ALUSrc = 1 selects it."
+    ],
+    "4": [
+     "**Idea.** Design for what instructions need: at most two source registers and one destination.",
+     "**Cost.** Each extra port adds wires and multiplexers and slows every access."
+    ]
+   }
   },
   "V3": {
    "objectives": [
@@ -754,7 +1075,35 @@
     "For an R-type, A still has a value (the low 16 bits: rd, shamt, funct), it is just not used.",
     "K for beq depends on Zero: PC + 4 when not taken, E when taken.",
     "Writing register names where the table expects numbers or values."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Method.** Encode the instruction, then follow each probe: A = Inst[15:0], C = sign-extended, D = C × 4, E = (PC + 4) + D, F/G = register numbers and values read, K = next PC.",
+     "**Taken?** bne compares $9 with $0. With $9 = 0, they are equal, so bne is not taken and K = PC + 4 = 1004."
+    ],
+    "1": [
+     "**Encoding.** R-format: rs = 8, rt = 10, rd = 8, funct 32 → the low 16 bits are 0x4020.",
+     "**Branch adder still works.** E and D are computed for every instruction, even though only branches use them; that is why they hold 'garbage' values here.",
+     "**K.** Not a branch → PC + 4 = 1008."
+    ],
+    "2": [
+     "**Immediate.** −1 → Inst[15:0] = 0xFFFF; sign-extended to 0xFFFFFFFF.",
+     "**Path.** ALUSrc = 1 so the ALU adds the immediate; RegDst = 0 so rt (9) is written.",
+     "**Values.** $9 was 0 → becomes −1."
+    ],
+    "3": [
+     "**Target.** imm = −4; × 4 = −16; (PC + 4) − 16 = 1016 − 16 = 1000.",
+     "**Taken.** $0 − $0 = 0, Zero = 1, Branch = 1 → PCSrc selects the target: K = 1000."
+    ],
+    "4": [
+     "**Method.** Same probes as the lecture sheet; update the register and memory values line by line ($8 = Mem[104] = 7 after line 1, $10 = 14 after line 2).",
+     "**Line 4.** beq $10, $8: 14 ≠ 7, not taken, so line 5 runs."
+    ],
+    "5": [
+     "**Rules.** RegDst 1 only for R-type (writes rd). ALUSrc 1 when the second ALU input is the immediate (lw, sw, addi). MemToReg 1 only for lw. Branch 1 for beq/bne.",
+     "**X.** A signal is a don't-care when the unit it controls is not used (e.g. RegDst for sw, which does not write a register)."
+    ]
+   }
   },
   "V4": {
    "objectives": [
@@ -826,7 +1175,37 @@
     "sub's funct is 10 0010; the Lec13 slide prints 10 0101 by mistake.",
     "Setting MemRead for sw.",
     "Giving beq ALUOp 00: beq needs subtract (01) to set Zero."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Reasoning.** addi writes rt (RegDst 0), uses the immediate (ALUSrc 1), writes the ALU result (MemToReg 0, RegWrite 1), no memory access, not a branch.",
+     "**ALUop 00.** Means 'add', exactly what lw/sw use for address calculation."
+    ],
+    "1": [
+     "**Idea.** A control signal only matters if the unit it steers affects the result.",
+     "**Here.** RegDst picks the write-register number and MemToReg picks the write data; with RegWrite = 0 nothing is written, so either value is harmless (don't care)."
+    ],
+    "2": [
+     "**Method.** For each instruction ask: does it write a register, and if so, which value should be written?",
+     "**Result.** Only lw wants the memory value. R-type and addi want the ALU result and break. sw and beq write no register, so they are unaffected."
+    ],
+    "3": [
+     "**Idea.** ALUop says 'add' (00), 'subtract for beq' (01) or 'look at funct' (10). For 10, the funct bits decide.",
+     "**sw.** ALUop 00 → add → 0010.",
+     "**or.** funct 100101 → OR → 0001. **sub.** funct 100010 → subtract → 0110 (bit 2 = 1 means 'invert B and add 1').",
+     "**Tip.** Memorise the 4-bit codes: AND 0000, OR 0001, add 0010, sub 0110, slt 0111."
+    ],
+    "4": [
+     "**Idea.** bne branches when the ALU result is **not** zero, the opposite of beq.",
+     "**Change.** A new control output BranchNE and an extra AND/OR so the PC mux also selects the target when BranchNE = 1 and Zero = 0.",
+     "**ALU.** Same as beq: subtract (ALUop 01) to compare."
+    ],
+    "5": [
+     "**Single cycle.** Every instruction takes the clock period set by the slowest (lw, 8 ns).",
+     "**Ideal.** Weight each class by its own time: 0.25·8 + 0.10·7 + 0.45·6 + 0.20·5 = 6.4 ns on average → 640 ns.",
+     "**Meaning.** (800 − 640)/800 = 20% of the time is wasted waiting."
+    ]
+   }
   },
   "V5": {
    "objectives": [
@@ -894,7 +1273,40 @@
     "Inverting speedup (new/old instead of old/new).",
     "Averaging CPIs without weighting by frequency.",
     "Mixing MHz and ns: 400 MHz is 2.5 ns, not 0.4 ns."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Formula.** CPU time = cycles / clock rate, so cycles = time × rate.",
+     "**Steps.** Cycles on A = 10 × 400×10⁶ = 4×10⁹. B needs 1.2× → 4.8×10⁹. Rate = 4.8×10⁹ / 6 = 800×10⁶ Hz.",
+     "**Check.** 4.8×10⁹ cycles at 800 MHz = 6 s."
+    ],
+    "1": [
+     "**Formula.** Cycles = Σ (count × CPI of the class); CPI = cycles / instruction count.",
+     "**Insight.** Binary 2 runs more instructions but cheaper ones, so it needs fewer cycles. Instruction count alone does not decide speed."
+    ],
+    "2": [
+     "**Formula.** Time = instructions × CPI × cycle time; the instruction count N is the same for both.",
+     "**Compare.** A: 2.0 × 10 = 20 ns per instruction; B: 1.2 × 20 = 24 ns. Ratio 24/20 = 1.2."
+    ],
+    "3": [
+     "**Amdahl.** T_new = T_affected / s + T_unaffected.",
+     "**4×.** Target 25 s; the 20 s that is not multiply stays → 80/s = 5 → s = 16.",
+     "**5×.** Target 20 s = the unaffected part alone → impossible."
+    ],
+    "4": [
+     "**Amdahl.** 6 s of FP become 6/5 = 1.2 s; the other 6 s stay → 7.2 s.",
+     "**Speedup.** 12 / 7.2 = 1.67; far less than 5 because only half the time improved."
+    ],
+    "5": [
+     "**CPI.** Weighted average: Σ (fraction × CPI).",
+     "**Time.** instructions × CPI / clock rate = 10⁹ × 1.8 / 2×10⁹ = 0.9 s.",
+     "**Speedup.** Same instruction count and clock, so speedup = old CPI / new CPI."
+    ],
+    "6": [
+     "**Iron law.** Time = instruction count × CPI × cycle time.",
+     "**Who changes what.** Compiler picks the instructions (count, mix → CPI). ISA defines what one instruction does (count, CPI). Organisation affects CPI and how long a cycle must be. Technology sets cycle time."
+    ]
+   }
   },
   "V6": {
    "objectives": [
@@ -970,11 +1382,1130 @@
     "Computing n × k cycles instead of k + n − 1.",
     "Saying forwarding removes all stalls: load-use still needs one.",
     "Using the average stage time instead of the slowest stage for the clock."
-   ]
+   ],
+   "keys": {
+    "0": [
+     "**Without pipelining.** Each instruction runs all 3 steps before the next starts: 3 ns each.",
+     "**Steps.** 6 × 3 = 18 ns; bandwidth = instructions / time = 6 / 18 ns."
+    ],
+    "1": [
+     "**Ideal.** One instruction per 1 ns step = 10⁹ /s.",
+     "**Without pipelining.** One instruction per 3 ns, whatever N is → one third of the ideal."
+    ],
+    "2": [
+     "**Pipelined time.** (stages + N − 1) × stage time: the first instruction needs 3 ns, each later one finishes 1 ns after the previous.",
+     "**N = 6.** 8 ns → 6/8 = 75% of ideal.",
+     "**Large N.** N/(N + 2) → 1, so the speedup approaches the number of stages (3)."
+    ],
+    "3": [
+     "**Single cycle.** One cycle per instruction; 100 MHz → 10 ns cycle.",
+     "**Pipeline.** I + N − 1 = 4 + 5 − 1 = 8 cycles; 400 MHz → 2.5 ns cycle.",
+     "**No hazards.** None of the results is used by a later instruction, so no stalls."
+    ],
+    "4": [
+     "**Pipeline.** (N + I − 1) cycles × 2.5 ns = 1004 × 2.5.",
+     "**Why not 5×.** The pipeline cycle (2.5 ns) × 5 stages = 12.5 ns > 8 ns, because stages are unequal and registers add overhead."
+    ],
+    "5": [
+     "**Rule.** One clock for every stage → cycle ≥ slowest stage.",
+     "**Here.** The slowest stage (memory or ALU) takes 2 ns, so 1.6 ns is too short; the faster stages simply wait."
+    ],
+    "6": [
+     "**Hazard.** sub needs $t0 before add has written it back (a read-after-write dependence).",
+     "**Forwarding.** The add's result exists at the end of its EX stage; a bypass path feeds it straight into sub's ALU input.",
+     "**Without forwarding.** Stall sub until add's WB."
+    ]
+   }
   },
   "U0": {
    "tutorial": true,
    "exercises": []
+  },
+  "I1": {
+   "keys": {
+    "0": [
+     "**Idea.** Every computer, from a phone to a server, is built from the same five blocks (the classic organisation from the textbook).",
+     "**How to remember.** Processor = datapath + control (the 'brain'); memory stores; input and output connect to the outside.",
+     "**Why control is separate.** The datapath only *can* add, move and compare; control decides *which* of those happens each cycle by setting signals.",
+     "**Trap.** Do not list 'CPU' as one of the five: the CPU is datapath + control together."
+    ],
+    "1": [
+     "**Idea.** The toolchain goes compiler → assembler → linker → loader.",
+     "**Why.** The assembler translates one source file of mnemonics (`add`, `lw`) into binary machine code, leaving references to other files open. The linker resolves those references and glues the object files and libraries into one executable.",
+     "**Trap.** The compiler turns C into assembly, not into machine code (in the textbook's model)."
+    ],
+    "2": [
+     "**Idea.** Abstraction levels hide detail: each level is built from the one below.",
+     "**Why this order.** An application is written in a high-level language and compiled to assembly; assembly is a readable form of the ISA's instructions; the ISA is implemented by Boolean logic circuits; logic gates are built from transistors.",
+     "**Check.** The lowest level is physical (transistors), the highest is what the user sees (application)."
+    ]
+   }
+  },
+  "I2": {
+   "keys": {
+    "0": [
+     "**Idea.** (von Neumann) A program is just numbers in memory, exactly like data.",
+     "**Consequence.** To run a different program you only load different bytes into memory: no rewiring. Compilers, loaders and operating systems all rely on treating programs as data.",
+     "**Trap.** It does not mean data and instructions are in separate memories; that is the Harvard idea."
+    ],
+    "1": [
+     "**Idea.** The CPU repeats one loop forever.",
+     "**Steps.** (1) fetch the instruction at PC, (2) decode it, (3) fetch the operands (from registers), (4) execute, (5) store the result, then update PC and repeat.",
+     "**Link.** In the MIPS datapath these become the stages IF, ID, EX, MEM, WB."
+    ],
+    "2": [
+     "**Idea.** Speed difference: a register is read in a fraction of a cycle, main memory takes many cycles.",
+     "**Why only lw/sw touch memory.** Keeping arithmetic on registers makes instructions simple and fast, and the fixed 32-bit format has room to name three registers but not three memory addresses.",
+     "**Trap.** Registers are not 'a kind of memory chip outside the CPU'; they are inside the processor."
+    ]
+   }
+  },
+  "N1": {
+   "keys": {
+    "0": [
+     "**Idea.** n bits give 2ⁿ different codes; find the smallest n with 2ⁿ ≥ 50.",
+     "**Steps.** 2⁵ = 32 is too few (only 32 students get a code); 2⁶ = 64 ≥ 50. So n = 6.",
+     "**Shortcut.** n = ⌈log₂ 50⌉ = ⌈5.64⌉ = 6.",
+     "**Trap.** Answering 50/8 bytes or 5 bits."
+    ],
+    "1": [
+     "**Idea.** Each extra bit doubles the number of patterns, so 12 bits give 2¹².",
+     "**Steps.** 2¹⁰ = 1024, × 2² = 4 → 4096.",
+     "**Range.** As unsigned numbers that is 0 … 4095 (the largest is 2ⁿ − 1)."
+    ],
+    "2": [
+     "**Idea.** Words = total bytes ÷ bytes per word.",
+     "**Steps.** 4 bytes = 2² bytes. 2¹⁶ / 2² = 2¹⁶⁻² = 2¹⁴ = 16 384.",
+     "**Check.** Dividing powers of two = subtracting exponents."
+    ]
+   }
+  },
+  "N2": {
+   "keys": {
+    "0": [
+     "**Idea.** Positional value: each digit × base^position; positions to the right of the point are negative powers.",
+     "**Steps.** Base 8: positions are 64, 8, 1, 1/8. Base 16: 16, 1, 1/16 (A = 10). Base 5: 25, 5, 1, 1/5, 1/25.",
+     "**Check.** 2A.8₁₆: 2·16 = 32, + 10 = 42, + 8/16 = 0.5 → 42.5.",
+     "**Trap.** Using 1/10 for the first fractional place in another base."
+    ],
+    "1": [
+     "**Idea.** Integer part: write it as a sum of powers of 2 (or divide by 2 repeatedly). Fraction: multiply by 2 repeatedly.",
+     "**58.** Largest power ≤ 58 is 32 (remainder 26), then 16 (10), 8 (2), 2 (0). Bits at 32, 16, 8, 2 → 111010.",
+     "**0.625.** ×2 = 1.25 → 1 (keep .25), ×2 = 0.5 → 0, ×2 = 1.0 → 1. Read top to bottom: .101.",
+     "**Check.** 0.101₂ = 1/2 + 1/8 = 0.625."
+    ],
+    "2": [
+     "**Idea.** Repeated division by the new base; the remainders are the digits, read from the **last** to the first.",
+     "**Steps.** 100 = 5·20 + 0; 20 = 5·4 + 0; 4 = 5·0 + 4. Remainders upward: 4, 0, 0.",
+     "**Check.** 4·25 + 0·5 + 0 = 100.",
+     "**Trap.** Reading the remainders top-down gives 004."
+    ],
+    "3": [
+     "**Idea.** Fraction to binary: multiply by 2, the integer part is the next bit, keep only the fraction.",
+     "**Steps.** 0.1→0.2 (0), 0.4 (0), 0.8 (0), 1.6 (1, keep 0.6), 1.2 (1, keep 0.2), 0.4 (0). After 0.2 appears again the cycle 0011 repeats.",
+     "**Why it never ends.** A fraction ends in binary only if its denominator is a power of 2; 1/10 has the factor 5.",
+     "**Consequence.** 0.1 cannot be stored exactly in a float."
+    ]
+   }
+  },
+  "N3": {
+   "keys": {
+    "0": [
+     "**Idea.** 8 = 2³, so each octal digit is exactly 3 bits.",
+     "**Steps.** Replace digit by digit (keep leading zeros inside the number), then drop zeros at the very left and very right.",
+     "**Check.** 2731.56₈: 010 111 011 001 . 101 110 → 10111011001.10111."
+    ],
+    "1": [
+     "**Idea.** 16 = 2⁴, so each hex digit is exactly 4 bits.",
+     "**Steps.** 5 0101, D 1101, 9 1001 . B 1011, 8 1000 → 010111011001.10111000; drop the outer zeros.",
+     "**Check.** It equals the previous answer, so 2731.56₈ = 5D9.B8₁₆."
+    ],
+    "2": [
+     "**Idea.** Go through binary: hex → 4-bit groups, regroup into 3-bit groups **from the point**, read octal.",
+     "**Steps.** 3 F 7 → 0011 1111 0111 → 1111110111 → groups from the right: 1 111 110 111 → 1 7 6 7.",
+     "**Trap.** Grouping in threes from the left gives a wrong number."
+    ]
+   }
+  },
+  "N4": {
+   "keys": {
+    "0": [
+     "**Idea.** Sign-and-magnitude: the first bit is the sign (0 = +, 1 = −), the other 7 bits are the size as a normal binary number.",
+     "**00110100.** Sign 0; 0110100 = 32 + 16 + 4 = 52 → +52.",
+     "**10010011.** Sign 1; 0010011 = 16 + 2 + 1 = 19 → −19.",
+     "**Trap.** Reading the sign bit as −128 (that is 2s complement)."
+    ],
+    "1": [
+     "**Idea.** 1s complement of a negative number = flip every bit of the positive number.",
+     "**Steps.** 80 = 64 + 16 = 01010000 → 10101111.",
+     "**Check.** The sign bit is 1, so it is negative; flipping back gives 80."
+    ],
+    "2": [
+     "**Idea.** One bit is used for the sign, n − 1 bits for the magnitude.",
+     "**Why.** The magnitude can be 0 … 2ⁿ⁻¹ − 1, with either sign.",
+     "**Detail.** There are two zeros (+0 = 0000…, −0 = 1000…), which is why the range is symmetric."
+    ],
+    "3": [
+     "**Idea.** 1s-complement addition: add normally; a carry out of the top is added back at the bottom (end-around carry).",
+     "**Steps.** −3 = flip(0011) = 1100; −7 = flip(0111) = 1000. 1100 + 1000 = 1 0100; add the carry: 0100 + 1 = 0101.",
+     "**Overflow rule.** Two negatives gave a positive (+5). The true answer −10 is outside −7 … +7."
+    ]
+   }
+  },
+  "N5": {
+   "keys": {
+    "0": [
+     "**Idea.** 2s complement negative = invert the positive number, then add 1.",
+     "**Steps.** 80 = 01010000 → invert 10101111 → +1 → 10110000.",
+     "**Check.** −128 + 32 + 16 = −80.",
+     "**Shortcut.** Copy bits from the right up to and including the first 1, then invert the rest."
+    ],
+    "1": [
+     "**Idea.** In 2s complement the leftmost bit has weight −2ⁿ⁻¹ (−128 for 8 bits); the others are positive.",
+     "**Steps.** 11101100: −128 + 64 + 32 + 0 + 8 + 4 = −20.",
+     "**Second way.** Negate to find the size: invert 00010011, +1 = 00010100 = 20, so the value is −20."
+    ],
+    "2": [
+     "**Idea.** n-bit 2s complement runs from −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.",
+     "**Why asymmetric.** There is only one zero, so one more negative value fits (1000…0 = −2ⁿ⁻¹).",
+     "**Steps.** n = 16: −32 768 … 32 767."
+    ],
+    "3": [
+     "**Idea.** Negation with a binary point works the same way: invert, then add 1 in the **last** bit position.",
+     "**Steps.** 0101.01 → invert 1010.10 → add 0.01 → 1010.11.",
+     "**Check.** 0101.01 = 5.25; 1010.11 = −8 + 2 + 0.5 + 0.25 = −5.25."
+    ]
+   }
+  },
+  "N6": {
+   "keys": {
+    "0": [
+     "**Idea.** Overflow happens when two numbers of the same sign give a result of the other sign.",
+     "**5 + 6.** 0101 + 0110 = 1011, which reads −5: the true answer 11 > 7 does not fit.",
+     "**−7 + −3.** 1001 + 1101 = 1 0110; drop the carry → 0110 = +6: −10 < −8 does not fit.",
+     "**Trap.** The carry out of the top bit is not the overflow test in 2s complement."
+    ],
+    "1": [
+     "**Idea.** Subtraction = add the 2s complement of the second number.",
+     "**Steps.** 7 = 0111 → −7 = 1001. 0100 + 1001 = 1101 = −8 + 4 + 1 = −3.",
+     "**Overflow?** The signs of the inputs differ, so overflow is impossible."
+    ],
+    "2": [
+     "**Idea.** Adding a positive and a negative number moves you toward zero.",
+     "**Why no overflow.** The sum is between the two operands, and both operands fit in range, so the sum fits too.",
+     "**Use.** This is why the hardware only checks for overflow when the two inputs have the same sign."
+    ]
+   }
+  },
+  "N7": {
+   "keys": {
+    "0": [
+     "**Idea.** Normalised form here = 0.1xxx × 2^e: the first bit after the point is 1.",
+     "**Steps.** 101011.0110 needs the point moved 6 places left to become 0.1010110110, which multiplies by 2⁶ to compensate. Exponent −4 + 6 = 2.",
+     "**Check.** Moving the point left increases the exponent."
+    ],
+    "1": [
+     "**Idea.** Write the number in binary, normalise, then fill the three fields.",
+     "**Steps.** 5.75 = 4 + 1 + 0.5 + 0.25 = 101.11₂ = 0.10111 × 2³. Sign 0 (positive). Mantissa (after the point) 10111. Exponent 3 in 4-bit 2s complement = 0011.",
+     "**Trap.** Writing the mantissa with the leading '0.' or using a biased exponent when the question says 2s complement."
+    ],
+    "2": [
+     "**Idea.** Fixed point: the binary point sits at a fixed position; the number is ordinary 2s complement.",
+     "**Steps.** Leading bit 1 → negative. Negate: invert 000001.00, add 0.01 → 000001.01 = 1.25. So the value is −1.25.",
+     "**Check.** As a whole: −32 + 16 + 8 + 4 + 2 + 0 + 0.5 + 0.25 = −1.25."
+    ]
+   }
+  },
+  "N8": {
+   "keys": {
+    "0": [
+     "**Idea.** BCD encodes each **decimal digit** separately in 4 bits.",
+     "**Steps.** 8 → 1000, 6 → 0110. 4 → 0100, 0 → 0000, 9 → 1001.",
+     "**Trap.** Converting the whole number to binary (86 = 1010110) is not BCD."
+    ],
+    "1": [
+     "**Idea.** Split into 4-bit groups; each must be 0000 … 1001 (0–9).",
+     "**Steps.** 0010 = 2, 0101 = 5, 0111 = 7 → 257. In 1100 0011 the group 1100 = 12 is not a digit, so it is invalid."
+    ],
+    "2": [
+     "**Idea.** Even parity: the parity bit makes the total number of 1s even.",
+     "**Steps.** 'B' 1000010 has two 1s (already even) → 0. 'C' 1000011 has three 1s → add 1 to make four."
+    ],
+    "3": [
+     "**Idea.** Odd parity: a valid word has an odd number of 1s.",
+     "**Steps.** 1011 0 has 1 + 0 + 1 + 1 + 0 = 3 ones (odd) → passes the check.",
+     "**Limit.** Parity detects any **odd** number of flipped bits but misses two flips, so 'passes' does not mean 'correct'."
+    ]
+   }
+  },
+  "B1": {
+   "keys": {
+    "0": [
+     "**Idea.** Precedence: brackets, then NOT, then AND, then OR (like −, ×, + in arithmetic).",
+     "**Steps.** Apply each NOT to its single variable, then group each AND, then the ORs are done last.",
+     "**Trap.** Reading A + B'·C as (A + B')·C."
+    ],
+    "1": [
+     "**Idea.** Simplify term by term with the basic laws.",
+     "**Steps.** Anything AND 0 is 0, so A'·B·0 = 0. 1·A = A. Remaining A + 0 + A = A + A = A (idempotence).",
+     "**Check.** Try A = 0 and A = 1: the expression equals A both times."
+    ],
+    "2": [
+     "**Idea.** Combinational = output depends only on the current inputs; sequential = also on stored state (memory).",
+     "**Counter.** The next count depends on the current count, which must be remembered → sequential (flip-flops).",
+     "**Adder.** The sum depends only on the two inputs → combinational."
+    ]
+   }
+  },
+  "B2": {
+   "keys": {
+    "0": [
+     "**Idea.** The dual swaps + ↔ · and 0 ↔ 1, keeping variables and complements unchanged.",
+     "**Steps.** a + (b·c) → a·(b + c); (a + b)·(a + c) → (a·b) + (a·c).",
+     "**Why useful.** If an identity is true, its dual is also true, so every law comes in pairs."
+    ],
+    "1": [
+     "**Idea.** Use the distributive law in the 'OR over AND' form: X + YZ = (X + Y)(X + Z).",
+     "**Steps.** With Y = X' and Z = Y: X + X'Y = (X + X')(X + Y) = 1·(X + Y) = X + Y.",
+     "**Check.** Truth table: when X = 1 both sides are 1; when X = 0 both sides equal Y."
+    ],
+    "2": [
+     "**Idea.** DeMorgan: complement each term, swap + and ·.",
+     "**Steps.** (xy' + x'z)' = (xy')'·(x'z)' = (x' + y)(x + z'). Multiply out: x'x + x'z' + xy + yz' = x'z' + xy + yz'. The term yz' is the consensus of x'z' and xy, so drop it.",
+     "**Check.** F = 1 on rows 001, 011, 100, 101; F' must be 1 on the other four: 000, 010 (x'z') and 110, 111 (xy)."
+    ],
+    "3": [
+     "**Idea.** Consensus theorem: XY + X'Z + YZ = XY + X'Z.",
+     "**Why.** If YZ = 1 then either X = 1 (so XY = 1) or X = 0 (so X'Z = 1); the term YZ never adds a new 1.",
+     "**Spot it.** Two terms contain a variable and its complement (A, A'); the third term is the product of what is left (B·C)."
+    ]
+   }
+  },
+  "B3": {
+   "keys": {
+    "0": [
+     "**Idea.** SOP = an OR of AND-terms; POS = an AND of OR-terms; no nesting deeper than two levels.",
+     "**Single terms.** X·Y·Z' is one product (SOP with one term) and also a product of one-literal sums (POS). X' + Y + Z is likewise both.",
+     "**Neither.** In V·(X·Z + W') an OR sits inside an AND inside an OR: three levels."
+    ],
+    "1": [
+     "**Idea.** Minterms = rows where F = 1 (a variable is primed when it is 0). Maxterms = rows where F = 0 (a variable is primed when it is 1).",
+     "**Steps.** Rows with F = 1: 1, 3, 4, 5. The remaining rows 0, 2, 6, 7 give the maxterms.",
+     "**Check.** Σm and ΠM always use complementary sets of row numbers."
+    ],
+    "2": [
+     "**Idea.** Write 5 in binary: x = 1, y = 0, z = 1.",
+     "**Minterm.** Literal is plain where the bit is 1, primed where 0: x·y'·z (it is 1 only on row 5).",
+     "**Maxterm.** The opposite: primed where the bit is 1: x' + y + z' (it is 0 only on row 5).",
+     "**Check.** m₅' = M₅ by DeMorgan."
+    ]
+   }
+  },
+  "G1": {
+   "keys": {
+    "0": [
+     "**Idea.** Draw the circuit in the order the expression is evaluated: NOT, then AND, then OR.",
+     "**Steps.** A goes through a NOT to make A'. A' and B enter an AND gate. That output and C enter an OR gate, whose output is F.",
+     "**Check.** A = 0, B = 1, C = 0 → A'B = 1 → F = 1."
+    ],
+    "1": [
+     "**Idea.** Count one gate per operator, and an inverter for each complemented variable.",
+     "**Steps.** NOTs for x' and y' (2), ANDs for x·y' and x'·z (2), one OR (1) → 5 gates.",
+     "**Trap.** Forgetting the inverters when complemented inputs are not available."
+    ],
+    "2": [
+     "**Idea.** XOR is 1 when the inputs differ; chained, it is 1 when an odd number of inputs are 1.",
+     "**Steps.** 1 ⊕ 1 = 0, then 0 ⊕ 1 = 1.",
+     "**Use.** That 'odd number of 1s' behaviour is exactly what a parity generator needs."
+    ],
+    "3": [
+     "**Idea.** A NOT after a NOR undoes the inversion.",
+     "**Steps.** NOR gives (A + B)'; NOT gives ((A + B)')' = A + B by involution (double complement).",
+     "**Check.** A = 1, B = 0 → NOR = 0 → NOT = 1 = A + B."
+    ]
+   }
+  },
+  "G2": {
+   "keys": {
+    "0": [
+     "**Idea.** By DeMorgan, x + y = (x'·y')' = NAND(x', y'), and a NAND with both inputs tied makes an inverter.",
+     "**Steps.** NAND(x, x) = x'; NAND(y, y) = y'; NAND(x', y') = x + y. Three gates.",
+     "**Check.** x = 0, y = 0: x' = y' = 1, NAND(1,1) = 0 = x + y."
+    ],
+    "1": [
+     "**Idea.** An SOP maps directly onto two levels of NAND gates (NAND–NAND = AND–OR).",
+     "**Why.** ((AB)'·(CD)')' = AB + CD by DeMorgan.",
+     "**Steps.** NAND(A,B), NAND(C,D), then NAND of those two outputs: 3 gates."
+    ],
+    "2": [
+     "**Idea.** For NAND-only, start from an SOP and use two levels of NAND; complemented inputs need NAND inverters.",
+     "**Steps.** A'B' and BC' each become a NAND (fed by inverted inputs); a final NAND combines them. Inverters for A', B', C' are 3 more gates: 3 + 2 + 1 = 6.",
+     "**For NOR-only.** Start from a POS instead: NOR–NOR = OR–AND.",
+     "**Check.** A = B = 0: A'B' = 1 → F = 1."
+    ]
+   }
+  },
+  "K1": {
+   "keys": {
+    "0": [
+     "**Idea.** Combine terms with x + x'y = x + y and absorption (x + xy = x) until nothing more simplifies.",
+     "**Key steps.** bd' + abd = b(d' + ad) = b(d' + a) (using d' + d·a = d' + a). ab absorbs abc. ab + a'bc' = b(a + c'). Then b·(c' + d') = b·(cd)', and cd + b·(cd)' = cd + b.",
+     "**Check with a K-map.** The 1s of F are exactly the 1s of b + cd."
+    ],
+    "1": [
+     "**Idea.** Factor out the common variable A and simplify the bracket.",
+     "**Steps.** ABC' ⊂ AB (absorption). AB + AB'C = A(B + B'C) = A(B + C). Then A(B + C) + AC' = A(B + C + C') = A.",
+     "**Check.** If A = 0 every term is 0; if A = 1, at least one of B, C, C' is 1."
+    ],
+    "2": [
+     "**Idea.** POS version of the same tricks: (X + Y)(X + Z) = X + YZ.",
+     "**Steps.** (A + B)(A + B' + C) = A + B(B' + C) = A + BC. Multiply by (A' + C): AA' = 0, so A·C + A'BC + BC = AC + BC (A'BC is absorbed by BC).",
+     "**Result.** (A + B)·C. **Check.** C = 0 makes F = 0; C = 1 leaves A + B."
+    ],
+    "3": [
+     "**Idea.** Look for a consensus term and for a variable paired with its complement.",
+     "**Steps.** BC is the consensus of AB and A'C → remove it. AD + A'D = D(A + A') = D.",
+     "**Result.** AB + A'C + D."
+    ],
+    "4": [
+     "**Idea.** When a messy expression has few variables, list its minterms: whatever is left over is easy.",
+     "**Steps.** Expand each term into minterms of A, B, C. Their union is every row except 101.",
+     "**Result.** A function that is 0 only on row 101 is the single maxterm M₅ = A' + B + C'.",
+     "**Check.** A = 1, B = 0, C = 1 → A' + B + C' = 0."
+    ]
+   }
+  },
+  "K2": {
+   "keys": {
+    "0": [
+     "**Idea.** In a K-map, the first and last columns are neighbours (Gray code wraps around).",
+     "**Steps.** m₀ = 000 and m₂ = 010 differ only in b → group them: a'c'. m₅ = 101 has no neighbouring 1 (its neighbours 100, 111, 001 are all 0), so it stays as its own minterm ab'c.",
+     "**Result.** a'c' + ab'c."
+    ],
+    "1": [
+     "**Idea.** Map each product term to the cells it covers, then group.",
+     "**Steps.** xy → 110, 111; yz' → 010, 110; x'y'z → 001. The cell 001 has no neighbour that is 1, so it remains a 3-literal term.",
+     "**Result.** The expression is already minimal."
+    ],
+    "2": [
+     "**Idea.** Use the largest groups (powers of 2) that cover every 1, allowing overlap and wrap-around.",
+     "**Groups.** m2, 3, 6, 7 = B (a group of 4). m0, m2 = A'C'. m5, m7 = AC.",
+     "**Check.** Every 1 is covered: 0 (A'C'), 2, 3, 6, 7 (B), 5 (AC)."
+    ],
+    "3": [
+     "**Idea.** In a 4-variable map, the four corners (m0, 2, 8, 10) form one group because the edges wrap both ways.",
+     "**Groups.** Corners → B'D'. m1, 3, 5, 7 → A'D. m10, 11, 14, 15 → AC.",
+     "**Check.** Every listed minterm is in at least one group, and no group can be made larger."
+    ]
+   }
+  },
+  "K3": {
+   "keys": {
+    "0": [
+     "**Idea.** First list the minterms of each product term, then group on the map.",
+     "**Groups.** Corners m0, 2, 8, 10 → B'D'. m9, 11, 13, 15 → AD. m10, 11, 14, 15 → AC.",
+     "**Check.** 0, 2 (B'D'), 8, 10 (B'D'), 9, 11, 13, 15 (AD), 14 (AC)."
+    ],
+    "1": [
+     "**Idea.** Terms that list every combination of some variables collapse to the remaining variable.",
+     "**Steps.** A'B'C + A'BC + AB'C + ABC = C (all four values of A, B). A'BD' + ABD' = BD'. A'B'D + AB'D = B'D.",
+     "**Note.** BD' + B'D is B ⊕ D, so F = C + (B ⊕ D)."
+    ],
+    "2": [
+     "**Idea.** Map, then take the essential prime implicants.",
+     "**Groups.** m12–15 → AB. m9, 11, 13, 15 → AD. m5, 7, 13, 15 → BD.",
+     "**Essential.** Each group has a 1 no other group covers (12 only in AB, 9 only in AD, 5 only in BD), so all three are needed."
+    ],
+    "3": [
+     "**Idea.** An essential PI covers some 1 that no other PI covers; a minimal SOP must include all of them.",
+     "**Why non-essential PIs appear.** Sometimes the essentials leave some 1s uncovered, and you then pick the cheapest PIs to cover the rest. Those PIs are prime but not essential."
+    ]
+   }
+  },
+  "K4": {
+   "keys": {
+    "0": [
+     "**Idea.** Use a don't-care (X) as 1 when it makes a group bigger; otherwise treat it as 0.",
+     "**Groups.** Corners m0 (X), 2, 8, 10 → B'D'. m7 (X), 15 → BCD.",
+     "**Why no A'B'.** m1 and m3 are only X's; you never have to cover an X, so adding a term for them only costs gates."
+    ],
+    "1": [
+     "**Idea.** Minimal POS: group the **0s**, which gives F'; then apply DeMorgan.",
+     "**Steps.** The 0s are m1, 3, 4, 5, 6, 7, 12. Groups: A'D (1, 3, 5, 7), A'B (4–7), BC'D' (4, 12). F' = A'D + A'B + BC'D'.",
+     "**DeMorgan.** Each AND-term becomes an OR-term with every literal complemented: (A + D')(A + B')(B' + C + D)."
+    ],
+    "2": [
+     "**Idea.** List the 0s of F, group them into F', then complement.",
+     "**Steps.** F = 0 when D = 0 and neither AB nor A'C is 1: m0, 4, 8, 10. Groups: m0, 4 → A'C'D'; m8, 10 → AB'D'.",
+     "**DeMorgan.** (A'C'D')' = A + C + D; (AB'D')' = A' + B + D."
+    ],
+    "3": [
+     "**Idea.** A don't-care input combination never occurs (or its output is ignored).",
+     "**So.** You may choose its value independently in each grouping decision; the circuit you build will give some fixed value, but no correct use of the circuit ever sees it."
+    ]
+   }
+  },
+  "A1": {
+   "keys": {
+    "0": [
+     "**Idea.** S is 1 when an odd number of inputs are 1; C is 1 when at least two are 1.",
+     "**Gates.** S = X ⊕ Y ⊕ Z (two XORs). C = XY + Z(X ⊕ Y): reuse the first XOR, two ANDs, one OR.",
+     "**Check.** X = 1, Y = 1, Z = 0: X ⊕ Y = 0, S = 0; XY = 1, C = 1."
+    ],
+    "1": [
+     "**Idea.** A full adder adds three bits; the result is between 0 and 3, a 2-bit number C S.",
+     "**Steps.** 1 + 1 + 1 = 3 = 11₂ → C = 1, S = 1."
+    ],
+    "2": [
+     "**Idea.** A truth table needs one row per input combination: 2^(number of inputs).",
+     "**Count.** 4 bits of X + 4 bits of Y + carry-in = 9 inputs → 2⁹ = 512 rows, with 5 outputs. A K-map works only up to about 4–6 variables.",
+     "**Better.** Design one bit (the full adder) and repeat it: hierarchical design."
+    ],
+    "3": [
+     "**Idea.** 'At least two of three' → list the rows with two or three 1s: 011, 101, 110, 111 = m3, 5, 6, 7.",
+     "**K-map.** Each of the three pairs (3,7), (5,7), (6,7) overlaps at m7: BC, AC, AB.",
+     "**Check.** A = 1, B = 1, C = 0: AB = 1 → F = 1. A = 1 only: every product is 0.",
+     "**Link.** It is the full adder's carry: a carry appears when at least two of the three bits are 1."
+    ]
+   }
+  },
+  "A2": {
+   "keys": {
+    "0": [
+     "**Idea.** One full adder per bit; the carry-out of bit i feeds the carry-in of bit i + 1.",
+     "**Wiring.** FA1 gets X1, Y1 and C1 (the input carry, 0 for addition); its C2 goes to FA2, and so on up to C5, the carry out of the whole adder.",
+     "**Why 'ripple'.** A change in C1 travels through every block in turn, which makes it slow for many bits."
+    ],
+    "1": [
+     "**Model.** Each gate level costs t. In one full adder the carry-out needs 2 levels after its carry-in arrives.",
+     "**Steps.** The carry into stage n arrives at 2(n − 1)t + (setup), and the lecture's counting gives Sₙ at 2n·t and Cₙ₊₁ at (2n + 1)·t.",
+     "**Point.** Delay grows linearly with n; the last carry sets the speed of the whole adder.",
+     "**Tip.** Memorise the lecture's formulas, since the exact constant depends on how gates are counted."
+    ],
+    "2": [
+     "**Idea.** Gᵢ = XᵢYᵢ (this position creates a carry); Pᵢ = Xᵢ ⊕ Yᵢ (this position passes an incoming carry on).",
+     "**Build C₃.** Start from C₃ = G₂ + P₂C₂ and substitute C₂ = G₁ + P₁C₁: C₃ = G₂ + P₂G₁ + P₂P₁C₁.",
+     "**Meaning.** Each term is one way a carry can reach position 3. All terms are computed in parallel from the inputs, so no waiting for ripple."
+    ],
+    "3": [
+     "**Idea.** X − Y = X + (−Y) = X + Y' + 1 in 2s complement.",
+     "**XOR trick.** Y ⊕ M = Y when M = 0 and Y' when M = 1, so one control line selects invert or not.",
+     "**The +1.** It comes for free by feeding M into the carry-in C₁.",
+     "**Check.** M = 1, X = 0101 (5), Y = 0011 (3): 0101 + 1100 + 1 = 1 0010 → 0010 = 2."
+    ]
+   }
+  },
+  "M1": {
+   "keys": {
+    "0": [
+     "**Idea.** A decoder has one output per minterm of its inputs: exactly one output is 1.",
+     "**Steps.** Inverters make X' and Y'. Output 0 = X'Y', 1 = X'Y, 2 = XY', 3 = XY (X is the high bit).",
+     "**Check.** X = 1, Y = 0 → only XY' = output 2 is 1."
+    ],
+    "1": [
+     "**Idea.** In a priority encoder the highest active input wins; the outputs xy give its index; V says whether any input is active.",
+     "**x (high bit).** The winner is 2 or 3 whenever D₂ or D₃ is 1 → x = D₂ + D₃.",
+     "**y (low bit).** The winner is 3 (D₃ = 1), or the winner is 1: D₁ = 1 with D₂ = 0 and D₃ = 0. D₃ + D₁D₂'D₃' simplifies to D₃ + D₁D₂' (by X + X'Y = X + Y with X = D₃).",
+     "**Check.** D₁ = D₂ = 1: winner 2 → x = 1, y = D₃ + D₁D₂' = 0 → '10'. ✓"
+    ],
+    "2": [
+     "**Idea.** Use the two high input bits to pick which 'block of four' is active, and the two low bits to pick the line inside it.",
+     "**Steps.** Decoder 0 takes w, x; its output k turns on (enables) decoder k + 1. All four second-level decoders take y, z. Line j of the enabled decoder k is minterm 4k + j.",
+     "**Check.** wxyz = 1001 (9): first decoder output 2 → third decoder; y z = 01 → its line 1 → minterm 8 + 1 = 9."
+    ],
+    "3": [
+     "**Idea.** A decoder already makes every minterm; an OR of the right outputs builds any function.",
+     "**SOP way.** OR the five 1-rows: outputs 0, 1, 4, 6, 7.",
+     "**Complement way.** F is 0 on rows 2, 3, 5. OR those three gives F'; a NOR gives F directly.",
+     "**Rule.** Pick whichever set (1s or 0s) is smaller to save gate inputs."
+    ]
+   }
+  },
+  "M2": {
+   "keys": {
+    "0": [
+     "**Idea.** A 4:1 MUX outputs the data line whose number is on the selects: F = S₁'S₀'I₀ + S₁'S₀I₁ + S₁S₀'I₂ + S₁S₀I₃.",
+     "**Gates.** 2 inverters for the selects, 4 three-input ANDs (one per term), 1 four-input OR.",
+     "**Check.** S₁S₀ = 10 → only the third AND can be 1 → F = I₂."
+    ],
+    "1": [
+     "**8:1.** Put A B C on the selects; data line k gets F's value on row k: 0 1 0 1 0 1 1 0.",
+     "**4:1 trick.** Put A B on the selects; for each pair of rows (C = 0, C = 1) the data line is 0, 1, C or C'.",
+     "**Pairs.** AB = 00: rows 0, 1 → 0, 1 → C. 01: rows 2, 3 → 0, 1 → C. 10: rows 4, 5 → 0, 1 → C. 11: rows 6, 7 → 1, 0 → C'.",
+     "**Check.** A = 1, B = 1, C = 0 → I₃ = C' = 1 = F(6). ✓"
+    ],
+    "2": [
+     "**Decoder way.** A 4×16 decoder produces all 16 minterms of A B C D; each function is an OR of its own minterm outputs. One decoder serves all three functions.",
+     "**MUX way.** With an 8:1 MUX, A B C go on the selects; for each row pair (D = 0, D = 1) the data input is 0, 1, D or D'.",
+     "**Example.** F₁, ABC = 010: minterms 4 (D = 0) is 1, 5 (D = 1) is 0 → data = D'.",
+     "**Check.** The SOPs F₂ = BD + B'D' and F₃ = AB + A'C confirm the tables."
+    ],
+    "3": [
+     "**Idea.** Demux: send input D to the output chosen by the selects. Decoder with enable: make the chosen output equal E.",
+     "**Same equations.** Output k = E·(minterm k of the selects) = D·(minterm k).",
+     "**So.** One circuit, two names: it is the select signal you call 'address' and the enable you call 'data'."
+    ]
+   }
+  },
+  "M3": {
+   "keys": {
+    "0": [
+     "**Idea.** An edge-triggered D flip-flop samples D only at the clock edge; changes between edges are ignored.",
+     "**Steps.** At the next edge D = 0, so Q becomes (stays) 0.",
+     "**Trap.** Thinking the 1 that came and went is 'remembered': that is a latch's behaviour, not a flip-flop's."
+    ],
+    "1": [
+     "**Idea.** One D flip-flop stores one bit.",
+     "**Steps.** A MIPS register is one word = 32 bits → 32 flip-flops, all clocked together. The register file holds 32 of these registers (1024 flip-flops)."
+    ],
+    "2": [
+     "**Idea.** Combinational = output depends only on present inputs.",
+     "**ROM read.** The address goes in, the stored word comes out; the contents never change during operation, so it is a fixed function of the address (a stored truth table).",
+     "**Trap.** 'It is memory, so sequential': a RAM you write is stateful; reading a ROM is not."
+    ]
+   }
+  },
+  "W1": {
+   "keys": {
+    "0": [
+     "**Idea.** n − 1 bits carry the magnitude: from 0 to 2ⁿ⁻¹ − 1, with either sign.",
+     "**n = 8.** 2⁷ − 1 = 127 → −127 … +127.",
+     "**Two zeros.** 0 0000000 is +0 and 1 0000000 is −0, so only 255 distinct values."
+    ],
+    "1": [
+     "**Sign-magnitude negation.** Flip only the sign bit; the magnitude bits stay the same.",
+     "**1s complement of −12.** 12 = 00001100 → flip every bit → 11110011.",
+     "**The slide's formula.** In n-bit 1s complement, −N is stored as (2ⁿ − 1) − N: 255 − 12 = 243 = 11110011. Same answer."
+    ],
+    "2": [
+     "**Rule.** Add; if a carry leaves the top bit, add it back at the bottom (end-around carry).",
+     "**−0.** +5 + −5 = 1111, which is the second zero of 1s complement.",
+     "**Overflow test.** Two inputs of the same sign giving a result of the other sign. Only −3 + −7 does that: −10 is below −7."
+    ],
+    "3": [
+     "**2s complement rule.** Discard the carry out; overflow only when both inputs have the same sign and the result's sign differs.",
+     "**−2 + −6.** 1110 + 1010 = 1 1000 → 1000 = −8. −8 fits in 4 bits (range −8 … +7), so no overflow.",
+     "**−3 + −6.** 1101 + 1010 = 1 0111 → 0111 = +7: two negatives gave a positive → overflow (−9 < −8).",
+     "**+5 + +6.** 0101 + 0110 = 1011 = −5: two positives gave a negative → overflow (11 > 7)."
+    ],
+    "4": [
+     "**Idea.** 8-bit range is −128 … +127.",
+     "**First sum.** 112 + 48 = 160 does not fit; the result bits 10100000 read −96, and positive + positive = negative signals overflow.",
+     "**Second sum.** −112 + −16 = −128 fits exactly; the result 10000000 = −128 has the right sign → no overflow.",
+     "**Trap.** The carry out of bit 7 in the second sum is not an overflow."
+    ],
+    "5": [
+     "**Method.** (1) Convert to binary, (2) normalise to 0.1xxxx × 2^e, (3) sign bit, 5 mantissa bits after the point, exponent in 4-bit 2s complement.",
+     "**−6.5.** 110.1₂ = 0.1101 × 2³ → sign 1, mantissa 11010, exponent 0011.",
+     "**0.1875.** 3/16 = 0.0011₂ = 0.11 × 2⁻² → mantissa 11000, exponent −2 = 1110.",
+     "**3.75.** 11.11₂ = 0.1111 × 2² → 0 11110 0010."
+    ],
+    "6": [
+     "**BCD.** Each digit separately: 2 → 0010, 3 → 0011, 4 → 0100.",
+     "**Binary.** 234 = 128 + 64 + 32 + 8 + 2 = 11101010.",
+     "**Trade-off.** BCD is trivial to display (digit by digit) but uses more bits and wastes codes 1010–1111; adding two BCD digits can give an invalid code and needs a +6 correction."
+    ],
+    "7": [
+     "**Odd parity.** Choose the parity bit so the total count of 1s is odd.",
+     "**1011011.** Five 1s, already odd → 0. **1011100.** Four 1s → 1.",
+     "**Detection.** Parity notices a change of the count from odd to even: one flipped bit is caught, two flipped bits are not."
+    ]
+   }
+  },
+  "W2": {
+   "keys": {
+    "0": [
+     "**Idea.** Factor out A, then simplify the bracket with absorption and X + X'Y = X + Y.",
+     "**Steps.** C' + BC' = C' (absorption). C' + B'C = C' + B' (X + X'Y form with X = C'). B + B' = 1.",
+     "**Check.** F is 1 exactly when A = 1: minterms 4–7."
+    ],
+    "1": [
+     "**Idea.** Use (X + Y)(X + Z) = X + YZ to merge the first two factors.",
+     "**Steps.** X = A: (A + B)(A + B' + C) = A + B(B' + C) = A + BC. Then multiply out with (A' + C); AA' = 0; A'BC + BC = BC.",
+     "**Check.** The 1-rows are 011, 101, 111 = m3, 5, 7: C = 1 and (A or B)."
+    ],
+    "2": [
+     "**Consensus.** AB + A'C already covers every case where BC = 1, so BC is redundant.",
+     "**Merge.** AD + A'D = D.",
+     "**Result.** AB + A'C + D."
+    ],
+    "3": [
+     "**Idea.** With only 3 variables, an 8-row truth table beats long algebra.",
+     "**Steps.** Evaluate F for each row; only ABC = 101 gives 0.",
+     "**Write it.** A function with a single 0 is that maxterm: M₅ = A' + B + C' (literal primed where the bit is 1)."
+    ],
+    "4": [
+     "**Groups.** m2, 3, 6, 7 → B (largest group). m5, 7 → AC. m0, 2 → A'C' (wrap-around between the first and last columns).",
+     "**Check.** All six 1s covered, three terms, no group can grow."
+    ],
+    "5": [
+     "**Groups.** Corners m0, 2, 8, 10 → B'D'. m1, 3, 5, 7 → A'D. m10, 11, 14, 15 → AC.",
+     "**Check.** m0 2 8 10 (B'D'), 1 3 5 7 (A'D), 11 14 15 (AC): all eleven 1s covered."
+    ],
+    "6": [
+     "**Idea.** (x + y)(x + y') = x + yy' = x + 0 = x (distributive law).",
+     "**Then.** x(x' + z) = xx' + xz = 0 + xz.",
+     "**Check.** F = 1 only when x = 1 and z = 1."
+    ],
+    "7": [
+     "**Steps.** Complement each product (DeMorgan) and AND them: (AB')' = A' + B; (C'D)' = C + D'. Multiply out the two sums: A'C + A'D' + BC + BD'.",
+     "**Check.** A = 1, B = 0, C = 0, D = 0: F = AB' = 1, so F' must be 0: A'C = 0, A'D' = 0, BC = 0, BD' = 0. ✓"
+    ]
+   }
+  },
+  "W3": {
+   "keys": {
+    "0": [
+     "**Idea.** One gate per operator, one inverter per primed variable.",
+     "**Counting.** F1 = x·y·z' needs z' and one 3-input AND. F2 = x + y'z needs y', an AND and an OR. F3 = xy' + x'z needs x', y', two ANDs and an OR."
+    ],
+    "1": [
+     "**NAND.** NOT x = NAND(x, x). AND = NAND followed by a NAND-inverter. OR = NAND(x', y') = x + y (DeMorgan).",
+     "**NOR.** NOT x = NOR(x, x). OR = NOR followed by a NOR-inverter. AND = NOR(x', y') = x·y.",
+     "**Why it matters.** Since NOT, AND, OR can all be built, NAND (or NOR) alone can build any circuit: it is a universal gate."
+    ],
+    "2": [
+     "**Idea.** NOR-only fits a POS: each sum is a NOR (gives the complement of the sum), and a final NOR of the complements gives the product.",
+     "**Steps.** (A + B)' = NOR(A, B). (C' + D)' = NOR(C', D). E' = NOR(E, E). G = NOR of the three = (A + B)(C' + D)E by DeMorgan.",
+     "**Count.** 4 NORs, +1 if C' must be made by another NOR inverter."
+    ],
+    "3": [
+     "**Steps.** NAND(x, y) = (xy)' = x' + y'. NOR(x, z) = (x + z)' = x'z'. OR them: x' + y' + x'z'.",
+     "**Simplify.** x'z' is absorbed by x': result x' + y'.",
+     "**Check.** x = 1, y = 1: both NAND and NOR give 0 → F = 0, and x' + y' = 0. ✓"
+    ],
+    "4": [
+     "**Construction.** t = NAND(x, y). Then a = NAND(x, t), b = NAND(y, t), and F = NAND(a, b) = x ⊕ y.",
+     "**Check.** x = 1, y = 0: t = 1, a = NAND(1,1) = 0, b = NAND(0,1) = 1, F = NAND(0,1) = 1. ✓",
+     "**Why NAND.** In CMOS a NAND needs 4 transistors and is faster than AND (which is NAND + inverter)."
+    ]
+   }
+  },
+  "W4": {
+   "keys": {
+    "0": [
+     "**Minterm numbers.** Read a b c as a binary number: 000 = 0, 010 = 2, 101 = 5.",
+     "**Mapping terms.** xy covers both z values (110, 111); yz' covers both x values (010, 110); x'y'z is a single cell (001)."
+    ],
+    "1": [
+     "**Method.** First find every prime implicant (largest groups that cannot grow), then mark the 1s covered by only one PI: their PIs are essential.",
+     "**Essentials.** m4, m7, m13, m14 each sit in exactly one PI, so A'C'D', A'CD, AC'D, ACD' are essential.",
+     "**Finish.** The 1s still uncovered (m2, m3, m8, m9, m10, m11) need B'D' and B'C.",
+     "**Trap.** Starting with the biggest groups first can leave you with extra terms."
+    ],
+    "2": [
+     "**Method.** Take the essential PIs first.",
+     "**Essentials.** m4 only in A'BC'; m3 only in A'CD; m9 only in AC'D; m14 only in ABC. Together they cover every 1.",
+     "**Why not BD.** The quad m5, 7, 13, 15 is a prime implicant, but every one of its cells is already covered, so it only adds cost."
+    ],
+    "3": [
+     "**SOP.** Groups on the 1s: AC (m10, 11, 14, 15), AD (m9, 11, 13, 15), B'D' (corners).",
+     "**POS.** Group the 0s (m1, 3, 4, 5, 6, 7, 12): A'B (4–7), A'D (1, 3, 5, 7), BC'D' (4, 12) → F'. DeMorgan turns each AND-term into an OR-term with complemented literals."
+    ],
+    "4": [
+     "**Don't-cares.** Use m0 to complete the corner quad B'D' and m7 to pair with m15 as BCD.",
+     "**No A'B'.** An X never has to be covered.",
+     "**POS.** Group the 0s, again using X's as 0 where it helps: BC' (4, 5, 12, 13), BD' (4, 6, 12, 14), B'D (1, 3, 9, 11 using X's 1, 3) → F' ; complement each term."
+    ],
+    "5": [
+     "**Essential first.** BD (m5, 7, 13, 15) is essential (m13 only there).",
+     "**Remaining 1s.** m3 → A'B'C; m4 → A'BC'; m8 → AB'D'. Each of these is the only PI that covers that minterm; m2 and m10 are covered along the way."
+    ],
+    "6": [
+     "**Idea.** A 6-variable map is four 4-variable maps; cells in the same position of neighbouring maps are adjacent too.",
+     "**Tip.** Write each minterm in binary and look for pairs differing in one bit; this is practice only and unlikely on the exam."
+    ]
+   }
+  },
+  "W5": {
+   "keys": {
+    "0": [
+     "**Idea.** Translate the word problem into one condition per row.",
+     "**Row 110.** A = 1 (a vehicle on the main road), B = 1 (pedestrian), C = 0 (no emergency): the rules say the warning must stay off.",
+     "**Check.** Rows with C = 1 always give 1 (emergency), which matches the K-map."
+    ],
+    "1": [
+     "**Idea.** Two cells can be grouped only if they differ in one bit.",
+     "**Here.** 0, 3, 6, 9, 12, 15 in binary: 0000, 0011, 0110, 1001, 1100, 1111 — every pair differs in at least two bits.",
+     "**So.** No simplification: six 4-literal terms. Saying why earns the marks."
+    ],
+    "2": [
+     "**Rows.** At least two 1s: 011, 101, 110, 111 → m3, 5, 6, 7.",
+     "**Groups.** (3, 7) BC, (5, 7) AC, (6, 7) AB.",
+     "**Same as.** The full adder carry."
+    ],
+    "3": [
+     "**S.** 1 when an odd number of inputs are 1: rows 1, 2, 4, 7. On the K-map these form a checkerboard, so no grouping; the compact form is X ⊕ Y ⊕ Z.",
+     "**C.** 1 when at least two inputs are 1: rows 3, 5, 6, 7 → XY + XZ + YZ."
+    ],
+    "4": [
+     "**Method.** Write the table for inputs 0–9 (output = input + 3), mark 10–15 as don't-cares, then one K-map per output.",
+     "**Z.** The last bit of n + 3 is the inverse of the last bit of n → D'.",
+     "**Y.** Is 1 when C and D are equal → CD + C'D'.",
+     "**Check.** Input 5 (0101) → 8 (1000): W = A + BC + BD = 0 + 0 + 1 = 1 ✓, X = B'C + B'D + BC'D' = 0 ✓, Y = CD + C'D' = 0 ✓, Z = D' = 0 ✓."
+    ],
+    "5": [
+     "**Build.** Cᵢ₊₁ = Gᵢ + PᵢCᵢ; substitute the previous carry repeatedly.",
+     "**Why faster.** All G and P are ready after one gate delay; each carry is then one AND level and one OR level, independent of the bit position. Ripple needs 2 delays per bit, so the last carry of n bits waits about 2n delays.",
+     "**Cost.** Gates with more inputs (C₄ needs a 4-input AND)."
+    ]
+   }
+  },
+  "W6": {
+   "keys": {
+    "0": [
+     "**Idea.** Highest active input wins (D3 > D2 > D1 > D0).",
+     "**x.** Winner is 2 or 3 → D2 + D3.",
+     "**y.** Winner is 3, or winner is 1 (D1 with D2 and D3 off) → D3 + D1D2'D3' = D3 + D1D2'.",
+     "**V.** Valid when any input is 1."
+    ],
+    "1": [
+     "**Idea.** An enable must turn every output off; it is enough to AND E into each sub-decoder's enable.",
+     "**3×8.** x' enables the decoder for outputs 0–3 and x the one for 4–7; with E: E·x' and E·x.",
+     "**4×16.** Same with w: E·w' and E·w."
+    ],
+    "2": [
+     "**Idea.** Two levels: the high bits choose one of four decoders, the low bits choose the line.",
+     "**Check.** wxyz = 1110 (14): first decoder output 3 → fourth decoder; yz = 10 → its line 2 → 4·3 + 2 = 14."
+    ],
+    "3": [
+     "**Idea.** The decoder outputs are the 8 minterms of X Y Z; an OR of the rows where an output is 1 builds that output.",
+     "**S.** Rows with an odd number of 1s: 1, 2, 4, 7. **C.** Rows with at least two 1s: 3, 5, 6, 7."
+    ],
+    "4": [
+     "**Method.** For each AB pair, look at the two rows (C = 0, C = 1) and decide 0, 1, C or C'.",
+     "**Rows.** AB = 00: rows 0, 1 → 0, 1 → C. 01: rows 2, 3 → 1, 0 → C'. 10: rows 4, 5 → 1, 0 → C'. 11: rows 6, 7 → 0, 1 → C."
+    ],
+    "5": [
+     "**Idea.** The low two select bits pick inside each group of four; the top bit picks the group.",
+     "**Check.** S2S1S0 = 110 (6): S1S0 = 10 makes the second 4:1 mux output I6; S2 = 1 makes the 2:1 mux pick that one."
+    ]
+   }
+  },
+  "U9": {
+   "keys": {
+    "0": [
+     "**Plan.** Counter i in $t0 for the A[i] + i value; pointer $a0 for the address (+4 each time).",
+     "**Body.** lw element, add i, sw back, increment both.",
+     "**Check.** A = [1, 1, 1] → [1, 2, 3]."
+    ],
+    "1": [
+     "**Positive.** slt $t2, $zero, x → 1 when 0 < x; if 0, skip.",
+     "**Even.** andi x, 1 keeps the last bit; 1 means odd → skip.",
+     "**Halve.** srl by 1 is safe because x is already known to be positive."
+    ],
+    "2": [
+     "**Method.** Follow the path for each kind of element through the code and count lines on that path only.",
+     "**Tip.** Count the shared loop overhead (test, load, increment, jump) once per element, then add the lines of the branch actually taken."
+    ],
+    "3": [
+     "**Method.** Assign addresses from 0x00400000 in steps of 4, then encode each line; branch offsets use (target − (PC + 4)) / 4.",
+     "**Self-check.** Recompute every branch offset at the end; most lost marks are offset errors."
+    ]
+   }
+  },
+  "U10": {
+   "keys": {
+    "0": [
+     "**Idea.** Add the low words; a carry happened exactly when the unsigned result is smaller than one of the inputs.",
+     "**Steps.** addu low → sltu (sum < Xlo) = carry → addu high → add carry.",
+     "**Why addu.** Plain add traps on signed overflow; these are pieces of a 64-bit number, so overflow in a piece is normal."
+    ],
+    "1": [
+     "**Idea.** A borrow from the high word is needed when Xlo < Ylo as unsigned numbers.",
+     "**Steps.** subu low, sltu borrow, subu high, subtract the borrow.",
+     "**Why unsigned.** The low 32 bits of a 64-bit number carry no sign."
+    ],
+    "2": [
+     "**Idea.** Signed comparison misreads low words whose top bit is 1 as negative.",
+     "**Counterexample.** 0x7FFFFFFF + 1 = 0x80000000: as signed this is negative and slt reports sum < X → false carry. As unsigned it is just bigger → no carry (correct)."
+    ],
+    "3": [
+     "**Plan.** Three loops: i (rows of A), j (columns of B), k (inner). Reset sum for each (i, j); accumulate A[i][k]·B[k][j]; store C[i][j] after the k loop.",
+     "**Row-major offset.** element [r][c] of a 3×3 int matrix is at 4·(3r + c).",
+     "**3r without mul.** 3r = 2r + r: sll by 1 then add."
+    ],
+    "4": [
+     "**Count.** The k loop runs n times for each of the n × n (i, j) pairs → n³.",
+     "**3×3.** 27."
+    ]
+   }
+  },
+  "P1": {
+   "keys": {
+    "0": [
+     "**Rule.** Memory instructions move data between registers and memory; calculation instructions compute on registers; control flow changes the PC.",
+     "**Note.** sll is a calculation (a shift), not memory."
+    ],
+    "1": [
+     "**Trace.** res adds i for i = 1 … 9 (the loop stops when i reaches 10).",
+     "**Formula.** 1 + … + n = n(n + 1)/2 = 9 · 10 / 2 = 45."
+    ],
+    "2": [
+     "**Idea.** 'Simplicity favours regularity.'",
+     "**Benefits.** Fetch always reads 4 bytes, the opcode and register fields are always in the same bit positions, so the decoder is simple and fast, and pipelining is easy.",
+     "**Cost.** Some instructions waste bits, and large constants need two instructions."
+    ]
+   }
+  },
+  "P2": {
+   "keys": {
+    "0": [
+     "**Rule.** Aligned = multiple of 4.",
+     "**Check.** 4000 / 4 = 1000 ✓. 4002 / 4 = 1000.5 ✗. 0x100C → last hex digit C (12) ✓. 0x1006 → 6 ✗."
+    ],
+    "1": [
+     "**Rule.** Offset = index × size of one element (4 bytes for int).",
+     "**So.** A[10] → 40($s3)."
+    ],
+    "2": [
+     "**Idea.** Make the common case fast: 0 is used everywhere.",
+     "**Uses.** Copy (add rd, rs, $zero), clear (add rd, $zero, $zero), load a small constant (addi rd, $zero, k), compare with 0 (beq rs, $zero, L). These remove the need for separate move/clear instructions."
+    ]
+   }
+  },
+  "P3": {
+   "keys": {
+    "0": [
+     "**Idea.** One addition per instruction; a $t register holds the running sum.",
+     "**Check.** a = 1, b = 2, c = 3, d = 4 → $t0 = 3, 6 → $s4 = 10."
+    ],
+    "1": [
+     "**Steps.** a − b into a temporary, then add c into z.",
+     "**Check.** a = 9, b = 4, c = 1 → 5 → 6."
+    ],
+    "2": [
+     "**Idea.** A mask of 1s keeps bits; 0s clear them. The last 12 bits need twelve 1s = 0xFFF.",
+     "**Result.** The last three hex digits of $t1 (0x09C35D9C) survive: 0xD9C."
+    ],
+    "3": [
+     "**Why.** NOR(x, 0) = NOT(x OR 0) = NOT x. MIPS has no NOT instruction, so this one line is the standard trick."
+    ]
+   }
+  },
+  "P4": {
+   "keys": {
+    "0": [
+     "**Offsets.** A[1] → 4, A[3] → 12.",
+     "**Steps.** lw A[1], add h, sw to A[3]."
+    ],
+    "1": [
+     "**Idea.** Swap two neighbouring words: load both, store both crossed over.",
+     "**Line by line.** k × 4 → byte offset; + v → address of v[k]; load v[k] and v[k+1] (offset 4); store each into the other's place.",
+     "**Why it works.** Both old values sit in registers before either store happens."
+    ],
+    "2": [
+     "**Idea.** Variable index → address = base + 4i.",
+     "**Steps.** sll by 2, add base, lw 0(...) straight into g's register."
+    ]
+   }
+  },
+  "P5": {
+   "keys": {
+    "0": [
+     "**Read the code.** If i == j, jump over the add. So the add (f = 0) runs only when i != j.",
+     "**Answer.** if (i != j) f = 0;"
+    ],
+    "1": [
+     "**Pattern.** Loop: test the opposite condition and leave; body; jump back.",
+     "**Here.** while (j == k) → leave with bne j, k.",
+     "**Check.** j = k: body runs again and again; j ≠ k: exit at once."
+    ],
+    "2": [
+     "**Pattern.** init; Loop: exit test; body; update; j Loop.",
+     "**Exit test.** i < 10 is false when i == 10, so beq i, 10 → Exit (needs 10 in a register).",
+     "**Check.** a grows by 5 ten times: +50."
+    ],
+    "3": [
+     "**Trace.** $t1 = 20 before the loop; after the body $t1 = 19. beq jumps only if $t1 == 0, so it falls through.",
+     "**Answers.** 6 instructions, $t2 = 10 + 10 = 20."
+    ],
+    "4": [
+     "**Trace.** $t0 = 0, $t1 = 0, $t2 = 4. The body (add, addi, bne) runs for $t0 = 0, 1, 2, 3.",
+     "**CPI.** Setup 3 × 1. Each iteration 1 + 1 + 4 = 6 cycles × 4 = 24. Total 27 cycles / 15 instructions = 1.8."
+    ]
+   }
+  },
+  "P6": {
+   "keys": {
+    "0": [
+     "**Fields.** R-format op 0; rs = 7, rt = 5 (the sources); rd = 10 (the destination); funct 32 = add.",
+     "**Hex.** Regroup the 32 bits by 4: 0000 0000 1110 0101 0101 0000 0010 0000."
+    ],
+    "1": [
+     "**Fields.** I-format op 35 = lw; rs = 8 (base register), rt = 9 (destination), imm = 12.",
+     "**Hex.** 1000 1101 0000 1001 0000 0000 0000 1100 = 0x8D09000C."
+    ],
+    "2": [
+     "**Shift fields.** rs = 0, rt = source (9), rd = destination (8), shamt = 4, funct 0 = sll.",
+     "**Hex.** 0000 0000 0000 1001 0100 0001 0000 0000 = 0x00094100."
+    ],
+    "3": [
+     "**Idea.** The immediate is 16 bits, sign-extended: 2s complement range −2¹⁵ … 2¹⁵ − 1.",
+     "**Larger constants.** Use lui + ori."
+    ]
+   }
+  },
+  "P7": {
+   "keys": {
+    "0": [
+     "**Formula.** imm = (target − (PC + 4)) / 4 = (0 − 16) / 4 = −4.",
+     "**Binary.** −4 = 1111 1111 1111 1100."
+    ],
+    "1": [
+     "**Idea.** Addresses of instructions end in 00, so j stores the address ÷ 4 in 26 bits; the CPU rebuilds it with the top 4 bits of PC.",
+     "**Steps.** 8 ÷ 4 = 2."
+    ],
+    "2": [
+     "**Steps.** lui writes 0x1234 into the upper 16 bits (lower half 0); ori fills the lower 16 bits.",
+     "**Why ori.** ori zero-extends its constant. addi would sign-extend 0xABCD (top bit 1) to 0xFFFFABCD and corrupt the upper half."
+    ],
+    "3": [
+     "**Idea.** A branch reaches about ±32 K instructions; j reaches anywhere in the same 256 MB region.",
+     "**Trick.** Invert the test (bne) to skip over an unconditional j to the far label."
+    ]
+   }
+  },
+  "D1": {
+   "keys": {
+    "0": [
+     "**CISC.** Rich, complex instructions that do a lot of work each.",
+     "**RISC.** Simple fixed-length instructions; only load/store touch memory."
+    ],
+    "1": [
+     "**Stack.** Push both operands; Sub pops B then A and pushes A − B; Pop stores to D.",
+     "**Accumulator.** The accumulator holds A, then subtracts B from memory, then is stored."
+    ],
+    "2": [
+     "**Idea.** Regular instructions are easier to build fast hardware for.",
+     "**Why.** Memory access (slow, variable) is limited to two instruction kinds; all ALU instructions have the same register-to-register shape, so decoding and pipelining are simple."
+    ]
+   }
+  },
+  "D2": {
+   "keys": {
+    "0": [
+     "**Rule.** An n-bit address names 2ⁿ locations.",
+     "**Here.** 2²⁴ = 16 777 216 bytes = 16 MiB (since 2²⁰ = 1 MiB)."
+    ],
+    "1": [
+     "**Little-endian.** Least significant byte first (at the lowest address).",
+     "**Steps.** 78 → 100, 56 → 101, 34 → 102, 12 → 103."
+    ],
+    "2": [
+     "**Register.** The operand is a register. **Displacement.** Address = constant + register. **Immediate.** The constant is inside the instruction."
+    ]
+   }
+  },
+  "D3": {
+   "keys": {
+    "0": [
+     "**Expanding opcode.** Type-A uses 6 opcode bits (16 − 2 × 5). Unused codes are extended with the 5 freed bits.",
+     "**Count.** 64 − 60 = 4 free prefixes × 2⁵ = 128."
+    ],
+    "1": [
+     "**Fixed.** The next instruction's address is always PC + 4 and fields are at fixed positions → fast, simple fetch/decode and pipelining.",
+     "**Variable.** Short instructions for simple operations → smaller code."
+    ]
+   }
+  },
+  "D4": {
+   "keys": {
+    "0": [
+     "**Method.** Follow what sw does: fetch, read $s0 and $t0, ALU computes $s0 + 4, memory write.",
+     "**Idle.** It writes no register, so write-back does nothing."
+    ],
+    "1": [
+     "**Formula.** Target = (PC + 4) + imm × 4.",
+     "**Steps.** 2000 + 4 = 2004; 3 × 4 = 12; 2004 + 12 = 2016."
+    ],
+    "2": [
+     "**Idea.** Build for the maximum any instruction needs: two sources, one destination.",
+     "**Benefit.** Fewer ports → smaller, faster register file."
+    ]
+   }
+  },
+  "D5": {
+   "keys": {
+    "0": [
+     "**R-type pattern.** Write rd (RegDst 1), second ALU input from a register (ALUSrc 0), write the ALU result (MemToReg 0, RegWrite 1), no memory, no branch.",
+     "**ALU.** slt → control 0111 (subtract and take the sign)."
+    ],
+    "1": [
+     "**Idea.** MemToReg chooses between the ALU result and the memory data for write-back.",
+     "**For lw.** The ALU computed the address; with MemToReg = 0 that address is written instead of the loaded value."
+    ],
+    "2": [
+     "**beq.** No write (RegWrite 0) → the destination choice does not matter.",
+     "**addi.** Writes rt → RegDst must be 0 to pick Inst[20:16]; RegDst 1 would pick bits 15:11, which belong to the immediate."
+    ]
+   }
+  },
+  "X1": {
+   "keys": {
+    "0": [
+     "**Step 1.** List multiples of 3 from 0 to 15 and mark those rows.",
+     "**Step 2.** On the K-map, check neighbours: every pair differs in at least two bits, so no grouping.",
+     "**Step 3.** Write the six minterms; the circuit is two-level AND–OR.",
+     "**Marks.** State the reason for no simplification explicitly."
+    ],
+    "1": [
+     "**Idea.** 1 when at least two inputs are 1 → pairs AB, AC, BC.",
+     "**Gates.** One 2-input AND per pair, one 3-input OR."
+    ],
+    "2": [
+     "**Idea.** Write F as AND–OR, then turn both levels into NANDs: A'B + C = NAND(NAND(A', B), NAND(C)) where NAND of one input (C, C) is C'.",
+     "**Count.** A' (1), NAND(A', B) (1), C' (1), final NAND (1) = 4."
+    ]
+   }
+  },
+  "X2": {
+   "keys": {
+    "0": [
+     "**Steps.** DeMorgan on the bracket: (A + B)' = A'B' and (B' + C)' = BC'. ABC' ⊂ BC' (absorption).",
+     "**F'.** The remaining rows 3, 4, 5, 7: group into AB' (4, 5) and BC (3, 7).",
+     "**Check.** F and F' together cover all 8 rows exactly once."
+    ],
+    "1": [
+     "**Boolean difference.** ∂F/∂X = F(X = 0) ⊕ F(X = 1): it is 1 exactly where changing X changes F.",
+     "**Method.** Substitute 0 and 1 for the variable, simplify each, XOR them, simplify again.",
+     "**Read it.** ∂F/∂D = A'BC' means D affects the output only when A = 0, B = 1, C = 0."
+    ],
+    "2": [
+     "**Idea.** One adder plus input multiplexers can do all four operations, because each is 'A + something + carry'.",
+     "**Operands.** A + B: (B, 0). A − B: (B', 1) = 2s complement. A + 1: (0001, 0). A − 1: (1111, 0) = −1.",
+     "**Width.** A + B can be up to 18, so keep the carry out as a 5th result bit."
+    ]
+   }
+  },
+  "X3": {
+   "keys": {
+    "0": [
+     "**Method.** Apply the procedure's three cases to each element in order and update the counter only in the case that counts.",
+     "**Check.** Two negatives (−3, −7) → $v0 = 2."
+    ],
+    "1": [
+     "**Formula.** imm = (target − (PC + 4)) / 4 = (0x4C − 0x40) / 4 = 12 / 4 = 3.",
+     "**Encode.** op 5 (bne), rs 10 ($t2), rt 0, imm 3."
+    ],
+    "2": [
+     "**Formula.** j field = target address ÷ 4 (keep 26 bits).",
+     "**Steps.** 0x00400014 >> 2 = 0x00100005; op 2 in front → 0x08100005."
+    ],
+    "3": [
+     "**srl.** Inserts 0s on the left: a negative number becomes a huge positive one.",
+     "**sra.** Copies the sign bit, so −8 >> 2 = −2.",
+     "**Here.** The shift only runs on non-negative x, so both give the same result."
+    ],
+    "4": [
+     "**Idea.** Moving an instruction changes the distance of every branch whose path crosses the moved part.",
+     "**Method.** Recompute imm = (target − (PC + 4))/4 for each branch; j targets change only if their target moved."
+    ],
+    "5": [
+     "**Rule.** Callee-saved ($s) registers must look unchanged to the caller.",
+     "**Safe answer.** Save and restore $s0, or use a $t register instead so no saving is needed."
+    ]
+   }
   }
  },
  "newTopics": [
@@ -1241,7 +2772,12 @@
       "(c) I + N − 1 = 4 + 5 − 1 = **8 cycles**.",
       "(d) cycle = 1 / 400 MHz = 2.5 ns → 8 × 2.5 = **20 ns** (speedup 2× for this short program because filling the pipe costs 4 cycles)."
      ],
-     "src": "Lec 14 p. 37"
+     "src": "Lec 14 p. 37",
+     "key": [
+      "**Single cycle.** One instruction per cycle → 4 cycles.",
+      "**Pipeline.** The first instruction needs 5 cycles; each next one finishes one cycle later: 5 + 3 = 8.",
+      "**Times.** Cycle = 1 / frequency: 10 ns at 100 MHz, 2.5 ns at 400 MHz."
+     ]
     },
     {
      "q": "Using the Lec 14 stage times (IM 2, Reg read 1, ALU 2, DM 2, Reg write 1 ns) and a pipeline-register overhead of 0.2 ns: time for 1000 instructions on the single-cycle and the 5-stage pipelined processor, and the speedup.",
@@ -1249,6 +2785,11 @@
       "Single-cycle cycle = lw total = 8 ns → 1000 × 8 = **8000 ns**.",
       "Pipelined cycle = 2 + 0.2 = 2.2 ns; cycles = 1000 + 4 = 1004 → 1004 × 2.2 = **2208.8 ns**.",
       "Speedup = 8000 / 2208.8 ≈ **3.62**."
+     ],
+     "key": [
+      "**Single cycle.** The cycle must fit lw, which uses every unit: 2 + 1 + 2 + 2 + 1 = 8 ns.",
+      "**Pipeline.** Cycle = slowest stage (2) + register overhead (0.2) = 2.2 ns; cycles = I + N − 1.",
+      "**Why 3.62 and not 5.** Unequal stages and overhead."
      ]
     },
     {
@@ -1260,7 +2801,11 @@
       "(4) **ID/EX**",
       "(5) **EX/MEM**"
      ],
-     "src": "Lec 14 p. 17–21"
+     "src": "Lec 14 p. 17–21",
+     "key": [
+      "**Rule.** Each item is stored in the register right after the stage that produces it, and carried on as long as a later stage needs it.",
+      "**Examples.** PC + 4 comes out of IF → IF/ID. The sign-extended immediate and register values come out of ID → ID/EX. ALU result, branch target and Read data 2 come out of EX → EX/MEM. Memory data comes out of MEM → MEM/WB."
+     ]
     },
     {
      "q": "Explain the bug in the datapath on Lec 14 p. 21 and how it is fixed.",
@@ -1268,7 +2813,11 @@
       "In WB the 'Write register' input comes from the IF/ID register, which by then holds the instruction fetched 3 cycles later, so the result would be written to the wrong register.",
       "Fix: carry the write-register number (output of the RegDst mux) through ID/EX → EX/MEM → MEM/WB so it reaches WB together with its own instruction."
      ],
-     "src": "Lec 14 p. 21–23"
+     "src": "Lec 14 p. 21–23",
+     "key": [
+      "**Bug.** By the time an instruction reaches WB, three newer instructions have entered the pipe, and IF/ID holds the newest one's register number.",
+      "**Fix.** Every piece of information an instruction needs later must travel with it through the pipeline registers."
+     ]
     },
     {
      "q": "Associate each control signal with its stage: RegDst, ALUSrc, ALUOp, MemRead, MemWrite, Branch, MemtoReg, RegWrite. Which group is still stored in EX/MEM?",
@@ -1278,7 +2827,11 @@
       "WB: **MemtoReg, RegWrite**.",
       "EX/MEM still stores **M and WB** (EX signals were used up)."
      ],
-     "src": "Lec 14 p. 25–27"
+     "src": "Lec 14 p. 25–27",
+     "key": [
+      "**Rule.** A control signal is stored until the stage that uses it, then dropped.",
+      "**So.** ID/EX holds EX + M + WB; EX/MEM holds M + WB; MEM/WB holds WB."
+     ]
     },
     {
      "q": "Laundry with stages wash 30, dry 60, fold 30, stash 30 min, 4 loads, pipelined. How long, and what limits the rate?",
@@ -1286,7 +2839,11 @@
       "The dryer (60 min) sets the pace: the pipeline delivers one load per hour.",
       "Total from the slides: **5.5 h**. The rate is limited by the slowest stage."
      ],
-     "src": "Lec 14 p. 7"
+     "src": "Lec 14 p. 7",
+     "key": [
+      "**Idea.** A new load can enter only as fast as the slowest stage releases it.",
+      "**Rate.** The dryer takes 60 min → one finished load per hour once the line is full."
+     ]
     },
     {
      "q": "Why doesn't pipelining reduce the time of a single instruction? What does it improve?",
@@ -1294,7 +2851,11 @@
       "Each instruction still passes through all 5 stages, and each stage now takes the longest stage time plus register overhead, so **latency stays the same or gets slightly worse**.",
       "It improves **throughput**: after the pipe fills, one instruction completes per cycle."
      ],
-     "src": "Lec 14 p. 9"
+     "src": "Lec 14 p. 9",
+     "key": [
+      "**Latency.** One instruction still visits all 5 stages, each now a full (longest) cycle + overhead.",
+      "**Throughput.** Several instructions are in progress at once, so after filling, one finishes every cycle."
+     ]
     }
    ],
    "cards": [
@@ -1697,12 +3258,20 @@
      "a": [
       "Each register field (rs, rt, rd) is **5 bits**, so 2⁵ = **32** registers.",
       "With 64 registers each field would need **6 bits**. Three fields would grow by 3 bits, so op (6) + 3×6 + shamt (5) + funct (6) = 35 bits: it no longer fits in a 32-bit instruction without shrinking another field. A bigger register file is also slower."
+     ],
+     "key": [
+      "**Idea.** The number of registers is limited by the field width used to name them.",
+      "**Bits.** 5 bits → 32. 6 bits per field ×3 adds 3 bits → 35 > 32."
      ]
     },
     {
      "q": "Which register do you use for: (a) the 3rd argument of a procedure, (b) the result of a procedure, (c) a loop counter that must survive a `jal`, (d) a value used only by the next instruction, (e) the address to return to?",
      "a": [
       "(a) **$a2**   (b) **$v0**   (c) **$s0–$s7** (callee-saved, survives the call)   (d) **$t0–$t9**   (e) **$ra**."
+     ],
+     "key": [
+      "**Convention.** $a = arguments in, $v = results out, $s = survives calls (callee-saved), $t = scratch (caller-saved), $ra = return address.",
+      "**(a).** Arguments are numbered from 0, so the third is $a2."
      ]
     },
     {
@@ -1712,12 +3281,20 @@
      ],
      "a": [
       "**Not safe.** $t registers are **caller-saved**: foo may overwrite $t0. The caller must either save $t0 on the stack before `jal foo` and reload it after, or keep the 5 in **$s0** (then foo must preserve it)."
+     ],
+     "key": [
+      "**Rule.** The callee is allowed to overwrite any $t register.",
+      "**Fix options.** Save $t0 on the stack around the call, or keep the value in an $s register (the callee must preserve it)."
      ]
     },
     {
      "q": "A procedure uses $s0 and $s1 and calls another procedure. How many bytes of stack does it need, and which three registers does it save?",
      "a": [
       "It saves **$ra, $s0, $s1** = 3 words = **12 bytes**: `addi $sp, $sp, -12`, three `sw`, and the mirror `lw` + `addi $sp, $sp, 12` before `jr $ra`."
+     ],
+     "key": [
+      "**What to save.** $ra (because the inner jal overwrites it) and every $s register the procedure uses.",
+      "**Size.** 3 registers × 4 bytes = 12; make room with addi $sp, $sp, −12 (the stack grows down)."
      ]
     },
     {
@@ -1726,6 +3303,10 @@
       "(a) `lw $t3, 8($s0)`: address 2000 + 8 = 2008.",
       "(b) `lw $t0, 12($s0)`: offset = 4 × 3.",
       "(c) address 2006 is **not a multiple of 4** → **address error** (misaligned word)."
+     ],
+     "key": [
+      "**Address.** base + offset; the offset is in bytes.",
+      "**Alignment.** A word address must be a multiple of 4; 2006 is not."
      ]
     },
     {
@@ -1741,6 +3322,10 @@
        }
       },
       "It calls nobody and uses only $a0, $t0, $v0, so it needs no stack."
+     ],
+     "key": [
+      "**Idea.** 3x = 2x + x; 2x is a shift by 1.",
+      "**Convention.** Argument in $a0, result in $v0, return with jr $ra; a leaf using only $t needs no stack."
      ]
     }
    ],
@@ -2004,6 +3589,9 @@
      "q": "Match each kitchen item to the computer part: (a) the cook, (b) the fridge, (c) the counter, (d) the recipe, (e) the finger on the line.",
      "a": [
       "(a) the cook = **CPU**, (b) the fridge = **memory**, (c) the counter = **registers**, (d) the recipe = **program** (stored in memory), (e) the finger = **PC**."
+     ],
+     "key": [
+      "**Idea.** The kitchen picture: the cook (CPU) works only on the counter (registers), takes ingredients from the fridge (memory), and follows the recipe (program) line by line with a finger (PC)."
      ]
     },
     {
@@ -2013,6 +3601,10 @@
      ],
      "a": [
       "**8**. PC = PC + 4 = 4 + 4."
+     ],
+     "key": [
+      "**Rule.** Each instruction is 4 bytes; a normal instruction moves the PC to the next one: PC + 4.",
+      "**Trap.** Answering 5 (adding 1)."
      ]
     },
     {
@@ -2022,12 +3614,19 @@
      ],
      "a": [
       "Memory is big but slow to reach. Registers are few (32) but instant, and the CPU can only calculate on values that are in registers. So data is brought from memory to registers, used, and sent back if it must be kept."
+     ],
+     "key": [
+      "**Idea.** Speed: registers are inside the CPU and instant; memory is far away and slow.",
+      "**Rule.** MIPS calculates only on registers (load–store architecture)."
      ]
     },
     {
      "q": "In the three-line program above, which line produced the number 12, and in which box did it end up?",
      "a": [
       "The third line, `add $t2, $t0, $t1`, put 12 into **$t2** (5 + 7)."
+     ],
+     "key": [
+      "**Trace.** Line 1 puts 5 in $t0, line 2 puts 7 in $t1, line 3 adds them into $t2 = 12."
      ]
     }
    ],
@@ -2254,6 +3853,10 @@
      ],
      "a": [
       "8 bits: 2⁸ = **256** values (0 to 255). 5 bits: 2⁵ = **32** values. (This is exactly why MIPS has 32 registers: a register is named with 5 bits.)"
+     ],
+     "key": [
+      "**Rule.** n bits → 2ⁿ patterns.",
+      "**Link.** 5 bits name 32 registers."
      ]
     },
     {
@@ -2264,12 +3867,19 @@
      "a": [
       "1101 = 8 + 4 + 0 + 1 = **13**.",
       "0x2A = 2×16 + 10 = **42**."
+     ],
+     "key": [
+      "**Binary.** Weights 8, 4, 2, 1: 1101 = 8 + 4 + 1.",
+      "**Hex.** First digit × 16 + second digit; A = 10."
      ]
     },
     {
      "q": "A word starts at address 1000. Where do the next two words start?",
      "a": [
       "**1004** and **1008** (4 bytes per word)."
+     ],
+     "key": [
+      "**Rule.** A word is 4 bytes, so consecutive words are 4 apart."
      ]
     },
     {
@@ -2279,12 +3889,18 @@
      ],
      "a": [
       "**No.** 2006 is not a multiple of 4, so it is not aligned. A load from there causes an address error."
+     ],
+     "key": [
+      "**Rule.** Aligned = multiple of 4. 2006 / 4 = 501.5."
      ]
     },
     {
      "q": "How many bits are in 3 words?",
      "a": [
       "3 × 32 = **96 bits** (that is 12 bytes)."
+     ],
+     "key": [
+      "**Steps.** 1 word = 32 bits; 3 × 32 = 96 bits = 12 bytes."
      ]
     }
    ],
@@ -2489,6 +4105,9 @@
      "q": "Which register would you normally use for: (a) a variable called total, (b) a half-finished result you will use once, (c) the constant 0?",
      "a": [
       "(a) an **$s** register, e.g. $s0. (b) a **$t** register, e.g. $t0. (c) **$zero**."
+     ],
+     "key": [
+      "**Convention.** $s for variables (kept), $t for short-lived results, $zero for 0."
      ]
     },
     {
@@ -2498,6 +4117,10 @@
      ],
      "a": [
       "$t0 is register **8**. Register $16 is **$s0**."
+     ],
+     "key": [
+      "**Numbers.** $t0–$t7 are 8–15; $s0–$s7 are 16–23.",
+      "**Trap.** The digit after the letter is not the register number."
      ]
     },
     {
@@ -2507,18 +4130,27 @@
      ],
      "a": [
       "A register is named by a **5-bit** field (2⁵ = 32). 64 registers would need 6 bits in each of the three register fields, which does not fit well in a 32-bit instruction, and a bigger register file is slower."
+     ],
+     "key": [
+      "**Idea.** Register fields are 5 bits → 2⁵ = 32. More registers → wider fields → no room in 32-bit instructions, and a slower register file."
      ]
     },
     {
      "q": "After `addi $zero, $zero, 5`, what does $zero hold?",
      "a": [
       "**0.** Writes to $zero are ignored."
+     ],
+     "key": [
+      "**Rule.** $zero is wired to 0; the write is simply ignored."
      ]
     },
     {
      "q": "Is `$t0` the same as `$8`? Is `$t1` just 'register 1'?",
      "a": [
       "Yes, `$t0` and `$8` are the same box. No: `$t1` is register **9**. The number after the letter is only an index inside the group."
+     ],
+     "key": [
+      "**Idea.** Names and numbers are two ways to write the same register: $t0 = $8, $t1 = $9."
      ]
     }
    ],
@@ -2771,6 +4403,10 @@
         "text": "add $t0, $s1, $s2     # g + h\nsub $s0, $t0, $s3     # (g + h) - i"
        }
       }
+     ],
+     "key": [
+      "**Steps.** One operation per line: g + h into a temporary, then subtract i into f.",
+      "**Check.** g = 5, h = 3, i = 2 → 8 → 6."
      ]
     },
     {
@@ -2781,6 +4417,9 @@
         "text": "addi $s0, $s1, 100"
        }
       }
+     ],
+     "key": [
+      "**Idea.** A constant goes in with addi (add immediate)."
      ]
     },
     {
@@ -2795,6 +4434,9 @@
        }
       },
       "A negative constant in `addi` does the subtraction."
+     ],
+     "key": [
+      "**Idea.** MIPS has no subi; adding −8 is the same as subtracting 8."
      ]
     },
     {
@@ -2808,12 +4450,19 @@
         "text": "add $t0, $s1, $s2     # g + h\nsub $t1, $s3, $s4     # i - j\nadd $s0, $t0, $t1     # f"
        }
       }
+     ],
+     "key": [
+      "**Steps.** Two half-results in $t0 and $t1, then one add into f.",
+      "**Check.** g = 1, h = 2, i = 7, j = 3 → 3 + 4 = 7."
      ]
     },
     {
      "q": "What happens to $s1 and $s2 when `add $s0, $s1, $s2` runs?",
      "a": [
       "**Nothing.** Only the destination $s0 changes."
+     ],
+     "key": [
+      "**Rule.** Sources are only read; only the destination (written first) changes."
      ]
     },
     {
@@ -2823,6 +4472,10 @@
      ],
      "a": [
       "The destination is written **first**. The line overwrites $s1 with $s2 − $s0. Correct: `sub $s0, $s1, $s2`."
+     ],
+     "key": [
+      "**Rule.** The first register is the destination. The line as written computes $s1 = $s2 − $s0, destroying g.",
+      "**Fix.** Destination f first, then g, then h."
      ]
     }
    ],
@@ -3072,6 +4725,9 @@
         "text": "lw $t0, 28($s0)"
        }
       }
+     ],
+     "key": [
+      "**Rule.** Offset = index × 4 → 7 × 4 = 28."
      ]
     },
     {
@@ -3085,6 +4741,9 @@
         "text": "lw   $t0, 4($s0)     # A[1]\naddi $t0, $t0, 5      # + 5\nsw   $t0, 12($s0)     # A[3]"
        }
       }
+     ],
+     "key": [
+      "**Steps.** Load A[1] (offset 4), add 5 on the register, store to A[3] (offset 12)."
      ]
     },
     {
@@ -3096,6 +4755,9 @@
        }
       },
       "2000 + 8 = 2008."
+     ],
+     "key": [
+      "**Rule.** Address = base + offset → offset = 2008 − 2000 = 8."
      ]
     },
     {
@@ -3109,12 +4771,18 @@
         "text": "sll $t1, $s4, 2\nadd $t1, $t1, $s3\nlw  $t0, 0($t1)"
        }
       }
+     ],
+     "key": [
+      "**Idea.** The offset must be a constant, so compute the address: i × 4 (sll by 2), plus the base, then lw with offset 0."
      ]
     },
     {
      "q": "Why is `lw $t0, 6($s0)` a problem when $s0 = 1000?",
      "a": [
       "The address 1006 is not a multiple of 4, so the load is **misaligned** and causes an address error."
+     ],
+     "key": [
+      "**Rule.** Word addresses must be multiples of 4; 1006 is not."
      ]
     }
    ],
@@ -3297,6 +4965,10 @@
         "text": "      beq  $s0, $s1, skip     # opposite of !=\n      add  $s2, $zero, $zero  # c = 0\nskip: nop"
        }
       }
+     ],
+     "key": [
+      "**Pattern.** Branch around the body on the opposite condition: the opposite of != is ==, so beq skips the body.",
+      "**Check.** a = b → skip, c unchanged. a ≠ b → c = 0."
      ]
     },
     {
@@ -3307,6 +4979,10 @@
         "text": "      bne  $s0, $s1, else_part\n      addi $s2, $zero, 1\n      j    end\nelse_part: addi $s2, $zero, 2\nend:  nop"
        }
       }
+     ],
+     "key": [
+      "**Pattern.** bne jumps to the else-part when a ≠ b; the then-part ends with j end so it does not run the else-part too.",
+      "**Check.** a = b → c = 1. a ≠ b → c = 2."
      ]
     },
     {
@@ -3320,18 +4996,28 @@
         "text": "      slt  $t0, $s0, $s1\n      beq  $t0, $zero, skip\n      addi $s2, $zero, 7\nskip: nop"
        }
       }
+     ],
+     "key": [
+      "**Steps.** slt makes $t0 = 1 when a < b. beq $t0, $zero skips the body when that is false.",
+      "**Check.** a = 1, b = 2 → $t0 = 1 → c = 7."
      ]
     },
     {
      "q": "In the sum loop above, how many times does the body (the `add`) run, and what is the final value of $t1?",
      "a": [
       "The body runs for i = 1, 2, 3, 4, 5, so **5 times**; $t1 = **15**."
+     ],
+     "key": [
+      "**Trace.** i = 1 … 5 enter the body; at i = 6 the beq leaves. Sum 1 + 2 + 3 + 4 + 5 = 15."
      ]
     },
     {
      "q": "What would go wrong in the if-else if you left out `j end`?",
      "a": [
       "After the then-part the PC would continue into the else-part, so c would end as 2 even when a == b."
+     ],
+     "key": [
+      "**Idea.** Code runs top to bottom unless something jumps. Without j end, the then-part falls straight into the else-part."
      ]
     }
    ],
@@ -3580,6 +5266,9 @@
      "q": "Which register do you use for: (a) the 2nd argument, (b) the result, (c) the way back, (d) a value that must survive a call?",
      "a": [
       "(a) **$a1**, (b) **$v0**, (c) **$ra**, (d) an **$s** register (callee-saved)."
+     ],
+     "key": [
+      "**Convention.** $a0, $a1, … for arguments (the 2nd is $a1), $v0 for the result, $ra for the way back, $s for values that must survive a call."
      ]
     },
     {
@@ -3589,6 +5278,10 @@
      ],
      "a": [
       "**No.** $t registers are caller-saved, so foo may overwrite $t0. Either save $t0 on the stack before the call and reload it, or keep the 5 in an **$s** register."
+     ],
+     "key": [
+      "**Rule.** $t = temporary: the function may overwrite it.",
+      "**Fix.** Save it yourself, or use an $s register."
      ]
     },
     {
@@ -3602,18 +5295,29 @@
         "text": "double: sll $v0, $a0, 1\n        jr  $ra"
        }
       }
+     ],
+     "key": [
+      "**Idea.** 2x = shift left by 1. The result goes straight into $v0; jr $ra returns.",
+      "**No stack.** It calls nobody and uses no $s registers."
      ]
     },
     {
      "q": "A function uses $s0 and $s1 and calls another function. How many bytes of stack does it need, and what does it save?",
      "a": [
       "It saves **$ra, $s0, $s1** = 3 words = **12 bytes**: `addi $sp, $sp, -12`, three `sw`, then the mirror `lw`s and `addi $sp, $sp, 12`."
+     ],
+     "key": [
+      "**Save list.** $ra (the inner jal overwrites it) + every $s used. 3 words = 12 bytes.",
+      "**Order.** Make room first (addi $sp, $sp, −12), restore in reverse at the end."
      ]
     },
     {
      "q": "Why must a function that calls another save $ra?",
      "a": [
       "The inner `jal` **overwrites $ra** with its own return address, so the function would lose the way back to its own caller."
+     ],
+     "key": [
+      "**Idea.** jal always writes $ra. The second jal replaces the first return address, so it must be saved on the stack before and restored after."
      ]
     }
    ],
@@ -3801,5 +5505,74 @@
    "U4",
    "Z6"
   ]
+ },
+ "mockKeys": {
+  "caA": {
+   "0": [
+    "**Integer part.** Powers of 2: 45 = 32 + 8 + 4 + 1 → 101101.",
+    "**Fraction.** ×2 repeatedly: 0.375 → 0.75 (0) → 1.5 (1) → 1.0 (1) → .011.",
+    "**To hex.** Group 4 bits from the point: 0010 1101 . 0110 → 2 D . 6."
+   ],
+   "1": [
+    "**−45.** Invert 45's bits and add 1.",
+    "**Overflow.** Two positives gave a result with the sign bit 1. The real sum 150 is above the 8-bit maximum 127."
+   ],
+   "2": [
+    "**Steps.** 0.375 = 0.011₂; normalise so the first bit after the point is 1: 0.11 × 2⁻¹.",
+    "**Fields.** Sign 1 (negative), mantissa 11 padded to 5 bits: 11000, exponent −1 in 4-bit 2s complement: 1111."
+   ],
+   "3": [
+    "**Idea.** Multiply out, then factor A from every term that contains it.",
+    "**Laws.** Distributive (expand), idempotency (AA = A), distributive again (factor A), 1 + anything = 1, identity (A·1 = A)."
+   ],
+   "4": [
+    "**Method.** Each product term covers all rows where its literals are true: x'y → x = 0, y = 1 → rows 2, 3. xz' → x = 1, z = 0 → rows 4, 6.",
+    "**ΠM.** The remaining rows."
+   ],
+   "5": [
+    "**Groups.** Corners m0, 2, 8, 10 → B'D'. m1, 5, 9, 13 (with X at 13) → C'D.",
+    "**Essential.** m2 is only in B'D'; m5 only in C'D. Together they cover every 1, so B'C' is redundant."
+   ],
+   "6": [
+    "**DeMorgan.** ((AB)'·C)' = AB + C'. The second NAND turns C into C' for free.",
+    "**Count.** 2 gates."
+   ],
+   "7": [
+    "**Method.** For each AB pair, read the two rows C = 0 and C = 1 and choose 0, 1, C or C'.",
+    "**Observation.** The pattern repeats for A = 0 and A = 1, so F does not depend on A."
+   ]
+  },
+  "caB": {
+   "0": [
+    "**Sum.** 1 + 0 + 1 = 2 = 10₂ → S = 0, C = 1.",
+    "**Carry form.** C = XY + (X ⊕ Y)Z reuses the XOR already needed for S."
+   ],
+   "1": [
+    "**Formulas.** Sₙ = 2n·t, Cₙ₊₁ = (2n + 1)·t (lecture model).",
+    "**n = 8.** 16t and 17t."
+   ],
+   "2": [
+    "**Idea.** F has two 0s and six 1s; OR-ing the 0-rows gives F', so a NOR gives F.",
+    "**Gate.** 2-input NOR on outputs 0 and 4."
+   ],
+   "3": [
+    "**Steps.** g − h into $t0; 4i = shift i left by 2; add into f."
+   ],
+   "4": [
+    "**Constant index.** A[2] → offset 8; A[5] → offset 20.",
+    "**Variable index.** i × 4 + base, then lw 0(...)."
+   ],
+   "5": [
+    "**Pattern.** Test at the top: slti gives 1 while i < 10; beq leaves when it becomes 0. Body, then j back."
+   ],
+   "6": [
+    "**sub.** R-format, funct 34; order in the fields is rs, rt, rd.",
+    "**sw.** I-format op 43; rs is the base register ($29 = $sp), rt is the data register."
+   ],
+   "7": [
+    "**Branch.** imm = (target − (PC + 4)) / 4 = (0x3F0 − 0x404)/4 = −20/4 = −5.",
+    "**Constant.** lui for the upper half, ori for the lower half."
+   ]
+  }
  }
 }

@@ -70,6 +70,7 @@ export function Deck({ cards, title, onFinish, compact = false }: { cards: Card[
               <div className="face back">
                 <span className="kind">Answer</span>
                 <div className="a">{card.back.split('\n').map((l, i) => <F key={i} s={l} as="p" />)}</div>
+                {card.why && <div className="fwhy">{card.why.split('\n').map((l, i) => <F key={i} s={l} as="p" />)}</div>}
               </div>
             </motion.div>
           </motion.div>

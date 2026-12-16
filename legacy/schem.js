@@ -4,6 +4,7 @@
                  boxes:[{id,label,x,y,w,h,ins:[{n,s}],outs:["S","C"],f:function(v){return {S:..}}}],
                  outs:[{n:"S",s:"g1",y}],cap}} */
 (function(){
+function boxFn(b){if(typeof b.f==="function")return b.f;var o=(b.outs||[]).join(",");if(o==="S,C"||/^FA/.test(b.label||""))return function(v){var x=v.X|0,y=v.Y|0,z=v.Z|0;return {S:x^y^z,C:(x&y)|(z&(x^y))};};return function(){var r={};(b.outs||[]).forEach(function(k){r[k]=0;});return r;};}
 "use strict";
 var REG={},seq=0;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -42,7 +43,7 @@ function evalAll(d,L,st){
   function get(s){if(s in v)return v[s];if(s.indexOf(".")>0){var p=s.split(".");return (gv[p[0]]||{})[p[1]]||0;}return gv[s]||0;}
   for(var pass=0;pass<24;pass++){var changed=false;
     (d.gates||[]).forEach(function(g){var r=OPS[g.t](g.in.map(function(i){return get(norm(i).s);}));if(gv[g.id]!==r){gv[g.id]=r;changed=true;}});
-    (d.boxes||[]).forEach(function(b){var iv={};b.ins.forEach(function(i){i=norm(i);iv[i.n]=get(i.s);});var r=b.f(iv),old=gv[b.id]||{};Object.keys(r).forEach(function(k){if(old[k]!==r[k])changed=true;});gv[b.id]=r;});
+    (d.boxes||[]).forEach(function(b){var iv={};b.ins.forEach(function(i){i=norm(i);iv[i.n]=get(i.s);});var r=boxFn(b)(iv),old=gv[b.id]||{};Object.keys(r).forEach(function(k){if(old[k]!==r[k])changed=true;});gv[b.id]=r;});
     if(!changed)break;}
   st.prev=gv;return get;
 }

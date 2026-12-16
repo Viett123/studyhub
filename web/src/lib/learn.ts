@@ -24,7 +24,7 @@ export const tkey = (c: string, t: string) => `${c}:${t}`;
 function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
 // ---------- flashcards ----------
-export interface Card { id: string; course: string; topic: string; front: string; back: string; hint?: string; kind: 'term' | 'cloze' | 'table' | 'problem'; }
+export interface Card { id: string; course: string; topic: string; front: string; back: string; hint?: string; why?: string; kind: 'term' | 'cloze' | 'table' | 'problem'; }
 
 function sentences(s: string) { return s.split(/(?<=[.!?])\s+(?=[A-Z(*“"])/).map(x => x.trim()).filter(Boolean); }
 const short = (s: string, n: number) => plain(s).length <= n;
@@ -32,11 +32,11 @@ const short = (s: string, n: number) => plain(s).length <= n;
 export function cardsFor(course: string, t: Topic): Card[] {
   if (t.tutorial) return [];
   const out: Card[] = []; const seen = new Set<string>();
-  const add = (front: string, back: string, kind: Card['kind'], hint?: string) => {
+  const add = (front: string, back: string, kind: Card['kind'], hint?: string, why?: string) => {
     const f = front.trim(), b = back.trim(); if (!f || !b || seen.has(f)) return; seen.add(f);
-    out.push({ id: hash(course + t.id + f), course, topic: t.id, front: f, back: b, kind, hint });
+    out.push({ id: hash(course + t.id + f), course, topic: t.id, front: f, back: b, kind, hint, why: why || contextFor(t, f + ' ' + b, b) });
   };
-  (t.cards || []).forEach(([f, b]) => add(f, b, 'term'));
+  (t.cards || []).forEach(([f, b, w]) => add(f, b, 'term', undefined, w));
   // cloze from the nutshell: hide one bold term per sentence
   if (t.nutshell) {
     let n = 0;
@@ -44,7 +44,7 @@ export function cardsFor(course: string, t: Topic): Card[] {
       const bolds = s.match(/\*\*([^*]{1,70})\*\*/g) || []; if (!bolds.length || bolds.length > 3 || n >= 4) continue;
       const m = s.match(/\*\*([^*]{1,70})\*\*/)!;
       const front = s.replace(m[0], ' [ ? ] ');
-      if (plain(front).length < 35 || plain(s).length > 260) continue; add(front, m[1], 'cloze', t.title); n++;
+      if (plain(front).length < 35 || plain(s).length > 260) continue; add(front, m[1], 'cloze', t.title, 'Full sentence from the lesson: ' + s + (contextFor(t, m[1], s) ? '\n' + contextFor(t, m[1], s) : '')); n++;
     }
   }
   // two-column tables in the explanation
@@ -55,11 +55,11 @@ export function cardsFor(course: string, t: Topic): Card[] {
     for (const r of it.table.rows as string[][]) {
       if (tn >= 10 || r.length < 2 || !short(r[0], 60) || !plain(r[1])) continue;
       const back = r.slice(1).map((c, i) => (head[i + 1] && r.length > 2 ? `**${plain(head[i + 1])}:** ` : '') + c).join('\n');
-      add(r[0], back, 'table', head[1] ? `${plain(head[0] || '')} → ${plain(head.slice(1).join(', '))}` : undefined); tn++;
+      add(r[0], back, 'table', head[1] ? `${plain(head[0] || '')} → ${plain(head.slice(1).join(', '))}` : undefined, 'From the lesson table (' + head.map(plain).join(' | ') + '): ' + r.map((c, i) => (head[i] ? plain(head[i]) + ' = ' : '') + c).join('; ') + '.'); tn++;
     }
   }
   // the first two exercises become problem cards
-  (t.exercises || []).slice(0, 2).forEach(e => add(e.q, (Array.isArray(e.a) ? e.a : [e.a]).join('\n'), 'problem'));
+  (t.exercises || []).slice(0, 2).forEach(e => add(e.q, (Array.isArray(e.a) ? e.a : [e.a]).map((x: any) => typeof x === 'string' ? x : x?.code?.text ? '`' + x.code.text.split('\n').join('` / `') + '`' : '').join('\n'), 'problem', undefined, (e.key || []).filter(x => typeof x === 'string').join('\n') || undefined));
   return out;
 }
 
@@ -157,3 +157,22 @@ export function newCards(s: AppState, c: Course) {
   return out;
 }
 export function shuffle<T>(a: T[]): T[] { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+
+const STOP = new Set('the a an of to in is are and or for on with by it its that this be as at from into which what how why does do when one two not than then so if you your we they each per use used'.split(' '));
+const words = (x: string) => plain(x).toLowerCase().match(/[a-z0-9$]{3,}/g)?.filter((w: string) => !STOP.has(w)) || [];
+/** The lesson sentence (or two) that best explains a card: used as its key. */
+export function contextFor(t: Topic, query: string, exclude = ''): string | undefined {
+  const want = new Set<string>(words(query)); if (!want.size) return undefined;
+  const pool: string[] = [];
+  const take = (x: any) => { if (typeof x === 'string') pool.push(...sentences(x)); else if (x && typeof x === 'object') { if (x.note) pool.push(...sentences(x.note)); if (x.ul) x.ul.forEach(take); if (x.ol) x.ol.forEach(take); } };
+  [t.nutshell, ...(t.explain || []), ...(t.example || [])].forEach(take);
+  const ex = plain(exclude).trim();
+  let best = '', score = 0;
+  for (const sn of pool) {
+    const p = plain(sn).trim(); if (p.length < 25 || p.length > 320 || (ex && p === ex)) continue;
+    const ws = new Set(words(sn)); let hit = 0; want.forEach(w => { if (ws.has(w)) hit++; });
+    const sc = hit / Math.sqrt(ws.size + 4); if (sc > score) { score = sc; best = sn; }
+  }
+  return score >= 0.35 ? 'Why: ' + best.trim() : undefined;
+}

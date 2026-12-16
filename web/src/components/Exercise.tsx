@@ -5,6 +5,11 @@ import { plain, tkey, bodyHTML } from '../lib/learn';
 import { update, useAppState } from '../lib/store';
 import { F, Html } from './ui';
 
+/** "Detailed key": the method and reasoning behind a solution. */
+export function KeyBlock({ items }: { items?: any[] }) {
+  if (!items || !items.length) return null;
+  return <div className="key"><div className="key-h">Detailed key</div>{items.map((a, j) => typeof a === 'string' ? <F key={j} s={a} as="p" /> : <Html key={j} html={bodyHTML([a])} />)}</div>;
+}
 function Step({ a }: { a: any }) { return typeof a === 'string' ? <F s={a} /> : <Html html={bodyHTML([a])} />; }
 
 /** An exercise with a built-in coach: try it, then check your work one step at a time.
@@ -66,6 +71,7 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
           <button className="btn s-miss" onClick={() => match(false)}>No, mine differs</button>
         </div>}
         {wrongAt != null && !done && <div className="coach-tip">Step {wrongAt + 1} is where your work went off. Re-do it from that step on paper with the line above in mind, then compare the next step.{hl.length > 0 && <> Hint: <F s={hl[0]} /></>}</div>}
+        {done && <KeyBlock items={ex.key} />}
         {done && <motion.div className="coach-end" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {stuck == null ? <b>Every step matched. Marked as solved.</b> : <b>You first went off at step {stuck + 1}. Logged in your mistakes so this exercise comes back.</b>}
           <div className="self"><span>Change the mark:</span>
@@ -77,6 +83,7 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
       </div>}
       {mode === 'full' && <motion.div className="sol" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
         <ol>{ans.map((a, j) => <li key={j}><Step a={a} /></li>)}</ol>
+        <KeyBlock items={ex.key} />
         <div className="self"><span>How did you do?</span>
           <button className={'btn s-miss' + (prev === 0 ? ' on' : '')} onClick={() => grade(0)}>Missed it</button>
           <button className={'btn s-part' + (prev === .5 ? ' on' : '')} onClick={() => grade(.5)}>Partly</button>

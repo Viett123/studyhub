@@ -60,8 +60,9 @@ export function Checkpoint({ cards }: { course: string; topic: string; cards: Ca
               {!r && <><button className="btn">Check</button><button type="button" className="btn ghost" onClick={() => mark(i, false)}>I don't know</button></>}
             </form>}
           {r && <motion.div className="cq-fb" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
-            {r.ok ? <b>Right.</b> : q.type === 'mcq' || tried[i] && !typed[i] ? <><b>Not quite.</b> <span className="muted">Re-read the explanation above, then try again.</span> <button className="btn sm" onClick={() => retry(i)}>Try again</button> <details className="cq-show"><summary>Show answer</summary><F s={q.answer} /></details></>
-              : <><b>Not quite.</b> <button className="btn sm" onClick={() => retry(i)}>Try again</button> <details className="cq-show"><summary>Show answer</summary><F s={q.answer} /></details></>}
+            {r.ok ? <b>Right.</b> : <><b>Not quite.</b> <button className="btn sm" onClick={() => retry(i)}>Try again</button></>}
+            {!r.ok && r.pick && (() => { const o = cards.find(x => x !== q.card && norm(firstLine(x.back)) === norm(r.pick!)); return o ? <p className="cq-whyno">Your pick, “<F s={r.pick} />”, is the answer to a different question: <F s={o.front} /></p> : null; })()}
+            {r.ok ? <KeyBox q={q} /> : <details className="cq-show"><summary>Show the key</summary><KeyBox q={q} /></details>}
           </motion.div>}
         </div>); })}
       <div className="cq-end">
@@ -71,4 +72,13 @@ export function Checkpoint({ cards }: { course: string; topic: string; cards: Ca
       </div>
     </div>
   );
+}
+
+function KeyBox({ q }: { q: Q }) {
+  const full = q.card.back.split('\n');
+  return <div className="key"><div className="key-h">Key</div>
+    <p><b>Answer:</b> <F s={full[0]} /></p>
+    {full.slice(1).map((l, j) => <F key={j} s={l} as="p" />)}
+    {q.card.why ? q.card.why.split('\n').map((l, j) => <F key={'w' + j} s={l} as="p" />) : null}
+  </div>;
 }

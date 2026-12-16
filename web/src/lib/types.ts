@@ -1,15 +1,15 @@
 export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
-export interface Exercise { q: string; hint?: string | string[]; a: string[] | string; src?: string; board?: boolean; }
+export interface Exercise { q: string; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; src?: string; board?: boolean; }
 export interface Topic {
   id: string; part: string; title: string; nutshell?: string;
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
   // authored extras (content/extra/<course>.json)
   tutorial?: boolean;
   after?: string; beforePart?: string;
-  objectives?: string[]; mistakes?: string[]; cards?: [string, string][]; pairs?: [string, string][]; summary?: string[];
+  objectives?: string[]; mistakes?: string[]; cards?: ([string, string] | [string, string, string])[]; pairs?: [string, string][]; summary?: string[];
 }
 export interface Mcq { id: string; topic: string; q: string; options: string[]; why?: string; code?: string; }
-export interface Mock { id: string; title: string; minutes: number; source?: string; questions: { topic: string; points: number; q: string; a: string[] | string }[] }
+export interface Mock { id: string; title: string; minutes: number; source?: string; questions: { topic: string; points: number; q: string; a: string[] | string; key?: (string | Item)[] }[] }
 export interface Course {
   id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; sub?: string; method?: string;
   intro?: string; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];

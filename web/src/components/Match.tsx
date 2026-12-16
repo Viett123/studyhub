@@ -22,6 +22,8 @@ export function Match({ pairs, onFinish, title }: { pairs: P[]; onFinish?: (r: {
       <h3>All {pairs.length} pairs connected</h3>
       <p>{mist === 0 ? 'No mistakes.' : `${mist} wrong connection${mist > 1 ? 's' : ''}.`} Time {Math.round(finished.ms / 1000)} s.</p>
       <button className="btn" onClick={() => setSeed(x => x + 1)}>Play again, new order</button>
+      <details className="match-key" open={mist > 0}><summary>Answer key ({pairs.length} pairs)</summary>
+        <table><tbody>{pairs.map(([a, b], i) => <tr key={i}><th><F s={a} /></th><td><F s={b} /></td></tr>)}</tbody></table></details>
     </motion.div>
   );
   return <Round key={seed + ':' + ri} pairs={rounds[ri]} title={title} label={`Round ${ri + 1} of ${rounds.length}`}

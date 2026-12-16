@@ -51,6 +51,9 @@ export function loadCourse(id: string): Promise<Course> {
     if (extra.mcq) c.mcq = c.mcq.concat(extra.mcq);
     if (extra.mocks) c.mocks = c.mocks.concat(extra.mocks);
     if (extra.prereq) Object.assign(c.prereq, extra.prereq);
+    // detailed answer keys: { topics: { T: { keys: { "0": [...] } } }, mockKeys: { mockId: { "0": [...] } } }
+    for (const t of c.topics) { const ks = (t as any).keys; if (ks && t.exercises) for (const i in ks) if (t.exercises[+i]) t.exercises[+i].key = ks[i]; }
+    if (extra.mockKeys) for (const m of c.mocks) { const ks = extra.mockKeys[m.id]; if (ks) m.questions.forEach((q, i) => { if (ks[i]) q.key = ks[i]; }); }
     return c;
   });
 }

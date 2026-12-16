@@ -7,7 +7,7 @@ import { href } from '../lib/router';
 import { CourseHeader, CourseTabs } from './CourseHome';
 import { Deck } from '../components/Flashcards';
 import { Match } from '../components/Match';
-import { Exercise, levelOf } from '../components/Exercise';
+import { KeyBlock, Exercise, levelOf } from '../components/Exercise';
 import { F, Empty } from '../components/ui';
 
 function Frame({ course, tab, children }: { course: Course; tab: string; children: React.ReactNode }) {
@@ -111,7 +111,7 @@ function McqRun({ course, qs, onExit }: { course: Course; qs: Mcq[]; onExit: () 
         {q.code && <pre className="mcq-code">{q.code}</pre>}
         <div className="opts">{order.map((j, k) => <button key={j} className={'opt' + (pick != null ? (j === 0 ? ' right' : j === pick ? ' wrong' : ' dim') : '')} onClick={() => choose(j)}><i>{k + 1}</i><F s={q.options[j]} /></button>)}</div>
         {pick != null && <motion.div className={'why ' + (pick === 0 ? 'ok' : 'no')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-          <b>{pick === 0 ? 'Right.' : 'Not quite.'}</b> {q.why && <F s={q.why} />}
+          <b>{pick === 0 ? 'Right.' : 'Not quite.'}</b>{pick !== 0 && <> The answer is <F s={q.options[0]} />.</>} {q.why ? <F s={q.why} /> : null}
           <button className="btn primary" onClick={() => { setPick(null); setI(i + 1); }}>Next →</button></motion.div>}
       </motion.div></AnimatePresence>
     </section>
@@ -166,7 +166,7 @@ function MockRun({ course, mock, onExit }: { course: Course; mock: Mock; onExit:
         {!submitted ? <button className="btn primary" onClick={() => setSub(true)}>Finish and mark</button> : <button className="btn" onClick={onExit}>Close</button>}</div>
       <p className="muted small">Work on paper as in the real exam. After you finish, the solutions open and you give yourself points per question.</p>
       <ol className="mock-qs">{mock.questions.map((q, i) => <li key={i}><div className="mq-h"><span>{q.points || 1} pt</span><a href={href(`/c/${course.id}/t/${q.topic}`)}>{q.topic}</a></div><F s={q.q} as="div" className="ex-q" />
-        {submitted && <div className="sol"><ol>{(Array.isArray(q.a) ? q.a : [q.a]).map((a, j) => <F key={j} s={a} as="li" />)}</ol>
+        {submitted && <div className="sol"><ol>{(Array.isArray(q.a) ? q.a : [q.a]).map((a, j) => <F key={j} s={a} as="li" />)}</ol><KeyBlock items={q.key} />
           <label className="pts">My points <input type="number" min={0} max={q.points || 1} step={0.5} value={pts[i] ?? ''} onChange={e => setPts({ ...pts, [i]: Math.min(q.points || 1, Math.max(0, +e.target.value)) })} /> / {q.points || 1}</label></div>}</li>)}</ol>
       {submitted && <div className="mock-end"><b>{total} / {max}</b><button className="btn primary" onClick={() => { update(st => { st.mocks.push({ course: course.id, id: mock.id, score: total, max, at: Date.now() }); }); onExit(); }}>Save result</button></div>}
     </section>
