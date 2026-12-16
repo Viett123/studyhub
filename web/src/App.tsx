@@ -25,10 +25,13 @@ export default function App() {
   const [courses, setCourses] = useState<Course[] | null>(null);
   const [search, setSearch] = useState(false);
   const [side, setSide] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('hub2-side') === 'closed'; } catch { return false; } });
+  const toggleSide = () => { if (matchMedia('(max-width: 820px)').matches) setSide(x => !x); else setCollapsed(c => { try { localStorage.setItem('hub2-side', c ? 'open' : 'closed'); } catch { } return !c; }); };
   useEffect(() => { loadState(); courseIndex().then((ix: { id: string }[]) => Promise.all(ix.map(c => loadCourse(c.id)))).then(setCourses); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(x => !x); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); toggleSide(); }
       else if (e.key === 'Escape') { setSearch(false); }
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
@@ -58,8 +61,9 @@ export default function App() {
   }
 
   return (
-    <div className={'app' + (side ? ' side-open' : '')}>
-      <aside className="side" aria-label="Courses">
+    <div className={'app' + (side ? ' side-open' : '') + (collapsed ? ' side-collapsed' : '')}>
+      <aside className="side" aria-label="Courses" aria-hidden={collapsed && !side ? undefined : undefined}>
+        {side && <button className="side-close" onClick={() => setSide(false)} aria-label="Close sidebar">✕</button>}
         <a className="brand" href="#/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden><rect width="32" height="32" rx="8" className="b-bg" /><path d="M9 11h14M9 16h10M9 21h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="b-ln" /></svg><span>Study Hub</span></a>
         <nav className="snav">
           <a href="#/" className={!r0 ? 'on' : ''}><span className="ic">◎</span>Today</a>
@@ -81,9 +85,10 @@ export default function App() {
         </ul>
         <ThemePicker />
       </aside>
+      {side && <div className="side-scrim" onClick={() => setSide(false)} />}
       <div className="main">
         <header className="topbar">
-          <button className="icon menu" onClick={() => setSide(x => !x)} aria-label="Menu">☰</button>
+          <button className="icon menu" onClick={toggleSide} aria-label={collapsed ? 'Open sidebar' : 'Close sidebar'} aria-expanded={!collapsed} title="Show or hide the sidebar (Ctrl+B)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 3.5v13" stroke="currentColor" strokeWidth="1.5" />{!collapsed && <path d="M4.5 7h1.5M4.5 10h1.5M4.5 13h1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />}</svg></button>
           <button className="searchbtn" onClick={() => setSearch(true)}><span>Search lessons</span><Kbd>Ctrl K</Kbd></button>
           <TimerClock course={course?.id} />
         </header>
