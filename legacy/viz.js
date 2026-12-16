@@ -296,7 +296,7 @@ function blocks(d){
   var W=d.w||320,H=d.h||200,id=nid("bl"),B={};
   d.nodes.forEach(function(n){B[n.id]=n;});
   var top=(d.wires||[]).some(function(w){return w[2];})?18:0;
-  var s="<svg viewBox=\"0 "+(-top)+" "+W+" "+(H+top)+"\" class=\"v\" role=\"img\" aria-label=\""+esc(d.cap||"block diagram")+"\">"+arrowDefs(id),labs="";
+  var s="<svg viewBox=\"0 "+(-top)+" "+W+" "+(H+top)+"\" class=\"v\" style=\"max-width:"+Math.max(340,W)+"px\" role=\"img\" aria-label=\""+esc(d.cap||"block diagram")+"\">"+arrowDefs(id),labs="";
   function edge(a,b){ // from center of a to border of b
     var ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2,dx=bx-ax,dy=by-ay;
     function clip(n,cx,cy,dx,dy){var tx=dx?(n.w/2)/Math.abs(dx):1e9,ty=dy?(n.h/2)/Math.abs(dy):1e9,t=Math.min(tx,ty);return [cx+dx*t,cy+dy*t];}

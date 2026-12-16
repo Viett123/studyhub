@@ -1006,41 +1006,13 @@
    deepened for text/buttons and the original shade is kept for fills (bars, rings, streaks).
    ========================================================================= */
 .lx{ /* Solar Violet & Warm Linen */
-  --bg:#F7F1E3; --sheet:#FCF9F2; --sheet2:#F3ECDC; --ink:#1E1B2E; --muted:#5E586F; --rule:#E6DDC8; --rule2:#EFE7D5;
-  --accent:#5D5BC4; --accent2:#706FD3; --accent-strong:#4B49AE; --wash:#ECEAF8; --on-accent:#FFFFFF;
-  --sage:#F6B93B; --sage-wash:#FDF1D6;
-  --amber:#8A5A00; --amber-wash:#FDF1D6; --T:#3D7358; --T-wash:#E6F0E8; --F:#B83A3A; --F-wash:#FBEBE7;
-  --shade:rgba(112,111,211,.2); --shade2:rgba(246,185,59,.25);
-  --glass:rgba(247,241,227,.88); --lift:0 1px 2px rgba(30,27,46,.04),0 1px 3px rgba(30,27,46,.05); --lift2:0 2px 4px rgba(30,27,46,.05),0 8px 24px rgba(30,27,46,.07);
-  --edge:none; --grad:var(--accent); color-scheme:light;
-}
+  --bg:#F7F1E3; color-scheme:light}
 .lx{ /* Matcha & Terracotta */
-  --bg:#F3EFE6; --sheet:#FAF8F3; --sheet2:#EEE9DD; --ink:#232B25; --muted:#59625B; --rule:#E2DCCF; --rule2:#ECE7DB;
-  --accent:#4A7C59; --accent2:#4A7C59; --accent-strong:#3B6648; --wash:#E7EFE8; --on-accent:#FFFFFF;
-  --sage:#4A7C59; --sage-wash:#E7EFE8;
-  --amber:#B2532F; --amber-wash:#FBEBE2; --T:#3E6B4C; --T-wash:#E7EFE8; --F:#B23A2E; --F-wash:#FBEAE6;
-  --shade:rgba(74,124,89,.2); --shade2:rgba(217,107,67,.22);
-  --glass:rgba(243,239,230,.88); --lift:0 1px 2px rgba(35,43,37,.04),0 1px 3px rgba(35,43,37,.05); --lift2:0 2px 4px rgba(35,43,37,.05),0 8px 24px rgba(35,43,37,.07);
-  --edge:none; --grad:var(--accent); color-scheme:light;
-}
+  --bg:#F3EFE6; color-scheme:light}
 .lx{ /* Carbon & Bioluminescent Mint */
-  --bg:#121619; --sheet:#1B2226; --sheet2:#161C20; --ink:#E8F1F2; --muted:#9AAAB0; --rule:#2A3439; --rule2:#1D252A;
-  --accent:#26DE81; --accent2:#26DE81; --accent-strong:#5BE8A0; --wash:rgba(38,222,129,.12); --on-accent:#0B1210;
-  --sage:#26DE81; --sage-wash:rgba(38,222,129,.12);
-  --amber:#FF7E5F; --amber-wash:rgba(255,126,95,.13); --T:#5BE3A0; --T-wash:rgba(38,222,129,.12); --F:#FF7E5F; --F-wash:rgba(255,126,95,.13);
-  --shade:rgba(38,222,129,.2); --shade2:rgba(255,126,95,.2);
-  --glass:rgba(18,22,25,.88); --lift:inset 0 1px 0 rgba(255,255,255,.04); --lift2:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.35);
-  --edge:inset 0 1px 0 rgba(255,255,255,.04); --grad:var(--accent); color-scheme:dark;
-}
+  --bg:#121619; color-scheme:dark}
 .lx{ /* Digital Peach & Midnight Indigo */
-  --bg:#191A32; --sheet:#252746; --sheet2:#1F2140; --ink:#F4F4F9; --muted:#A9AAC9; --rule:#35375C; --rule2:#222443;
-  --accent:#FF8C69; --accent2:#FF8C69; --accent-strong:#FFA88C; --wash:rgba(255,140,105,.13); --on-accent:#191A32;
-  --sage:#A29BFE; --sage-wash:rgba(162,155,254,.14);
-  --amber:#FFD07A; --amber-wash:rgba(255,208,122,.12); --T:#7EDDB5; --T-wash:rgba(126,221,181,.13); --F:#FF8A8A; --F-wash:rgba(255,138,138,.13);
-  --shade:rgba(255,140,105,.22); --shade2:rgba(162,155,254,.22);
-  --glass:rgba(25,26,50,.88); --lift:inset 0 1px 0 rgba(255,255,255,.05); --lift2:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.3);
-  --edge:inset 0 1px 0 rgba(255,255,255,.05); --grad:var(--accent); color-scheme:dark;
-}
+  --bg:#191A32; color-scheme:dark}
 /* palette-specific touches */
 .lx .count-n{color:#C98A0C}
 .lx .prog-bar span,.lx .mq-bar span{background:#F6B93B!important}

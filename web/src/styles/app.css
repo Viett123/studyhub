@@ -516,3 +516,8 @@ iframe.lab{width:100%;height:calc(100vh - 260px);min-height:600px;border:1px sol
 
 .cq-fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cq-show{flex-basis:100%;font-size:13.5px}.cq-show summary{cursor:pointer;color:var(--accent)}
 .lx .v-wl{paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round;font-style:italic}
+.lx{background:transparent!important;color:inherit}
+.lx table{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.lx th{background:var(--sheet2)!important;color:var(--ink)!important;font-weight:650;border-bottom:1px solid var(--rule)}
+.lx td{border-bottom:1px solid var(--rule2)}
+.lx tr:last-child td{border-bottom:0}

@@ -972,5 +972,524 @@
 "Using the average stage time instead of the slowest stage for the clock."
 ]
 }
+},
+"newTopics": [
+{
+"id": "V7",
+"part": "Processor course",
+"title": "Lesson 14: Pipelining 1 — stages, pipeline registers, control, performance (Lec 14)",
+"nutshell": "Pipelining overlaps instructions like a laundry line: while one instruction is in **EX**, the next is in **ID** and the one after in **IF**. It does **not** make one instruction faster (latency); it raises **throughput**. MIPS has 5 stages (**IF, ID, EX, MEM, WB**), separated by **pipeline registers** IF/ID, ID/EX, EX/MEM, MEM/WB that carry each instruction's data and control signals forward. Cycle time = **longest stage + register overhead**; I instructions take **I + N − 1** cycles.",
+"objectives": [
+"Explain throughput vs latency with the laundry example (4 loads: 8 h sequential, 3.5 h pipelined)",
+"Say what each pipeline register stores at the end of each stage",
+"Explain why the write-register number must travel with the instruction to WB",
+"Group the control signals into EX, MEM and WB",
+"Compute single-cycle vs pipelined time and speedup with the lecturer's formulas"
+],
+"explain": [
+{
+"h": "The laundry analogy (Lec 14 p. 4–9)"
+},
+{
+"table": {
+"head": [
+"Situation",
+"Time for 4 loads",
+"Lesson"
+],
+"rows": [
+[
+"Sequential, 4 × 30 min stages",
+"8 h",
+"one load every 2 h"
+],
+[
+"Pipelined",
+"3.5 h",
+"one load every 30 min; ideal speedup = 4 = number of stages"
+],
+[
+"Slow dryer (60 min)",
+"5.5 h",
+"rate limited by the **slowest stage**"
+],
+[
+"Brian waits for one cycle first",
+"4 h",
+"a **dependency** causes a **stall**"
+]
+]
+}
+},
+{
+"h": "Five stages, one clock cycle each"
+},
+{
+"table": {
+"head": [
+"Stage",
+"Does"
+],
+"rows": [
+[
+"IF",
+"Instruction fetch from instruction memory; PC + 4"
+],
+[
+"ID",
+"Decode and read registers; sign-extend the immediate"
+],
+[
+"EX",
+"Execute an ALU operation or calculate an address; branch target"
+],
+[
+"MEM",
+"Access an operand in data memory"
+],
+[
+"WB",
+"Write the result back into a register"
+]
+]
+}
+},
+{
+"h": "Pipeline registers: what each one stores (end of the cycle)"
+},
+{
+"table": {
+"head": [
+"Register",
+"Receives"
+],
+"rows": [
+[
+"IF/ID",
+"the instruction from InstMemory[PC]; PC + 4"
+],
+[
+"ID/EX",
+"the two register values read; the 32-bit sign-extended immediate; PC + 4 (+ write-register number, after the fix)"
+],
+[
+"EX/MEM",
+"(PC + 4) + (imm × 4); ALU result; isZero; Read data 2 (for sw)"
+],
+[
+"MEM/WB",
+"ALU result; memory read data"
+]
+]
+}
+},
+{
+"note": "**Why no register after WB?** The result goes into the register file, which is programmer-visible state, so nothing else needs to be stored. **The bug on p. 21:** the write-register number is taken from IF/ID, which by then holds a *newer* instruction. Fix: pass the write-register number through ID/EX → EX/MEM → MEM/WB so it arrives in WB with its own instruction."
+},
+{
+"h": "Control: same signals as single-cycle, grouped by the stage that uses them"
+},
+{
+"table": {
+"head": [
+"",
+"RegDst",
+"ALUSrc",
+"ALUOp",
+"MemRead",
+"MemWrite",
+"Branch",
+"MemtoReg",
+"RegWrite"
+],
+"rows": [
+[
+"Stage",
+"EX",
+"EX",
+"EX",
+"MEM",
+"MEM",
+"MEM",
+"WB",
+"WB"
+],
+[
+"R-type",
+"1",
+"0",
+"10",
+"0",
+"0",
+"0",
+"0",
+"1"
+],
+[
+"lw",
+"0",
+"1",
+"00",
+"1",
+"0",
+"0",
+"1",
+"1"
+],
+[
+"sw",
+"X",
+"1",
+"00",
+"0",
+"1",
+"0",
+"X",
+"0"
+],
+[
+"beq",
+"X",
+"0",
+"01",
+"0",
+"0",
+"1",
+"X",
+"0"
+]
+]
+}
+},
+"Control signals are **generated in ID** and carried in ID/EX as three groups (EX, M, WB). Each group is dropped once its stage has used it: ID/EX holds EX+M+WB, EX/MEM holds M+WB, MEM/WB holds WB.",
+{
+"h": "Performance formulas (Lec 14 p. 30–35)"
+},
+"Single-cycle: cycle time = Σ Tₖ (the slowest instruction), so **Time_seq = I × Σ Tₖ**.",
+"Pipelined: cycle time = **max Tₖ + T_d** (T_d = pipeline-register overhead); cycles = **I + N − 1**; **Time_pipe = (I + N − 1) × (max Tₖ + T_d)**.",
+"Ideal speedup (equal stages, T_d = 0, I ≫ N): Time_seq / Time_pipe ≈ (I × N × Tₖ) / (I × Tₖ) = **N**.",
+{
+"table": {
+"head": [
+"Instruction",
+"Inst Mem",
+"Reg read",
+"ALU",
+"Data Mem",
+"Reg write",
+"Total (ns)"
+],
+"rows": [
+[
+"ALU (R-type)",
+"2",
+"1",
+"2",
+"–",
+"1",
+"6"
+],
+[
+"lw",
+"2",
+"1",
+"2",
+"2",
+"1",
+"**8**"
+],
+[
+"sw",
+"2",
+"1",
+"2",
+"2",
+"–",
+"7"
+],
+[
+"beq",
+"2",
+"1",
+"2",
+"–",
+"–",
+"5"
+]
+]
+}
+}
+],
+"example": [
+"**Lecturer's example, 100 instructions.** Single-cycle: cycle = longest instruction = lw = **8 ns**, time = 100 × 8 = **800 ns**. Pipelined: cycle = longest stage + overhead = 2 + 0.5 = **2.5 ns**, cycles = 100 + 5 − 1 = 104, time = 104 × 2.5 = **260 ns**. Speedup = 800 / 260 ≈ **3.08**, less than the ideal 5 because stages are unequal (1 ns vs 2 ns) and of the 0.5 ns overhead.",
+"**Summary (p. 36).** Single-cycle: every instruction takes one long cycle, short ones waste time. Multi-cycle: each instruction takes as many short cycles as it needs. Pipelined: a new instruction starts every cycle; each takes 5 cycles but one finishes per cycle."
+],
+"exercises": [
+{
+"q": "Lec 14 review question. Code: add $t0,$s0,$s1 · sub $t1,$s0,$s1 · sll $t2,$s0,2 · srl $t3,$s1,2. (a) Cycles on a single-cycle datapath? (b) Time at 100 MHz? (c) Cycles on a 5-stage MIPS pipeline? (d) Time on the pipeline at 400 MHz?",
+"hint": [
+"Single-cycle: one cycle per instruction. Pipeline: I + N − 1.",
+"100 MHz → 10 ns per cycle; 400 MHz → 2.5 ns."
+],
+"a": [
+"(a) **4 cycles** (one per instruction).",
+"(b) cycle = 1 / 100 MHz = 10 ns → 4 × 10 = **40 ns**.",
+"(c) I + N − 1 = 4 + 5 − 1 = **8 cycles**.",
+"(d) cycle = 1 / 400 MHz = 2.5 ns → 8 × 2.5 = **20 ns** (speedup 2× for this short program because filling the pipe costs 4 cycles)."
+],
+"src": "Lec 14 p. 37"
+},
+{
+"q": "Using the Lec 14 stage times (IM 2, Reg read 1, ALU 2, DM 2, Reg write 1 ns) and a pipeline-register overhead of 0.2 ns: time for 1000 instructions on the single-cycle and the 5-stage pipelined processor, and the speedup.",
+"a": [
+"Single-cycle cycle = lw total = 8 ns → 1000 × 8 = **8000 ns**.",
+"Pipelined cycle = 2 + 0.2 = 2.2 ns; cycles = 1000 + 4 = 1004 → 1004 × 2.2 = **2208.8 ns**.",
+"Speedup = 8000 / 2208.8 ≈ **3.62**."
+]
+},
+{
+"q": "Which pipeline register holds each item at the end of its cycle: (1) Read data 2 needed by sw, (2) memory read data, (3) PC + 4 from fetch, (4) the 32-bit sign-extended immediate, (5) the branch target (PC + 4) + imm × 4?",
+"a": [
+"(1) **EX/MEM**",
+"(2) **MEM/WB**",
+"(3) **IF/ID** (and passed on into ID/EX)",
+"(4) **ID/EX**",
+"(5) **EX/MEM**"
+],
+"src": "Lec 14 p. 17–21"
+},
+{
+"q": "Explain the bug in the datapath on Lec 14 p. 21 and how it is fixed.",
+"a": [
+"In WB the 'Write register' input comes from the IF/ID register, which by then holds the instruction fetched 3 cycles later, so the result would be written to the wrong register.",
+"Fix: carry the write-register number (output of the RegDst mux) through ID/EX → EX/MEM → MEM/WB so it reaches WB together with its own instruction."
+],
+"src": "Lec 14 p. 21–23"
+},
+{
+"q": "Associate each control signal with its stage: RegDst, ALUSrc, ALUOp, MemRead, MemWrite, Branch, MemtoReg, RegWrite. Which group is still stored in EX/MEM?",
+"a": [
+"EX: **RegDst, ALUSrc, ALUOp**.",
+"MEM: **MemRead, MemWrite, Branch (PCSrc)**.",
+"WB: **MemtoReg, RegWrite**.",
+"EX/MEM still stores **M and WB** (EX signals were used up)."
+],
+"src": "Lec 14 p. 25–27"
+},
+{
+"q": "Laundry with stages wash 30, dry 60, fold 30, stash 30 min, 4 loads, pipelined. How long, and what limits the rate?",
+"a": [
+"The dryer (60 min) sets the pace: the pipeline delivers one load per hour.",
+"Total from the slides: **5.5 h**. The rate is limited by the slowest stage."
+],
+"src": "Lec 14 p. 7"
+},
+{
+"q": "Why doesn't pipelining reduce the time of a single instruction? What does it improve?",
+"a": [
+"Each instruction still passes through all 5 stages, and each stage now takes the longest stage time plus register overhead, so **latency stays the same or gets slightly worse**.",
+"It improves **throughput**: after the pipe fills, one instruction completes per cycle."
+],
+"src": "Lec 14 p. 9"
+}
+],
+"cards": [
+[
+"Pipelining improves latency or throughput?",
+"**Throughput** (latency of one task is not reduced)."
+],
+[
+"Pipelined cycle time formula?",
+"**max Tₖ + T_d** (longest stage + pipeline-register overhead)."
+],
+[
+"Cycles for I instructions in an N-stage pipeline?",
+"**I + N − 1** (N − 1 cycles fill the pipeline)."
+],
+[
+"Single-cycle execution time?",
+"**I × Σ Tₖ** (cycle = the slowest instruction)."
+],
+[
+"Ideal pipeline speedup and its three assumptions?",
+"≈ **N**; equal stage times, no overhead (T_d = 0), I ≫ N."
+],
+[
+"What does IF/ID store?",
+"The **instruction** and **PC + 4**."
+],
+[
+"What does MEM/WB store?",
+"The **ALU result** and the **memory read data**."
+],
+[
+"Why is there no pipeline register after WB?",
+"The result is written into the **register file** (programmer-visible state)."
+],
+[
+"Why must the write-register number travel down the pipeline?",
+"Otherwise WB uses IF/ID's register number, which belongs to a **newer instruction**."
+],
+[
+"Lec 14 example: 100 instructions, single-cycle vs pipelined?",
+"**800 ns** (8 ns × 100) vs **260 ns** ((100 + 4) × 2.5 ns)."
+]
+],
+"pairs": [
+[
+"IF/ID",
+"instruction, PC + 4"
+],
+[
+"ID/EX",
+"register values, sign-extended imm, PC + 4"
+],
+[
+"EX/MEM",
+"branch target, ALU result, Zero, Read data 2"
+],
+[
+"MEM/WB",
+"ALU result, memory read data"
+],
+[
+"RegDst, ALUSrc, ALUOp",
+"used in EX"
+],
+[
+"MemRead, MemWrite, Branch",
+"used in MEM"
+],
+[
+"MemtoReg, RegWrite",
+"used in WB"
+]
+],
+"mistakes": [
+"Using the single-cycle cycle time (8 ns) for the pipeline: the pipelined cycle is the longest **stage** (2 ns) plus overhead.",
+"Counting I × N cycles instead of **I + N − 1**.",
+"Forgetting the 0.5 ns register overhead when the question gives it.",
+"Saying pipelining makes each instruction faster: it raises throughput only.",
+"Placing Branch in EX: in the lecturer's grouping, Branch (PCSrc) belongs to **MEM**."
+],
+"visual": [
+{
+"blocks": {
+"w": 620,
+"h": 120,
+"cap": "Five stages separated by the four pipeline registers (Lec 14 p. 16).",
+"nodes": [
+{
+"id": "if",
+"label": "IF",
+"x": 10,
+"y": 40,
+"w": 70,
+"h": 40
+},
+{
+"id": "r1",
+"label": "IF/ID",
+"x": 100,
+"y": 30,
+"w": 56,
+"h": 60,
+"hi": 1
+},
+{
+"id": "id",
+"label": "ID",
+"x": 176,
+"y": 40,
+"w": 70,
+"h": 40
+},
+{
+"id": "r2",
+"label": "ID/EX",
+"x": 266,
+"y": 30,
+"w": 56,
+"h": 60,
+"hi": 1
+},
+{
+"id": "ex",
+"label": "EX",
+"x": 342,
+"y": 40,
+"w": 60,
+"h": 40
+},
+{
+"id": "r3",
+"label": "EX/MEM",
+"x": 418,
+"y": 30,
+"w": 62,
+"h": 60,
+"hi": 1
+},
+{
+"id": "mem",
+"label": "MEM",
+"x": 494,
+"y": 40,
+"w": 56,
+"h": 40
+},
+{
+"id": "wb",
+"label": "WB",
+"x": 564,
+"y": 40,
+"w": 50,
+"h": 40
+}
+],
+"wires": [
+[
+"if",
+"r1"
+],
+[
+"r1",
+"id"
+],
+[
+"id",
+"r2"
+],
+[
+"r2",
+"ex"
+],
+[
+"ex",
+"r3"
+],
+[
+"r3",
+"mem"
+],
+[
+"mem",
+"wb",
+"MEM/WB"
+]
+]
+}
+}
+],
+"real": "Every modern CPU is pipelined; phone and laptop cores use 10–20 stages so each stage is short and the clock can be fast."
+}
+],
+"prereq": {
+"V7": [
+"V2",
+"V4",
+"V5",
+"V6"
+]
 }
 }
