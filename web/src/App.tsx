@@ -85,6 +85,7 @@ export default function App() {
           })}
         </ul>
         <ThemePicker />
+        <Version />
       </aside>
       {side && <div className="side-scrim" onClick={() => setSide(false)} />}
       <div className="main">
@@ -147,5 +148,15 @@ function Search({ courses, onClose }: { courses: Course[]; onClose: () => void }
       <ul>{res.map((x, j) => <li key={x.c.id + x.t.id}><button className={j === i ? 'on' : ''} onMouseEnter={() => setI(j)} onClick={() => open(x)}><span className={'mono hue-' + x.c.hue}>{x.c.mono}</span><b>{x.t.id}</b><span>{plain(x.t.title)}</span><small>{x.t.part}</small></button></li>)}
         {q && !res.length && <li className="none">No lesson matches “{q}”.</li>}</ul>
     </motion.div>
+  </div>;
+}
+
+/** Version number at the bottom of the sidebar; click it to see what changed. */
+function Version() {
+  const [open, setOpen] = useState(false);
+  const log = [...__CHANGELOG__].sort((a, b) => b.n - a.n);
+  return <div className="ver">
+    <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} title={'Build ' + __BUILD__}>Study Hub v{__VERSION__}</button>
+    {open && <div className="ver-pop">{log.map(e => <div key={e.n}><h4>v{e.v || '1.' + e.n + '.0'} · {e.date}</h4><ul><li><b>{e.title}</b></li>{(e.items || []).map((x, i) => <li key={i}>{x}</li>)}</ul></div>)}</div>}
   </div>;
 }

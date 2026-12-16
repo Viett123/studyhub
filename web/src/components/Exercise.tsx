@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { readSaved, sigOf, writeSaved } from '../lib/saved';
+import { CodeRunner, StartEditor, codeKeys, guessStart, modelCode, type Start } from './CodeRunner';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Exercise as Ex } from '../lib/types';
 import { plain, tkey, bodyHTML } from '../lib/learn';
@@ -28,9 +29,15 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
   const [k, setK] = useState<number>(saved.k || 0);
   const [stuck, setStuck] = useState<number | null>(saved.stuck ?? null);
   const [wrongAt, setWrongAt] = useState<number | null>(saved.wrongAt ?? null);
+  // exercises whose answer is MIPS code get a live runner
+  const model = useMemo(() => modelCode(ex), [ex]);
+  const suggested = useMemo(() => model ? guessStart(model) : null, [model]);
+  const [start, setStart] = useState<Start | null>(saved.start || suggested);
+  const [showModel, setShowModel] = useState<boolean>(!!saved.showModel);
   useEffect(() => {
-    writeSaved(sid, sig, attempt || hints || mode ? { attempt, hints, mode, k, stuck, wrongAt } : null);
-  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt]);
+    const custom = start && suggested && JSON.stringify(start) !== JSON.stringify(suggested) ? start : undefined;
+    writeSaved(sid, sig, attempt || hints || mode || custom ? { attempt, hints, mode, k, stuck, wrongAt, start: custom, showModel: showModel || undefined } : null);
+  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt, start, showModel, suggested]);
   const hl = ex.hint ? (Array.isArray(ex.hint) ? ex.hint : [ex.hint]) : [];
   const ans = Array.isArray(ex.a) ? ex.a : [ex.a];
   const done = mode === 'steps' && k >= ans.length;
@@ -57,7 +64,12 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
         {prev != null && <span className="ex-prev">{prev === 1 ? 'Solved' : prev === 0 ? 'Missed last time' : 'Partly'}</span>}
       </div>
       <F s={ex.q} as="div" className="ex-q" />
-      <textarea className="ex-try" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Work it out on paper or here first…" />
+      {model && start ? <>
+        <textarea className="ex-try code" rows={Math.max(4, Math.min(16, attempt.split('\n').length + 1))} spellCheck={false} value={attempt}
+          onChange={e => setAttempt(e.target.value)} onKeyDown={e => codeKeys(e, setAttempt)} placeholder={'Write your MIPS here, one instruction per line, e.g.\nadd $t0, $s1, $s2'} aria-label="Your MIPS code" />
+        <StartEditor value={start} onChange={setStart} onReset={() => setStart(suggested)} />
+        <CodeRunner code={attempt} start={start} title="Your code" />
+      </> : <textarea className="ex-try" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Work it out on paper or here first…" />}
       {!mode && <div className="ex-actions">
         {hints < hl.length && <button className="btn ghost" onClick={() => setHints(h => h + 1)}>{hints ? 'Next hint' : 'Hint'}</button>}
         <button className="btn primary" onClick={() => { setMode('steps'); setK(0); }}>Check my work step by step</button>
@@ -91,6 +103,9 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
       </div>}
       {mode === 'full' && <motion.div className="sol" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
         <ol>{ans.map((a, j) => <li key={j}><Step a={a} /></li>)}</ol>
+        {model && start && (showModel
+          ? <><CodeRunner code={model} start={start} title="Model answer (same start values as yours)" /><button type="button" className="btn sm ghost" onClick={() => setShowModel(false)}>Hide the model run</button></>
+          : <button type="button" className="btn sm" onClick={() => setShowModel(true)}>Run the model answer with the same start values</button>)}
         <KeyBlock items={ex.key} />
         <div className="self"><span>How did you do?</span>
           <button className={'btn s-miss' + (prev === 0 ? ' on' : '')} onClick={() => grade(0)}>Missed it</button>

@@ -181,5 +181,9 @@ window.toolMipsTrace=function(){
   function go(){var o=c.querySelector("#mtOut");try{var ini=parseInit(c.querySelector("#mtR").value,c.querySelector("#mtM").value,c.querySelector("#mtB").value);ini.code=c.querySelector("#mtC").value;o.innerHTML=build(ini);}catch(e){o.innerHTML="<div class=\"err\">"+esc(e.message)+"</div>";}}
   c.querySelector("#mtGo").addEventListener("click",go);setTimeout(go,0);return c;
 };
-window.MTRACE={render:build,parse:parse,State:State,step:step,runAll:runAll,regNum:regNum};
+/* live runner support: where a trace is, and replaying it to a given step after the code changed */
+function pos(id){var R=REG[id];return R?R.hist.length-1:0;}
+function goTo(id,n){var R=REG[id];if(!R)return;var s=R.hist[R.hist.length-1];try{while(R.hist.length-1<n&&!s.done){s=step(R.P,clone(s));R.hist.push(s);}}catch(err){var s2=clone(s);s2.done=true;s2.msg="⚠ "+err.message;R.hist.push(s2);}var f=document.getElementById(id);if(f)f.querySelector(".mt-body").innerHTML=view(id);}
+function final(d){var P=parse(d.code),s=new State(P,d),g=0;while(!s.done&&g++<5000)step(P,s);return {r:s.r.slice(),mem:Object.assign({},s.mem),steps:s.steps,msg:s.msg,used:usedRegs(P,d.show)};}
+window.MTRACE={render:build,parse:parse,State:State,step:step,runAll:runAll,regNum:regNum,pos:pos,goTo:goTo,final:final,names:NAMES};
 })();

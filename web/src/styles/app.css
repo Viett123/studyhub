@@ -565,3 +565,22 @@ iframe.lab{width:100%;height:calc(100vh - 260px);min-height:600px;border:1px sol
 /* long answers with a key: keep the top reachable when the back face scrolls */
 .face{justify-content:safe center}
 .card-stage{min-height:300px}
+
+/* ---------- live MIPS runner in exercises ---------- */
+.ex-try.code{font:13.5px/1.55 var(--font-mono);tab-size:4;white-space:pre;overflow-x:auto}
+.runner{margin:6px 0 10px}
+.runner .lx .mt,.runner .mt{margin:6px 0}
+.runner-empty{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+.runner-err{margin:6px 0 10px;padding:8px 12px;border:1px solid var(--F);background:var(--F-wash);border-radius:9px;font-size:14px}
+.runner-start{margin:0 0 6px;font-size:13.5px}
+.runner-start summary{cursor:pointer;color:var(--muted)}
+.runner-start summary code{font-size:12.5px}
+.runner-start label{display:block;margin:6px 0;font-size:13px;color:var(--muted)}
+.runner-start input{display:block;width:100%;margin-top:3px;font:13px var(--font-mono);padding:6px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink)}
+.ver{margin:10px 14px 4px;font-size:12px;color:var(--muted)}
+.ver button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted}
+.ver-pop{margin:6px 0 0;max-height:280px;overflow:auto;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:8px 12px}
+.ver-pop h4{margin:8px 0 2px;font-size:13px;color:var(--ink)}
+.ver-pop ul{margin:0 0 4px;padding-left:16px}
+.upd-ver{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.runner-note{margin:4px 0;font-size:13px;color:var(--muted)}

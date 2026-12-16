@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface Entry { n: number; date: string; title: string; parts: string[]; items?: string[] }
-interface Remote { build: string; latest: number; entries: Entry[] }
+interface Remote { build: string; version?: string; latest: number; entries: Entry[] }
 
 const POLL_MS = 3 * 60 * 1000;
 const SKIP_KEY = 'hub2-upd-skip';
@@ -52,7 +52,7 @@ export function UpdateToast() {
 
   return (
     <div className="upd" role="status" aria-live="polite">
-      <div className="upd-head"><span className="upd-dot" aria-hidden="true" /><strong>The site has an update</strong></div>
+      <div className="upd-head"><span className="upd-dot" aria-hidden="true" /><strong>The site has an update</strong>{remote.version && remote.version !== __VERSION__ && <span className="upd-ver">v{__VERSION__} → v{remote.version}</span>}</div>
       {parts.length > 0 ? (
         <>
           <p className="upd-sub">New in: {parts.map((p, i) => <span key={p} className="upd-part">{p}{i < parts.length - 1 ? ', ' : ''}</span>)}</p>
