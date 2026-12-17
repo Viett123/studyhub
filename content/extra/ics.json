@@ -1,0 +1,198 @@
+{
+ "topics": {
+  "D2": {
+   "hints": {
+    "0": [
+     "All three formats start from +37 in binary; they differ only in how they show the minus sign.",
+     "Write 37 as a sum of powers of two (128, 64, 32, 16, 8, 4, 2, 1) to get its 8-bit pattern.",
+     "Signed magnitude: set the leftmost bit. One's complement: flip every bit. Two's complement: flip every bit, then add 1."
+    ],
+    "1": [
+     "Compare the three formats on two points: how many ways each can write zero, and how hard addition is.",
+     "Write zero in 8-bit signed magnitude and in one's complement. How many different patterns do you get?",
+     "What extra step does one's-complement addition need that two's complement does not?"
+    ],
+    "2": [
+     "Write both numbers in 8-bit one's complement first: a negative number is the positive one with every bit flipped.",
+     "Add as ordinary binary, column by column from the right, carrying 1 when a column adds to 2 or 3.",
+     "If a carry falls off the left end, add it back on at the right."
+    ],
+    "3": [
+     "Both numbers are positive, so their 8-bit patterns are plain binary.",
+     "After adding, look at two carries: the one going **into** the leftmost column and the one coming **out** of it.",
+     "Overflow happens exactly when those two carries are different."
+    ],
+    "4": [
+     "Get each negative number in two's complement: flip the positive number's bits, then add 1.",
+     "Add all 8 bits. A 9th bit may appear; in two's complement you simply drop it.",
+     "Then compare the carry into and the carry out of the sign bit."
+    ],
+    "5": [
+     "Try a tiny case first: with 3 bits, which pattern is the smallest number and which is the largest?",
+     "In two's complement the leftmost bit is worth −2^(n−1); every other bit is worth its usual positive value.",
+     "Smallest: only the sign bit is 1. Largest: every bit except the sign bit is 1."
+    ]
+   },
+   "walks": {
+    "0": {
+     "terms": [
+      [
+       "sign bit",
+       "the leftmost bit: 0 means positive, 1 means negative"
+      ],
+      [
+       "flip (invert)",
+       "turn every 0 into 1 and every 1 into 0"
+      ]
+     ],
+     "steps": [
+      {
+       "t": "Convert +37",
+       "b": "37 = 32 + 4 + 1, so **0010 0101**."
+      },
+      {
+       "t": "Signed magnitude",
+       "b": "Keep the magnitude and set the sign bit to 1: **1010 0101**."
+      },
+      {
+       "t": "One's complement",
+       "b": "Flip every bit of 0010 0101: **1101 1010**."
+      },
+      {
+       "t": "Two's complement",
+       "b": "Add 1 to the one's complement: 1101 1010 + 1 = **1101 1011**."
+      }
+     ],
+     "check": "In two's complement the leftmost bit is worth −128: −128 + 64 + 16 + 8 + 2 + 1 = −37.",
+     "trap": "Adding 1 for one's complement as well, or forgetting the +1 for two's complement."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Count the zeros",
+       "b": "Signed magnitude: 0000 0000 and 1000 0000 (+0 and −0). One's complement: 0000 0000 and 1111 1111. Two's complement: only 0000 0000."
+      },
+      {
+       "t": "Compare addition",
+       "b": "Signed magnitude has to compare signs and subtract magnitudes, which needs extra hardware. One's complement adds normally but needs the end-around carry. Two's complement is plain binary addition with the carry out dropped."
+      },
+      {
+       "t": "Conclude",
+       "b": "One zero and the simplest adder: that is why computers use **two's complement**."
+      }
+     ],
+     "check": "Try 5 + (−5) in two's complement: 0000 0101 + 1111 1011 = 1 0000 0000; drop the carry and you get 0, with no extra step.",
+     "trap": "Giving only one reason. Exam answers expect both: a single zero and simpler arithmetic."
+    },
+    "2": {
+     "terms": [
+      [
+       "end-around carry",
+       "in one's complement, a carry out of the leftmost bit is added back to the rightmost bit"
+      ]
+     ],
+     "steps": [
+      {
+       "t": "Write +25",
+       "b": "25 = 16 + 8 + 1, so **0001 1001**."
+      },
+      {
+       "t": "Write −12",
+       "b": "+12 = 0000 1100; flip every bit: **1111 0011**."
+      },
+      {
+       "t": "Add",
+       "b": "0001 1001 + 1111 0011 = **1 0000 1100**. That is 9 bits: a carry fell off the left."
+      },
+      {
+       "t": "Add the carry back",
+       "b": "Drop the 9th bit and add 1 at the right: 0000 1100 + 1 = **0000 1101**."
+      },
+      {
+       "t": "Read the result",
+       "b": "0000 1101 = 8 + 4 + 1 = **13**."
+      }
+     ],
+     "check": "25 − 12 = 13, which matches.",
+     "trap": "Simply dropping the carry, as in two's complement. In one's complement that gives 12, one too small."
+    },
+    "3": {
+     "terms": [
+      [
+       "overflow",
+       "the true result does not fit in the available bits"
+      ],
+      [
+       "8-bit two's-complement range",
+       "−128 to +127"
+      ]
+     ],
+     "steps": [
+      {
+       "t": "Convert both numbers",
+       "b": "90 = 64 + 16 + 8 + 2 → **0101 1010**. 60 = 32 + 16 + 8 + 4 → **0011 1100**."
+      },
+      {
+       "t": "Add",
+       "b": "0101 1010 + 0011 1100 = **1001 0110**."
+      },
+      {
+       "t": "Check the carries at the sign bit",
+       "b": "Into the leftmost column comes a carry of 1 (from the 64s column: 1 + 0 + 1). In the leftmost column 0 + 0 + 1 = 1, so nothing comes out: carry out = 0. In ≠ out, so there is **overflow**."
+      },
+      {
+       "t": "See the damage",
+       "b": "1001 0110 read as two's complement is −128 + 16 + 4 + 2 = −106: two positives gave a negative."
+      }
+     ],
+     "check": "90 + 60 = 150, which is more than 127, the largest 8-bit value, so overflow is right.",
+     "trap": "Calling a carry out of the leftmost bit \"overflow\". In two's complement only a mismatch between carry in and carry out counts."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Write −50",
+       "b": "50 = 0011 0010 → flip: 1100 1101 → add 1: **1100 1110**."
+      },
+      {
+       "t": "Write −70",
+       "b": "70 = 0100 0110 → flip: 1011 1001 → add 1: **1011 1010**."
+      },
+      {
+       "t": "Add",
+       "b": "1100 1110 + 1011 1010 = **1 1000 1000**. Drop the 9th bit: **1000 1000**."
+      },
+      {
+       "t": "Check the carries",
+       "b": "A carry of 1 goes into the leftmost column, and 1 + 1 + 1 sends a carry of 1 out. In = out, so **no overflow**."
+      },
+      {
+       "t": "Read the result",
+       "b": "1000 1000 = −128 + 8 = **−120**."
+      }
+     ],
+     "check": "−50 + (−70) = −120, which is inside −128 … 127. Two negatives gave a negative, as they should.",
+     "trap": "Treating the dropped 9th bit as overflow."
+    },
+    "5": {
+     "steps": [
+      {
+       "t": "Small example: 3 bits",
+       "b": "100 = −4 is the smallest; 011 = 2 + 1 = 3 is the largest. So the range is −4 to 3."
+      },
+      {
+       "t": "Make the rule",
+       "b": "Smallest: the sign bit alone, −2^(n−1). Largest: all other bits, 2^(n−1) − 1. Range: **−2^(n−1) to 2^(n−1) − 1**."
+      },
+      {
+       "t": "Put in n = 16",
+       "b": "2^15 = 32 768, so **−32 768 to 32 767**."
+      }
+     ],
+     "check": "Count the values: 2^16 = 65 536 = 32 768 negatives + zero + 32 767 positives.",
+     "trap": "Making the range symmetric (−32 767 to 32 767). There is one more negative number because zero takes a positive pattern."
+    }
+   }
+  }
+ }
+}

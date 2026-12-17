@@ -91,5 +91,20 @@
    "New lessons: R6 (when processing is unlawful) and X2 (beating the multiple choice); R5 gets a lawful-basis picker",
    "Every lesson with multiple-choice questions now has an \"Exam-style questions\" part"
   ]
+ },
+ {
+  "n": 8,
+  "v": "1.8.0",
+  "date": "2026-12-17",
+  "title": "Step-by-step walkthroughs and three hints for every Comp. Arch. exercise",
+  "parts": [
+   "Computer Architecture",
+   "Programming"
+  ],
+  "items": [
+   "Every Comp. Arch. exercise has three hints that get more specific, and a \"Walk me through it\" explanation: the words you need, then numbered steps you open one at a time, a way to check your answer, and the usual trap",
+   "The walkthrough also appears after \"Show full solution\" and after checking your work step by step, and it remembers how far you got",
+   "Fixed: Programming \"What does this print?\" exercises now show their code"
+  ]
  }
 ]

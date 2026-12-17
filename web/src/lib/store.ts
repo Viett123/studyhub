@@ -48,6 +48,8 @@ export function loadCourse(id: string): Promise<Course> {
   ]).then(([c, extra]: [Course, any]) => {
     for (const t of c.topics) { const x = extra.topics?.[t.id]; if (x) Object.assign(t, x); }
     if (extra.newTopics) for (const t of extra.newTopics) { const ai = t.after ? c.topics.findIndex(x => x.id === t.after) : -1; if (ai >= 0) { c.topics.splice(ai + 1, 0, t); continue; } const i = c.topics.map(x => x.part).lastIndexOf(t.part); const bi = t.beforePart ? c.topics.findIndex(x => x.part === t.beforePart) : -1; c.topics.splice(i >= 0 ? i + 1 : bi >= 0 ? bi : c.topics.length, 0, t); if (!c.parts.includes(t.part)) { const pi = t.beforePart ? c.parts.indexOf(t.beforePart) : -1; c.parts.splice(pi >= 0 ? pi : c.parts.length - 1, 0, t.part); } }
+    // overrides also reach lessons that were added above (newTopics)
+    for (const t of extra.newTopics || []) { const x = extra.topics?.[t.id]; if (x) Object.assign(t, x); }
     if (extra.course) Object.assign(c, extra.course);
     if (extra.mcq) c.mcq = c.mcq.concat(extra.mcq);
     if (extra.mcqKeys) for (const q of c.mcq) { const k = extra.mcqKeys[q.id]; if (k) { q.key = k.key; q.whyNot = k.whyNot; } }
@@ -55,6 +57,8 @@ export function loadCourse(id: string): Promise<Course> {
     if (extra.prereq) Object.assign(c.prereq, extra.prereq);
     // detailed answer keys: { topics: { T: { keys: { "0": [...] } } }, mockKeys: { mockId: { "0": [...] } } }
     for (const t of c.topics) { const ks = (t as any).keys; if (ks && t.exercises) for (const i in ks) if (t.exercises[+i]) t.exercises[+i].key = ks[i]; }
+    // tutor-style hints and walkthroughs: { topics: { T: { hints: { "0": [...] }, walks: { "0": {...} } } } }
+    for (const t of c.topics) { const h = (t as any).hints, w = (t as any).walks; if (t.exercises) { if (h) for (const i in h) if (t.exercises[+i]) t.exercises[+i].hint = h[i]; if (w) for (const i in w) if (t.exercises[+i]) t.exercises[+i].walk = w[i]; } }
     if (extra.mockKeys) for (const m of c.mocks) { const ks = extra.mockKeys[m.id]; if (ks) m.questions.forEach((q, i) => { if (ks[i]) q.key = ks[i]; }); }
     return c;
   });

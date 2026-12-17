@@ -1,5 +1,7 @@
 export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
-export interface Exercise { q: string; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; src?: string; board?: boolean; }
+/** A tutor-style walkthrough: words first, one operation per step, then a check and the usual trap. */
+export interface Walk { terms?: [string, string][]; steps: { t: string; b: string | Item | (string | Item)[] }[]; check?: string; trap?: string; }
+export interface Exercise { q: string; pre?: Item; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; walk?: Walk; src?: string; board?: boolean; }
 export interface Topic {
   id: string; part: string; title: string; nutshell?: string;
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];

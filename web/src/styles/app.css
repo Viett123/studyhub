@@ -654,3 +654,27 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .mm-by td a{display:inline;text-decoration:none}
 .mm-by td a:hover{text-decoration:underline}
 .mm-by .bar{display:block;flex:none;width:100%}
+
+/* ---------- v1.8: tutor walkthroughs ---------- */
+.ex-pre{margin:4px 0 10px}
+.hint-n{display:inline-block;margin-right:8px;font-size:12px;color:var(--accent)}
+.walk{margin:10px 0 4px;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent-fill);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--sheet))}
+.walk-h{font-weight:650;font-size:12.5px;letter-spacing:.02em;color:var(--accent);margin-bottom:8px}
+.walk-sub{font-size:12px;color:var(--muted);margin-bottom:4px}
+.walk-terms{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--sheet);border:1px solid var(--rule);font-size:14px}
+.walk-terms>div{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;padding:3px 0}
+.walk-terms .walk-sub{display:block}
+.walk-terms dt{font-weight:600}.walk-terms dd{margin:0;color:var(--ink)}
+.walk-steps{list-style:none;margin:0;padding:0;counter-reset:wk}
+.walk-steps>li{counter-increment:wk;position:relative;padding:8px 0 8px 36px;border-top:1px dashed var(--rule)}
+.walk-steps>li:first-child{border-top:0}
+.walk-steps>li::before{content:counter(wk);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--sheet);border:1px solid var(--rule);font:600 12.5px/22px var(--font-mono);text-align:center;color:var(--muted)}
+.walk-steps>li.cur::before{border-color:var(--accent);color:var(--accent)}
+.walk-t{font-weight:600;margin-bottom:2px}
+.walk-b p{margin:3px 0}
+.walk-b pre,.walk-b .code{margin:6px 0}
+.walk-more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.walk-check,.walk-trap{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:14.5px}
+.walk-check{background:var(--T-wash)}
+.walk-trap{background:var(--F-wash)}
+@media (max-width:640px){.walk-terms>div{grid-template-columns:1fr;gap:0}}
