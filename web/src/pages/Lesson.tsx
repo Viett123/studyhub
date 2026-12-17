@@ -9,11 +9,12 @@ import { Deck } from '../components/Flashcards';
 import { Match } from '../components/Match';
 import { Exercise, levelOf } from '../components/Exercise';
 import { Checkpoint } from '../components/Checkpoint';
+import { TopicMcqs } from '../components/Mcq';
 
 const STAGES: { k: string; n: string }[] = [
   { k: 'goals', n: 'Objectives' }, { k: 'prereq', n: 'Before you start' }, { k: 'intuition', n: 'Intuition' }, { k: 'formal', n: 'Explanation' }, { k: 'quick', n: 'Check yourself' },
   { k: 'visual', n: 'See it' }, { k: 'examples', n: 'Worked examples' }, { k: 'mistakes', n: 'Common mistakes' }, { k: 'real', n: 'Real world' },
-  { k: 'check', n: 'Knowledge check' }, { k: 'summary', n: 'Summary' }, { k: 'cards', n: 'Flashcards' }, { k: 'match', n: 'Match it' },
+  { k: 'check', n: 'Knowledge check' }, { k: 'exam', n: 'Exam-style questions' }, { k: 'summary', n: 'Summary' }, { k: 'cards', n: 'Flashcards' }, { k: 'match', n: 'Match it' },
 ];
 
 export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
@@ -29,9 +30,9 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
   const tools = (topic.tools || []).map(k => course.toolLinks[k]).filter(Boolean);
   const has: Record<string, boolean> = {
     goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
-    examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, summary: true, cards: cards.length > 0, match: pairs.length >= 3,
+    examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, exam: course.mcq.some(q => q.topic === topic.id), summary: true, cards: cards.length > 0, match: pairs.length >= 3,
   };
-  if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'summary', 'cards', 'match']) has[k] = false;
+  if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'exam', 'summary', 'cards', 'match']) has[k] = false;
   const stages = STAGES.filter(x => has[x.k]);
   const [active, setActive] = useState('goals');
   const main = useRef<HTMLDivElement>(null);
@@ -89,6 +90,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
         {sec('real', <div className="real">{real.map((r: any, j) => typeof r === 'string' ? <F key={j} s={r} as="p" /> : <Html key={j} html={bodyHTML([r])} />)}</div>)}
         {sec('check', <div className="exs">{topic.exercises!.map((e, j) => <Exercise key={topic.id + j} ex={e} i={j} course={course.id} topic={topic.id} level={levelOf(e)} />)}</div>,
           <small className="h-note">Try first, then open the solution and grade yourself honestly. Misses go to your mistake log.</small>)}
+        {sec('exam', <TopicMcqs course={course} topic={topic.id} />, <small className="h-note">Multiple choice as in the exam. Each answer shows why it is right and why the others are wrong.</small>)}
         {sec('summary', <ul className="summary">{summaryFor(topic).map((x, j) => <F key={j} s={x} as="li" />)}</ul>)}
         {sec('cards', <Deck cards={cards} compact title={`${cards.length} cards from this lesson`} />)}
         {sec('match', <Match pairs={pairs} title="Nối từ" onFinish={r => update(st => { const t = (st.topics[tkey(course.id, topic.id)] ||= { opened: Date.now() }); t.matchBest = Math.max(t.matchBest || 0, Math.round(100 * r.n / (r.n + r.mistakes))); })} />)}

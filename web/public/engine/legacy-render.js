@@ -171,6 +171,18 @@ function infHTML(d){
   var p=d.prem.map(function(x){return "<span class=\"m\">"+fmt(x)+"</span>";}).join("<span class=\"semi\">;</span>");
   return "<div class=\"inf\"><div class=\"inf-box\"><div class=\"inf-prem\">"+p+"</div><div class=\"inf-concl\"><span class=\"m\">"+fmt(d.concl)+"</span></div></div>"+(d.rule?"<span class=\"inf-rule\">"+fmt(d.rule)+"</span>":"")+"</div>";
 }
+function flowHTML(f){
+  var s="<div class=\"flow\" role=\"group\" aria-label=\""+esc(plain(f.title||"Decision path"))+"\">";
+  if(f.title)s+="<div class=\"flow-t\">"+fmt(f.title)+"</div>";
+  s+="<ol>";
+  (f.steps||[]).forEach(function(st){
+    var stop=st.yes!=null?["Yes",st.yes,"No"]:["No",st.no,"Yes"];
+    s+="<li><div class=\"flow-q\">"+fmt(st.q)+"</div><div class=\"flow-stop\"><b>"+stop[0]+" →</b> "+fmt(stop[1])+"</div><div class=\"flow-go\">"+stop[2]+" ↓</div></li>";
+  });
+  s+="</ol>";
+  if(f.end)s+="<div class=\"flow-end\">"+fmt(f.end)+"</div>";
+  return s+"</div>";
+}
 function bodyHTML(items){
   var out="";
   (items||[]).forEach(function(it){
@@ -182,6 +194,7 @@ function bodyHTML(items){
     else if(it.table){out+=tableHTML(it.table);}
     else if(it.hasse){out+=hasseSVG(it.hasse);}
     else if(it.inf){out+=infHTML(it.inf);}
+    else if(it.flow){out+=flowHTML(it.flow);}
     else if(window.VIZ&&VIZ.has(it)){out+=VIZ.render(it);}
     else if(it.board){out+="<div class=\"board\"><span class=\"board-tag\">From the board</span>"+bodyHTML(it.board)+"</div>";}
     else if(it.tt){
@@ -201,6 +214,7 @@ function bodyText(items){
     else if(it.table){if(it.table.head)t.push(it.table.head.map(plain).join(" | "));it.table.rows.forEach(function(r){t.push(r.map(plain).join(" | "));});}
     else if(it.tt)t.push("(truth table of "+it.tt+(it.vs?" and "+it.vs:"")+")");
     else if(it.board)t.push("(from the board)\n"+bodyText(it.board));
+    else if(it.flow){if(it.flow.title)t.push(plain(it.flow.title));it.flow.steps.forEach(function(x){t.push("- "+plain(x.q)+" "+(x.yes!=null?"Yes: "+plain(x.yes):"No: "+plain(x.no)));});if(it.flow.end)t.push(plain(it.flow.end));}
     else if(it.inf)t.push(it.inf.prem.join(" ; ")+"  ⊢  "+it.inf.concl+(it.inf.rule?"   ["+it.inf.rule+"]":""));
     else if(it.hasse)t.push("(Hasse diagram with edges "+it.hasse.edges.map(function(e){return e[0]+"-"+e[1];}).join(", ")+")");
   });

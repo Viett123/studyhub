@@ -1,0 +1,522 @@
+[
+ {
+  "raw": "1. Under Article 6 GDPR, how many lawful bases must a controller satisfy before processing personal data?",
+  "opts": [
+   "None, if the data is anonymous",
+   "At least one",
+   "Exactly two",
+   "All six"
+  ],
+  "ans": "At least one",
+  "status": "Correct",
+  "n": 1,
+  "q": "Under Article 6 GDPR, how many lawful bases must a controller satisfy before processing personal data?"
+ },
+ {
+  "raw": "2. Which of the following is NOT one of the six lawful bases in Article 6 GDPR?",
+  "opts": [
+   "Consent",
+   "Contract",
+   "Legal obligation",
+   "Data minimisation"
+  ],
+  "ans": "Data minimisation",
+  "status": "Correct",
+  "n": 2,
+  "q": "Which of the following is NOT one of the six lawful bases in Article 6 GDPR?"
+ },
+ {
+  "raw": "3. Which statement best describes the relationship between lawfulness, fairness and transparency under Article 5(1)(a) GDPR?",
+  "opts": [
+   "A controller may choose any one element to satisfy",
+   "Fairness replaces the need for a lawful basis",
+   "Transparency applies only to public authorities",
+   "All three elements must be satisfied together"
+  ],
+  "ans": "All three elements must be satisfied together",
+  "status": "Correct",
+  "n": 3,
+  "q": "Which statement best describes the relationship between lawfulness, fairness and transparency under Article 5(1)(a) GDPR?"
+ },
+ {
+  "raw": "4. Which of the following can constitute valid GDPR consent?",
+  "opts": [
+   "Continued use of a website",
+   "A pre-ticked box in an online form",
+   "Silence after receiving a privacy notice",
+   "A clear affirmative action, such as ticking an unticked box"
+  ],
+  "ans": "A clear affirmative action, such as ticking an unticked box",
+  "status": "Correct",
+  "n": 4,
+  "q": "Which of the following can constitute valid GDPR consent?"
+ },
+ {
+  "raw": "5. Which element of valid consent requires that the individual has a genuine and voluntary choice?",
+  "opts": [
+   "Unambiguous",
+   "Documented",
+   "Freely given",
+   "Specific"
+  ],
+  "ans": "Freely given",
+  "status": "Correct",
+  "n": 5,
+  "q": "Which element of valid consent requires that the individual has a genuine and voluntary choice?"
+ },
+ {
+  "raw": "6. For consent to be informed, the data subject must be told, among other matters, that:",
+  "opts": [
+   "Consent may be withdrawn at any time",
+   "Consent applies automatically to all future purposes",
+   "Consent cannot be withdrawn once given",
+   "Withdrawal requires a court order"
+  ],
+  "ans": "Consent may be withdrawn at any time",
+  "status": "Correct",
+  "n": 6,
+  "q": "For consent to be informed, the data subject must be told, among other matters, that:"
+ },
+ {
+  "raw": "7. Which lawful basis requires a balancing test between the controller’s interest and the rights and freedoms of the data subject?",
+  "opts": [
+   "Legitimate interests",
+   "Vital interests",
+   "Consent",
+   "Legal obligation"
+  ],
+  "ans": "Legitimate interests",
+  "status": "Correct",
+  "n": 7,
+  "q": "Which lawful basis requires a balancing test between the controller’s interest and the rights and freedoms of the data subject?"
+ },
+ {
+  "raw": "8. Which lawful basis is generally reserved for genuine emergencies where processing is necessary to protect someone’s life?",
+  "opts": [
+   "Vital interests",
+   "Public task",
+   "Legitimate interests",
+   "Contract"
+  ],
+  "ans": "Vital interests",
+  "status": "Correct",
+  "n": 8,
+  "q": "Which lawful basis is generally reserved for genuine emergencies where processing is necessary to protect someone’s life?"
+ },
+ {
+  "raw": "9. An online shop requires customers to accept marketing emails, transfer of data to non-EU providers, and sharing data with partners in one combined consent box before completing a purchase. What is the main consent problem?",
+  "opts": [
+   "The shop has no legal obligation to process orders",
+   "The customers are not data subjects",
+   "The consent is not freely given because it bundles distinct purposes",
+   "Marketing is always prohibited under the GDPR"
+  ],
+  "ans": "The consent is not freely given because it bundles distinct purposes",
+  "status": "Correct",
+  "n": 9,
+  "q": "An online shop requires customers to accept marketing emails, transfer of data to non-EU providers, and sharing data with partners in one combined consent box before completing a purchase. What is the main consent problem?"
+ },
+ {
+  "raw": "10. A website uses a pre-ticked box stating: “I agree to receive personalised advertisements.” Users who do not change it receive ads. Is this valid consent?",
+  "opts": [
+   "No, because consent cannot be inferred from a pre-ticked box",
+   "Yes, because the box is visible",
+   "Yes, because use of the website implies agreement",
+   "No, because advertising requires a contract"
+  ],
+  "ans": "No, because consent cannot be inferred from a pre-ticked box",
+  "status": "Correct",
+  "n": 10,
+  "q": "A website uses a pre-ticked box stating: “I agree to receive personalised advertisements.” Users who do not change it receive ads. Is this valid consent?"
+ },
+ {
+  "raw": "11. An employer tells staff that they must consent to continuous location tracking or lose access to the staff canteen. Many employees agree because they fear losing a workplace benefit. What is the most likely issue?",
+  "opts": [
+   "The consent is not freely given because there is no genuine choice",
+   "The employer has a legal obligation to track staff",
+   "The employer must rely on vital interests",
+   "Location data is not personal data"
+  ],
+  "ans": "The consent is not freely given because there is no genuine choice",
+  "status": "Correct",
+  "n": 11,
+  "q": "An employer tells staff that they must consent to continuous location tracking or lose access to the staff canteen. Many employees agree because they fear losing a workplace benefit. What is the most likely issue?"
+ },
+ {
+  "raw": "12. A fitness app asks users to consent separately to fitness tracking, marketing emails, and sharing data with named research partners. Each request has its own unticked box and can be refused independently. How should this be assessed?",
+  "opts": [
+   "Valid only if the app obtains consent from a public authority",
+   "Valid in principle, because the purposes are separated and refusal is possible",
+   "Invalid, because there are too many consent requests",
+   "Invalid, because consent must be written on paper"
+  ],
+  "ans": "Valid in principle, because the purposes are separated and refusal is possible",
+  "status": "Correct",
+  "n": 12,
+  "q": "A fitness app asks users to consent separately to fitness tracking, marketing emails, and sharing data with named research partners. Each request has its own unticked box and can be refused independently. How should this be assessed?"
+ },
+ {
+  "raw": "13. A company collects email addresses for order confirmations but later uses them for political campaigning without fresh consent or another appropriate basis. What is the best conclusion?",
+  "opts": [
+   "The company may rely on vital interests",
+   "The new use is unlawful because it exceeds the original specific consent",
+   "The new use is lawful because the emails were already collected",
+   "The company may rely on public task"
+  ],
+  "ans": "The new use is unlawful because it exceeds the original specific consent",
+  "status": "Correct",
+  "n": 13,
+  "q": "A company collects email addresses for order confirmations but later uses them for political campaigning without fresh consent or another appropriate basis. What is the best conclusion?"
+ },
+ {
+  "raw": "14. A user clicks “Accept all cookies” after a clear notice explains that advertising cookies will be used, by whom, and how to withdraw consent. The box is unticked by default. What is the likely status of consent?",
+  "opts": [
+   "Invalid because cookies always require a contract",
+   "Invalid because consent must be notarised",
+   "Valid in principle because it is specific, informed and given by clear affirmative action",
+   "Valid because silence is sufficient"
+  ],
+  "ans": "Valid in principle because it is specific, informed and given by clear affirmative action",
+  "status": "Correct",
+  "n": 14,
+  "q": "A user clicks “Accept all cookies” after a clear notice explains that advertising cookies will be used, by whom, and how to withdraw consent. The box is unticked by default. What is the likely status of consent?"
+ },
+ {
+  "raw": "15. A company’s privacy notice says that consent may be withdrawn only by sending a registered letter and waiting 90 days. What is wrong?",
+  "opts": [
+   "The company must obtain consent from the supervisory authority",
+   "Withdrawal is impossible once processing has begun",
+   "Consent withdrawal must be as easy as giving consent",
+   "Nothing; withdrawal may always be made difficult"
+  ],
+  "ans": "Consent withdrawal must be as easy as giving consent",
+  "status": "Correct",
+  "n": 15,
+  "q": "A company’s privacy notice says that consent may be withdrawn only by sending a registered letter and waiting 90 days. What is wrong?"
+ },
+ {
+  "raw": "16. A customer buys a laptop online. The retailer processes the customer’s name, delivery address and payment details to fulfil and deliver the order. Which lawful basis is most appropriate?",
+  "opts": [
+   "Contract",
+   "Vital interests",
+   "Public task",
+   "Consent"
+  ],
+  "ans": "Contract",
+  "status": "Correct",
+  "n": 16,
+  "q": "A customer buys a laptop online. The retailer processes the customer’s name, delivery address and payment details to fulfil and deliver the order. Which lawful basis is most appropriate?"
+ },
+ {
+  "raw": "17. Before opening a bank account, an applicant provides identity documents so the bank can carry out identity-verification steps at the applicant’s request. Which lawful basis best fits the processing?",
+  "opts": [
+   "Legal obligation",
+   "Consent",
+   "Legitimate interests",
+   "Contract / steps at the data subject’s request before entering a contract"
+  ],
+  "ans": "Contract / steps at the data subject’s request before entering a contract",
+  "status": "Correct",
+  "n": 17,
+  "q": "Before opening a bank account, an applicant provides identity documents so the bank can carry out identity-verification steps at the applicant’s request. Which lawful basis best fits the processing?"
+ },
+ {
+  "raw": "18. A retailer uses customers’ purchase history to send them unsolicited political advertisements. The customers only expected order-related communications. Which lawful basis is least appropriate?",
+  "opts": [
+   "Public task, because retailers exercise official authority",
+   "Contract, because the processing is not necessary to perform the purchase contract",
+   "Vital interests, because customers may be interested",
+   "Legal obligation, because retailers must send political adverts"
+  ],
+  "ans": "Contract, because the processing is not necessary to perform the purchase contract",
+  "status": "Correct",
+  "n": 18,
+  "q": "A retailer uses customers’ purchase history to send them unsolicited political advertisements. The customers only expected order-related communications. Which lawful basis is least appropriate?"
+ },
+ {
+  "raw": "19. A payroll department reports employees’ salary and tax data to the tax authority because tax law requires it. Which lawful basis applies?",
+  "opts": [
+   "Legal obligation",
+   "Consent",
+   "Vital interests",
+   "Legitimate interests"
+  ],
+  "ans": "Legal obligation",
+  "status": "Correct",
+  "n": 19,
+  "q": "A payroll department reports employees’ salary and tax data to the tax authority because tax law requires it. Which lawful basis applies?"
+ },
+ {
+  "raw": "20. A company wishes to retain customer transaction records for seven years because financial regulations require it. Employees have not been asked for consent. Is the retention lawful on this basis?",
+  "opts": [
+   "Yes, because the company has a legitimate interest",
+   "No, because legal obligations cannot justify processing",
+   "No, because consent is always required",
+   "Yes, if retention is necessary to comply with the legal obligation"
+  ],
+  "ans": "Yes, if retention is necessary to comply with the legal obligation",
+  "status": "Incorrect",
+  "n": 20,
+  "q": "A company wishes to retain customer transaction records for seven years because financial regulations require it. Employees have not been asked for consent. Is the retention lawful on this basis?"
+ },
+ {
+  "raw": "21. A man collapses unconscious in a shopping mall. Paramedics read his medical-alert card to learn about a severe drug allergy and contact his wife. Which lawful basis is most appropriate?",
+  "opts": [
+   "Vital interests",
+   "Consent",
+   "Legitimate interests",
+   "Contract"
+  ],
+  "ans": "Vital interests",
+  "status": "Incorrect",
+  "n": 21,
+  "q": "A man collapses unconscious in a shopping mall. Paramedics read his medical-alert card to learn about a severe drug allergy and contact his wife. Which lawful basis is most appropriate?"
+ },
+ {
+  "raw": "22. A hospital accesses an unconscious patient’s medical records to provide urgent, life-saving treatment. The patient cannot give consent. Which basis is most appropriate?",
+  "opts": [
+   "Contract",
+   "Legitimate interests",
+   "Vital interests",
+   "Public task"
+  ],
+  "ans": "Vital interests",
+  "status": "Correct",
+  "n": 22,
+  "q": "A hospital accesses an unconscious patient’s medical records to provide urgent, life-saving treatment. The patient cannot give consent. Which basis is most appropriate?"
+ },
+ {
+  "raw": "23. A government vehicle-registration agency processes driver and vehicle data to perform licensing and road-safety functions assigned to it by legislation. Which lawful basis applies?",
+  "opts": [
+   "Vital interests",
+   "Consent",
+   "Public task",
+   "Contract"
+  ],
+  "ans": "Public task",
+  "status": "Correct",
+  "n": 23,
+  "q": "A government vehicle-registration agency processes driver and vehicle data to perform licensing and road-safety functions assigned to it by legislation. Which lawful basis applies?"
+ },
+ {
+  "raw": "24. A city council processes residents’ data to administer a statutory housing-benefit scheme. The task is established by law and the processing is necessary. Which lawful basis applies?",
+  "opts": [
+   "Consent",
+   "Vital interests",
+   "Public task",
+   "Legitimate interests"
+  ],
+  "ans": "Public task",
+  "status": "Correct",
+  "n": 24,
+  "q": "A city council processes residents’ data to administer a statutory housing-benefit scheme. The task is established by law and the processing is necessary. Which lawful basis applies?"
+ },
+ {
+  "raw": "25. A private company decides, without any legal mandate, to collect residents’ data for a general “public benefit” project. Can it rely on public task?",
+  "opts": [
+   "Yes, because its purpose is beneficial",
+   "No, because public task requires consent",
+   "No, because the task must be in the public interest or involve official authority and be established by law",
+   "Yes, because all companies exercise public authority"
+  ],
+  "ans": "No, because the task must be in the public interest or involve official authority and be established by law",
+  "status": "Correct",
+  "n": 25,
+  "q": "A private company decides, without any legal mandate, to collect residents’ data for a general “public benefit” project. Can it rely on public task?"
+ },
+ {
+  "raw": "26. A company installs CCTV in common workplace areas to prevent theft and protect safety. It assesses whether the intrusion is necessary and balances it against employees’ rights. Which lawful basis may be appropriate?",
+  "opts": [
+   "Consent",
+   "Legitimate interests",
+   "Vital interests",
+   "Legal obligation"
+  ],
+  "ans": "Legitimate interests",
+  "status": "Incorrect",
+  "n": 26,
+  "q": "A company installs CCTV in common workplace areas to prevent theft and protect safety. It assesses whether the intrusion is necessary and balances it against employees’ rights. Which lawful basis may be appropriate?"
+ },
+ {
+  "raw": "27. A news website uses visitors’ browsing data to improve site security and prevent fraudulent accounts. It documents its interest, considers less intrusive alternatives, and offers an opt-out. Which basis may be appropriate?",
+  "opts": [
+   "Contract",
+   "Public task",
+   "Vital interests",
+   "Legitimate interests"
+  ],
+  "ans": "Legitimate interests",
+  "status": "Incorrect",
+  "n": 27,
+  "q": "A news website uses visitors’ browsing data to improve site security and prevent fraudulent accounts. It documents its interest, considers less intrusive alternatives, and offers an opt-out. Which basis may be appropriate?"
+ },
+ {
+  "raw": "28. A company claims a legitimate interest in selling employees’ health data to advertisers. It does not assess the impact on employees or consider alternatives. Is this lawful?",
+  "opts": [
+   "No, because a legitimate interest must be balanced against the rights and freedoms of data subjects and be necessary",
+   "Yes, because health data is not personal data",
+   "Yes, because the company has a commercial interest",
+   "No, because only public authorities may use legitimate interests"
+  ],
+  "ans": "No, because a legitimate interest must be balanced against the rights and freedoms of data subjects and be necessary",
+  "status": "Correct",
+  "n": 28,
+  "q": "A company claims a legitimate interest in selling employees’ health data to advertisers. It does not assess the impact on employees or consider alternatives. Is this lawful?"
+ },
+ {
+  "raw": "29. A marketing firm buys a database of 100,000 contacts from a broker. The broker obtained the data by hacking a competitor’s CRM system. The firm does not verify the source and sends promotional messages. What is the correct conclusion?",
+  "opts": [
+   "The processing is lawful if the firm has a legitimate business purpose",
+   "The processing is lawful because marketing is a legitimate interest",
+   "The processing is lawful if recipients can unsubscribe",
+   "The processing is unlawful because the data was obtained illegally and the firm did not verify its source"
+  ],
+  "ans": "The processing is unlawful because the data was obtained illegally and the firm did not verify its source",
+  "status": "Correct",
+  "n": 29,
+  "q": "A marketing firm buys a database of 100,000 contacts from a broker. The broker obtained the data by hacking a competitor’s CRM system. The firm does not verify the source and sends promotional messages. What is the correct conclusion?"
+ },
+ {
+  "raw": "30. A fitness app collected health data with explicit consent for fitness tracking. Its policy promised deletion after two years of inactivity, but it kept the data and later sold it to a pharmaceutical company for research. Why is this unlawful?",
+  "opts": [
+   "Because the consent had expired, the retention promise was breached, and the new purpose was never consented to",
+   "Because health data can never be processed",
+   "Because pharmaceutical companies cannot receive personal data under any circumstances",
+   "Only because the app did not obtain a contract"
+  ],
+  "ans": "Because the consent had expired, the retention promise was breached, and the new purpose was never consented to",
+  "status": "Correct",
+  "n": 30,
+  "q": "A fitness app collected health data with explicit consent for fitness tracking. Its policy promised deletion after two years of inactivity, but it kept the data and later sold it to a pharmaceutical company for research. Why is this unlawful?"
+ },
+ {
+  "raw": "31. A fake loan website collects applicants’ identity and bank details, then uses them to create fraudulent identities and open bank accounts. Which conclusion is correct?",
+  "opts": [
+   "The processing is lawful under legitimate interests",
+   "The processing is lawful because applicants submitted the data voluntarily",
+   "The processing is lawful because the website has a privacy policy",
+   "The processing is unlawful because it is part of a criminal scheme"
+  ],
+  "ans": "The processing is unlawful because it is part of a criminal scheme",
+  "status": "Correct",
+  "n": 31,
+  "q": "A fake loan website collects applicants’ identity and bank details, then uses them to create fraudulent identities and open bank accounts. Which conclusion is correct?"
+ },
+ {
+  "raw": "32. A hacker steals dating-site users’ private messages and threatens to disclose them unless they pay money. Which statement is correct?",
+  "opts": [
+   "The processing is lawful because the users chose to use the site",
+   "The processing is unlawful because hacking, disclosure threats and blackmail are unlawful",
+   "The processing is lawful if the hacker deletes the data after payment",
+   "The processing is lawful because the messages were already online"
+  ],
+  "ans": "The processing is unlawful because hacking, disclosure threats and blackmail are unlawful",
+  "status": "Correct",
+  "n": 32,
+  "q": "A hacker steals dating-site users’ private messages and threatens to disclose them unless they pay money. Which statement is correct?"
+ },
+ {
+  "raw": "33. A doctor tells a neighbour, in casual conversation, that a patient is receiving HIV treatment, despite a duty of confidentiality. The patient later suffers stigma and loses her job. Why is the processing unlawful?",
+  "opts": [
+   "Because doctors may never process patient data",
+   "Because the neighbour is a data controller",
+   "Because the doctor lacked a lawful basis and breached a duty of confidence",
+   "Because HIV data is not personal data"
+  ],
+  "ans": "Because the doctor lacked a lawful basis and breached a duty of confidence",
+  "status": "Correct",
+  "n": 33,
+  "q": "A doctor tells a neighbour, in casual conversation, that a patient is receiving HIV treatment, despite a duty of confidentiality. The patient later suffers stigma and loses her job. Why is the processing unlawful?"
+ },
+ {
+  "raw": "34. A police officer authorised to access security cameras for serious-crime investigations instead monitors his ex-girlfriend’s movements and saves footage for private viewing. Why is this unlawful?",
+  "opts": [
+   "Because he exceeds his legal powers and uses them improperly for a private purpose",
+   "Because camera footage is not personal data",
+   "Because police officers can never access camera footage",
+   "Because he should have obtained consent from the ex-girlfriend"
+  ],
+  "ans": "Because he exceeds his legal powers and uses them improperly for a private purpose",
+  "status": "Correct",
+  "n": 34,
+  "q": "A police officer authorised to access security cameras for serious-crime investigations instead monitors his ex-girlfriend’s movements and saves footage for private viewing. Why is this unlawful?"
+ },
+ {
+  "raw": "35. A training company photocopies an entire copyrighted book, scans it, and emails it to 500 students while storing their contact details for distribution. Which issue makes the processing unlawful?",
+  "opts": [
+   "The students’ email addresses are not personal data",
+   "The company should have relied on vital interests",
+   "A breach of copyright, alongside possible issues with the personal data processing",
+   "Copyright law prevents all use of student data"
+  ],
+  "ans": "A breach of copyright, alongside possible issues with the personal data processing",
+  "status": "Correct",
+  "n": 35,
+  "q": "A training company photocopies an entire copyrighted book, scans it, and emails it to 500 students while storing their contact details for distribution. Which issue makes the processing unlawful?"
+ },
+ {
+  "raw": "36. An IT contractor is contractually prohibited from retaining or sharing a bank’s customer data after developing an app. It keeps a copy of 10,000 customer records to demonstrate the product to prospective clients. Why is this unlawful?",
+  "opts": [
+   "Because banks must always share customer data with contractors",
+   "Because contractual restrictions cannot apply to personal data",
+   "Because the contractor has a legitimate interest in demonstrating its product",
+   "Because it breaches an enforceable contractual agreement and processes data beyond the agreed purpose"
+  ],
+  "ans": "Because it breaches an enforceable contractual agreement and processes data beyond the agreed purpose",
+  "status": "Correct",
+  "n": 36,
+  "q": "An IT contractor is contractually prohibited from retaining or sharing a bank’s customer data after developing an app. It keeps a copy of 10,000 customer records to demonstrate the product to prospective clients. Why is this unlawful?"
+ },
+ {
+  "raw": "37. A telecom company retains full call histories of five million customers for five years although industry rules permit retention for only six months absent a law-enforcement request. Why is this unlawful?",
+  "opts": [
+   "Because telecom companies may never store call data",
+   "Because call logs are not personal data",
+   "Because it breaches industry-specific legislation or regulations",
+   "Because the company should have obtained consent from every caller"
+  ],
+  "ans": "Because it breaches industry-specific legislation or regulations",
+  "status": "Correct",
+  "n": 37,
+  "q": "A telecom company retains full call histories of five million customers for five years although industry rules permit retention for only six months absent a law-enforcement request. Why is this unlawful?"
+ },
+ {
+  "raw": "38. A government requires intelligence agencies to collect and store all citizens’ phone, internet, location and email data for two years, without individualised suspicion or judicial authorisation. Why may this be unlawful?",
+  "opts": [
+   "Because citizens were not asked for consent",
+   "Because mass surveillance is always permitted for security",
+   "Because the interference may breach the European Convention on Human Rights as unnecessary and disproportionate",
+   "Because the ECHR prohibits all government data processing"
+  ],
+  "ans": "Because the interference may breach the European Convention on Human Rights as unnecessary and disproportionate",
+  "status": "Correct",
+  "n": 38,
+  "q": "A government requires intelligence agencies to collect and store all citizens’ phone, internet, location and email data for two years, without individualised suspicion or judicial authorisation. Why may this be unlawful?"
+ },
+ {
+  "raw": "39. After unlawfully processing a person’s data, a company later identifies a valid lawful basis and continues processing. Can this cure the earlier unlawfulness?",
+  "opts": [
+   "Yes, if the company updates its privacy notice",
+   "Yes, if the person does not complain",
+   "No; the controller cannot cure an earlier breach simply by finding a lawful basis afterwards",
+   "Yes, because a lawful basis can be added at any time"
+  ],
+  "ans": "No; the controller cannot cure an earlier breach simply by finding a lawful basis afterwards",
+  "status": "Correct",
+  "n": 39,
+  "q": "After unlawfully processing a person’s data, a company later identifies a valid lawful basis and continues processing. Can this cure the earlier unlawfulness?"
+ },
+ {
+  "raw": "40. A person’s data has been processed unlawfully. Which rights may follow automatically from that unlawfulness?",
+  "opts": [
+   "Only the right to access the data",
+   "No rights arise unless a court orders them",
+   "The right to erasure and, alternatively, the right to restriction of processing",
+   "Only the right to receive compensation"
+  ],
+  "ans": "The right to erasure and, alternatively, the right to restriction of processing",
+  "status": "Correct",
+  "n": 40,
+  "q": "A person’s data has been processed unlawfully. Which rights may follow automatically from that unlawfulness?"
+ }
+]

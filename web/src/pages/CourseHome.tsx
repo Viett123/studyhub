@@ -41,6 +41,7 @@ export function CourseHome({ course }: { course: Course }) {
         {nextT && nextT !== last && <a className="cta" href={href(`/c/${course.id}/t/${nextT.id}`)}><small>Next by the roadmap</small><b>{nextT.id} · {plain(nextT.title)}</b></a>}
         <a className={'cta' + (due ? ' due' : '')} href={href(`/c/${course.id}/cards`)}><small>Flashcards due</small><b>{due} card{due === 1 ? '' : 's'}</b></a>
       </div>
+      {course.examNote && <F s={course.examNote} as="p" className="exam-note" />}
       {course.intro && <F s={course.intro} as="p" className="intro" />}
       {course.parts.map((p, pi) => {
         const ts = course.topics.filter(t => t.part === p); if (!ts.length) return null;

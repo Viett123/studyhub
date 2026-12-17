@@ -10,6 +10,7 @@ import { Deck } from '../components/Flashcards';
 import { Match } from '../components/Match';
 import { KeyBlock, Exercise, levelOf } from '../components/Exercise';
 import { F, Empty } from '../components/ui';
+import { McqFeedback, McqMock, McqMockTile, mcqMockOpen, recordMcq } from '../components/Mcq';
 
 function Frame({ course, tab, children }: { course: Course; tab: string; children: React.ReactNode }) {
   return <div className="page"><CourseHeader course={course} /><CourseTabs course={course} on={tab} />{children}</div>;
@@ -68,9 +69,10 @@ export function PracticePage({ course }: { course: Course }) {
 }
 function McqPractice({ course }: { course: Course }) {
   const s = useAppState();
-  const [n, setN] = useState(15); const [part, setPart] = useState(''); const [wrongFirst, setWrongFirst] = useState(true);
+  const [n, setN] = useState(15); const [part, setPart] = useState(''); const [wrongFirst, setWrongFirst] = useState(true); const [src, setSrc] = useState('');
   const [run, setRun] = useState<Mcq[] | null>(null);
-  const pool = useMemo(() => course.mcq.filter(q => !part || course.topics.find(t => t.id === q.topic)?.part === part), [course, part]);
+  const srcs = useMemo(() => Array.from(new Set(course.mcq.map(q => (q.src || '').replace(/ · .*/, '')).filter(Boolean))), [course]);
+  const pool = useMemo(() => course.mcq.filter(q => (!part || course.topics.find(t => t.id === q.topic)?.part === part) && (!src || (q.src || '').startsWith(src))), [course, part, src]);
   function start() {
     let p = shuffle(pool);
     if (wrongFirst) p.sort((a, b) => { const A = s.mcq[course.id + ':' + a.id], B = s.mcq[course.id + ':' + b.id]; const sa = A ? A.ok / A.n : .5, sb = B ? B.ok / B.n : .5; return sa - sb; });
@@ -80,9 +82,10 @@ function McqPractice({ course }: { course: Course }) {
   const seen = pool.filter(q => s.mcq[course.id + ':' + q.id]); const acc = seen.length ? seen.reduce((a, q) => { const x = s.mcq[course.id + ':' + q.id]; return a + x.ok / x.n; }, 0) / seen.length : 0;
   return (
     <section className="panel">
-      <h2>Question bank <small>{course.mcq.length} questions{seen.length ? ` · ${seen.length} tried · ${Math.round(acc * 100)}% right` : ''}</small></h2>
+      <h2>Question bank <small>{pool.length} questions{seen.length ? ` · ${seen.length} tried · ${Math.round(acc * 100)}% right` : ''}</small></h2>
       <div className="row wrap">
         <PartPicker course={course} value={part} onChange={setPart} />
+        {srcs.length > 0 && <select className="sel" value={src} onChange={e => setSrc(e.target.value)} aria-label="Question source"><option value="">All sources</option>{srcs.map(x => <option key={x} value={x}>{x} only</option>)}</select>}
         <select className="sel" value={n} onChange={e => setN(+e.target.value)} aria-label="Number of questions">{[10, 15, 25, 50].map(x => <option key={x} value={x}>{x} questions{x === 50 && course.id === 'prog' ? ' (exam length)' : ''}</option>)}</select>
         <label className="chk"><input type="checkbox" checked={wrongFirst} onChange={e => setWrongFirst(e.target.checked)} /> Weakest first</label>
         <button className="btn primary" onClick={start} disabled={!pool.length}>Start</button>
@@ -95,9 +98,7 @@ function McqRun({ course, qs, onExit }: { course: Course; qs: Mcq[]; onExit: () 
   const q = qs[i];
   const order = useMemo(() => q ? shuffle(q.options.map((o, j) => j)) : [], [q]);
   function choose(j: number) {
-    if (pick != null) return; setPick(j); const ok = j === 0 ? 1 : 0; setScore(x => x + ok);
-    update(st => { const k = course.id + ':' + q.id; const r = (st.mcq[k] ||= { n: 0, ok: 0, last: 0 }); r.n++; r.ok += ok; r.last = Date.now(); if (!ok) r.wrong = (r.wrong || 0) + 1;
-      st.log.push({ at: Date.now(), course: course.id, kind: 'mcq', topic: q.topic, ok }); if (!ok) st.mistakes.push({ at: Date.now(), course: course.id, topic: q.topic, text: plain(q.q).slice(0, 200) + ' → ' + plain(q.options[0]).slice(0, 100) }); });
+    if (pick != null) return; setPick(j); const ok = j === 0 ? 1 : 0; setScore(x => x + ok); recordMcq(course.id, q, ok);
   }
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (pick == null && /^[1-6]$/.test(e.key) && order[+e.key - 1] != null) choose(order[+e.key - 1]); else if (pick != null && (e.key === 'Enter' || e.key === 'ArrowRight')) { setPick(null); setI(x => x + 1); } };
@@ -108,12 +109,12 @@ function McqRun({ course, qs, onExit }: { course: Course; qs: Mcq[]; onExit: () 
     <section className="panel mcq">
       <div className="deck-head"><span className="deck-count">Question {i + 1} of {qs.length} · {score} right</span><span className="bar"><span style={{ width: (100 * i / qs.length) + '%' }} /></span><button className="btn ghost sm" onClick={onExit}>End</button></div>
       <AnimatePresence mode="wait"><motion.div key={q.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: .2 }}>
+        {q.src && <span className="src-chip">{q.src}</span>}
         <F s={q.q} as="div" className="mcq-q" />
         {q.code && <pre className="mcq-code">{q.code}</pre>}
         <div className="opts">{order.map((j, k) => <button key={j} className={'opt' + (pick != null ? (j === 0 ? ' right' : j === pick ? ' wrong' : ' dim') : '')} onClick={() => choose(j)}><i>{k + 1}</i><F s={q.options[j]} /></button>)}</div>
-        {pick != null && <motion.div className={'why ' + (pick === 0 ? 'ok' : 'no')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-          <b>{pick === 0 ? 'Right.' : 'Not quite.'}</b>{pick !== 0 && <> The answer is <F s={q.options[0]} />.</>} {q.why ? <F s={q.why} /> : null}
-          <button className="btn primary" onClick={() => { setPick(null); setI(i + 1); }}>Next →</button></motion.div>}
+        {pick != null && <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+          <McqFeedback q={q} pick={pick}><button className="btn primary" onClick={() => { setPick(null); setI(i + 1); }}>Next →</button></McqFeedback></motion.div>}
       </motion.div></AnimatePresence>
     </section>
   );
@@ -146,14 +147,15 @@ export function MocksPage({ course }: { course: Course }) {
   const openKey = `mock-open:${course.id}`;
   const [run, setRunRaw] = useState<Mock | null>(() => { const id = readSaved<string>(openKey, '1'); return course.mocks.find(m => m.id === id) || null; });
   const setRun = (m: Mock | null) => { writeSaved(openKey, '1', m ? m.id : null); if (!m) clearSaved(`mock:${course.id}:`); setRunRaw(m); };
+  const [mcqRun, setMcqRun] = useState(() => mcqMockOpen(course.id));
+  if (mcqRun) return <Frame course={course} tab="mocks"><McqMock course={course} onExit={() => setMcqRun(false)} /></Frame>;
   if (run) return <Frame course={course} tab="mocks"><MockRun course={course} mock={run} onExit={() => setRun(null)} /></Frame>;
   return (
     <Frame course={course} tab="mocks">
       {!course.mocks.length && !course.mcq.length && <Empty title="No mock exam for this course yet">Use mixed practice under Practice.</Empty>}
-      <div className="grid2">{course.mocks.map(m => { const hist = s.mocks.filter(x => x.course === course.id && x.id === m.id); const best = hist.reduce((a, x) => Math.max(a, x.score / x.max), 0); return (
+      <div className="grid2">{course.mcq.length >= 20 && <McqMockTile course={course} onStart={() => setMcqRun(true)} />}{course.mocks.map(m => { const hist = s.mocks.filter(x => x.course === course.id && x.id === m.id); const best = hist.reduce((a, x) => Math.max(a, x.score / x.max), 0); return (
         <div key={m.id} className="tile"><small>{m.minutes} min · {m.questions.length} questions · {m.questions.reduce((a, q) => a + (q.points || 0), 0)} points</small><b className="t">{m.title}</b>{m.source && <p>{m.source}</p>}
           {hist.length > 0 && <p className="muted small">Taken {hist.length}× · best {Math.round(best * 100)}%</p>}<button className="btn primary" onClick={() => setRun(m)}>Start timed mock</button></div>); })}
-        {course.mcq.length >= 40 && <div className="tile"><small>{course.id === 'prog' ? '90 min · 50 questions' : '45 min · 40 questions'}</small><b className="t">Multiple-choice mock</b><p>Random draw from the {course.mcq.length}-question bank, under time.</p><a className="btn primary" href={href(`/c/${course.id}/practice`)}>Open in Practice</a></div>}
       </div>
     </Frame>
   );

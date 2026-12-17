@@ -75,5 +75,21 @@
    "Editable start values, and a button to run the model answer with the same values",
    "The site version is shown at the bottom of the sidebar, with a list of changes"
   ]
+ },
+ {
+  "n": 7,
+  "v": "1.7.0",
+  "date": "2026-12-17",
+  "title": "Law redesigned for multiple choice",
+  "parts": [
+   "Law and Data Protection"
+  ],
+  "items": [
+   "The 40 class-quiz questions, each with a detailed key: why the answer is right and why every other option is wrong",
+   "Detailed keys for all 198 Law questions, plus 14 new scenario questions on choosing the lawful basis",
+   "Timed multiple-choice mock in exam style: flag questions, submit, then a review with keys and a score per lesson",
+   "New lessons: R6 (when processing is unlawful) and X2 (beating the multiple choice); R5 gets a lawful-basis picker",
+   "Every lesson with multiple-choice questions now has an \"Exam-style questions\" part"
+  ]
  }
 ]
