@@ -120,5 +120,19 @@
    "All 208 Intro CS multiple-choice questions have hints you can open before answering, a step-by-step explanation after, and why each wrong option is wrong",
    "Multiple-choice hints are hidden in the timed mock, as in a real exam"
   ]
+ },
+ {
+  "n": 10,
+  "v": "1.10.0",
+  "date": "2026-12-17",
+  "title": "Programming: step-by-step walkthroughs",
+  "parts": [
+   "Programming"
+  ],
+  "items": [
+   "Every Programming exercise now has 3 graded hints and a \"Walk me through it\" walkthrough that you open one step at a time",
+   "All 94 Programming exam-style questions now have 2 hints before you answer, a step-by-step walkthrough after, and a note on why each wrong option is wrong",
+   "Write-from-memory tasks (swap, argc/argv, linked lists, macros…) show the finished code built up line by line"
+  ]
  }
 ]

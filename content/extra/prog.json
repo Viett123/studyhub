@@ -129,6 +129,4450 @@
      "trap": "Answering 12 for q − p by counting bytes (3 × 4)."
     }
    }
+  },
+  "C1": {
+   "hints": {
+    "0": [
+     "Two kinds of comment in C: one between /* and */, one from // to the end of the line.",
+     "Cross out everything that is inside a comment.",
+     "What is left that actually calls printf?"
+    ],
+    "1": [
+     "In twice(twice(3)), which call has to happen first?",
+     "The inner call's result becomes the outer call's argument.",
+     "twice doubles its input."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Block comment",
+       "b": "`/* printf(\"B\"); */` is a comment: it never runs."
+      },
+      {
+       "t": "Line comment",
+       "b": "`// printf(\"D\");` is a comment up to the end of the line."
+      },
+      {
+       "t": "What runs",
+       "b": "printf(\"A\") then printf(\"C\\n\")."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "AC",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Only two printf calls are outside comments.",
+     "trap": "Printing B or D: commented code is ignored by the compiler."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Inner call",
+       "b": "twice(3) = 6."
+      },
+      {
+       "t": "Outer call",
+       "b": "twice(6) = 12."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "12",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "2 × 2 × 3 = 12.",
+     "trap": "Answering 6 by evaluating only one call."
+    }
+   }
+  },
+  "C2": {
+   "hints": {
+    "0": [
+     "When both operands of / are ints, C does integer division.",
+     "a = s / n: the division happens first, then the result is stored in a double.",
+     "In b, the cast turns s into a double before dividing."
+    ],
+    "1": [
+     "Characters are stored as numbers (ASCII). 'A' = 65.",
+     "c − 'A' is a distance between letters. c + 3 moves 3 letters on.",
+     "%d prints the number; %c prints the character."
+    ],
+    "2": [
+     "Assigning a double to an int drops the fraction (truncation).",
+     "Integer division rounds toward zero, also for negatives.",
+     "The remainder takes the sign of the left operand."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "a",
+       "b": "9 / 2 with ints = 4 (fraction dropped), then stored as 4.0."
+      },
+      {
+       "t": "b",
+       "b": "(double)9 = 9.0; 9.0 / 2 = 4.5."
+      },
+      {
+       "t": "%.1f",
+       "b": "One decimal place each."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "4.0 4.5",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "cast",
+       "(double)x converts x to double before it is used"
+      ]
+     ],
+     "check": "The cast must be on an operand, not on the finished division.",
+     "trap": "Thinking `double a = s / n` gives 4.5."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "'D'",
+       "b": "68."
+      },
+      {
+       "t": "k",
+       "b": "68 − 65 = 3."
+      },
+      {
+       "t": "d",
+       "b": "68 + 3 = 71 = 'G'."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "3 G",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "D is the 4th letter (index 3), G is 3 letters after D.",
+     "trap": "Printing 71 for %c."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "x = 3.99",
+       "b": "Truncated → 3."
+      },
+      {
+       "t": "y = −7 / 2",
+       "b": "−3.5 rounded toward zero → −3."
+      },
+      {
+       "t": "z = −7 % 2",
+       "b": "−7 = 2 × (−3) + (−1) → −1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "3 -3 -1",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "y × 2 + z = −6 − 1 = −7. ✓",
+     "trap": "Rounding 3.99 to 4, or −3.5 to −4."
+    }
+   }
+  },
+  "C3": {
+   "hints": {
+    "0": [
+     "Precedence: * and % first, then +, then >, then &&.",
+     "Work out y * 2 first.",
+     "Any non-zero value counts as true; the result of && is 0 or 1."
+    ],
+    "1": [
+     "&& stops as soon as the left side is false; || stops as soon as the left side is true.",
+     "Is a != 0 true?",
+     "In 1 || (b = 99), is the right side ever evaluated?"
+    ],
+    "2": [
+     "How many times is i changed in this one expression?",
+     "C forbids changing the same variable twice without a sequence point in between.",
+     "What is the only safe answer?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "y * 2",
+       "b": "6."
+      },
+      {
+       "t": "x + 6",
+       "b": "8."
+      },
+      {
+       "t": "8 > 7",
+       "b": "1 (true)."
+      },
+      {
+       "t": "y % 2",
+       "b": "3 % 2 = 1."
+      },
+      {
+       "t": "1 && 1",
+       "b": "1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "1",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Brackets that make the order visible: ((x + (y*2)) > 7) && (y % 2).",
+     "trap": "Doing x + y first."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "First if",
+       "b": "a != 0 is false, so `b / a` is never evaluated: no division by zero. Prints \"safe\"."
+      },
+      {
+       "t": "c = 1 || …",
+       "b": "The left side is already true, so `b = 99` never runs."
+      },
+      {
+       "t": "Values",
+       "b": "c = 1, b = 5."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "safe\n1 5",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "short-circuit evaluation",
+       "&& and || skip the right side when the left side already decides the result"
+      ]
+     ],
+     "check": "b keeps its starting value 5.",
+     "trap": "Expecting a crash from b / a, or b = 99."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Count the changes",
+       "b": "i-- and --i both modify i in the same expression."
+      },
+      {
+       "t": "Rule",
+       "b": "Modifying a variable twice without a sequence point is undefined behaviour."
+      },
+      {
+       "t": "Answer",
+       "b": "**Undefined behaviour**: any output is possible; gcc happens to print something, but don't rely on it."
+      }
+     ],
+     "terms": [
+      [
+       "undefined behaviour",
+       "the C standard says nothing about what happens: any result is allowed"
+      ]
+     ],
+     "check": "Rewrite as two statements and the result becomes well defined.",
+     "trap": "Working out a number as if the order were fixed."
+    }
+   }
+  },
+  "C4": {
+   "hints": {
+    "0": [
+     "%6.2f: width 6, 2 decimals. %-4d: width 4, left-aligned. %03d: width 3, padded with zeros.",
+     "Width counts every character, including the decimal point.",
+     "Spaces go on the left unless there is a minus sign."
+    ],
+    "1": [
+     "printf also returns a value. What does it count?",
+     "Count every character printed, including the newline.",
+     "The first printf prints \"Hi!\" and a newline."
+    ],
+    "2": [
+     "sscanf reads from a string as scanf reads from the keyboard.",
+     "It returns how many items it stored successfully.",
+     "Can \"abc\" be read as %d?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "%6.2f of 3.14159",
+       "b": "\"3.14\" is 4 characters → 2 spaces in front: \"  3.14\"."
+      },
+      {
+       "t": "%-4d of 7",
+       "b": "Left-aligned in 4: \"7   \"."
+      },
+      {
+       "t": "%03d of 5",
+       "b": "Zero-padded to 3: \"005\"."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "[  3.14][7   ][005]",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Count characters inside each pair of brackets: 6, 4, 3.",
+     "trap": "Forgetting the decimal point counts toward the width."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "First line",
+       "b": "Prints \"Hi!\" and a newline."
+      },
+      {
+       "t": "Return value",
+       "b": "H, i, !, \\n = 4 characters → n = 4."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "Hi!\n4",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "The newline is one character.",
+     "trap": "Answering 3 by forgetting the newline."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "First %d",
+       "b": "Reads 12 into a."
+      },
+      {
+       "t": "Second %d",
+       "b": "\"abc\" is not a number: reading stops."
+      },
+      {
+       "t": "Return value",
+       "b": "1 item stored → k = 1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "1 12",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "b is left untouched (and isn't printed).",
+     "trap": "Answering k = 2."
+    }
+   }
+  },
+  "C17": {
+   "hints": {
+    "0": [
+     "gcc can stop at each build stage.",
+     "-S stops after compiling to assembly; -c stops after assembling to an object file.",
+     "The stages in order: preprocess, compile, assemble, link."
+    ],
+    "1": [
+     "What does && do between two shell commands?",
+     "Does an error make gcc fail?",
+     "Is a warning the same as an error?"
+    ],
+    "2": [
+     "gdb needs debug information to show line numbers.",
+     "Run the program inside gdb until it crashes.",
+     "Which command shows the chain of calls at the crash?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Assembly",
+       "b": "`gcc -S t.c` → **t.s**."
+      },
+      {
+       "t": "Object file",
+       "b": "`gcc -c t.c` → **t.o**."
+      },
+      {
+       "t": "All stages",
+       "b": "-E (preprocessed C) → -S → -c → link."
+      }
+     ],
+     "check": "S for aSsembly, c for compile-only.",
+     "trap": "Swapping -S and -c."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "&&",
+       "b": "Runs the right side only if the left side succeeded."
+      },
+      {
+       "t": "Error",
+       "b": "gcc fails → ./t does **not** run (and no new t is built)."
+      },
+      {
+       "t": "Warning only",
+       "b": "gcc succeeds, so the program is built and runs."
+      }
+     ],
+     "check": "-Wall turns on warnings; it does not turn them into errors.",
+     "trap": "Thinking a warning also stops the run."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Rebuild",
+       "b": "Compile with **-g**."
+      },
+      {
+       "t": "Run",
+       "b": "`gdb ./t`, then `run`."
+      },
+      {
+       "t": "Find the line",
+       "b": "After the crash, `bt` (backtrace) shows the function and line."
+      },
+      {
+       "t": "Inspect",
+       "b": "`print` the pointers on that line: often one is NULL or already freed."
+      }
+     ],
+     "terms": [
+      [
+       "segmentation fault",
+       "the program touched memory it isn't allowed to"
+      ]
+     ],
+     "check": "Without -g, bt shows addresses instead of line numbers.",
+     "trap": "Adding printf everywhere instead of using bt."
+    }
+   }
+  },
+  "C5": {
+   "hints": {
+    "0": [
+     "switch jumps to the matching case.",
+     "Without break, execution falls through into the next case.",
+     "Where is the first break?"
+    ],
+    "1": [
+     "The indentation is a trap: the compiler ignores it.",
+     "An else belongs to the nearest if that has no else yet.",
+     "Then evaluate x > 3 and x > 10."
+    ],
+    "2": [
+     "Look closely: `x = 0` or `x == 0`?",
+     "An assignment has the value that was assigned. Is 0 true?",
+     "The ternary picks the first value when the condition is true."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Jump",
+       "b": "n = 2 → case 2: prints b."
+      },
+      {
+       "t": "Fall through",
+       "b": "No break → case 3: prints c."
+      },
+      {
+       "t": "break",
+       "b": "Stops after c; default is skipped."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "bc",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "fall-through",
+       "running into the next case because there was no break"
+      ]
+     ],
+     "check": "Only case 3 has a break.",
+     "trap": "Printing only b."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Pair the else",
+       "b": "It belongs to `if (x > 10)`."
+      },
+      {
+       "t": "Outer if",
+       "b": "5 > 3 is true → go inside."
+      },
+      {
+       "t": "Inner if",
+       "b": "5 > 10 is false → else → prints B."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "B",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "dangling else",
+       "an else attaches to the nearest unmatched if"
+      ]
+     ],
+     "check": "With x = 2, nothing would print at all.",
+     "trap": "Pairing the else with the outer if."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "x = 0",
+       "b": "Assigns 0; the condition's value is 0 → false."
+      },
+      {
+       "t": "Branch",
+       "b": "else → prints \"not zero\"."
+      },
+      {
+       "t": "Ternary",
+       "b": "7 > 3 is true → m = 7."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "not zero\n7",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Writing `if (0 == x)` would make the typo a compile error.",
+     "trap": "Reading = as ==."
+    }
+   }
+  },
+  "C6": {
+   "hints": {
+    "0": [
+     "continue skips the rest of this iteration; break leaves the loop.",
+     "Which values of i are multiples of 3?",
+     "At which i does break happen?"
+    ],
+    "1": [
+     "do-while runs the body before testing.",
+     "What does the body print, and what is i afterwards?",
+     "Then test the condition."
+    ],
+    "2": [
+     "Look at the end of the for line.",
+     "A lone ; is an empty statement: it is the whole loop body.",
+     "So what runs after the loop finishes?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "i = 1, 2",
+       "b": "Added: s = 3."
+      },
+      {
+       "t": "i = 3",
+       "b": "Multiple of 3 → continue (skipped)."
+      },
+      {
+       "t": "i = 4, 5",
+       "b": "Added: s = 12."
+      },
+      {
+       "t": "i = 6",
+       "b": "Skipped."
+      },
+      {
+       "t": "i = 7",
+       "b": "Added: s = 19."
+      },
+      {
+       "t": "i = 8",
+       "b": "8 > 7 → break."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "19",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "1 + 2 + 4 + 5 + 7 = 19.",
+     "trap": "Treating continue like break."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Body once",
+       "b": "Prints \"10 \", i becomes 11."
+      },
+      {
+       "t": "Test",
+       "b": "11 < 5 is false → stop."
+      },
+      {
+       "t": "After the loop",
+       "b": "Prints \"| 11\"."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "10 | 11",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "A while loop here would print nothing before the |.",
+     "trap": "Saying the body never runs."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Loop",
+       "b": "for (…); does nothing 5 times and ends with i = 5."
+      },
+      {
+       "t": "c++",
+       "b": "Not part of the loop: runs once → c = 1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "5 1",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "The indentation makes it look like c++ is inside the loop; it isn't.",
+     "trap": "Answering 5 5."
+    }
+   }
+  },
+  "C7": {
+   "hints": {
+    "0": [
+     "In an array initialiser, elements you don't list are set to 0.",
+     "sizeof(a) is the whole array in bytes; sizeof(a[0]) one element.",
+     "Their ratio is the number of elements."
+    ],
+    "1": [
+     "When you pass an array to a function, what is actually passed?",
+     "The function receives the address of the first element.",
+     "So changes to v[i] change the caller's array."
+    ],
+    "2": [
+     "Row-major: row 0 first, then row 1, then row 2, each 4 elements long.",
+     "Flat index k = row × 4 + column.",
+     "m[i][j] = 10i + j."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Contents",
+       "b": "{3, 1, 4, 0, 0, 0}."
+      },
+      {
+       "t": "Sum",
+       "b": "3 + 1 + 4 = 8."
+      },
+      {
+       "t": "Count",
+       "b": "sizeof(a) / sizeof(a[0]) = 6 (the declared size)."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "8 6",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "24 bytes / 4 bytes = 6 on a typical machine.",
+     "trap": "Counting only the 3 listed values."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Passing",
+       "b": "a decays to a pointer to a[0]."
+      },
+      {
+       "t": "bump",
+       "b": "Doubles each element through that pointer."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "2 4 6",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Unlike an int, an array argument is never copied.",
+     "trap": "Expecting 1 2 3 as with call by value."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "p[6]",
+       "b": "6 = 1 × 4 + 2 → m[1][2] = 12."
+      },
+      {
+       "t": "m[2][1]",
+       "b": "10 × 2 + 1 = 21."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "12 21",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "row-major order",
+       "a 2-D array is stored row after row in memory"
+      ]
+     ],
+     "check": "m[0][0..3] are flat 0–3, m[1][0..3] are 4–7.",
+     "trap": "Computing 6 = column × 3 + row."
+    }
+   }
+  },
+  "C8": {
+   "hints": {
+    "0": [
+     "A string literal ends with a hidden '\\0'.",
+     "sizeof counts all bytes of the array; strlen counts characters up to '\\0'.",
+     "How many bytes does \"VGU\" take?"
+    ],
+    "1": [
+     "Follow b step by step: strcpy, strcat, then the change at index 1.",
+     "Does changing b affect a?",
+     "strcmp returns 0 for equal strings."
+    ],
+    "2": [
+     "sprintf writes formatted text into a string instead of the screen.",
+     "%02d pads to 2 digits with a zero.",
+     "sscanf reads a word and a number from a string."
+    ],
+    "3": [
+     "Where does a C string end?",
+     "s[2] = '\\0' puts a terminator in the middle.",
+     "printf %s and strlen stop at the first '\\0'."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Array",
+       "b": "'V', 'G', 'U', '\\0' → 4 bytes."
+      },
+      {
+       "t": "sizeof",
+       "b": "4."
+      },
+      {
+       "t": "strlen",
+       "b": "3."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "4 3",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "sizeof − strlen = 1, the terminator.",
+     "trap": "Answering 3 3."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "strcpy",
+       "b": "b = \"ab\"."
+      },
+      {
+       "t": "strcat",
+       "b": "b = \"abcd\"."
+      },
+      {
+       "t": "b[1] = 'X'",
+       "b": "b = \"aXcd\"."
+      },
+      {
+       "t": "a",
+       "b": "Unchanged: \"ab\"; strcmp(a, \"ab\") = 0."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "ab aXcd 0",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "strcpy copies characters; a and b are separate arrays.",
+     "trap": "Thinking b shares memory with a."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "sprintf",
+       "b": "buf = \"Lab-07\"."
+      },
+      {
+       "t": "sscanf",
+       "b": "name = \"Viet\", d = 19."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "Lab-07 Viet 19",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "d was 7 for sprintf, then overwritten to 19.",
+     "trap": "Printing \"Lab-7\" without the zero."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "After the change",
+       "b": "'h', 'e', '\\0', 'l', 'o', '\\0'."
+      },
+      {
+       "t": "String",
+       "b": "\"he\"; length 2."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "he 2",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "The rest of the bytes are still in memory, just not part of the string.",
+     "trap": "Printing \"helo\"."
+    }
+   }
+  },
+  "C9": {
+   "hints": {
+    "0": [
+     "f gets a copy of a's value; g gets b's address.",
+     "Changing a copy doesn't affect the original.",
+     "Writing through an address does."
+    ],
+    "1": [
+     "A static local variable is created once and keeps its value between calls.",
+     "How many times is counter called before the printed call?",
+     "Each call adds 1."
+    ],
+    "2": [
+     "Which x does show() see: the global one or main's local one?",
+     "A local variable only hides the global inside its own function.",
+     "Then main prints its own x."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "f(a)",
+       "b": "Changes its own x; a stays 3."
+      },
+      {
+       "t": "g(&b)",
+       "b": "*x is b → b = 30."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "3 30",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "call by value",
+       "the function receives a copy"
+      ],
+      [
+       "call by pointer",
+       "the function receives an address and can change the original"
+      ]
+     ],
+     "check": "Only g used *.",
+     "trap": "Answering 30 30."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Call 1",
+       "b": "n = 1."
+      },
+      {
+       "t": "Call 2",
+       "b": "n = 2."
+      },
+      {
+       "t": "Call 3 (printed)",
+       "b": "n = 3."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "3",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "static local",
+       "a local variable that lives for the whole program"
+      ]
+     ],
+     "check": "Without static, every call would return 1.",
+     "trap": "Answering 1."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "show()",
+       "b": "Sees the global x = 5."
+      },
+      {
+       "t": "main",
+       "b": "Its local x = 9."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "5 9",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "shadowing",
+       "a local name hides a global one with the same name, only in that scope"
+      ]
+     ],
+     "check": "show() can't see inside main.",
+     "trap": "Answering 9 9."
+    }
+   }
+  },
+  "C10": {
+   "hints": {
+    "0": [
+     "The print comes after the recursive call. What does that do to the order?",
+     "Trace p(13): it calls p(6), which calls p(3), …",
+     "Each call prints n % 2 on the way back."
+    ],
+    "1": [
+     "n % 10 is the last digit; n / 10 drops it.",
+     "The function adds the last digit to s of the rest.",
+     "Stop when n < 10."
+    ],
+    "2": [
+     "fib(5) = 5 is the easy part.",
+     "For calls: calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1.",
+     "Build up from small n."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Calls",
+       "b": "p(13) → p(6) → p(3) → p(1) → p(0) returns."
+      },
+      {
+       "t": "Returning",
+       "b": "p(1) prints 1, p(3) prints 1, p(6) prints 0, p(13) prints 1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "1101",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "13 = 8 + 4 + 1 = 1101 in binary.",
+     "trap": "Printing the remainders in calling order (1011)."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "s(4096)",
+       "b": "6 + s(409)."
+      },
+      {
+       "t": "s(409)",
+       "b": "9 + s(40)."
+      },
+      {
+       "t": "s(40)",
+       "b": "0 + s(4)."
+      },
+      {
+       "t": "s(4)",
+       "b": "4."
+      },
+      {
+       "t": "Total",
+       "b": "6 + 9 + 0 + 4 = 19."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "19",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Same as adding the digits of 4096.",
+     "trap": "Stopping at n == 0 and getting 19 anyway (works here, but read the code)."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Result",
+       "b": "fib(5) = 5."
+      },
+      {
+       "t": "calls(2), calls(3)",
+       "b": "1 + 1 + 1 = 3; 1 + 3 + 1 = 5."
+      },
+      {
+       "t": "calls(4), calls(5)",
+       "b": "1 + 5 + 3 = 9; 1 + 9 + 5 = 15."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "5 15",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "The naive version recomputes the same values many times.",
+     "trap": "Answering 5 calls."
+    }
+   }
+  },
+  "C12": {
+   "hints": {
+    "0": [
+     "ops is an array of two function pointers: sub and maxi.",
+     "The loop calls each one with (9, 4) and adds the results.",
+     "sub returns a − b; maxi returns the larger."
+    ],
+    "1": [
+     "set1 gets a copy of p. Does changing the copy change main's p?",
+     "set2 gets the address of p, so it can change main's p.",
+     "Print *p after each call."
+    ],
+    "2": [
+     "words is an array of 3 string pointers; w points at its first element.",
+     "*(w + 2) is words[2]. **(w + 1) is the first character of words[1].",
+     "w[0] is \"int\"."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "ops[0]",
+       "b": "sub(9, 4) = 5."
+      },
+      {
+       "t": "ops[1]",
+       "b": "maxi(9, 4) = 9."
+      },
+      {
+       "t": "Sum",
+       "b": "5 + 9 = 14."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "14",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "terms": [
+      [
+       "function pointer",
+       "a variable that holds the address of a function"
+      ]
+     ],
+     "check": "Calling ops[i](9, 4) is just like calling sub or maxi directly.",
+     "trap": "Adding 9 + 4."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "set1(p)",
+       "b": "Changes its own copy → main's p still points at z → prints 0."
+      },
+      {
+       "t": "set2(&p)",
+       "b": "*pp = &w changes main's p → now points at w → prints 2."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "0 2",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "To change a pointer in a function, pass a pointer to it.",
+     "trap": "Answering 1 2."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "*(w + 2)",
+       "b": "\"double\"."
+      },
+      {
+       "t": "**(w + 1)",
+       "b": "First char of \"char\" → 'c'."
+      },
+      {
+       "t": "strlen(w[0])",
+       "b": "strlen(\"int\") = 3."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "double c 3",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "One * gives a string; two give a character.",
+     "trap": "Printing \"char\" for **(w + 1)."
+    }
+   }
+  },
+  "C13": {
+   "hints": {
+    "0": [
+     "realloc keeps the old values when it grows the block.",
+     "List all 6 values after the two assignments.",
+     "Then add them."
+    ],
+    "1": [
+     "calloc differs from malloc in one way.",
+     "What does calloc do to the new memory?",
+     "So what do the three ints hold?"
+    ],
+    "2": [
+     "Memory from malloc stays valid until free, even after the function returns.",
+     "make(3) fills p[i] = n − i.",
+     "Read q[0] and q[2]."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "After the loop",
+       "b": "1, 2, 3, 4."
+      },
+      {
+       "t": "After realloc",
+       "b": "1, 2, 3, 4, ?, ? → then 10 and 20."
+      },
+      {
+       "t": "Sum",
+       "b": "1 + 2 + 3 + 4 + 10 + 20 = 40."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "40",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "realloc may move the block, which is why its result is assigned back to a.",
+     "trap": "Thinking realloc clears the old values."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "calloc",
+       "b": "Allocates and sets every byte to zero."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "0 0 0",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "malloc would leave garbage values.",
+     "trap": "Saying the values are unpredictable."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Fill",
+       "b": "p = {3, 2, 1}."
+      },
+      {
+       "t": "Return",
+       "b": "Fine: heap memory survives the return."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "3 1",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Returning the address of a local array would be the bug; heap memory is fine.",
+     "trap": "Calling it a dangling pointer."
+    }
+   }
+  },
+  "C14": {
+   "hints": {
+    "0": [
+     "moveA gets a copy of the struct; moveB gets its address.",
+     "Which one changes the caller's a?",
+     "`p->x` means `(*p).x`."
+    ],
+    "1": [
+     "b = a copies the whole struct, including the char array.",
+     "After the copy, a and b are separate.",
+     "Then b's age and name change."
+    ],
+    "2": [
+     "The loop keeps the index of the highest GPA so far.",
+     "`(p + i)->gpa` is `arr[i].gpa`.",
+     "Compare 3.8 and 2.9 with the current best."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "moveA(a)",
+       "b": "Changes a copy → a unchanged."
+      },
+      {
+       "t": "moveB(&a)",
+       "b": "a.x = 1 + 10 = 11."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "11 2",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Structs are passed by value, like ints.",
+     "trap": "Answering 21 2."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Copy",
+       "b": "b = {\"Lan\", 20}, separate from a."
+      },
+      {
+       "t": "Change b",
+       "b": "b.age = 21; b.name = \"Minh\"."
+      },
+      {
+       "t": "a",
+       "b": "Still {\"Lan\", 20}."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "Lan 20 Minh 21",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Struct assignment copies arrays inside it (unlike assigning arrays directly).",
+     "trap": "Thinking b.name shares memory with a.name."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Start",
+       "b": "best = 0 (3.2)."
+      },
+      {
+       "t": "i = 1",
+       "b": "3.8 > 3.2 → best = 1."
+      },
+      {
+       "t": "i = 2",
+       "b": "2.9 > 3.8? No."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "2 3.8",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "arr[1] is {2, 3.8}.",
+     "trap": "Printing the index 1 instead of the id 2."
+    }
+   }
+  },
+  "C15": {
+   "hints": {
+    "0": [
+     "push puts the new node at the front.",
+     "The values pushed are 1, 4, 9, 16, in that order.",
+     "Which one ends up at the front?"
+    ],
+    "1": [
+     "Draw the list: a(1) → b(2) → c(3).",
+     "`h->next->next` is c.",
+     "After the change, follow the arrows from h."
+    ],
+    "2": [
+     "push receives &h, so it can change main's head.",
+     "Each push puts the new node in front.",
+     "Push 5, then 7."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Pushes",
+       "b": "1, then 4 in front, then 9, then 16."
+      },
+      {
+       "t": "List",
+       "b": "16 → 9 → 4 → 1."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "16 9 4 1 ",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Push-front reverses the order.",
+     "trap": "Printing 1 4 9 16."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Before",
+       "b": "1 → 2 → 3."
+      },
+      {
+       "t": "Change",
+       "b": "a.next = c: the 2 is skipped."
+      },
+      {
+       "t": "After",
+       "b": "1 → 3: n = 2, s = 4."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "2 4",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Node b still exists, but nothing points to it.",
+     "trap": "Counting 3 nodes."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "push 5",
+       "b": "List: 5."
+      },
+      {
+       "t": "push 7",
+       "b": "List: 7 → 5."
+      },
+      {
+       "t": "Print",
+       "b": "`h->data` = 7, `h->next->data` = 5."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "7 5",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "With a plain pointer parameter, main's h would stay NULL.",
+     "trap": "Printing 5 7."
+    }
+   }
+  },
+  "C16": {
+   "hints": {
+    "0": [
+     "A macro is text substitution, done before compiling.",
+     "Write out SQ(1 + 2) exactly as text, then apply precedence.",
+     "SQ2 has brackets everywhere."
+    ],
+    "1": [
+     "#ifdef DEBUG keeps the code between it and #endif only if DEBUG is defined.",
+     "Is DEBUG defined here?",
+     "LIMIT is replaced by 3 before compiling."
+    ],
+    "2": [
+     "Write the macro out: ((i++) > (j) ? (i++) : (j)).",
+     "How many times can i++ run?",
+     "Post-increment gives the old value, then adds 1."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "SQ(1 + 2)",
+       "b": "1 + 2 * 1 + 2 = 1 + 2 + 2 = 5."
+      },
+      {
+       "t": "SQ2(1 + 2)",
+       "b": "((1 + 2) * (1 + 2)) = 9."
+      },
+      {
+       "t": "18 / SQ2(3)",
+       "b": "18 / ((3) * (3)) = 2."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "5 9 2",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Without brackets, the multiplication grabs the nearest operands.",
+     "trap": "Answering 9 for SQ(1 + 2)."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "DEBUG",
+       "b": "Defined → the printf is compiled in."
+      },
+      {
+       "t": "Loop",
+       "b": "i = 0, 1, 2: prints i=0 i=1 i=2; total = 0 + 1 + 2 = 3."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "i=0 i=1 i=2 total=3",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Remove #define DEBUG and only \"total=3\" prints.",
+     "trap": "Treating #ifdef as a runtime if."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Condition",
+       "b": "i++ gives 5 (i becomes 6); 5 > 3 is true."
+      },
+      {
+       "t": "Chosen branch",
+       "b": "The second i++ gives 6 (i becomes 7)."
+      },
+      {
+       "t": "Values",
+       "b": "m = 6, i = 7."
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "6 7",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "A function max(i++, j) would increment i only once.",
+     "trap": "Answering 5 6."
+    }
+   }
+  },
+  "E1": {
+   "hints": {
+    "0": [
+     "Before computing anything, read every line looking for a trap.",
+     "Look at the if condition: = or ==?",
+     "Can you assign to `a[i] % 2`?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Trap 1",
+       "b": "`for (…);` with a semicolon: harmless here, an empty loop."
+      },
+      {
+       "t": "Trap 2",
+       "b": "`a[i] % 2 = 0` tries to assign to an expression."
+      },
+      {
+       "t": "Result",
+       "b": "gcc refuses to compile: \"lvalue required as left operand of assignment\"."
+      },
+      {
+       "t": "Exam tip",
+       "b": "\"Compile error\" is often one of the options."
+      }
+     ],
+     "terms": [
+      [
+       "lvalue",
+       "something that can be assigned to, like a variable"
+      ]
+     ],
+     "check": "With `==` it would print 6 (2 + 4).",
+     "trap": "Computing 6 without noticing the compile error."
+    }
+   }
+  },
+  "E2": {
+   "hints": {
+    "0": [
+     "To change the caller's variables, the function needs their addresses.",
+     "Use a temporary variable for the exchange.",
+     "Call it as swap(&a, &b)."
+    ],
+    "1": [
+     "main can take (int argc, char *argv[]).",
+     "argv[0] is the program name.",
+     "So the real arguments start at index 1."
+    ],
+    "2": [
+     "Two parts: a base case that stops, and a call on a smaller input.",
+     "n % 10 is the last digit; n / 10 is the rest.",
+     "Stop when only one digit is left."
+    ],
+    "3": [
+     "To change the caller's pointer, you need the pointer's address: int **.",
+     "Inside, *p is the caller's pointer.",
+     "Watch the brackets: (*p)[i], not *p[i]."
+    ],
+    "4": [
+     "Read int (*f)(int) as: f is a pointer to a function taking int and returning int.",
+     "apply just calls f(x).",
+     "A function's name is already its address."
+    ],
+    "5": [
+     "typedef gives the struct a short name.",
+     "Through a pointer, use `->` for members.",
+     "An array member is filled with strcpy, not =."
+    ],
+    "6": [
+     "Node = a value + a pointer to the next node.",
+     "push_front needs Node ** to change the caller's head.",
+     "When freeing, save the next pointer before freeing the node."
+    ],
+    "7": [
+     "Macro safety: brackets around each parameter and around the whole body.",
+     "#ifdef DEBUG … #endif keeps the code only if DEBUG is defined.",
+     "Test with 2 * MAX(3, 7)."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Signature",
+       "b": {
+        "code": {
+         "text": "void swap(int *x, int *y)"
+        }
+       }
+      },
+      {
+       "t": "Exchange",
+       "b": {
+        "code": {
+         "text": "int t = *x; *x = *y; *y = t;"
+        }
+       }
+      },
+      {
+       "t": "main",
+       "b": {
+        "code": {
+         "text": "int a = 1, b = 2; swap(&a, &b); printf(\"a=%d b=%d\\n\", a, b);"
+        }
+       }
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "a=2 b=1",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Without pointers, swap would exchange copies only.",
+     "trap": "Writing *x = *y; *y = *x; (loses the old *x)."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Signature",
+       "b": {
+        "code": {
+         "text": "int main(int argc, char *argv[])"
+        }
+       }
+      },
+      {
+       "t": "Count",
+       "b": {
+        "code": {
+         "text": "printf(\"%d\\n\", argc - 1);"
+        }
+       }
+      },
+      {
+       "t": "Each argument",
+       "b": {
+        "code": {
+         "text": "for (int i = 1; i < argc; i++) printf(\"%s\\n\", argv[i]);"
+        }
+       }
+      },
+      {
+       "t": "Run",
+       "b": "`./prog red blue` prints 2, red, blue."
+      }
+     ],
+     "check": "argc is 3 for two arguments.",
+     "trap": "Starting the loop at 0 and printing the program name."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Base case",
+       "b": {
+        "code": {
+         "text": "if (n < 10) return n;"
+        }
+       }
+      },
+      {
+       "t": "Recursive case",
+       "b": {
+        "code": {
+         "text": "return n % 10 + sum_digits(n / 10);"
+        }
+       }
+      },
+      {
+       "t": "Test",
+       "b": "sum_digits(4096) = 6 + 9 + 0 + 4 = 19."
+      }
+     ],
+     "check": "Each call removes one digit, so it must reach the base case.",
+     "trap": "Forgetting the base case (infinite recursion)."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Allocate",
+       "b": {
+        "code": {
+         "text": "*p = malloc(n * sizeof(int));"
+        }
+       }
+      },
+      {
+       "t": "Fill",
+       "b": {
+        "code": {
+         "text": "for (int i = 0; i < n; i++) (*p)[i] = i;"
+        }
+       }
+      },
+      {
+       "t": "Call",
+       "b": {
+        "code": {
+         "text": "int *a = NULL; make(&a, 5); printf(\"%d\\n\", a[2]); free(a);"
+        }
+       }
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "2",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "*p[i] would mean *(p[i]), a different thing.",
+     "trap": "Passing a instead of &a."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "twice",
+       "b": {
+        "code": {
+         "text": "int twice(int x){ return 2 * x; }"
+        }
+       }
+      },
+      {
+       "t": "apply",
+       "b": {
+        "code": {
+         "text": "int apply(int (*f)(int), int x){ return f(x); }"
+        }
+       }
+      },
+      {
+       "t": "Call",
+       "b": {
+        "code": {
+         "text": "printf(\"%d\\n\", apply(twice, 21));"
+        }
+       }
+      },
+      {
+       "t": "Output",
+       "b": {
+        "code": {
+         "text": "42",
+         "cap": "Output"
+        }
+       }
+      }
+     ],
+     "check": "Writing &twice also works.",
+     "trap": "Writing int *f(int), which declares a function returning a pointer."
+    },
+    "5": {
+     "steps": [
+      {
+       "t": "Type",
+       "b": {
+        "code": {
+         "text": "typedef struct { char name[20]; int score; } Student;"
+        }
+       }
+      },
+      {
+       "t": "Allocate",
+       "b": {
+        "code": {
+         "text": "Student *s = malloc(sizeof(Student));"
+        }
+       }
+      },
+      {
+       "t": "Fill",
+       "b": {
+        "code": {
+         "text": "strcpy(s->name, \"An\"); s->score = 9;"
+        }
+       }
+      },
+      {
+       "t": "Print and free",
+       "b": {
+        "code": {
+         "text": "printf(\"%s %d\\n\", s->name, s->score); free(s);"
+        }
+       }
+      }
+     ],
+     "check": "`s->score` is the same as `(*s).score`.",
+     "trap": "Writing `s->name = \"An\"`, which doesn't compile."
+    },
+    "6": {
+     "steps": [
+      {
+       "t": "Type",
+       "b": {
+        "code": {
+         "text": "typedef struct Node { int val; struct Node *next; } Node;"
+        }
+       }
+      },
+      {
+       "t": "push_front",
+       "b": {
+        "code": {
+         "text": "Node *n = malloc(sizeof(Node));\nn->val = v; n->next = *head; *head = n;"
+        }
+       }
+      },
+      {
+       "t": "Build",
+       "b": "Push 3, 2, 1 → list 1 → 2 → 3."
+      },
+      {
+       "t": "Print",
+       "b": {
+        "code": {
+         "text": "for (Node *p = head; p != NULL; p = p->next) printf(\"%d \", p->val);"
+        }
+       }
+      },
+      {
+       "t": "Free",
+       "b": {
+        "code": {
+         "text": "while (head) { Node *t = head; head = head->next; free(t); }"
+        }
+       }
+      }
+     ],
+     "check": "Output: 1 2 3 (with a trailing space).",
+     "trap": "`free(head)` then reading `head->next`."
+    },
+    "7": {
+     "steps": [
+      {
+       "t": "Macro",
+       "b": {
+        "code": {
+         "text": "#define MAX(a, b) ((a) > (b) ? (a) : (b))"
+        }
+       }
+      },
+      {
+       "t": "Debug block",
+       "b": {
+        "code": {
+         "text": "#ifdef DEBUG\n    printf(\"debug on\\n\");\n#endif"
+        }
+       }
+      },
+      {
+       "t": "Test",
+       "b": "2 * MAX(3, 7) = 14."
+      },
+      {
+       "t": "Switch off",
+       "b": "Remove #define DEBUG (or compile without -DDEBUG): the line disappears before compiling."
+      }
+     ],
+     "check": "Without the outer brackets, 2 * MAX(3,7) could expand wrongly.",
+     "trap": "Leaving out the brackets around the body."
+    }
+   }
+  }
+ },
+ "mcqKeys": {
+  "q0": {
+   "hint": [
+    "-o names the output file.",
+    "The name of the output comes right after -o."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Pattern",
+      "b": "gcc <source> -o <output name>."
+     },
+     {
+      "t": "Answer",
+      "b": "**gcc main.c -o prog**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Would try to name the output main.c.",
+    "No -o: prog is treated as an input file.",
+    "> redirects gcc's text output, not the executable."
+   ]
+  },
+  "q1": {
+   "hint": [
+    "Four stages: preprocess, compile, assemble, link.",
+    "Which stage joins your code with printf's code?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Stages",
+      "b": "Preprocessor: #define and #include. Compiler: checks syntax, makes object code. Linker: joins pieces."
+     },
+     {
+      "t": "Answer",
+      "b": "The linker **combines object files and library code into one executable**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is the preprocessor.",
+    "That is the compiler.",
+    "That is an interpreter or debugger."
+   ]
+  },
+  "q2": {
+   "hint": [
+    "main's return value goes to the operating system.",
+    "What does 0 mean by convention?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Where it goes",
+      "b": "To the operating system."
+     },
+     {
+      "t": "Meaning",
+      "b": "**The program finished successfully**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "printf is not involved.",
+    "main is not called again.",
+    "Non-zero means an error."
+   ]
+  },
+  "q3": {
+   "hint": [
+    "Does printf add spaces or newlines by itself?",
+    "Write what each call prints, one after the other."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "First call",
+      "b": "\"3\"."
+     },
+     {
+      "t": "Second call",
+      "b": "\"4\\n\"."
+     },
+     {
+      "t": "Together",
+      "b": "**34**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "No newline between them.",
+    "printf doesn't add.",
+    "No space is printed."
+   ]
+  },
+  "q4": {
+   "hint": [
+    "Both operands are ints: / drops the fraction.",
+    "% gives the remainder."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "17 / 5",
+      "b": "3 (remainder dropped)."
+     },
+     {
+      "t": "17 % 5",
+      "b": "2."
+     },
+     {
+      "t": "Output",
+      "b": "**3 2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "%d with integer division never prints 3.4.",
+    "17 % 5 is 2.",
+    "Integer division doesn't round up."
+   ]
+  },
+  "q5": {
+   "hint": [
+    "When is 7 / 2 computed: before or after it becomes a double?",
+    "Both are int literals."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Division",
+      "b": "7 / 2 with ints = 3."
+     },
+     {
+      "t": "Store",
+      "b": "3 → 3.0."
+     },
+     {
+      "t": "Output",
+      "b": "**3.0**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That needs 7.0 / 2.",
+    "Not rounded up.",
+    "%.1f prints one decimal."
+   ]
+  },
+  "q6": {
+   "hint": [
+    "'a' is 97 in ASCII.",
+    "%c prints the character, %d the number."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Value",
+      "b": "97 + 2 = 99."
+     },
+     {
+      "t": "Print",
+      "b": "%c → 'c', %d → 99."
+     },
+     {
+      "t": "Output",
+      "b": "**c 99**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "c was changed by + 2.",
+    "99, not 97.",
+    "+2, not +1."
+   ]
+  },
+  "q7": {
+   "hint": [
+    "Casting to int truncates toward zero.",
+    "(int)−3.7 = ?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Casts",
+      "b": "(int)3.7 = 3; (int)−3.7 = −3."
+     },
+     {
+      "t": "Sum",
+      "b": "**0**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Rounding up instead of truncating.",
+    "−4 would be rounding down.",
+    "Not a truncation result."
+   ]
+  },
+  "q8": {
+   "hint": [
+    "sizeof(char) is always 1.",
+    "A double is 8 bytes on the lab machines."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Sizes",
+      "b": "1 + 8."
+     },
+     {
+      "t": "Output",
+      "b": "**9**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Used 4 for double.",
+    "Counted elements, not bytes.",
+    "Not the sum."
+   ]
+  },
+  "q9": {
+   "hint": [
+    "Division rounds toward zero.",
+    "The remainder has the sign of the left operand."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "−7 / 2",
+      "b": "−3.5 → −3."
+     },
+     {
+      "t": "−7 % 2",
+      "b": "−1 (because 2 × (−3) − 1 = −7)."
+     },
+     {
+      "t": "Output",
+      "b": "**-3 -1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Rounded down instead of toward zero.",
+    "Remainder sign wrong.",
+    "Rounded down."
+   ]
+  },
+  "q10": {
+   "hint": [
+    "i++ gives the old value, then adds 1.",
+    "What value does the multiplication see?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Multiply",
+      "b": "i++ gives 3 → a = 6."
+     },
+     {
+      "t": "After",
+      "b": "i = 4."
+     },
+     {
+      "t": "Output",
+      "b": "**6 4**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is ++i.",
+    "i did change.",
+    "Both wrong."
+   ]
+  },
+  "q11": {
+   "hint": [
+    "&& binds tighter than ||.",
+    "Group it: (x > 3 && x < 4) || x == 5."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Left group",
+      "b": "1 && 0 = 0."
+     },
+     {
+      "t": "Right",
+      "b": "x == 5 → 1."
+     },
+     {
+      "t": "Total",
+      "b": "0 || 1 = **1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The || part is true.",
+    "Logical operators give 0 or 1.",
+    "C prints numbers, not true."
+   ]
+  },
+  "q12": {
+   "hint": [
+    "&& stops early if the left side is 0.",
+    "Does (a = 9) ever run?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Short-circuit",
+      "b": "b = 0 → result 0 without evaluating the right side."
+     },
+     {
+      "t": "a",
+      "b": "Stays 2."
+     },
+     {
+      "t": "Output",
+      "b": "**0 2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "a = 9 never ran.",
+    "r is 0.",
+    "r is 0 or 1."
+   ]
+  },
+  "q13": {
+   "hint": [
+    "Apply the compound assignments in order.",
+    "Then take the remainder by 4."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "x -= 3",
+      "b": "7."
+     },
+     {
+      "t": "x *= 2",
+      "b": "14."
+     },
+     {
+      "t": "14 % 4",
+      "b": "**2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is x itself.",
+    "Not the remainder.",
+    "Not the remainder."
+   ]
+  },
+  "q14": {
+   "hint": [
+    "* and % before + and −.",
+    "Then left to right."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "b * 2",
+      "b": "4."
+     },
+     {
+      "t": "a % b",
+      "b": "1."
+     },
+     {
+      "t": "5 − 4 + 1",
+      "b": "**2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Left to right without precedence.",
+    "Wrong grouping.",
+    "Wrong grouping."
+   ]
+  },
+  "q15": {
+   "hint": [
+    "How many times is i modified in this one expression?",
+    "C has a rule about that."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Count",
+      "b": "i++ and ++i both change i, plus the assignment."
+     },
+     {
+      "t": "Rule",
+      "b": "No sequence point → **undefined behaviour**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Any number is a guess.",
+    "Any number is a guess.",
+    "Any number is a guess."
+   ]
+  },
+  "q16": {
+   "hint": [
+    "Width 4 pads with spaces.",
+    "A minus sign moves the padding to the right."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "%4d",
+      "b": "\"  12\"."
+     },
+     {
+      "t": "%-4d",
+      "b": "\"12  \"."
+     },
+     {
+      "t": "Output",
+      "b": "**[  12][12  ]**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Swapped.",
+    "No zero flag.",
+    "Width ignored."
+   ]
+  },
+  "q17": {
+   "hint": [
+    "%.2f rounds to 2 decimals.",
+    "%5.1f: 1 decimal, total width 5, spaces on the left."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "%.2f of 2.346",
+      "b": "2.35."
+     },
+     {
+      "t": "%5.1f of 9.87",
+      "b": "\"9.9\" padded to 5 → \"  9.9\"."
+     },
+     {
+      "t": "Output",
+      "b": "**2.35|  9.9|**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "printf rounds; it doesn't truncate.",
+    "Width 5 adds spaces.",
+    "Precision .2 shows two decimals."
+   ]
+  },
+  "q18": {
+   "hint": [
+    "printf returns the number of characters it printed.",
+    "\"abc\" has how many?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Count",
+      "b": "3 (no newline here)."
+     },
+     {
+      "t": "Output",
+      "b": "**abc 3**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "It returns the count, not 0.",
+    "Count, not a success flag.",
+    "There is no newline in \"abc\"."
+   ]
+  },
+  "q19": {
+   "hint": [
+    "%x = hex, %o = octal, %% = a percent sign.",
+    "26 = 16 + 10, 9 = 8 + 1."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "%x of 26",
+      "b": "1a."
+     },
+     {
+      "t": "%o of 9",
+      "b": "11."
+     },
+     {
+      "t": "%d%%",
+      "b": "50%."
+     },
+     {
+      "t": "Output",
+      "b": "**1a 11 50%**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "9 in octal is 11.",
+    "26 in hex is 1a.",
+    "%x doesn't add 0x."
+   ]
+  },
+  "q20": {
+   "hint": [
+    "scanf writes the value somewhere.",
+    "What does it need to know to write into n?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Need",
+      "b": "scanf stores into memory, so it needs n's address."
+     },
+     {
+      "t": "Answer",
+      "b": "**scanf needs the address of n**: &n."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "%d reads integers.",
+    "%d is the integer format.",
+    "int is fine."
+   ]
+  },
+  "q21": {
+   "hint": [
+    "scanf(\"%d %d\", &a, &b) after reading two numbers returns 2.",
+    "It counts something."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Return",
+      "b": "**The number of items it read successfully**."
+     },
+     {
+      "t": "Use",
+      "b": "Check it to detect bad input."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The value goes into the variable.",
+    "That is not scanf's convention.",
+    "Not characters."
+   ]
+  },
+  "q22": {
+   "hint": [
+    "The f in fprintf means file.",
+    "The FILE* comes first."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Order",
+      "b": "fprintf(file, format, values…)."
+     },
+     {
+      "t": "Answer",
+      "b": "**fprintf(f, \"x = %d\", 5);**"
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "printf has no file argument.",
+    "fscanf reads.",
+    "Arguments in the wrong order."
+   ]
+  },
+  "q23": {
+   "hint": [
+    "Where is the first break?",
+    "From case 3, execution falls through."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Start",
+      "b": "case 3 → prints 3."
+     },
+     {
+      "t": "Fall through",
+      "b": "case 5 → 5; default → d."
+     },
+     {
+      "t": "Output",
+      "b": "**35d**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "No break after 3.",
+    "Falls into default too.",
+    "case 5 also runs."
+   ]
+  },
+  "q24": {
+   "hint": [
+    "Look at the end of the if line.",
+    "A lone ; is the whole body of the if."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Empty if",
+      "b": "The ; is the if's body: it does nothing."
+     },
+     {
+      "t": "Next lines",
+      "b": "printf(\"A\") and printf(\"B\\n\") always run."
+     },
+     {
+      "t": "Output",
+      "b": "**AB**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "A is not inside the if.",
+    "Both printf calls run.",
+    "x doesn't matter."
+   ]
+  },
+  "q25": {
+   "hint": [
+    "Each else pairs with the nearest unmatched if.",
+    "Evaluate a > 2, then a > 5."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Outer",
+      "b": "4 > 2 → true."
+     },
+     {
+      "t": "Inner",
+      "b": "4 > 5 → false → its else → Y."
+     },
+     {
+      "t": "Outer else",
+      "b": "Skipped."
+     },
+     {
+      "t": "Output",
+      "b": "**Y**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Inner condition is false.",
+    "Outer condition is true.",
+    "Only one else runs."
+   ]
+  },
+  "q26": {
+   "hint": [
+    "case 'B': has no code of its own.",
+    "It falls into case 'C'."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Jump",
+      "b": "case 'B' → falls into case 'C'."
+     },
+     {
+      "t": "Run",
+      "b": "prints \"ok\", then break."
+     },
+     {
+      "t": "Output",
+      "b": "**ok**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is case 'A'.",
+    "break stops before default.",
+    "break stops before default."
+   ]
+  },
+  "q27": {
+   "hint": [
+    "7 % 2 = ?",
+    "In C, a non-zero value is true."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Condition",
+      "b": "7 % 2 = 1 → true."
+     },
+     {
+      "t": "Choice",
+      "b": "**odd**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "1 is true.",
+    "The ternary gives a string.",
+    "Not printed."
+   ]
+  },
+  "q28": {
+   "hint": [
+    "List the values i takes.",
+    "Stop when i > 10."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Values",
+      "b": "0, 3, 6, 9 (12 > 10 stops)."
+     },
+     {
+      "t": "Count",
+      "b": "**4**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Forgot i = 0.",
+    "Not the count.",
+    "12 is not ≤ 10."
+   ]
+  },
+  "q29": {
+   "hint": [
+    "i grows by 4 before the check.",
+    "continue skips the printf when i == 8."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "i = 4",
+      "b": "Printed."
+     },
+     {
+      "t": "i = 8",
+      "b": "Skipped."
+     },
+     {
+      "t": "i = 12",
+      "b": "Printed; then 12 < 10 is false."
+     },
+     {
+      "t": "Output",
+      "b": "**4 12**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "8 is skipped.",
+    "12 is printed.",
+    "0 is never printed."
+   ]
+  },
+  "q30": {
+   "hint": [
+    "break leaves only the inner loop.",
+    "Count s++ for each i."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "i = 0",
+      "b": "j = 0 equals i → break: adds 0."
+     },
+     {
+      "t": "i = 1",
+      "b": "j = 0 adds 1, j = 1 breaks."
+     },
+     {
+      "t": "i = 2",
+      "b": "Adds 2."
+     },
+     {
+      "t": "Total",
+      "b": "**3**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "break would never fire.",
+    "Wrong count.",
+    "s does increase."
+   ]
+  },
+  "q31": {
+   "hint": [
+    "do-while runs before checking.",
+    "Then 1 < 0?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Body",
+      "b": "n = 1."
+     },
+     {
+      "t": "Test",
+      "b": "1 < 0 false → stop."
+     },
+     {
+      "t": "Output",
+      "b": "**1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The body runs once.",
+    "The condition fails at once.",
+    "n only increases."
+   ]
+  },
+  "q32": {
+   "hint": [
+    "The ; after the for line is the whole body.",
+    "Follow i until i > 0 is false."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Values",
+      "b": "5, 3, 1, −1."
+     },
+     {
+      "t": "Stop",
+      "b": "−1 > 0 is false: i = **-1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The loop continues past 1.",
+    "i skips 0.",
+    "The loop runs."
+   ]
+  },
+  "q33": {
+   "hint": [
+    "Multiply k by 3 until it reaches 100.",
+    "Count the iterations."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "k",
+      "b": "3, 9, 27, 81, 243."
+     },
+     {
+      "t": "t",
+      "b": "5 iterations."
+     },
+     {
+      "t": "Output",
+      "b": "**243 5**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "81 < 100 keeps going.",
+    "5 iterations.",
+    "k is a power of 3."
+   ]
+  },
+  "q34": {
+   "hint": [
+    "Unlisted elements in an initialiser become 0.",
+    "a = {1, 2, 0, 0, 0}."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "a[1]",
+      "b": "2."
+     },
+     {
+      "t": "a[4]",
+      "b": "0."
+     },
+     {
+      "t": "Output",
+      "b": "**2 0**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "They are zero, not garbage.",
+    "a[1] is 2.",
+    "a[4] is 0."
+   ]
+  },
+  "q35": {
+   "hint": [
+    "sizeof a is bytes; sizeof a[0] is bytes per element.",
+    "6 values listed."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Bytes",
+      "b": "6 × 4 = 24."
+     },
+     {
+      "t": "Count",
+      "b": "24 / 4 = **6**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is bytes.",
+    "That is bytes per element.",
+    "Off by one."
+   ]
+  },
+  "q36": {
+   "hint": [
+    "Row-major: m[0] then m[1].",
+    "Flat index of m[1][1] = 1 × 3 + 1."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Flat layout",
+      "b": "1 2 3 4 5 6."
+     },
+     {
+      "t": "*(p + 4)",
+      "b": "5 = m[1][1]."
+     },
+     {
+      "t": "Output",
+      "b": "**5 5**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Index 3.",
+    "Index 5.",
+    "Second value wrong."
+   ]
+  },
+  "q37": {
+   "hint": [
+    "Swap a[i] with a[3 − i] for i = 0 and 1.",
+    "What does swapping both ends do?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "i = 0",
+      "b": "Swap a[0], a[3] → 4 2 3 1."
+     },
+     {
+      "t": "i = 1",
+      "b": "Swap a[1], a[2] → 4 3 2 1."
+     },
+     {
+      "t": "Output",
+      "b": "**4321**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Swaps happened.",
+    "Only one swap.",
+    "Wrong swap."
+   ]
+  },
+  "q38": {
+   "hint": [
+    "Inside a function, int v[] is really a pointer.",
+    "sizeof a pointer on 64-bit is 8."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "sizeof(v)",
+      "b": "8 (a pointer)."
+     },
+     {
+      "t": "Divide",
+      "b": "8 / 4 = **2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That only works where the array is declared.",
+    "Not the result.",
+    "That is sizeof the whole array."
+   ]
+  },
+  "q39": {
+   "hint": [
+    "Valid indexes are 0 to 4.",
+    "Does C check?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Index 5",
+      "b": "Past the end."
+     },
+     {
+      "t": "C",
+      "b": "No bounds check: **undefined behaviour**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "It compiles.",
+    "The last element is a[4].",
+    "Arrays can't grow."
+   ]
+  },
+  "q40": {
+   "hint": [
+    "Row-major flat index = row × columns + column.",
+    "6 columns."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Compute",
+      "b": "2 × 6 + 3 = **15**."
+     },
+     {
+      "t": "Check",
+      "b": "Row 2 starts at 12; + 3 = 15."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Used 4 as the column count.",
+    "Not the formula.",
+    "Not the formula."
+   ]
+  },
+  "q41": {
+   "hint": [
+    "sizeof counts the hidden '\\0'.",
+    "strlen does not."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Bytes",
+      "b": "H e l l o \\0 → 6."
+     },
+     {
+      "t": "Length",
+      "b": "5."
+     },
+     {
+      "t": "Output",
+      "b": "**6 5**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "sizeof includes '\\0'.",
+    "strlen excludes it.",
+    "Swapped."
+   ]
+  },
+  "q42": {
+   "hint": [
+    "strcat appends to the end.",
+    "Count the characters of the result."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Result",
+      "b": "\"CodeLab\"."
+     },
+     {
+      "t": "Length",
+      "b": "7."
+     },
+     {
+      "t": "Output",
+      "b": "**CodeLab 7**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "strcat changed a.",
+    "strlen excludes '\\0'.",
+    "a keeps \"Code\"."
+   ]
+  },
+  "q43": {
+   "hint": [
+    "strcmp: 0 if equal, negative if first < second, positive if first > second.",
+    "Comparisons print 0 or 1."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Equal",
+      "b": "0."
+     },
+     {
+      "t": "\"abc\" < \"abd\"",
+      "b": "Negative → < 0 is 1."
+     },
+     {
+      "t": "\"b\" > \"a\"",
+      "b": "Positive → > 0 is 1."
+     },
+     {
+      "t": "Output",
+      "b": "**0 1 1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Equal strings give 0.",
+    "The comparisons are true.",
+    "Equal strings give 0."
+   ]
+  },
+  "q44": {
+   "hint": [
+    "sprintf writes text, not the sum.",
+    "How many characters in \"4+5\"?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Text",
+      "b": "\"4+5\"."
+     },
+     {
+      "t": "Length",
+      "b": "3."
+     },
+     {
+      "t": "Output",
+      "b": "**4+5 3**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "It doesn't compute.",
+    "3 characters.",
+    "3 characters."
+   ]
+  },
+  "q45": {
+   "hint": [
+    "A '\\0' ends a string.",
+    "Index 4 of \"program\" is 'r'."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Change",
+      "b": "p r o g \\0 a m."
+     },
+     {
+      "t": "Output",
+      "b": "**prog**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The string was cut.",
+    "printf stops at '\\0'.",
+    "Not the start."
+   ]
+  },
+  "q46": {
+   "hint": [
+    "The loop compares letters from both ends.",
+    "Is \"level\" the same backwards?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Pairs",
+      "b": "l–l, e–e (the middle v is skipped)."
+     },
+     {
+      "t": "ok",
+      "b": "Stays **1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "No mismatch occurs.",
+    "ok is a flag.",
+    "ok is an int."
+   ]
+  },
+  "q47": {
+   "hint": [
+    "s is an array; \"yes\" is another array somewhere in memory.",
+    "What does == compare for arrays?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "==",
+      "b": "Compares the two **addresses**, not the characters."
+     },
+     {
+      "t": "Fix",
+      "b": "strcmp(s, \"yes\") == 0."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "== works on chars.",
+    "It compares addresses.",
+    "It compiles."
+   ]
+  },
+  "q48": {
+   "hint": [
+    "strcmp compares character codes.",
+    "'A' = 65, 'a' = 97."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "First letters",
+      "b": "65 < 97 → a < b."
+     },
+     {
+      "t": "strcmp < 0",
+      "b": "True → **1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The comparison is true.",
+    "A comparison gives 0 or 1.",
+    "That is the difference, not the comparison."
+   ]
+  },
+  "q49": {
+   "hint": [
+    "inc gets a copy of x.",
+    "Does changing the copy change x?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Calls",
+      "b": "Each inc changes its own n."
+     },
+     {
+      "t": "x",
+      "b": "Stays **1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Would need a pointer.",
+    "Would need a pointer.",
+    "x isn't decreased."
+   ]
+  },
+  "q50": {
+   "hint": [
+    "Now inc gets x's address.",
+    "(*n)++ changes x itself."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Calls",
+      "b": "1 → 2 → 3."
+     },
+     {
+      "t": "Output",
+      "b": "**3**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "The pointer version changes x.",
+    "Two calls.",
+    "Two calls."
+   ]
+  },
+  "q51": {
+   "hint": [
+    "static keeps c between calls.",
+    "c-- returns the old value, then subtracts 1."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Returns",
+      "b": "10, 9, 8."
+     },
+     {
+      "t": "Printed",
+      "b": "**8**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "static keeps counting.",
+    "Too far.",
+    "That is the second call."
+   ]
+  },
+  "q52": {
+   "hint": [
+    "h changes the global g.",
+    "main prints its own local g."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "h()",
+      "b": "Global g = 5."
+     },
+     {
+      "t": "main",
+      "b": "Local g = 2 is printed: **2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is the global.",
+    "Not computed.",
+    "That is the old global."
+   ]
+  },
+  "q53": {
+   "hint": [
+    "argv[0] is the program name.",
+    "argc counts it too."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "argv",
+      "b": "{\"./prog\", \"alpha\", \"beta\"}."
+     },
+     {
+      "t": "Answer",
+      "b": "argc = **3**, argv[1] = **\"alpha\"**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "argc counts the program name.",
+    "argv[1] is the first argument.",
+    "Both wrong."
+   ]
+  },
+  "q54": {
+   "hint": [
+    "When does x stop existing?",
+    "What does the caller get back?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Lifetime",
+      "b": "x disappears when bad returns."
+     },
+     {
+      "t": "Problem",
+      "b": "**It returns the address of a local variable that no longer exists**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "It compiles (with a warning).",
+    "Functions can return pointers.",
+    "It is a bug."
+   ]
+  },
+  "q55": {
+   "hint": [
+    "f(n) = n + f(n − 1), and f(0) = 0.",
+    "Add 5 down to 0."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Expand",
+      "b": "5 + 4 + 3 + 2 + 1 + 0."
+     },
+     {
+      "t": "Sum",
+      "b": "**15**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Only the first term.",
+    "That is 5!.",
+    "Missing 5."
+   ]
+  },
+  "q56": {
+   "hint": [
+    "It prints before and after the recursive call.",
+    "Trace r(3) down to r(0)."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Going down",
+      "b": "3, 2, 1."
+     },
+     {
+      "t": "Coming back",
+      "b": "1, 2, 3."
+     },
+     {
+      "t": "Output",
+      "b": "**321123**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Misses the second prints.",
+    "Reversed.",
+    "r(0) prints nothing."
+   ]
+  },
+  "q57": {
+   "hint": [
+    "p(b, e) = b × p(b, e − 1); p(b, 0) = 1.",
+    "3 to the power 4."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Expand",
+      "b": "3 × 3 × 3 × 3 × 1."
+     },
+     {
+      "t": "Value",
+      "b": "**81**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "3 × 4.",
+    "4³.",
+    "3³."
+   ]
+  },
+  "q58": {
+   "hint": [
+    "g(0) = g(1) = 1.",
+    "Build up: g(2), g(3), g(4), g(5)."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Values",
+      "b": "1, 1, 2, 3, 5, 8."
+     },
+     {
+      "t": "g(5)",
+      "b": "**8**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is g(4).",
+    "That is g(6).",
+    "Not this sequence."
+   ]
+  },
+  "q59": {
+   "hint": [
+    "Each call uses some stack memory.",
+    "What happens when it never stops calling?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Growth",
+      "b": "Calls pile up on the stack."
+     },
+     {
+      "t": "Result",
+      "b": "**Stack overflow: the program crashes**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "It compiles.",
+    "No automatic return.",
+    "Every call uses memory."
+   ]
+  },
+  "q60": {
+   "hint": [
+    "a + 1 points at a[1].",
+    "p + 2 moves 2 elements further."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "*p",
+      "b": "a[1] = 4."
+     },
+     {
+      "t": "*(p + 2)",
+      "b": "a[3] = 8."
+     },
+     {
+      "t": "Output",
+      "b": "**4 8**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is a[0], a[2].",
+    "p + 2 is a[3].",
+    "Adds to the value instead of the address."
+   ]
+  },
+  "q61": {
+   "hint": [
+    "*++p: increment p first, then read.",
+    "Where does p point afterwards?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "++p",
+      "b": "p → a[1]."
+     },
+     {
+      "t": "Read",
+      "b": "v = 2; *p = 2."
+     },
+     {
+      "t": "Output",
+      "b": "**2 2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is *p++.",
+    "p moved only once.",
+    "p moved."
+   ]
+  },
+  "q62": {
+   "hint": [
+    "++*p: increment the value p points at.",
+    "p points at a[0]."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Change",
+      "b": "a[0] = 2."
+     },
+     {
+      "t": "v",
+      "b": "2."
+     },
+     {
+      "t": "Output",
+      "b": "**2 2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "a[0] did change.",
+    "v is the new value.",
+    "p didn't move."
+   ]
+  },
+  "q63": {
+   "hint": [
+    "*p is x.",
+    "So the line is x = x * x."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Compute",
+      "b": "3 × 3 = 9."
+     },
+     {
+      "t": "x",
+      "b": "**9**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "x changed.",
+    "That is x + x.",
+    "*p is a value."
+   ]
+  },
+  "q64": {
+   "hint": [
+    "Subtracting pointers counts elements.",
+    "Indexes 5 and 1."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Compute",
+      "b": "5 − 1 = **4**."
+     },
+     {
+      "t": "Not bytes",
+      "b": "It would be 16 bytes."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is bytes.",
+    "Off by one.",
+    "Wrong."
+   ]
+  },
+  "q65": {
+   "hint": [
+    "p walks forward until *p is '\\0'.",
+    "How far is that from the start?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Walk",
+      "b": "p stops at index 3 (the '\\0')."
+     },
+     {
+      "t": "p − s",
+      "b": "**3**: the string length."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Includes '\\0'.",
+    "p moved.",
+    "Off by one."
+   ]
+  },
+  "q66": {
+   "hint": [
+    "An array name stands for a fixed address.",
+    "Can you change a fixed address?"
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Rule",
+      "b": "**An array name is a constant address and cannot be changed**."
+     },
+     {
+      "t": "Fix",
+      "b": "int *p = a; p++;"
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Not the reason.",
+    "Not the reason.",
+    "It is illegal."
+   ]
+  },
+  "q67": {
+   "hint": [
+    "q → p → x at first.",
+    "*q = &y changes p."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "*q = &y",
+      "b": "p now points at y."
+     },
+     {
+      "t": "**q = 5",
+      "b": "y = 5."
+     },
+     {
+      "t": "Output",
+      "b": "**1 5**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "x was not changed.",
+    "y changed.",
+    "Both wrong."
+   ]
+  },
+  "q68": {
+   "hint": [
+    "f points to add.",
+    "Evaluate the inner call first."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Inner",
+      "b": "f(3, 4) = 7."
+     },
+     {
+      "t": "Outer",
+      "b": "f(2, 7) = **9**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Only the inner call.",
+    "Multiplied.",
+    "Wrong."
+   ]
+  },
+  "q69": {
+   "hint": [
+    "run applies g twice.",
+    "sq twice, then neg twice."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "sq",
+      "b": "2 → 4 → 16."
+     },
+     {
+      "t": "neg",
+      "b": "2 → −2 → 2."
+     },
+     {
+      "t": "Output",
+      "b": "**16 2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Applied once.",
+    "sq twice is 16.",
+    "neg twice gives 2."
+   ]
+  },
+  "q70": {
+   "hint": [
+    "Read from the name outward: (*f) means f is a pointer.",
+    "Then (int) and int: to a function taking int, returning int."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Read it",
+      "b": "f is a pointer → to a function taking int → returning int."
+     },
+     {
+      "t": "Answer",
+      "b": "**Pointer to a function taking an int and returning an int**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is int *f(int).",
+    "Not an array.",
+    "That is int *f."
+   ]
+  },
+  "q71": {
+   "hint": [
+    "n[i] is a string; n[i][j] is a character.",
+    "*(n[2] + 1) is the second letter of \"blue\"."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "n[0][0]",
+      "b": "'r'."
+     },
+     {
+      "t": "*n[1]",
+      "b": "'g'."
+     },
+     {
+      "t": "*(n[2] + 1)",
+      "b": "'l'."
+     },
+     {
+      "t": "Output",
+      "b": "**rgl**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Third is the second letter of blue.",
+    "Wrong string.",
+    "Wrong string."
+   ]
+  },
+  "q72": {
+   "hint": [
+    "q = p copies the address, not the data.",
+    "So q[1] = 20 changes p[1]."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Shared block",
+      "b": "p and q point to the same memory."
+     },
+     {
+      "t": "Sum",
+      "b": "1 + 20 + 3 = **24**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "p[1] changed.",
+    "Not a single element.",
+    "It is well defined."
+   ]
+  },
+  "q73": {
+   "hint": [
+    "calloc zero-fills.",
+    "Only a[2] is changed."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "a[0]",
+      "b": "0."
+     },
+     {
+      "t": "a[2]",
+      "b": "7."
+     },
+     {
+      "t": "Output",
+      "b": "**0 7**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "calloc zeroes.",
+    "a[0] is 0.",
+    "a[2] was set."
+   ]
+  },
+  "q74": {
+   "hint": [
+    "Dangling = hanging onto something that is gone.",
+    "Gone after free."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Definition",
+      "b": "**A pointer that still holds the address of freed memory**."
+     },
+     {
+      "t": "Fix",
+      "b": "Set it to NULL after free."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "NULL is safe.",
+    "Static memory is valid.",
+    "Not a definition."
+   ]
+  },
+  "q75": {
+   "hint": [
+    "Leak = memory you can never free again.",
+    "Lost pointer, no free."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Definition",
+      "b": "**malloc, then lose the pointer without free**."
+     },
+     {
+      "t": "Others",
+      "b": "Double free, buffer overflow, use-after-free."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Double free.",
+    "Buffer overflow.",
+    "Use-after-free."
+   ]
+  },
+  "q76": {
+   "hint": [
+    "What does malloc return when it fails?",
+    "Check before using."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Failure",
+      "b": "malloc returns NULL."
+     },
+     {
+      "t": "So",
+      "b": "**Check that p is not NULL**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Not meaningful.",
+    "sizeof(p) is the pointer size.",
+    "It can fail."
+   ]
+  },
+  "q77": {
+   "hint": [
+    "realloc keeps 1, 2, 3.",
+    "Then two zeros are added."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Values",
+      "b": "1, 2, 3, 0, 0."
+     },
+     {
+      "t": "Sum",
+      "b": "**6**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Old values kept.",
+    "Only 1..5 if filled.",
+    "Not the sum."
+   ]
+  },
+  "q78": {
+   "hint": [
+    "y = x copies the struct.",
+    "Changing y.a doesn't affect x."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Copy",
+      "b": "y = {1, 2}."
+     },
+     {
+      "t": "Change",
+      "b": "y.a = 9."
+     },
+     {
+      "t": "Output",
+      "b": "**1 9**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "x is separate.",
+    "y.a changed.",
+    "Swapped."
+   ]
+  },
+  "q79": {
+   "hint": [
+    "f gets a pointer: changes are real.",
+    "Multiply by 3 twice."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Calls",
+      "b": "4 → 12 → 36."
+     },
+     {
+      "t": "Output",
+      "b": "**36**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Changes are real.",
+    "Two calls.",
+    "Not ×2."
+   ]
+  },
+  "q80": {
+   "hint": [
+    "p++ moves to the next struct in the array.",
+    "`p->x` and `(*p).y` read fields of ps[1]."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "p",
+      "b": "ps[1] = {3, 4}."
+     },
+     {
+      "t": "Output",
+      "b": "**3 4**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "p moved.",
+    "Mixed elements.",
+    "Wrong."
+   ]
+  },
+  "q81": {
+   "hint": [
+    "Through a pointer, use `->`.",
+    ". binds tighter than *."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Rule",
+      "b": "`p->n` is `(*p).n`."
+     },
+     {
+      "t": "Answer",
+      "b": "`p->n`."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "p is a pointer, not a struct.",
+    "Means *(p.n).",
+    "Gives an address."
+   ]
+  },
+  "q82": {
+   "hint": [
+    "typedef makes a new name for a type.",
+    "No variable, no memory."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Effect",
+      "b": "**You can write Node instead of struct node**."
+     },
+     {
+      "t": "Nothing else",
+      "b": "No variable, no allocation."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "No variable.",
+    "No allocation.",
+    "Uses the existing struct."
+   ]
+  },
+  "q83": {
+   "hint": [
+    "Walk the list from a, following nx.",
+    "Add each d."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Walk",
+      "b": "10 → 20 → 30."
+     },
+     {
+      "t": "Sum",
+      "b": "**60**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Only the first.",
+    "Only the last.",
+    "Missing one."
+   ]
+  },
+  "q84": {
+   "hint": [
+    "push inserts at the front.",
+    "Pushed 1, 2, 3."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "List",
+      "b": "3 → 2 → 1."
+     },
+     {
+      "t": "Read",
+      "b": "`h->d` = 3; `h->nx->nx->d` = 1."
+     },
+     {
+      "t": "Output",
+      "b": "**3 1**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Reversed.",
+    "Second is 1.",
+    "Wrong."
+   ]
+  },
+  "q85": {
+   "hint": [
+    "`h = h->nx` drops the first node.",
+    "Count the rest."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Remaining",
+      "b": "2 → 3."
+     },
+     {
+      "t": "k",
+      "b": "**2**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "First was dropped.",
+    "Two remain.",
+    "Two remain."
+   ]
+  },
+  "q86": {
+   "hint": [
+    "Free a node only after you no longer need its next pointer.",
+    "Save, link around, free."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Save",
+      "b": "`tmp = prev->next;`"
+     },
+     {
+      "t": "Link around",
+      "b": "`prev->next = tmp->next;`"
+     },
+     {
+      "t": "Free",
+      "b": "`free(tmp);`"
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Reads freed memory.",
+    "Cuts off the rest of the list.",
+    "Frees the wrong node."
+   ]
+  },
+  "q87": {
+   "hint": [
+    "To change the caller's pointer, pass its address.",
+    "head is a pointer, so its address is struct node **."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Need",
+      "b": "Insert-at-front changes the head."
+     },
+     {
+      "t": "So",
+      "b": "**It can change the caller's head pointer**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Not true.",
+    "Not an array.",
+    "Not related."
+   ]
+  },
+  "q88": {
+   "hint": [
+    "Write the macro out as text.",
+    "2 * 3 + 1 + 3 + 1 with normal precedence."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Expand",
+      "b": "2 * 3 + 1 + 3 + 1."
+     },
+     {
+      "t": "Compute",
+      "b": "6 + 1 + 3 + 1 = **11**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Would need brackets.",
+    "Wrong.",
+    "Wrong."
+   ]
+  },
+  "q89": {
+   "hint": [
+    "Expand: i + 1 * i + 1.",
+    "* first."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Expand",
+      "b": "2 + 1 × 2 + 1."
+     },
+     {
+      "t": "Compute",
+      "b": "**5**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Would need brackets.",
+    "Wrong.",
+    "Wrong."
+   ]
+  },
+  "q90": {
+   "hint": [
+    "Expand: (2 + 3 * 4).",
+    "* before +."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Expand",
+      "b": "(2 + 3 * 4)."
+     },
+     {
+      "t": "Compute",
+      "b": "**14**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Would need brackets around l.",
+    "Wrong.",
+    "Wrong."
+   ]
+  },
+  "q91": {
+   "hint": [
+    "Is FAST defined anywhere?",
+    "#else is used when it isn't."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "FAST",
+      "b": "Not defined."
+     },
+     {
+      "t": "Compiled",
+      "b": "Only the #else part: **slow**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "FAST isn't defined.",
+    "Only one branch is compiled.",
+    "One branch is compiled."
+   ]
+  },
+  "q92": {
+   "hint": [
+    "N is replaced by 10 before compiling.",
+    "Elements = bytes / bytes per element."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "Array",
+      "b": "int x[10]."
+     },
+     {
+      "t": "Count",
+      "b": "**10**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "That is bytes per element.",
+    "Macros are replaced.",
+    "That is bytes."
+   ]
+  },
+  "q93": {
+   "hint": [
+    "Think of including the same header twice.",
+    "The guard skips it the second time."
+   ],
+   "walk": {
+    "steps": [
+     {
+      "t": "First include",
+      "b": "MY_H not defined → define it, include the content."
+     },
+     {
+      "t": "Second include",
+      "b": "MY_H defined → skip: **stops the header being included twice**."
+     }
+    ]
+   },
+   "whyNot": [
+    null,
+    "Not always skipped.",
+    "Not a function.",
+    "Not required for .c files."
+   ]
   }
  }
 }
