@@ -5,7 +5,7 @@ import { update, useAppState } from '../lib/store';
 import { href } from '../lib/router';
 import { readSaved, writeSaved, sigOf, clearSaved } from '../lib/saved';
 import { F } from './ui';
-import { KeyBlock } from './Exercise';
+import { KeyBlock, Walkthrough } from './Exercise';
 
 const LETTERS = 'abcdef';
 const qsig = (q: Mcq) => sigOf([q.q, q.options]);
@@ -27,7 +27,7 @@ export function McqFeedback({ q, pick, children }: { q: Mcq; pick: number | null
     <div className={'mfb ' + (ok ? 'ok' : 'no')}>
       <div className="mfb-h"><b>{ok ? 'Right.' : none ? 'Not answered.' : 'Not quite.'}</b>{!ok && <span> The answer is <F s={q.options[0]} />.</span>}{children}</div>
       {!ok && !none && q.whyNot?.[pick!] && <p className="mfb-pick"><b>Why “{plain(q.options[pick!])}” is wrong:</b> <F s={q.whyNot[pick!]} /></p>}
-      {q.key?.length ? <KeyBlock items={q.key} /> : q.why ? <p className="mfb-why"><F s={q.why} /></p> : null}
+      {q.walk ? <Walkthrough walk={q.walk} shown={q.walk.steps.length} onShow={() => { }} /> : q.key?.length ? <KeyBlock items={q.key} /> : q.why ? <p className="mfb-why"><F s={q.why} /></p> : null}
       {others.length > 0 && <details className="mfb-others"><summary>Why the other options are wrong</summary><ul>{others.map(x => <li key={x.i}><span className="mfb-o"><F s={q.options[x.i]} /></span><F s={x.w} /></li>)}</ul></details>}
     </div>
   );
@@ -38,6 +38,15 @@ function Options({ q, order, pick, reveal, onPick }: { q: Mcq; order: number[]; 
     const cls = reveal ? (j === 0 ? ' right' : j === pick ? ' wrong' : ' dim') : (j === pick ? ' picked' : '');
     return <button key={j} className={'opt' + cls} aria-pressed={j === pick} onClick={() => onPick(j)}><i>{LETTERS[k]}</i><F s={q.options[j]} /></button>;
   })}</div>;
+}
+
+/** Hints you can open one at a time before answering (not shown in the timed mock). */
+export function McqHints({ q, open, onOpen }: { q: Mcq; open: number; onOpen: (n: number) => void }) {
+  const hl = q.hint || []; if (!hl.length) return null;
+  return <div className="mcq-hints">
+    {open > 0 && <div className="hints">{hl.slice(0, open).map((h, j) => <p key={j}>{hl.length > 1 && <b className="hint-n">Hint {j + 1}</b>}<F s={h} /></p>)}</div>}
+    {open < hl.length && <button className="btn ghost sm" onClick={() => onOpen(open + 1)}>{hl.length > 1 ? `Hint ${open + 1} of ${hl.length}` : 'Hint'}</button>}
+  </div>;
 }
 
 // ---------------------------------------------------------------- in a lesson
@@ -57,7 +66,7 @@ export function TopicMcqs({ course, topic }: { course: Course; topic: string }) 
 }
 function TopicMcq({ course, q, saved, onChange }: { course: string; q: Mcq; saved?: { order: number[]; pick: number | null }; onChange: () => void }) {
   const [order] = useState<number[]>(() => saved?.order?.length === q.options.length ? saved.order : shuffle(q.options.map((_, j) => j)));
-  const pick = saved?.pick ?? null;
+  const pick = saved?.pick ?? null; const [hints, setHints] = useState<number>(0);
   function choose(j: number) {
     if (pick != null) return;
     writeSaved(`mcqt:${course}:${q.id}`, qsig(q), { order, pick: j }); recordMcq(course, q, j === 0 ? 1 : 0); onChange();
@@ -67,6 +76,7 @@ function TopicMcq({ course, q, saved, onChange }: { course: string; q: Mcq; save
       {q.src && <span className="src-chip">{q.src}</span>}
       <F s={q.q} as="div" className="mcq-q" />
       <Options q={q} order={order} pick={pick} reveal={pick != null} onPick={choose} />
+      {pick == null && <McqHints q={q} open={hints} onOpen={setHints} />}
       {pick != null && <McqFeedback q={q} pick={pick} />}
     </li>
   );

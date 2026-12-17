@@ -10,7 +10,7 @@ import { Deck } from '../components/Flashcards';
 import { Match } from '../components/Match';
 import { KeyBlock, Exercise, levelOf } from '../components/Exercise';
 import { F, Empty } from '../components/ui';
-import { McqFeedback, McqMock, McqMockTile, mcqMockOpen, recordMcq } from '../components/Mcq';
+import { McqFeedback, McqHints, McqMock, McqMockTile, mcqMockOpen, recordMcq } from '../components/Mcq';
 
 function Frame({ course, tab, children }: { course: Course; tab: string; children: React.ReactNode }) {
   return <div className="page"><CourseHeader course={course} /><CourseTabs course={course} on={tab} />{children}</div>;
@@ -94,7 +94,8 @@ function McqPractice({ course }: { course: Course }) {
   );
 }
 function McqRun({ course, qs, onExit }: { course: Course; qs: Mcq[]; onExit: () => void }) {
-  const [i, setI] = useState(0); const [pick, setPick] = useState<number | null>(null); const [score, setScore] = useState(0);
+  const [i, setI] = useState(0); const [pick, setPick] = useState<number | null>(null); const [score, setScore] = useState(0); const [hints, setHints] = useState(0);
+  useEffect(() => setHints(0), [i]);
   const q = qs[i];
   const order = useMemo(() => q ? shuffle(q.options.map((o, j) => j)) : [], [q]);
   function choose(j: number) {
@@ -113,6 +114,7 @@ function McqRun({ course, qs, onExit }: { course: Course; qs: Mcq[]; onExit: () 
         <F s={q.q} as="div" className="mcq-q" />
         {q.code && <pre className="mcq-code">{q.code}</pre>}
         <div className="opts">{order.map((j, k) => <button key={j} className={'opt' + (pick != null ? (j === 0 ? ' right' : j === pick ? ' wrong' : ' dim') : '')} onClick={() => choose(j)}><i>{k + 1}</i><F s={q.options[j]} /></button>)}</div>
+        {pick == null && <McqHints q={q} open={hints} onOpen={setHints} />}
         {pick != null && <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
           <McqFeedback q={q} pick={pick}><button className="btn primary" onClick={() => { setPick(null); setI(i + 1); }}>Next →</button></McqFeedback></motion.div>}
       </motion.div></AnimatePresence>

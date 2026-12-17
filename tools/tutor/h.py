@@ -12,3 +12,10 @@ def code(text, cap=None):
     return {"code": c}
 def table(head, rows):
     return {"table": {"head": head, "rows": rows}}
+
+def mq(hints, steps, whynot, terms=None, check=None, trap=None):
+    """A multiple-choice key: hints before answering, a walkthrough after, and why each wrong option is wrong
+    (whynot lists the wrong options in the order they appear in the bank, i.e. options[1:])."""
+    d = w(hints, steps, terms=terms, check=check, trap=trap)
+    d["whyNot"] = [None] + list(whynot)
+    return d

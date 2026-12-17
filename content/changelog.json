@@ -106,5 +106,19 @@
    "The walkthrough also appears after \"Show full solution\" and after checking your work step by step, and it remembers how far you got",
    "Fixed: Programming \"What does this print?\" exercises now show their code"
   ]
+ },
+ {
+  "n": 9,
+  "v": "1.9.0",
+  "date": "2026-12-17",
+  "title": "Intro CS: walkthroughs and hints for every exercise and multiple-choice question",
+  "parts": [
+   "Introduction to CS"
+  ],
+  "items": [
+   "All 148 Intro CS exercises have three hints and a step-by-step \"Walk me through it\"",
+   "All 208 Intro CS multiple-choice questions have hints you can open before answering, a step-by-step explanation after, and why each wrong option is wrong",
+   "Multiple-choice hints are hidden in the timed mock, as in a real exam"
+  ]
  }
 ]

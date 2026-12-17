@@ -678,3 +678,6 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .walk-check{background:var(--T-wash)}
 .walk-trap{background:var(--F-wash)}
 @media (max-width:640px){.walk-terms>div{grid-template-columns:1fr;gap:0}}
+.mcq-hints{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mcq-hints .hints{width:100%}
+.mfb .walk{background:var(--sheet)}
