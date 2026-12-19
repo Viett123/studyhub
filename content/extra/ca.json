@@ -3259,7 +3259,8 @@
      "check": "R-format add reads rs and rt and writes rd: 2 + 1.",
      "trap": "Saying a second write port is impossible to build."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V2.mp4"
   },
   "V3": {
    "objectives": [

@@ -19,7 +19,7 @@ function loadEnv(f) {
     if (!process.env[m[1]]) process.env[m[1]] = v;
   }
 }
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.pdf': 'application/pdf', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.pdf': 'application/pdf', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg' };
 const MOUNTS = [['/legacy/', path.join(ROOT, 'legacy')], ['/content/', path.join(ROOT, 'content')], ['/', path.join(ROOT, 'web', 'dist')]];
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
@@ -37,7 +37,15 @@ function serveStatic(req, res) {
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f)) { if (pre === '/' ) f = path.join(dir, 'index.html'); else continue; }
     if (!fs.existsSync(f)) break;
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': /assets[\\/]/.test(f) ? 'max-age=31536000' : 'no-cache' });
+    const type = TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream';
+    const size = fs.statSync(f).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+    if (m) { // byte ranges, so videos can seek
+      const a = m[1] ? +m[1] : Math.max(0, size - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (a >= size || a > b) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+      res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Accept-Ranges': 'bytes', 'Content-Length': b - a + 1, 'Cache-Control': 'no-cache' });
+      return fs.createReadStream(f, { start: a, end: b }).pipe(res);
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': size, 'Cache-Control': /assets[\\/]/.test(f) ? 'max-age=31536000' : 'no-cache' });
     return fs.createReadStream(f).pipe(res);
   }
   send(res, 404, 'Not found', 'text/plain');

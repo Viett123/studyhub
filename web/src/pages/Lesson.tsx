@@ -12,7 +12,7 @@ import { Checkpoint } from '../components/Checkpoint';
 import { TopicMcqs } from '../components/Mcq';
 
 const STAGES: { k: string; n: string }[] = [
-  { k: 'goals', n: 'Objectives' }, { k: 'prereq', n: 'Before you start' }, { k: 'intuition', n: 'Intuition' }, { k: 'formal', n: 'Explanation' }, { k: 'quick', n: 'Check yourself' },
+  { k: 'watch', n: 'Watch' }, { k: 'goals', n: 'Objectives' }, { k: 'prereq', n: 'Before you start' }, { k: 'intuition', n: 'Intuition' }, { k: 'formal', n: 'Explanation' }, { k: 'quick', n: 'Check yourself' },
   { k: 'visual', n: 'See it' }, { k: 'examples', n: 'Worked examples' }, { k: 'mistakes', n: 'Common mistakes' }, { k: 'real', n: 'Real world' },
   { k: 'check', n: 'Knowledge check' }, { k: 'exam', n: 'Exam-style questions' }, { k: 'summary', n: 'Summary' }, { k: 'cards', n: 'Flashcards' }, { k: 'match', n: 'Match it' },
 ];
@@ -29,7 +29,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
   const real = topic.real ? (typeof topic.real === 'string' ? [topic.real] : topic.real) : [];
   const tools = (topic.tools || []).map(k => course.toolLinks[k]).filter(Boolean);
   const has: Record<string, boolean> = {
-    goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
+    watch: !!topic.reel, goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
     examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, exam: course.mcq.some(q => q.topic === topic.id), summary: true, cards: cards.length > 0, match: pairs.length >= 3,
   };
   if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'exam', 'summary', 'cards', 'match']) has[k] = false;
@@ -76,6 +76,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
           </div>
         </motion.header>
 
+        {sec('watch', <div className="reel"><video controls playsInline preload="none" poster={topic.reel?.replace(/\.mp4$/, '.jpg')} src={topic.reel} /><p>A one-minute overview with narration. Sound on.</p></div>)}
         {sec('goals', <ul className="goals">{objectivesFor(topic).map((o, j) => <F key={j} s={o} as="li" />)}</ul>)}
         {sec('prereq', <div className="prereq">{pre.map(p => { const pm = mastery(s, course.id, p, cardsFor(course.id, p)); return (
           <a key={p.id} href={href(`/c/${course.id}/t/${p.id}`)} className={'pq' + (pm < 3 ? ' weak' : '')}><b>{p.id}</b><F s={p.title} /><MasteryDots m={pm} /></a>); })}

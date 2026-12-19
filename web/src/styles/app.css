@@ -681,3 +681,8 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .mcq-hints{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .mcq-hints .hints{width:100%}
 .mfb .walk{background:var(--sheet)}
+
+/* v1.11 lesson reel */
+.reel{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.reel video{width:min(320px,100%);aspect-ratio:9/16;border-radius:14px;background:#0b121c;border:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.reel p{margin:0;opacity:.7;font-size:.92em;max-width:28ch}

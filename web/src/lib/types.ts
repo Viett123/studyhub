@@ -7,6 +7,7 @@ export interface Topic {
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
   // authored extras (content/extra/<course>.json)
   tutorial?: boolean;
+  reel?: string; // short narrated video (content/media/reels/<course>-<id>.mp4)
   after?: string; beforePart?: string;
   objectives?: string[]; mistakes?: string[]; cards?: ([string, string] | [string, string, string])[]; pairs?: [string, string][]; summary?: string[];
 }

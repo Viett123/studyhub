@@ -134,5 +134,19 @@
    "All 94 Programming exam-style questions now have 2 hints before you answer, a step-by-step walkthrough after, and a note on why each wrong option is wrong",
    "Write-from-memory tasks (swap, argc/argv, linked lists, macros…) show the finished code built up line by line"
   ]
+ },
+ {
+  "n": 11,
+  "v": "1.11.0",
+  "date": "2026-12-19",
+  "title": "Lesson videos: Watch step",
+  "parts": [
+   "Processor course"
+  ],
+  "items": [
+   "New first step in lessons: Watch, a one-minute narrated 3D video",
+   "First video: Lesson 11, building the datapath stage by stage (more coming)",
+   "The local server now streams videos so you can scrub through them"
+  ]
  }
 ]
