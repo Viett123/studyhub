@@ -181,7 +181,8 @@
      "check": "0x00400008 = …8, then …C, then …10: steps of 4.",
      "trap": "Writing 0x00400012 (adding 4 as if 08 were decimal and writing 12)."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-U1.mp4"
   },
   "U2": {
    "objectives": [
@@ -3915,7 +3916,8 @@
      "check": "Average ideal time 6.4 ns < 8 ns.",
      "trap": "Using the plain average of the four times."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V4.mp4"
   },
   "V5": {
    "objectives": [
@@ -4203,7 +4205,8 @@
      "check": "Only technology changes nothing but the cycle time.",
      "trap": "Saying the compiler changes the cycle time."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V5.mp4"
   },
   "V6": {
    "objectives": [
@@ -5489,7 +5492,8 @@
      "check": "The two values are opposites: 5.25 and −5.25.",
      "trap": "Adding 1 to the units place (giving 1011.10)."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-N5.mp4"
   },
   "N6": {
    "keys": {
@@ -11922,7 +11926,8 @@
      "check": "Laundry: one load still takes wash + dry + fold + stash.",
      "trap": "Saying each instruction runs 5 times faster."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V7.mp4"
   },
   "U4b": {
    "hints": {

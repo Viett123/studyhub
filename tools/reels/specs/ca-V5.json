@@ -1,0 +1,625 @@
+{
+ "id": "ca-V5",
+ "course": "ca",
+ "topic": "V5",
+ "kit": "wb",
+ "title": "Performance, CPI and Amdahl's law",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "end": {
+  "small": "Lesson 14",
+  "big": "Performance and Amdahl",
+  "next": "Next: pipelining"
+ },
+ "lines": [
+  {
+   "say": "A three gigahertz chip can beat a four gigahertz one. How?",
+   "cap": "A *3 GHz* chip can beat a *4 GHz* chip",
+   "head": {
+    "small": "Hook",
+    "big": "Clock isn't speed",
+    "color": 0
+   },
+   "do": [
+    [
+     0.0,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "3 GHz  beats  4 GHz ?",
+      "x": 960,
+      "y": 580,
+      "align": "center",
+      "size": 120,
+      "font": "display"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Time is what counts: instructions, times C P I, times cycle time.",
+   "cap": "*CPU time* = IC \u00d7 *CPI* \u00d7 cycle time",
+   "head": {
+    "small": "The formula",
+    "big": "CPU time",
+    "color": 1
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "h"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "time = IC \u00d7 CPI \u00d7 cycle time",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 88,
+      "font": "display"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "f2",
+      "type": "text",
+      "text": "instructions  \u00b7  cycles each  \u00b7  seconds per cycle",
+      "x": 960,
+      "y": 740,
+      "align": "center",
+      "size": 48,
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "C P I is average cycles per instruction: total cycles divided by instruction count.",
+   "cap": "*CPI* = cycles / instructions",
+   "head": {
+    "small": "CPI",
+    "big": "Cycles per instruction",
+    "color": 2
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "f2"
+     }
+    ],
+    [
+     0.0,
+     "move",
+     {
+      "id": "f",
+      "x": 960,
+      "y": 400,
+      "s": 1
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "CPI = cycles / instructions",
+      "x": 960,
+      "y": 660,
+      "align": "center",
+      "size": 96,
+      "font": "display",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take a program that runs ten seconds on a four hundred megahertz clock.",
+   "cap": "Program A: *10 s* at *400 MHz*",
+   "head": {
+    "small": "Example",
+    "big": "Program A",
+    "color": 0
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "f",
+       "c"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a1",
+      "type": "box",
+      "x": 440,
+      "y": 330,
+      "w": 520,
+      "h": 280,
+      "label": "time",
+      "value": "10 s",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a2",
+      "type": "box",
+      "x": 1000,
+      "y": 330,
+      "w": 520,
+      "h": 280,
+      "label": "clock",
+      "value": "400 MHz",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One cycle is one divided by four hundred megahertz: two point five nanoseconds.",
+   "cap": "Cycle time = 1 / 400 MHz = *2.5 ns*",
+   "head": {
+    "small": "Step 1",
+    "big": "Cycle time",
+    "color": 1
+   },
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ct",
+      "type": "text",
+      "text": "1 / 400 MHz = *2.5 ns*",
+      "x": 960,
+      "y": 760,
+      "align": "center",
+      "size": 92,
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Ten seconds holds ten times four hundred million cycles: four billion.",
+   "cap": "10 \u00d7 400\u00d710^6 = *4\u00d710^9 cycles*",
+   "head": {
+    "small": "Step 2",
+    "big": "Count cycles",
+    "color": 2
+   },
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "ct",
+      "text": "cycles = 10 s \u00d7 400\u00d710^6 /s"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "cy",
+      "type": "text",
+      "text": "= *4\u00d710^9 cycles*",
+      "x": 960,
+      "y": 880,
+      "align": "center",
+      "size": 100,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Machine B needs twenty percent more cycles, in six seconds. Four point eight billion over six: eight hundred megahertz.",
+   "cap": "B: 1.2 \u00d7 4\u00d710^9 / 6 s = *800 MHz*",
+   "head": {
+    "small": "Step 3",
+    "big": "Machine B",
+    "color": 3
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "a1",
+       "a2",
+       "ct",
+       "cy"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "B needs 1.2 \u00d7 4\u00d710^9 = 4.8\u00d710^9 cycles",
+      "x": 960,
+      "y": 430,
+      "align": "center",
+      "size": 64,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "f = 4.8\u00d710^9 / 6 s",
+      "x": 960,
+      "y": 620,
+      "align": "center",
+      "size": 88,
+      "font": "display"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "= *800 MHz*",
+      "x": 960,
+      "y": 780,
+      "align": "center",
+      "size": 110,
+      "font": "display",
+      "color": 3
+     }
+    ]
+   ],
+   "gap": 0.4
+  },
+  {
+   "say": "Watch units: four hundred megahertz is two point five nanoseconds, not zero point four.",
+   "cap": "Units: 400 MHz is *2.5 ns*, not 0.4 ns",
+   "head": {
+    "small": "The trap",
+    "big": "Watch units",
+    "color": 4
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "b1",
+       "b2",
+       "b3"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "400 MHz",
+        "cycle time"
+       ],
+       [
+        "right",
+        "2.5 ns"
+       ],
+       [
+        "wrong",
+        "0.4 ns"
+       ]
+      ],
+      "x": 360,
+      "y": 400,
+      "colw": [
+       600.0,
+       600.0
+      ],
+      "rowh": 130,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "tr",
+      "row": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Amdahl's law: a hundred second program, where multiply takes eighty.",
+   "cap": "100 s program, multiply = *80 s*",
+   "head": {
+    "small": "Amdahl",
+    "big": "Speed up one part",
+    "color": 1
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "tr"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 120,
+      "y": 330,
+      "w": 1000,
+      "h": 300,
+      "label": "multiply",
+      "value": "80 s",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "o",
+      "type": "box",
+      "x": 1180,
+      "y": 330,
+      "w": 560,
+      "h": 300,
+      "label": "other",
+      "value": "20 s",
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "am",
+      "type": "text",
+      "text": "T_new = 20 + 80 / s",
+      "x": 960,
+      "y": 740,
+      "align": "center",
+      "size": 88,
+      "font": "display",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four times faster means twenty-five seconds. So eighty over s is five: s is sixteen.",
+   "cap": "4\u00d7 faster = 25 s: 80 / s = 5, *s = 16*",
+   "head": {
+    "small": "Target 4\u00d7",
+    "big": "25 seconds",
+    "color": 3
+   },
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "am",
+      "text": "25 = 20 + 80 / s"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "m",
+      "value": "5 s"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s16",
+      "type": "text",
+      "text": "80 / s = 5, so *s = 16*",
+      "x": 960,
+      "y": 860,
+      "align": "center",
+      "size": 88,
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Five times faster means twenty seconds. The other work already takes twenty. Impossible.",
+   "cap": "5\u00d7 faster = 20 s: *impossible*",
+   "head": {
+    "small": "Target 5\u00d7",
+    "big": "20 seconds",
+    "color": 4
+   },
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "am",
+      "text": "20 = 20 + 80 / s"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "m",
+      "value": "80 s"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "s16",
+      "text": "80 / s = 0"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "m",
+      "value": "0 s ?"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "o",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "other work = 20 s"
+      ],
+      "pill": "impossible",
+      "side": "right",
+      "y": 740,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The part you don't speed up sets the limit. And speedup is old time over new time.",
+   "cap": "Speedup = *old / new*, the rest sets the limit",
+   "head": {
+    "small": "Payoff",
+    "big": "One rule",
+    "color": 3
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "m",
+       "o",
+       "am",
+       "s16"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "speedup = *old time / new time*",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 92,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "unaffected part = the limit",
+      "x": 960,
+      "y": 760,
+      "align": "center",
+      "size": 76,
+      "font": "ui",
+      "color": 2
+     }
+    ]
+   ]
+  }
+ ]
+}

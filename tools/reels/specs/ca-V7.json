@@ -1,0 +1,873 @@
+{
+ "id": "ca-V7",
+ "course": "ca",
+ "topic": "V7",
+ "kit": "wb",
+ "title": "Pipelining 1",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "end": {
+  "small": "Lesson 14",
+  "big": "Pipelining 1",
+  "next": "Next: hazards"
+ },
+ "lines": [
+  {
+   "say": "Four loads of laundry, one by one, take eight hours. Overlap them, and it's three and a half.",
+   "cap": "4 loads: *8 h* one by one, *3.5 h* overlapped",
+   "head": {
+    "small": "Hook",
+    "big": "Laundry",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "one by one",
+      "x": 560,
+      "y": 420,
+      "align": "center",
+      "size": 56,
+      "font": "ui"
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "8 h",
+      "x": 560,
+      "y": 600,
+      "align": "center",
+      "size": 170,
+      "font": "display",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "overlapped",
+      "x": 1360,
+      "y": 420,
+      "align": "center",
+      "size": 56,
+      "font": "ui"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "3.5 h",
+      "x": 1360,
+      "y": 600,
+      "align": "center",
+      "size": 170,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's pipelining. No load is faster, but one finishes every half hour.",
+   "cap": "*Pipelining*: same time per load, more loads *per hour*",
+   "head": {
+    "small": "The idea",
+    "big": "Overlap the work",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "l1",
+       "l2",
+       "a1",
+       "a2"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "one load every 30 min",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 110,
+      "font": "display",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An instruction goes through five stages: fetch, decode, execute, memory, write back.",
+   "cap": "*IF*, *ID*, *EX*, *MEM*, *WB*",
+   "head": {
+    "small": "Step 1",
+    "big": "Five stages",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "t2"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "sIF",
+      "type": "box",
+      "x": 150,
+      "y": 440,
+      "w": 300,
+      "h": 220,
+      "label": "IF",
+      "value": "fetch",
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "sID",
+      "type": "box",
+      "x": 480,
+      "y": 440,
+      "w": 300,
+      "h": 220,
+      "label": "ID",
+      "value": "decode",
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "sEX",
+      "type": "box",
+      "x": 810,
+      "y": 440,
+      "w": 300,
+      "h": 220,
+      "label": "EX",
+      "value": "execute",
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "sMEM",
+      "type": "box",
+      "x": 1140,
+      "y": 440,
+      "w": 300,
+      "h": 220,
+      "label": "MEM",
+      "value": "memory",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "sWB",
+      "type": "box",
+      "x": 1470,
+      "y": 440,
+      "w": 300,
+      "h": 220,
+      "label": "WB",
+      "value": "write back",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Between stages sit pipeline registers, carrying data and control signals forward.",
+   "cap": "*Pipeline registers*: IF/ID, ID/EX, EX/MEM, MEM/WB",
+   "head": {
+    "small": "Step 2",
+    "big": "Pipeline registers",
+    "color": 1
+   },
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "r0",
+      "type": "text",
+      "text": "IF/ID",
+      "x": 465,
+      "y": 800,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 0
+     }
+    ],
+    [
+     0.32999999999999996,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "ID/EX",
+      "x": 795,
+      "y": 800,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 1
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "EX/MEM",
+      "x": 1125,
+      "y": 800,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.6900000000000001,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "MEM/WB",
+      "x": 1455,
+      "y": 800,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Watch them overlap. The first instruction takes one stage per cycle.",
+   "cap": "One stage per *cycle*",
+   "head": {
+    "small": "Step 3",
+    "big": "Overlap",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "sIF",
+       "sID",
+       "sEX",
+       "sMEM",
+       "sWB",
+       "r0",
+       "r1",
+       "r2",
+       "r3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "tb",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "I1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "I2",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "I3",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "I4",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 180,
+      "y": 280,
+      "colw": [
+       220,
+       170,
+       170,
+       170,
+       170,
+       170,
+       170,
+       170,
+       170
+      ],
+      "rowh": 96,
+      "size": 48
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.6499999999999999,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "EX"
+     }
+    ],
+    [
+     0.7999999999999999,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "MEM"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "WB"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The next starts a cycle later, then the next.",
+   "cap": "A new instruction starts *every cycle*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.30000000000000004,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "EX"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       5
+      ],
+      "val": "MEM"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       6
+      ],
+      "val": "WB"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.575,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       5
+      ],
+      "val": "EX"
+     }
+    ],
+    [
+     0.825,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       6
+      ],
+      "val": "MEM"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       7
+      ],
+      "val": "WB"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four instructions take four plus five minus one: eight cycles.",
+   "cap": "*I + N − 1* = 4 + 5 − 1 = *8 cycles*",
+   "gap": 0.7,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.1625,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       5
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.275,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       6
+      ],
+      "val": "EX"
+     }
+    ],
+    [
+     0.3875,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       7
+      ],
+      "val": "MEM"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       8
+      ],
+      "val": "WB"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "4 + 5 − 1 = 8 cycles",
+      "x": 960,
+      "y": 890,
+      "align": "center",
+      "size": 72,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "tb",
+      "row": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The clock fits the slowest stage plus register overhead. Here, two plus half a nanosecond: two point five.",
+   "cap": "Cycle = *slowest stage + overhead* = 2 + 0.5 = *2.5 ns*",
+   "head": {
+    "small": "Step 4",
+    "big": "Cycle time",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "tb",
+       "f"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "cycle = longest stage + overhead",
+      "x": 960,
+      "y": 430,
+      "align": "center",
+      "size": 76,
+      "font": "ui"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "2 + 0.5 = 2.5 ns",
+      "x": 960,
+      "y": 640,
+      "align": "center",
+      "size": 150,
+      "font": "display",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For a hundred instructions, single cycle takes a hundred times eight: eight hundred nanoseconds. Pipelined, a hundred and four cycles at two point five: two sixty.",
+   "cap": "Single: 100 × 8 = *800 ns*. Pipelined: 104 × 2.5 = *260 ns*",
+   "head": {
+    "small": "Step 5",
+    "big": "100 instructions",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c1",
+       "c2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "single-cycle   100 × 8 = 800 ns",
+      "x": 960,
+      "y": 450,
+      "align": "center",
+      "size": 76,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "pipelined   104 × 2.5 = 260 ns",
+      "x": 960,
+      "y": 650,
+      "align": "center",
+      "size": 76,
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "p2",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: that's about three point oh eight times faster, not five, because stages are unequal.",
+   "cap": "Speed-up = 800 / 260 ≈ *3.08*, not 5",
+   "head": {
+    "small": "The trap",
+    "big": "Not 5x",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "sp",
+      "type": "text",
+      "text": "800 / 260 ≈ 3.08",
+      "x": 960,
+      "y": 520,
+      "align": "center",
+      "size": 140,
+      "font": "display",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "ideal speed-up = *5 stages*",
+       "unequal stages + overhead"
+      ],
+      "pill": "3.08, not 5",
+      "side": "right",
+      "y": 700,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pipelining doesn't speed up one instruction. It raises throughput: one finishes every cycle.",
+   "cap": "Not *latency*. Higher *throughput*.",
+   "head": {
+    "small": "Payoff",
+    "big": "Throughput",
+    "color": 3
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "sp"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "pay",
+      "type": "text",
+      "text": "one finishes every cycle",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 110,
+      "font": "display",
+      "color": 3
+     }
+    ]
+   ]
+  }
+ ]
+}

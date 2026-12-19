@@ -1,0 +1,368 @@
+{
+ "id": "ca-N5",
+ "course": "ca",
+ "topic": "N5",
+ "kit": "wb",
+ "title": "2s complement",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "end": {
+  "small": "Lesson N5",
+  "big": "2s complement",
+  "next": "Next: adding, subtracting and overflow"
+ },
+ "lines": [
+  {
+   "say": "How does a computer store minus twelve, using only zeros and ones?",
+   "cap": "How do you store *-12* in bits?",
+   "head": {
+    "small": "Hook",
+    "big": "Minus twelve",
+    "color": 0
+   },
+   "do": [
+    [
+     0.0,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "-12 = ?",
+      "x": 960,
+      "y": 590,
+      "align": "center",
+      "size": 120,
+      "font": "display"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two moves. Flip every bit, then add one.",
+   "cap": "Flip every bit, then *add 1*",
+   "head": {
+    "small": "The route",
+    "big": "Flip, then add 1",
+    "color": 1
+   },
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "flip  then  +1",
+      "x": 960,
+      "y": 550,
+      "align": "center",
+      "size": 96,
+      "font": "display"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with plus twelve, in eight bits.",
+   "cap": "*+12* in eight bits",
+   "head": {
+    "small": "Step 1",
+    "big": "Start positive",
+    "color": 0
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "t"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "bits",
+      "bits": "00001100",
+      "x": 960,
+      "y": 600,
+      "align": "center",
+      "cell": 120,
+      "under": [
+       128,
+       64,
+       32,
+       16,
+       8,
+       4,
+       2,
+       1
+      ],
+      "group": 4,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Flip every bit. Zeros become ones, ones become zeros.",
+   "cap": "Flip every bit: *1s complement*",
+   "head": {
+    "small": "Step 2",
+    "big": "Flip every bit",
+    "color": 2
+   },
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "b",
+      "bits": "11110011"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "11110011",
+      "x": 960,
+      "y": 850,
+      "align": "center",
+      "size": 68,
+      "font": "ui",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now add one, in the last place. That gives one one one one, zero one zero zero.",
+   "cap": "Add *1* in the last place: 11110100",
+   "head": {
+    "small": "Step 3",
+    "big": "Add 1",
+    "color": 3
+   },
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": "n1"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "b",
+      "bits": "11110100"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       5,
+       6,
+       7
+      ]
+     }
+    ],
+    [
+     0.7,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "00001100 to 11110011",
+       "11110011 + 1 = *11110100*"
+      ],
+      "side": "right",
+      "y": 620,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check it. Two to the eight, minus twelve, is two forty-four. That's the same bits.",
+   "cap": "Check: 2^8 - 12 = *244* = 11110100",
+   "head": {
+    "small": "Check",
+    "big": "Same answer",
+    "color": 3
+   },
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "chk",
+      "type": "text",
+      "text": "256 - 12 = 244 = 11110100",
+      "x": 960,
+      "y": 850,
+      "align": "center",
+      "size": 68,
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To read it back, the first bit is worth minus one twenty-eight. So minus one twenty-eight, plus sixty-four, thirty-two, sixteen and four, is minus twelve.",
+   "cap": "MSB is worth *-128*",
+   "head": {
+    "small": "Read it",
+    "big": "MSB = -128",
+    "color": 1
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "chk"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       0
+      ]
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "rd",
+      "type": "text",
+      "text": "-128 + 64 + 32 + 16 + 4 = -12",
+      "x": 960,
+      "y": 850,
+      "align": "center",
+      "size": 68,
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: don't stop after flipping. That's only ones complement. The add one makes it twos complement.",
+   "cap": "Flip only = *1s complement*. Add 1 = *2s complement*",
+   "head": {
+    "small": "The trap",
+    "big": "Don't skip +1",
+    "color": 4
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "rd"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "Step",
+        "Bits"
+       ],
+       [
+        "flip only",
+        "11110011"
+       ],
+       [
+        "flip, add 1",
+        "11110100"
+       ]
+      ],
+      "x": 700,
+      "y": 700,
+      "colw": [
+       480.0,
+       480.0
+      ],
+      "rowh": 76,
+      "size": 40
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "tr",
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So with eight bits you cover minus one twenty-eight up to one twenty-seven, with only one zero.",
+   "cap": "8 bits: *-128 to 127*, one zero",
+   "head": {
+    "small": "Payoff",
+    "big": "One rule",
+    "color": 3
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "tr"
+     }
+    ],
+    [
+     0.3,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "flip, add 1 = *negate*",
+       "range: *-128 to 127*"
+      ],
+      "pill": "one zero",
+      "side": "right",
+      "y": 620,
+      "size": 44
+     }
+    ]
+   ]
+  }
+ ]
+}

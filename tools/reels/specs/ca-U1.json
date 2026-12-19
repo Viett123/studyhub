@@ -1,0 +1,648 @@
+{
+ "id": "ca-U1",
+ "course": "ca",
+ "topic": "U1",
+ "kit": "wb",
+ "title": "Registers, memory and the fetch-execute loop",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "end": {
+  "small": "MIPS Lesson 1",
+  "big": "Registers and memory",
+  "next": "Next: arithmetic"
+ },
+ "lines": [
+  {
+   "say": "Your CPU can only add numbers that sit in registers. So how does it ever use a number from memory?",
+   "cap": "*add* needs *registers*. Memory?",
+   "head": {
+    "small": "Hook",
+    "big": "Memory vs registers",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "m0",
+      "type": "box",
+      "x": 1420,
+      "y": 360,
+      "w": 340,
+      "h": 110,
+      "label": "addr 0  (i)",
+      "color": 1,
+      "value": "1"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m1",
+      "type": "box",
+      "x": 1420,
+      "y": 525,
+      "w": 340,
+      "h": 110,
+      "label": "addr 4  (res)",
+      "color": 1,
+      "value": "0"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m2",
+      "type": "box",
+      "x": 1420,
+      "y": 690,
+      "w": 340,
+      "h": 110,
+      "label": "addr 8",
+      "color": 1
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "m3",
+      "type": "box",
+      "x": 1420,
+      "y": 855,
+      "w": 340,
+      "h": 110,
+      "label": "addr 12",
+      "color": 1
+     }
+    ],
+    [
+     0.0,
+     "add",
+     {
+      "id": "t0",
+      "type": "box",
+      "x": 800,
+      "y": 530,
+      "w": 300,
+      "h": 110,
+      "label": "$t0",
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t1",
+      "type": "box",
+      "x": 800,
+      "y": 680,
+      "w": 300,
+      "h": 110,
+      "label": "$t1",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "?",
+      "x": 1260,
+      "y": 640,
+      "align": "center",
+      "size": 160,
+      "font": "display",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of registers as your desk, and memory as the library.",
+   "cap": "Registers = *desk*, memory = *library*",
+   "head": {
+    "small": "Why registers?",
+    "big": "Desk and library",
+    "color": 1
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 800,
+      "y": 380,
+      "w": 300,
+      "h": 110,
+      "label": "$s0",
+      "color": 0,
+      "value": "0x10010000",
+      "size": 36
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "dk",
+      "type": "text",
+      "text": "DESK: registers",
+      "x": 950,
+      "y": 320,
+      "align": "center",
+      "size": 50,
+      "font": "display",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "lb",
+      "type": "text",
+      "text": "LIBRARY: memory",
+      "x": 1590,
+      "y": 320,
+      "align": "center",
+      "size": 50,
+      "font": "display",
+      "color": 1
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m0",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Memory is numbered byte by byte. A word is four bytes, so word addresses go zero, four, eight, twelve.",
+   "cap": "Word addresses: *0, 4, 8, 12*",
+   "head": {
+    "small": "Addresses",
+    "big": "Count in fours",
+    "color": 2
+   },
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "dk",
+       "lb"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "m0",
+      "dur": 1
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "m1",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "m2",
+      "dur": 1
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "m3",
+      "dur": 1
+     }
+    ],
+    [
+     0.3,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "words: *0, 4, 8, 12*"
+      ],
+      "pill": "not 0, 1, 2",
+      "x": 110,
+      "y": 420,
+      "size": 48
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The program sits in memory too. The P C, the program counter, holds the address of the next instruction.",
+   "cap": "*PC* = address of the next instruction",
+   "head": {
+    "small": "The program",
+    "big": "The PC",
+    "color": 3
+   },
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "code",
+      "type": "code",
+      "lines": [
+       "lw   $t0, 0($s0)   # i",
+       "lw   $t1, 4($s0)   # res",
+       "add  $t1, $t1, $t0",
+       "sw   $t1, 4($s0)"
+      ],
+      "x": 110,
+      "y": 400,
+      "size": 44
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "pc",
+      "type": "box",
+      "x": 110,
+      "y": 690,
+      "w": 400,
+      "h": 110,
+      "label": "PC",
+      "value": "next instruction",
+      "size": 36,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "code",
+      "line": 0
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each cycle: fetch the instruction, decode it, execute it, then add four to the P C.",
+   "cap": "*Fetch*, *decode*, *execute*, then PC + 4",
+   "head": {
+    "small": "One cycle",
+    "big": "Fetch, decode, execute",
+    "color": 0
+   },
+   "do": [
+    [
+     0.05,
+     "card",
+     {
+      "type": "bar",
+      "segments": [
+       [
+        "Fetch",
+        0
+       ],
+       [
+        "Decode",
+        1
+       ],
+       [
+        "Execute",
+        2
+       ],
+       [
+        "PC + 4",
+        3
+       ]
+      ],
+      "y": 835,
+      "x": 100,
+      "w": 680
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Load word reads memory at the address in dollar s zero, and puts that number into dollar t zero.",
+   "cap": "*lw* copies memory into *$t0*",
+   "head": {
+    "small": "Step 1",
+    "big": "Load into a register",
+    "color": 1
+   },
+   "do": [
+    [
+     0.0,
+     "hl",
+     {
+      "id": "code",
+      "line": 0
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a0",
+      "type": "arrow",
+      "from": [
+       1410,
+       435
+      ],
+      "to": [
+       1110,
+       585
+      ],
+      "label": "lw",
+      "dur": 0.6,
+      "color": 1
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "a0",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t0",
+      "value": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A second load brings res into dollar t one. Now add works, because both numbers are in registers.",
+   "cap": "Now *add* works: both in *registers*",
+   "head": {
+    "small": "Step 2",
+    "big": "Compute on registers",
+    "color": 2
+   },
+   "do": [
+    [
+     0.0,
+     "hl",
+     {
+      "id": "code",
+      "line": 1
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       1410,
+       570
+      ],
+      "to": [
+       1110,
+       725
+      ],
+      "label": "lw",
+      "dur": 0.6,
+      "color": 1
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "id": "a1",
+      "dur": 0.7
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t1",
+      "value": "0"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "code",
+      "line": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t1",
+      "value": "1"
+     }
+    ],
+    [
+     0.7,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "0 + 1 = *1*"
+      ],
+      "x": 110,
+      "y": 830,
+      "size": 52
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then store word writes the answer back to memory.",
+   "cap": "*sw* writes the answer back",
+   "head": {
+    "small": "Step 3",
+    "big": "Store it back",
+    "color": 3
+   },
+   "do": [
+    [
+     0.0,
+     "hl",
+     {
+      "id": "code",
+      "line": 3
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1110,
+       735
+      ],
+      "to": [
+       1410,
+       610
+      ],
+      "label": "sw",
+      "dur": 0.6,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "id": "a2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "m1",
+      "value": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: the P C moves by four, not one, because every instruction is four bytes.",
+   "cap": "*PC + 4*, not PC + 1",
+   "head": {
+    "small": "The trap",
+    "big": "PC + 4, not + 1",
+    "color": 4
+   },
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "pc",
+      "value": "PC + 4"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "*4 bytes* each, so *PC + 4*"
+      ],
+      "x": 110,
+      "y": 830,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: load into registers, compute, store back, and the P C steps along by four. That's the whole loop.",
+   "cap": "Load, *compute*, store. PC steps *+4*",
+   "head": {
+    "small": "Payoff",
+    "big": "Load, compute, store",
+    "color": 3
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "code",
+      "line": 0
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "code",
+      "line": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "code",
+      "line": 3
+     }
+    ]
+   ]
+  }
+ ]
+}

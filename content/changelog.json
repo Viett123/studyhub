@@ -148,5 +148,19 @@
    "First video: Lesson 11, building the datapath stage by stage (more coming)",
    "The local server now streams videos so you can scrub through them"
   ]
+ },
+ {
+  "n": 12,
+  "v": "1.12.0",
+  "date": "2026-12-19",
+  "title": "Five new lesson videos (16:9)",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "New narrated videos in the Watch step: N5 (2s complement), U1 (MIPS registers and memory), V4 (control unit, 3D), V5 (performance and Amdahl), V7 (pipelining)",
+   "Videos now play at laptop size; the Lesson 11 vertical video still fits",
+   "The reel engine (tools/reels) is in the repo, so more videos can be made from short scripts"
+  ]
  }
 ]
