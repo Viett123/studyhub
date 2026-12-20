@@ -3,100 +3,181 @@
  "course": "ca",
  "topic": "V7",
  "kit": "wb",
- "title": "Pipelining 1",
+ "title": "Pipelining 1: stages, pipeline registers, control, performance",
  "voice": "am_michael",
- "speed": 1.1,
+ "speed": 1.0,
  "end": {
   "small": "Lesson 14",
   "big": "Pipelining 1",
-  "next": "Next: hazards"
+  "next": "Next: pipelining 2: hazards and forwarding"
  },
  "lines": [
   {
-   "say": "Four loads of laundry, one by one, take eight hours. Overlap them, and it's three and a half.",
-   "cap": "4 loads: *8 h* one by one, *3.5 h* overlapped",
+   "say": "Four loads of laundry: eight hours one way, three and a half the other. Same machines.",
+   "cap": "Four loads: *8 h* or *3.5 h*?",
    "head": {
     "small": "Hook",
-    "big": "Laundry",
+    "big": "Same machines",
     "color": 0
    },
+   "gap": 0.9,
    "do": [
     [
      0,
      "add",
      {
-      "id": "l1",
+      "id": "h1",
       "type": "text",
-      "text": "one by one",
-      "x": 560,
-      "y": 420,
+      "text": "8 h  vs  3.5 h",
+      "x": 960,
+      "y": 600,
+      "size": 150,
       "align": "center",
-      "size": 56,
-      "font": "ui"
+      "font": "display"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "same 4 loads, same machines",
+      "x": 960,
+      "y": 800,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": 0
      }
     ],
     [
      0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last lesson was performance. C P U time is instructions, times C P I, times cycle time.",
+   "cap": "*CPU time* = IC × *CPI* × cycle time",
+   "head": {
+    "small": "Last time",
+    "big": "Performance and Amdahl",
+    "color": 1
+   },
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "h1",
+       "h2"
+      ]
+     }
+    ],
+    [
+     0.1,
      "add",
      {
-      "id": "a1",
+      "id": "l1",
       "type": "text",
-      "text": "8 h",
-      "x": 560,
-      "y": 600,
+      "text": "time = IC × CPI × cycle time",
+      "x": 960,
+      "y": 520,
+      "size": 76,
       "align": "center",
-      "size": 170,
+      "font": "display"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       960,
+       520
+      ],
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "C P I is the average number of cycles per instruction: total cycles over instruction count.",
+   "cap": "*CPI* = cycles / instructions",
+   "gap": 0.35,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "CPI = cycles / instructions",
+      "x": 960,
+      "y": 680,
+      "size": 76,
+      "align": "center",
       "font": "display",
       "color": 2
      }
     ],
     [
-     0.55,
-     "add",
-     {
-      "id": "l2",
-      "type": "text",
-      "text": "overlapped",
-      "x": 1360,
-      "y": 420,
-      "align": "center",
-      "size": 56,
-      "font": "ui"
-     }
-    ],
-    [
      0.6,
-     "add",
-     {
-      "id": "a2",
-      "type": "text",
-      "text": "3.5 h",
-      "x": 1360,
-      "y": 600,
-      "align": "center",
-      "size": 170,
-      "font": "display",
-      "color": 3
-     }
-    ],
-    [
-     0.9,
      "hl",
      {
-      "id": "a2",
+      "id": "l2",
       "dur": 1.4
      }
     ]
    ]
   },
   {
-   "say": "That's pipelining. No load is faster, but one finishes every half hour.",
-   "cap": "*Pipelining*: same time per load, more loads *per hour*",
+   "say": "And Amdahl's law: the part you don't speed up sets the limit.",
+   "cap": "*Amdahl*: the unaffected part sets the limit",
+   "gap": 1.0,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "new = unaffected + affected / s",
+      "x": 960,
+      "y": 840,
+      "size": 70,
+      "align": "center",
+      "font": "display",
+      "color": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "l3",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Today we need four parts. First, the five stages every instruction goes through.",
+   "cap": "Five *stages*: IF, ID, EX, MEM, WB",
    "head": {
-    "small": "The idea",
-    "big": "Overlap the work",
+    "small": "Today we need",
+    "big": "Four parts",
     "color": 1
    },
+   "gap": 0.35,
    "do": [
     [
      0,
@@ -105,186 +186,283 @@
       "id": [
        "l1",
        "l2",
-       "a1",
-       "a2"
+       "l3"
       ]
      }
     ],
     [
-     0.1,
+     0.55,
      "add",
      {
-      "id": "t2",
-      "type": "text",
-      "text": "one load every 30 min",
-      "x": 960,
-      "y": 540,
-      "align": "center",
-      "size": 110,
-      "font": "display",
-      "color": 1
-     }
-    ]
-   ]
-  },
-  {
-   "say": "An instruction goes through five stages: fetch, decode, execute, memory, write back.",
-   "cap": "*IF*, *ID*, *EX*, *MEM*, *WB*",
-   "head": {
-    "small": "Step 1",
-    "big": "Five stages",
-    "color": 0
-   },
-   "do": [
-    [
-     0,
-     "rm",
-     {
-      "id": "t2"
-     }
-    ],
-    [
-     0.15,
-     "add",
-     {
-      "id": "sIF",
+      "id": "p1",
       "type": "box",
-      "x": 150,
+      "x": 110,
       "y": 440,
-      "w": 300,
-      "h": 220,
-      "label": "IF",
-      "value": "fetch",
+      "w": 400,
+      "h": 240,
+      "label": "Five stages",
+      "value": "IF to WB",
       "color": 0
-     }
-    ],
-    [
-     0.32,
-     "add",
-     {
-      "id": "sID",
-      "type": "box",
-      "x": 480,
-      "y": 440,
-      "w": 300,
-      "h": 220,
-      "label": "ID",
-      "value": "decode",
-      "color": 1
-     }
-    ],
-    [
-     0.5,
-     "add",
-     {
-      "id": "sEX",
-      "type": "box",
-      "x": 810,
-      "y": 440,
-      "w": 300,
-      "h": 220,
-      "label": "EX",
-      "value": "execute",
-      "color": 2
-     }
-    ],
-    [
-     0.68,
-     "add",
-     {
-      "id": "sMEM",
-      "type": "box",
-      "x": 1140,
-      "y": 440,
-      "w": 300,
-      "h": 220,
-      "label": "MEM",
-      "value": "memory",
-      "color": 3
      }
     ],
     [
      0.85,
      "add",
      {
-      "id": "sWB",
-      "type": "box",
-      "x": 1470,
-      "y": 440,
-      "w": 300,
-      "h": 220,
-      "label": "WB",
-      "value": "write back",
-      "color": 4
+      "id": "pd0",
+      "type": "text",
+      "text": "steps in order",
+      "x": 310,
+      "y": 740,
+      "size": 36,
+      "align": "center",
+      "font": "ui",
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       300,
+       590
+      ],
+      "dur": 2.2
      }
     ]
    ]
   },
   {
-   "say": "Between stages sit pipeline registers, carrying data and control signals forward.",
-   "cap": "*Pipeline registers*: IF/ID, ID/EX, EX/MEM, MEM/WB",
-   "head": {
-    "small": "Step 2",
-    "big": "Pipeline registers",
-    "color": 1
-   },
+   "say": "Second, pipeline registers: they sit between stages and hold one instruction's values.",
+   "cap": "*Pipeline registers* sit between stages",
+   "gap": 0.35,
    "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 535,
+      "y": 440,
+      "w": 400,
+      "h": 240,
+      "label": "Pipeline registers",
+      "value": "between stages",
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "pd1",
+      "type": "text",
+      "text": "hold the values",
+      "x": 735,
+      "y": 740,
+      "size": 36,
+      "align": "center",
+      "font": "ui",
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       730,
+       590
+      ],
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third, control signals: they say what each stage does, and travel along.",
+   "cap": "*Control signals* travel along",
+   "gap": 0.35,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 960,
+      "y": 440,
+      "w": 400,
+      "h": 240,
+      "label": "Control signals",
+      "value": "EX, M, WB",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "pd2",
+      "type": "text",
+      "text": "say what to do",
+      "x": 1160,
+      "y": 740,
+      "size": 36,
+      "align": "center",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1150,
+       590
+      ],
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fourth, the cycle time: the longest stage, plus a little overhead.",
+   "cap": "*Cycle time* = longest stage + overhead",
+   "gap": 1.0,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p4",
+      "type": "box",
+      "x": 1385,
+      "y": 440,
+      "w": 400,
+      "h": 240,
+      "label": "Cycle time",
+      "value": "longest stage",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "pd3",
+      "type": "text",
+      "text": "slowest stage",
+      "x": 1585,
+      "y": 740,
+      "size": 36,
+      "align": "center",
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1575,
+       590
+      ],
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the route: overlap the work, walk the stages, add the registers, then work out the time.",
+   "cap": "Route: *overlap*, *stages*, *registers*, *time*",
+   "head": {
+    "small": "The route",
+    "big": "Four steps",
+    "color": 2
+   },
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "pd0",
+       "pd1",
+       "pd2",
+       "pd3"
+      ]
+     }
+    ],
     [
      0.15,
      "add",
      {
       "id": "r0",
       "type": "text",
-      "text": "IF/ID",
-      "x": 465,
-      "y": 800,
-      "align": "center",
-      "size": 60,
+      "text": "1  Overlap the work",
+      "x": 220,
+      "y": 400,
+      "size": 76,
+      "align": "left",
       "font": "ui",
       "color": 0
      }
     ],
     [
-     0.32999999999999996,
+     0.37,
      "add",
      {
       "id": "r1",
       "type": "text",
-      "text": "ID/EX",
-      "x": 795,
-      "y": 800,
-      "align": "center",
-      "size": 60,
+      "text": "2  Walk the five stages",
+      "x": 220,
+      "y": 530,
+      "size": 76,
+      "align": "left",
       "font": "ui",
       "color": 1
      }
     ],
     [
-     0.51,
+     0.59,
      "add",
      {
       "id": "r2",
       "type": "text",
-      "text": "EX/MEM",
-      "x": 1125,
-      "y": 800,
-      "align": "center",
-      "size": 60,
+      "text": "3  Add the registers",
+      "x": 220,
+      "y": 660,
+      "size": 76,
+      "align": "left",
       "font": "ui",
       "color": 2
      }
     ],
     [
-     0.6900000000000001,
+     0.81,
      "add",
      {
       "id": "r3",
       "type": "text",
-      "text": "MEM/WB",
-      "x": 1455,
-      "y": 800,
-      "align": "center",
-      "size": 60,
+      "text": "4  Work out the time",
+      "x": 220,
+      "y": 790,
+      "size": 76,
+      "align": "left",
       "font": "ui",
       "color": 3
      }
@@ -292,24 +470,20 @@
    ]
   },
   {
-   "say": "Watch them overlap. The first instruction takes one stage per cycle.",
-   "cap": "One stage per *cycle*",
+   "say": "Step one: laundry. Four loads, and four jobs: wash, dry, fold, stash. Each job takes thirty minutes.",
+   "cap": "4 loads, 4 jobs, *30 min* each",
    "head": {
-    "small": "Step 3",
-    "big": "Overlap",
-    "color": 2
+    "small": "Step 1",
+    "big": "Overlap the work",
+    "color": 0
    },
+   "gap": 0.35,
    "do": [
     [
      0,
      "rm",
      {
       "id": [
-       "sIF",
-       "sID",
-       "sEX",
-       "sMEM",
-       "sWB",
        "r0",
        "r1",
        "r2",
@@ -321,7 +495,404 @@
      0.05,
      "add",
      {
-      "id": "tb",
+      "id": "strip",
+      "type": "text",
+      "text": "Stages  ·  Registers  ·  Control  ·  Cycle time",
+      "x": 960,
+      "y": 320,
+      "size": 34,
+      "align": "center",
+      "font": "ui",
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "lt",
+      "type": "table",
+      "rows": [
+       [
+        "Load",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       [
+        "A",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "B",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "C",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "D",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 150,
+      "y": 390,
+      "colw": [
+       170,
+       190,
+       190,
+       190,
+       190,
+       190,
+       190,
+       190
+      ],
+      "rowh": 84,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One load at a time takes two hours. So four loads take eight hours.",
+   "cap": "One at a time: 4 × 2 h = *8 h*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "lsum",
+      "type": "text",
+      "text": "one at a time:  4 × 2 h = 8 h",
+      "x": 960,
+      "y": 900,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "8 h",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now overlap. While load A is drying, load B is already washing. The line fills up, one stage at a time.",
+   "cap": "While A *dries*, B *washes*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "W"
+     }
+    ],
+    [
+     0.14500000000000002,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "D"
+     }
+    ],
+    [
+     0.19,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.23500000000000001,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "S"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "W"
+     }
+    ],
+    [
+     0.32499999999999996,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "D"
+     }
+    ],
+    [
+     0.37,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.41500000000000004,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       2,
+       5
+      ],
+      "val": "S"
+     }
+    ],
+    [
+     0.45999999999999996,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "W"
+     }
+    ],
+    [
+     0.505,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "D"
+     }
+    ],
+    [
+     0.5499999999999999,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       3,
+       5
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.595,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       3,
+       6
+      ],
+      "val": "S"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "W"
+     }
+    ],
+    [
+     0.6849999999999999,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       4,
+       5
+      ],
+      "val": "D"
+     }
+    ],
+    [
+     0.73,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       4,
+       6
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.7749999999999999,
+     "set",
+     {
+      "id": "lt",
+      "cell": [
+       4,
+       7
+      ],
+      "val": "S"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seven slots of thirty minutes: three and a half hours. But each load still takes two hours. That's throughput, not latency.",
+   "cap": "7 × 30 min = *3.5 h*: better *throughput*, same latency",
+   "gap": 1.0,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "lsum",
+      "text": "overlapped:  7 × 30 min = 3.5 h"
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "lsum",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wow",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "lt",
+      "row": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "!",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: the five stages. Every M I P S instruction goes through all five, one per clock cycle.",
+   "cap": "Step 2: *five stages*, one clock cycle each",
+   "head": {
+    "small": "Step 2",
+    "big": "Five stages",
+    "color": 1
+   },
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "lt",
+       "lsum"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "st",
       "type": "table",
       "rows": [
        [
@@ -336,7 +907,7 @@
         "8"
        ],
        [
-        "I1",
+        "lw",
         "",
         "",
         "",
@@ -347,7 +918,7 @@
         ""
        ],
        [
-        "I2",
+        "add",
         "",
         "",
         "",
@@ -358,7 +929,7 @@
         ""
        ],
        [
-        "I3",
+        "sw",
         "",
         "",
         "",
@@ -369,7 +940,7 @@
         ""
        ],
        [
-        "I4",
+        "beq",
         "",
         "",
         "",
@@ -380,28 +951,50 @@
         ""
        ]
       ],
-      "x": 180,
-      "y": 280,
+      "x": 150,
+      "y": 390,
       "colw": [
-       220,
        170,
-       170,
-       170,
-       170,
-       170,
-       170,
-       170,
-       170
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150
       ],
-      "rowh": 96,
-      "size": 48
+      "rowh": 90,
+      "size": 44
      }
     ],
     [
-     0.35,
+     0.5,
+     "add",
+     {
+      "id": "sl",
+      "type": "text",
+      "text": "cycles across, instructions down",
+      "x": 960,
+      "y": 890,
+      "size": 48,
+      "align": "center",
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "I F fetches the instruction from instruction memory. I D decodes it and reads the registers. E X: the A L U does the work.",
+   "cap": "*IF* fetch, *ID* decode, *EX* work",
+   "gap": 0.35,
+   "do": [
+    [
+     0.1,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        1,
        1
@@ -410,10 +1003,10 @@
      }
     ],
     [
-     0.5,
+     0.45,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        1,
        2
@@ -422,10 +1015,10 @@
      }
     ],
     [
-     0.6499999999999999,
+     0.8,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        1,
        3
@@ -434,124 +1027,151 @@
      }
     ],
     [
-     0.7999999999999999,
-     "set",
+     0.1,
+     "bot",
      {
-      "id": "tb",
-      "cell": [
-       1,
-       4
+      "mood": "point",
+      "look": [
+       500,
+       510
       ],
-      "val": "MEM"
-     }
-    ],
-    [
-     0.95,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       1,
-       5
-      ],
-      "val": "WB"
+      "dur": 2.5
      }
     ]
    ]
   },
   {
-   "say": "The next starts a cycle later, then the next.",
-   "cap": "A new instruction starts *every cycle*",
+   "say": "MEM reads or writes data memory. W B writes the result back into a register.",
+   "cap": "*MEM* data memory, *WB* write back",
+   "gap": 0.35,
    "do": [
-    [
-     0.1,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       2,
-       2
-      ],
-      "val": "IF"
-     }
-    ],
     [
      0.2,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
-       2,
-       3
-      ],
-      "val": "ID"
-     }
-    ],
-    [
-     0.30000000000000004,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       2,
+       1,
        4
-      ],
-      "val": "EX"
-     }
-    ],
-    [
-     0.4,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       2,
-       5
       ],
       "val": "MEM"
-     }
-    ],
-    [
-     0.5,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       2,
-       6
-      ],
-      "val": "WB"
-     }
-    ],
-    [
-     0.45,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       3,
-       3
-      ],
-      "val": "IF"
-     }
-    ],
-    [
-     0.575,
-     "set",
-     {
-      "id": "tb",
-      "cell": [
-       3,
-       4
-      ],
-      "val": "ID"
      }
     ],
     [
      0.7,
      "set",
      {
-      "id": "tb",
+      "id": "st",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "WB"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the trick. The next instruction starts one cycle later, and the one after that, and so on.",
+   "cap": "A new instruction every cycle",
+   "gap": 0.35,
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "sl"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.095,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "EX"
+     }
+    ],
+    [
+     0.185,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       2,
+       5
+      ],
+      "val": "MEM"
+     }
+    ],
+    [
+     0.22999999999999998,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       2,
+       6
+      ],
+      "val": "WB"
+     }
+    ],
+    [
+     0.27499999999999997,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "IF"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "st",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "ID"
+     }
+    ],
+    [
+     0.365,
+     "set",
+     {
+      "id": "st",
       "cell": [
        3,
        5
@@ -560,10 +1180,10 @@
      }
     ],
     [
-     0.825,
+     0.41,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        3,
        6
@@ -572,29 +1192,22 @@
      }
     ],
     [
-     0.95,
+     0.45499999999999996,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        3,
        7
       ],
       "val": "WB"
      }
-    ]
-   ]
-  },
-  {
-   "say": "Four instructions take four plus five minus one: eight cycles.",
-   "cap": "*I + N − 1* = 4 + 5 − 1 = *8 cycles*",
-   "gap": 0.7,
-   "do": [
+    ],
     [
-     0.05,
+     0.49999999999999994,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        4,
        4
@@ -603,10 +1216,10 @@
      }
     ],
     [
-     0.1625,
+     0.545,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        4,
        5
@@ -615,10 +1228,10 @@
      }
     ],
     [
-     0.275,
+     0.5900000000000001,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        4,
        6
@@ -627,10 +1240,10 @@
      }
     ],
     [
-     0.3875,
+     0.635,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        4,
        7
@@ -639,10 +1252,10 @@
      }
     ],
     [
-     0.5,
+     0.68,
      "set",
      {
-      "id": "tb",
+      "id": "st",
       "cell": [
        4,
        8
@@ -651,220 +1264,1208 @@
      }
     ],
     [
-     0.55,
+     0.3,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four instructions finish in eight cycles. That's I plus N minus one: four plus five minus one.",
+   "cap": "I + N − 1 = 4 + 5 − 1 = *8 cycles*",
+   "gap": 1.0,
+   "do": [
+    [
+     0.3,
      "add",
      {
-      "id": "f",
+      "id": "cyc",
       "type": "text",
       "text": "4 + 5 − 1 = 8 cycles",
       "x": 960,
       "y": 890,
-      "align": "center",
       "size": 72,
+      "align": "center",
       "font": "display",
       "color": 3
-     }
-    ],
-    [
-     0.6,
-     "hl",
-     {
-      "id": "tb",
-      "row": 4
-     }
-    ]
-   ]
-  },
-  {
-   "say": "The clock fits the slowest stage plus register overhead. Here, two plus half a nanosecond: two point five.",
-   "cap": "Cycle = *slowest stage + overhead* = 2 + 0.5 = *2.5 ns*",
-   "head": {
-    "small": "Step 4",
-    "big": "Cycle time",
-    "color": 3
-   },
-   "do": [
-    [
-     0,
-     "rm",
-     {
-      "id": [
-       "tb",
-       "f"
-      ]
-     }
-    ],
-    [
-     0.05,
-     "add",
-     {
-      "id": "c1",
-      "type": "text",
-      "text": "cycle = longest stage + overhead",
-      "x": 960,
-      "y": 430,
-      "align": "center",
-      "size": 76,
-      "font": "ui"
-     }
-    ],
-    [
-     0.6,
-     "add",
-     {
-      "id": "c2",
-      "type": "text",
-      "text": "2 + 0.5 = 2.5 ns",
-      "x": 960,
-      "y": 640,
-      "align": "center",
-      "size": 150,
-      "font": "display",
-      "color": 3
-     }
-    ]
-   ]
-  },
-  {
-   "say": "For a hundred instructions, single cycle takes a hundred times eight: eight hundred nanoseconds. Pipelined, a hundred and four cycles at two point five: two sixty.",
-   "cap": "Single: 100 × 8 = *800 ns*. Pipelined: 104 × 2.5 = *260 ns*",
-   "head": {
-    "small": "Step 5",
-    "big": "100 instructions",
-    "color": 2
-   },
-   "do": [
-    [
-     0,
-     "rm",
-     {
-      "id": [
-       "c1",
-       "c2"
-      ]
-     }
-    ],
-    [
-     0.05,
-     "add",
-     {
-      "id": "p1",
-      "type": "text",
-      "text": "single-cycle   100 × 8 = 800 ns",
-      "x": 960,
-      "y": 450,
-      "align": "center",
-      "size": 76,
-      "font": "ui",
-      "color": 2
      }
     ],
     [
      0.5,
-     "add",
+     "hl",
      {
-      "id": "p2",
-      "type": "text",
-      "text": "pipelined   104 × 2.5 = 260 ns",
-      "x": 960,
-      "y": 650,
-      "align": "center",
-      "size": 76,
-      "font": "ui",
-      "color": 3
+      "id": "cyc",
+      "dur": 1.6
      }
     ],
     [
-     0.85,
-     "hl",
+     0.6,
+     "bot",
      {
-      "id": "p2",
-      "dur": 1.2
+      "mood": "nod",
+      "say": "8",
+      "dur": 2
      }
     ]
    ]
   },
   {
-   "say": "The trap: that's about three point oh eight times faster, not five, because stages are unequal.",
-   "cap": "Speed-up = 800 / 260 ≈ *3.08*, not 5",
+   "say": "Step three: the pipeline registers. At the end of each cycle, the values go into the register after that stage.",
+   "cap": "Step 3: *pipeline registers* between stages",
    "head": {
-    "small": "The trap",
-    "big": "Not 5x",
-    "color": 4
+    "small": "Step 3",
+    "big": "Pipeline registers",
+    "color": 2
    },
+   "gap": 0.35,
    "do": [
     [
      0,
      "rm",
      {
       "id": [
-       "p1",
-       "p2"
+       "st",
+       "cyc",
+       "sl"
       ]
      }
     ],
     [
-     0.05,
+     0.1,
      "add",
      {
-      "id": "sp",
+      "id": "s0",
+      "type": "box",
+      "x": 95,
+      "y": 410,
+      "w": 170,
+      "h": 190,
+      "value": "IF",
+      "color": 0
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "g0",
+      "type": "box",
+      "x": 275,
+      "y": 410,
+      "w": 210,
+      "h": 190,
+      "value": "IF/ID",
+      "color": 2
+     }
+    ],
+    [
+     0.24000000000000002,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 495,
+      "y": 410,
+      "w": 170,
+      "h": 190,
+      "value": "ID",
+      "color": 0
+     }
+    ],
+    [
+     0.31000000000000005,
+     "add",
+     {
+      "id": "g1",
+      "type": "box",
+      "x": 675,
+      "y": 410,
+      "w": 210,
+      "h": 190,
+      "value": "ID/EX",
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 895,
+      "y": 410,
+      "w": 170,
+      "h": 190,
+      "value": "EX",
+      "color": 0
+     }
+    ],
+    [
+     0.45000000000000007,
+     "add",
+     {
+      "id": "g2",
+      "type": "box",
+      "x": 1075,
+      "y": 410,
+      "w": 210,
+      "h": 190,
+      "value": "EX/MEM",
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1295,
+      "y": 410,
+      "w": 170,
+      "h": 190,
+      "value": "MEM",
+      "color": 0
+     }
+    ],
+    [
+     0.5900000000000001,
+     "add",
+     {
+      "id": "g3",
+      "type": "box",
+      "x": 1475,
+      "y": 410,
+      "w": 210,
+      "h": 190,
+      "value": "MEM/WB",
+      "color": 2
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "s4",
+      "type": "box",
+      "x": 1695,
+      "y": 410,
+      "w": 170,
+      "h": 190,
+      "value": "WB",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "I F slash I D holds the fetched instruction and P C plus four. Then I D slash E X holds the two register values.",
+   "cap": "*IF/ID*: instruction, PC+4.  *ID/EX*: register values",
+   "gap": 0.35,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "g0",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "g1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       300,
+       470
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the catch: W B must write the right register. If its number comes from I F slash I D, it's a newer instruction's.",
+   "cap": "WB from *IF/ID*: a newer instruction!",
+   "gap": 0.35,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "q1",
       "type": "text",
-      "text": "800 / 260 ≈ 3.08",
+      "text": "WB writes the wrong register!",
       "x": 960,
-      "y": 520,
+      "y": 760,
+      "size": 64,
       "align": "center",
-      "size": 140,
-      "font": "display",
+      "font": "ui",
       "color": 4
      }
     ],
     [
      0.5,
-     "card",
+     "hl",
      {
-      "type": "note",
-      "lines": [
-       "ideal speed-up = *5 stages*",
-       "unequal stages + overhead"
-      ],
-      "pill": "3.08, not 5",
-      "side": "right",
-      "y": 700,
-      "size": 44
+      "id": "g0",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3
      }
     ]
    ]
   },
   {
-   "say": "Pipelining doesn't speed up one instruction. It raises throughput: one finishes every cycle.",
-   "cap": "Not *latency*. Higher *throughput*.",
-   "head": {
-    "small": "Payoff",
-    "big": "Throughput",
-    "color": 3
-   },
-   "gap": 0.8,
+   "say": "The fix: carry the write-register number along. Through I D slash E X, E X slash MEM, and MEM slash W B.",
+   "cap": "Fix: carry the *write-register number* along",
+   "gap": 0.35,
    "do": [
     [
      0,
      "rm",
      {
-      "id": "sp"
+      "id": [
+       "q1"
+      ]
      }
     ],
     [
      0.05,
      "add",
      {
-      "id": "pay",
+      "id": "wr",
+      "type": "arrow",
+      "from": [
+       780,
+       610
+      ],
+      "to": [
+       1580,
+       610
+      ],
+      "via": [
+       [
+        780,
+        700
+       ],
+       [
+        1580,
+        700
+       ]
+      ],
+      "label": "write-register number"
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "id": "wr",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Control signals travel the same way, in three groups: E X, M, W B. Each is dropped once used.",
+   "cap": "*Control*: EX, M, WB groups, dropped when used",
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "wr"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c1",
       "type": "text",
-      "text": "one finishes every cycle",
+      "text": "ID/EX holds  EX + M + WB",
       "x": 960,
-      "y": 540,
+      "y": 690,
+      "size": 64,
       "align": "center",
-      "size": 110,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "EX/MEM holds  M + WB",
+      "x": 960,
+      "y": 780,
+      "size": 64,
+      "align": "center",
+      "font": "ui",
+      "color": 1
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "MEM/WB holds  WB",
+      "x": 960,
+      "y": 870,
+      "size": 64,
+      "align": "center",
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step four: the time, for a hundred instructions. Single-cycle: the cycle fits load word, the slowest. Eight nanoseconds.",
+   "cap": "Step 4: 100 instructions, lw = *8 ns*",
+   "head": {
+    "small": "Step 4",
+    "big": "Work out the time",
+    "color": 3
+   },
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "g0",
+       "g1",
+       "g2",
+       "g3",
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "wr",
+       "c1",
+       "c2",
+       "c3"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "tt",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "Single-cycle",
+        "Pipelined"
+       ],
+       [
+        "Cycle",
+        "",
+        ""
+       ],
+       [
+        "Cycles",
+        "",
+        ""
+       ],
+       [
+        "Time",
+        "",
+        ""
+       ]
+      ],
+      "x": 210,
+      "y": 400,
+      "colw": [
+       260,
+       520,
+       760
+      ],
+      "rowh": 100,
+      "size": 52
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "8 ns"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "tt",
+      "row": 1,
+      "col": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pipelined, the cycle only fits the slowest stage: two nanoseconds, plus half a nanosecond for the registers. Two point five.",
+   "cap": "2 + 0.5 = *2.5 ns*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.6,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "2 + 0.5 = 2.5 ns"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "tt",
+      "row": 1,
+      "col": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1300,
+       520
+      ],
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Single-cycle needs a hundred cycles. Pipelined needs a hundred plus five minus one: a hundred and four.",
+   "cap": "100 + 5 − 1 = *104 cycles*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "100"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "100 + 5 − 1 = 104"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "tt",
+      "row": 2,
+      "col": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Times: a hundred times eight is eight hundred nanoseconds. A hundred and four times two point five: two hundred sixty.",
+   "cap": "100 × 8 = *800 ns*,  104 × 2.5 = *260 ns*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "800 ns"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "tt",
+      "row": 3,
+      "col": 1
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "tt",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "260 ns"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "tt",
+      "row": 3,
+      "col": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow",
+      "dur": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Speedup is old time over new time: eight hundred over two sixty. About three point oh eight.",
+   "cap": "Speedup = 800 / 260 ≈ *3.08*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "sp",
+      "type": "text",
+      "text": "speedup = 800 / 260 ≈ 3.08",
+      "x": 960,
+      "y": 910,
+      "size": 80,
+      "align": "center",
       "font": "display",
       "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "sp",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not five: the stages are unequal, and registers cost time. Time is I plus N minus one, times longest stage plus overhead.",
+   "cap": "Time = (I + N − 1) × (*longest stage* + overhead)",
+   "gap": 1.0,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "sp",
+      "text": "(I + N − 1) × (stage + overhead)"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "sp",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your turn. A thousand instructions. Stages: two, one, two, two, one nanoseconds. Overhead: point two. Find both times and the speedup.",
+   "cap": "1000 instructions, overhead *0.2 ns*: both times, speedup",
+   "head": {
+    "small": "Your turn",
+    "big": "Try it yourself",
+    "color": 4
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "tt",
+       "sp"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "1000 instructions",
+      "x": 960,
+      "y": 450,
+      "size": 80,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "stages: 2, 1, 2, 2, 1 ns",
+      "x": 960,
+      "y": 580,
+      "size": 72,
+      "align": "center",
+      "font": "ui",
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "y3",
+      "type": "text",
+      "text": "register overhead: 0.2 ns",
+      "x": 960,
+      "y": 710,
+      "size": 72,
+      "align": "center",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "y4",
+      "type": "text",
+      "text": "find: both times and the speedup",
+      "x": 960,
+      "y": 840,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pause the video and try it.",
+   "cap": "Pause the video and *try it*",
+   "gap": 3.4,
+   "do": [
+    [
+     0.0,
+     "bot",
+     {
+      "mood": "think",
+      "dur": 4.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Single-cycle: the stages add up to eight nanoseconds. A thousand times eight: eight thousand nanoseconds.",
+   "cap": "1000 × 8 = *8000 ns*",
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "y1",
+       "y2",
+       "y3",
+       "y4"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "yt",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "work",
+        "result"
+       ],
+       [
+        "Single-cycle",
+        "",
+        ""
+       ],
+       [
+        "Pipe cycle",
+        "",
+        ""
+       ],
+       [
+        "Pipe time",
+        "",
+        ""
+       ],
+       [
+        "Speedup",
+        "",
+        ""
+       ]
+      ],
+      "x": 150,
+      "y": 400,
+      "colw": [
+       380,
+       640,
+       440
+      ],
+      "rowh": 100,
+      "size": 46
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "2+1+2+2+1 = 8 ns"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "8000 ns"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pipelined: the slowest stage is two, plus point two: two point two nanoseconds.",
+   "cap": "2 + 0.2 = *2.2 ns*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "2 + 0.2 = 2.2 ns"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "yt",
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Cycles: a thousand plus five minus one is a thousand and four. Times two point two: two thousand, two hundred eight point eight.",
+   "cap": "1004 × 2.2 = *2208.8 ns*",
+   "gap": 0.35,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "1000+5−1 = 1004"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "2208.8 ns"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "yt",
+      "row": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Speedup: eight thousand over two thousand two hundred eight point eight. About three point six two.",
+   "cap": "8000 / 2208.8 ≈ *3.62*",
+   "gap": 1.0,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       4,
+       1
+      ],
+      "val": "8000 / 2208.8"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "yt",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "≈ 3.62"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "yt",
+      "row": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: don't use the single-cycle eight nanoseconds as the pipeline's cycle time.",
+   "cap": "Don't use *8 ns* for the pipeline",
+   "head": {
+    "small": "The trap",
+    "big": "Wrong cycle time",
+    "color": 4
+   },
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "yt"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "Pipeline cycle",
+        ""
+       ],
+       [
+        "wrong",
+        "8 ns  (single-cycle)"
+       ],
+       [
+        "right",
+        "2 + 0.2 = 2.2 ns"
+       ],
+       [
+        "Cycles",
+        "4 × 5 = 20 ?"
+       ]
+      ],
+      "x": 260,
+      "y": 420,
+      "colw": [
+       480,
+       800
+      ],
+      "rowh": 110,
+      "size": 52
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "tr",
+      "row": 1
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The cycle is the longest stage plus overhead. And count I plus N minus one cycles, not I times N.",
+   "cap": "Longest *stage* + overhead; *I + N − 1* cycles",
+   "gap": 1.0,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "tr",
+      "row": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "tr",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "4 + 5 − 1 = 8"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "tr",
+      "row": 3
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So today. One: pipelining raises throughput. It doesn't make one instruction faster.",
+   "cap": "*Throughput* up, latency the same",
+   "head": {
+    "small": "Summary",
+    "big": "So today",
+    "color": 3
+   },
+   "gap": 0.35,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "tr"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "1  Throughput up, latency the same",
+      "x": 200,
+      "y": 500,
+      "size": 64,
+      "align": "left",
+      "font": "ui",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: pipeline registers carry data and control, including the write-register number.",
+   "cap": "*Registers* carry data and control",
+   "gap": 0.35,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "2  Registers carry data and control",
+      "x": 200,
+      "y": 660,
+      "size": 64,
+      "align": "left",
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: time is I plus N minus one, times longest stage plus overhead.",
+   "cap": "Time = (*I + N − 1*) × (stage + overhead)",
+   "gap": 1.2,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "m3",
+      "type": "text",
+      "text": "3  (I + N − 1) × (stage + overhead)",
+      "x": 200,
+      "y": 820,
+      "size": 64,
+      "align": "left",
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 3
      }
     ]
    ]

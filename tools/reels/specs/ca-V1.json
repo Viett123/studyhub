@@ -1,0 +1,2232 @@
+{
+ "id": "ca-V1",
+ "course": "ca",
+ "topic": "V1",
+ "kit": "wb",
+ "title": "ISA design: storage, addressing, formats, expanding opcode",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "end": {
+  "small": "Lesson 10",
+  "big": "ISA design",
+  "next": "Next: building the datapath"
+ },
+ "lines": [
+  {
+   "say": "Your phone and your laptop run different instruction sets. Who decides what an instruction looks like?",
+   "cap": "Phone: *ARM*. Laptop: *x86*. Who designs the *instruction set*?",
+   "head": {
+    "small": "Hook",
+    "big": "Who designs an instruction?",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "h1",
+      "type": "box",
+      "x": 330,
+      "y": 520,
+      "w": 520,
+      "h": 240,
+      "label": "Phone",
+      "value": "ARM",
+      "color": 0,
+      "size": 80
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "h2",
+      "type": "box",
+      "x": 1070,
+      "y": 520,
+      "w": 520,
+      "h": 240,
+      "label": "Laptop",
+      "value": "x86",
+      "color": 2,
+      "size": 80
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "?",
+      "x": 960,
+      "y": 700,
+      "align": "center",
+      "size": 150,
+      "font": "display",
+      "color": 1
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Today you're the designer. You decide where operands live, and how many bits each instruction gets.",
+   "cap": "You decide: *where operands live*, and the *bit budget*",
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "dz",
+      "type": "text",
+      "text": "You are the designer",
+      "x": 960,
+      "y": 900,
+      "align": "center",
+      "size": 80,
+      "font": "display",
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "h1"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "h2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last lesson finished the MIPS course: branch offsets and jump targets.",
+   "cap": "*Branch offsets* and *jump targets*",
+   "head": {
+    "small": "Last time",
+    "big": "Branches and jumps",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "h1",
+       "h2",
+       "dz"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "lt",
+      "type": "text",
+      "text": "beq / bne    and    j",
+      "x": 960,
+      "y": 600,
+      "align": "center",
+      "size": 110,
+      "font": "display",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A branch counts instructions from the next one: target minus P C plus four, divided by four.",
+   "cap": "*imm* = (target − (PC + 4)) / 4",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "lt"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "imm = (target − (PC + 4)) / 4",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 76,
+      "font": "display",
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "b1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A jump stores the target shifted right by two: twenty-six bits. The C P U rebuilds the rest.",
+   "cap": "*j field* = target >> 2 (26 bits)",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "j field = target >> 2   (26 bits)",
+      "x": 960,
+      "y": 720,
+      "align": "center",
+      "size": 76,
+      "font": "display",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "b2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Both count in words, because every instruction is four bytes.",
+   "cap": "Divide by *4*: count in *words*",
+   "gap": 1.0,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "divide by 4  =  shift right 2  =  words",
+      "x": 960,
+      "y": 880,
+      "align": "center",
+      "size": 60,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "/4",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Today we need four pieces. First, storage: where the operands live.",
+   "cap": "*Storage*: where the operands live",
+   "head": {
+    "small": "Today we need",
+    "big": "Four pieces",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "b1",
+       "b2",
+       "b3"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 110,
+      "y": 480,
+      "w": 400,
+      "h": 220,
+      "label": "where they live",
+      "value": "Storage",
+      "color": 0,
+      "size": 52
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       300,
+       590
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second, the opcode: the bits that say which operation to do.",
+   "cap": "*Opcode*: which operation",
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 540,
+      "y": 480,
+      "w": 400,
+      "h": 220,
+      "label": "which operation",
+      "value": "Opcode",
+      "color": 1,
+      "size": 52
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       740,
+       590
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third, the operand fields: the bits that name registers or addresses.",
+   "cap": "*Operand fields*: which registers or addresses",
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 970,
+      "y": 480,
+      "w": 400,
+      "h": 220,
+      "label": "which registers",
+      "value": "Operands",
+      "color": 2,
+      "size": 52
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1170,
+       590
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fourth, length. Is every instruction the same size, or does it vary?",
+   "cap": "*Length*: fixed or variable",
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "p4",
+      "type": "box",
+      "x": 1400,
+      "y": 480,
+      "w": 400,
+      "h": 220,
+      "label": "fixed or variable",
+      "value": "Length",
+      "color": 3,
+      "size": 52
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1600,
+       590
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fixed length is RISC, like MIPS. Variable length is CISC, like x86.",
+   "cap": "*RISC* = fixed, *CISC* = variable",
+   "gap": 1.1,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "rc",
+      "type": "text",
+      "text": "RISC = fixed        CISC = variable",
+      "x": 960,
+      "y": 860,
+      "align": "center",
+      "size": 70,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "p4",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the route. One: where operands live. Two: count the opcode bits. Three: expand the opcode.",
+   "cap": "1 *Storage*   2 *Count bits*   3 *Expand*",
+   "head": {
+    "small": "The route",
+    "big": "Three steps",
+    "color": 3
+   },
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "rc"
+      ]
+     }
+    ],
+    [
+     0.0,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 110,
+      "y": 310,
+      "w": 400,
+      "h": 90,
+      "label": "",
+      "value": "Storage",
+      "color": 0,
+      "size": 40
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 540,
+      "y": 310,
+      "w": 400,
+      "h": 90,
+      "label": "",
+      "value": "Opcode",
+      "color": 1,
+      "size": 40
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 970,
+      "y": 310,
+      "w": 400,
+      "h": 90,
+      "label": "",
+      "value": "Operands",
+      "color": 2,
+      "size": 40
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s4",
+      "type": "box",
+      "x": 1400,
+      "y": 310,
+      "w": 400,
+      "h": 90,
+      "label": "",
+      "value": "Length",
+      "color": 3,
+      "size": 40
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 110,
+      "y": 520,
+      "w": 500,
+      "h": 220,
+      "label": "step 1",
+      "value": "Storage",
+      "color": 0,
+      "size": 56
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 710,
+      "y": 520,
+      "w": 500,
+      "h": 220,
+      "label": "step 2",
+      "value": "Count bits",
+      "color": 1,
+      "size": 56
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r3",
+      "type": "box",
+      "x": 1310,
+      "y": 520,
+      "w": 500,
+      "h": 220,
+      "label": "step 3",
+      "value": "Expand",
+      "color": 2,
+      "size": 56
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one. Take C equals A plus B, and write it on four different machines.",
+   "cap": "*C = A + B* on four machines",
+   "head": {
+    "small": "Step 1",
+    "big": "Where operands live",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r1",
+       "r2",
+       "r3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "C = A + B",
+      "x": 110,
+      "y": 470,
+      "align": "left",
+      "size": 64,
+      "font": "display",
+      "color": 0
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "tb",
+      "type": "table",
+      "rows": [
+       [
+        "Stack",
+        "Accumulator",
+        "Load–store",
+        "Memory–memory"
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 100,
+      "y": 500,
+      "colw": [
+       390,
+       390,
+       390,
+       390
+      ],
+      "rowh": 76,
+      "size": 38
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A stack machine pushes A, pushes B, adds, then pops the result into C.",
+   "cap": "*Stack*: Push, Push, Add, Pop",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "Push A"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       0
+      ],
+      "val": "Push B"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       0
+      ],
+      "val": "Add"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       0
+      ],
+      "val": "Pop C"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An accumulator machine keeps one running value. Load A, add B, store C. Just three.",
+   "cap": "*Accumulator*: Load, Add, Store",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "Load A"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "Add B"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "Store C"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "3",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Load store machines, like MIPS, load both into registers, add register to register, then store.",
+   "cap": "*Load–store*: Load, Load, Add, Store",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "Load R1, A"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "Load R2, B"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "Add R3, R1, R2"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "Store R3, C"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "4",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Memory to memory does it in one instruction: Add C, A, B.",
+   "cap": "*Memory–memory*: one instruction",
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "Add C, A, B"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "wow",
+      "say": "1",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So storage architecture just means where the operands live. The counts are four, three, four, and one.",
+   "cap": "*Storage architecture* = where *operands* live",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       0,
+       0
+      ],
+      "val": "Stack: 4"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "Accumulator: 3"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "Load–store: 4"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "Memory–memory: 1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your phone's A R M works the MIPS way. Your laptop's x86 is register to memory instead.",
+   "cap": "*ARM*: load–store.  *x86*: register–memory",
+   "gap": 1.1,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "tb",
+      "row": 3,
+      "col": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "tb",
+      "row": 4,
+      "col": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "tb",
+      "row": 1,
+      "col": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: count the bits. Instructions here are sixteen bits long.",
+   "cap": "*16-bit* instructions",
+   "head": {
+    "small": "Step 2",
+    "big": "Count the opcode bits",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "f",
+       "tb"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n16",
+      "type": "text",
+      "text": "16-bit instructions",
+      "x": 960,
+      "y": 640,
+      "align": "center",
+      "size": 96,
+      "font": "display",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type A has two operands, five bits each.",
+   "cap": "*Type-A*: two operands, *5 bits* each",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "n16"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a_op",
+      "type": "box",
+      "x": 130,
+      "y": 500,
+      "w": 530,
+      "h": 120,
+      "label": "Type-A opcode",
+      "value": "?",
+      "color": 1,
+      "size": 52
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a_o1",
+      "type": "box",
+      "x": 680,
+      "y": 500,
+      "w": 440,
+      "h": 120,
+      "label": "operand 1",
+      "value": "5 bits",
+      "color": 2,
+      "size": 52
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a_o2",
+      "type": "box",
+      "x": 1140,
+      "y": 500,
+      "w": 440,
+      "h": 120,
+      "label": "operand 2",
+      "value": "5 bits",
+      "color": 2,
+      "size": 52
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       560
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That leaves sixteen minus five minus five: six bits for the opcode.",
+   "cap": "16 − 5 − 5 = *6 bits* of opcode",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "fm",
+      "type": "text",
+      "text": "16 − 5 − 5 = 6 bits",
+      "x": 900,
+      "y": 910,
+      "align": "center",
+      "size": 66,
+      "font": "display",
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "a_op",
+      "value": "6 bits"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "a_op"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Six bits give two to the six: sixty-four opcodes. That's a fixed opcode.",
+   "cap": "2^6 = *64* opcodes",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "fm",
+      "text": "2^6 = 64 opcodes"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "fm"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "64",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type B has just one operand. Sixteen minus five leaves eleven bits.",
+   "cap": "*Type-B*: 16 − 5 = 11 bits",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b_op",
+      "type": "box",
+      "x": 130,
+      "y": 700,
+      "w": 530,
+      "h": 120,
+      "label": "Type-B opcode",
+      "value": "6 bits",
+      "color": 1,
+      "size": 52
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "b_sp",
+      "type": "box",
+      "x": 680,
+      "y": 700,
+      "w": 440,
+      "h": 120,
+      "label": "spare",
+      "value": "5 bits",
+      "color": 4,
+      "size": 52
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b_o",
+      "type": "box",
+      "x": 1140,
+      "y": 700,
+      "w": 440,
+      "h": 120,
+      "label": "operand",
+      "value": "5 bits",
+      "color": 2,
+      "size": 52
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "fm",
+      "text": "16 − 5 = 11 bits"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But a fixed six-bit opcode wastes five of them.",
+   "cap": "Fixed 6-bit opcode *wastes 5 bits*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "b_sp",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "b_sp",
+      "value": "wasted"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "!",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trick. Don't use all sixty-four Type A opcodes. Keep some unused, as prefixes.",
+   "cap": "Keep some Type-A opcodes unused: *prefixes*",
+   "head": {
+    "small": "Step 3",
+    "big": "Expand the opcode",
+    "color": 2
+   },
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "a_op",
+      "value": "k of 64"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "a_op"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "fm",
+      "text": "Type-A uses only k of 64"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       400,
+       560
+      ],
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each prefix, plus the five spare bits, makes a new Type B opcode.",
+   "cap": "prefix + 5 spare bits = *Type-B opcode*",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "b_op",
+      "value": "prefix"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "b_sp",
+      "value": "+ 5 bits"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "b_op"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "b_sp"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "fm",
+      "text": "prefix + 5 bits = Type-B opcode"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Five bits give two to the five: thirty-two Type B opcodes for every prefix.",
+   "cap": "2^5 = *32* Type-B codes per prefix",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "fm",
+      "text": "2^5 = 32 codes per prefix"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "fm"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "32",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now real numbers. Say Type A uses sixty opcodes.",
+   "cap": "Type-A uses *60* of 64",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a_op",
+       "a_o1",
+       "a_o2",
+       "b_op",
+       "b_sp",
+       "b_o",
+       "fm"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ex",
+      "type": "table",
+      "rows": [
+       [
+        "Step",
+        "Result"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "x": 260,
+      "y": 480,
+      "colw": [
+       1000,
+       400
+      ],
+      "rowh": 84,
+      "size": 44
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "Type-A opcodes used"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "60"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sixty-four minus sixty leaves four prefixes.",
+   "cap": "64 − 60 = *4 prefixes*",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       2,
+       0
+      ],
+      "val": "Prefixes left: 64 − 60"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "4"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "ex",
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each prefix gives thirty-two codes.",
+   "cap": "Each prefix: *32* codes",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       3,
+       0
+      ],
+      "val": "Codes per prefix: 2^5"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "32"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "ex",
+      "row": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four prefixes times thirty-two: a hundred and twenty-eight Type B instructions.",
+   "cap": "4 × 32 = *128* Type-B",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       4,
+       0
+      ],
+      "val": "Type-B: 4 × 32"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "ex",
+      "cell": [
+       4,
+       1
+      ],
+      "val": "128"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "ex",
+      "row": 4
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "wow",
+      "say": "128",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's an expanding opcode: unused opcodes, extended with spare bits.",
+   "cap": "*Expanding opcode*: unused codes + spare bits",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       700,
+       350
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The count is sixty-four minus k, times thirty-two, where k is how many Type A you use.",
+   "cap": "Type-B = *(64 − k) × 32*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "ex"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "fk",
+      "type": "text",
+      "text": "Type-B = (64 − k) × 32",
+      "x": 960,
+      "y": 570,
+      "align": "center",
+      "size": 92,
+      "font": "display",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "fk2",
+      "type": "text",
+      "text": "k = Type-A opcodes used",
+      "x": 960,
+      "y": 720,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "fk"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With just one Type A, the total is one plus sixty-three times thirty-two: two thousand and seventeen.",
+   "cap": "k = 1: 1 + 63 × 32 = *2017* total",
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "fk2",
+      "text": "k = 1 :   1 + 63 × 32"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "fk3",
+      "type": "text",
+      "text": "= 2017 instructions",
+      "x": 960,
+      "y": 860,
+      "align": "center",
+      "size": 100,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "fk3"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow",
+      "say": "2017",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Compare that with only sixty-four from a fixed opcode.",
+   "cap": "Fixed: *64*.  Expanding: up to *2017*",
+   "gap": 1.2,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "fk4",
+      "type": "text",
+      "text": "fixed opcode: 64",
+      "x": 960,
+      "y": 945,
+      "align": "center",
+      "size": 50,
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your turn. Twelve-bit instructions, with four-bit register fields.",
+   "cap": "*12-bit* instructions, *4-bit* register fields",
+   "head": {
+    "small": "Your turn",
+    "big": "Try this one",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "fk",
+       "fk2",
+       "fk3",
+       "fk4"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "12-bit instructions",
+      "x": 960,
+      "y": 500,
+      "align": "center",
+      "size": 76,
+      "font": "display",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "4-bit register fields",
+      "x": 960,
+      "y": 620,
+      "align": "center",
+      "size": 76,
+      "font": "display",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type A has two registers, B has one, C has none. Fifteen A, fifteen B. How many Type C?",
+   "cap": "A: 2 regs, B: 1, C: 0. 15 A, 15 B. *Type-C = ?*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "y3",
+      "type": "text",
+      "text": "A: 2 regs    B: 1 reg    C: none",
+      "x": 960,
+      "y": 740,
+      "align": "center",
+      "size": 60,
+      "font": "ui",
+      "color": 1
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "y4",
+      "type": "text",
+      "text": "15 Type-A, 15 Type-B: how many Type-C?",
+      "x": 860,
+      "y": 860,
+      "align": "center",
+      "size": 54,
+      "font": "ui",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pause the video and try it.",
+   "cap": "*Pause* and try it",
+   "gap": 3.5,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "y4",
+      "dur": 3
+     }
+    ],
+    [
+     0.0,
+     "bot",
+     {
+      "mood": "think",
+      "look": [
+       960,
+       700
+      ],
+      "dur": 4.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type A uses eight bits for registers, so four are left: sixteen opcodes. Fifteen used, one prefix left.",
+   "cap": "12 − 4 − 4 = 4 bits: 16 codes, 15 used, *1 left*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "y1",
+       "y2",
+       "y3",
+       "y4"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "sol",
+      "type": "table",
+      "rows": [
+       [
+        "Level",
+        "Codes"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "x": 150,
+      "y": 470,
+      "colw": [
+       740,
+       780
+      ],
+      "rowh": 92,
+      "size": 44
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "Type-A: 4-bit opcode"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "16 codes, 15 used, 1 left"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That prefix plus four more bits gives sixteen Type B codes. Fifteen used, one left again.",
+   "cap": "Type-B: 1 × 16 = 16, 15 used, *1 left*",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       2,
+       0
+      ],
+      "val": "Type-B: 1 prefix × 16"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "16 codes, 15 used, 1 left"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "sol",
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The last prefix plus four bits gives sixteen Type C instructions.",
+   "cap": "Type-C: 1 × 16 = *16*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       3,
+       0
+      ],
+      "val": "Type-C: 1 prefix × 16"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "sol",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "16 codes"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "sol",
+      "row": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ans",
+      "type": "text",
+      "text": "Answer: 16 Type-C",
+      "x": 800,
+      "y": 925,
+      "align": "center",
+      "size": 80,
+      "font": "display",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: forgetting to reserve the escape codes for the next group.",
+   "cap": "Reserve the *escape codes* (prefixes) first",
+   "head": {
+    "small": "The trap",
+    "big": "Escape codes",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "sol",
+       "ans"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "Type-A uses 60",
+        "Type-B count"
+       ],
+       [
+        "wrong",
+        "64 × 32 = 2048"
+       ],
+       [
+        "right",
+        "(64 − 60) × 32 = 128"
+       ]
+      ],
+      "x": 150,
+      "y": 480,
+      "colw": [
+       600,
+       900
+      ],
+      "rowh": 130,
+      "size": 56
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "!",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If you count all sixty-four codes as prefixes, you get two thousand and forty-eight. But sixty of them are real Type A instructions.",
+   "cap": "Wrong: *64 × 32* = 2048",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "tr",
+      "row": 1,
+      "dur": 3.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only the four unused ones can be prefixes. So it's four times thirty-two: a hundred and twenty-eight.",
+   "cap": "Right: *(64 − 60) × 32* = 128",
+   "gap": 1.1,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "tr",
+      "row": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So today. One: operands live in a stack, an accumulator, registers, or memory. MIPS is load store.",
+   "cap": "1  *Storage*: stack, accumulator, load–store",
+   "head": {
+    "small": "Summary",
+    "big": "So today",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": "tr"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "sm1",
+      "type": "text",
+      "text": "1  Storage: stack, accumulator, load–store",
+      "x": 960,
+      "y": 540,
+      "align": "center",
+      "size": 64,
+      "font": "ui",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: R I S C means fixed length. C I S C means variable length.",
+   "cap": "2  *RISC* fixed, *CISC* variable",
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "sm2",
+      "type": "text",
+      "text": "2  RISC = fixed length, CISC = variable",
+      "x": 960,
+      "y": 700,
+      "align": "center",
+      "size": 64,
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: with an expanding opcode, count the unused prefixes, then multiply by thirty-two.",
+   "cap": "3  *Expanding opcode*: (64 − k) × 32",
+   "gap": 1.2,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "sm3",
+      "type": "text",
+      "text": "3  Expanding opcode: (64 − k) × 32",
+      "x": 960,
+      "y": 860,
+      "align": "center",
+      "size": 64,
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 3.5
+     }
+    ]
+   ]
+  }
+ ]
+}

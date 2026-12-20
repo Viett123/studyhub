@@ -1,0 +1,3216 @@
+{
+ "id": "ca-V3",
+ "course": "ca",
+ "topic": "V3",
+ "kit": "wb",
+ "title": "The datapath table A to K",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "end": {
+  "small": "Lesson 12",
+  "big": "The datapath table",
+  "next": "Next: the control unit"
+ },
+ "lines": [
+  {
+   "say": "Eleven wires inside the CPU. For one instruction, what number is on each one?",
+   "cap": "*11 wires*, one instruction: what's on each?",
+   "head": {
+    "small": "Hook",
+    "big": "Eleven wires",
+    "color": 0
+   },
+   "gap": 0.6,
+   "do": [
+    [
+     0.0,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "11 wires, 11 numbers",
+      "x": 960,
+      "y": 420,
+      "size": 84,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "hbA",
+      "type": "box",
+      "x": 150,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "A",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "hbB",
+      "type": "box",
+      "x": 300,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "B",
+      "size": 64,
+      "color": 1
+     }
+    ],
+    [
+     0.24000000000000002,
+     "add",
+     {
+      "id": "hbC",
+      "type": "box",
+      "x": 450,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "C",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.31000000000000005,
+     "add",
+     {
+      "id": "hbD",
+      "type": "box",
+      "x": 600,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "D",
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "hbE",
+      "type": "box",
+      "x": 750,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "E",
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.45000000000000007,
+     "add",
+     {
+      "id": "hbF",
+      "type": "box",
+      "x": 900,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "F",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "hbG",
+      "type": "box",
+      "x": 1050,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "G",
+      "size": 64,
+      "color": 1
+     }
+    ],
+    [
+     0.5900000000000001,
+     "add",
+     {
+      "id": "hbH",
+      "type": "box",
+      "x": 1200,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "H",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "hbI",
+      "type": "box",
+      "x": 1350,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "I",
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.7300000000000001,
+     "add",
+     {
+      "id": "hbJ",
+      "type": "box",
+      "x": 1500,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "J",
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "hbK",
+      "type": "box",
+      "x": 1650,
+      "y": 520,
+      "w": 120,
+      "h": 120,
+      "value": "K",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the datapath table, A to K. It's a classic exam question.",
+   "cap": "The datapath table: *A to K*",
+   "gap": 0.6,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "one instruction = one row",
+      "x": 960,
+      "y": 800,
+      "size": 56,
+      "align": "center",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "hbA",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.26,
+     "hl",
+     {
+      "id": "hbB",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "hbC",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "hbD",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.44,
+     "hl",
+     {
+      "id": "hbE",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "hbF",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "hbG",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "hbH",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.6799999999999999,
+     "hl",
+     {
+      "id": "hbI",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "hbJ",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "hbK",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "A-K"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Today you'll fill in one whole row, step by step.",
+   "cap": "Fill *one row*, step by step",
+   "gap": 1.0,
+   "do": [
+    [
+     0.5,
+     "hl",
+     {
+      "id": "h2",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last lesson we built the datapath, stage by stage.",
+   "cap": "Last lesson: *building the datapath*",
+   "head": {
+    "small": "Last time",
+    "big": "Building the datapath",
+    "color": 1
+   },
+   "gap": 0.3,
+   "do": [
+    [
+     0.0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "lt",
+      "type": "text",
+      "text": "five stages, four switches",
+      "x": 960,
+      "y": 380,
+      "size": 64,
+      "align": "center",
+      "font": "display",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every instruction goes through five stages: fetch, decode, A L U, memory, write.",
+   "cap": "*Fetch, decode, ALU, memory, write*",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "st0",
+      "type": "box",
+      "x": 120,
+      "y": 460,
+      "w": 290,
+      "h": 120,
+      "value": "Fetch",
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "sa0",
+      "type": "arrow",
+      "from": [
+       414,
+       520
+      ],
+      "to": [
+       446,
+       520
+      ],
+      "dur": 0.3
+     }
+    ],
+    [
+     0.22000000000000003,
+     "add",
+     {
+      "id": "st1",
+      "type": "box",
+      "x": 450,
+      "y": 460,
+      "w": 290,
+      "h": 120,
+      "value": "Decode",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.29000000000000004,
+     "add",
+     {
+      "id": "sa1",
+      "type": "arrow",
+      "from": [
+       744,
+       520
+      ],
+      "to": [
+       776,
+       520
+      ],
+      "dur": 0.3
+     }
+    ],
+    [
+     0.39,
+     "add",
+     {
+      "id": "st2",
+      "type": "box",
+      "x": 780,
+      "y": 460,
+      "w": 290,
+      "h": 120,
+      "value": "ALU",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "sa2",
+      "type": "arrow",
+      "from": [
+       1074,
+       520
+      ],
+      "to": [
+       1106,
+       520
+      ],
+      "dur": 0.3
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "st3",
+      "type": "box",
+      "x": 1110,
+      "y": 460,
+      "w": 290,
+      "h": 120,
+      "value": "Memory",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "sa3",
+      "type": "arrow",
+      "from": [
+       1404,
+       520
+      ],
+      "to": [
+       1436,
+       520
+      ],
+      "dur": 0.3
+     }
+    ],
+    [
+     0.7300000000000001,
+     "add",
+     {
+      "id": "st4",
+      "type": "box",
+      "x": 1440,
+      "y": 460,
+      "w": 290,
+      "h": 120,
+      "value": "Write",
+      "size": 46,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Different instruction types share one datapath through four multiplexers.",
+   "cap": "Four *multiplexers* share the datapath",
+   "gap": 0.3,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "mx0",
+      "type": "box",
+      "x": 120,
+      "y": 680,
+      "w": 330,
+      "h": 100,
+      "value": "RegDst",
+      "size": 40,
+      "color": 4
+     }
+    ],
+    [
+     0.32999999999999996,
+     "add",
+     {
+      "id": "mx1",
+      "type": "box",
+      "x": 510,
+      "y": 680,
+      "w": 330,
+      "h": 100,
+      "value": "ALUSrc",
+      "size": 40,
+      "color": 4
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "mx2",
+      "type": "box",
+      "x": 900,
+      "y": 680,
+      "w": 330,
+      "h": 100,
+      "value": "MemToReg",
+      "size": 40,
+      "color": 4
+     }
+    ],
+    [
+     0.6900000000000001,
+     "add",
+     {
+      "id": "mx3",
+      "type": "box",
+      "x": 1290,
+      "y": 680,
+      "w": 330,
+      "h": 100,
+      "value": "PCSrc",
+      "size": 40,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       500,
+       730
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each one picks between two inputs. Today we watch those choices.",
+   "cap": "Each mux *picks one of two inputs*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "mx0",
+      "dur": 0.9
+     }
+    ],
+    [
+     0.30000000000000004,
+     "hl",
+     {
+      "id": "mx1",
+      "dur": 0.9
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "mx2",
+      "dur": 0.9
+     }
+    ],
+    [
+     0.7000000000000001,
+     "hl",
+     {
+      "id": "mx3",
+      "dur": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the datapath, drawn simple. The P C holds the address of the current instruction.",
+   "cap": "The *PC* holds the address of the current instruction",
+   "head": {
+    "small": "Today we need",
+    "big": "The parts",
+    "color": 2
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "PC: address of the current instruction",
+      "x": 860,
+      "y": 850,
+      "size": 56,
+      "align": "center",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "pc",
+      "type": "box",
+      "x": 100,
+      "y": 480,
+      "w": 110,
+      "h": 90,
+      "value": "PC",
+      "size": 40,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "p4",
+      "type": "box",
+      "x": 280,
+      "y": 300,
+      "w": 110,
+      "h": 70,
+      "value": "+4",
+      "size": 38,
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       155,
+       525
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The instruction memory hands us that instruction.",
+   "cap": "*Instruction memory* gives us the instruction",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "Instruction memory: hands us the instruction"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "im",
+      "type": "box",
+      "x": 280,
+      "y": 450,
+      "w": 190,
+      "h": 230,
+      "value": "Inst mem",
+      "size": 32,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "im",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       375,
+       565
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The register file reads two registers and writes one.",
+   "cap": "*Register file*: 2 reads, 1 write",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "Register file: 2 reads, 1 write"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "rf",
+      "type": "box",
+      "x": 680,
+      "y": 440,
+      "w": 200,
+      "h": 250,
+      "value": "Registers",
+      "size": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "rf",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       780,
+       565
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sign extend stretches sixteen bits to thirty-two, copying bit fifteen upward.",
+   "cap": "*Sign extend*: copy bit 15 into the upper 16 bits",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "Sign extend: 16 bits to 32 bits"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "se",
+      "type": "box",
+      "x": 700,
+      "y": 300,
+      "w": 160,
+      "h": 70,
+      "value": "Sign ext",
+      "size": 32,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "se",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       780,
+       335
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Shift left two means times four. The branch adder adds that to P C plus four.",
+   "cap": "*Shift left 2* = ×4; the branch adder adds it to PC + 4",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "Shift left 2: ×4   ·   branch adder: + PC+4"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "sh",
+      "type": "box",
+      "x": 990,
+      "y": 300,
+      "w": 130,
+      "h": 70,
+      "value": "<< 2",
+      "size": 36,
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "ad",
+      "type": "box",
+      "x": 1250,
+      "y": 300,
+      "w": 130,
+      "h": 70,
+      "value": "Add",
+      "size": 36,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "sh",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The A L U does the arithmetic. The data memory is for load and store.",
+   "cap": "*ALU* = arithmetic, *data memory* = load and store",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "ALU: arithmetic   ·   data memory: load, store"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "alu",
+      "type": "box",
+      "x": 1150,
+      "y": 470,
+      "w": 140,
+      "h": 190,
+      "value": "ALU",
+      "size": 40,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "alu",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "dm",
+      "type": "box",
+      "x": 1390,
+      "y": 470,
+      "w": 150,
+      "h": 190,
+      "value": "Data mem",
+      "size": 30,
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "dm",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And four multiplexers: little switches that choose one of two wires.",
+   "cap": "Four *muxes* choose one of two wires",
+   "gap": 1.0,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "pl",
+      "text": "Muxes: each chooses one of two wires"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "rdm",
+      "type": "box",
+      "x": 540,
+      "y": 580,
+      "w": 56,
+      "h": 100,
+      "value": "M",
+      "size": 30,
+      "color": 4,
+      "label": "RegDst"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "asm",
+      "type": "box",
+      "x": 1000,
+      "y": 560,
+      "w": 56,
+      "h": 100,
+      "value": "M",
+      "size": 30,
+      "color": 4,
+      "label": "ALUSrc"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "mtm",
+      "type": "box",
+      "x": 1590,
+      "y": 540,
+      "w": 56,
+      "h": 100,
+      "value": "M",
+      "size": 30,
+      "color": 4,
+      "label": "MemToReg"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "pcs",
+      "type": "box",
+      "x": 1540,
+      "y": 300,
+      "w": 56,
+      "h": 110,
+      "value": "M",
+      "size": 30,
+      "color": 4,
+      "label": "PCSrc"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "M"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To fill the table, we follow one instruction along the wires.",
+   "cap": "Follow *one instruction* along the wires",
+   "head": {
+    "small": "The route",
+    "big": "Four steps",
+    "color": 3
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "pl"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "w_pcim",
+      "type": "arrow",
+      "from": [
+       210,
+       525
+      ],
+      "to": [
+       280,
+       525
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.095,
+     "add",
+     {
+      "id": "w_pcp4",
+      "type": "arrow",
+      "from": [
+       245,
+       525
+      ],
+      "to": [
+       280,
+       335
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        245,
+        335
+       ]
+      ]
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "w_p4",
+      "type": "arrow",
+      "from": [
+       390,
+       335
+      ],
+      "to": [
+       1540,
+       325
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        420,
+        335
+       ],
+       [
+        420,
+        285
+       ],
+       [
+        1530,
+        285
+       ],
+       [
+        1530,
+        325
+       ]
+      ]
+     }
+    ],
+    [
+     0.185,
+     "add",
+     {
+      "id": "w_A",
+      "type": "arrow",
+      "from": [
+       470,
+       465
+      ],
+      "to": [
+       700,
+       335
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        520,
+        465
+       ],
+       [
+        520,
+        335
+       ]
+      ]
+     }
+    ],
+    [
+     0.22999999999999998,
+     "add",
+     {
+      "id": "w_F",
+      "type": "arrow",
+      "from": [
+       470,
+       500
+      ],
+      "to": [
+       680,
+       500
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.27499999999999997,
+     "add",
+     {
+      "id": "w_rt2",
+      "type": "arrow",
+      "from": [
+       470,
+       545
+      ],
+      "to": [
+       680,
+       545
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "w_rt",
+      "type": "arrow",
+      "from": [
+       470,
+       605
+      ],
+      "to": [
+       540,
+       605
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.365,
+     "add",
+     {
+      "id": "w_rd",
+      "type": "arrow",
+      "from": [
+       470,
+       655
+      ],
+      "to": [
+       540,
+       655
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.41,
+     "add",
+     {
+      "id": "w_B",
+      "type": "arrow",
+      "from": [
+       596,
+       630
+      ],
+      "to": [
+       680,
+       630
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.45499999999999996,
+     "add",
+     {
+      "id": "w_G",
+      "type": "arrow",
+      "from": [
+       880,
+       500
+      ],
+      "to": [
+       1150,
+       500
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.49999999999999994,
+     "add",
+     {
+      "id": "w_rd2",
+      "type": "arrow",
+      "from": [
+       880,
+       585
+      ],
+      "to": [
+       1000,
+       585
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.545,
+     "add",
+     {
+      "id": "w_C1",
+      "type": "arrow",
+      "from": [
+       860,
+       335
+      ],
+      "to": [
+       990,
+       335
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.5900000000000001,
+     "add",
+     {
+      "id": "w_C2",
+      "type": "arrow",
+      "from": [
+       925,
+       335
+      ],
+      "to": [
+       1000,
+       635
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        925,
+        635
+       ]
+      ]
+     }
+    ],
+    [
+     0.635,
+     "add",
+     {
+      "id": "w_D",
+      "type": "arrow",
+      "from": [
+       1120,
+       335
+      ],
+      "to": [
+       1250,
+       335
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "w_E",
+      "type": "arrow",
+      "from": [
+       1380,
+       335
+      ],
+      "to": [
+       1540,
+       380
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        1470,
+        335
+       ],
+       [
+        1470,
+        380
+       ]
+      ]
+     }
+    ],
+    [
+     0.725,
+     "add",
+     {
+      "id": "w_H",
+      "type": "arrow",
+      "from": [
+       1056,
+       610
+      ],
+      "to": [
+       1150,
+       610
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.77,
+     "add",
+     {
+      "id": "w_I",
+      "type": "arrow",
+      "from": [
+       1290,
+       565
+      ],
+      "to": [
+       1390,
+       565
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.8150000000000001,
+     "add",
+     {
+      "id": "w_byp",
+      "type": "arrow",
+      "from": [
+       1340,
+       565
+      ],
+      "to": [
+       1590,
+       565
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        1340,
+        705
+       ],
+       [
+        1570,
+        705
+       ],
+       [
+        1570,
+        565
+       ]
+      ]
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "w_mem",
+      "type": "arrow",
+      "from": [
+       1540,
+       615
+      ],
+      "to": [
+       1590,
+       615
+      ],
+      "dur": 0.4
+     }
+    ],
+    [
+     0.905,
+     "add",
+     {
+      "id": "w_J",
+      "type": "arrow",
+      "from": [
+       1646,
+       590
+      ],
+      "to": [
+       680,
+       670
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        1675,
+        590
+       ],
+       [
+        1675,
+        745
+       ],
+       [
+        650,
+        745
+       ],
+       [
+        650,
+        670
+       ]
+      ]
+     }
+    ],
+    [
+     0.95,
+     "add",
+     {
+      "id": "w_K",
+      "type": "arrow",
+      "from": [
+       1596,
+       355
+      ],
+      "to": [
+       155,
+       480
+      ],
+      "dur": 0.4,
+      "via": [
+       [
+        1635,
+        355
+       ],
+       [
+        1635,
+        425
+       ],
+       [
+        155,
+        425
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four steps: encode it, the immediate path, read the registers, then A L U, write and next P C.",
+   "cap": "*Encode*, immediate path, registers, ALU to next PC",
+   "gap": 1.0,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "rt0",
+      "type": "box",
+      "x": 100,
+      "y": 810,
+      "w": 360,
+      "h": 100,
+      "value": "1  Encode",
+      "size": 44,
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "rt1",
+      "type": "box",
+      "x": 490,
+      "y": 810,
+      "w": 360,
+      "h": 100,
+      "value": "2  A C D E",
+      "size": 44,
+      "color": 1
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "rt2",
+      "type": "box",
+      "x": 880,
+      "y": 810,
+      "w": 360,
+      "h": 100,
+      "value": "3  F G B",
+      "size": 44,
+      "color": 2
+     }
+    ],
+    [
+     0.7200000000000001,
+     "add",
+     {
+      "id": "rt3",
+      "type": "box",
+      "x": 1270,
+      "y": 810,
+      "w": 360,
+      "h": 100,
+      "value": "4  H I J K",
+      "size": 44,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "1-4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our example is add, register ten, register eight, register eight.",
+   "cap": "*add $10, $8, $8*",
+   "head": {
+    "small": "Step 1",
+    "big": "Encode first",
+    "color": 0
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "rt0"
+     }
+    ],
+    [
+     0.0,
+     "rm",
+     {
+      "id": "rt1"
+     }
+    ],
+    [
+     0.0,
+     "rm",
+     {
+      "id": "rt2"
+     }
+    ],
+    [
+     0.0,
+     "rm",
+     {
+      "id": "rt3"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ins",
+      "type": "text",
+      "text": "add $10, $8, $8",
+      "x": 100,
+      "y": 810,
+      "size": 48,
+      "align": "left",
+      "font": "display"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It sits at P C two thousand four, and register eight already holds seven.",
+   "cap": "*PC = 2004*, and $8 holds *7*",
+   "gap": 0.5,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "ins",
+      "text": "add $10, $8, $8     PC = 2004     $8 = 7"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       155,
+       525
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, encode it. Add is R format, so there are six fields.",
+   "cap": "Encode first: *R format*, six fields",
+   "gap": 0.5,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "enc",
+      "type": "table",
+      "rows": [
+       [
+        "op",
+        "rs",
+        "rt",
+        "rd",
+        "shamt",
+        "funct"
+       ],
+       [
+        "000000",
+        "01000",
+        "01000",
+        "01010",
+        "00000",
+        "100000"
+       ]
+      ],
+      "x": 100,
+      "y": 850,
+      "colw": [
+       190,
+       170,
+       170,
+       170,
+       190,
+       230
+      ],
+      "rowh": 60,
+      "size": 34
+     }
+    ]
+   ]
+  },
+  {
+   "say": "R S and R T are both register eight. R D is register ten.",
+   "cap": "rs = 8, rt = 8, *rd = 10*",
+   "gap": 0.5,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 3,
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A is the last sixteen bits of the word. For add, that's R D, the shift amount and the function field.",
+   "cap": "*A* = Inst[15:0] = rd · shamt · funct",
+   "gap": 0.8,
+   "do": [
+    [
+     0.35,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 4,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "enc",
+      "row": 1,
+      "col": 5,
+      "dur": 2.0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "mA",
+      "type": "box",
+      "x": 494,
+      "y": 359,
+      "w": 52,
+      "h": 52,
+      "value": "A",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "mA",
+      "dur": 2.0
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "w_A",
+      "dur": 1.0
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       520,
+       385
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Those sixteen bits are zero one zero one, zero zero zero zero, zero zero one zero, zero zero zero zero.",
+   "cap": "A = *0101 0000 0010 0000*",
+   "head": {
+    "small": "Step 2",
+    "big": "The immediate path",
+    "color": 1
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "ins",
+      "text": "Inst[15:0] = 0101 0000 0010 0000"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In hex that's five, zero, two, zero. So A is hex five zero two zero: twenty thousand, five hundred twelve.",
+   "cap": "*A* = 0x5020 = 20512",
+   "gap": 0.6,
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": "enc"
+     }
+    ],
+    [
+     0.0,
+     "set",
+     {
+      "id": "ins",
+      "text": "add $10, $8, $8     PC = 2004     $8 = 7"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "tb",
+      "type": "table",
+      "rows": [
+       [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+       ],
+       [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "x": 100,
+      "y": 840,
+      "colw": [
+       136,
+       136,
+       136,
+       136,
+       136,
+       136,
+       136,
+       136,
+       136,
+       136,
+       136
+      ],
+      "rowh": 62,
+      "size": 34
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "0x5020"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "mA",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, sign extend. Bit fifteen is zero, so we copy zeros. C is still twenty thousand, five hundred twelve.",
+   "cap": "*C* = SignExt(A) = 20512",
+   "gap": 0.6,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "mC",
+      "type": "box",
+      "x": 899,
+      "y": 309,
+      "w": 52,
+      "h": 52,
+      "value": "C",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mC",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "w_C1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "20512"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "se",
+      "dur": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "D is C shifted left two. Times four: eighty-two thousand, forty-eight.",
+   "cap": "*D* = C << 2 = 20512 × 4 = 82048",
+   "gap": 0.5,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "mD",
+      "type": "box",
+      "x": 1159,
+      "y": 309,
+      "w": 52,
+      "h": 52,
+      "value": "D",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mD",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "w_D",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "82048"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "x4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "E is P C plus four, plus D. Two thousand eight plus eighty-two thousand forty-eight is eighty-four thousand, fifty-six.",
+   "cap": "*E* = (PC + 4) + D = 2008 + 82048 = 84056",
+   "gap": 0.5,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "mE",
+      "type": "box",
+      "x": 1399,
+      "y": 309,
+      "w": 52,
+      "h": 52,
+      "value": "E",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "mE",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.05,
+     "pulse",
+     {
+      "id": "w_p4",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "id": "w_E",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "84056"
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Add never uses E, but the hardware computes it anyway. Write it down.",
+   "cap": "E is computed for *every instruction*",
+   "gap": 1.0,
+   "do": [
+    [
+     0.5,
+     "hl",
+     {
+      "id": "mE",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "tb",
+      "row": 1,
+      "col": 4
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "wow",
+      "look": [
+       1425,
+       335
+      ],
+      "say": "?!",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the register file. F is the R S number: register eight.",
+   "cap": "*F* = Inst[25:21] = 8",
+   "head": {
+    "small": "Step 3",
+    "big": "Read the registers",
+    "color": 2
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "mF",
+      "type": "box",
+      "x": 549,
+      "y": 474,
+      "w": 52,
+      "h": 52,
+      "value": "F",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "mF",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "id": "w_F",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "8"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "rf",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       575,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "G is what's inside register eight. That's seven.",
+   "cap": "*G* = Read data 1 = $8 = 7",
+   "gap": 0.5,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "mG",
+      "type": "box",
+      "x": 974,
+      "y": 474,
+      "w": 52,
+      "h": 52,
+      "value": "G",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "mG",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "id": "w_G",
+      "dur": 0.9
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       6
+      ],
+      "val": "7"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "B is the write register number. Add writes R D, so R D wins: ten.",
+   "cap": "*B* = RegDst = 1 picks rd = 10",
+   "gap": 0.5,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "mB",
+      "type": "box",
+      "x": 612,
+      "y": 604,
+      "w": 52,
+      "h": 52,
+      "value": "B",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mB",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "rdm",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "id": "w_B",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "10"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "rd"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now H, the second A L U input. A L U source is zero for add, so it's register eight again: seven.",
+   "cap": "*H* = ALUSrc 0 → value of rt = 7",
+   "head": {
+    "small": "Step 4",
+    "big": "ALU, write, next PC",
+    "color": 3
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "mH",
+      "type": "box",
+      "x": 1077,
+      "y": 584,
+      "w": 52,
+      "h": 52,
+      "value": "H",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "mH",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "asm",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "id": "w_H",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       7
+      ],
+      "val": "7"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "I is the A L U result. Seven plus seven is fourteen.",
+   "cap": "*I* = G + H = 7 + 7 = 14",
+   "gap": 0.5,
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "mI",
+      "type": "box",
+      "x": 1314,
+      "y": 539,
+      "w": 52,
+      "h": 52,
+      "value": "I",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "mI",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "alu",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "w_I",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       8
+      ],
+      "val": "14"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write",
+      "look": [
+       1340,
+       565
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "J is the write data. Mem to reg is zero, so it takes the A L U result: fourteen goes into register ten.",
+   "cap": "*J* = MemToReg 0 → ALU result = 14",
+   "gap": 0.5,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "mJ",
+      "type": "box",
+      "x": 1649,
+      "y": 624,
+      "w": 52,
+      "h": 52,
+      "value": "J",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mJ",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "mtm",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "w_byp",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "w_J",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       9
+      ],
+      "val": "14"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last, K is the next P C. Add isn't a branch, so P C source picks P C plus four: two thousand eight.",
+   "cap": "*K* = next PC = PC + 4 = 2008",
+   "gap": 0.7,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "mK",
+      "type": "box",
+      "x": 1609,
+      "y": 364,
+      "w": 52,
+      "h": 52,
+      "value": "K",
+      "size": 30,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mK",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "pcs",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "w_K",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       10
+      ],
+      "val": "2008"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "K"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the whole row: eleven values, found left to right along the wires.",
+   "cap": "The *full row*: A to K",
+   "gap": 1.1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "tb",
+      "row": 1,
+      "dur": 2.0
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "wow",
+      "say": "!",
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your turn. Line three of the lecturer's sheet: addi, register nine, register nine, minus one, at P C one thousand eight.",
+   "cap": "*addi $9, $9, −1*  at PC = 1008, $9 = 0",
+   "head": {
+    "small": "Your turn",
+    "big": "Same method, new line",
+    "color": 4
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "cd",
+      "type": "code",
+      "lines": [
+       "addi $9, $9, −1   # PC = 1008, $9 = 0"
+      ],
+      "x": 140,
+      "y": 380,
+      "size": 56
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "tb",
+      "type": "table",
+      "rows": [
+       [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+       ],
+       [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "x": 100,
+      "y": 500,
+      "colw": [
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150,
+       150
+      ],
+      "rowh": 110,
+      "size": 40
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pause the video and fill in A to K.",
+   "cap": "Pause and *fill A to K*",
+   "gap": 3.6,
+   "do": [
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think",
+      "dur": 4.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the answer. The immediate is minus one, so A is all ones: hex F F F F.",
+   "cap": "*A* = 0xFFFF",
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "add",
+     {
+      "id": "wk",
+      "type": "text",
+      "text": "A = last 16 bits = 1111 1111 1111 1111",
+      "x": 960,
+      "y": 850,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "0xFFFF"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sign extend copies a one upward, so C is minus one. D is minus four.",
+   "cap": "*C* = −1, *D* = −1 × 4 = −4",
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "wk",
+      "text": "C = −1     D = −1 × 4 = −4"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "−1"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "−4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "E is P C plus four, minus four: one thousand twelve minus four is one thousand eight.",
+   "cap": "*E* = 1012 − 4 = 1008",
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "wk",
+      "text": "E = 1008 + 4 − 4 = 1008"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "1008"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "F is nine, G is zero, and B is nine, because addi writes R T.",
+   "cap": "F = 9, G = 0, *B = 9* (rt)",
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "wk",
+      "text": "F = 9     G = $9 = 0     B = rt = 9"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "9"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       6
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "9"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "rt"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "H is the immediate, minus one. So I is zero plus minus one: minus one.",
+   "cap": "H = −1, *I* = 0 + (−1) = −1",
+   "gap": 0.4,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "wk",
+      "text": "H = −1 (ALUSrc = 1)     I = 0 + (−1) = −1"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       7
+      ],
+      "val": "−1"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       8
+      ],
+      "val": "−1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "J is minus one, written into register nine. K is P C plus four: one thousand twelve.",
+   "cap": "J = −1, *K* = 1012",
+   "gap": 0.8,
+   "do": [
+    [
+     0.0,
+     "set",
+     {
+      "id": "wk",
+      "text": "J = −1 into $9     K = 1008 + 4 = 1012"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       9
+      ],
+      "val": "−1"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "tb",
+      "cell": [
+       1,
+       10
+      ],
+      "val": "1012"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trap. Thinking A is empty for add, because add has no immediate.",
+   "cap": "Trap: A is *not* empty for add",
+   "head": {
+    "small": "The trap",
+    "big": "A for R format",
+    "color": 4
+   },
+   "gap": 0.5,
+   "do": [
+    [
+     0.0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "add $10, $8, $8",
+        "A"
+       ],
+       [
+        "wrong",
+        "0  (or X)"
+       ],
+       [
+        "right",
+        "0x5020"
+       ]
+      ],
+      "x": 360,
+      "y": 420,
+      "colw": [
+       600,
+       600
+      ],
+      "rowh": 130,
+      "size": 64
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "tr",
+      "row": 1
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "!",
+      "dur": 2.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A always has a value: the last sixteen bits. It's just not used.",
+   "cap": "A = *last 16 bits*, even if unused",
+   "gap": 1.0,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "tr",
+      "row": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So today. One: encode the instruction first, because A, B and F come from it.",
+   "cap": "1. *Encode first*",
+   "head": {
+    "small": "Summary",
+    "big": "So today",
+    "color": 3
+   },
+   "gap": 0.6,
+   "do": [
+    [
+     0.0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "1  Encode first: A, B, F come from it",
+      "x": 160,
+      "y": 480,
+      "size": 60,
+      "align": "left",
+      "font": "ui",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: go left to right. A, C, D, E, then F, G, B, then H, I, J, K.",
+   "cap": "2. *Left to right*",
+   "gap": 0.6,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "2  Follow the order: A C D E · F G B · H I J K",
+      "x": 160,
+      "y": 620,
+      "size": 60,
+      "align": "left",
+      "font": "ui",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: every probe has a value, even the unused ones. X only when nothing is written.",
+   "cap": "3. *Every probe has a value*",
+   "gap": 0.6,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "3  X only when nothing is written",
+      "x": 160,
+      "y": 760,
+      "size": 60,
+      "align": "left",
+      "font": "ui",
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -1,74 +1,2674 @@
-{"id":"ca-V4","course":"ca","topic":"V4","kit":"board","title":"The control unit and ALU control",
- "voice":"am_michael","speed":1.1,
- "end":{"small":"Lesson 13","big":"Control unit and ALU control","next":"Next: performance and CPI"},
- "layout":{"size":[38,16],
-  "bands":[{"name":"1  Fetch","x0":-18.5,"x1":-9.5,"color":0},{"name":"2  Decode","x0":-9.5,"x1":-1.5,"color":1},{"name":"3  Execute","x0":-1.5,"x1":7,"color":2},{"name":"4  Memory","x0":7,"x1":12,"color":3},{"name":"5  Write back","x0":12,"x1":16,"color":4}],
-  "units":{
-   "pc":[-15,0,1.6,1.2,0.55,"PC",0],
-   "im":[-12,0,2.6,2.4,0.7,"Instruction\nmemory",0],
-   "rf":[-4,0,2.8,3,0.75,"Registers",1],
-   "alu":[3.5,0,2.4,2.2,0.7,"ALU",2,"alu"],
-   "z":[5.3,-1.4,0.4,0.4,0.4,"",2,"lamp"],
-   "dm":[10,0,2.6,2.6,0.7,"Data\nmemory",3],
-   "ctl":[-8,-5.2,2.8,2,0.8,"Control",4],
-   "actl":[3.5,-3.6,2.4,1.4,0.7,"ALU\ncontrol",4]},
-  "muxes":{"m_rd":[-7.4,1.6,"RegDst","rt","rd",0],"m_as":[0,0.6,"ALUSrc","reg","imm",0],"m_mt":[13,0,"MemtoReg","ALU","mem",0],"m_pc":[-16.5,0,"PCSrc","PC+4","target",0]},
-  "wires":{
-   "pcim":[[-14.2,0],[-13.3,0]],
-   "imrf":[[-10.7,0],[-5.4,0]],
-   "rt":[[-10.7,0.8],[-9.3,0.8],[-9.3,1.3],[-7.75,1.3]],
-   "rd":[[-10.7,1.1],[-10,1.1],[-10,1.9],[-7.75,1.9]],
-   "wr":[[-7.05,1.6],[-5.4,1.6]],
-   "r1":[[-2.6,-0.6],[2.3,-0.6]],
-   "r2":[[-2.6,0.3],[-0.35,0.3]],
-   "imm":[[-3,1.5],[-3,2.6],[-0.6,2.6],[-0.6,0.9],[-0.35,0.9]],
-   "am":[[0.35,0.6],[2.3,0.6]],
-   "o":[[4.7,0],[8.7,0]],
-   "byp":[[6.5,0],[6.5,-2.4],[12,-2.4],[12,-0.3],[12.65,-0.3]],
-   "rdm":[[11.3,0.3],[12.65,0.3]],
-   "wb":[[13.35,0],[14.5,0],[14.5,4.4],[-4.6,4.4],[-4.6,1.5]],
-   "pc4":[[-15,-0.6],[-15,-1.8],[-17.3,-1.8],[-17.3,-0.3],[-16.85,-0.3]],
-   "zero":[[5.3,-1.6],[5.3,-7.2],[-16.5,-7.2],[-16.5,-0.6]],
-   "c_br":[[-8,-6.2],[-8,-7.2]],
-   "c_rd":[[-7.4,-4.2],[-7.4,1.2]],
-   "c_as":[[-6.6,-5.0],[0,-5.0],[0,0.2]],
-   "c_mt":[[-6.6,-6.0],[13,-6.0],[13,-0.5]],
-   "c_op":[[-6.6,-4.6],[3.5,-4.6],[3.5,-4.3]],
-   "ac":[[3.5,-2.9],[3.5,-1.1]]}},
- "lines":[
-  {"say":"Your datapath can add, load, store and branch. Who decides which?",
-   "cap":"Who decides what the *datapath* does?",
-   "do":[[0,"cam",{"at":[0,0],"d":31,"top":true,"dur":0.01}],[0.1,"comet",{"from":-17,"to":14,"z":0,"dur":3.0}],[0.7,"cam",{"at":[0,-1],"d":30,"top":false,"pitch":55,"dur":2.0}]]},
-  {"say":"The control unit. It reads the opcode, and sets the switches.",
-   "cap":"The *control unit* reads the *opcode*.","head":{"small":"Step 1","big":"Control unit","color":4},
-   "do":[[0,"cam",{"at":[-6,-2],"d":18,"dur":1.2}],[0.1,"band",{"i":1}],[0.2,"rise",{"id":"ctl"}],[0.6,"draw",{"id":["c_rd","c_as","c_mt","c_op","c_br"],"dur":0.8}]]},
-  {"say":"It sends eight signals: three mux switches, three enables, Branch, and the two bit A L U op.",
-   "cap":"*8 signals*: RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, *ALUop*",
-   "do":[[0,"cam",{"at":[2,-2],"d":28,"dur":1.4}],[0.15,"pulse",{"route":["c_rd"]}],[0.35,"pulse",{"route":["c_as"]}],[0.55,"pulse",{"route":["c_mt"]}],[0.8,"pulse",{"route":["c_op"]}],[0.9,"pulse",{"route":["c_br"]}]]},
-  {"say":"R format first, like add. RegDst one, ALUSrc zero, MemtoReg zero, and RegWrite one.",
-   "cap":"*R-format*: RegDst 1, ALUSrc 0, MemtoReg 0, RegWrite 1","head":{"small":"Case 1","big":"R-format","color":0},"gap":0.4,
-   "do":[[0,"cam",{"at":[-1,0],"d":22,"dur":1.2}],[0,"draw",{"id":["pcim","imrf","rt","rd","wr","r1","r2","am","imm"],"dur":0.5}],[0.25,"sel",{"id":"m_rd","v":1}],[0.45,"sel",{"id":"m_as","v":0}],[0.65,"sel",{"id":"m_mt","v":0}],[0.85,"glow",{"id":"rf","dur":1.2}],
-          [0.2,"card",{"type":"note","lines":["RegDst *1*  ALUSrc *0*","MemtoReg *0*  RegWrite *1*"],"pill":"ALUop = 10","side":"right","y":300}]]},
-  {"say":"Load word flips ALUSrc to one, and MemtoReg to one, and reads memory.",
-   "cap":"*lw*: ALUSrc 1, MemtoReg 1, MemRead 1, RegDst 0","head":{"small":"Case 2","big":"lw","color":1},
-   "do":[[0,"cam",{"at":[3,0],"d":24,"dur":1.2}],[0,"draw",{"id":["o","byp","rdm","wb"],"dur":0.5}],[0.15,"sel",{"id":"m_as","v":1}],[0.35,"sel",{"id":"m_rd","v":0}],[0.5,"sel",{"id":"m_mt","v":1}],[0.65,"glow",{"id":"dm","dur":1.2}],[0.7,"pulse",{"route":["r1","o","rdm"]}],
-          [0.2,"card",{"type":"note","lines":["MemRead *1*  MemWrite *0*","RegWrite *1*"],"pill":"ALUop = 00","side":"right","y":300}]]},
-  {"say":"Store word writes memory, so RegWrite is zero, and RegDst and MemtoReg don't matter.",
-   "cap":"*sw*: MemWrite 1, RegWrite 0, RegDst X, MemtoReg X","head":{"small":"Case 3","big":"sw","color":2},
-   "do":[[0,"cam",{"at":[4,0],"d":22,"dur":1.0}],[0.15,"sel",{"id":"m_as","v":1}],[0.4,"dim",{"id":"rf","dur":1.5}],[0.5,"glow",{"id":"dm","dur":1.2}],
-          [0.2,"card",{"type":"note","lines":["MemRead *0*  MemWrite *1*","ALUSrc *1*  Branch *0*"],"pill":"RegDst, MemtoReg = X","side":"right","y":300}]]},
-  {"say":"Then beq: Branch one, A L U op zero one, so the A L U subtracts. If isZero, P C Src flips.",
-   "cap":"*beq*: Branch 1, ALUop 01 (subtract), ALUSrc 0. PCSrc = Branch AND *isZero*","head":{"small":"Case 4","big":"beq","color":3},
-   "do":[[0,"cam",{"at":[-2,-1],"d":26,"dur":1.2}],[0.1,"sel",{"id":"m_as","v":0}],[0.3,"pulse",{"route":["c_br"]}],[0.5,"on",{"id":"z"}],[0.55,"draw",{"id":["zero","pc4"],"dur":0.6}],[0.7,"pulse",{"route":["zero"]}],[0.8,"sel",{"id":"m_pc","v":1}],
-          [0.2,"card",{"type":"note","lines":["Branch *1*  RegWrite *0*","MemRead *0*  MemWrite *0*"],"pill":"ALUop = 01","side":"right","y":300}]]},
-  {"say":"A L U op ten means look at funct. The A L U control makes a four bit code, like zero zero one zero for add.",
-   "cap":"ALUop *10* + funct to *ALUcontrol* (add = *0010*)","head":{"small":"Step 2","big":"ALU control","color":4},"gap":0.4,
-   "do":[[0,"cam",{"at":[3,-1.5],"d":14,"dur":1.2}],[0,"band",{"i":2}],[0.1,"rise",{"id":"actl"}],[0.3,"draw",{"id":"ac","dur":0.5}],[0.45,"pulse",{"route":["c_op","ac"]}],[0.8,"glow",{"id":"alu","dur":1.2}],
-          [0.4,"card",{"type":"note","lines":["00 add  01 subtract","10 look at *funct*"],"pill":"add = 0010","side":"right","y":300}]]},
-  {"say":"Watch out: sw never sets MemRead, and beq needs ALU op zero one, not zero zero.",
-   "cap":"Trap: *sw* never sets MemRead. *beq* needs ALUop *01*.","head":{"small":"Careful","big":"Common slips","color":2},
-   "do":[[0,"cam",{"at":[0,-2],"d":24,"dur":1.2}],[0.1,"cam",{"at":[6,0],"d":16,"dur":1.2}],[0.3,"dim",{"id":"dm","dur":1.5}],[0.55,"cam",{"at":[-1,-2],"d":18,"dur":1.0}],[0.65,"sel",{"id":"m_pc","v":0}],[0.7,"glow",{"id":"ctl","dur":1.5}]]},
-  {"say":"So control is just a table. Opcode in, signals out.",
-   "cap":"*Opcode in, signals out.*","head":{},"gap":0.8,
-   "do":[[0,"cam",{"at":[0,0],"d":34,"top":true,"dur":1.6}],[0.2,"band",{"i":"all"}],[0.4,"pulse",{"route":["pcim","imrf","r1","o","rdm","wb"],"dur":1.2}]]}
- ]}
+{
+ "id": "ca-V4",
+ "course": "ca",
+ "topic": "V4",
+ "kit": "board",
+ "title": "The control unit and ALU control",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "end": {
+  "small": "Lesson 13",
+  "big": "The control unit",
+  "next": "Next: performance, CPI and Amdahl's law"
+ },
+ "layout": {
+  "size": [
+   38,
+   16
+  ],
+  "bands": [
+   {
+    "name": "1  Fetch",
+    "x0": -18.5,
+    "x1": -9.5,
+    "color": 0
+   },
+   {
+    "name": "2  Decode",
+    "x0": -9.5,
+    "x1": -1.5,
+    "color": 1
+   },
+   {
+    "name": "3  Execute",
+    "x0": -1.5,
+    "x1": 7,
+    "color": 2
+   },
+   {
+    "name": "4  Memory",
+    "x0": 7,
+    "x1": 12,
+    "color": 3
+   },
+   {
+    "name": "5  Write back",
+    "x0": 12,
+    "x1": 16,
+    "color": 4
+   }
+  ],
+  "units": {
+   "pc": [
+    -15,
+    0,
+    1.6,
+    1.2,
+    0.55,
+    "PC",
+    0
+   ],
+   "im": [
+    -12,
+    0,
+    2.6,
+    2.4,
+    0.7,
+    "Instruction\nmemory",
+    0
+   ],
+   "rf": [
+    -4,
+    0,
+    2.8,
+    3,
+    0.75,
+    "Registers",
+    1
+   ],
+   "alu": [
+    3.5,
+    0,
+    2.4,
+    2.2,
+    0.7,
+    "ALU",
+    2,
+    "alu"
+   ],
+   "z": [
+    5.3,
+    -1.4,
+    0.4,
+    0.4,
+    0.4,
+    "",
+    2,
+    "lamp"
+   ],
+   "dm": [
+    10,
+    0,
+    2.6,
+    2.6,
+    0.7,
+    "Data\nmemory",
+    3
+   ],
+   "ctl": [
+    -8,
+    -5.2,
+    2.8,
+    2,
+    0.8,
+    "Control",
+    4
+   ],
+   "actl": [
+    3.5,
+    -3.6,
+    2.4,
+    1.4,
+    0.7,
+    "ALU\ncontrol",
+    4
+   ]
+  },
+  "muxes": {
+   "m_rd": [
+    -7.4,
+    1.6,
+    "RegDst",
+    "rt",
+    "rd",
+    0
+   ],
+   "m_as": [
+    0,
+    0.6,
+    "ALUSrc",
+    "reg",
+    "imm",
+    0
+   ],
+   "m_mt": [
+    13,
+    0,
+    "MemtoReg",
+    "ALU",
+    "mem",
+    0
+   ],
+   "m_pc": [
+    -16.5,
+    0,
+    "PCSrc",
+    "PC+4",
+    "target",
+    0
+   ]
+  },
+  "wires": {
+   "pcim": [
+    [
+     -14.2,
+     0
+    ],
+    [
+     -13.3,
+     0
+    ]
+   ],
+   "imrf": [
+    [
+     -10.7,
+     0
+    ],
+    [
+     -5.4,
+     0
+    ]
+   ],
+   "rt": [
+    [
+     -10.7,
+     0.8
+    ],
+    [
+     -9.3,
+     0.8
+    ],
+    [
+     -9.3,
+     1.3
+    ],
+    [
+     -7.75,
+     1.3
+    ]
+   ],
+   "rd": [
+    [
+     -10.7,
+     1.1
+    ],
+    [
+     -10,
+     1.1
+    ],
+    [
+     -10,
+     1.9
+    ],
+    [
+     -7.75,
+     1.9
+    ]
+   ],
+   "wr": [
+    [
+     -7.05,
+     1.6
+    ],
+    [
+     -5.4,
+     1.6
+    ]
+   ],
+   "r1": [
+    [
+     -2.6,
+     -0.6
+    ],
+    [
+     2.3,
+     -0.6
+    ]
+   ],
+   "r2": [
+    [
+     -2.6,
+     0.3
+    ],
+    [
+     -0.35,
+     0.3
+    ]
+   ],
+   "imm": [
+    [
+     -3,
+     1.5
+    ],
+    [
+     -3,
+     2.6
+    ],
+    [
+     -0.6,
+     2.6
+    ],
+    [
+     -0.6,
+     0.9
+    ],
+    [
+     -0.35,
+     0.9
+    ]
+   ],
+   "am": [
+    [
+     0.35,
+     0.6
+    ],
+    [
+     2.3,
+     0.6
+    ]
+   ],
+   "o": [
+    [
+     4.7,
+     0
+    ],
+    [
+     8.7,
+     0
+    ]
+   ],
+   "byp": [
+    [
+     6.5,
+     0
+    ],
+    [
+     6.5,
+     -2.4
+    ],
+    [
+     12,
+     -2.4
+    ],
+    [
+     12,
+     -0.3
+    ],
+    [
+     12.65,
+     -0.3
+    ]
+   ],
+   "rdm": [
+    [
+     11.3,
+     0.3
+    ],
+    [
+     12.65,
+     0.3
+    ]
+   ],
+   "wb": [
+    [
+     13.35,
+     0
+    ],
+    [
+     14.5,
+     0
+    ],
+    [
+     14.5,
+     4.4
+    ],
+    [
+     -4.6,
+     4.4
+    ],
+    [
+     -4.6,
+     1.5
+    ]
+   ],
+   "pc4": [
+    [
+     -15,
+     -0.6
+    ],
+    [
+     -15,
+     -1.8
+    ],
+    [
+     -17.3,
+     -1.8
+    ],
+    [
+     -17.3,
+     -0.3
+    ],
+    [
+     -16.85,
+     -0.3
+    ]
+   ],
+   "zero": [
+    [
+     5.3,
+     -1.6
+    ],
+    [
+     5.3,
+     -7.2
+    ],
+    [
+     -16.5,
+     -7.2
+    ],
+    [
+     -16.5,
+     -0.6
+    ]
+   ],
+   "c_br": [
+    [
+     -8,
+     -6.2
+    ],
+    [
+     -8,
+     -7.2
+    ]
+   ],
+   "c_rd": [
+    [
+     -7.4,
+     -4.2
+    ],
+    [
+     -7.4,
+     1.2
+    ]
+   ],
+   "c_as": [
+    [
+     -6.6,
+     -5.0
+    ],
+    [
+     0,
+     -5.0
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "c_mt": [
+    [
+     -6.6,
+     -6.0
+    ],
+    [
+     13,
+     -6.0
+    ],
+    [
+     13,
+     -0.5
+    ]
+   ],
+   "c_op": [
+    [
+     -6.6,
+     -4.6
+    ],
+    [
+     3.5,
+     -4.6
+    ],
+    [
+     3.5,
+     -4.3
+    ]
+   ],
+   "ac": [
+    [
+     3.5,
+     -2.9
+    ],
+    [
+     3.5,
+     -1.1
+    ]
+   ]
+  }
+ },
+ "lines": [
+  {
+   "say": "Here's a datapath that can add, load, store and branch. But who tells it which one to do?",
+   "cap": "Who decides what the *datapath* does?",
+   "head": {},
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       0
+      ],
+      "d": 31,
+      "top": true,
+      "dur": 0.01
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "dur": 2.5,
+      "mood": "wave"
+     }
+    ],
+    [
+     0.05,
+     "comet",
+     {
+      "from": -17,
+      "to": 14,
+      "z": 0,
+      "dur": 3.2
+     }
+    ],
+    [
+     0.7,
+     "cam",
+     {
+      "at": [
+       0,
+       -1
+      ],
+      "d": 30,
+      "top": false,
+      "pitch": 55,
+      "dur": 2.0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The control unit. Today you'll fill in its table, and build the code for the A L U.",
+   "cap": "The *control unit*, and the *ALU control*",
+   "gap": 1.0,
+   "do": [
+    [
+     0.1,
+     "rise",
+     {
+      "id": "ctl"
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "look": [
+       -8,
+       -5.2
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ],
+    [
+     0.7,
+     "rise",
+     {
+      "id": "actl"
+     }
+    ],
+    [
+     0.75,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last lesson, we filled the datapath table, with probe points A to K, for each instruction.",
+   "cap": "Probes *A* to *K*, line by line",
+   "head": {
+    "small": "Last time",
+    "big": "The datapath table A to K",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -2,
+       -1
+      ],
+      "d": 24,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "draw",
+     {
+      "id": [
+       "pcim",
+       "imrf",
+       "rt",
+       "rd",
+       "wr",
+       "r1",
+       "r2",
+       "am",
+       "imm",
+       "o",
+       "byp",
+       "rdm",
+       "wb"
+      ],
+      "dur": 0.9
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "pcim",
+       "imrf",
+       "r1",
+       "o",
+       "rdm",
+       "wb"
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "Probes *A* to *K*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The recipe: encode the instruction first. Then go left to right. A, C, D, E for the immediate, then F and G for the registers.",
+   "cap": "*Encode first*, then A C D E, then F G",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -6,
+       0
+      ],
+      "d": 18,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "im",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "imm"
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "pulse",
+     {
+      "route": [
+       "r1"
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "say": "A-K",
+      "dur": 2,
+      "mood": "nod"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "*Encode* first",
+       "A C D E, then F G"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then B is the RegDst switch, H is ALUSrc, J is MemtoReg, and K is PCSrc.",
+   "cap": "B *RegDst*, H *ALUSrc*, J *MemtoReg*, K *PCSrc*",
+   "gap": 0.4,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       2,
+       0
+      ],
+      "d": 24,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "sel",
+     {
+      "id": "m_rd",
+      "v": 1
+     }
+    ],
+    [
+     0.45,
+     "sel",
+     {
+      "id": "m_as",
+      "v": 1
+     }
+    ],
+    [
+     0.65,
+     "sel",
+     {
+      "id": "m_mt",
+      "v": 1
+     }
+    ],
+    [
+     0.85,
+     "sel",
+     {
+      "id": "m_pc",
+      "v": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Those are switches. Today we find out who flips them.",
+   "cap": "Who flips the *switches*?",
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "sel",
+     {
+      "id": "m_rd",
+      "v": 0
+     }
+    ],
+    [
+     0.1,
+     "sel",
+     {
+      "id": "m_as",
+      "v": 0
+     }
+    ],
+    [
+     0.2,
+     "sel",
+     {
+      "id": "m_mt",
+      "v": 0
+     }
+    ],
+    [
+     0.3,
+     "sel",
+     {
+      "id": "m_pc",
+      "v": 0
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "dur": 2,
+      "mood": "think"
+     }
+    ],
+    [
+     0.5,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First part: the control unit. It reads the opcode, the top six bits of the instruction, and sets every switch.",
+   "cap": "*Control unit*: reads the *opcode* (Inst[31:26])",
+   "head": {
+    "small": "Today we need",
+    "big": "Four parts",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -6,
+       -2
+      ],
+      "d": 18,
+      "dur": 1.2
+     }
+    ],
+    [
+     0,
+     "band",
+     {
+      "i": 1
+     }
+    ],
+    [
+     0.1,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "draw",
+     {
+      "id": [
+       "c_rd",
+       "c_as",
+       "c_mt",
+       "c_br"
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "look": [
+       -8,
+       -5.2
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ],
+    [
+     0.7,
+     "pulse",
+     {
+      "route": [
+       "c_rd"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "pulse",
+     {
+      "route": [
+       "c_as"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second part: ALUop. A two bit code the control unit sends. It says: add, subtract, or look at funct.",
+   "cap": "*ALUop*: 00 add, 01 subtract, 10 look at funct",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -1,
+       -3
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "draw",
+     {
+      "id": "c_op",
+      "dur": 0.7
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "route": [
+       "c_op"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "00 add  01 subtract",
+       "10 look at *funct*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "ALUop, 2 bits"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "look": [
+       3.5,
+       -4.6
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third part: the A L U control. A small unit that turns ALU op and funct into a four bit code for the A L U.",
+   "cap": "*ALU control*: ALUop + funct to 4-bit *ALUcontrol*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       3.5,
+       -2
+      ],
+      "d": 14,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "draw",
+     {
+      "id": "ac",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.8,
+     "glow",
+     {
+      "id": "alu",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "look": [
+       3.5,
+       -3.6
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fourth part: the isZero lamp. It lights when the A L U result is zero. Branch and isZero together decide PC Src.",
+   "cap": "*isZero* lamp. *PCSrc = Branch AND isZero*",
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       2,
+       -3
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.15,
+     "on",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.2,
+     "draw",
+     {
+      "id": [
+       "zero",
+       "pc4"
+      ],
+      "dur": 0.6
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "zero"
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "say": "0?",
+      "dur": 2,
+      "mood": "nod"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "Branch AND *isZero*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "PCSrc"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the route. One: set the switches for add. Two: change them for lw. Three: build the A L U code.",
+   "cap": "1 *add*   2 *lw*   3 *ALUcontrol*",
+   "head": {
+    "small": "The route",
+    "big": "Three steps",
+    "color": 2
+   },
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "pitch": 55,
+      "at": [
+       0,
+       -1
+      ],
+      "d": 30,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "*1*  R-type add",
+       "*2*  lw",
+       "*3*  ALU control"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "Today's route",
+      "dur": 6
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "look": [
+       10,
+       -3
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with add. The opcode is zero, so the control unit knows it's R-type.",
+   "cap": "*add*: opcode 0x00, R-type",
+   "head": {
+    "small": "Step 1",
+    "big": "R-type: add",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -5,
+       -1
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0,
+     "band",
+     {
+      "i": 1
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "pcim",
+       "imrf"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "dur": 3,
+      "mood": "write"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "add $10, $8, $8"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "opcode = 0x00"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Which register do we write? The rd field. So RegDst is one.",
+   "cap": "*RegDst = 1* (write rd)",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -6,
+       1
+      ],
+      "d": 14,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "sel",
+     {
+      "id": "m_rd",
+      "v": 1
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "c_rd"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegDst = *1*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "say": "1",
+      "dur": 1.8,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second input of the A L U? A register, not the immediate. So ALUSrc is zero.",
+   "cap": "*ALUSrc = 0* (register)",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -1,
+       0
+      ],
+      "d": 14,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "sel",
+     {
+      "id": "m_as",
+      "v": 0
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "c_as"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "route": [
+       "r2",
+       "am"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "ALUSrc = *0*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "say": "0",
+      "dur": 1.8,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The write data? The A L U result, not memory. So MemtoReg is zero.",
+   "cap": "*MemtoReg = 0* (ALU result)",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       8,
+       0
+      ],
+      "d": 16,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "sel",
+     {
+      "id": "m_mt",
+      "v": 0
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "route": [
+       "c_mt"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "route": [
+       "o",
+       "byp"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "MemtoReg = *0*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "say": "0",
+      "dur": 1.8,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Add writes a register, so RegWrite is one. No memory read, no memory write, no branch.",
+   "cap": "*RegWrite = 1*; MemRead, MemWrite, Branch = 0",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -2,
+       -1
+      ],
+      "d": 22,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "rf",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "dim",
+     {
+      "id": "dm",
+      "dur": 2.0
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegWrite *1*",
+       "MemRead *0*  MemWrite *0*",
+       "Branch *0*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "look": [
+       -4,
+       0
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And ALU op is one zero. R-type, so look at the funct field.",
+   "cap": "*ALUop = 10*: look at funct",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       1,
+       -3
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "ALUop = *10*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "look at funct"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So far: add turns RegDst and RegWrite on, and the control unit set all of it from the opcode.",
+   "cap": "add: *RegDst 1*, *RegWrite 1*, ALUop 10",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       -1
+      ],
+      "d": 26,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "say": "OK",
+      "dur": 2.2,
+      "mood": "nod"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegDst 1  ALUSrc 0",
+       "MemtoReg 0  RegWrite 1"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "ALUop = 10"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now lw. It loads a word from memory. What changes?",
+   "cap": "*lw*: what changes?",
+   "head": {
+    "small": "Step 2",
+    "big": "Load word: lw",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       3,
+       0
+      ],
+      "d": 24,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "band",
+     {
+      "i": 3
+     }
+    ],
+    [
+     0.4,
+     "glow",
+     {
+      "id": "dm",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "dur": 2,
+      "mood": "think"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "lw $8, 0($9)"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "opcode = 0x23"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It writes rt, so RegDst goes to zero. The address uses the immediate, so ALUSrc goes to one.",
+   "cap": "*RegDst 0*, *ALUSrc 1*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -4,
+       1
+      ],
+      "d": 16,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "sel",
+     {
+      "id": "m_rd",
+      "v": 0
+     }
+    ],
+    [
+     0.5,
+     "sel",
+     {
+      "id": "m_as",
+      "v": 1
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "route": [
+       "imm",
+       "am"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegDst *0*",
+       "ALUSrc *1*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "look": [
+       0,
+       0.9
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The value comes from memory, so MemtoReg is one, and MemRead is one.",
+   "cap": "*MemtoReg 1*, *MemRead 1*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       9,
+       0
+      ],
+      "d": 16,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "sel",
+     {
+      "id": "m_mt",
+      "v": 1
+     }
+    ],
+    [
+     0.35,
+     "glow",
+     {
+      "id": "dm",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "r1",
+       "o",
+       "rdm",
+       "wb"
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "MemtoReg *1*",
+       "MemRead *1*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "dur": 2.2,
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "RegWrite stays one. ALU op is zero zero: just add, to make the address.",
+   "cap": "RegWrite 1, *ALUop = 00* (add)",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       2,
+       -2
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.3,
+     "glow",
+     {
+      "id": "alu",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegWrite *1*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "ALUop = 00"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same board, different switches. That's the main control table: one row for each instruction.",
+   "cap": "Opcode in, *signals out*",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       -1
+      ],
+      "d": 28,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "band",
+     {
+      "i": "all"
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "pcim",
+       "imrf",
+       "r1",
+       "o",
+       "rdm",
+       "wb"
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "say": "Row",
+      "dur": 2,
+      "mood": "nod"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegDst ALUSrc MemtoReg RegWrite",
+       "add: 1 0 0 1",
+       "lw:  0 1 1 1"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the A L U needs its four bit code. For lw, A L U op zero zero means add. The code is zero zero one zero.",
+   "cap": "ALUop *00* to ALUcontrol *0010* (add)",
+   "head": {
+    "small": "Step 3",
+    "big": "ALU control",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       3.5,
+       -2
+      ],
+      "d": 14,
+      "dur": 1.2
+     }
+    ],
+    [
+     0,
+     "band",
+     {
+      "i": 2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "ac"
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "glow",
+     {
+      "id": "alu",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "lw: ALUop *00*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "0010 = add"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "dur": 3,
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For add, ALU op is one zero, so the ALU control reads funct. Add's funct is one zero zero zero zero zero.",
+   "cap": "ALUop *10*, funct *100000* to *0010*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       1,
+       -2
+      ],
+      "d": 16,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.5,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "ALUop 10",
+       "funct 100000"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "0010 = add"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "look": [
+       3.5,
+       -3.6
+      ],
+      "dur": 2.5,
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same code again. Both just add. Other codes: subtract is zero one one zero, A N D is zero zero zero zero, O R is zero zero zero one.",
+   "cap": "sub *0110*, AND *0000*, OR *0001*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       3.5,
+       -2
+      ],
+      "d": 15,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "alu",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "add 0010  sub 0110",
+       "AND 0000  OR 0001"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "memorise these"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "say": "0010",
+      "dur": 2.4,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And beq uses ALU op zero one: subtract. If the result is zero, isZero lights and PC Src flips.",
+   "cap": "beq: *ALUop 01* (subtract), *isZero* gives PCSrc",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -1,
+       -2
+      ],
+      "d": 26,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.3,
+     "on",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "route": [
+       "zero"
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "sel",
+     {
+      "id": "m_pc",
+      "v": 1
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "dur": 2.2,
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So far: the control unit makes A L U op, the A L U control makes the four bit code, and the A L U does the work.",
+   "cap": "*Control unit* to ALUop to *ALU control* to ALU",
+   "gap": 1.2,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       -2
+      ],
+      "d": 26,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "sel",
+     {
+      "id": "m_pc",
+      "v": 0
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "r1",
+       "o"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "say": "OK",
+      "dur": 2.2,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your turn. Fill in the control signals for addi, and pick its A L U op. Pause the video and try it.",
+   "cap": "Your turn: control signals for *addi*, and *ALUop*?",
+   "head": {
+    "small": "Your turn",
+    "big": "addi",
+    "color": 3
+   },
+   "gap": 3.8,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       -1
+      ],
+      "d": 26,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "band",
+     {
+      "i": "all"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "addi $t0, $t1, 5"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "Signals? ALUop?",
+      "dur": 7
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "dur": 6,
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It writes rt, so RegDst is zero. It uses the immediate, so ALUSrc is one. MemtoReg is zero, RegWrite is one.",
+   "cap": "*RegDst 0*, *ALUSrc 1*, MemtoReg 0, RegWrite 1",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -3,
+       1
+      ],
+      "d": 18,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.15,
+     "sel",
+     {
+      "id": "m_rd",
+      "v": 0
+     }
+    ],
+    [
+     0.4,
+     "sel",
+     {
+      "id": "m_as",
+      "v": 1
+     }
+    ],
+    [
+     0.6,
+     "sel",
+     {
+      "id": "m_mt",
+      "v": 0
+     }
+    ],
+    [
+     0.8,
+     "glow",
+     {
+      "id": "rf",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "RegDst *0*  ALUSrc *1*",
+       "MemtoReg *0*  RegWrite *1*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "dur": 3,
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No memory, no branch. And ALU op is zero zero: add, just like lw. The answer is zero zero.",
+   "cap": "MemRead, MemWrite, Branch = 0. *ALUop = 00*",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       1,
+       -2
+      ],
+      "d": 22,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "dim",
+     {
+      "id": "dm",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "MemRead 0  MemWrite 0",
+       "Branch 0"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "ALUop = 00"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "dur": 2.5,
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the trap. Many people give beq an A L U op of zero zero.",
+   "cap": "Trap: beq with *ALUop 00*",
+   "head": {
+    "small": "Careful",
+    "big": "The trap",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       -2,
+       -2
+      ],
+      "d": 24,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "beq: ALUop = 00"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "WRONG"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "dur": 3,
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That makes the ALU add. But beq needs subtract, so isZero can show if the two values are equal.",
+   "cap": "beq needs *ALUop 01*: subtract sets *isZero*",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       2,
+       -2
+      ],
+      "d": 20,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "route": [
+       "c_op",
+       "ac"
+      ],
+      "dur": 1.0
+     }
+    ],
+    [
+     0.5,
+     "on",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "beq: ALUop = *01*"
+      ],
+      "side": "right",
+      "y": 300,
+      "pill": "RIGHT: subtract"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "say": "01",
+      "dur": 2.2,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another slip: sw never sets MemRead. It only writes memory.",
+   "cap": "*sw*: MemWrite 1, MemRead *0*",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       9,
+       0
+      ],
+      "d": 16,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "dim",
+     {
+      "id": "rf",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.4,
+     "glow",
+     {
+      "id": "dm",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "sw: MemWrite *1*",
+       "MemRead *0*"
+      ],
+      "side": "right",
+      "y": 300
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "dur": 2.4,
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So today. One: the control unit reads the opcode, and sets the switches and the two bit A L U op.",
+   "cap": "1. *Opcode* sets the switches and *ALUop*",
+   "head": {
+    "small": "So today",
+    "big": "Three rules",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       0,
+       -1
+      ],
+      "d": 28,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "glow",
+     {
+      "id": "ctl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "1  *Opcode* sets switches + ALUop"
+      ],
+      "side": "left",
+      "y": 420,
+      "dur": 20
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "dur": 2,
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: ALU op and funct go into the A L U control, which makes the four bit code. Add is zero zero one zero.",
+   "cap": "2. ALUop + funct to *ALUcontrol* (add = 0010)",
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "at": [
+       2,
+       -2
+      ],
+      "d": 24,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "glow",
+     {
+      "id": "actl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "2  ALUop + funct = *4-bit code*"
+      ],
+      "side": "left",
+      "y": 560,
+      "dur": 20
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: PC Src is Branch AND isZero. Opcode in, signals out.",
+   "cap": "3. *PCSrc = Branch AND isZero*",
+   "gap": 1.5,
+   "do": [
+    [
+     0,
+     "cam",
+     {
+      "top": true,
+      "at": [
+       0,
+       0
+      ],
+      "d": 32,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "on",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "route": [
+       "zero"
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "3  PCSrc = *Branch AND isZero*"
+      ],
+      "side": "left",
+      "y": 700,
+      "dur": 20
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "dur": 3,
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -37,7 +37,7 @@ def setup():
 def narrate(spec, film):
     import numpy as np, soundfile as sf
     from kokoro_onnx import Kokoro
-    k = None; voice = spec.get('voice', 'am_michael'); speed = spec.get('speed', 1.1)
+    k = None; voice = spec.get('voice', 'am_michael'); speed = spec.get('speed', 1.0)
     cache = TTS / 'lines'; cache.mkdir(exist_ok=True)
     clips = []
     for line in spec['lines']:
@@ -50,13 +50,39 @@ def narrate(spec, film):
         s, sr = sf.read(f); clips.append(s)
     t = 0.3; tl = []
     for line, s in zip(spec['lines'], clips):
-        tl.append([round(t, 3), round(t + len(s) / 24000, 3)]); t += len(s) / 24000 + line.get('gap', 0.4)
-    dur = round(t - spec['lines'][-1].get('gap', 0.4) + spec.get('tail', 2.8), 2)
+        tl.append([round(t, 3), round(t + len(s) / 24000, 3)]); t += len(s) / 24000 + line.get('gap', 0.6)
+    dur = round(t - spec['lines'][-1].get('gap', 0.6) + spec.get('tail', 2.8), 2)
     out = np.zeros(int(dur * 24000) + 10)
     for (a, _), s in zip(tl, clips): i = int(a * 24000); out[i:i + len(s)] += s
     (film / 'audio').mkdir(exist_ok=True); sf.write(film / 'audio' / 'vo.wav', out, 24000)
     json.dump({'duration': dur, 'lines': tl}, open(film / 'timeline.json', 'w'))
     return dur, tl
+
+def synth_music(name, mu):
+    sh(f"cd {HOME} && uv run {VENDOR}/beats.py {name} --synth --flavor {mu.get('flavor', 'lofi')} --mode {mu.get('mode', 'dorian')} --tonic {mu.get('tonic', 'D')} --bpm {mu.get('bpm', 92)} --drop 2")
+
+def long_music(film, dur, mu):
+    """beats.py holds the whole film in memory and runs out of RAM past ~4 min. Instead synthesize one
+    70 s bed per music style (cached), then loop its main section to the film's length on the same grid."""
+    import numpy as np, soundfile as sf
+    key = hashlib.sha1(json.dumps(mu, sort_keys=True).encode()).hexdigest()[:8]; bed = HOME / f'_bed_{key}'
+    if not (bed / 'audio' / 'music.wav').exists():
+        bed.mkdir(parents=True, exist_ok=True); (bed / 'audio').mkdir(exist_ok=True)
+        json.dump({'title': 'bed', 'duration': 70, 'formats': ['hd']}, open(bed / 'film.json', 'w'))
+        synth_music(bed.name, mu)
+    b = json.load(open(bed / 'beats.json')); a, sr = sf.read(bed / 'audio' / 'music.wav')
+    per, off = b['period'], b['offset']; m0 = next(s['beat'] for s in b['sections'] if s['name'] == 'main')
+    i0 = int(round((off + m0 * per) * sr)); i1 = int(round((off + (m0 + 64) * per) * sr))
+    n = int(dur * sr); parts = [a[:i0]]; total = i0
+    while total < n: parts.append(a[i0:i1]); total += i1 - i0
+    out = np.concatenate(parts)[:n].copy(); fl = int(2.5 * sr); out[-fl:] *= np.linspace(1, 0, fl)[:, None] if out.ndim > 1 else np.linspace(1, 0, fl)
+    sf.write(film / 'audio' / 'music.wav', out, sr)
+    beats = [round(off + i * per, 5) for i in range(int((dur - off) / per) + 1)]
+    nb = len(beats); energy = b.get('bar_energy') or [0.1]; me = energy[m0 // 4:(m0 + 64) // 4] or energy
+    json.dump({**b, 'beats': beats, 'detected': [], 'downbeats': beats[::4], 'duration': dur,
+               'sections': [{'name': 'intro', 'beat': 0}, {'name': 'main', 'beat': m0}, {'name': 'end', 'beat': max(m0, (nb // 4 - 1) * 4)}],
+               'bar_energy': (energy[:m0 // 4] + me * (nb // len(me) + 2))[:(nb + 3) // 4],
+               'source': b.get('source', '') + f'; main section looped to {dur:.1f} s (make.py)'}, open(film / 'beats.json', 'w'), indent=1)
 
 def build(spec_path):
     spec = json.load(open(spec_path)); rid = spec['id']; film = HOME / rid
@@ -73,7 +99,8 @@ def build(spec_path):
     mu = spec.get('music', {}); mkey = json.dumps([mu, dur])
     stamp = film / 'audio' / '.music'
     if not (stamp.exists() and stamp.read_text() == mkey):
-        sh(f"cd {HOME} && uv run {VENDOR}/beats.py {rid} --synth --flavor {mu.get('flavor', 'lofi')} --mode {mu.get('mode', 'dorian')} --tonic {mu.get('tonic', 'D')} --bpm {mu.get('bpm', 92)} --drop 2")
+        if dur <= 80: synth_music(rid, mu)
+        else: long_music(film, dur, mu)
         stamp.write_text(mkey)
     print(f'{rid}: {len(tl)} lines, {dur:.1f} s')
     return spec, rid, film, dur
@@ -88,7 +115,7 @@ def main():
     if '--at' in a:
         render(rid, '--at', a[a.index('--at') + 1]); print('stills:', out / 'stills'); return
     if '--preview' in a or '--final' not in a:
-        render(rid, '--contact', '--every', str(max(2, round(dur / 0.652 / 30))))
+        render(rid, '--contact', '--every', str(max(2, round(dur / 0.652 / 60))))
         print('contact sheet:', out / 'contact_hd_p1.png'); return
     t0 = time.time()
     render(rid, '--video-only', '--fps', '30')

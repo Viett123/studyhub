@@ -8,7 +8,7 @@ video. Read SCRIPT_GUIDE.md first: it decides what the lines say. This file deci
   "id": "ca-N5", "course": "ca", "topic": "N5",
   "kit": "wb",                       // "wb" whiteboard (2-D) or "board" (3-D circuit board)
   "title": "2s complement",
-  "voice": "am_michael", "speed": 1.1,
+  "voice": "am_michael", "speed": 1.0,
   "end": { "small": "Lesson N5", "big": "2s complement", "next": "Next: adding and overflow" },
   "layout": { ... },                  // board kit only (see below)
   "lines": [ { "say": "...", "cap": "...", "head": {...}, "gap": 0.4, "do": [[0.2, "add", {...}], ...] } ]
@@ -22,18 +22,30 @@ video. Read SCRIPT_GUIDE.md first: it decides what the lines say. This file deci
   Wrap key terms in asterisks: `*PC*`, `*two's complement*` (cyan). One to three per line.
 - `head`: `{ "small": "Step 1", "big": "Flip the bits", "color": 0 }` shows a title top-left until the next
   line with a head. `"head": {}` hides it. Colors: 0 blue, 1 violet, 2 orange, 3 green, 4 rose, or a hex.
-- `gap`: seconds of silence after the line (default 0.4; use 0.7 between sections).
+- `gap`: seconds of silence after the line (default 0.6; 0.9-1.2 between steps and parts; 3-4 for the "your turn" pause).
 - `do`: events `[fraction, verb, args]`. The fraction is where in the spoken line it happens:
   0 = first word, 1 = last word, can be < 0 or > 1. Time things to the words that name them.
 
-Total length: 40-70 s. Budget about 2.5 spoken words per second. Each line 1-2 short sentences.
+Total length: 3:45-5:00. Budget about 2.3 spoken words per second at speed 1.0, plus gaps. Each line 1-2 short sentences.
 
 ## Screen
 Logical frame 1920x1080. Header sits top-left (y < 250), captions at the bottom (y > 960).
 Put content in the stage area: x 100-1820, y 280-900, and fill it: the frame is a laptop screen, so
 think big. Main bits row cell 110-130, main text size 64-80, code size 44-52, tables size 40 rowh 76.
-Centre the main visual around y 520-600; put secondary things (sums, cards) below or beside it. Leave the left 600 px clear of tall content
-while a header shows. Something new must happen every 2-4 seconds.
+For long reels keep two zones: a slim **reference strip** (parts and route, y 280-400, labels 30-36) that
+stays up, and the **work area** below it (y 440-900) where today's step is worked BIG: formulas and results
+size 64-80, boxes at least 240x110 with 44+ text, tables size 40. A pilot came back with 24 px boxes and the
+bottom half of the frame empty: check the contact sheet for that. Centre the main visual around y 600-660 in long reels (y 520-600 otherwise); put secondary things (sums, cards) below or beside it. Leave the left 600 px clear of tall content
+while a header shows, and the bottom-right corner for Pip. Something new must happen every 2-4 seconds.
+
+## Pip, the sidekick (both kits)
+A small original chip-robot stands bottom-right (x 1650-1860, y 760-1010): keep the stage clear there.
+He talks (mouth moves) while the narrator speaks. Make him react with
+`[f, "bot", {"mood": "point", "look": [x, y], "say": "+4", "dur": 3, "x": 1500, "y": 1010, "s": 1.15}]` (all optional).
+Moods: `wave`, `point`, `think` (? bubble), `worried` (! bubble, sweat), `cheer` (jump + confetti), `nod`,
+`write` (holds a marker), `wow`, `idle`, `talk`. `look` turns his eyes to a board point; `say` is a short bubble
+(1-4 characters: "+4", "x2", "OK", "?!"); a mood lasts `dur` seconds (default 2.2-3.2). Move him with `x`,`y`
+and move him back to 1750, 1010 afterwards. `"bot": false` at the top level hides him.
 
 ## Cards (both kits)
 - `["card", {"type": "note", "lines": ["$1 − $2 = *0*"], "pill": "isZero = 1", "side": "right", "y": 300}]`

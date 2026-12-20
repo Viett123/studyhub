@@ -162,5 +162,19 @@
    "Videos now play at laptop size; the Lesson 11 vertical video still fits",
    "The reel engine (tools/reels) is in the repo, so more videos can be made from short scripts"
   ]
+ },
+ {
+  "n": 13,
+  "date": "2026-12-20",
+  "title": "Lesson reels: 4-5 minute mini-classes",
+  "parts": [
+   "Processor course"
+  ],
+  "items": [
+   "Comp. Arch. Lessons 10, 12, 13, 14 (performance), 14 (pipelining 1) and 15 now have 4-5 minute narrated reels",
+   "Each reel recaps the last lesson, lists today's parts, works one example step by step, gives you a problem to try, shows the trap and sums up",
+   "Slower narration and a new sidekick, Pip"
+  ],
+  "v": "1.13.0"
  }
 ]

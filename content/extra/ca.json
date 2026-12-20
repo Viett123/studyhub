@@ -2990,7 +2990,8 @@
      "check": "MIPS is RISC: fixed 32-bit instructions, only lw/sw touch memory.",
      "trap": "Saying RISC programs are always shorter."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V1.mp4"
   },
   "V2": {
    "objectives": [
@@ -3660,7 +3661,8 @@
      "check": "Only addi uses ALUSrc = 1 here; only add uses RegDst = 1.",
      "trap": "Writing 0 instead of X for RegDst on branches (0 is allowed, but X shows you understand)."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V3.mp4"
   },
   "V4": {
    "objectives": [
@@ -4510,7 +4512,8 @@
      "check": "add's result exists at the end of its EX stage, exactly when sub's EX needs it.",
      "trap": "Saying the result is simply wrong: the hardware detects it and forwards or stalls."
     }
-   }
+   },
+   "reel": "content/media/reels/ca-V6.mp4"
   },
   "U0": {
    "tutorial": true,

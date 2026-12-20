@@ -1,6 +1,7 @@
 // Reel engine core. A reel = spec.json (what to say and show) + timeline.json (when each line is said).
 // Pure function of time: window.seek(t) paints frame t. Layout in logical 1920x1080.
 import * as M from './lib/motion.js';
+import { makeBot, drawBot } from './lib/bot.js';
 const { W, H, E, clamp, spring, SPRING, font, rrect } = M;
 
 const [SPEC, TL] = await Promise.all([fetch('spec.json').then((r) => r.json()), fetch('timeline.json').then((r) => r.json())]);
@@ -16,9 +17,10 @@ const at = (l, f) => l.t0 + f * (l.t1 - l.t0);
 const EVENTS = [];
 LINES.forEach((l) => (l.do || []).forEach(([f, verb, args = {}]) => EVENTS.push({ t: at(l, f), verb, args })));
 // anything in the first 0.4 s is already on screen at frame 0 (no blank first frame)
-for (const e of EVENTS) if (e.t < 0.4 && e.verb !== 'card' && e.verb !== 'pulse' && e.verb !== 'comet') e.t = -2;
+for (const e of EVENTS) if (e.t < 0.4 && e.verb !== 'card' && e.verb !== 'pulse' && e.verb !== 'comet' && e.verb !== 'bot') e.t = -2;
 EVENTS.sort((a, b) => a.t - b.t);
-const MODEL = KIT.compile(EVENTS.filter((e) => e.verb !== 'card'));
+const MODEL = KIT.compile(EVENTS.filter((e) => e.verb !== 'card' && e.verb !== 'bot'));
+const BOT = makeBot(SPEC, LINES, EVENTS);
 const CARDS = [];
 LINES.forEach((l, i) => (l.do || []).forEach(([f, verb, a]) => { if (verb === 'card') CARDS.push({ ...a, a: at(l, f), b: a.until !== undefined ? at(LINES[Math.min(i + (a.span ?? 0), LINES.length - 1)], a.until) : (a.dur ? at(l, f) + a.dur : LINES[Math.min(i + (a.span ?? 0), LINES.length - 1)].t1 + 0.4) }); }));
 
@@ -105,8 +107,9 @@ function endCard(ctx, t) {
 }
 
 // ------------------------------------------------------------------ sound hits (seconds -> beats)
-const RAW = [...KIT.hitsFor(EVENTS.filter((e) => e.verb !== 'card')).map(([t, s, o]) => [t, s, s, o]),
+const RAW = [...KIT.hitsFor(EVENTS.filter((e) => e.verb !== 'card' && e.verb !== 'bot')).map(([t, s, o]) => [t, s, s, o]),
   ...CARDS.map((c) => [c.a, 'card', 'pop', { pitch: 'D6' }]),
+  ...EVENTS.filter((e) => e.verb === 'bot' && ['cheer', 'wave', 'wow', 'worried'].includes(e.args.mood)).map((e) => [e.t, 'bot ' + e.args.mood, e.args.mood === 'worried' ? 'blip' : 'pop', { pitch: e.args.mood === 'worried' ? 'F4' : 'A5' }]),
   ...HEADS.filter((h) => h.big).map((h) => [h.a + 0.1, 'head', 'tick']),
   [TL.lines[TL.lines.length - 1][1] + 0.3, 'end card', 'bell', { pitch: 'D6' }]];
 
@@ -119,6 +122,6 @@ M.film({
   async init() { if (SPEC.kit === 'board') { await G.initGL({}); SET = KIT.boardSet(SPEC.layout || {}); } },
   draw(ctx, u, t) {
     if (SPEC.kit === 'board') G.renderSet(ctx, SET, t, u, MODEL); else KIT.drawBoard(ctx, MODEL, t);
-    scrims(ctx); header(ctx, t); cards(ctx, t); captions(ctx, t); endCard(ctx, t);
+    scrims(ctx); header(ctx, t); cards(ctx, t); drawBot(ctx, BOT, t); captions(ctx, t); endCard(ctx, t);
   },
 });
