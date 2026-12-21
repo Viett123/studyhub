@@ -12,7 +12,7 @@ import { TimerClock } from './components/Timer';
 import { CalendarPage } from './pages/Calendar';
 import { PALETTES, DARK } from './lib/palettes';
 import { MasteryDots, Ring, Kbd } from './components/ui';
-import { UpdateToast } from './components/UpdateToast';
+import { UpdateToast, WhatsNew } from './components/UpdateToast';
 
 function setTheme(k: string) {
   const D = document.documentElement; if (k === 'auto') D.removeAttribute('data-reading'); else D.setAttribute('data-reading', k);
@@ -98,6 +98,7 @@ export default function App() {
       </div>
       {search && courses && <Search courses={courses} onClose={() => setSearch(false)} />}
       <UpdateToast />
+      <WhatsNew />
     </div>
   );
 }

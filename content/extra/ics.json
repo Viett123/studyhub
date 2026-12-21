@@ -8855,5 +8855,9 @@
     "Not used in the lab."
    ]
   }
+ },
+ "course": {
+  "examNote": "**Exam format confirmed: 100% multiple choice, covering every lecture.** Practise with the **MCQ mock** (Mock exams tab: timed, with flags and review by lesson) and the **exam-style questions** at the end of each lesson. Every question has 2 hints, a step-by-step walkthrough and a note on why each wrong option is wrong. Calculations (number bases, storage, data rates) still come up as multiple choice, so keep the number drills going.",
+  "method": "Multiple choice only: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, plus code-checked number drills for the calculation questions."
  }
 }

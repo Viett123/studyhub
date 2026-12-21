@@ -67,3 +67,34 @@ export function UpdateToast() {
     </div>
   );
 }
+
+const SEEN_KEY = 'hub2-seen-n';
+const BASELINE = 14; // first update announced this way: visitors with no record count as having seen up to n=14
+
+/** "What's new since your last visit": shown once when you open the site after updates you haven't seen. */
+export function WhatsNew() {
+  const [seen, setSeen] = useState<number | null>(null);
+  useEffect(() => {
+    let s = NaN; try { s = parseInt(localStorage.getItem(SEEN_KEY) || '', 10); } catch { /* private mode */ }
+    if (!Number.isFinite(s)) { s = Math.min(BASELINE, __LATEST__); try { localStorage.setItem(SEEN_KEY, String(s)); } catch { /* ignore */ } }
+    setSeen(s);
+  }, []);
+  if (seen === null || __LATEST__ <= seen) return null;
+  const fresh = [...__CHANGELOG__].filter(e => e.n > seen).sort((a, b) => b.n - a.n);
+  const close = () => { try { localStorage.setItem(SEEN_KEY, String(__LATEST__)); } catch { /* ignore */ } setSeen(__LATEST__); };
+  return (
+    <div className="wn-wrap" onClick={close}>
+      <div className="wn" role="dialog" aria-modal="true" aria-labelledby="wn-title" onClick={e => e.stopPropagation()}>
+        <p className="wn-kicker">Since your last visit</p>
+        <h2 id="wn-title">What's new in the Study Hub</h2>
+        <div className="wn-list">{fresh.map(e => (
+          <section key={e.n}>
+            <h3>{e.title}<span>v{e.v || '1.' + e.n + '.0'} · {e.date}</span></h3>
+            {e.parts?.length > 0 && <p className="wn-parts">{e.parts.join(', ')}</p>}
+            <ul>{(e.items || []).map((x, i) => <li key={i}>{x}</li>)}</ul>
+          </section>))}</div>
+        <div className="upd-actions"><button className="btn primary" autoFocus onClick={close}>Got it</button></div>
+      </div>
+    </div>
+  );
+}

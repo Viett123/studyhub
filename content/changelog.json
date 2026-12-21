@@ -176,5 +176,19 @@
    "Slower narration and a new sidekick, Pip"
   ],
   "v": "1.13.0"
+ },
+ {
+  "n": 14,
+  "v": "1.14.0",
+  "date": "2026-12-21",
+  "title": "Intro to CS: exam is 100% multiple choice",
+  "parts": [
+   "Intro to CS"
+  ],
+  "items": [
+   "The Intro to CS course page now states the confirmed format: 100% multiple choice, every lecture",
+   "Practise with the timed MCQ mock (208 questions) and the exam questions in each lesson",
+   "From the next update on, you'll see a 'What's new' summary when you come back to the site after an update"
+  ]
  }
 ]
