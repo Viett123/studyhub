@@ -1,0 +1,19 @@
+{
+ "course": {
+  "examInfo": "90 min · 10 listed topics · scientific calculator + handwritten A4 sheet",
+  "examNote": "**Exam topics (lecturer's notice): the 10 lessons marked *Exam topic* below.** Topic 1: L'Hôpital's rule (A5), Newton's method (A6), absolute max/min (A2), related rates (A1), the Mean Value Theorem (A3), Taylor and Maclaurin series (D5). Topic 2: the Fundamental Theorem of Calculus (I4), the midpoint and trapezoidal rules (I5), improper integrals **Type 1 only** (I6), and area and volume (G1, G2). **90 minutes**; allowed: a **scientific calculator** and one **handwritten double-sided A4 sheet** with your name and ID. Simpson's rule and Type 2 improper integrals aren't on the list.",
+  "examTopics": {
+   "A5": "1.1",
+   "A6": "1.2",
+   "A2": "1.3",
+   "A1": "1.4",
+   "A3": "1.5",
+   "D5": "1.6",
+   "I4": "2.7",
+   "I5": "2.8",
+   "G1": "2.10",
+   "G2": "2.10",
+   "I6": "2.9"
+  }
+ }
+}

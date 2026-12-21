@@ -1,7 +1,8 @@
 {
  "course": {
   "method": "Multiple-choice first: a 198-question bank with detailed keys, the 40 class-quiz questions, a timed MCQ mock with flagging and review. Written answers too: the four-step scenario method (issue, rule, apply, conclusion), assignment questions and written mocks. Revision only: no assignment help.",
-  "examNote": "**Exam format not confirmed yet.** Most likely **multiple choice**: practise with the **MCQ mock** (Mock exams tab), the **class-quiz** questions (Practice → Class quiz) and lesson **X2**. It may instead be **written like the assignments**: practise the written mocks, lessons **LA1–LA2** and the four-step method in **X1**. This note will be updated once the format is known."
+  "examNote": "**Exam format (lecturer's notice, 21 Dec): multiple choice + written questions.** The exact split isn't known yet. Train both: the **MCQ mock** (Mock exams tab), the **class-quiz** questions and lesson **X2** for multiple choice; the **written mocks**, lessons **LA1–LA2** and the four-step method in **X1** (issue, rule, apply, conclusion) for the written scenarios.",
+  "examInfo": "90 min · multiple choice + written"
  },
  "newTopics": [
   {

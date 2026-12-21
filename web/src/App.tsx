@@ -10,6 +10,7 @@ import { Lesson } from './pages/Lesson';
 import { CardsPage, MatchPage, PracticePage, MocksPage, LabPage, RunPage } from './pages/Study';
 import { TimerClock } from './components/Timer';
 import { CalendarPage } from './pages/Calendar';
+import { NoticesPage, useUnreadNotices } from './pages/Notices';
 import { PALETTES, DARK } from './lib/palettes';
 import { MasteryDots, Ring, Kbd } from './components/ui';
 import { UpdateToast, WhatsNew } from './components/UpdateToast';
@@ -40,6 +41,7 @@ export default function App() {
   useEffect(() => { setSide(false); }, [route.join('/')]);
 
   const [r0, cid, r2, tid] = route;
+  const unread = useUnreadNotices(route.join('/'));
   const course = courses?.find(c => c.id === cid);
   const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
 
@@ -48,6 +50,7 @@ export default function App() {
     if (!r0) page = <Today courses={courses} />;
     else if (r0 === 'progress') page = <ProgressPage courses={courses} />;
     else if (r0 === 'calendar') page = <CalendarPage courses={courses} />;
+    else if (r0 === 'notices') page = <NoticesPage courses={courses} />;
     else if (r0 === 'c' && course) {
       if (!r2) page = <CourseHome course={course} />;
       else if (r2 === 't' && topic) page = <Lesson course={course} topic={topic} />;
@@ -70,6 +73,7 @@ export default function App() {
           <a href="#/" className={!r0 ? 'on' : ''}><span className="ic">◎</span>Today</a>
           <a href="#/calendar" className={r0 === 'calendar' ? 'on' : ''}><span className="ic">▤</span>Calendar</a>
           <a href="#/progress" className={r0 === 'progress' ? 'on' : ''}><span className="ic">▦</span>Progress</a>
+          <a href="#/notices" className={r0 === 'notices' ? 'on' : ''}><span className="ic">!</span>Notices{unread > 0 && <span className="nt-badge" aria-label={unread + ' new'}>{unread}</span>}</a>
         </nav>
         <div className="side-h">Courses</div>
         <ul className="clist">

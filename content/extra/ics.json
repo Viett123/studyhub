@@ -8857,7 +8857,9 @@
   }
  },
  "course": {
-  "examNote": "**Exam format confirmed: 100% multiple choice, covering every lecture.** Practise with the **MCQ mock** (Mock exams tab: timed, with flags and review by lesson) and the **exam-style questions** at the end of each lesson. Every question has 2 hints, a step-by-step walkthrough and a note on why each wrong option is wrong. Calculations (number bases, storage, data rates) still come up as multiple choice, so keep the number drills going.",
-  "method": "Multiple choice only: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, plus code-checked number drills for the calculation questions."
+  "examNote": "**Exam format (lecturer's notice, 21 Dec): multiple choice + written, about 5 parts.** Roughly **10 multiple-choice** and **5 written** questions in **120 minutes**. **Open book**: books, notes and written papers are allowed; no electronic devices except a **calculator**. Content is mainly the lectures, and you hand in both answer and question sheets. Practise with the **MCQ mock** and the exam questions in each lesson, and for the written part explain definitions and work calculations in full in the lesson exercises.",
+  "method": "Multiple choice and written: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, written exercises and code-checked number drills for the calculation questions.",
+  "len": 120,
+  "examInfo": "120 min · about 10 MCQ + 5 written, 5 parts · open book, calculator allowed"
  }
 }

@@ -190,5 +190,25 @@
    "Practise with the timed MCQ mock (208 questions) and the exam questions in each lesson",
    "From the next update on, you'll see a 'What's new' summary when you come back to the site after an update"
   ]
+ },
+ {
+  "n": 15,
+  "v": "1.15.0",
+  "date": "2026-12-21",
+  "title": "Exam notices: new Notices page and updated exam info",
+  "parts": [
+   "Intro to CS",
+   "Law",
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "New Notices page in the main menu with every lecturer's exam announcement and what it means for your revision",
+   "Intro to CS: about 10 multiple-choice + 5 written questions, 120 minutes, open book, calculator allowed",
+   "Law: multiple choice + written questions",
+   "Algebra: 8–10 questions, 90 minutes, 45% linear algebra / 55% general algebra, one cheat sheet, no calculator",
+   "Calculus: the 10 exam topics are marked 'Exam topic' on the course page; calculator and a handwritten A4 sheet allowed",
+   "The calendar shows each exam's format and allowed materials, and the .ics export includes them"
+  ]
  }
 ]

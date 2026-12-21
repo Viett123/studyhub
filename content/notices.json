@@ -1,0 +1,61 @@
+[
+ {
+  "id": "ics-2026-12-21",
+  "course": "ics",
+  "date": "2026-12-21",
+  "from": "Intro to CS lecturer",
+  "title": "Intro to CS final: multiple choice + written",
+  "facts": [
+   "About 15 questions in about 5 parts: roughly 10 multiple choice and 5 written",
+   "120 minutes",
+   "Open book: books, notes and written papers allowed",
+   "No electronic devices except a calculator",
+   "Content is mainly the lectures",
+   "You hand in both the answer sheets and the question sheets"
+  ],
+  "advice": "Written answers count now: practise explaining definitions and working calculations in full sentences, not just picking options. Bring your own organised notes, since it's open book."
+ },
+ {
+  "id": "law-2026-12-21",
+  "course": "law",
+  "date": "2026-12-21",
+  "from": "Law and Data Protection lecturer",
+  "title": "Law final: multiple choice + written",
+  "facts": [
+   "Both multiple-choice and written questions",
+   "The exact split hasn't been given yet"
+  ],
+  "advice": "Train both: the timed MCQ mock for speed, and the four-step method (issue, rule, apply, conclusion) for the written scenarios."
+ },
+ {
+  "id": "algebra-2026-12-21",
+  "course": "algebra",
+  "date": "2026-12-21",
+  "from": "Tran Thi Thu Huong",
+  "title": "Algebra final: 8–10 questions, 90 minutes",
+  "facts": [
+   "8–10 questions, 90 minutes",
+   "About 45% Linear Algebra: vectors, matrices, vector spaces, linear maps",
+   "About 55% General Algebra: propositional logic, relations, number theory",
+   "All course topics are included (no exclusions)",
+   "Pens only (no pencils) and one two-sided cheat sheet",
+   "No electronic devices and no pocket calculator"
+  ],
+  "advice": "No calculator: practise determinants, row reduction, gcd/Euclid and modular arithmetic by hand until they're quick. Plan your two-sided cheat sheet around the 55% general algebra part (logic laws, relation properties, number theory formulas)."
+ },
+ {
+  "id": "calc-2026-12-21",
+  "course": "calc",
+  "date": "2026-12-21",
+  "from": "Calculus lecturer",
+  "title": "Calculus final: the 10 exam topics",
+  "facts": [
+   "90 minutes",
+   "Allowed: a scientific calculator and one handwritten double-sided A4 reference sheet with your name and ID",
+   "All other documents and electronic devices are forbidden",
+   "Topic 1: L'Hôpital's rule; Newton's method; absolute maximum and minimum values; related rates; the Mean Value Theorem; Taylor and Maclaurin series",
+   "Topic 2: the Fundamental Theorem of Calculus; approximate integration (midpoint and trapezoidal rules); improper integrals (Type 1 only); applications of integration (area and volume)"
+  ],
+  "advice": "Focus on the 10 listed topics (marked 'Exam topic' on the course page). Simpson's rule and Type 2 improper integrals aren't on the list, and sequences and series only come in through Taylor and Maclaurin series. Your reference sheet must be handwritten."
+ }
+]

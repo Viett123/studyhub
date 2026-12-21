@@ -53,7 +53,7 @@ export function CourseHome({ course }: { course: Course }) {
               const st = s.topics[tkey(course.id, t.id)]; const n = t.exercises?.length || 0; const ex = st?.ex ? Object.keys(st.ex).length : 0;
               return <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={'trow m' + ms[t.id]}>
                 <span className="tid">{t.id}</span><F s={t.title} className="tt" />
-                <span className="tmeta">{t.tutorial ? <span className="exc">Read first</span> : <>{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></>}</span>
+                <span className="tmeta">{course.examTopics?.[t.id] && <span className="xt" title="On the lecturer's exam topic list">Exam topic {course.examTopics[t.id]}</span>}{t.tutorial ? <span className="exc">Read first</span> : <>{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></>}</span>
               </a></li>;
             })}</ol>
           </motion.section>);

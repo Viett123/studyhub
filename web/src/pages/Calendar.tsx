@@ -14,7 +14,7 @@ function ics(courses: Course[]) {
   const pad = (n: number) => String(n).padStart(2, '0');
   const stamp = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   const ev = courses.map(c => { const [h, m] = c.time.split(':').map(Number); const st = parse(c.exam); st.setHours(h, m); const en = new Date(st.getTime() + c.len * 60000);
-    return ['BEGIN:VEVENT', `UID:studyhub-${c.id}-${c.exam}`, `DTSTAMP:${stamp(new Date())}`, `DTSTART;TZID=Asia/Ho_Chi_Minh:${stamp(st)}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${stamp(en)}`, `SUMMARY:Exam: ${c.name}`, `LOCATION:VGU (onsite)`, `DESCRIPTION:${c.len} min`,
+    return ['BEGIN:VEVENT', `UID:studyhub-${c.id}-${c.exam}`, `DTSTAMP:${stamp(new Date())}`, `DTSTART;TZID=Asia/Ho_Chi_Minh:${stamp(st)}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${stamp(en)}`, `SUMMARY:Exam: ${c.name}`, `LOCATION:VGU (onsite)`, `DESCRIPTION:${(c.examInfo || c.len + ' min').replace(/[,;]/g, m => '\\' + m)}`,
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:Tomorrow: ${c.name} exam`, 'END:VALARM', 'END:VEVENT'].join('\r\n'); });
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Study Hub//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'exams.ics'; a.click();
@@ -86,7 +86,7 @@ export function CalendarPage({ courses }: { courses: Course[] }) {
           <motion.aside key={sel} className="panel cal-day" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .18 }}>
             <small className="muted">{dn === 0 ? 'Today' : dn === 1 ? 'Tomorrow' : dn > 0 ? `In ${dn} days` : `${-dn} days ago`}</small>
             <h2>{sd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-            {ex.map(c => <a key={c.id} href={href('/c/' + c.id)} className={'day-exam hue-' + c.hue}><span className="mono">{c.mono}</span><div><b>{c.name} exam</b><small>{c.time} · {c.len} min · onsite at VGU</small></div></a>)}
+            {ex.map(c => <a key={c.id} href={href('/c/' + c.id)} className={'day-exam hue-' + c.hue}><span className="mono">{c.mono}</span><div><b>{c.name} exam</b><small>{c.time} · {c.examInfo || c.len + ' min'} · onsite at VGU</small></div></a>)}
             {pl ? <div className="day-plan">
               <h3>Plan</h3>
               <p><span className={'dot hue-' + byId[pl.course]?.hue} /> <a href={href('/c/' + pl.course)}><b>{byId[pl.course]?.name}</b></a>: {pl.main}</p>

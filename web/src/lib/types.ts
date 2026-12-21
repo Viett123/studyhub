@@ -16,7 +16,7 @@ export interface Mcq { id: string; topic: string; q: string; options: string[]; 
 export interface Mock { id: string; title: string; minutes: number; source?: string; questions: { topic: string; points: number; q: string; a: string[] | string; key?: (string | Item)[] }[] }
 export interface Course {
   id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; sub?: string; method?: string;
-  intro?: string; examNote?: string; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
+  intro?: string; examNote?: string; examInfo?: string; examTopics?: Record<string, string>; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
   toolLinks: Record<string, [string, string]>; topics: Topic[]; mcq: Mcq[];
 }
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
