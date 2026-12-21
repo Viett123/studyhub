@@ -210,5 +210,27 @@
    "Calculus: the 10 exam topics are marked 'Exam topic' on the course page; calculator and a handwritten A4 sheet allowed",
    "The calendar shows each exam's format and allowed materials, and the .ics export includes them"
   ]
+ },
+ {
+  "n": 16,
+  "v": "1.16.0",
+  "date": "2026-12-21",
+  "title": "Final-format mock exams, must-study stars, written-answer practice",
+  "parts": [
+   "Computer Architecture",
+   "Algebra",
+   "Intro to CS",
+   "Calculus",
+   "Law",
+   "Programming"
+  ],
+  "items": [
+   "New mock exams in the same shape as each real final (Mock exams tab, marked 'Same format as the final'): Comp. Arch. 8 written questions/120 min, Algebra 9 questions/90 min (45/55), Intro CS 10 MCQ + 5 written/120 min, Calculus one question per exam topic/90 min, Law 40 MCQ + 2 scenarios/90 min, Programming 50 MCQ/90 min",
+   "Multiple-choice parts of a mock are marked automatically; written parts open a model answer and mark scheme to score yourself",
+   "★ on the course page marks the lessons you must study to pass",
+   "Intro CS: every lesson has a new 'Written answers' step with exam-style short answers, model answers and a mark scheme to tick off",
+   "Law: exam is about 80% multiple choice and 20% written",
+   "The old generic mocks were replaced by the final-format ones; real past papers stay"
+  ]
  }
 ]

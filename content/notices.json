@@ -20,12 +20,12 @@
   "course": "law",
   "date": "2026-12-21",
   "from": "Law and Data Protection lecturer",
-  "title": "Law final: multiple choice + written",
+  "title": "Law final: 80% multiple choice, 20% written",
   "facts": [
-   "Both multiple-choice and written questions",
-   "The exact split hasn't been given yet"
+   "About 80% multiple choice and 20% written (by points)",
+   "90 minutes"
   ],
-  "advice": "Train both: the timed MCQ mock for speed, and the four-step method (issue, rule, apply, conclusion) for the written scenarios."
+  "advice": "Most marks come from multiple choice, so the timed MCQ mock is your main tool, but don't skip the written part: one or two scenarios solved with the four-step method (issue, rule, apply, conclusion) are worth a fifth of the grade."
  },
  {
   "id": "algebra-2026-12-21",

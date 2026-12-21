@@ -192,7 +192,40 @@
      "check": "Count the values: 2^16 = 65 536 = 32 768 negatives + zero + 32 767 positives.",
      "trap": "Making the range symmetric (−32 767 to 32 767). There is one more negative number because zero takes a positive pattern."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Write −37 in 8 bits using **signed magnitude**, **one's complement** and **two's complement**.",
+     "points": 4,
+     "model": [
+      "37 = 00100101.",
+      "Signed magnitude: set the sign bit: **10100101**.",
+      "One's complement: flip every bit: **11011010**.",
+      "Two's complement: one's complement + 1: **11011011**. Check: −128 + 64 + 16 + 8 + 2 + 1 = −37."
+     ],
+     "marks": [
+      "1 pt: 37 = 00100101",
+      "1 pt: signed magnitude",
+      "1 pt: one's complement",
+      "1 pt: two's complement"
+     ]
+    },
+    {
+     "q": "In 8-bit two's complement calculate 100 + 50. Show the addition, give the decimal value of the result and explain whether overflow occurs.",
+     "points": 5,
+     "model": [
+      "100 = 01100100, 50 = 00110010. Sum = **10010110**.",
+      "As a signed number this is −128 + 16 + 4 + 2 = **−106**, which is wrong (100 + 50 = 150 > 127).",
+      "The carry **into** the sign bit is 1 but the carry **out** is 0. They differ, so **overflow** occurred. Equivalent check: two positive numbers gave a negative result."
+     ],
+     "marks": [
+      "1 pt: both numbers in binary",
+      "1 pt: sum 10010110",
+      "1 pt: decimal value −106 and why it is wrong",
+      "2 pts: carry in ≠ carry out, so overflow"
+     ]
+    }
+   ]
   },
   "F1": {
    "hints": {
@@ -294,7 +327,38 @@
      "check": "Three myths, three counter-arguments.",
      "trap": "Listing advantages of CS instead of replies to myths."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Explain the difference between **Information Technology (IT)** and **Information Systems (IS)**. Give one example of the work done in each.",
+     "points": 4,
+     "model": [
+      "IT puts the **technology** first: it meets the technology needs of businesses, government, healthcare and schools, so its people install and maintain networks and computers.",
+      "IS puts the **information and business** first: it integrates IT solutions with business processes to reach business goals, for example deciding how a hospital uses its data to cut waiting times.",
+      "Short version: IT keeps the systems running; IS uses them to reach business goals."
+     ],
+     "marks": [
+      "1 pt: IT = technology aspects first",
+      "1 pt: IS = information/business aspects first",
+      "1 pt: correct example for IT",
+      "1 pt: correct example for IS"
+     ]
+    },
+    {
+     "q": "Computer science is described as **foundational, not vocational**. Explain what this means. Who wrote the first computer program, and when?",
+     "points": 3,
+     "model": [
+      "Foundational: computer science is about logic, problem solving and creativity, which stay useful whatever tool or language is fashionable.",
+      "Vocational would mean training in one particular tool or job.",
+      "Ada Lovelace wrote the first program in **1843**, about a century before the first electronic computers (1943)."
+     ],
+     "marks": [
+      "1 pt: foundational = logic, problem solving, creativity",
+      "1 pt: contrast with learning one tool (vocational)",
+      "1 pt: Ada Lovelace, 1843"
+     ]
+    }
+   ]
   },
   "F2": {
    "hints": {
@@ -440,7 +504,41 @@
      "check": "The programming language Ada is named after her.",
      "trap": "Naming Babbage (he designed the machine)."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Name the technology of each of the **first four hardware generations** and give one example machine for each.",
+     "points": 4,
+     "model": [
+      "First: **vacuum tubes** (e.g. ENIAC, UNIVAC I).",
+      "Second: **transistors** (e.g. IBM 7094, DEC PDP-1).",
+      "Third: **integrated circuits** (e.g. IBM System/360, Cray-1).",
+      "Fourth: **VLSI**, more than 10 000 components per chip, microprocessors (e.g. Intel 4004)."
+     ],
+     "marks": [
+      "1 pt: first generation: vacuum tubes + example",
+      "1 pt: second: transistors + example",
+      "1 pt: third: integrated circuits + example",
+      "1 pt: fourth: VLSI/microprocessors + example"
+     ]
+    },
+    {
+     "q": "**(a)** State Moore's law and Rock's law. **(b)** A chip has 500 million transistors today. Using doubling every 18 months, how many will a chip have after 9 years? **(c)** A fab costs $2 billion today. What will it cost after 12 years under Rock's law?",
+     "points": 5,
+     "model": [
+      "(a) **Moore's law**: the number of transistors on a chip doubles about every 18 months. **Rock's law**: the cost of a chip fabrication plant doubles every 4 years (the economic brake on Moore's law).",
+      "(b) 9 years = 108 months = 6 periods of 18 months. 500 million × 2⁶ = 500 million × 64 = **32 billion**.",
+      "(c) 12 years = 3 periods of 4 years. $2 billion × 2³ = **$16 billion**."
+     ],
+     "marks": [
+      "1 pt: Moore's law stated",
+      "1 pt: Rock's law stated",
+      "1 pt: 6 doublings",
+      "1 pt: 32 billion",
+      "1 pt: $16 billion with 3 doublings"
+     ]
+    }
+   ]
   },
   "A1": {
    "hints": {
@@ -595,7 +693,43 @@
      "check": "Pseudocode keeps the clarity of code without its syntax rules.",
      "trap": "Saying pseudocode can be run by a computer."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "State the **three conditions** an algorithm must meet. Explain why \"Wet hair, lather, rinse, repeat\" is not an algorithm and how to fix it.",
+     "points": 4,
+     "model": [
+      "1. **Well-ordered and unambiguous**: you always know which step comes next and each step means one thing.",
+      "2. **Effectively computable**: every step can really be carried out.",
+      "3. **Terminates**: it stops after a finite number of steps and gives a result.",
+      "\"Repeat\" has no stopping condition, so a robot would wash forever: it breaks the third condition. Fix: \"Repeat steps 1-3 two times\" or \"repeat until the hair is clean\"."
+     ],
+     "marks": [
+      "1 pt: well-ordered and unambiguous",
+      "1 pt: effectively computable",
+      "1 pt: terminates",
+      "1 pt: the shampoo instruction never ends, with a fix"
+     ]
+    },
+    {
+     "q": "Explain the difference between an **algorithm**, a **program**, **software** and **hardware**. Then name the **three types of operation** an algorithm uses and give an example of each.",
+     "points": 6,
+     "model": [
+      "Algorithm: a set of steps that defines how a task is performed. Program: a representation of an algorithm in a programming language. Software: programs and algorithms. Hardware: the physical equipment.",
+      "**Basic** (primitive) operations: input, output, arithmetic, e.g. \"set the value of x to 3\".",
+      "**Conditional** operations: e.g. \"if the batter is too dry, add water\".",
+      "**Repeat / loop** operations: e.g. \"repeat steps 2 to 10 until the batter becomes soft\"."
+     ],
+     "marks": [
+      "1 pt: algorithm",
+      "1 pt: program",
+      "1 pt: software and hardware",
+      "1 pt: basic operation with example",
+      "1 pt: conditional with example",
+      "1 pt: repeat with example"
+     ]
+    }
+   ]
   },
   "A2": {
    "hints": {
@@ -774,7 +908,45 @@
      "check": "Case is a decision with more than two outcomes.",
      "trap": "Giving two examples of decision and none of case."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "x = 5 and y = 3. The loop body is \"display x; add 1 to x\" with the condition x < y. How many times does the body run, and what is displayed, for a **pre-test** loop and for a **post-test** loop? Explain the general difference.",
+     "points": 4,
+     "model": [
+      "Pre-test: 5 < 3 is false at the start, so the body runs **0 times** and **nothing** is displayed.",
+      "Post-test: the body runs first: it displays **5**, x becomes 6, then 6 < 3 is false and the loop ends: **1 run**.",
+      "A pre-test (while) loop checks the condition **before** the body, so it can run 0 times. A post-test (do-while) loop checks **after**, so it always runs at least once."
+     ],
+     "marks": [
+      "1 pt: pre-test runs 0 times, nothing displayed",
+      "1 pt: post-test runs once, displays 5",
+      "2 pts: the general difference (before vs after, minimum 0 vs 1)"
+     ]
+    },
+    {
+     "q": "Write pseudocode that reads **5 numbers** and prints their **average**. Name the algorithm structures you used.",
+     "points": 5,
+     "model": [
+      "Set sum to 0",
+      "Set count to 0",
+      "While count < 5",
+      "    Read x",
+      "    Set sum to sum + x",
+      "    Set count to count + 1",
+      "Set average to sum / 5",
+      "Print average",
+      "Structures: **sequence** (the assignments and print) and **repetition** (the while loop). A pre-test loop with a counter ends after exactly 5 numbers, so the algorithm terminates."
+     ],
+     "marks": [
+      "1 pt: variables initialised (sum and count to 0)",
+      "1 pt: a loop that runs exactly 5 times",
+      "1 pt: reads and accumulates inside the loop and updates the counter",
+      "1 pt: average = sum / 5 printed after the loop",
+      "1 pt: sequence and repetition named"
+     ]
+    }
+   ]
   },
   "S1": {
    "hints": {
@@ -929,7 +1101,41 @@
      "check": "IEEE 754 appears again in lesson D3.",
      "trap": "Swapping them."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Explain the difference between computer **organisation** and computer **architecture**, and state the principle of equivalence of hardware and software.",
+     "points": 4,
+     "model": [
+      "**Architecture** is what the programmer sees: the instruction set, word size, data types and addressing.",
+      "**Organisation** is how the hardware works: control signals, signalling and memory types.",
+      "Example: having a multiply instruction is architecture; implementing it with a dedicated circuit is organisation.",
+      "**Principle of equivalence**: anything done in software can be done in hardware, and anything done in hardware can be done in software."
+     ],
+     "marks": [
+      "1 pt: architecture = programmer's view",
+      "1 pt: organisation = how the hardware works",
+      "1 pt: a correct example",
+      "1 pt: the principle stated in both directions"
+     ]
+    },
+    {
+     "q": "**(a)** What is the cycle time of a 2.5 GHz processor? **(b)** How many bytes are in 16 GB of memory? **(c)** A 250 GB disk is shown by an operating system that counts in 2³⁰. About how many GB does it show? Explain which prefix convention you use in each part.",
+     "points": 5,
+     "model": [
+      "(a) T = 1 / f = 1 / (2.5 × 10⁹) = **0.4 ns**.",
+      "(b) Memory uses binary prefixes: 16 × 2³⁰ = **17 179 869 184 bytes**.",
+      "(c) Disk makers use powers of 10: 250 × 10⁹ / 2³⁰ ≈ **232.8 GB**."
+     ],
+     "marks": [
+      "1 pt: 0.4 ns with 1/f",
+      "1 pt: 2³⁰ used for memory",
+      "1 pt: 17 179 869 184",
+      "1 pt: 250 × 10⁹ / 2³⁰ shown",
+      "1 pt: about 232.8 GB and the powers-of-10 for disks rule"
+     ]
+    }
+   ]
   },
   "S2": {
    "hints": {
@@ -1043,7 +1249,35 @@
      "check": "A Java program runs, but in the end gates do the work.",
      "trap": "Saying each level is separate hardware."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "List the **seven levels** of the computer level hierarchy from top to bottom. Which level does the user work at, and which is made of gates and wires?",
+     "points": 4,
+     "model": [
+      "6 User, 5 High-level language, 4 Assembly language, 3 System software, 2 Machine (ISA), 1 Control, 0 Digital logic.",
+      "The user works at **Level 6**. The gates and wires are **Level 0** (digital logic)."
+     ],
+     "marks": [
+      "3 pts: all seven levels in the right order (2 pts for 5-6, 1 pt for 3-4)",
+      "1 pt: Level 6 user and Level 0 digital logic"
+     ]
+    },
+    {
+     "q": "Compare **microprogrammed** and **hardwired** control. Give one advantage of each.",
+     "points": 4,
+     "model": [
+      "Microprogrammed: a small program stored in the control unit interprets each machine instruction. Advantage: flexible and easy to change. Disadvantage: slower.",
+      "Hardwired: hardware circuits execute the instructions directly. Advantage: fast. Disadvantage: hard to change."
+     ],
+     "marks": [
+      "1 pt: microprogram description",
+      "1 pt: hardwired description",
+      "1 pt: advantage of microprogrammed (flexible)",
+      "1 pt: advantage of hardwired (fast)"
+     ]
+    }
+   ]
   },
   "S3": {
    "hints": {
@@ -1164,7 +1398,42 @@
      "check": "A single-threaded program uses only one core of a multicore chip.",
      "trap": "Treating them as the same thing."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Describe the **fetch-decode-execute** cycle in its steps and say what the program counter does.",
+     "points": 5,
+     "model": [
+      "1. **Fetch**: the control unit fetches the next instruction from memory; the **program counter (PC)** holds the address of that instruction.",
+      "2. **Decode**: the instruction is decoded into a language the ALU understands.",
+      "3. **Fetch operands**: any operands needed are fetched from memory into registers.",
+      "4. **Execute**: the ALU executes the instruction and puts the result in a register or memory."
+     ],
+     "marks": [
+      "1 pt: fetch from memory",
+      "1 pt: PC points to the next instruction",
+      "1 pt: decode",
+      "1 pt: operands into registers",
+      "1 pt: ALU executes and stores the result"
+     ]
+    },
+    {
+     "q": "Explain the **von Neumann bottleneck**. Give one way to reduce it, and explain what a multicore processor adds.",
+     "points": 5,
+     "model": [
+      "Program and data share one memory and there is one data path between the CPU and memory. Every instruction and every operand must cross it, so the fast CPU waits for data: the **bottleneck**.",
+      "A **cache** (small, fast memory next to the CPU) reduces the waiting.",
+      "A **multicore** chip puts several CPUs (cores) on one chip so the computer can multitask; multithreaded programs spread threads across the cores to raise throughput."
+     ],
+     "marks": [
+      "1 pt: one memory shared by program and data",
+      "1 pt: single path CPU-memory",
+      "1 pt: the CPU waits",
+      "1 pt: a valid remedy (cache)",
+      "1 pt: multicore: several cores/multitasking/threads"
+     ]
+    }
+   ]
   },
   "D1": {
    "hints": {
@@ -1328,7 +1597,36 @@
      "check": "Seven bits before the point: the first is worth 64.",
      "trap": "Treating .101 as 0.101 decimal."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Convert 205₁₀ to binary and to hexadecimal. Show the method.",
+     "points": 4,
+     "model": [
+      "Divide by 2: 205 → remainders 1, 0, 1, 1, 0, 0, 1, 1 (205÷2=102 r1, 102÷2=51 r0, 51÷2=25 r1, 25÷2=12 r1, 12÷2=6 r0, 6÷2=3 r0, 3÷2=1 r1, 1÷2=0 r1). Read upward: **11001101₂**.",
+      "Group in fours: 1100 = C, 1101 = D, so **CD₁₆**. Check: 12 × 16 + 13 = 205."
+     ],
+     "marks": [
+      "2 pts: repeated division shown, remainders read bottom to top",
+      "1 pt: 11001101",
+      "1 pt: CD₁₆"
+     ]
+    },
+    {
+     "q": "**(a)** Convert 0.6875₁₀ to binary. **(b)** Convert 11010110.1010₂ to hexadecimal.",
+     "points": 5,
+     "model": [
+      "(a) Repeated multiplication by 2: 0.6875 × 2 = **1**.375; 0.375 × 2 = **0**.75; 0.75 × 2 = **1**.5; 0.5 × 2 = **1**.0. Read top to bottom: **0.1011₂**.",
+      "(b) Group in fours from the binary point: 1101 0110 . 1010 = D 6 . A → **D6.A₁₆**."
+     ],
+     "marks": [
+      "2 pts: the multiplication steps",
+      "1 pt: 0.1011",
+      "1 pt: grouping in fours",
+      "1 pt: D6.A"
+     ]
+    }
+   ]
   },
   "D3": {
    "hints": {
@@ -1498,7 +1796,45 @@
      "check": "5 = 101₂ = 1.01 × 2². ✓",
      "trap": "Forgetting the implied 1 (getting 0.25 × 4 = 1)."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Write **6.5** in IEEE 754 single precision. Give the three fields and the hexadecimal result.",
+     "points": 5,
+     "model": [
+      "6.5 = 110.1₂ = 1.101 × 2².",
+      "Sign = 0 (positive).",
+      "Exponent = 2 + 127 = 129 = 10000001.",
+      "Significand = 101 followed by zeros (the leading 1 is implied and not stored): 10100000000000000000000.",
+      "Bits: 0 | 10000001 | 1010000… → 0100 0000 1101 0000 … = **40D00000₁₆**."
+     ],
+     "marks": [
+      "1 pt: normalised 1.101 × 2²",
+      "1 pt: sign 0",
+      "1 pt: exponent 129 = 10000001",
+      "1 pt: significand 101000…",
+      "1 pt: hex 40D00000"
+     ]
+    },
+    {
+     "q": "Decode the IEEE 754 single-precision number **C0600000₁₆**. Also explain why the exponent field uses a bias of 127.",
+     "points": 5,
+     "model": [
+      "C0600000 = 1100 0000 0110 0000 … → sign **1** | exponent **10000000** | significand 1100000…",
+      "Exponent field 128, so e = 128 − 127 = 1.",
+      "Significand 1.11₂ = 1.75.",
+      "Value = −1.75 × 2¹ = **−3.5**.",
+      "The bias lets the 8-bit field store negative exponents as ordinary positive numbers (e + 127)."
+     ],
+     "marks": [
+      "1 pt: sign and fields found",
+      "1 pt: e = 1",
+      "1 pt: significand 1.75",
+      "1 pt: −3.5",
+      "1 pt: bias lets negative exponents be stored"
+     ]
+    }
+   ]
   },
   "D4": {
    "hints": {
@@ -1615,7 +1951,37 @@
      "check": "Uppercase and lowercase differ only in bit 5 (the 32s bit).",
      "trap": "65 + 7 = 72 (that is H)."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Compare **BCD, EBCDIC, ASCII and Unicode**: say how many bits each uses and give one fact about each.",
+     "points": 4,
+     "model": [
+      "**BCD**: 4 bits per decimal digit (IBM 1950s-60s). **EBCDIC**: 8 bits, 1964, IBM mainframes, based on punched-card codes. **ASCII**: 7 bits, based on telex codes, dominant outside IBM mainframes. **Unicode**: 16 bits in the slides, codes for every language, Java's default; its lowest codes are ASCII."
+     ],
+     "marks": [
+      "1 pt: BCD (4 bits per digit) + fact",
+      "1 pt: EBCDIC (8 bits) + fact",
+      "1 pt: ASCII (7 bits) + fact",
+      "1 pt: Unicode (16 bits in the slides) + fact"
+     ]
+    },
+    {
+     "q": "**(a)** Give the **even parity** bit and the **odd parity** bit for the ASCII character 'A' (65 = 1000001). **(b)** A receiver using even parity gets the 8-bit word 01101101. Is an error detected? Explain. **(c)** Name one limitation of parity.",
+     "points": 5,
+     "model": [
+      "(a) 1000001 has two 1s (even). Even parity: parity bit **0**. Odd parity: parity bit **1**.",
+      "(b) 01101101 has five 1s (odd), but even parity requires an even count, so **an error is detected**.",
+      "(c) Parity cannot say **which** bit is wrong, and it misses **two** flipped bits (the count stays even)."
+     ],
+     "marks": [
+      "1 pt: two 1s counted",
+      "1 pt: even parity bit 0 and odd parity bit 1",
+      "2 pts: five 1s, error detected, with reason",
+      "1 pt: a valid limitation"
+     ]
+    }
+   ]
   },
   "L1": {
    "hints": {
@@ -1740,7 +2106,38 @@
      "check": "Truth table: x = 0 → 0; x = 1 → 1.",
      "trap": "Cancelling x from both terms like in ordinary algebra."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Simplify **F = xy + xy' + x'y** using the Boolean identities. Name the law used at each step.",
+     "points": 4,
+     "model": [
+      "xy + xy' = x(y + y') (distributive).",
+      "y + y' = 1 (inverse), so x · 1 = **x** (identity).",
+      "F = x + x'y.",
+      "x + x'y = (x + x')(x + y) (distributive, OR over AND) = 1 · (x + y) = **x + y**."
+     ],
+     "marks": [
+      "1 pt: combining the first two terms",
+      "1 pt: inverse and identity used",
+      "1 pt: distributive law for x + x'y",
+      "1 pt: final answer x + y"
+     ]
+    },
+    {
+     "q": "**(a)** Use DeMorgan's law to find the complement of F = x'y + z'. **(b)** State the order of precedence of NOT, AND and OR, and explain why (xy)' is not x'y'.",
+     "points": 5,
+     "model": [
+      "(a) Replace each variable by its complement and swap AND with OR: F' = (x + y')·z. Check: (x'y)' = x + y' and (z')' = z, so F' = (x + y')·z.",
+      "(b) NOT first, then AND, then OR. DeMorgan says (xy)' = x' + y' (OR, not AND): complementing swaps the operator."
+     ],
+     "marks": [
+      "2 pts: F' = (x + y')z with the method",
+      "1 pt: precedence NOT, AND, OR",
+      "2 pts: (xy)' = x' + y' with the swap explained"
+     ]
+    }
+   ]
   },
   "L2": {
    "hints": {
@@ -1853,7 +2250,39 @@
      "check": "1 + 1 in binary has sum bit 0: XOR(1, 1) = 0. ✓",
      "trap": "Answering OR (it is also 1 for 11)."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Explain why **NAND is a universal gate** by showing how to build NOT, AND and OR using only NAND gates.",
+     "points": 5,
+     "model": [
+      "**NOT**: NOT x = NAND(x, x) (both inputs tied together).",
+      "**AND**: x AND y = NOT(NAND(x, y)) = NAND(NAND(x, y), NAND(x, y)).",
+      "**OR**: x OR y = NAND(x', y') = NAND(NAND(x, x), NAND(y, y)).",
+      "Because AND, OR and NOT can build any Boolean function, NAND alone can too. NAND gates are also cheap to make."
+     ],
+     "marks": [
+      "1 pt: NOT",
+      "2 pts: AND",
+      "1 pt: OR",
+      "1 pt: conclusion that any function can be built"
+     ]
+    },
+    {
+     "q": "The function F = x + y'z is to be built as a circuit. Which gates and how many are needed? Also state the output of an XOR gate and one use of it.",
+     "points": 4,
+     "model": [
+      "One NOT gate for y', one AND gate for y'·z, one OR gate for x + y'z: **3 gates**, following the precedence NOT, AND, OR.",
+      "XOR is 1 **only when its inputs differ**. It is used in adders (Sum = x ⊕ y) and parity checkers."
+     ],
+     "marks": [
+      "1 pt: NOT",
+      "1 pt: AND and OR",
+      "1 pt: XOR = 1 when inputs differ",
+      "1 pt: valid use (adder or parity)"
+     ]
+    }
+   ]
   },
   "L3": {
    "hints": {
@@ -2031,7 +2460,40 @@
      "check": "Carry look-ahead fixes this by computing the carries in parallel.",
      "trap": "Saying the full adders themselves are slow."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "**(a)** Write the truth table of a **half adder** and give its Sum and Carry formulas. **(b)** Explain how a **full adder** differs. **(c)** What are the outputs of a full adder for x = 1, y = 1, carry-in = 1?",
+     "points": 6,
+     "model": [
+      "(a) 00 → S0 C0; 01 → S1 C0; 10 → S1 C0; 11 → S0 C1. **Sum = x ⊕ y, Carry = xy.**",
+      "(b) A full adder has a third input, the **carry-in**, so adders can be chained (ripple-carry). Sum = x ⊕ y ⊕ z, Carry = xy + z(x ⊕ y). It is two half adders plus an OR gate.",
+      "(c) 1 + 1 + 1 = 11₂: **Sum = 1, Carry = 1**."
+     ],
+     "marks": [
+      "2 pts: truth table",
+      "1 pt: Sum and Carry of the half adder",
+      "1 pt: full adder has carry-in",
+      "1 pt: full adder construction or formulas",
+      "1 pt: Sum = 1, Carry = 1"
+     ]
+    },
+    {
+     "q": "Explain the difference between a **decoder** and a **multiplexer**. A 3-to-8 decoder has input 110 (x the high bit): which output is active? How many select lines does an 8-to-1 MUX need?",
+     "points": 5,
+     "model": [
+      "A **decoder** turns n input bits into one active line out of 2ⁿ outputs (used to select a memory location from an address). A **multiplexer** uses select bits to pick **one data input** and send it to the single output.",
+      "110₂ = 6, so **output line 6** is active.",
+      "An 8-input MUX needs log₂ 8 = **3** select lines."
+     ],
+     "marks": [
+      "1 pt: decoder explained",
+      "1 pt: MUX explained",
+      "1 pt: line 6",
+      "2 pts: 3 select lines with log₂ working"
+     ]
+    }
+   ]
   },
   "L4": {
    "hints": {
@@ -2155,7 +2617,36 @@
      "check": "After 8 pulses it is back at 000.",
      "trap": "Writing 1001 for 9 (that needs 4 bits)."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Explain the difference between **combinational** and **sequential** circuits with one example of each. Then explain the difference between edge-triggered and level-triggered.",
+     "points": 4,
+     "model": [
+      "Combinational: the output depends only on the current inputs (adder, decoder, MUX). Sequential: the output depends on the inputs **and the current state**; it remembers and needs a clock (flip-flop, register).",
+      "**Edge-triggered**: the state changes only at the clock's rising or falling edge. **Level-triggered**: it can change while the clock is high (or low)."
+     ],
+     "marks": [
+      "1 pt: combinational with example",
+      "1 pt: sequential with example",
+      "1 pt: edge-triggered",
+      "1 pt: level-triggered"
+     ]
+    },
+    {
+     "q": "A JK flip-flop starts with Q = 0. The clock pulses with (J, K) = (1, 0), (0, 0), (1, 1), (1, 1), (0, 1). Give Q after each pulse. What happens for S = R = 1 in an SR flip-flop, and how does JK fix this?",
+     "points": 5,
+     "model": [
+      "(1,0) set → Q = **1**; (0,0) hold → **1**; (1,1) toggle → **0**; (1,1) toggle → **1**; (0,1) reset → **0**.",
+      "In an SR flip-flop S = R = 1 is **undefined** (unstable). In the JK flip-flop J = K = 1 **toggles** the output instead."
+     ],
+     "marks": [
+      "3 pts: Q sequence 1, 1, 0, 1, 0 (1 pt per two to three correct values)",
+      "1 pt: SR 11 undefined",
+      "1 pt: JK 11 toggles"
+     ]
+    }
+   ]
   },
   "M1": {
    "hints": {
@@ -2284,7 +2775,40 @@
      "check": "No human data, yet stronger than the human-trained version.",
      "trap": "Saying it learned from expert games."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Define **artificial intelligence**, say who coined the term and when, and name the factors that made AI take off now.",
+     "points": 4,
+     "model": [
+      "AI is the simulation of human intelligence processes by machines.",
+      "John **McCarthy** coined the term in **1955**.",
+      "AI took off now because of **data** (huge amounts), **hardware / computing power** and better **algorithms** (plus community, tools and investment)."
+     ],
+     "marks": [
+      "1 pt: definition",
+      "1 pt: McCarthy",
+      "1 pt: 1955",
+      "1 pt: data, computing power, algorithms"
+     ]
+    },
+    {
+     "q": "Explain the three kinds of AI (**ANI, AGI, ASI**). Which exist today? Give two examples of ANI and name the three capabilities of narrow AI.",
+     "points": 5,
+     "model": [
+      "**ANI** (narrow): does one task well. **AGI** (general): could do anything a human can. **ASI** (superhuman): far surpasses the brightest human minds.",
+      "Only **ANI** exists today. Examples: smart speaker, translator, self-driving car.",
+      "Capabilities: **learning**, **perception**, **cognition**."
+     ],
+     "marks": [
+      "1 pt: ANI",
+      "1 pt: AGI and ASI",
+      "1 pt: only ANI exists",
+      "1 pt: two examples of ANI",
+      "1 pt: learning, perception, cognition"
+     ]
+    }
+   ]
   },
   "M2": {
    "hints": {
@@ -2475,7 +2999,37 @@
      "check": "Without a background class the model must always pick one of your objects.",
      "trap": "Naming a .py file as the export."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "List the **7 steps of machine learning** in order. Why does training often use the cloud?",
+     "points": 4,
+     "model": [
+      "1 Gathering data, 2 Preparing the data, 3 Choosing a model, 4 Training, 5 Evaluation, 6 Hyperparameter tuning, 7 Prediction.",
+      "Training needs a lot of **storage and computing power**, so big-data training uses cloud storage and a distributed compute engine."
+     ],
+     "marks": [
+      "3 pts: seven steps in order (2 pts for 5-6, 1 pt for 3-4)",
+      "1 pt: cloud gives storage and compute"
+     ]
+    },
+    {
+     "q": "Compare **supervised**, **unsupervised** and **reinforcement** learning. Classify each task: (i) predicting tomorrow's temperature, (ii) deciding if an email is spam, (iii) grouping shoppers with no labels.",
+     "points": 6,
+     "model": [
+      "**Supervised**: labelled data with desired outputs; tasks classification and regression. **Unsupervised**: unlabelled data; tasks clustering and association. **Reinforcement**: an agent learns a policy from rewards and penalties from its environment.",
+      "(i) supervised **regression** (a number). (ii) supervised **classification** (a category). (iii) unsupervised **clustering**."
+     ],
+     "marks": [
+      "1 pt: supervised described",
+      "1 pt: unsupervised described",
+      "1 pt: reinforcement described",
+      "1 pt: (i) regression",
+      "1 pt: (ii) classification",
+      "1 pt: (iii) clustering"
+     ]
+    }
+   ]
   },
   "N1": {
    "hints": {
@@ -2612,7 +3166,39 @@
      "check": "The methods were old; the resources were new.",
      "trap": "Saying deep learning was invented in the 2010s."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "A perceptron has inputs x = (1, 3, −2), weights w = (0.5, −1, 0.25) and bias b = 2. Calculate z, and give the output with a step activation, with ReLU and with a sigmoid.",
+     "points": 5,
+     "model": [
+      "z = 1·0.5 + 3·(−1) + (−2)·0.25 + 2 = 0.5 − 3 − 0.5 + 2 = **−1**.",
+      "Step: z < 0 → **0**. ReLU: max(0, −1) = **0**. Sigmoid: 1 / (1 + e¹) = 1 / 3.718 ≈ **0.269**."
+     ],
+     "marks": [
+      "2 pts: z = −1 with working",
+      "1 pt: step 0",
+      "1 pt: ReLU 0",
+      "1 pt: sigmoid ≈ 0.269"
+     ]
+    },
+    {
+     "q": "A multi-layer perceptron has layers of 5, 6, 4 and 2 nodes (input, two hidden layers, output). Count the neurons, weights, biases and learnable parameters. State your convention.",
+     "points": 5,
+     "model": [
+      "Input nodes only pass values in, so neurons = 6 + 4 + 2 = **12**.",
+      "Weights = 5×6 + 6×4 + 4×2 = 30 + 24 + 8 = **62**.",
+      "Biases = one per neuron = **12**.",
+      "Parameters = 62 + 12 = **74**."
+     ],
+     "marks": [
+      "1 pt: 12 neurons with the convention",
+      "2 pts: 62 weights with working",
+      "1 pt: 12 biases",
+      "1 pt: 74 parameters"
+     ]
+    }
+   ]
   },
   "N2": {
    "hints": {
@@ -2762,7 +3348,40 @@
      "check": "A good learning rate makes the loss fall steadily.",
      "trap": "Saying a larger rate is always faster."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "One gradient-descent step for the perceptron ŷ = w·x with loss L = (y − ŷ)². Start with w = 0.8, learning rate η = 0.01 and the sample (x, y) = (3, 3.3). Calculate ŷ, the loss, the gradient, the new w and the new loss.",
+     "points": 5,
+     "model": [
+      "ŷ = 0.8 × 3 = **2.4**. Loss = (3.3 − 2.4)² = 0.9² = **0.81**.",
+      "Gradient ∂L/∂w = −2x(y − ŷ) = −2 × 3 × 0.9 = **−5.4**.",
+      "w ← 0.8 − 0.01 × (−5.4) = **0.854**.",
+      "New ŷ = 0.854 × 3 = 2.562; new loss = (3.3 − 2.562)² ≈ **0.545**, smaller than 0.81."
+     ],
+     "marks": [
+      "1 pt: ŷ and loss",
+      "1 pt: gradient formula used",
+      "1 pt: −5.4",
+      "1 pt: w = 0.854",
+      "1 pt: new loss about 0.545, decreased"
+     ]
+    },
+    {
+     "q": "Explain the role of the **loss function**, the **learning rate** and **backpropagation** in training a neural network. Why do we subtract the gradient?",
+     "points": 4,
+     "model": [
+      "The **loss function** measures how far predictions are from the true labels (e.g. squared error). The **learning rate** η sets the size of each update step. **Backpropagation** computes ∂L/∂w for every parameter with the chain rule, working backwards from the loss.",
+      "The gradient points **uphill** (towards higher loss), so we subtract it to go downhill."
+     ],
+     "marks": [
+      "1 pt: loss function",
+      "1 pt: learning rate",
+      "1 pt: backpropagation with the chain rule",
+      "1 pt: subtract because the gradient points uphill"
+     ]
+    }
+   ]
   },
   "N3": {
    "hints": {
@@ -2918,7 +3537,39 @@
      "check": "A 3 × 3 filter on an RGB image has 3 × 3 × 3 = 27 weights, used everywhere.",
      "trap": "Saying weight sharing means layers share weights."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "A 28 × 28 image goes through a 5 × 5 filter with stride 1. Calculate the output size **(a)** with no padding, **(b)** with padding 2, and **(c)** after 2 × 2 max pooling with stride 2 on the output of (a). State the formula.",
+     "points": 5,
+     "model": [
+      "Formula: output = (W − F + 2P) / S + 1.",
+      "(a) (28 − 5 + 0)/1 + 1 = **24 × 24**.",
+      "(b) (28 − 5 + 4)/1 + 1 = **28 × 28** (same padding, P = (F − 1)/2 = 2).",
+      "(c) 2 × 2 pooling with stride 2 halves each side: **12 × 12**."
+     ],
+     "marks": [
+      "1 pt: formula",
+      "1 pt: 24 × 24",
+      "1 pt: 28 × 28",
+      "2 pts: 12 × 12 with the halving explained"
+     ]
+    },
+    {
+     "q": "Apply 2 × 2 **max pooling** with stride 2 to the 4 × 4 matrix [1 3 2 1 / 4 6 5 0 / 7 2 9 8 / 3 1 4 6]. Then explain what **dropout** is and why it helps.",
+     "points": 5,
+     "model": [
+      "Top-left window (1, 3, 4, 6) → **6**; top-right (2, 1, 5, 0) → **5**; bottom-left (7, 2, 3, 1) → **7**; bottom-right (9, 8, 4, 6) → **9**. Result: [6 5 / 7 9].",
+      "**Dropout** randomly switches neurons off during training; a dropped neuron takes part in neither the forward nor the backward pass. The network cannot rely on one neuron, so it **overfits less**."
+     ],
+     "marks": [
+      "2 pts: windows correct",
+      "1 pt: result matrix 2 × 2",
+      "1 pt: dropout described",
+      "1 pt: reduces overfitting"
+     ]
+    }
+   ]
   },
   "T1": {
    "hints": {
@@ -3066,7 +3717,38 @@
      "check": "All four came before or around Ashton's 1999 term.",
      "trap": "Swapping the toaster and the coffee pot."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Define the **Internet of Things**. Who coined the term and in which year? Name two events in its history.",
+     "points": 4,
+     "model": [
+      "The IoT is the network of **smart physical objects** (devices, vehicles, buildings) with sensors/actuators, computation, memory, a power source and connectivity, which collect and exchange data, analyse it and respond: \"connect the unconnected\".",
+      "**Kevin Ashton** coined the term in **1999**.",
+      "Events: the Carnegie Mellon **Coca-Cola machine** (early 1980s); John Romkey's Internet **toaster** (1990); the Cambridge **coffee pot** webcam (1991)."
+     ],
+     "marks": [
+      "1 pt: definition",
+      "1 pt: Ashton",
+      "1 pt: 1999",
+      "1 pt: two correct history events (0.5 each)"
+     ]
+    },
+    {
+     "q": "Give **three differences between IoT and M2M**. Explain how IoT relates to a wireless sensor network (WSN).",
+     "points": 5,
+     "model": [
+      "IoT uses IP networks and needs the Internet; M2M is mainly point-to-point and does not.",
+      "IoT is IP-based with open APIs; M2M is often proprietary with no open API.",
+      "IoT shares data with other applications and scales highly (cloud); M2M shares only between the two parties and has limited scalability.",
+      "A WSN is a set of dedicated sensors that monitor the environment and connect to a central node, not directly to the Internet. **IoT = WSN + Internet + apps + cloud computing + data analytics.**"
+     ],
+     "marks": [
+      "3 pts: three correct differences (1 pt each)",
+      "2 pts: WSN description and the IoT = WSN + extras relation"
+     ]
+    }
+   ]
   },
   "T2": {
    "hints": {
@@ -3234,7 +3916,41 @@
      "check": "Smaller, more frugal, smarter, better connected, more standard.",
      "trap": "Saying cost per device increases."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "What is the difference between a **sensor** and an **actuator**? Give two examples of each.",
+     "points": 4,
+     "model": [
+      "A **sensor senses**: it measures a physical quantity and converts it to an analog or digital signal (e.g. a DHT11 temperature/humidity sensor, a PIR motion sensor).",
+      "An **actuator acts**: it turns a control signal into motion or force (e.g. a relay, a servo motor, a solenoid valve)."
+     ],
+     "marks": [
+      "1 pt: sensor definition",
+      "1 pt: actuator definition",
+      "1 pt: two sensor examples (0.5 each)",
+      "1 pt: two actuator examples (0.5 each)"
+     ]
+    },
+    {
+     "q": "List the **five parts of a smart object**, and use a smart irrigation system as an example to say what each does.",
+     "points": 5,
+     "model": [
+      "1. **Sensor(s)/actuator(s)**: the soil-moisture sensor reads the soil; the solenoid valve opens the water.",
+      "2. **Processing unit**: the microcontroller decides the soil is too dry.",
+      "3. **Memory**: holds the program and readings (on-chip flash).",
+      "4. **Communication unit**: a Wi-Fi module reports to the cloud app.",
+      "5. **Power source**: a battery or mains supply."
+     ],
+     "marks": [
+      "1 pt: sensors/actuators + example role",
+      "1 pt: processing unit + role",
+      "1 pt: memory + role",
+      "1 pt: communication unit + role",
+      "1 pt: power source + role"
+     ]
+    }
+   ]
   },
   "T3": {
    "hints": {
@@ -3377,7 +4093,36 @@
      "check": "Common layer → any device, any server.",
      "trap": "Naming IEEE."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Describe the basic **3-layer IoT architecture**. What is the aim of the oneM2M architecture?",
+     "points": 4,
+     "model": [
+      "**Perception layer**: the physical layer where sensors gather information about the environment. **Network layer**: connects smart things, network devices and servers and transmits and processes sensor data. **Application layer**: delivers application-specific services such as smart home, smart city, smart health.",
+      "**oneM2M** (ETSI) gives a **common services layer** embedded in field devices so heterogeneous devices and software can talk to application servers."
+     ],
+     "marks": [
+      "1 pt: perception",
+      "1 pt: network",
+      "1 pt: application",
+      "1 pt: oneM2M common services layer"
+     ]
+    },
+    {
+     "q": "List the seven layers of the **IoT World Forum** reference model from the bottom, and explain what Layer 3 does with an example.",
+     "points": 6,
+     "model": [
+      "1 Physical devices and controllers, 2 Connectivity, 3 Edge (fog) computing, 4 Data accumulation, 5 Data abstraction, 6 Application, 7 Collaboration and processes.",
+      "Layer 3 processes data as early and as close to the edge as possible: it filters and cleans, reformats and compresses, and does first processing (validation, alerts). Example: a gateway drops duplicate temperature readings and raises an alert above 80 °C."
+     ],
+     "marks": [
+      "3 pts: seven layers in order (2 pts for 5-6, 1 pt for 3-4)",
+      "2 pts: Layer 3 role",
+      "1 pt: a valid example"
+     ]
+    }
+   ]
   },
   "T4": {
    "hints": {
@@ -3523,7 +4268,39 @@
      "check": "30 µA asleep is 300 × the 0.1 µA of the low-power options.",
      "trap": "Only mentioning range."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "Compare **Wi-Fi** and **LoRa** for IoT in terms of data rate, range, power and topology. Which would you use for a battery sensor 5 km away?",
+     "points": 5,
+     "model": [
+      "Wi-Fi: up to 72 Mbps, about 100 m, star topology, high power (30 µA asleep, 251 mA transmitting).",
+      "LoRa: about 50 kbps, about 10 km, star of stars, very low power (0.1 µA asleep).",
+      "For a battery-powered sensor 5 km away choose **LoRa**: only it reaches that distance on a battery for years; the low data rate is enough for small readings."
+     ],
+     "marks": [
+      "1 pt: Wi-Fi data rate and range",
+      "1 pt: LoRa data rate and range",
+      "1 pt: power comparison",
+      "1 pt: topology",
+      "1 pt: LoRa chosen with a reason"
+     ]
+    },
+    {
+     "q": "Explain the difference between **licensed** and **unlicensed** frequency bands with examples. Why is **6LoWPAN** needed for IPv6 over 802.15.4?",
+     "points": 5,
+     "model": [
+      "**Licensed**: users subscribe to a service and get interference protection; long range, e.g. cellular and NB-IoT. **Unlicensed (ISM)**: free, no guarantees or interference protection, e.g. 2.4 GHz and 5 GHz (Wi-Fi, BLE, Zigbee), 915/868 MHz (LoRa).",
+      "IPv6 needs a minimum MTU of **1280 bytes** but an 802.15.4 frame is at most **127 bytes**. **6LoWPAN** fragments and compresses IPv6 so it fits."
+     ],
+     "marks": [
+      "1 pt: licensed with example",
+      "1 pt: unlicensed with example",
+      "1 pt: the contrast (protection vs no guarantee)",
+      "2 pts: 1280 vs 127 bytes and fragment/compress"
+     ]
+    }
+   ]
   },
   "T5": {
    "hints": {
@@ -3717,7 +4494,37 @@
      "check": "Each mode is faster than the one before.",
      "trap": "Putting High Speed above Ultra-Fast."
     }
-   }
+   },
+   "written": [
+    {
+     "q": "A UART link uses **9600 baud, 8N1**. **(a)** How long does one bit last? **(b)** How many bits does one byte take on the line? **(c)** How many bytes per second can be sent, and how long does 480 bytes take?",
+     "points": 5,
+     "model": [
+      "(a) 1 / 9600 ≈ **104 µs**.",
+      "(b) Start bit + 8 data bits + 1 stop bit = **10 bits** per byte.",
+      "(c) 9600 / 10 = **960 bytes per second**. 480 bytes = 4 800 bits; 4 800 / 9600 = **0.5 s**."
+     ],
+     "marks": [
+      "1 pt: 104 µs",
+      "1 pt: 10 bits",
+      "1 pt: 960 bytes/s",
+      "2 pts: 0.5 s with working"
+     ]
+    },
+    {
+     "q": "Compare **UART** and **I²C** (three differences). In I²C, what are the START condition, the STOP condition and an ACK?",
+     "points": 5,
+     "model": [
+      "UART: asynchronous, no clock, start and stop bits and an agreed baud rate; two wires TX and RX; point to point. I²C: synchronous, two wires SDA (data) and SCL (clock), and **addresses** so one master talks to many slaves.",
+      "**START**: SDA goes high → low while SCL is high. **STOP**: SDA goes low → high while SCL is high. **ACK**: the receiver pulls SDA low in the 9th clock period after each byte (a NACK means not acknowledged, e.g. no slave with that address)."
+     ],
+     "marks": [
+      "3 pts: three correct differences",
+      "1 pt: START and STOP",
+      "1 pt: ACK"
+     ]
+    }
+   ]
   },
   "E1": {
    "hints": {
@@ -8860,6 +9667,571 @@
   "examNote": "**Exam format (lecturer's notice, 21 Dec): multiple choice + written, about 5 parts.** Roughly **10 multiple-choice** and **5 written** questions in **120 minutes**. **Open book**: books, notes and written papers are allowed; no electronic devices except a **calculator**. Content is mainly the lectures, and you hand in both answer and question sheets. Practise with the **MCQ mock** and the exam questions in each lesson, and for the written part explain definitions and work calculations in full in the lesson exercises.",
   "method": "Multiple choice and written: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, written exercises and code-checked number drills for the calculation questions.",
   "len": 120,
-  "examInfo": "120 min · about 10 MCQ + 5 written, 5 parts · open book, calculator allowed"
- }
+  "examInfo": "120 min · about 10 MCQ + 5 written, 5 parts · open book, calculator allowed",
+  "mustStudy": [
+   "S3",
+   "D1",
+   "D2",
+   "D3",
+   "L1",
+   "L3",
+   "M2",
+   "N1",
+   "T1",
+   "T5"
+  ],
+  "mustWhy": "Chosen from the exam notice (mainly lecture content, written answers with calculations and explanations): the lessons with worked calculations (number systems, two's complement, IEEE 754, Boolean logic, adders/MUX, perceptron counting, UART), plus the core definitions on von Neumann, machine learning and IoT that the written questions rely on."
+ },
+ "mocks": [
+  {
+   "id": "icsF1",
+   "title": "Final-format mock 1",
+   "minutes": 120,
+   "final": true,
+   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 120 minutes, open book, calculator allowed",
+   "source": "Modelled on the lecturer's notice (21 Dec): about 15 questions in about 5 parts, roughly 10 MCQ and 5 written, 120 min, open book, content mainly the lectures. Pass mark not announced.",
+   "questions": [
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "F2",
+     "points": 1,
+     "q": "Which technology defines the **second** hardware generation?",
+     "options": [
+      "Vacuum tubes",
+      "Integrated circuits",
+      "Transistors",
+      "VLSI microprocessors"
+     ],
+     "correct": 2,
+     "a": [
+      "Second generation = **transistors** (with magnetic core memory). Vacuum tubes are the first, integrated circuits the third, VLSI the fourth."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S1",
+     "points": 1,
+     "q": "What is the cycle time of a **2 GHz** processor?",
+     "options": [
+      "2 ns",
+      "0.5 ns",
+      "0.5 µs",
+      "5 ns"
+     ],
+     "correct": 1,
+     "a": [
+      "T = 1 / f = 1 / (2 × 10⁹) = **0.5 ns**."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S3",
+     "points": 1,
+     "q": "In a von Neumann computer, the **von Neumann bottleneck** is caused by:",
+     "options": [
+      "having too many registers in the CPU",
+      "a single data path between the CPU and memory, shared by instructions and data",
+      "the ALU being slower than the control unit",
+      "using binary instead of decimal"
+     ],
+     "correct": 1,
+     "a": [
+      "Program and data share one memory and one path to the CPU, so the fast CPU waits for data. Caches reduce the problem."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "D1",
+     "points": 1,
+     "q": "Convert 1011 0110₂ to hexadecimal.",
+     "options": [
+      "B6₁₆",
+      "6B₁₆",
+      "D6₁₆",
+      "B3₁₆"
+     ],
+     "correct": 0,
+     "a": [
+      "Group in fours: 1011 = B, 0110 = 6, so **B6₁₆**."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "D2",
+     "points": 1,
+     "q": "What is −20 in 8-bit two's complement?",
+     "options": [
+      "10010100",
+      "11101011",
+      "11101100",
+      "00010100"
+     ],
+     "correct": 2,
+     "a": [
+      "20 = 00010100 → flip: 11101011 → +1: **11101100**. 10010100 is signed magnitude; 11101011 is one's complement."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "D4",
+     "points": 1,
+     "q": "Data bits 1101000 are sent with **even parity**. What is the parity bit?",
+     "options": [
+      "0",
+      "1",
+      "It depends on the baud rate",
+      "Even parity needs two parity bits"
+     ],
+     "correct": 1,
+     "a": [
+      "1101000 has three 1s (odd), so the parity bit must be **1** to make the total even."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "L3",
+     "points": 1,
+     "q": "How many select lines does an **8-to-1 multiplexer** need?",
+     "options": [
+      "2",
+      "8",
+      "4",
+      "3"
+     ],
+     "correct": 3,
+     "a": [
+      "log₂ 8 = **3** select lines."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "L4",
+     "points": 1,
+     "q": "A JK flip-flop with J = 1 and K = 1 at a clock edge:",
+     "options": [
+      "keeps its state",
+      "is undefined",
+      "toggles its output",
+      "is reset to 0"
+     ],
+     "correct": 2,
+     "a": [
+      "J = K = 1 makes the output **toggle** (Q(t+1) = Q(t)'). That is exactly what SR could not do: its 11 input is undefined."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "M2",
+     "points": 1,
+     "q": "A shop groups its customers by buying habits, with **no labels** given. This is:",
+     "options": [
+      "supervised classification",
+      "supervised regression",
+      "reinforcement learning",
+      "unsupervised clustering"
+     ],
+     "correct": 3,
+     "a": [
+      "Unlabelled data and grouping similar items = **unsupervised clustering**."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "N3",
+     "points": 1,
+     "q": "A 28 × 28 image goes through a 3 × 3 filter, no padding, stride 1. The output size is:",
+     "options": [
+      "26 × 26",
+      "25 × 25",
+      "28 × 28",
+      "27 × 27"
+     ],
+     "correct": 0,
+     "a": [
+      "(W − F + 2P)/S + 1 = (28 − 3 + 0)/1 + 1 = **26**."
+     ]
+    },
+    {
+     "part": "Part B: Definitions and comparison",
+     "topic": "S1",
+     "points": 10,
+     "q": "**(a)** Define **Information Technology (IT)** and **Information Systems (IS)** and state the main difference between them. [4]\n**(b)** Compare **computer organisation** and **computer architecture**, with one example of each. [4]\n**(c)** What does the principle of equivalence of hardware and software say? [2]",
+     "a": [
+      "(a) **IT** focuses on the **technology** side: it meets the technology needs of businesses, government, healthcare and schools and keeps the systems running. **IS** focuses on the **information** side: it integrates IT solutions with business processes to reach business goals. Difference: IT = technology first, IS = information and business first.",
+      "(b) **Architecture** is what the programmer sees: instruction set, word size, data types, addressing. **Organisation** is how the hardware makes it work: control signals, signalling, memory types. Example: whether the machine has a multiply instruction is architecture; whether it is carried out by a dedicated circuit or by repeated addition is organisation.",
+      "(c) Anything that can be done in software can also be done in hardware, and vice versa."
+     ],
+     "key": [
+      "1 pt: IT defined (technology needs, keeping systems running)",
+      "1 pt: IS defined (information and business processes, business goals)",
+      "2 pts: the contrast stated clearly (technology first vs information/business first)",
+      "2 pts: architecture = programmer's view vs organisation = how the hardware works (1 pt each)",
+      "2 pts: one correct example of each (1 pt each)",
+      "2 pts: hardware and software interchangeable in both directions (1 pt per direction)"
+     ]
+    },
+    {
+     "part": "Part C: Number systems and data",
+     "topic": "D1",
+     "points": 14,
+     "q": "**(a)** Convert 156.625₁₀ to binary and then to hexadecimal. Show your method. [4]\n**(b)** In **8-bit two's complement** calculate 53 + (−75). Show the binary addition, give the decimal value of the result and say whether overflow occurs, with the reason. [5]\n**(c)** Write −10.75 in **IEEE 754 single precision** and give the answer in hexadecimal. [5]",
+     "a": [
+      "(a) Integer part by repeated division by 2: 156 → remainders 0, 0, 1, 1, 1, 0, 0, 1 → read upward **10011100**. Fraction by repeated multiplication: 0.625 × 2 = **1**.25; 0.25 × 2 = **0**.5; 0.5 × 2 = **1**.0 → .101. So 156.625 = **10011100.101₂**. Group in fours: 1001 1100 . 1010 = **9C.A₁₆**.",
+      "(b) 53 = 00110101. 75 = 01001011 → flip 10110100 → +1 → −75 = **10110101**. Add: 00110101 + 10110101 = **11101010**, no carry out of the sign bit. Value: −128 + 64 + 32 + 8 + 2 = **−22** (= 53 − 75). Carry into the sign bit = 0 and carry out = 0: they are equal, so **no overflow** (a positive plus a negative can never overflow).",
+      "(c) 10.75 = 1010.11₂ = 1.01011 × 2³. Sign = 1 (negative). Exponent = 3 + 127 = 130 = 10000010. Significand = 01011 followed by zeros (the leading 1 is implied). Bits: 1 | 10000010 | 01011000000000000000000 → 1100 0001 0010 1100 0000 … → **C12C0000₁₆**."
+     ],
+     "key": [
+      "1 pt: integer part 10011100 with a visible method",
+      "1 pt: fraction .101 with a visible method",
+      "2 pts: hex 9C.A (1 pt if grouping is right but one digit is wrong)",
+      "1 pt: −75 correctly as 10110101",
+      "1 pt: addition 11101010",
+      "1 pt: decimal value −22",
+      "2 pts: overflow decision with the carry-in/carry-out reason",
+      "1 pt: sign 1 and normalised 1.01011 × 2³",
+      "1 pt: exponent 130 = 10000010",
+      "1 pt: significand 01011000…",
+      "2 pts: correct hex C12C0000 (1 pt if only one hex digit is wrong)"
+     ]
+    },
+    {
+     "part": "Part D: Logic and circuits",
+     "topic": "L1",
+     "points": 10,
+     "q": "A circuit has the Boolean function **F = xy' + z**.\n**(a)** Complete the truth table for F (inputs x, y, z). [3]\n**(b)** Write F in canonical sum-of-products form. [2]\n**(c)** Use DeMorgan's law to write the complement F' with no overall bar. [2]\n**(d)** Explain how a **full adder** differs from a half adder, and give its Sum and Carry outputs for inputs x = 1, y = 1, carry-in = 1. [3]",
+     "a": [
+      "(a) F = 1 for xyz = 001, 011, 100, 101, 111; F = 0 for 000, 010, 110.",
+      "(b) F = x'y'z + x'yz + xy'z' + xy'z + xyz.",
+      "(c) Complement each variable and swap AND with OR: F' = (xy' + z)' = (x' + y)·z'. Check: F' = 1 only for xyz = 000, 010, 110, which matches (x' + y)z'.",
+      "(d) A half adder adds two bits (Sum = x ⊕ y, Carry = xy). A full adder also takes a **carry-in**, so it can be chained: Sum = x ⊕ y ⊕ z, Carry = xy + z(x ⊕ y); it is built from two half adders plus an OR gate. For 1 + 1 + 1 = 11₂: **Sum = 1, Carry = 1**."
+     ],
+     "key": [
+      "3 pts: the truth table, 8 correct rows (2 pts for 6-7 rows, 1 pt for 4-5)",
+      "2 pts: all five minterms (1 pt for 3-4 correct)",
+      "2 pts: F' = (x' + y)z' or an equivalent form, with the method shown (1 pt if one literal is wrong)",
+      "1 pt: full adder has a carry-in input",
+      "1 pt: Sum and Carry formulas or the two-half-adders-plus-OR construction",
+      "1 pt: Sum = 1 and Carry = 1 for 1 + 1 + 1"
+     ]
+    },
+    {
+     "part": "Part E: AI and IoT",
+     "topic": "N1",
+     "points": 8,
+     "q": "**(a)** A perceptron has inputs x = (1, 2, −1), weights w = (0.4, −0.3, 0.5) and bias b = 0.2. Calculate z = w·x + b and give the output with (i) a step activation (1 if z ≥ 0, else 0) and (ii) ReLU. [3]\n**(b)** A multi-layer perceptron has layers of 4, 5 and 3 nodes (input, hidden, output). How many neurons, weights, biases and learnable parameters does it have? State your convention. [3]\n**(c)** In gradient descent we use w ← w − η·∂L/∂w. Explain why we subtract the gradient and what η is. [2]",
+     "a": [
+      "(a) z = 1·0.4 + 2·(−0.3) + (−1)·0.5 + 0.2 = 0.4 − 0.6 − 0.5 + 0.2 = **−0.5**. (i) step: z < 0 → **0**. (ii) ReLU: max(0, −0.5) = **0**.",
+      "(b) Input nodes only pass values in, so neurons = 5 + 3 = **8**. Weights = 4×5 + 5×3 = 20 + 15 = **35**. Biases = one per neuron = **8**. Parameters = 35 + 8 = **43**.",
+      "(c) The gradient points **uphill**, towards larger loss, so moving against it lowers the loss. **η is the learning rate**, the size of each step; too big overshoots, too small is slow."
+     ],
+     "key": [
+      "1 pt: z = −0.5 with working",
+      "1 pt: step output 0",
+      "1 pt: ReLU output 0",
+      "1 pt: 8 neurons (convention stated)",
+      "1 pt: 35 weights",
+      "1 pt: 8 biases and 43 parameters",
+      "1 pt: gradient points towards higher loss, so subtract",
+      "1 pt: η = learning rate (step size)"
+     ]
+    },
+    {
+     "part": "Part E: AI and IoT",
+     "topic": "T4",
+     "points": 8,
+     "q": "**(a)** Give three differences between **IoT** and **M2M**. [3]\n**(b)** A battery-powered soil sensor in a field 5 km from the farmhouse sends one reading an hour. Which access technology from the lectures would you choose, Wi-Fi or LoRa? Give three reasons. [3]\n**(c)** A UART link uses 9600 baud, 8N1. How many bytes per second can it carry, and how long does it take to send 1 200 bytes? Show your working. [2]",
+     "a": [
+      "(a) IoT uses IP networks and needs the Internet; M2M is mainly point-to-point and does not need the Internet. IoT is IP-based with open APIs; M2M is often proprietary with no open API. IoT shares data with other applications and scales highly (cloud); M2M shares only between the two parties and scales poorly.",
+      "(b) **LoRa**: it reaches about 10 km against Wi-Fi's 100 m; it sleeps at about 0.1 µA against Wi-Fi's 30 µA (and Wi-Fi draws about 251 mA when transmitting), so a battery lasts for years; its low data rate (50 kbps) is plenty for one small reading an hour. It uses a sub-1 GHz band with a star-of-stars topology.",
+      "(c) Each byte = 1 start + 8 data + 1 stop = 10 bits, so bytes per second = 9600 / 10 = **960**. Time for 1 200 bytes = 1 200 / 960 = **1.25 s**."
+     ],
+     "key": [
+      "3 pts: three correct IoT vs M2M differences (1 pt each)",
+      "1 pt: LoRa chosen",
+      "2 pts: reasons from range, power and data rate (1 pt each, two reasons needed)",
+      "1 pt: 10 bits per byte and 960 bytes/s",
+      "1 pt: 1.25 s with working"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icsF2",
+   "title": "Final-format mock 2",
+   "minutes": 120,
+   "final": true,
+   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 120 minutes, open book, calculator allowed",
+   "source": "Modelled on the lecturer's notice (21 Dec): about 15 questions in about 5 parts, roughly 10 MCQ and 5 written, 120 min, open book, content mainly the lectures. Pass mark not announced.",
+   "questions": [
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "A1",
+     "points": 1,
+     "q": "Which of these is **not** one of the conditions an algorithm must meet?",
+     "options": [
+      "It must terminate after a finite number of steps",
+      "Each step must be effectively computable",
+      "The steps must be well-ordered and unambiguous",
+      "It must be written in a programming language"
+     ],
+     "correct": 3,
+     "a": [
+      "An algorithm may be written in pseudocode, a flowchart or plain steps. The three conditions are well-ordered/unambiguous, effectively computable and terminating."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S2",
+     "points": 1,
+     "q": "In the computer level hierarchy, which level contains the **control unit**, either microprogrammed or hardwired?",
+     "options": [
+      "Level 1 (Control)",
+      "Level 0 (Digital logic)",
+      "Level 2 (Machine)",
+      "Level 3 (System software)"
+     ],
+     "correct": 0,
+     "a": [
+      "Level 1, the **Control** level, decodes and executes instructions. Level 0 is the gates and wires underneath."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "D1",
+     "points": 1,
+     "q": "What is 45₁₀ in binary?",
+     "options": [
+      "101011",
+      "110101",
+      "101101",
+      "101110"
+     ],
+     "correct": 2,
+     "a": [
+      "45 = 32 + 8 + 4 + 1 = **101101₂** (repeated division: remainders 1, 0, 1, 1, 0, 1 read upward)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "D3",
+     "points": 1,
+     "q": "In IEEE 754 **single precision**, the exponent field has how many bits and what bias?",
+     "options": [
+      "11 bits, bias 1023",
+      "8 bits, bias 127",
+      "8 bits, bias 128",
+      "5 bits, bias 16"
+     ],
+     "correct": 1,
+     "a": [
+      "Single precision: 1 sign bit, **8-bit exponent with bias 127**, 23-bit significand. The 11-bit/1023 pair is double precision."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "L2",
+     "points": 1,
+     "q": "Which pair of gates is **universal** (each can build any Boolean function alone)?",
+     "options": [
+      "AND and OR",
+      "XOR and NOT",
+      "NAND and NOR",
+      "AND and XOR"
+     ],
+     "correct": 2,
+     "a": [
+      "**NAND** and **NOR** are universal: NOT x = NAND(x, x), and AND/OR follow from it."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "M1",
+     "points": 1,
+     "q": "A smart speaker that only recognises voice commands is an example of:",
+     "options": [
+      "ASI",
+      "AGI",
+      "ANI",
+      "a perceptron"
+     ],
+     "correct": 2,
+     "a": [
+      "It does one task well: **ANI** (narrow AI). AGI and ASI do not exist yet."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "N1",
+     "points": 1,
+     "q": "A fully connected network has layers of 3, 4 and 2 nodes (input, hidden, output). How many weights does it have?",
+     "options": [
+      "20",
+      "24",
+      "26",
+      "9"
+     ],
+     "correct": 0,
+     "a": [
+      "Weights = 3×4 + 4×2 = 12 + 8 = **20**. Adding 6 biases gives 26 parameters."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "N2",
+     "points": 1,
+     "q": "With w ← w − η·∂L/∂w, we **subtract** the gradient because:",
+     "options": [
+      "the gradient points toward lower loss",
+      "the learning rate is always negative",
+      "the gradient points uphill, toward higher loss",
+      "the loss must become negative"
+     ],
+     "correct": 2,
+     "a": [
+      "The gradient points where the loss grows, so we move against it."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "T3",
+     "points": 1,
+     "q": "In the IoT World Forum reference model, **Layer 3** is:",
+     "options": [
+      "Connectivity",
+      "Data abstraction",
+      "Application",
+      "Edge (fog) computing"
+     ],
+     "correct": 3,
+     "a": [
+      "Layer 3 = **edge (fog) computing**: filter, clean, reformat and first-process data close to the edge."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "T5",
+     "points": 1,
+     "q": "In I²C, a **NACK** received after the address byte means:",
+     "options": [
+      "no slave has that address, so the master sends STOP",
+      "the data was received correctly",
+      "the clock is too slow",
+      "the parity bit is wrong"
+     ],
+     "correct": 0,
+     "a": [
+      "A NACK after the address means no slave answers to it; the master then sends a STOP condition."
+     ]
+    },
+    {
+     "part": "Part B: Definitions and comparison",
+     "topic": "A1",
+     "points": 10,
+     "q": "**(a)** Define an **algorithm** and state the three conditions it must meet. [4]\n**(b)** x = 5 and y = 3. The loop body is \"display x; add 1 to x\" and the condition is x < y. How many times does the body run, and what is displayed, for (i) a pre-test loop and (ii) a post-test loop? [3]\n**(c)** Name the four structures every algorithm is built from and give the flowchart symbol used for a decision and for input/output. [3]",
+     "a": [
+      "(a) An algorithm is a set of steps that defines how a task is performed. It must be (1) **well-ordered and unambiguous**, (2) **effectively computable** (every step can actually be carried out) and (3) **terminate** after a finite number of steps. \"Wet hair, lather, rinse, repeat\" fails the third condition: nothing says when to stop.",
+      "(b) (i) Pre-test: the condition 5 < 3 is false at the start, so the body runs **0 times** and nothing is displayed. (ii) Post-test: the body runs first, so it runs **once** and displays **5**; then x = 6, 6 < 3 is false and the loop ends.",
+      "(c) **Sequence, decision, repetition (loop), case.** A decision is a **diamond**; input/output is a **parallelogram** (start/end is a rounded rectangle, a process a rectangle)."
+     ],
+     "key": [
+      "1 pt: correct definition",
+      "3 pts: the three conditions, 1 pt each",
+      "1 pt: pre-test runs 0 times, displays nothing",
+      "2 pts: post-test runs once and displays 5",
+      "1 pt: the four structures named correctly (3 of 4 earns 0.5)",
+      "1 pt: diamond for decision",
+      "1 pt: parallelogram for input/output"
+     ]
+    },
+    {
+     "part": "Part C: Number systems and data",
+     "topic": "D2",
+     "points": 14,
+     "q": "**(a)** In **8-bit two's complement** calculate 38 + 97. Show the binary addition, the decimal value of the 8-bit result, and say whether overflow occurs and why. [5]\n**(b)** A computer ad says: 1.6 GHz processor, 8 GB memory, 1 TB disk. Calculate (i) the cycle time, (ii) the number of bytes in 8 GB of memory, (iii) the size of the 1 TB disk as an operating system that counts in 2³⁰ would show it (in GB). Explain which prefix convention you use for each. [4]\n**(c)** The 7-bit ASCII code of 'C' is 1000011. (i) Give the 8-bit code with an **even parity** bit added in front. (ii) A receiver using even parity gets 01101101. Is an error detected? (iii) Name one error that parity cannot detect. [5]",
+     "a": [
+      "(a) 38 = 00100110, 97 = 01100001. Sum: 00100110 + 01100001 = **10000111**. As a signed number: −128 + 4 + 2 + 1 = **−121**, but 38 + 97 = 135 does not fit (the range ends at +127). Carry into the sign bit = 1, carry out = 0: they differ, so **overflow**. Also: two positives gave a negative.",
+      "(b) (i) T = 1 / (1.6 × 10⁹) = **0.625 ns**. (ii) Memory uses powers of 2: 8 × 2³⁰ = **8 589 934 592 bytes**. (iii) Disks use powers of 10: 1 TB = 10¹² bytes; 10¹² / 2³⁰ ≈ **931 GB** as the operating system shows it.",
+      "(c) (i) 'C' = 1000011 has three 1s (odd), so the parity bit is 1: **11000011**. (ii) 01101101 has five 1s (odd), but even parity needs an even count, so **an error is detected**. (iii) Parity misses **two flipped bits** (the count stays the same); it also cannot say **which** bit is wrong."
+     ],
+     "key": [
+      "1 pt: 38 and 97 in binary, correct addition 10000111",
+      "1 pt: decimal value −121 (or noting the result is wrong)",
+      "2 pts: overflow identified with the carry-in/carry-out rule",
+      "1 pt: reasoning that two positives gave a negative (or 135 > 127)",
+      "1 pt: cycle time 0.625 ns",
+      "1 pt: 8 589 934 592 bytes using 2³⁰",
+      "1 pt: about 931 GB (10¹² / 2³⁰)",
+      "1 pt: the convention explained (powers of 2 for memory, 10 for disks and speeds)",
+      "2 pts: parity bit 1 (three 1s counted) and code 11000011",
+      "2 pts: five 1s counted, error detected",
+      "1 pt: a valid limitation (two flipped bits, or cannot locate the error)"
+     ]
+    },
+    {
+     "part": "Part D: Logic and circuits",
+     "topic": "L3",
+     "points": 10,
+     "q": "**(a)** A 3-to-8 decoder receives the input x y z = 1 0 1 (x is the high bit). Which output line is active, and what is the decoder used for in a computer? [3]\n**(b)** A 4-to-1 multiplexer has select lines S₁S₀ = 10. Which input reaches the output? How many select lines would a 16-input multiplexer need? [3]\n**(c)** A JK flip-flop starts with Q = 1. At four clock pulses (J, K) = (0, 1), (1, 1), (0, 0), (1, 1). Give Q after each pulse. [2]\n**(d)** Explain the difference between a combinational and a sequential circuit, with one example of each. [2]",
+     "a": [
+      "(a) 101₂ = 5, so **output line 5** is 1 and all others are 0. A decoder selects a memory location from the address on the bus.",
+      "(b) S₁S₀ = 10₂ = 2, so **input I₂** is passed to the output. A 16-input MUX needs log₂ 16 = **4** select lines.",
+      "(c) Q: 1 → (0,1) reset → **0** → (1,1) toggle → **1** → (0,0) hold → **1** → (1,1) toggle → **0**.",
+      "(d) A combinational circuit's output depends only on its current inputs (example: adder, decoder, MUX). A sequential circuit's output depends on its inputs **and its stored state** and changes on a clock edge (example: flip-flop, register, counter)."
+     ],
+     "key": [
+      "1 pt: output line 5 and the other lines 0",
+      "1 pt: decoder selects a memory location from the address",
+      "1 pt: working 101₂ = 5",
+      "1 pt: input I₂",
+      "2 pts: 4 select lines with log₂ 16 working (1 pt each for the formula and the value)",
+      "1 pt: first two Q values correct (0, 1)",
+      "1 pt: last two Q values correct (1, 0)",
+      "1 pt: combinational defined with an example",
+      "1 pt: sequential defined with an example (state and clock)"
+     ]
+    },
+    {
+     "part": "Part E: AI and IoT",
+     "topic": "N3",
+     "points": 8,
+     "q": "**(a)** Name the three types of machine learning and give one example task for each. [3]\n**(b)** A 28 × 28 image is processed by a 5 × 5 filter with stride 1. Calculate the output size (i) with no padding, (ii) with padding 2, then (iii) the size after a 2 × 2 max pooling with stride 2 applied to the no-padding output. [3]\n**(c)** What does dropout do during training, and why does it help? [2]",
+     "a": [
+      "(a) **Supervised** (labelled data): e.g. classify spam / predict a house price. **Unsupervised** (unlabelled): e.g. cluster customers by buying habits. **Reinforcement** (agent learns from rewards and punishments): e.g. a game-playing bot.",
+      "(b) Output = (W − F + 2P)/S + 1. (i) (28 − 5 + 0)/1 + 1 = **24 × 24**. (ii) (28 − 5 + 4)/1 + 1 = **28 × 28** (same padding, P = (F − 1)/2 = 2). (iii) Max pooling 2 × 2, stride 2 halves each side: **12 × 12**.",
+      "(c) Dropout **randomly switches neurons off** during training; a dropped neuron takes part in neither the forward nor the backward pass. The network cannot rely on any single neuron, so it **overfits less**."
+     ],
+     "key": [
+      "1 pt: all three types named",
+      "2 pts: matching example for each type (2 correct = 1 pt)",
+      "1 pt: 24 × 24 with the formula",
+      "1 pt: 28 × 28",
+      "1 pt: 12 × 12",
+      "1 pt: neurons randomly switched off in training",
+      "1 pt: reduces overfitting / no reliance on one neuron"
+     ]
+    },
+    {
+     "part": "Part E: AI and IoT",
+     "topic": "T3",
+     "points": 8,
+     "q": "**(a)** List the seven layers of the IoT World Forum reference model, from Layer 1 to Layer 7. [3]\n**(b)** Explain what Layer 3 does and why it is useful. [2]\n**(c)** Give three differences between UART and I²C. [3]",
+     "a": [
+      "(a) 1 Physical devices and controllers, 2 Connectivity, 3 Edge (fog) computing, 4 Data accumulation, 5 Data abstraction, 6 Application, 7 Collaboration and processes.",
+      "(b) Layer 3 processes data **as early and as close to the edge as possible**: it filters and cleans, reformats and compresses, and does first processing such as validation and alerts. Less raw data travels up and alerts come faster.",
+      "(c) UART is **asynchronous** (no clock, start and stop bits, an agreed baud rate); I²C is **synchronous** with a clock line SCL. UART uses TX and RX (point to point); I²C uses **SDA and SCL** and **addresses** so one master can talk to many slaves. I²C devices ACK each byte; UART has an optional parity bit for error checking."
+     ],
+     "key": [
+      "3 pts: all seven layers in the right order (2 pts for 5-6 correct, 1 pt for 3-4)",
+      "1 pt: edge processing close to the source (filter, clean, compress, alerts)",
+      "1 pt: the benefit (less data upstream, faster response)",
+      "3 pts: three valid differences (1 pt each)"
+     ]
+    }
+   ]
+  }
+ ],
+ "dropMocks": [
+  "icsA",
+  "icsB"
+ ]
 }

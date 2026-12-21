@@ -4574,5 +4574,1165 @@
     "Not required for .c files."
    ]
   }
- }
+ },
+ "course": {
+  "mustStudy": [
+   "C3",
+   "C6",
+   "C9",
+   "C11",
+   "C13",
+   "C14",
+   "C15"
+  ],
+  "mustWhy": "The final is almost all trace-the-code questions, and the heaviest topics (functions with pointers, pointers, malloc/free, structs and linked lists) all build on operators (C3), loops (C6) and pointers (C11); these seven carry the most questions and the others depend on them."
+ },
+ "mocks": [
+  {
+   "id": "progF1",
+   "title": "Final-format mock 1",
+   "minutes": 90,
+   "final": true,
+   "format": "50 multiple-choice questions × 2 points = 100 points, 90 minutes, open book; most questions show code and ask what it prints",
+   "source": "Modelled on the real final (50 multiple-choice questions, 90 minutes, open book) and the lecturer's topic list: preprocessor, functions (call by value/pointer, main with arguments), recursion, pointers incl. double and function pointers, struct/typedef, malloc/free, linked lists, plus the basics. Every code output was checked by compiling with gcc and running it. Pass mark not announced.",
+   "questions": [
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C1",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "printf(\"%d\", 3);\nprintf(\"+%d\\n\", 4);\nprintf(\"=%d\", 3 + 4);"
+       }
+      }
+     ],
+     "options": [
+      "3+4=7 on one line",
+      "3+4, then =7 on the next line",
+      "3+4, then = 7 with a space on the next line",
+      "3+4=12 on one line"
+     ],
+     "correct": 1,
+     "a": [
+      "The first call prints `3`, the second `+4` and a newline, the third `=7` (no newline at the end). printf adds nothing by itself."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C2",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "unsigned char c = 250;\nc = c + 10;\nprintf(\"%d\\n\", c);"
+       }
+      }
+     ],
+     "options": [
+      "260",
+      "250",
+      "4",
+      "-6"
+     ],
+     "correct": 2,
+     "a": [
+      "An unsigned char holds 0–255. 250 + 10 = 260 wraps around: 260 − 256 = 4."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C2",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a = 5;\nfloat f = a / 2;\nprintf(\"%.2f %d\\n\", f, (int)(a / 2.0));"
+       }
+      }
+     ],
+     "options": [
+      "2.50 2",
+      "2.50 3",
+      "2.00 3",
+      "2.00 2"
+     ],
+     "correct": 3,
+     "a": [
+      "`a / 2` is integer division = 2, stored as 2.00. `a / 2.0` is 2.5 and the cast truncates it to 2."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C2",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "char c = 'A';\nc += 3;\nprintf(\"%c %d\\n\", c, c - 'A');"
+       }
+      }
+     ],
+     "options": [
+      "D 68",
+      "D 3",
+      "A 3",
+      "68 3"
+     ],
+     "correct": 1,
+     "a": [
+      "'A' is 65; +3 gives 68 = 'D'. `%c` prints the character D; `c - 'A'` = 68 − 65 = 3."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C3",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a = 3, b = 4;\nint c = a++ * 2 + --b;\nprintf(\"%d %d %d\\n\", a, b, c);"
+       }
+      }
+     ],
+     "options": [
+      "4 3 9",
+      "4 3 11",
+      "4 4 10",
+      "3 3 9"
+     ],
+     "correct": 0,
+     "a": [
+      "`a++` gives 3 (then a = 4): 3·2 = 6. `--b` makes b = 3 first: 6 + 3 = 9."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C3",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int r = 2 + 3 * 4 % 5 - 1;\nprintf(\"%d\\n\", r);"
+       }
+      }
+     ],
+     "options": [
+      "13",
+      "-1",
+      "3",
+      "1"
+     ],
+     "correct": 2,
+     "a": [
+      "`*` and `%` have the same precedence, left to right: (3 · 4) % 5 = 12 % 5 = 2. Then 2 + 2 − 1 = 3."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C3",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int x = 6, y = 3;\nprintf(\"%d %d %d %d\\n\", x & y, x | y, x ^ y, x << 2);"
+       }
+      }
+     ],
+     "options": [
+      "1 1 5 24",
+      "2 7 5 24",
+      "2 7 5 12",
+      "2 7 5 1"
+     ],
+     "correct": 1,
+     "a": [
+      "6 = 110, 3 = 011: AND 010 = 2, OR 111 = 7, XOR 101 = 5. `x << 2` multiplies by 4 = 24."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C4",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "printf(\"[%5.1f][%-6d][%03d]\\n\", 3.14159, 42, 7);"
+       }
+      }
+     ],
+     "options": [
+      "[3.1  ][42    ][007]",
+      "[  3.1][    42][007]",
+      "[  3.1][42    ][007]",
+      "[3.1][42][7]"
+     ],
+     "correct": 2,
+     "a": [
+      "`%5.1f` = one decimal, width 5, right-aligned: `  3.1`. `%-6d` pads on the right. `%03d` pads with zeros."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C4",
+     "points": 2,
+     "q": [
+      "The input typed by the user is `12 abc`. What does this program print?",
+      {
+       "code": {
+        "text": "int n;\nchar w[10];\nint k = scanf(\"%d %s\", &n, w);\nprintf(\"%d %d %s\\n\", k, n, w);"
+       }
+      }
+     ],
+     "options": [
+      "2 12 abc",
+      "12 12 abc",
+      "1 12 abc",
+      "2 0 abc"
+     ],
+     "correct": 0,
+     "a": [
+      "scanf returns the number of items it read successfully: here 2 (the int and the string)."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C4",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int n = printf(\"%d%d\", 12, 345);\nprintf(\" %d\\n\", n);"
+       }
+      }
+     ],
+     "options": [
+      "12345 2",
+      "12 345 2",
+      "12345 5",
+      "12345 0"
+     ],
+     "correct": 2,
+     "a": [
+      "The first printf prints `12345` (no space) and returns the number of characters printed, 5."
+     ]
+    },
+    {
+     "part": "Part A: Basics (types, operators, I/O, gcc)",
+     "topic": "C17",
+     "points": 2,
+     "q": "Which command builds `main.c` with all warnings and debug information into a program called `app`, and runs it only if the build succeeded?",
+     "options": [
+      "`gcc -Wall -g main.c -o app || ./app`",
+      "`gcc -Wall -g main.c -o app && ./app`",
+      "`gcc -c -Wall -g main.c -o app && ./app`",
+      "`gcc -E -Wall main.c -o app && ./app`"
+     ],
+     "correct": 1,
+     "a": [
+      "`-Wall` = warnings, `-g` = debug info for gdb, `-o app` names the program, and `&&` runs `./app` only if gcc succeeded. `||` runs it only on failure; `-c` stops at an object file and `-E` after preprocessing, so neither makes a runnable program."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C5",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int x = 2;\nswitch (x) {\n    case 1: printf(\"a\");\n    case 2: printf(\"b\");\n    case 3: printf(\"c\"); break;\n    default: printf(\"d\");\n}"
+       }
+      }
+     ],
+     "options": [
+      "b",
+      "c",
+      "bcd",
+      "bc"
+     ],
+     "correct": 3,
+     "a": [
+      "x = 2 jumps to `case 2`: prints b, falls through to `case 3`: prints c, then `break` leaves the switch."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C5",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a = 0;\nif (a = 5) printf(\"yes\");\nelse printf(\"no\");\nprintf(\" %d\\n\", a);"
+       }
+      }
+     ],
+     "options": [
+      "no 0",
+      "yes 0",
+      "yes 5",
+      "no 5"
+     ],
+     "correct": 2,
+     "a": [
+      "`a = 5` is an assignment, not a comparison: it sets a to 5 and its value 5 is true. (gcc -Wall warns about it.)"
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C6",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int c = 0;\nfor (int i = 1; i <= 4; i++)\n    for (int j = i; j <= 4; j++)\n        if ((i + j) % 2 == 0) c++;\nprintf(\"%d\\n\", c);"
+       }
+      }
+     ],
+     "options": [
+      "8",
+      "6",
+      "10",
+      "4"
+     ],
+     "correct": 1,
+     "a": [
+      "Pairs (i, j) with j ≥ i and i + j even: (1,1), (1,3), (2,2), (2,4), (3,3), (4,4) = 6."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C6",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int i = 0, s = 0;\nwhile (1) {\n    i++;\n    if (i % 3 == 0) continue;\n    if (i > 8) break;\n    s += i;\n}\nprintf(\"%d %d\\n\", i, s);"
+       }
+      }
+     ],
+     "options": [
+      "10 27",
+      "10 36",
+      "9 27",
+      "8 27"
+     ],
+     "correct": 0,
+     "a": [
+      "s adds 1, 2, 4, 5, 7, 8 = 27 (multiples of 3 are skipped). i = 9 is skipped by continue; i = 10 is > 8, so break leaves with i = 10."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C6",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int n = 100;\ndo {\n    n /= 2;\n} while (n > 10);\nprintf(\"%d\\n\", n);"
+       }
+      }
+     ],
+     "options": [
+      "6",
+      "12",
+      "3",
+      "50"
+     ],
+     "correct": 0,
+     "a": [
+      "n goes 50, 25, 12 (still > 10), 6 (stop)."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C7",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint *p = &m[0][0];\nprintf(\"%d %d %d\\n\", m[1][0], *(p + 4), (int)(sizeof m / sizeof m[0][0]));"
+       }
+      }
+     ],
+     "options": [
+      "4 5 24",
+      "4 5 6",
+      "4 4 6",
+      "3 5 6"
+     ],
+     "correct": 1,
+     "a": [
+      "Row-major layout: 1 2 3 4 5 6. `m[1][0]` = 4, `*(p + 4)` = 5, and 24 bytes / 4 bytes per int = 6 elements."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C7",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a[5] = {5, 4, 3, 2, 1};\nfor (int i = 1; i < 5; i++)\n    a[i] += a[i - 1];\nprintf(\"%d %d\\n\", a[2], a[4]);"
+       }
+      }
+     ],
+     "options": [
+      "7 3",
+      "12 14",
+      "9 12",
+      "12 15"
+     ],
+     "correct": 3,
+     "a": [
+      "Each element adds the already updated previous one: 5, 9, 12, 14, 15."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C7",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a[6] = {1, 2};\na[a[1]] = 9;\nprintf(\"%d %d %d\\n\", a[1], a[2], a[5]);"
+       }
+      }
+     ],
+     "options": [
+      "9 0 0",
+      "2 9 0",
+      "2 0 0",
+      "1 9 0"
+     ],
+     "correct": 1,
+     "a": [
+      "a = {1, 2, 0, 0, 0, 0}. `a[a[1]]` is a[2], which becomes 9. The unlisted a[5] is 0."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C8",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "char s[] = \"hello\";\ns[0] = 'J';\ns[4] = '\\0';\nprintf(\"%s %d\\n\", s, (int)strlen(s));"
+       }
+      }
+     ],
+     "options": [
+      "Jello 5",
+      "Jell 5",
+      "Jell 4",
+      "Jello 4"
+     ],
+     "correct": 2,
+     "a": [
+      "The string becomes J e l l '\\0': printing stops at the '\\0' and strlen counts 4."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C8",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "char a[20] = \"ab\";\nstrcat(a, \"cd\");\na[1] = '\\0';\nstrcat(a, \"xyz\");\nprintf(\"%s %d\\n\", a, (int)strlen(a));"
+       }
+      }
+     ],
+     "options": [
+      "axyz 4",
+      "abcdxyz 7",
+      "axyz 5",
+      "axyzcd 6"
+     ],
+     "correct": 0,
+     "a": [
+      "a = \"abcd\", then a[1] = '\\0' cuts it to \"a\"; appending \"xyz\" gives \"axyz\" (length 4)."
+     ]
+    },
+    {
+     "part": "Part B: Control flow, arrays and strings",
+     "topic": "C8",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "printf(\"%d %d %d\\n\", strcmp(\"cat\", \"cat\") == 0,\n       strcmp(\"Zoo\", \"apple\") > 0,\n       (int)strlen(\"a\\0b\"));"
+       }
+      }
+     ],
+     "options": [
+      "1 1 1",
+      "1 0 3",
+      "0 1 1",
+      "1 0 1"
+     ],
+     "correct": 3,
+     "a": [
+      "Equal strings: strcmp is 0, so the test is 1. 'Z' (90) < 'a' (97), so strcmp(\"Zoo\", \"apple\") is negative and `> 0` is 0. strlen stops at the first '\\0': 1."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C9",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nvoid f(int a, int *b) {\n    a = a + 1;\n    *b = *b + 1;\n    b = &a;\n    *b = *b * 10;\n}\nint main(void) {\n    int x = 1, y = 5;\n    f(x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "1 6",
+      "2 6",
+      "1 60",
+      "20 6"
+     ],
+     "correct": 0,
+     "a": [
+      "x is passed by value, so f only changes its copy a. `*b + 1` changes y to 6. Then b points at the local a, so `*b * 10` changes only a."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C9",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint next(void) {\n    static int n = 3;\n    n += 2;\n    return n;\n}\nint main(void) {\n    int a = next();\n    int b = next();\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "5 5",
+      "3 3",
+      "5 7",
+      "7 9"
+     ],
+     "correct": 2,
+     "a": [
+      "A static variable keeps its value between calls: n = 3 → 5 → 7."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C9",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint g = 10;\nvoid show(void) { printf(\"%d \", g); }\nint main(void) {\n    int g = 1;\n    {\n        int g = 2;\n        g++;\n        show();\n        printf(\"%d \", g);\n    }\n    printf(\"%d\\n\", g);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "1 3 1",
+      "10 3 3",
+      "2 3 1",
+      "10 3 1"
+     ],
+     "correct": 3,
+     "a": [
+      "`show` sees the global g = 10. The inner block has its own g (2, then 3). After the block, main's g = 1 is visible again."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C9",
+     "points": 2,
+     "q": [
+      "The program below is compiled to `a.out` and started as `./a.out x yy zzz`. What does it print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint main(int argc, char *argv[]) {\n    printf(\"%d %s\\n\", argc, argv[argc - 1]);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "4 zzz",
+      "3 zzz",
+      "4 yy",
+      "3 yy"
+     ],
+     "correct": 0,
+     "a": [
+      "argv[0] is the program name, so argc = 4 (a.out, x, yy, zzz). The last argument is argv[3] = \"zzz\"."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C10",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint f(int n) {\n    if (n <= 1) return 1;\n    return f(n - 1) + f(n - 2) + 1;\n}\nint main(void) {\n    printf(\"%d\\n\", f(4));\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "9",
+      "5",
+      "15",
+      "4"
+     ],
+     "correct": 0,
+     "a": [
+      "f(0) = f(1) = 1; f(2) = 1 + 1 + 1 = 3; f(3) = 3 + 1 + 1 = 5; f(4) = 5 + 3 + 1 = 9."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C10",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nvoid bin(int n) {\n    if (n > 1) bin(n / 2);\n    printf(\"%d\", n % 2);\n}\nint main(void) {\n    bin(10);\n    printf(\"\\n\");\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "0101",
+      "10",
+      "1010",
+      "1"
+     ],
+     "correct": 2,
+     "a": [
+      "The recursive call comes first, so the lowest-level digit prints first: bin(1) prints 1, then 2 % 2 = 0, 5 % 2 = 1, 10 % 2 = 0: 1010."
+     ]
+    },
+    {
+     "part": "Part C: Functions and recursion",
+     "topic": "C10",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint g(int a, int b) {\n    return b == 0 ? a : g(b, a % b);\n}\nint main(void) {\n    printf(\"%d\\n\", g(84, 36));\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "12",
+      "6",
+      "36",
+      "4"
+     ],
+     "correct": 0,
+     "a": [
+      "g(84, 36) → g(36, 12) → g(12, 0) = 12 (Euclid's algorithm)."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C11",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a[] = {10, 20, 30, 40, 50};\nint *p = a + 1;\nint *q = p + 2;\nprintf(\"%d %d %d\\n\", *q - *p, (int)(q - p), *(q - 1));"
+       }
+      }
+     ],
+     "options": [
+      "20 8 30",
+      "2 2 30",
+      "20 2 40",
+      "20 2 30"
+     ],
+     "correct": 3,
+     "a": [
+      "p → 20, q → 40. `*q - *p` = 20 (values). `q - p` counts elements: 2. `*(q - 1)` = 30."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C11",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int x = 4, y = 9;\nint *p = &x, *q = &y;\n*p = *q;\nq = p;\n*q = 0;\nprintf(\"%d %d\\n\", x, y);"
+       }
+      }
+     ],
+     "options": [
+      "9 9",
+      "0 9",
+      "0 0",
+      "9 0"
+     ],
+     "correct": 1,
+     "a": [
+      "`*p = *q` copies 9 into x. Then q points at x, and `*q = 0` sets x to 0. y stays 9."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C11",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "char s[] = \"pointer\";\nchar *p = s + 3;\nprintf(\"%c %s %d\\n\", *p, p + 1, (int)(p - s));"
+       }
+      }
+     ],
+     "options": [
+      "t ter 3",
+      "n ter 3",
+      "n ter 4",
+      "n nter 3"
+     ],
+     "correct": 1,
+     "a": [
+      "s = p o i n t e r; p points at index 3 = 'n'. `p + 1` starts at \"ter\". `p - s` = 3."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C11",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int a[4] = {1, 2, 3, 4};\nint *p = a;\np++;\n*p++ = 9;\nprintf(\"%d %d %d\\n\", a[0], a[1], *p);"
+       }
+      }
+     ],
+     "options": [
+      "1 2 9",
+      "1 9 9",
+      "9 2 3",
+      "1 9 3"
+     ],
+     "correct": 3,
+     "a": [
+      "After p++, p points at a[1]. `*p++ = 9` stores 9 at a[1], then moves p to a[2] = 3."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C12",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "int x = 1, y = 2;\nint *p = &x;\nint **pp = &p;\n**pp = 7;\n*pp = &y;\n**pp += 4;\nprintf(\"%d %d %d\\n\", x, y, *p);"
+       }
+      }
+     ],
+     "options": [
+      "11 2 11",
+      "7 6 7",
+      "7 6 6",
+      "7 2 6"
+     ],
+     "correct": 2,
+     "a": [
+      "`**pp = 7` sets x = 7. `*pp = &y` makes p point at y. `**pp += 4` then changes y to 6, and `*p` is y = 6."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C12",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint sub(int a, int b) { return a - b; }\nint main(void) {\n    int (*ops[3])(int, int) = {add, mul, sub};\n    int r = 2;\n    for (int i = 0; i < 3; i++)\n        r = ops[i](r, 3);\n    printf(\"%d\\n\", r);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "15",
+      "5",
+      "8",
+      "12"
+     ],
+     "correct": 3,
+     "a": [
+      "r = add(2, 3) = 5; mul(5, 3) = 15; sub(15, 3) = 12."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C12",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\nint dbl(int x) { return 2 * x; }\nint apply(int (*f)(int), int x, int n) {\n    while (n--)\n        x = f(x);\n    return x;\n}\nint main(void) {\n    printf(\"%d\\n\", apply(dbl, 3, 4));\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "24",
+      "48",
+      "12",
+      "96"
+     ],
+     "correct": 1,
+     "a": [
+      "`apply` calls the function four times: 3 → 6 → 12 → 24 → 48."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C13",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p = malloc(4 * sizeof(int));\n    for (int i = 0; i < 4; i++) p[i] = i * i;\n    p = realloc(p, 6 * sizeof(int));\n    p[4] = 1;\n    p[5] = 2;\n    int s = 0;\n    for (int i = 0; i < 6; i++) s += p[i];\n    printf(\"%d\\n\", s);\n    free(p);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+     ],
+     "correct": 3,
+     "a": [
+      "The first four values 0, 1, 4, 9 survive realloc. Adding p[4] = 1 and p[5] = 2: 14 + 3 = 17."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C13",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(3 * sizeof(int));\n    a[0] = 1; a[1] = 2; a[2] = 3;\n    int *b = a;\n    b[1] = 20;\n    int *c = malloc(3 * sizeof(int));\n    for (int i = 0; i < 3; i++) c[i] = a[i];\n    c[0] = 100;\n    printf(\"%d %d %d\\n\", a[0], a[1], c[1]);\n    free(a); free(c);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "1 2 2",
+      "1 20 20",
+      "1 20 2",
+      "100 20 20"
+     ],
+     "correct": 1,
+     "a": [
+      "`b = a` copies the address, so b[1] = 20 changes a[1] too. c is a separate block with copied values: c[0] = 100 does not touch a[0]."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C13",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    char *s = malloc(6);\n    strcpy(s, \"hello\");\n    char *t = s;\n    t[0] = 'j';\n    printf(\"%s %d\\n\", s, (int)strlen(t));\n    free(s);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "hello 5",
+      "jello 6",
+      "hello 6",
+      "jello 5"
+     ],
+     "correct": 3,
+     "a": [
+      "t is the same block as s, so changing t[0] changes s. The string is still 5 characters long (6 bytes with the '\\0')."
+     ]
+    },
+    {
+     "part": "Part D: Pointers and dynamic memory",
+     "topic": "C13",
+     "points": 2,
+     "q": [
+      "What is true about this code?",
+      {
+       "code": {
+        "text": "int *p = malloc(sizeof(int));\n*p = 5;\nfree(p);\nprintf(\"%d\\n\", *p);"
+       }
+      }
+     ],
+     "options": [
+      "It always prints 5, because free only marks the memory as reusable",
+      "It always prints 0, because free clears the memory",
+      "Undefined behaviour: p is a dangling pointer after free",
+      "It does not compile, because p cannot be used after free"
+     ],
+     "correct": 2,
+     "a": [
+      "After `free(p)` the block no longer belongs to the program. p still holds the old address (a dangling pointer), so reading `*p` is undefined behaviour: it may print 5, garbage or crash. Setting `p = NULL` after free makes such a bug easy to spot."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C14",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\ntypedef struct { int x; int y; } P;\nvoid move(P p)   { p.x += 10; }\nvoid move2(P *p) { p->x += 10; p->y = p->x * 2; }\nint main(void) {\n    P a = {1, 2};\n    move(a);\n    printf(\"%d %d \", a.x, a.y);\n    move2(&a);\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "11 2 11 22",
+      "1 2 11 2",
+      "11 22 11 22",
+      "1 2 11 22"
+     ],
+     "correct": 3,
+     "a": [
+      "`move` receives a copy of the struct, so a is unchanged (1 2). `move2` works through the pointer: x = 11, y = 22."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C14",
+     "points": 2,
+     "q": [
+      "What does this code print? (Assume the usual `#include` lines.)",
+      {
+       "code": {
+        "text": "struct S { int v[3]; };\nstruct S s1 = {{1, 2, 3}};\nstruct S s2 = s1;\ns2.v[0] = 9;\nprintf(\"%d %d\\n\", s1.v[0], s2.v[0]);"
+       }
+      }
+     ],
+     "options": [
+      "9 9",
+      "1 1",
+      "1 9",
+      "9 1"
+     ],
+     "correct": 2,
+     "a": [
+      "Assigning a struct copies all its members, including the array inside. s2 is independent of s1."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C14",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\ntypedef struct { char c; int n; } T;\nint main(void) {\n    T t[3] = {{'a', 1}, {'b', 2}, {'c', 3}};\n    T *p = t;\n    p++;\n    p->n += 5;\n    (p + 1)->c = 'z';\n    printf(\"%c%d %c%d\\n\", t[1].c, t[1].n, t[2].c, t[2].n);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "b7 c3",
+      "b2 z3",
+      "b7 z3",
+      "z2 c3"
+     ],
+     "correct": 2,
+     "a": [
+      "After p++, p points at t[1]: its n becomes 7. `(p + 1)` is t[2], whose c becomes 'z'."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C15",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct node { int v; struct node *next; } Node;\nNode *push(Node *h, int v) {\n    Node *n = malloc(sizeof(Node));\n    n->v = v;\n    n->next = h;\n    return n;\n}\nint main(void) {\n    Node *h = NULL;\n    for (int i = 1; i <= 4; i++)\n        h = push(h, i * i);\n    for (Node *p = h; p != NULL; p = p->next)\n        printf(\"%d%s\", p->v, p->next ? \",\" : \"\\n\");\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "16,9,4,1",
+      "1,4,9,16",
+      "4,3,2,1",
+      "1,2,3,4"
+     ],
+     "correct": 0,
+     "a": [
+      "`push` inserts at the front, so the last value pushed (16) is the head: 16, 9, 4, 1."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C15",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\ntypedef struct node { int v; struct node *next; } Node;\nint main(void) {\n    Node d = {4, NULL}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n    Node *h = &a;\n    Node *p = h;\n    while (p->next->v != 3)\n        p = p->next;\n    p->next = p->next->next;\n    int sum = 0;\n    for (p = h; p != NULL; p = p->next) {\n        printf(\"%d \", p->v);\n        sum += p->v;\n    }\n    printf(\"sum=%d\\n\", sum);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "1 2 4 sum=7",
+      "1 2 3 4 sum=10",
+      "1 2 3 sum=6",
+      "2 4 sum=6"
+     ],
+     "correct": 0,
+     "a": [
+      "p stops at node 2 (its next holds 3). `p->next = p->next->next` links 2 straight to 4, so node 3 is no longer in the list."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C15",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\ntypedef struct node { int v; struct node *next; } Node;\nint main(void) {\n    Node c = {3, NULL}, b = {2, &c}, a = {1, &b};\n    Node *h = &a, *prev = NULL, *cur = h, *nx;\n    while (cur != NULL) {\n        nx = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = nx;\n    }\n    h = prev;\n    printf(\"%d %d %d %d\\n\", h->v, h->next->v, h->next->next->v, a.next == NULL);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "3 2 1 0",
+      "3 2 1 1",
+      "1 2 3 1",
+      "1 2 3 0"
+     ],
+     "correct": 1,
+     "a": [
+      "The loop reverses every link: 3 → 2 → 1, and the old head (node a, value 1) now points to NULL, so `a.next == NULL` is 1."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C15",
+     "points": 2,
+     "q": "Which loop frees every node of the list exactly once without reading freed memory?",
+     "options": [
+      "`while (h != NULL) { Node *next = h->next; free(h); h = next; }`",
+      "`while (h != NULL) { free(h); h = h->next; }`",
+      "`free(h);`",
+      "`for (Node *p = h; p != NULL; p = p->next) free(p->next);`"
+     ],
+     "correct": 0,
+     "a": [
+      "Save the next pointer before freeing the node, then move on. The second loop reads `h->next` after `free(h)` (use after free). `free(h)` alone frees only the head and leaks the rest. The last loop frees nodes twice and never frees the head."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C16",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#define SQ(x) x * x\n#define SUM(a, b) (a) + (b)\nint main(void) {\n    printf(\"%d %d\\n\", SQ(1 + 2), 10 * SUM(2, 3));\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "9 50",
+      "5 50",
+      "9 23",
+      "5 23"
+     ],
+     "correct": 3,
+     "a": [
+      "Macros are text replacement. SQ(1 + 2) becomes 1 + 2 * 1 + 2 = 5. `10 * SUM(2, 3)` becomes 10 * (2) + (3) = 23."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C16",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#define MODE 2\nint main(void) {\n#if MODE == 1\n    printf(\"one\\n\");\n#elif MODE == 2\n    printf(\"two\\n\");\n#else\n    printf(\"other\\n\");\n#endif\n#ifdef DEBUG\n    printf(\"dbg\\n\");\n#endif\n    printf(\"end\\n\");\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "one, then end",
+      "two, then end",
+      "two, dbg, then end",
+      "other, then end"
+     ],
+     "correct": 1,
+     "a": [
+      "MODE is 2, so only the `#elif MODE == 2` branch stays. DEBUG is not defined, so that block is removed."
+     ]
+    },
+    {
+     "part": "Part E: Structs, linked lists and the preprocessor",
+     "topic": "C16",
+     "points": 2,
+     "q": [
+      "What does this program print?",
+      {
+       "code": {
+        "text": "#include <stdio.h>\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\nint main(void) {\n    int i = 3;\n    int m = MAX(i++, 2);\n    printf(\"%d %d\\n\", m, i);\n    return 0;\n}"
+       }
+      }
+     ],
+     "options": [
+      "4 5",
+      "3 4",
+      "3 5",
+      "4 4"
+     ],
+     "correct": 0,
+     "a": [
+      "The macro puts `i++` in the text twice: ((i++) > (2) ? (i++) : (2)). The test uses 3 and makes i = 4; since 3 > 2 it evaluates the second `i++`, giving 4 and i = 5."
+     ]
+    }
+   ]
+  }
+ ]
 }

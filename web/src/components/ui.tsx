@@ -1,3 +1,4 @@
+import { bodyHTML } from '../lib/learn';
 import React, { useEffect, useRef } from 'react';
 import { fmt } from '../lib/learn';
 
@@ -44,3 +45,9 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 }
 
 export function Kbd({ children }: { children: React.ReactNode }) { return <kbd className="kbd">{children}</kbd>; }
+
+/** Text or lesson blocks: strings use the inline formatter, objects/arrays (code, proofs, lists, tables) use the lesson renderer. */
+export function Rich({ s, as = 'div', className }: { s: any; as?: any; className?: string }) {
+  if (typeof s === 'string' || typeof s === 'number') return <F s={s} as={as} className={className} />;
+  return <Html html={bodyHTML(Array.isArray(s) ? s : [s])} className={className} />;
+}

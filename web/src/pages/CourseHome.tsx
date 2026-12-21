@@ -52,13 +52,13 @@ export function CourseHome({ course }: { course: Course }) {
             <ol className="tlist">{ts.map(t => {
               const st = s.topics[tkey(course.id, t.id)]; const n = t.exercises?.length || 0; const ex = st?.ex ? Object.keys(st.ex).length : 0;
               return <li key={t.id}><a href={href(`/c/${course.id}/t/${t.id}`)} className={'trow m' + ms[t.id]}>
-                <span className="tid">{t.id}</span><F s={t.title} className="tt" />
+                <span className="tid">{course.mustStudy?.includes(t.id) && <span className="star" title="Must study to pass" aria-label="Must study to pass">★</span>}{t.id}</span><F s={t.title} className="tt" />
                 <span className="tmeta">{course.examTopics?.[t.id] && <span className="xt" title="On the lecturer's exam topic list">Exam topic {course.examTopics[t.id]}</span>}{t.tutorial ? <span className="exc">Read first</span> : <>{n > 0 && <span className="exc">{ex}/{n} ex</span>}<MasteryDots m={ms[t.id]} /></>}</span>
               </a></li>;
             })}</ol>
           </motion.section>);
       })}
-      <p className="legend">Mastery: {MASTERY_NAMES.map((n, i) => <span key={i}><MasteryDots m={i} /> {i} {n}</span>)}</p>
+      {course.mustStudy?.length ? <p className="legend"><span className="star">★</span> Must study to pass{course.mustWhy ? ': ' + course.mustWhy : ''}</p> : null}<p className="legend">Mastery: {MASTERY_NAMES.map((n, i) => <span key={i}><MasteryDots m={i} /> {i} {n}</span>)}</p>
     </div>
   );
 }

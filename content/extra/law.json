@@ -1,8 +1,21 @@
 {
  "course": {
   "method": "Multiple-choice first: a 198-question bank with detailed keys, the 40 class-quiz questions, a timed MCQ mock with flagging and review. Written answers too: the four-step scenario method (issue, rule, apply, conclusion), assignment questions and written mocks. Revision only: no assignment help.",
-  "examNote": "**Exam format (lecturer's notice, 21 Dec): multiple choice + written questions.** The exact split isn't known yet. Train both: the **MCQ mock** (Mock exams tab), the **class-quiz** questions and lesson **X2** for multiple choice; the **written mocks**, lessons **LA1–LA2** and the four-step method in **X1** (issue, rule, apply, conclusion) for the written scenarios.",
-  "examInfo": "90 min · multiple choice + written"
+  "examNote": "**Exam format (lecturer's notice): about 80% multiple choice and 20% written, 90 minutes.** Start with the **final-format mocks** (Mock exams tab: 40 multiple-choice questions + 2 written scenarios). For speed on multiple choice use the **MCQ mock**, the **class-quiz** questions and lesson **X2**; for the written part use lessons **LA1–LA2** and the four-step method in **X1** (issue, rule, apply, conclusion).",
+  "examInfo": "90 min · about 80% multiple choice + 20% written",
+  "mustStudy": [
+   "G1",
+   "R1",
+   "R5",
+   "R6",
+   "S1",
+   "S2",
+   "S3",
+   "K1",
+   "E3",
+   "G2"
+  ],
+  "mustWhy": "The MCQ bank and the scenario method centre on lawful bases and consent (R5, R6), the principles (R1), what counts as personal data (G1, G2), data subject rights (S1-S3), special categories (K1) and fines (E3), so these carry the most points; the rest of each chapter builds on them."
  },
  "newTopics": [
   {
@@ -4186,5 +4199,1385 @@
    "X1",
    "R5"
   ]
- }
+ },
+ "mocks": [
+  {
+   "id": "lawF1",
+   "title": "Final-format mock 1",
+   "minutes": 90,
+   "final": true,
+   "format": "Part A: 40 multiple choice (2 pts each = 80 pts) + Part B: 2 written scenarios (10 pts each = 20 pts), 90 min, 100 pts total",
+   "source": "Modelled on the lecturer's notice of 21 Dec: multiple choice + written, about 80% / 20% by points; pass mark not known.",
+   "questions": [
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W1",
+     "points": 2,
+     "q": "What most clearly distinguishes a legal rule from a rule of morality or custom?",
+     "options": [
+      "It is followed by more people than any moral rule",
+      "It is always morally better than the custom it replaces",
+      "The state issues or recognises it and backs it with coercion",
+      "It must first be approved by a referendum"
+     ],
+     "correct": 2,
+     "a": [
+      "Law is issued or recognised by the state and enforced by it; morality and custom rest on conscience and social pressure."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W2",
+     "points": 2,
+     "q": "A ministry runs a national campaign explaining a new data-breach duty to small businesses. Which role of law is this mainly?",
+     "options": [
+      "Dispute resolution between businesses and the state",
+      "Protection of property rights",
+      "State organisation and administration",
+      "Education: it forms legal awareness and a culture of compliance"
+     ],
+     "correct": 3,
+     "a": [
+      "Explaining rules to build awareness and compliance is the educational role of law."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W3",
+     "points": 2,
+     "q": "A provincial office wants to publish residents' tax records 'for transparency', but no law gives it that power. What does the rule-of-law asymmetry say?",
+     "options": [
+      "It may, because no law prohibits it",
+      "It may, if most residents approve in a survey",
+      "It may, if it believes the publication is in the public interest",
+      "It may not: state bodies may act only where the law permits"
+     ],
+     "correct": 3,
+     "a": [
+      "State agencies may do only what the law permits; citizens may do what the law does not prohibit."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B1",
+     "points": 2,
+     "q": "A software firm's cloud contract does not say who may use the customer data stored on the platform. Which of the five levels of legal risk is mainly at stake?",
+     "options": [
+      "Contractual risk",
+      "Compliance risk",
+      "Reputation risk",
+      "Strategic risk"
+     ],
+     "correct": 0,
+     "a": [
+      "Ownership and use of customer data is the slides' example of contractual risk."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B2",
+     "points": 2,
+     "q": "A platform's pricing algorithms start moving prices in step with its rivals' algorithms, although nobody agreed anything. Under which core legal area does the 'tacit collusion' question arise?",
+     "options": [
+      "Consumer protection",
+      "Intellectual property",
+      "Competition law",
+      "Electronic transactions"
+     ],
+     "correct": 2,
+     "a": [
+      "Algorithmic pricing and tacit collusion is the open question listed under competition (Competition Law 2018)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B2",
+     "points": 2,
+     "q": "From which date has Vietnam's Personal Data Protection Law 2025 been in force?",
+     "options": [
+      "25 May 2018",
+      "1 January 2026",
+      "1 December 2009",
+      "1 January 2023"
+     ],
+     "correct": 1,
+     "a": [
+      "The PDPL 2025 entered into force on 1 January 2026. 25 May 2018 is the GDPR; 1 December 2009 is the Charter."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P1",
+     "points": 2,
+     "q": "After a breach, a company faces forensic bills and days of system downtime that cost it sales. Which of the six reasons to care about data protection does this mainly illustrate?",
+     "options": [
+      "Enhancing customer trust",
+      "Preventing cyber threats",
+      "Mitigating financial risks",
+      "Protecting individual privacy"
+     ],
+     "correct": 2,
+     "a": [
+      "Direct losses such as downtime and incident costs are the financial-risk reason."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P2",
+     "points": 2,
+     "q": "Which instrument was the first binding international treaty on the automatic processing of personal data?",
+     "options": [
+      "Universal Declaration of Human Rights",
+      "Directive 95/46/EC",
+      "Council of Europe Convention 108",
+      "ICCPR (1966)"
+     ],
+     "correct": 2,
+     "a": [
+      "Convention 108 is the first binding international treaty on automatic processing. The UDHR is not binding and the Directive is EU law."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P2",
+     "points": 2,
+     "q": "Which of these activities falls outside the GDPR?",
+     "options": [
+      "A person keeping friends' phone numbers on their own phone for private use",
+      "A French bakery keeping a customer loyalty list",
+      "A US app tracking the location of users in Spain",
+      "A Berlin start-up storing customer data on servers in Singapore"
+     ],
+     "correct": 0,
+     "a": [
+      "Purely personal or household activity is excluded. The others are established in the EU or monitor people in the EU."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G1",
+     "points": 2,
+     "q": "Which of the following is personal data under Art. 4(1)?",
+     "options": [
+      "A published statistic that 40% of 2,000 respondents are students, raw answers deleted",
+      "The medical history of a person who died in 1990",
+      "A delivery rider's GPS position logged every minute together with the rider number",
+      "The registered capital of a company"
+     ],
+     "correct": 2,
+     "a": [
+      "GPS is location data tied to an identifiable rider. Aggregates, data on the deceased and company data are outside the GDPR."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G1",
+     "points": 2,
+     "q": "A shop's sales table lists customer numbers only; another department keeps the list that links numbers to names. For the shop, the sales table is...",
+     "options": [
+      "not personal data, because no names appear in it",
+      "personal data, because the person can be identified by combining it with information the controller holds",
+      "anonymous as soon as it is shared outside the shop",
+      "personal data only if the link list is stored on the same server"
+     ],
+     "correct": 1,
+     "a": [
+      "Identifiable means singled out directly or indirectly by combining information, by any reasonable means."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G2",
+     "points": 2,
+     "q": "A hospital replaces patient names with codes before sending data to a research team and keeps the code list. The data sent is...",
+     "options": [
+      "anonymised, so the GDPR no longer applies",
+      "anonymised because the names were removed",
+      "not personal data for anyone, since the team has no names",
+      "pseudonymised and still personal data, so the GDPR applies"
+     ],
+     "correct": 3,
+     "a": [
+      "Pseudonymisation is reversible with a key, so the data stays personal data. Only irreversible anonymisation exits the GDPR."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G2",
+     "points": 2,
+     "q": "A start-up says: 'Our customer data is encrypted, so the GDPR does not apply to it.' What is correct?",
+     "options": [
+      "Right: encrypted data can identify no one",
+      "Wrong: encryption is a security measure, and the data stays personal data while someone holds the key",
+      "Right, but only if the key is held by a processor abroad",
+      "Right, but only for special-category data"
+     ],
+     "correct": 1,
+     "a": [
+      "Encryption and pseudonymisation lower risk (Art. 32) but are not exits from the GDPR."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R1",
+     "points": 2,
+     "q": "A privacy notice is a 38-page legal text reached through three links. Which principle is mainly failed?",
+     "options": [
+      "Transparency: information must be concise, intelligible and easily accessible (Art. 12)",
+      "Data minimisation",
+      "Accuracy",
+      "Integrity and confidentiality"
+     ],
+     "correct": 0,
+     "a": [
+      "Hard-to-find, hard-to-read notices breach the transparency element of Art. 5(1)(a)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R2",
+     "points": 2,
+     "q": "A mobile network operator sells movement patterns derived from its customers' network signals to real-estate firms, without telling customers. Which principle is most directly breached?",
+     "options": [
+      "Accuracy, Art. 5(1)(d)",
+      "Purpose limitation, Art. 5(1)(b)",
+      "Storage limitation, Art. 5(1)(e)",
+      "Integrity and confidentiality, Art. 5(1)(f)"
+     ],
+     "correct": 1,
+     "a": [
+      "The data was collected to run the network; selling it is a new, incompatible purpose with no notice (Art. 6(4) factors fail)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R2",
+     "points": 2,
+     "q": "Which further processing is deemed compatible with the original purpose, subject to Art. 89(1) safeguards?",
+     "options": [
+      "Archiving in the public interest, scientific or historical research, and statistics",
+      "Direct marketing to existing customers",
+      "Any use of data that has been pseudonymised",
+      "Any use approved by the company's own DPO"
+     ],
+     "correct": 0,
+     "a": [
+      "Art. 5(1)(b) names only archiving, research and statistics as deemed compatible."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R3",
+     "points": 2,
+     "q": "A pizza-delivery app requires every customer to give their date of birth and national ID number. Which principle is breached?",
+     "options": [
+      "Purpose limitation, Art. 5(1)(b)",
+      "Accuracy, Art. 5(1)(d)",
+      "Storage limitation, Art. 5(1)(e)",
+      "Data minimisation, Art. 5(1)(c)"
+     ],
+     "correct": 3,
+     "a": [
+      "Data must be limited to what is necessary; neither item is needed to deliver a pizza."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R3",
+     "points": 2,
+     "q": "A company keeps the CVs of rejected applicants for five years 'in case a suitable job comes up'. Which principle is mainly breached?",
+     "options": [
+      "Storage limitation, Art. 5(1)(e)",
+      "Accuracy, Art. 5(1)(d)",
+      "Integrity and confidentiality, Art. 5(1)(f)",
+      "Lawfulness of the original collection"
+     ],
+     "correct": 0,
+     "a": [
+      "'We might need it one day' is not a purpose; identifiable data may be kept only as long as necessary."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R4",
+     "points": 2,
+     "q": "Within what time must a controller notify the supervisory authority of a personal data breach that is likely to result in a risk?",
+     "options": [
+      "Within 24 hours of the breach occurring",
+      "Within 30 days of becoming aware",
+      "Without undue delay and, where feasible, within 72 hours of becoming aware (Art. 33)",
+      "Within one month, as for data subject requests"
+     ],
+     "correct": 2,
+     "a": [
+      "Art. 33: 72 hours from awareness, where feasible."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "At a city marathon a runner collapses. The organisers hand the runner's registered allergy information to the paramedics. Which Art. 6 basis fits best?",
+     "options": [
+      "Consent",
+      "Vital interests",
+      "Public task",
+      "Legal obligation"
+     ],
+     "correct": 1,
+     "a": [
+      "Protecting someone's life when they cannot decide for themselves is vital interests (Art. 6(1)(d))."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "A website decides that users who keep scrolling have 'agreed' to advertising cookies. Is this valid consent?",
+     "options": [
+      "Yes: continued use is an implied agreement",
+      "Yes, if the banner stays on screen for at least five seconds",
+      "Yes, as long as the cookies are only for advertising",
+      "No: silence or inactivity is not a clear affirmative act"
+     ],
+     "correct": 3,
+     "a": [
+      "Art. 4(11) requires an unambiguous affirmative act; no pre-ticked boxes, silence or inactivity (Planet49)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "Why can a tax authority not rely on legitimate interests (Art. 6(1)(f)) for its official tasks?",
+     "options": [
+      "Legitimate interests are open only to non-profit organisations",
+      "Art. 6(1) excludes it for public authorities performing their tasks; they need a legal basis in law",
+      "Tax data is always a special category",
+      "Legitimate interests always require consent first"
+     ],
+     "correct": 1,
+     "a": [
+      "Public bodies need a legal basis (public task or legal obligation), which follows the rule-of-law principle."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "Which of the following is NOT part of the three-part test for legitimate interests?",
+     "options": [
+      "Showing there is a legitimate interest (purpose test)",
+      "Showing the processing is necessary for it (necessity test)",
+      "Obtaining the person's signed consent",
+      "Balancing it against the person's rights and expectations (balancing test)"
+     ],
+     "correct": 2,
+     "a": [
+      "Legitimate interests is an alternative to consent; its test is purpose, necessity, balancing."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "A free photo-editing app says: 'Share your contact list with our advertising partners or you cannot use the app.' The contacts are not needed for editing. Consent given this way is...",
+     "options": [
+      "not freely given, because the service is tied to unrelated data processing",
+      "valid, because the user could simply uninstall the app",
+      "valid, as long as the box is unticked by default",
+      "valid, as long as the partners are named in the policy"
+     ],
+     "correct": 0,
+     "a": [
+      "Freely given means a genuine choice; 'consent or no service' for unrelated data is not."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "In Art. 5(1)(a), processing is 'lawful' only if...",
+     "options": [
+      "an Art. 6 basis applies",
+      "an Art. 6 basis applies and the processing breaks no other law",
+      "the person has been informed of the purpose",
+      "a supervisory authority has approved it"
+     ],
+     "correct": 1,
+     "a": [
+      "Lawfulness has two layers: an Art. 6 basis and respect for all other law."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "A firm finds that its marketing mailings had no valid basis. It now says legitimate interests would have fitted, so the earlier mailings were lawful all along. Correct?",
+     "options": [
+      "Yes: a basis found before any fine applies retroactively",
+      "Yes, if no one has complained yet",
+      "No: lawfulness is judged when the processing happens, and a later basis cannot cure it",
+      "Yes, but only if no special-category data was involved"
+     ],
+     "correct": 2,
+     "a": [
+      "The controller must choose the basis before processing (Art. 5(2)); a later basis cannot cure the past."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "A company processed a woman's data unlawfully. She wants it to stop using the data but keep it, because she needs it as evidence in court. Which right fits?",
+     "options": [
+      "Erasure, Art. 17(1)(d)",
+      "Data portability, Art. 20",
+      "Rectification, Art. 16",
+      "Restriction of processing, Art. 18(1)(b)"
+     ],
+     "correct": 3,
+     "a": [
+      "Where processing is unlawful but the person opposes erasure, she may ask for restriction instead."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S1",
+     "points": 2,
+     "q": "An online shop has received a data subject's rights request. By when must it normally respond, and can the period be extended?",
+     "options": [
+      "Within 72 hours; no extension is possible",
+      "Within one month; extendable by two further months for complex or numerous requests, with reasons",
+      "Within two weeks; extendable by one month",
+      "Within three months; no extension is possible"
+     ],
+     "correct": 1,
+     "a": [
+      "Art. 12(3): one month, plus two months if necessary, and the person must be told why."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S1",
+     "points": 2,
+     "q": "A data broker buys an e-mail address on 1 March and first informs the person about the processing on 15 June. Assessment?",
+     "options": [
+      "Fine: Art. 14 allows up to three months",
+      "Too late: Art. 14 requires the information within a reasonable period and at the latest one month",
+      "Fine: the duty to inform applies only when data is collected directly",
+      "Fine: the duty arises only if the person asks"
+     ],
+     "correct": 1,
+     "a": [
+      "Art. 14(3)(a): at the latest one month after obtaining the data."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S2",
+     "points": 2,
+     "q": "Which situation is a ground for erasure under Art. 17(1)?",
+     "options": [
+      "The person has moved to another EU country",
+      "The data is more than one year old",
+      "The person has not used the service for a month",
+      "The person withdraws consent and no other basis applies"
+     ],
+     "correct": 3,
+     "a": [
+      "Withdrawal of consent with no other basis is one of the six grounds."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S3",
+     "points": 2,
+     "q": "A user unsubscribes from marketing, but the company keeps mailing her for three more months 'while its system updates'. Which right is violated?",
+     "options": [
+      "The right to object to direct marketing (Art. 21(2)-(3)), which is absolute and immediate",
+      "The right to portability (Art. 20)",
+      "The right to restriction (Art. 18)",
+      "The right to rectification (Art. 16)"
+     ],
+     "correct": 0,
+     "a": [
+      "Objection to direct marketing must be honoured at once; 'system needs time' is no excuse."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S3",
+     "points": 2,
+     "q": "Which data does the right to data portability (Art. 20) cover?",
+     "options": [
+      "All data the controller holds, including its internal credit scores",
+      "Data processed for a public task",
+      "Data the person provided, processed on the basis of consent or contract, by automated means",
+      "Only data held on paper"
+     ],
+     "correct": 2,
+     "a": [
+      "Art. 20 is limited to provided data, consent or contract, automated processing."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "LA2",
+     "points": 2,
+     "q": "Under Decree 356/2025, Art. 5, how soon must a controller reply to a data subject's request?",
+     "options": [
+      "Within 72 hours",
+      "Within one month",
+      "Within 2 working days",
+      "Within 10 days"
+     ],
+     "correct": 2,
+     "a": [
+      "Decree 356 Art. 5: reply in 2 working days, then carry out in 10-20 days depending on the right."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K1",
+     "points": 2,
+     "q": "Which item is a special category of personal data under Art. 9(1)?",
+     "options": [
+      "National ID number",
+      "Home address",
+      "Credit card number",
+      "Trade-union membership"
+     ],
+     "correct": 3,
+     "a": [
+      "The eight categories include trade-union membership; identifiers such as ID numbers and addresses are ordinary personal data."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K1",
+     "points": 2,
+     "q": "A private company starts its own register of its employees' criminal convictions. Under Art. 10 this is...",
+     "options": [
+      "not allowed: it needs official authority or authorisation by law with safeguards",
+      "allowed with the employee's consent",
+      "allowed if the register is encrypted",
+      "allowed under legitimate interests"
+     ],
+     "correct": 0,
+     "a": [
+      "Criminal-offence data may be processed only under official authority or where law authorises it with safeguards."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K2",
+     "points": 2,
+     "q": "A user visits a political party's website. May an advertiser treat that visit as the user 'manifestly making public' their political opinions (C-252/21)?",
+     "options": [
+      "No: visiting a site is not a deliberate act of making the data public",
+      "Yes: the website itself is public",
+      "Yes, if the user accepted cookies",
+      "Yes, if the user did not use a private browser"
+     ],
+     "correct": 0,
+     "a": [
+      "'Manifestly made public' needs a deliberate choice; a visit or click is not one (C-252/21 Meta)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E1",
+     "points": 2,
+     "q": "A complaint to a supervisory authority has gone unanswered for four months. What can the complainant do?",
+     "options": [
+      "Nothing until the authority answers",
+      "Sue only the controller, because the complaint route is exclusive",
+      "Appeal directly to the CJEU",
+      "Sue the authority (Art. 78(2)) and, independently, sue the controller (Art. 79)"
+     ],
+     "correct": 3,
+     "a": [
+      "After 3 months without handling or information the person may sue the authority; the routes can run in parallel (C-132/21)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E2",
+     "points": 2,
+     "q": "Which are the three conditions for compensation under Art. 82 (C-300/21)?",
+     "options": [
+      "An infringement, a fine imposed, and intent",
+      "An infringement, damage, and a causal link between them",
+      "Damage above a seriousness threshold, intent, and an authority decision",
+      "An infringement, a prior complaint, and special-category data"
+     ],
+     "correct": 1,
+     "a": [
+      "No seriousness threshold; but infringement, real damage and causation are all required."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E3",
+     "points": 2,
+     "q": "A group with EUR 600 million worldwide annual turnover is found to have relied on invalid consent. What is the maximum fine?",
+     "options": [
+      "EUR 20 million",
+      "EUR 12 million (2% of turnover)",
+      "EUR 10 million",
+      "EUR 24 million (4% of turnover, which is higher than EUR 20 million)"
+     ],
+     "correct": 3,
+     "a": [
+      "Higher tier (Art. 83(5)): EUR 20 m or 4%, whichever is higher; 4% of 600 m = 24 m."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E3",
+     "points": 2,
+     "q": "Which infringement falls in the lower fine tier (up to EUR 10 million or 2%)?",
+     "options": [
+      "Failing to notify a personal data breach to the authority in time (Art. 33)",
+      "Processing without any lawful basis",
+      "Ignoring a person's erasure request",
+      "Transferring data to a third country without safeguards"
+     ],
+     "correct": 0,
+     "a": [
+      "Controller and processor duties (Arts. 25-39) are lower tier; principles, rights and transfers are higher tier."
+     ]
+    },
+    {
+     "part": "Part B: Written",
+     "topic": "K1",
+     "points": 10,
+     "q": "**Scenario 1 (10 pts).** SleepWell is a Hanoi start-up with no office in the EU. It sells a sleep-tracking app subscription in euros to users in Austria. The app records heart rate and sleep patterns to show users their statistics. After a year SleepWell updates its terms: it will pass each user's sleep profile (with the user's account ID) to a mattress company for targeted advertising. Users who do not accept the new terms lose access to the app. Using the four-step method (issue, rule, apply, conclusion), assess (a) whether the GDPR applies to SleepWell, and (b) whether the new use of the data is lawful. Cite articles.",
+     "a": [
+      "**Issue:** Does the GDPR reach SleepWell, and can it lawfully give sleep and heart-rate data to an advertiser?",
+      "**Rule:** Art. 3(2): the GDPR applies to a non-EU firm that offers goods or services to people in the EU. Art. 9(1): health data is a special category, prohibited unless an Art. 9(2) exception applies, and an Art. 6 basis is needed as well; the realistic exception is explicit consent (9(2)(a)), which must be freely given, specific and informed (Arts. 4(11), 7). Art. 5(1)(b) and 6(4): new purposes must be compatible or rest on fresh consent. Art. 5(1)(a): transparency and fairness.",
+      "**Apply (a):** SleepWell sells in euros to users in Austria, so it targets people in the EU: the GDPR applies although it has no EU office.",
+      "**Apply (b):** heart rate and sleep data reveal health, so Art. 9 applies. Advertising is a new purpose, unrelated to showing statistics and not within users' reasonable expectations; the data is linked to the account ID, so it is not anonymous. The only possible route is explicit consent, but acceptance is forced ('accept or lose the app') for a purpose not needed for the service, so consent is not freely given; a change in terms buried in an update is also not specific or transparent.",
+      "**Conclusion:** the GDPR applies; the transfer to the mattress company violates Arts. 5(1)(a)-(b), 6 and 9. SleepWell should offer the sharing only as a separate, unticked, withdrawable explicit-consent option, with the app working if the user declines. A fine in the higher tier is possible (Art. 83(5): up to EUR 20 m or 4%)."
+     ],
+     "key": [
+      "1 pt: issue identified (scope, and lawfulness of the new use).",
+      "3 pts rule: Art. 3(2) offering to people in the EU (1); Art. 9(1)/(2)(a) health data and explicit consent (1); freely given/specific/informed consent or purpose limitation Art. 5(1)(b)/6(4) (1).",
+      "4 pts apply: scope reasoned from euro sales to Austria (1); health data identified (1); new advertising purpose and linkage to account ID (1); 'accept or lose the app' means consent not free (1).",
+      "2 pts conclusion: scope applies and the new use is unlawful (1); practical fix such as separate optional explicit consent, and/or fine tier (1)."
+     ]
+    },
+    {
+     "part": "Part B: Written",
+     "topic": "S2",
+     "points": 10,
+     "q": "**Scenario 2 (10 pts).** ShopEasy is an EU online retailer in a group with EUR 2.5 billion worldwide annual turnover. Lan, a customer, withdrew her consent for marketing and made two requests on 1 March: (1) a copy of all the data ShopEasy holds about her, and (2) deletion of her account and all her data. ShopEasy answered on 20 April, sending the copy only after she paid EUR 15, with no explanation for the delay. For the second request it refused everything, saying: 'we keep all customer data for ten years because of tax law.' Use the four steps to assess (a) the handling of the access request, (b) the refusal of deletion, and (c) the maximum fine for the rights infringements.",
+     "a": [
+      "**Issue:** Did ShopEasy comply with Lan's rights of access and erasure, and what fine exposure follows?",
+      "**(a) Rule:** Art. 12(3): respond within one month (extendable by two months only for complex or numerous requests, with reasons given within the month); Arts. 12(5) and 15(3): the first copy is free. **Apply:** 1 March to 20 April is about seven weeks, more than a month, with no extension notice; a EUR 15 charge for the first copy is not allowed. **Conclusion:** violation of Arts. 12(3), 12(5) and 15(3).",
+      "**(b) Rule:** Art. 17(1)(b): erasure when consent is withdrawn and no other basis exists; Art. 17(3)(b): exception for a legal obligation such as tax record-keeping; Art. 5(1)(e): storage limitation. **Apply:** the marketing data and profile have no other basis, so they must be deleted. Invoices needed for tax law may be kept, but only for the legally required period, and only for that purpose. A blanket ten-year retention of everything is not necessary. **Conclusion:** partial violation: ShopEasy must erase everything not covered by the tax obligation and tell Lan which data it keeps and why.",
+      "**(c) Rule:** infringements of data subjects' rights (Arts. 12-22) are in the higher tier, Art. 83(5): up to EUR 20 million or 4% of total worldwide annual turnover, whichever is higher. **Apply:** 4% of EUR 2.5 bn = EUR 100 million, above EUR 20 m; the group counts as the undertaking (ILVA C-383/23). **Conclusion:** maximum EUR 100 million. The actual amount depends on Art. 83(2) factors (gravity, duration, negligence, cooperation, mitigation, number affected)."
+     ],
+     "key": [
+      "1 pt: four-step structure used (issue, rule, apply, conclusion) across the parts.",
+      "3 pts (a): one-month limit and lack of extension notice (1); first copy free (1); correct conclusion and articles (1).",
+      "3 pts (b): ground 17(1)(b) (1); legal-obligation exception 17(3)(b) limited to invoices and the legal period (1); partial refusal conclusion, blanket ten-year retention breaches storage limitation (1).",
+      "3 pts (c): higher tier (1); 4% of EUR 2.5 bn = EUR 100 m (1); group turnover or one Art. 83(2) factor named (1)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lawF2",
+   "title": "Final-format mock 2",
+   "minutes": 90,
+   "final": true,
+   "format": "Part A: 40 multiple choice (2 pts each = 80 pts) + Part B: 2 written scenarios (10 pts each = 20 pts), 90 min, 100 pts total",
+   "source": "Modelled on the lecturer's notice of 21 Dec: multiple choice + written, about 80% / 20% by points; pass mark not known.",
+   "questions": [
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W1",
+     "points": 2,
+     "q": "According to the slides' explanation, law emerged mainly with...",
+     "options": [
+      "the emergence of private property and class differentiation",
+      "divine will revealed to rulers",
+      "the consent of the governed",
+      "reason and nature alone"
+     ],
+     "correct": 0,
+     "a": [
+      "The slides' socio-economic explanation; theocracy, social contract and natural law are the other theories."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W2",
+     "points": 2,
+     "q": "A regulator says breaches must be reported 'within 72 hours', so engineers build an alert timer. Which characteristic of law makes this possible?",
+     "options": [
+      "Universality",
+      "General obligation",
+      "Strict formal determinism",
+      "State guarantee"
+     ],
+     "correct": 2,
+     "a": [
+      "Precise wording makes law predictable and usable in system design."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "W3",
+     "points": 2,
+     "q": "Which document sets the types and hierarchy of legal documents in Vietnam?",
+     "options": [
+      "Civil Code 2015",
+      "Law on E-commerce 2025",
+      "Enterprise Law 2020",
+      "Law on Promulgation of Legal Documents 2015 (amended 2020)"
+     ],
+     "correct": 3,
+     "a": [
+      "Named in Chapter 1 for the hierarchy of legal documents."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B1",
+     "points": 2,
+     "q": "Facebook lost more than USD 100 billion in market value after the Cambridge Analytica scandal. Which level of legal risk do the slides use this to illustrate?",
+     "options": [
+      "Reputation risk",
+      "Compliance risk",
+      "Intellectual property risk",
+      "Strategic risk"
+     ],
+     "correct": 0,
+     "a": [
+      "Cambridge Analytica (2018) is the slides' reputation example."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B1",
+     "points": 2,
+     "q": "An app store listing misleads buyers about what an app does. Which Vietnamese law mainly governs the harm to consumers?",
+     "options": [
+      "Competition Law 2018",
+      "Enterprise Law 2020",
+      "Consumer Protection Law 2023",
+      "Intellectual Property Law"
+     ],
+     "correct": 2,
+     "a": [
+      "Misleading app-store descriptions fall under consumer protection."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "B2",
+     "points": 2,
+     "q": "'Data localisation' (Art. 26) is a topic under which core legal area?",
+     "options": [
+      "Intellectual property",
+      "Consumer protection",
+      "Cybersecurity",
+      "Labour and AI"
+     ],
+     "correct": 2,
+     "a": [
+      "Cybersecurity Law 2018, Art. 26, is the open question listed for area E."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P1",
+     "points": 2,
+     "q": "Which statement best defines data protection under the GDPR?",
+     "options": [
+      "Safeguarding individuals' privacy rights concerning the processing of personal data, through rights for data subjects and duties for controllers and processors",
+      "Keeping all company information secret from competitors",
+      "Preventing any processing of personal data",
+      "Only technical security measures against hackers"
+     ],
+     "correct": 0,
+     "a": [
+      "The GDPR sense: rights for data subjects, responsibilities for controllers and processors."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P2",
+     "points": 2,
+     "q": "Which court enforces the European Convention on Human Rights, including its Art. 8?",
+     "options": [
+      "The Court of Justice of the EU in Luxembourg",
+      "The European Data Protection Supervisor",
+      "The European Court of Human Rights in Strasbourg",
+      "The International Court of Justice"
+     ],
+     "correct": 2,
+     "a": [
+      "The ECHR (Council of Europe) is not the EU Charter (EU, Luxembourg)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "P2",
+     "points": 2,
+     "q": "When did the GDPR become applicable?",
+     "options": [
+      "April 2016",
+      "1 December 2009",
+      "1 January 2026",
+      "25 May 2018"
+     ],
+     "correct": 3,
+     "a": [
+      "Adopted April 2016, applicable 25 May 2018."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G1",
+     "points": 2,
+     "q": "A machine's error log is used to rate how well its operator performs. Does the log 'relate to' the operator?",
+     "options": [
+      "No: it is about a machine, so content alone decides",
+      "Only if the operator's name is typed in the file",
+      "No: technical logs are exempt from the GDPR",
+      "Yes: by purpose and result it is used to evaluate them and affects them"
+     ],
+     "correct": 3,
+     "a": [
+      "'Relates to' is judged by content, purpose or result."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G1",
+     "points": 2,
+     "q": "Which statement is correct?",
+     "options": [
+      "Information about a company as such is protected like personal data",
+      "Information about a deceased person is outside the GDPR",
+      "Only written text counts as personal data, not images or CCTV",
+      "A person is identifiable only if their name is stored"
+     ],
+     "correct": 1,
+     "a": [
+      "The GDPR protects living natural persons; format does not matter and indirect identification counts."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G2",
+     "points": 2,
+     "q": "Which dataset is truly anonymised?",
+     "options": [
+      "Survey results published only as percentages, with the raw answers destroyed",
+      "Names replaced by random IDs, with the key in a locked file",
+      "E-mail addresses hashed, but the company can recompute the hash",
+      "Names removed, but age, gender and postcode of each patient with a rare disease in a small commune kept"
+     ],
+     "correct": 0,
+     "a": [
+      "The test is whether anyone can re-identify by reasonable means; only the first fails that test for re-identification."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "G2",
+     "points": 2,
+     "q": "A bank login asks for a password and a code sent to the customer's phone. Which authentication factors are used?",
+     "options": [
+      "Something you know and something you have",
+      "Something you know and something you are",
+      "Something you have and something you are",
+      "Two things you know"
+     ],
+     "correct": 0,
+     "a": [
+      "Password = know; phone code = have."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R1",
+     "points": 2,
+     "q": "Which of these is NOT one of the seven principles of Art. 5?",
+     "options": [
+      "Accuracy",
+      "Storage limitation",
+      "Data portability",
+      "Accountability"
+     ],
+     "correct": 2,
+     "a": [
+      "Portability (Art. 20) is a data subject right, not an Art. 5 principle."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R1",
+     "points": 2,
+     "q": "A supermarket infers from loyalty-card purchases that a teenager is pregnant and mails her baby-product ads. Which element of principle 1 is most clearly at stake?",
+     "options": [
+      "Accuracy",
+      "Storage limitation",
+      "Integrity and confidentiality",
+      "Fairness: it defeats reasonable expectations and causes unjustified adverse effects"
+     ],
+     "correct": 3,
+     "a": [
+      "Hidden profiling with harmful effects fails the fairness tests."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R2",
+     "points": 2,
+     "q": "Which is NOT a factor in the Art. 6(4) compatibility test?",
+     "options": [
+      "The link between the original and the new purpose",
+      "The controller's annual turnover",
+      "The nature of the data",
+      "The possible consequences for the data subjects"
+     ],
+     "correct": 1,
+     "a": [
+      "Factors: link, context, nature of the data, consequences, safeguards."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R3",
+     "points": 2,
+     "q": "A bank refuses a loan because of a salary figure that the customer had corrected a year earlier. Which principle failed?",
+     "options": [
+      "Data minimisation, Art. 5(1)(c)",
+      "Accuracy, Art. 5(1)(d)",
+      "Purpose limitation, Art. 5(1)(b)",
+      "Storage limitation, Art. 5(1)(e)"
+     ],
+     "correct": 1,
+     "a": [
+      "Inaccurate data was not rectified and caused harm."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R4",
+     "points": 2,
+     "q": "What are the two obligations in Art. 5(2) accountability?",
+     "options": [
+      "To appoint a DPO and to notify breaches",
+      "To obtain consent and to log it",
+      "To be responsible for compliance and to be able to demonstrate it",
+      "To encrypt data and to back it up"
+     ],
+     "correct": 2,
+     "a": [
+      "'Two obligations in one sentence': responsible for, and able to demonstrate."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R4",
+     "points": 2,
+     "q": "Which of the following is an organisational, not a technical, security measure?",
+     "options": [
+      "Staff training and need-to-know access policies",
+      "Encryption",
+      "Multi-factor authentication",
+      "Backups"
+     ],
+     "correct": 0,
+     "a": [
+      "Training and access policies are organisational; the others are technical."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "A bank analyses transaction patterns to detect fraud, after documenting the need, checking lighter alternatives and limiting what it keeps. Which basis may fit?",
+     "options": [
+      "Legitimate interests",
+      "Consent",
+      "Vital interests",
+      "Public task"
+     ],
+     "correct": 0,
+     "a": [
+      "Fraud prevention is the lesson's legitimate-interests example, passing the three-part test."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "A sign-up form shows a pre-ticked box 'Send me offers'. Is consent valid (Planet49, C-673/17)?",
+     "options": [
+      "Yes, because the user can untick it",
+      "Yes, if the box is clearly visible",
+      "No: a pre-ticked box is not an unambiguous affirmative act",
+      "Yes, for data that is not special category"
+     ],
+     "correct": 2,
+     "a": [
+      "Consent needs a clear affirmative act; pre-ticked boxes do not qualify."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "Below what age does online consent need a parent's authorisation (Art. 8), and can member states change it?",
+     "options": [
+      "Below 18; no change is possible",
+      "Below 16; member states may lower it to 13",
+      "Below 13; member states may raise it to 18",
+      "Below 14; no change is possible"
+     ],
+     "correct": 1,
+     "a": [
+      "Art. 8: 16, lowered to 13 by some member states."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "Who must be able to prove that valid consent was given (Art. 7(1))?",
+     "options": [
+      "The data subject",
+      "The controller",
+      "The supervisory authority",
+      "The processor only"
+     ],
+     "correct": 1,
+     "a": [
+      "Consent must be demonstrable by the controller."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R5",
+     "points": 2,
+     "q": "A service needs one click to sign up, but to withdraw consent the user must phone a helpline during office hours. What is wrong?",
+     "options": [
+      "Nothing: withdrawal may be harder than giving consent",
+      "Consent cannot be withdrawn once given",
+      "Only the helpline's cost to the user is a problem",
+      "Withdrawal must be as easy as giving consent (Art. 7(3))"
+     ],
+     "correct": 3,
+     "a": [
+      "Art. 7(3): withdrawal at any time and as easy as giving."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "A firm uses a password database leaked by hackers to send promotions. Which is correct?",
+     "options": [
+      "Lawful under legitimate interests",
+      "Unlawful: the data comes from a crime, and no basis, including legitimate interests, can save it",
+      "Lawful because leaked data is already public",
+      "Lawful if each message has an unsubscribe link"
+     ],
+     "correct": 1,
+     "a": [
+      "Lawful means an Art. 6 basis and no breach of other law (crime)."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "Can a criminal or contract-breaking purpose count as a 'legitimate interest'?",
+     "options": [
+      "Yes, if it is balanced against the person's rights",
+      "No: legitimate means lawful",
+      "Yes, if the controller's profit is large enough",
+      "Yes, if the person does not object"
+     ],
+     "correct": 1,
+     "a": [
+      "A purpose that breaks other law can never be a legitimate interest."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "R6",
+     "points": 2,
+     "q": "Processing was unlawful, but the person suffered no financial or emotional harm. Is compensation automatic?",
+     "options": [
+      "No: Art. 82 needs proven damage and a causal link; erasure or restriction remain available",
+      "Yes: any unlawful processing is compensated",
+      "Yes: a fixed minimum amount",
+      "No, and erasure is not available either"
+     ],
+     "correct": 0,
+     "a": [
+      "Compensation is not automatic (C-300/21); Art. 17(1)(d) and 18(1)(b) follow directly."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S1",
+     "points": 2,
+     "q": "An online shop charges EUR 25 for the first copy of a customer's data. Assessment?",
+     "options": [
+      "Complies: a reasonable fee is always allowed",
+      "Complies if the fee is under EUR 50",
+      "Violates only if the copy comes after one month",
+      "Violation: the first copy must be free (Arts. 12(5), 15(3))"
+     ],
+     "correct": 3,
+     "a": [
+      "A fee is allowed only for manifestly unfounded or excessive requests, or further copies."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S1",
+     "points": 2,
+     "q": "When a company collects data directly from the person, when must it give the Art. 13 information?",
+     "options": [
+      "Within one month",
+      "Only when the person asks",
+      "At the time of collection",
+      "At the first marketing message"
+     ],
+     "correct": 2,
+     "a": [
+      "Art. 13: at the time of collection; Art. 14 has the one-month rule."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S2",
+     "points": 2,
+     "q": "What did the CJEU decide in Google Spain (C-131/12)?",
+     "options": [
+      "The newspaper must delete its archive",
+      "A search engine is a controller and must delist results that are inadequate, irrelevant or no longer relevant, after balancing",
+      "Search engines are mere intermediaries and not controllers",
+      "Results are delisted automatically after five years"
+     ],
+     "correct": 1,
+     "a": [
+      "Delisting after balancing privacy against public interest; the archive stayed."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S2",
+     "points": 2,
+     "q": "A former customer withdraws consent for marketing and asks for deletion, but the shop must keep invoices for tax law. What is right?",
+     "options": [
+      "Delete everything, including the invoices",
+      "Refuse the request entirely",
+      "Keep all data for ten years",
+      "Delete the marketing data and keep the invoices only for the legally required period (Art. 17(3)(b))"
+     ],
+     "correct": 3,
+     "a": [
+      "Erasure applies, but the legal-obligation exception covers the invoices."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "S3",
+     "points": 2,
+     "q": "Under SCHUFA (C-634/21), when is a credit agency's score itself an automated individual decision?",
+     "options": [
+      "Never: only the bank decides",
+      "Only if special-category data is used",
+      "When the score plays a determining role in the bank's decision",
+      "Only if the person consents"
+     ],
+     "correct": 2,
+     "a": [
+      "The score counts as an Art. 22 decision when it is determining."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "LA2",
+     "points": 2,
+     "q": "Which of these exists as a right in the GDPR but has no equivalent in Vietnam's PDPL 2025?",
+     "options": [
+      "Access",
+      "Data portability",
+      "Rectification",
+      "Withdrawal of consent"
+     ],
+     "correct": 1,
+     "a": [
+      "The PDPL has only provision of data; no portability right."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K1",
+     "points": 2,
+     "q": "Special-category data may be processed only if...",
+     "options": [
+      "an Art. 6 basis is present",
+      "an Art. 9(2) exception applies, nothing more",
+      "an Art. 9(2) exception applies and an Art. 6 basis is also present",
+      "the controller is a public body"
+     ],
+     "correct": 2,
+     "a": [
+      "Both layers are needed."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K2",
+     "points": 2,
+     "q": "Road-traffic penalty points are, according to the CJEU (C-439/19)...",
+     "options": [
+      "special-category data under Art. 9",
+      "ordinary personal data",
+      "health data",
+      "criminal-offence data under Art. 10"
+     ],
+     "correct": 3,
+     "a": [
+      "Latvian penalty points case: Art. 10 data."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "K2",
+     "points": 2,
+     "q": "A pharmacy sells pharmacy-only medicines online. Customers' name, address and the medicine ordered, even without a prescription, are...",
+     "options": [
+      "ordinary data, since no prescription is involved",
+      "health data only for prescription-only medicines",
+      "not personal data, because the pharmacy is not a hospital",
+      "health data, because the orders can reveal information about health (C-21/23)"
+     ],
+     "correct": 3,
+     "a": [
+      "C-21/23 Lindenapotheke."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E1",
+     "points": 2,
+     "q": "Where may a person lodge a complaint with a supervisory authority under Art. 77?",
+     "options": [
+      "In the member state of habitual residence, place of work or alleged infringement, as they choose",
+      "Only where the controller has its main establishment",
+      "Only in the member state of their nationality",
+      "Only with the European Data Protection Board"
+     ],
+     "correct": 0,
+     "a": [
+      "Art. 77: the person chooses; the complaint is free."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E2",
+     "points": 2,
+     "q": "After a hack, a customer has no financial loss but fears identity fraud. Can this be compensable?",
+     "options": [
+      "No: only financial loss counts",
+      "Yes, if the fear is well-founded and shown to be real (C-340/21)",
+      "Yes: any fear is automatically compensated",
+      "No: the only remedy is a fine"
+     ],
+     "correct": 1,
+     "a": [
+      "Well-founded fear of misuse can be non-material damage."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E3",
+     "points": 2,
+     "q": "A firm with EUR 1 billion turnover fails to carry out a required DPIA. What is the maximum fine?",
+     "options": [
+      "EUR 10 million",
+      "EUR 40 million",
+      "EUR 50,000",
+      "EUR 20 million (lower tier: 2% of EUR 1 bn = EUR 20 m, which is above EUR 10 m)"
+     ],
+     "correct": 3,
+     "a": [
+      "Lower tier (Art. 83(4)): EUR 10 m or 2%, whichever is higher."
+     ]
+    },
+    {
+     "part": "Part A: Multiple choice",
+     "topic": "E3",
+     "points": 2,
+     "q": "Can a company be fined directly under the GDPR (Deutsche Wohnen, C-807/21)?",
+     "options": [
+      "Yes, without identifying a responsible natural person, but only for an intentional or negligent infringement",
+      "No: only natural persons can be fined",
+      "Yes, for any infringement even without fault",
+      "Only if a manager has been convicted"
+     ],
+     "correct": 0,
+     "a": [
+      "C-807/21: direct liability, but fault required."
+     ]
+    },
+    {
+     "part": "Part B: Written",
+     "topic": "R4",
+     "points": 10,
+     "q": "**Scenario 1 (10 pts).** MediQuick is an EU online pharmacy. Its IT processor leaves the order database unpatched and hackers steal the records of 50,000 customers: name, address and the medicines ordered, including pharmacy-only medicines sold without prescription. MediQuick learns of the theft on Monday, informs the supervisory authority nine days later and tells no customers. Minh, one customer, pays EUR 400 for a credit-monitoring service and says he lives in fear that his medicines will be exposed. Using the four steps, assess (a) the type of data, (b) MediQuick's security and breach duties, (c) Minh's claim for compensation, and who can be liable.",
+     "a": [
+      "**Issue:** What duties did MediQuick breach, and can Minh claim compensation?",
+      "**(a) Rule:** Art. 9(1) health data; C-21/23: order data for pharmacy-only medicines can reveal health, even without a prescription. **Apply:** name + address + medicine ordered reveal health information. **Conclusion:** the records are special-category (health) data, which raises the risk and the weight of every duty below.",
+      "**(b) Rule:** Art. 5(1)(f) and Art. 32: appropriate technical and organisational security; Art. 33: notify the authority without undue delay and, where feasible, within 72 hours of becoming aware; Art. 34: tell the data subjects when the risk is high; Art. 5(2) accountability. **Apply:** an unpatched database holding health data is not appropriate security; nine days is more than 72 hours with no reason given; no notice to customers although health data was stolen (high risk). **Conclusion:** breaches of Arts. 32, 33 and 34 (and 5(1)(f), 5(2)). Fines for these are in the lower tier (Art. 83(4)): up to EUR 10 m or 2%.",
+      "**(c) Rule:** Art. 82 and C-300/21: infringement, damage and causal link; no seriousness threshold; well-founded fear of misuse can be non-material damage (C-340/21); the controller must prove its security was appropriate; compensation is full but not punitive (C-741/21). **Apply:** infringement: yes. Damage: EUR 400 is material damage; fear of exposure of health data is plausible non-material damage if shown to be real. Causation: the stolen data led to both. The controller (MediQuick) is liable for the whole damage (82(2), 82(4)) and can recover the processor's share (82(5)); the processor is directly liable only if it broke its own duties or acted against instructions. **Conclusion:** Minh can claim at least the EUR 400 and probably compensation for well-founded fear, from MediQuick; MediQuick can claim back from the processor."
+     ],
+     "key": [
+      "1 pt: four-step structure used.",
+      "2 pts (a): Art. 9 health data (1); C-21/23 or reasoning that orders reveal health (1).",
+      "3 pts (b): Art. 32 / 5(1)(f) security failure (1); Art. 33 72 hours breached (1); Art. 34 customers not informed because of high risk (1).",
+      "3 pts (c): three conditions infringement, damage, causal link (1); EUR 400 material and fear as non-material, C-340/21 (1); controller liable for whole, recourse against processor under 82(4)-(5) (1).",
+      "1 pt: fine tier for these duties stated as lower (Art. 83(4)) or an Art. 83(2) factor."
+     ]
+    },
+    {
+     "part": "Part B: Written",
+     "topic": "R5",
+     "points": 10,
+     "q": "**Scenario 2 (10 pts).** A city housing office publishes, on its public website, the names, addresses and rent-arrears amounts of tenants who are behind with payments, 'to encourage them to pay'. The office says its legitimate interest is collecting revenue. Mr Dung asks for the deletion of his entry. The office refuses: 'It has been online for a year, so it is fine.' Using the four steps, assess (a) whether the office can rely on legitimate interests, (b) the publication under the principles of Art. 5, (c) the 'one year' argument and Mr Dung's rights and routes.",
+     "a": [
+      "**Issue:** Is the online publication of arrears lawful, and what can Mr Dung do?",
+      "**(a) Rule:** Art. 6(1) final sentence: legitimate interests (6(1)(f)) do not apply to public authorities performing their tasks; they need a legal basis in law (public task 6(1)(e) or legal obligation). Rule-of-law asymmetry: an authority may do only what the law permits. **Apply:** the housing office is a public authority acting in its tasks; no law is cited that allows publishing tenants' debts. **Conclusion:** the office cannot rely on legitimate interests; without a legal basis the processing has no lawful basis.",
+      "**(b) Rule:** Art. 5(1)(c) minimisation, 5(1)(b) purpose limitation (Art. 6(4)), 5(1)(a) fairness. **Apply:** publication to the whole internet is not necessary to collect rent (a private reminder would do); arrears data was collected to administer tenancies, and public shaming is a new, incompatible purpose with serious consequences and against reasonable expectations. **Conclusion:** breaches minimisation, purpose limitation and fairness.",
+      "**(c) Rule:** lawfulness is judged when processing happens; a later argument cannot cure it (Art. 5(2)); Art. 17(1)(d) erasure for unlawful processing (also 17(1)(a), no longer necessary); Art. 18(1)(b) restriction alternative; Art. 77 complaint (free), Art. 79(2): a controller that is a public authority using public powers can be sued only in its own member state's courts; Art. 82 compensation only with proven damage and causal link (C-300/21). **Apply:** one year online makes it longer, not lawful. **Conclusion:** the refusal is wrong; the office must remove the entry. Mr Dung can complain to the supervisory authority, sue the office in the courts of its own state, and claim compensation if he proves damage."
+     ],
+     "key": [
+      "1 pt: four-step structure used.",
+      "3 pts (a): Art. 6(1) bars legitimate interests for public authorities (1); needs a legal basis/public task or legal obligation, asymmetry (1); applied to the facts (1).",
+      "3 pts (b): minimisation (1); purpose limitation or incompatible new purpose (1); fairness/expectations or harm (1).",
+      "3 pts (c): no cure afterwards (1); erasure Art. 17(1)(d) or restriction (1); remedies: complaint Art. 77 and court under Art. 79(2) own-state courts, compensation conditional (1)."
+     ]
+    }
+   ]
+  }
+ ],
+ "dropMocks": [
+  "lawA",
+  "lawB"
+ ]
 }

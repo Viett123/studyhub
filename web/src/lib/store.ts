@@ -54,6 +54,7 @@ export function loadCourse(id: string): Promise<Course> {
     if (extra.mcq) c.mcq = c.mcq.concat(extra.mcq);
     if (extra.mcqKeys) for (const q of c.mcq) { const k = extra.mcqKeys[q.id]; if (k) { if (k.key) q.key = k.key; if (k.whyNot) q.whyNot = k.whyNot; if (k.hint) q.hint = k.hint; if (k.walk) q.walk = k.walk; } }
     if (extra.mocks) c.mocks = c.mocks.concat(extra.mocks);
+    if (extra.dropMocks) c.mocks = c.mocks.filter((m: any) => !extra.dropMocks.includes(m.id));
     if (extra.prereq) Object.assign(c.prereq, extra.prereq);
     // detailed answer keys: { topics: { T: { keys: { "0": [...] } } }, mockKeys: { mockId: { "0": [...] } } }
     for (const t of c.topics) { const ks = (t as any).keys; if (ks && t.exercises) for (const i in ks) if (t.exercises[+i]) t.exercises[+i].key = ks[i]; }

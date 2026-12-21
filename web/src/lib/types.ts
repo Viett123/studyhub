@@ -7,16 +7,17 @@ export interface Topic {
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
   // authored extras (content/extra/<course>.json)
   tutorial?: boolean;
+  written?: { q: any; points: number; model: any[]; marks: string[] }[];
   reel?: string; // short narrated video (content/media/reels/<course>-<id>.mp4)
   after?: string; beforePart?: string;
   objectives?: string[]; mistakes?: string[]; cards?: ([string, string] | [string, string, string])[]; pairs?: [string, string][]; summary?: string[];
 }
 /** options[0] is the correct answer. whyNot[i] says why options[i] is wrong (whyNot[0] is null). */
 export interface Mcq { id: string; topic: string; q: string; options: string[]; why?: string; code?: string; key?: (string | Item)[]; whyNot?: (string | null)[]; src?: string; verified?: boolean; hint?: string[]; walk?: Walk; }
-export interface Mock { id: string; title: string; minutes: number; source?: string; questions: { topic: string; points: number; q: string; a: string[] | string; key?: (string | Item)[] }[] }
+export interface Mock { id: string; title: string; minutes: number; source?: string; final?: boolean; format?: string; questions: { topic: string; points: number; q: string | Item[]; a: string[] | string; key?: (string | Item)[]; part?: string; options?: string[]; correct?: number }[] }
 export interface Course {
   id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; sub?: string; method?: string;
-  intro?: string; examNote?: string; examInfo?: string; examTopics?: Record<string, string>; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
+  intro?: string; examNote?: string; examInfo?: string; examTopics?: Record<string, string>; mustStudy?: string[]; mustWhy?: string; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
   toolLinks: Record<string, [string, string]>; topics: Topic[]; mcq: Mcq[];
 }
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }

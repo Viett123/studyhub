@@ -9,7 +9,7 @@ import { CourseHeader, CourseTabs } from './CourseHome';
 import { Deck } from '../components/Flashcards';
 import { Match } from '../components/Match';
 import { KeyBlock, Exercise, levelOf } from '../components/Exercise';
-import { F, Empty } from '../components/ui';
+import { F, Empty, Rich } from '../components/ui';
 import { McqFeedback, McqHints, McqMock, McqMockTile, mcqMockOpen, recordMcq } from '../components/Mcq';
 
 function Frame({ course, tab, children }: { course: Course; tab: string; children: React.ReactNode }) {
@@ -155,8 +155,8 @@ export function MocksPage({ course }: { course: Course }) {
   return (
     <Frame course={course} tab="mocks">
       {!course.mocks.length && !course.mcq.length && <Empty title="No mock exam for this course yet">Use mixed practice under Practice.</Empty>}
-      <div className="grid2">{course.mcq.length >= 20 && <McqMockTile course={course} onStart={() => setMcqRun(true)} />}{course.mocks.map(m => { const hist = s.mocks.filter(x => x.course === course.id && x.id === m.id); const best = hist.reduce((a, x) => Math.max(a, x.score / x.max), 0); return (
-        <div key={m.id} className="tile"><small>{m.minutes} min · {m.questions.length} questions · {m.questions.reduce((a, q) => a + (q.points || 0), 0)} points</small><b className="t">{m.title}</b>{m.source && <p>{m.source}</p>}
+      <div className="grid2">{course.mcq.length >= 20 && <McqMockTile course={course} onStart={() => setMcqRun(true)} />}{[...course.mocks].sort((a, b) => Number(!!b.final) - Number(!!a.final)).map(m => { const hist = s.mocks.filter(x => x.course === course.id && x.id === m.id); const best = hist.reduce((a, x) => Math.max(a, x.score / x.max), 0); return (
+        <div key={m.id} className={'tile' + (m.final ? ' final' : '')}>{m.final && <span className="final-tag">Same format as the final</span>}<small>{m.minutes} min · {m.questions.length} questions · {m.questions.reduce((a, q) => a + (q.points || 0), 0)} points</small><b className="t">{m.title}</b>{m.format && <p className="fmt">{m.format}</p>}{m.source && <p>{m.source}</p>}
           {hist.length > 0 && <p className="muted small">Taken {hist.length}× · best {Math.round(best * 100)}%</p>}<button className="btn primary" onClick={() => setRun(m)}>Start timed mock</button></div>); })}
       </div>
     </Frame>
@@ -166,19 +166,33 @@ function MockRun({ course, mock, onExit }: { course: Course; mock: Mock; onExit:
   const sid = `mock:${course.id}:${mock.id}`; const sig = useMemo(() => sigOf(mock.questions.map(q => [q.q, q.a, q.points])), [mock]);
   const saved = useMemo(() => readSaved<any>(sid, sig) || {}, [sid, sig]);
   const [t0] = useState<number>(saved.t0 || Date.now()); const [now, setNow] = useState(Date.now()); const [submitted, setSub] = useState<boolean>(!!saved.submitted); const [pts, setPts] = useState<Record<number, number>>(saved.pts || {});
-  useEffect(() => { writeSaved(sid, sig, { t0, submitted, pts }); }, [sid, sig, t0, submitted, pts]);
+  const [ch, setCh] = useState<Record<number, number>>(saved.ch || {});
+  useEffect(() => { writeSaved(sid, sig, { t0, submitted, pts, ch }); }, [sid, sig, t0, submitted, pts, ch]);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
   const left = Math.max(0, mock.minutes * 60 - Math.floor((now - t0) / 1000)); const max = mock.questions.reduce((a, q) => a + (q.points || 1), 0);
-  useEffect(() => { if (left === 0 && !submitted) setSub(true); }, [left, submitted]);
+  const isMc = (q: Mock['questions'][0]) => !!q.options?.length && typeof q.correct === 'number';
+  const finish = () => { const auto: Record<number, number> = { ...pts }; mock.questions.forEach((q, i) => { if (isMc(q)) auto[i] = ch[i] === q.correct ? (q.points || 1) : 0; }); setPts(auto); setSub(true); };
+  useEffect(() => { if (left === 0 && !submitted) finish(); }, [left, submitted]); // eslint-disable-line
   const total = Object.values(pts).reduce((a, b) => a + b, 0);
+  const mcN = mock.questions.filter(isMc).length;
   return (
     <section className="panel mock">
       <div className="mock-bar"><b>{mock.title}</b><span className={'clock' + (left < 300 ? ' low' : '')}>{String(Math.floor(left / 60)).padStart(2, '0')}:{String(left % 60).padStart(2, '0')}</span>
-        {!submitted ? <button className="btn primary" onClick={() => setSub(true)}>Finish and mark</button> : <button className="btn" onClick={onExit}>Close</button>}</div>
-      <p className="muted small">Work on paper as in the real exam. After you finish, the solutions open and you give yourself points per question.</p>
-      <ol className="mock-qs">{mock.questions.map((q, i) => <li key={i}><div className="mq-h"><span>{q.points || 1} pt</span><a href={href(`/c/${course.id}/t/${q.topic}`)}>{q.topic}</a></div><F s={q.q} as="div" className="ex-q" />
-        {submitted && <div className="sol"><ol>{(Array.isArray(q.a) ? q.a : [q.a]).map((a, j) => <F key={j} s={a} as="li" />)}</ol><KeyBlock items={q.key} />
-          <label className="pts">My points <input type="number" min={0} max={q.points || 1} step={0.5} value={pts[i] ?? ''} onChange={e => setPts({ ...pts, [i]: Math.min(q.points || 1, Math.max(0, +e.target.value)) })} /> / {q.points || 1}</label></div>}</li>)}</ol>
+        {!submitted ? <button className="btn primary" onClick={finish}>Finish and mark</button> : <button className="btn" onClick={onExit}>Close</button>}</div>
+      {mock.format && <p className="fmt">{mock.format}</p>}
+      <p className="muted small">{mcN ? 'Tick one option per multiple-choice question: those are marked for you. ' : ''}{mcN < mock.questions.length ? 'Work the written questions on paper as in the real exam. After you finish, the solutions open and you give yourself points per written question.' : ''}</p>
+      <ol className="mock-qs">{mock.questions.map((q, i) => {
+        const head = q.part && q.part !== mock.questions[i - 1]?.part ? <h3 className="mock-part">{q.part}</h3> : null;
+        return <li key={i}>{head}<div className="mq-h"><span>{q.points || 1} pt</span><a href={href(`/c/${course.id}/t/${q.topic}`)}>{q.topic}</a></div><Rich s={q.q} className="ex-q" />
+          {isMc(q) && <ul className="mock-opts">{q.options!.map((o, j) => {
+            const st = submitted ? (j === q.correct ? ' right' : ch[i] === j ? ' wrong' : '') : (ch[i] === j ? ' on' : '');
+            return <li key={j}><label className={'mock-opt' + st}><input type="radio" name={`mq${i}`} disabled={submitted} checked={ch[i] === j} onChange={() => setCh({ ...ch, [i]: j })} /><span className="ol">{String.fromCharCode(65 + j)}</span><Rich s={o} as="span" /></label></li>;
+          })}</ul>}
+          {submitted && <div className="sol">{isMc(q) && <p className={ch[i] === q.correct ? 'ok' : 'no'}>{ch[i] === undefined ? 'Not answered.' : ch[i] === q.correct ? 'Correct.' : 'Not this one.'} The answer is {String.fromCharCode(65 + (q.correct as number))}.</p>}
+            <ol>{(Array.isArray(q.a) ? q.a : [q.a]).map((a, j) => <li key={j}><Rich s={a} /></li>)}</ol><KeyBlock items={q.key} />
+            {isMc(q) ? <p className="pts">{pts[i] ?? 0} / {q.points || 1}</p> :
+              <label className="pts">My points <input type="number" min={0} max={q.points || 1} step={0.5} value={pts[i] ?? ''} onChange={e => setPts({ ...pts, [i]: Math.min(q.points || 1, Math.max(0, +e.target.value)) })} /> / {q.points || 1}</label>}</div>}</li>;
+      })}</ol>
       {submitted && <div className="mock-end"><b>{total} / {max}</b><button className="btn primary" onClick={() => { update(st => { st.mocks.push({ course: course.id, id: mock.id, score: total, max, at: Date.now() }); }); onExit(); }}>Save result</button></div>}
     </section>
   );

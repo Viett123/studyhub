@@ -1,6 +1,432 @@
 {
  "course": {
   "examInfo": "90 min · 8–10 questions · pens + one two-sided cheat sheet, no calculator",
-  "examNote": "**Exam format (Tran Thi Thu Huong, 21 Dec): 8–10 questions in 90 minutes, all topics included.** About **45% Linear Algebra** (vectors, matrices, vector spaces, linear maps) and **55% General Algebra** (propositional logic, relations, number theory). Allowed: **pens only** (no pencils) and **one two-sided cheat sheet**. **No calculator** and no electronic devices, so practise determinants, row reduction, Euclid's algorithm and modular arithmetic by hand."
- }
+  "examNote": "**Exam format (Tran Thi Thu Huong, 21 Dec): 8–10 questions in 90 minutes, all topics included.** About **45% Linear Algebra** (vectors, matrices, vector spaces, linear maps) and **55% General Algebra** (propositional logic, relations, number theory). Allowed: **pens only** (no pencils) and **one two-sided cheat sheet**. **No calculator** and no electronic devices, so practise determinants, row reduction, Euclid's algorithm and modular arithmetic by hand.",
+  "mustStudy": [
+   "V1",
+   "S1",
+   "S2",
+   "S3",
+   "X1",
+   "X2",
+   "D1",
+   "W2",
+   "W3",
+   "F1",
+   "L3",
+   "L6",
+   "L9b",
+   "R12",
+   "R13",
+   "R14",
+   "T2",
+   "T3",
+   "T5"
+  ],
+  "mustWhy": "The lessons that carry the points in all three past papers (elimination and null space, matrices and inverses, determinants, bases, linear maps, logic equivalences and proofs, relation properties, equivalence and closures, Euclid, inverses and RSA) plus the prerequisites they rely on."
+ },
+ "mocks": [
+  {
+   "id": "algF1",
+   "title": "Final-format mock 1",
+   "minutes": 90,
+   "final": true,
+   "format": "9 written questions (a true/false block, 4 linear algebra, 4 general algebra), 90 min, about 30 points, no calculator, one two-sided cheat sheet",
+   "source": "Modelled on the lecturer's notice (8–10 questions, about 45% linear algebra and 55% general algebra, all topics) and the past papers WS22/23, WS20/21 and WS19/20; about 15 of 30 points pass.",
+   "questions": [
+    {
+     "part": "Part A: True/false",
+     "topic": "S1",
+     "points": 5,
+     "q": "True or false (+1 right, −1 wrong, 0 blank, at least 0 overall). No reasons needed:\n1. The system x + y = 2, 2x + 2y = 5 is inconsistent.\n2. If A is 2 × 2 with det A = 3, then det(2A) = 6.\n3. (p ∧ q) → p is a tautology.\n4. R = {(1,1), (2,2), (1,2)} is a reflexive relation on {1, 2, 3}.\n5. −13 mod 5 = 2.",
+     "a": [
+      "1. **T**: the second equation minus twice the first gives 0 = 1.",
+      "2. **F**: det(2A) = 2²·det A = 4·3 = 12.",
+      "3. **T**: whenever p ∧ q is true, p is true; when p ∧ q is false the implication is true.",
+      "4. **F**: (3, 3) is missing, so R is not reflexive on {1, 2, 3}.",
+      "5. **T**: −13 = 5·(−3) + 2, and 2 is between 0 and 4."
+     ],
+     "key": [
+      "1 pt per item: +1 for a correct answer, −1 for a wrong one, 0 for blank; the block cannot go below 0.",
+      "Items 1–2 are linear algebra (2 pts), items 3–5 general algebra (3 pts)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "V1",
+     "points": 3,
+     "q": "(a) Find u·v for u = (2, −1, 3), v = (1, 4, −2).\n(b) Find the area of the parallelogram with edges (3, 1) and (1, 2).\n(c) A = [[1, 2], [0, −1], [3, 1]] and B = [[2, 0, 1], [1, −1, 2]]. Find AB.",
+     "a": [
+      "(a) u·v = 2·1 + (−1)·4 + 3·(−2) = 2 − 4 − 6 = **−8**.",
+      "(b) Area = |3·2 − 1·1| = **5**.",
+      "(c) AB is 3 × 3. Row 1: (1·2 + 2·1, 1·0 + 2·(−1), 1·1 + 2·2) = (4, −2, 5). Row 2: (0·2 + (−1)·1, 0 + (−1)(−1), 0 + (−1)·2) = (−1, 1, −2). Row 3: (3·2 + 1·1, 0 − 1, 3 + 2) = (7, −1, 5).",
+      "**AB = [[4, −2, 5], [−1, 1, −2], [7, −1, 5]]**."
+     ],
+     "key": [
+      "0.5 pt for (a): correct products and sum.",
+      "1 pt for (b): the determinant formula with absolute value, and the value 5.",
+      "1.5 pt for (c): 0.5 for the correct size 3 × 3, 1 for the nine entries (deduct 0.25 per wrong entry)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "S3",
+     "points": 3.5,
+     "q": "A has rows (1, 2, 1, 0, 3), (2, 4, 3, 1, 7), (−1, −2, 0, 1, −1).\n(a) Reduce A to echelon form, writing every row operation (1.5 P).\n(b) Solve Ax = 0 (1 P).\n(c) Give a basis of Nul(A) and dim Nul(A) (1 P).",
+     "a": [
+      "(a) R₂ ← R₂ − 2R₁ gives (0, 0, 1, 1, 1). R₃ ← R₃ + R₁ gives (0, 0, 1, 1, 2). R₃ ← R₃ − R₂ gives (0, 0, 0, 0, 1).",
+      "Echelon form: rows (1, 2, 1, 0, 3), (0, 0, 1, 1, 1), (0, 0, 0, 0, 1). Pivots in columns 1, 3, 5; x₂ and x₄ are free.",
+      "(b) From the last row x₅ = 0. Then x₃ + x₄ = 0, so x₃ = −x₄. Then x₁ + 2x₂ + x₃ = 0, so x₁ = −2x₂ + x₄.",
+      "**x = x₂(−2, 1, 0, 0, 0) + x₄(1, 0, −1, 1, 0)**, x₂, x₄ ∈ ℝ.",
+      "(c) **Basis {(−2, 1, 0, 0, 0), (1, 0, −1, 1, 0)}** and **dim Nul(A) = 2** (5 columns − 3 pivots).",
+      "Check: A·(1, 0, −1, 1, 0) = (1 − 1, 2 − 3 + 1, −1 + 1) = (0, 0, 0) ✓."
+     ],
+     "key": [
+      "1.5 pt for (a): 0.5 per correct row operation and its result.",
+      "1 pt for (b): back-substitution with x₂, x₄ free (0.5) and the general solution (0.5).",
+      "1 pt for (c): the two basis vectors (0.5) and dim = 2 (0.5)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "D1",
+     "points": 2.5,
+     "q": "A = [[2, 1, 0], [1, 3, 1], [0, 1, 1]].\n(a) Compute det A by cofactor expansion (1 P).\n(b) Find A⁻¹ (1 P).\n(c) Use A⁻¹ to solve Ax = (3, 0, 3) (0.5 P).",
+     "a": [
+      "(a) Expand along row 1: det A = 2·(3·1 − 1·1) − 1·(1·1 − 1·0) + 0 = 2·2 − 1 = **3**.",
+      "(b) The cofactors give adj(A) = [[2, −1, 1], [−1, 2, −2], [1, −2, 5]], so **A⁻¹ = (1/3)·[[2, −1, 1], [−1, 2, −2], [1, −2, 5]]**.",
+      "Check the first row of A times the first column: 2·2 + 1·(−1) + 0 = 3, giving 1 after dividing by 3 ✓.",
+      "(c) x = A⁻¹(3, 0, 3) = (1/3)(6 + 0 + 3, −3 + 0 − 6, 3 + 0 + 15) = **(3, −3, 6)**. Check: 2·3 − 3 = 3, 3 − 9 + 6 = 0, −3 + 6 = 3 ✓."
+     ],
+     "key": [
+      "1 pt for (a): correct expansion (0.5) and det A = 3 (0.5).",
+      "1 pt for (b): cofactor matrix or row reduction of [A | I] shown (0.5) and the correct inverse with the factor 1/3 (0.5).",
+      "0.5 pt for (c): x = (3, −3, 6)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "F1",
+     "points": 2.5,
+     "q": "(a) T : ℝ² → ℝ² is linear with T(1, 1) = (3, 1) and T(1, −1) = (1, 5). Find T(e₁), T(e₂) and the matrix of T (1.5 P).\n(b) Prove that S = {(x, y, z) : x = 2y} is a subspace of ℝ³ (1 P).",
+     "a": [
+      "(a) e₁ = ½[(1, 1) + (1, −1)], so T(e₁) = ½[(3, 1) + (1, 5)] = **(2, 3)**.",
+      "e₂ = ½[(1, 1) − (1, −1)], so T(e₂) = ½[(3, 1) − (1, 5)] = **(1, −2)**.",
+      "The columns of the matrix are T(e₁), T(e₂): **A = [[2, 1], [3, −2]]**. Check: A(1, 1) = (3, 1) ✓ and A(1, −1) = (1, 5) ✓.",
+      "(b) (0, 0, 0) ∈ S since 0 = 2·0. If (x, y, z), (x′, y′, z′) ∈ S, then x + x′ = 2y + 2y′ = 2(y + y′), so the sum is in S. If c ∈ ℝ, then cx = 2(cy), so c(x, y, z) ∈ S. Hence S is a subspace (it is also Nul of [1, −2, 0])."
+     ],
+     "key": [
+      "1.5 pt for (a): writing e₁, e₂ in terms of the given vectors (0.5), T(e₁) and T(e₂) (0.5), the matrix with columns T(e₁), T(e₂) (0.5).",
+      "1 pt for (b): contains 0 (0.25), closed under addition (0.375), closed under scalar multiplication (0.375)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "L6",
+     "points": 3.5,
+     "q": "(a) Show that ¬(p → q) ≡ p ∧ ¬q (1 P).\n(b) Negate without the conditional: \"If it rains, then the match is cancelled or delayed.\" (0.5 P)\n(c) Prove by contradiction, in the lecture format, that you pass. Premises: s → p (if I study, I pass); ¬s → t (if I do not study, I am tired); ¬t (I am not tired). Goal: p (2 P).",
+     "a": [
+      "(a) p → q ≡ ¬p ∨ q, so by De Morgan ¬(p → q) ≡ ¬(¬p ∨ q) ≡ ¬¬p ∧ ¬q ≡ **p ∧ ¬q**. (A truth table also works: both sides are true only for p = T, q = F.)",
+      "(b) ¬(r → (c ∨ d)) ≡ r ∧ ¬(c ∨ d) ≡ **\"It rains, and the match is neither cancelled nor delayed.\"**",
+      "(c) We must show: premises s → p ; ¬s → t ; ¬t, conclusion p. Assume ¬p.",
+      {
+       "inf": {
+        "prem": [
+         "¬p",
+         "s → p"
+        ],
+        "concl": "¬s",
+        "rule": "Contrapositive proof"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "¬s",
+         "¬s → t"
+        ],
+        "concl": "t",
+        "rule": "Direct proof"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "t",
+         "¬t"
+        ],
+        "concl": "contradiction (t ∧ ¬t = F)",
+        "rule": "Premise ¬t"
+       }
+      },
+      "So the assumption ¬p is false, and **p** holds: I pass."
+     ],
+     "key": [
+      "1 pt for (a): the conditional rewritten, De Morgan applied, result p ∧ ¬q (or a correct full truth table).",
+      "0.5 pt for (b): \"and\" with the negated disjunction written as \"neither … nor\".",
+      "2 pt for (c): translation and the assumption ¬p (0.5), ¬s by contrapositive (0.5), t by a direct step (0.5), contradiction with ¬t and the conclusion (0.5)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "R13",
+     "points": 4,
+     "q": "On X = {1, 2, 3, 4, 5, 6}, a R b when 3 divides a − b.\n(a) Show R is an equivalence relation (1.5 P).\n(b) Give the partition of X into equivalence classes and the number of pairs in R (1 P).\n(c) Draw the Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}: list its edges (1.5 P).",
+     "a": [
+      "(a) Reflexive: 3 | a − a = 0. Symmetric: if 3 | a − b then 3 | b − a = −(a − b). Transitive: if 3 | a − b and 3 | b − c then 3 | (a − b) + (b − c) = a − c. So R is an equivalence relation.",
+      "(b) Classes: **{1, 4}, {2, 5}, {3, 6}** (same remainder mod 3). Each class of 2 elements gives 2² = 4 pairs, so |R| = 3·4 = **12**.",
+      "(c) 4 covers 2, 6 covers 2 and 3, 12 covers 4 and 6, 2 and 3 cover 1. Edges: **1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12**. There is no 2–12 edge, since 2 | 4 | 12, and no 1–4 edge.",
+      "Drawing: 1 at the bottom; 2 and 3 above it; 4 above 2, 6 above 2 and 3; 12 at the top above 4 and 6."
+     ],
+     "key": [
+      "1.5 pt for (a): 0.5 per property with a reason.",
+      "1 pt for (b): the three classes (0.5), |R| = 12 (0.5).",
+      "1.5 pt for (c): 7 correct cover edges (1.25, deduct 0.25 per wrong or missing edge), smaller elements drawn lower (0.25)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "T2",
+     "points": 3,
+     "q": "(a) Find 17⁻¹ in Z₆₀ with the extended Euclidean algorithm (1.5 P).\n(b) Solve 17x ≡ 4 (mod 60) (0.5 P).\n(c) Compute 3¹⁰⁰ mod 7 (1 P).",
+     "a": [
+      "(a) 60 = 3·17 + 9, 17 = 1·9 + 8, 9 = 1·8 + 1, so gcd = 1 and the inverse exists.",
+      "Back-substitute: 1 = 9 − 8 = 9 − (17 − 9) = 2·9 − 17 = 2(60 − 3·17) − 17 = 2·60 − 7·17.",
+      "So 17⁻¹ ≡ −7 ≡ **53** (mod 60). Check: 17·53 = 901 = 15·60 + 1 ✓.",
+      "(b) x ≡ 4·53 = 212 ≡ **32** (mod 60). Check: 17·32 = 544 = 9·60 + 4 ✓.",
+      "(c) By Fermat, 3⁶ ≡ 1 (mod 7). 100 = 6·16 + 4, so 3¹⁰⁰ ≡ 3⁴ = 81 = 11·7 + 4 ≡ **4** (mod 7)."
+     ],
+     "key": [
+      "1.5 pt for (a): the three division steps (0.5), the back-substitution (0.5), the inverse 53 (0.5).",
+      "0.5 pt for (b): multiplying by the inverse and reducing.",
+      "1 pt for (c): Fermat or the powers of 3 (0.5), reduction of the exponent and the value 4 (0.5)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "T5",
+     "points": 3,
+     "q": "RSA with p = 5, q = 11 (so n = 55).\n(a) Find φ(n) (0.5 P).\n(b) Find the smallest valid exponent e > 1 (0.5 P).\n(c) Find the private exponent d (1 P).\n(d) Encrypt x = 4 (0.5 P).\n(e) Why is it dangerous to encrypt a message x with gcd(x, 55) > 1? (0.5 P)",
+     "a": [
+      "(a) φ(55) = (5 − 1)(11 − 1) = **40**.",
+      "(b) e must satisfy gcd(e, 40) = 1. 2 is not coprime with 40, and 3 is: **e = 3**.",
+      "(c) d = 3⁻¹ mod 40. 40 = 13·3 + 1, so 1 = 40 − 13·3 and d ≡ −13 ≡ **27**. Check: 3·27 = 81 = 2·40 + 1 ✓.",
+      "(d) c = 4³ = 64 ≡ 64 − 55 = **9** (mod 55).",
+      "(e) Then gcd(x, 55) is 5 or 11, and Euclid's algorithm finds it quickly. An attacker gets a prime factor, hence q = n/p, φ(n) and d, and the key is broken."
+     ],
+     "key": [
+      "0.5 pt for (a).",
+      "0.5 pt for (b): the condition gcd(e, φ(n)) = 1 and e = 3.",
+      "1 pt for (c): extended Euclid (0.5), d = 27 (0.5).",
+      "0.5 pt for (d): 4³ mod 55 = 9.",
+      "0.5 pt for (e): the gcd reveals a factor and the key follows."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algF2",
+   "title": "Final-format mock 2",
+   "minutes": 90,
+   "final": true,
+   "format": "9 written questions (a true/false block, 4 linear algebra, 4 general algebra), 90 min, about 30 points, no calculator, one two-sided cheat sheet",
+   "source": "Modelled on the lecturer's notice (8–10 questions, about 45% linear algebra and 55% general algebra, all topics) and the past papers WS22/23, WS20/21 and WS19/20; about 15 of 30 points pass.",
+   "questions": [
+    {
+     "part": "Part A: True/false",
+     "topic": "S3",
+     "points": 5,
+     "q": "True or false (+1 right, −1 wrong, 0 blank, at least 0 overall). No reasons needed:\n1. A homogeneous system with more unknowns than equations always has a nonzero solution.\n2. If A and B are invertible n × n matrices, then (AB)⁻¹ = A⁻¹B⁻¹.\n3. ¬(p ∨ q) ≡ ¬p ∨ ¬q.\n4. \"a divides b\" is an antisymmetric relation on the positive integers.\n5. φ(15) = 8.",
+     "a": [
+      "1. **T**: there are free variables, so there are infinitely many solutions including nonzero ones.",
+      "2. **F**: (AB)⁻¹ = B⁻¹A⁻¹, the order reverses.",
+      "3. **F**: De Morgan gives ¬p ∧ ¬q.",
+      "4. **T**: a | b and b | a with positive a, b give a = b.",
+      "5. **T**: φ(15) = φ(3)·φ(5) = 2·4 = 8."
+     ],
+     "key": [
+      "1 pt per item: +1 for a correct answer, −1 for a wrong one, 0 for blank; the block cannot go below 0.",
+      "Items 1–2 are linear algebra (2 pts), items 3–5 general algebra (3 pts)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "V1",
+     "points": 3,
+     "q": "(a) Find k such that (k, 2, −1) is perpendicular to (1, −3, 4) (1 P).\n(b) Find the area of the parallelogram with edges (4, −1) and (2, 3) (1 P).\n(c) P = [[1, −2], [3, 0]] and Q = [[2, 1, 0], [−1, 4, 1]]. Find PQ (1 P).",
+     "a": [
+      "(a) Perpendicular means the dot product is 0: k·1 + 2·(−3) + (−1)·4 = k − 6 − 4 = 0, so **k = 10**.",
+      "(b) Area = |4·3 − (−1)·2| = |12 + 2| = **14**.",
+      "(c) PQ is 2 × 3: row 1: (1·2 + (−2)(−1), 1·1 + (−2)·4, 0 + (−2)·1) = (4, −7, −2); row 2: (3·2, 3·1, 0) = (6, 3, 0).",
+      "**PQ = [[4, −7, −2], [6, 3, 0]]**."
+     ],
+     "key": [
+      "1 pt for (a): dot product set to 0 (0.5) and k = 10 (0.5).",
+      "1 pt for (b): determinant formula with absolute value (0.5) and 14 (0.5).",
+      "1 pt for (c): right size (0.25) and six entries (0.75)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "W2",
+     "points": 3.5,
+     "q": "v₁ = (1, 2, 1), v₂ = (2, 1, 0), v₃ = (4, 5, 2) in ℝ³.\n(a) Are v₁, v₂, v₃ linearly independent? If not, write one as a combination of the others (1.5 P).\n(b) Give a basis and the dimension of span{v₁, v₂, v₃} (1 P).\n(c) Is w = (0, 3, 2) in this span? (1 P)",
+     "a": [
+      "(a) Look for c₁v₁ + c₂v₂ = v₃: c₁ + 2c₂ = 4, 2c₁ + c₂ = 5, c₁ = 2 (third coordinate: c₁ + 0 = 2). Then 2·2 + c₂ = 5 gives c₂ = 1, and 2 + 2·1 = 4 ✓.",
+      "So **v₃ = 2v₁ + v₂**, the vectors are **linearly dependent**.",
+      "(b) v₁, v₂ are not multiples of each other, so they are independent and span the same space. **Basis {v₁, v₂}, dimension 2**.",
+      "(c) Solve a v₁ + b v₂ = w: third coordinate a = 2; first a + 2b = 0 gives b = −1; second 2a + b = 4 − 1 = 3 ✓. So **w = 2v₁ − v₂ is in the span**."
+     ],
+     "key": [
+      "1.5 pt for (a): setting up the equations (0.5), finding 2v₁ + v₂ (0.5), concluding dependent (0.5).",
+      "1 pt for (b): removing v₃ (0.5), justifying independence of v₁, v₂ and dim 2 (0.5).",
+      "1 pt for (c): solving the system (0.5) and checking all three coordinates and concluding yes (0.5)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "D2",
+     "points": 2.5,
+     "q": "A_k = [[1, 2, 0], [2, k, 1], [0, 1, 1]].\n(a) Compute det A_k by cofactor expansion (1 P).\n(b) For which k does Ax = b have exactly one solution for every b? (0.5 P)\n(c) For k = 6, find x₁ in A x = (1, 0, 0) by Cramer's rule (1 P).",
+     "a": [
+      "(a) Expand along row 1: det = 1·(k·1 − 1·1) − 2·(2·1 − 1·0) + 0 = (k − 1) − 4 = **k − 5**.",
+      "(b) A unique solution for every b needs det ≠ 0: **k ≠ 5**.",
+      "(c) For k = 6, det A = 1. Replace column 1 by (1, 0, 0): det [[1, 2, 0], [0, 6, 1], [0, 1, 1]] = 1·(6 − 1) = 5. So **x₁ = 5/1 = 5**.",
+      "Check with the full solution x = (5, −2, 2): row 1: 5 − 4 = 1 ✓, row 2: 10 − 12 + 2 = 0 ✓, row 3: −2 + 2 = 0 ✓."
+     ],
+     "key": [
+      "1 pt for (a): correct expansion (0.5) and k − 5 (0.5).",
+      "0.5 pt for (b): det ≠ 0, so k ≠ 5.",
+      "1 pt for (c): replaced matrix (0.5), its determinant 5 and x₁ = 5 (0.5)."
+     ]
+    },
+    {
+     "part": "Part B: Linear algebra",
+     "topic": "F2",
+     "points": 2.5,
+     "q": "(a) Give the matrices of S = reflection in the x-axis and R = rotation by π/2 counterclockwise (1 P).\n(b) Find the matrix of R∘S (first S, then R) and the image of (2, 3) (1 P).\n(c) Is T(x, y) = (x + y, xy) linear? Give a reason (0.5 P).",
+     "a": [
+      "(a) Columns are the images of e₁ = (1, 0) and e₂ = (0, 1). S(e₁) = (1, 0), S(e₂) = (0, −1), so **S = [[1, 0], [0, −1]]**. R(e₁) = (0, 1), R(e₂) = (−1, 0), so **R = [[0, −1], [1, 0]]**.",
+      "(b) R∘S has matrix RS = [[0·1 + (−1)·0, 0·0 + (−1)(−1)], [1·1 + 0, 0]] = **[[0, 1], [1, 0]]**. The image of (2, 3) is **(3, 2)**. (This is the reflection in the line y = x.)",
+      "(c) **Not linear**: T(2·(1, 1)) = T(2, 2) = (4, 4), but 2·T(1, 1) = 2·(2, 1) = (4, 2)."
+     ],
+     "key": [
+      "1 pt for (a): 0.5 per matrix, found from the columns T(e₁), T(e₂).",
+      "1 pt for (b): the product in the right order (0.5) and (3, 2) (0.5).",
+      "0.5 pt for (c): a counterexample or a failed property."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "L9b",
+     "points": 3.5,
+     "q": "(a) Write p ↔ q in DNF and in CNF (1 P).\n(b) Negate: \"For every real number x there is a real number y with y > x.\" (0.5 P)\n(c) In the lecture format, prove by contradiction r ∨ s from the premises p ∨ q; p → r; q → s (2 P).",
+     "a": [
+      "(a) p ↔ q is true exactly when p, q are both true or both false. **DNF: (p ∧ q) ∨ (¬p ∧ ¬q)**. **CNF: (¬p ∨ q) ∧ (p ∨ ¬q)** (the two implications p → q and q → p).",
+      "(b) ¬(∀x ∃y (y > x)) ≡ ∃x ∀y ¬(y > x), so **\"There is a real number x such that every real y satisfies y ≤ x.\"** (It is false for ℝ, so the original statement is true.)",
+      "(c) Premises: p ∨ q ; p → r ; q → s. Goal r ∨ s. Assume ¬(r ∨ s) ≡ ¬r ∧ ¬s, so ¬r and ¬s.",
+      {
+       "inf": {
+        "prem": [
+         "¬r",
+         "p → r"
+        ],
+        "concl": "¬p",
+        "rule": "Contrapositive proof"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "¬s",
+         "q → s"
+        ],
+        "concl": "¬q",
+        "rule": "Contrapositive proof"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "p ∨ q",
+         "¬p"
+        ],
+        "concl": "q",
+        "rule": "Proof with cases"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "q",
+         "¬q"
+        ],
+        "concl": "contradiction (q ∧ ¬q = F)",
+        "rule": ""
+       }
+      },
+      "So ¬(r ∨ s) is false, and **r ∨ s** holds."
+     ],
+     "key": [
+      "1 pt for (a): DNF (0.5) and CNF (0.5).",
+      "0.5 pt for (b): ∃x ∀y with y ≤ x.",
+      "2 pt for (c): assume the negated goal and split it (0.5), ¬p and ¬q by contrapositive (0.5), q by cases (0.5), the contradiction and the conclusion (0.5)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "R14",
+     "points": 4,
+     "q": "R = {(1, 2), (2, 3), (3, 1), (4, 4)} on X = {1, 2, 3, 4}.\n(a) Write the matrix M_R (0.5 P).\n(b) Which of reflexive, symmetric, antisymmetric, transitive does R have? Give a reason for each (1 P).\n(c) Find the transitive closure R* (1.5 P).\n(d) Show that R* is an equivalence relation and give its partition (1 P).",
+     "a": [
+      "(a) Order 1, 2, 3, 4: **M_R = [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1]]**.",
+      "(b) **Not reflexive**: (1, 1) ∉ R. **Not symmetric**: (1, 2) ∈ R but (2, 1) ∉ R. **Antisymmetric**: no pair a ≠ b has both (a, b) and (b, a). **Not transitive**: (1, 2), (2, 3) ∈ R but (1, 3) ∉ R.",
+      "(c) Follow the cycle 1 → 2 → 3 → 1: from every point of {1, 2, 3} we reach every point of {1, 2, 3}, including itself (e.g. 1 → 2 → 3 → 1 gives (1, 1)). So **R* = {1, 2, 3} × {1, 2, 3} ∪ {(4, 4)}**, with 9 + 1 = 10 pairs. (Warshall: k = 1 adds (3, 2); k = 2 adds (1, 3) and (3, 3); k = 3 fills the rest of the 3 × 3 block.)",
+      "(d) R* is reflexive (all (a, a) are present), symmetric (a block of all pairs plus (4, 4)) and transitive (it is a closure). The partition is **{1, 2, 3}, {4}**."
+     ],
+     "key": [
+      "0.5 pt for (a).",
+      "1 pt for (b): 0.25 per property with a correct reason.",
+      "1.5 pt for (c): a method (paths, M ∨ M² ∨ M³, or Warshall) (0.5) and the correct 10 pairs (1; deduct 0.25 per wrong or missing pair).",
+      "1 pt for (d): the three properties (0.5) and the two classes (0.5)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "T2",
+     "points": 3,
+     "q": "(a) Find gcd(252, 198) with Euclid's algorithm and write it as 252s + 198t (1.5 P).\n(b) A multiplicative cipher on Z₂₆ encrypts x ↦ 9x mod 26. Why is the key 9 valid, and what is the plaintext of the ciphertext 12? (1 P)\n(c) In (Z₇×, ·), find the order of 2 and of 3. Is the group cyclic? (0.5 P)",
+     "a": [
+      "(a) 252 = 1·198 + 54; 198 = 3·54 + 36; 54 = 1·36 + 18; 36 = 2·18 + 0. So **gcd = 18**.",
+      "Back-substitute: 18 = 54 − 36 = 54 − (198 − 3·54) = 4·54 − 198 = 4(252 − 198) − 198 = 4·252 − 5·198. So **18 = 4·252 + (−5)·198**. Check: 1008 − 990 = 18 ✓.",
+      "(b) The key is valid because gcd(9, 26) = 1, so 9 has an inverse mod 26: 9·3 = 27 ≡ 1, so 9⁻¹ = 3. The plaintext is 12·3 = 36 ≡ **10** (check: 9·10 = 90 = 3·26 + 12 ✓).",
+      "(c) Z₇× = {1, …, 6}. Powers of 2: 2, 4, 1, so the order is **3**. Powers of 3: 3, 2, 6, 4, 5, 1, so the order is **6** = |Z₇×|. So 3 generates the group, and **the group is cyclic**."
+     ],
+     "key": [
+      "1.5 pt for (a): the Euclid steps (0.5), gcd = 18 (0.25), back-substitution (0.5), correct s, t (0.25).",
+      "1 pt for (b): gcd(9, 26) = 1 as the reason (0.25), the inverse 3 (0.5), the plaintext 10 (0.25).",
+      "0.5 pt for (c): orders 3 and 6 (0.25), cyclic with generator 3 (0.25)."
+     ]
+    },
+    {
+     "part": "Part C: General algebra",
+     "topic": "T5",
+     "points": 3,
+     "q": "RSA with n = 65 = 5·13.\n(a) Find φ(n) (0.5 P).\n(b) Find the smallest valid exponent e > 1 (0.5 P).\n(c) Find d using the extended Euclidean algorithm (1.5 P).\n(d) Encrypt x = 3 (0.5 P).",
+     "a": [
+      "(a) φ(65) = 4·12 = **48**.",
+      "(b) gcd(e, 48) = 1. 2, 3, 4 share a factor with 48, and gcd(5, 48) = 1, so **e = 5**.",
+      "(c) d = 5⁻¹ mod 48. 48 = 9·5 + 3; 5 = 1·3 + 2; 3 = 1·2 + 1. Then 1 = 3 − 2 = 3 − (5 − 3) = 2·3 − 5 = 2(48 − 9·5) − 5 = 2·48 − 19·5. So d ≡ −19 ≡ **29** (mod 48). Check: 5·29 = 145 = 3·48 + 1 ✓.",
+      "(d) c = 3⁵ = 243 = 3·65 + 48, so **c = 48**."
+     ],
+     "key": [
+      "0.5 pt for (a).",
+      "0.5 pt for (b): e = 5 with gcd(e, φ(n)) = 1 (not gcd(e, n)).",
+      "1.5 pt for (c): the Euclid steps (0.5), back-substitution (0.5), d = 29 (0.5).",
+      "0.5 pt for (d): 3⁵ mod 65 = 48."
+     ]
+    }
+   ]
+  }
+ ]
 }

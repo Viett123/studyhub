@@ -716,3 +716,23 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .nt ul{margin:6px 0;padding-left:1.2em}.nt li{margin:4px 0;line-height:1.5}
 .nt-advice{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--wash);line-height:1.5}
 .xt{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);white-space:nowrap}
+
+/* v1.16 final-format mocks, written practice, must-study stars */
+.star{color:#E0A100;margin-right:4px;font-size:.95em}
+.tid .star{margin-left:-1.15em;font-size:15px;vertical-align:-1px}
+.tmeta{white-space:nowrap}
+.tile.final{border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
+.final-tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fmt{font-weight:600;color:var(--ink)}
+.mock-part{margin:22px 0 8px;font-size:1.05em;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.mock-opts{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mock-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;cursor:pointer}
+.mock-opt input{position:absolute;opacity:0;pointer-events:none}
+.mock-opt .ol{font-weight:700;min-width:1.2em;color:var(--muted)}
+.mock-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mock-opt.right{border-color:#2f9e6e;background:color-mix(in srgb,#2f9e6e 12%,transparent)}
+.mock-opt.wrong{border-color:#c95f78;background:color-mix(in srgb,#c95f78 10%,transparent)}
+.sol .ok{color:#2f9e6e;font-weight:600}.sol .no{color:#c95f78;font-weight:600}
+.wq-list{display:flex;flex-direction:column;gap:22px;padding-left:1.2em}
+.wq textarea{width:100%;margin:8px 0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink)}
+.wq-marks{list-style:none;padding:0;margin:6px 0}.wq-marks li{margin:4px 0}.wq-marks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}

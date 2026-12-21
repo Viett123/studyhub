@@ -14,6 +14,385 @@
    "G1": "2.10",
    "G2": "2.10",
    "I6": "2.9"
+  },
+  "mustStudy": [
+   "A5",
+   "A6",
+   "A2",
+   "A1",
+   "A3",
+   "D5",
+   "I4",
+   "I5",
+   "I6",
+   "G1",
+   "G2",
+   "D2",
+   "D3",
+   "I2"
+  ],
+  "mustWhy": "The 11 lessons the lecturer's notice lists (each carries one of the 10 equal-weight exam questions), plus the three prerequisites they lean on: derivative rules (D2), the chain rule (D3) and integration techniques (I2, needed for improper integrals, areas and volumes)."
+ },
+ "mocks": [
+  {
+   "id": "calF1",
+   "title": "Final-format mock 1",
+   "minutes": 90,
+   "final": true,
+   "format": "10 written questions (one per exam topic), 10 points each, 100 points, 90 min, scientific calculator + handwritten A4 sheet",
+   "source": "Modelled on the lecturer's notice: 10 exam topics (L'Hôpital, Newton, absolute max/min, related rates, MVT, Taylor/Maclaurin, FTC, midpoint/trapezoid, Type 1 improper integrals, area and volume). The pass mark is not known.",
+   "questions": [
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A5",
+     "points": 10,
+     "q": "**Question 1: L'Hôpital's rule.** Evaluate (a) lim_{x→0} (e^{3x} − 1 − 3x)/x²  (5 pts); (b) lim_{x→0⁺} (sin x)^x  (5 pts).",
+     "a": [
+      "(a) At x = 0 the form is 0/0. L'Hôpital: (3e^{3x} − 3)/(2x), still 0/0. Again: 9e^{3x}/2 → **9/2**.",
+      "(b) Form 0⁰. Let L = (sin x)^x, ln L = x ln(sin x) = ln(sin x)/(1/x), form ∞/∞ (as x → 0⁺, ln sin x → −∞).",
+      "L'Hôpital: [cos x/sin x]/[−1/x²] = −x² cos x/sin x = −(x/sin x)·x cos x → −1·0 = 0.",
+      "So ln L → 0 and **L = e⁰ = 1**."
+     ],
+     "key": [
+      "(a) 1 pt: identifies 0/0; 2 pts: correct first derivative ratio and notes it is still 0/0; 2 pts: second application and answer 9/2.",
+      "(b) 1 pt: identifies 0⁰ and takes ln; 1 pt: rewrites as a quotient (∞/∞ or 0/0); 2 pts: derivative ratio simplified correctly; 1 pt: limit of ln L is 0 and final answer e⁰ = 1."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A6",
+     "points": 10,
+     "q": "**Question 2: Newton's method.** Let f(x) = x³ − 2x − 5. (a) Show f has a root in [2, 3] (2 pts). (b) Starting at x₀ = 2, compute x₁ and x₂ with Newton's method; give x₂ to 5 decimal places (6 pts). (c) Explain why Newton's method with x₀ = √(2/3) ≈ 0.8165 cannot work (2 pts).",
+     "a": [
+      "(a) f is continuous; f(2) = 8 − 4 − 5 = −1 < 0 and f(3) = 27 − 6 − 5 = 16 > 0. By the Intermediate Value Theorem there is a root in (2, 3).",
+      "(b) f′(x) = 3x² − 2, so x_{n+1} = x_n − (x_n³ − 2x_n − 5)/(3x_n² − 2).",
+      "x₁ = 2 − (−1)/10 = **2.1**.",
+      "f(2.1) = 9.261 − 4.2 − 5 = 0.061; f′(2.1) = 13.23 − 2 = 11.23. x₂ = 2.1 − 0.061/11.23 ≈ **2.09457**.",
+      "(c) f′(x) = 3x² − 2 = 0 at x = √(2/3). The tangent there is horizontal, so it never meets the x-axis; x₁ = x₀ − f(x₀)/0 is undefined."
+     ],
+     "key": [
+      "(a) 1 pt: continuity and the two signs; 1 pt: names the IVT.",
+      "(b) 1 pt: f′ and the iteration formula; 2 pts: x₁ = 2.1; 2 pts: f(2.1) and f′(2.1); 1 pt: x₂ ≈ 2.09457.",
+      "(c) 1 pt: f′(x₀) = 0; 1 pt: horizontal tangent, division by zero / no x-intercept."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A2",
+     "points": 10,
+     "q": "**Question 3: Absolute maximum and minimum.** (a) Find the absolute maximum and minimum values of f(x) = 2x³ − 3x² − 12x + 5 on [−2, 3] (6 pts). (b) A farmer has 400 m of fencing for a rectangular field next to a straight river; no fence is needed along the river. What dimensions give the largest area, and what is that area? (4 pts)",
+     "a": [
+      "(a) f′(x) = 6x² − 6x − 12 = 6(x − 2)(x + 1) = 0 → critical numbers x = −1 and x = 2, both in (−2, 3).",
+      "f(−2) = −16 − 12 + 24 + 5 = 1; f(−1) = −2 − 3 + 12 + 5 = 12; f(2) = 16 − 12 − 24 + 5 = −15; f(3) = 54 − 27 − 36 + 5 = −4.",
+      "**Absolute maximum 12 at x = −1; absolute minimum −15 at x = 2.**",
+      "(b) Let x be each side perpendicular to the river, y the side parallel: 2x + y = 400, so y = 400 − 2x, A(x) = x(400 − 2x) = 400x − 2x², 0 ≤ x ≤ 200.",
+      "A′ = 400 − 4x = 0 → x = 100; A(0) = A(200) = 0, A(100) = 20000. So **100 m × 200 m, area 20 000 m²** (A″ = −4 < 0 also confirms a maximum)."
+     ],
+     "key": [
+      "(a) 2 pts: f′ and both critical numbers; 3 pts: all four function values (endpoints included); 1 pt: correct max and min stated.",
+      "(b) 1 pt: constraint and A as a function of one variable with domain; 1 pt: A′ = 0 gives x = 100; 1 pt: justifies maximum (endpoints or A″); 1 pt: dimensions and area."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A1",
+     "points": 10,
+     "q": "**Question 4: Related rates.** A 13 m ladder leans against a vertical wall. The bottom slides away from the wall at 0.5 m/s. When the bottom is 5 m from the wall, find (a) how fast the top is sliding down the wall (5 pts); (b) how fast the area of the triangle formed by the ladder, wall and ground is changing (5 pts).",
+     "a": [
+      "Let x = distance of the bottom from the wall, y = height of the top. x² + y² = 169, dx/dt = 0.5. When x = 5: y = 12.",
+      "(a) Differentiate: 2x dx/dt + 2y dy/dt = 0 → dy/dt = −x/y · dx/dt = −(5/12)(0.5) = **−5/24 ≈ −0.208 m/s** (the top slides down at 5/24 m/s).",
+      "(b) A = xy/2, dA/dt = (1/2)(dx/dt · y + x · dy/dt) = (1/2)(0.5·12 + 5·(−5/24)) = (1/2)(6 − 25/24) = **119/48 ≈ 2.48 m²/s** (increasing)."
+     ],
+     "key": [
+      "(a) 1 pt: variables and equation x² + y² = 169; 1 pt: y = 12; 2 pts: differentiates w.r.t. t correctly; 1 pt: dy/dt = −5/24 with sign/meaning.",
+      "(b) 1 pt: A = xy/2; 2 pts: product rule in t; 1 pt: substitutes values after differentiating; 1 pt: 119/48 m²/s."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A3",
+     "points": 10,
+     "q": "**Question 5: Mean Value Theorem.** (a) For f(x) = x³ − 3x on [0, 2], check the hypotheses of the MVT and find all c that it guarantees (4 pts). (b) Suppose f is differentiable everywhere, f(0) = −2 and f′(x) ≤ 3 for all x. Use the MVT to show f(5) ≤ 13 (3 pts). (c) Show that x³ + 5x − 3 = 0 has exactly one real root (3 pts).",
+     "a": [
+      "(a) f is a polynomial: continuous on [0, 2], differentiable on (0, 2). Average slope = (f(2) − f(0))/2 = (2 − 0)/2 = 1.",
+      "f′(c) = 3c² − 3 = 1 → c² = 4/3 → c = 2/√3 ≈ 1.1547 ∈ (0, 2) (the negative root is outside).",
+      "(b) MVT on [0, 5]: f(5) − f(0) = 5f′(c) for some c, so f(5) = −2 + 5f′(c) ≤ −2 + 15 = **13**.",
+      "(c) Existence: g(x) = x³ + 5x − 3, g(0) = −3 < 0, g(1) = 3 > 0, IVT gives a root in (0, 1). Uniqueness: g′(x) = 3x² + 5 > 0 for all x; two roots would give g′(c) = 0 by Rolle, impossible. **Exactly one root.**"
+     ],
+     "key": [
+      "(a) 1 pt: hypotheses; 1 pt: average slope 1; 1 pt: equation 3c² − 3 = 1; 1 pt: c = 2/√3 in the interval.",
+      "(b) 1 pt: MVT on [0, 5]; 1 pt: f(5) − f(0) = 5f′(c); 1 pt: bound ≤ 13.",
+      "(c) 1 pt: IVT existence with signs; 1 pt: g′ > 0; 1 pt: Rolle/MVT argument for uniqueness."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "D5",
+     "points": 10,
+     "q": "**Question 6: Taylor and Maclaurin series.** (a) Find the Maclaurin polynomial T₃(x) of f(x) = √(1 + x) and use it to approximate √1.2 (5 pts). (b) Use the Maclaurin series of e^{x²} to evaluate lim_{x→0} (e^{x²} − 1 − x²)/x⁴ (5 pts).",
+     "a": [
+      "(a) f(x) = (1 + x)^{1/2}: f(0) = 1; f′ = ½(1 + x)^{−1/2} → ½; f″ = −¼(1 + x)^{−3/2} → −¼; f‴ = ⅜(1 + x)^{−5/2} → ⅜.",
+      "T₃(x) = 1 + x/2 − (1/4)x²/2! + (3/8)x³/3! = **1 + x/2 − x²/8 + x³/16**.",
+      "√1.2 ≈ T₃(0.2) = 1 + 0.1 − 0.005 + 0.0005 = **1.0955** (calculator: 1.09545).",
+      "(b) e^u = 1 + u + u²/2! + u³/3! + … with u = x²: e^{x²} = 1 + x² + x⁴/2 + x⁶/6 + …",
+      "So e^{x²} − 1 − x² = x⁴/2 + x⁶/6 + …; divide by x⁴: 1/2 + x²/6 + … → **1/2**."
+     ],
+     "key": [
+      "(a) 2 pts: f(0), f′(0), f″(0), f‴(0) correct; 1 pt: T₃ with the k! factors; 1 pt: substitutes x = 0.2; 1 pt: 1.0955.",
+      "(b) 2 pts: substitution u = x² into the series; 1 pt: cancels 1 and x²; 1 pt: divides by x⁴; 1 pt: limit 1/2."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I4",
+     "points": 10,
+     "q": "**Question 7: Fundamental Theorem of Calculus.** (a) Let g(x) = ∫_x^{x²} 1/(1 + t⁴) dt. Find g′(x) and g′(1) (4 pts). (b) Evaluate ∫₁⁴ (3√x − 2/x) dx (3 pts). (c) A particle has velocity v(t) = t² − 4t + 3 m/s for 0 ≤ t ≤ 4. Find the displacement and the total distance travelled (3 pts).",
+     "a": [
+      "(a) With variable limits: g′(x) = f(x²)·2x − f(x)·1, f(t) = 1/(1 + t⁴): **g′(x) = 2x/(1 + x⁸) − 1/(1 + x⁴)**. g′(1) = 2/2 − 1/2 = **1/2**.",
+      "(b) ∫₁⁴ (3x^{1/2} − 2/x) dx = [2x^{3/2} − 2 ln x]₁⁴ = (16 − 2 ln 4) − 2 = **14 − 4 ln 2 ≈ 11.23**.",
+      "(c) F(t) = t³/3 − 2t² + 3t. Displacement = F(4) − F(0) = 64/3 − 32 + 12 = **4/3 m**.",
+      "v = (t − 1)(t − 3) < 0 on (1, 3). F(1) = 4/3, F(3) = 0, F(4) = 4/3. Distance = (4/3 − 0) + |0 − 4/3| + (4/3 − 0) = **4 m**."
+     ],
+     "key": [
+      "(a) 1 pt: upper limit with chain rule factor 2x; 1 pt: lower limit with minus sign; 1 pt: g′(x); 1 pt: g′(1) = 1/2.",
+      "(b) 1 pt: antiderivative; 1 pt: evaluates the limits; 1 pt: final value.",
+      "(c) 1 pt: displacement 4/3; 1 pt: sign change of v at 1 and 3; 1 pt: distance 4."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I5",
+     "points": 10,
+     "q": "**Question 8: Approximate integration.** Use n = 4 subintervals to approximate ∫₁³ (1/x) dx with (a) the trapezoidal rule T₄ (4 pts) and (b) the midpoint rule M₄ (4 pts), giving 4 decimal places. (c) The exact value is ln 3 ≈ 1.0986. Which rule overestimates and which underestimates? Explain using the shape of 1/x (2 pts).",
+     "a": [
+      "Δx = (3 − 1)/4 = 0.5; points 1, 1.5, 2, 2.5, 3; midpoints 1.25, 1.75, 2.25, 2.75.",
+      "(a) T₄ = (0.5/2)[f(1) + 2f(1.5) + 2f(2) + 2f(2.5) + f(3)] = 0.25[1 + 2(0.66667 + 0.5 + 0.4) + 0.33333] = 0.25(4.46667) ≈ **1.1167**.",
+      "(b) M₄ = 0.5[1/1.25 + 1/1.75 + 1/2.25 + 1/2.75] = 0.5[0.8 + 0.57143 + 0.44444 + 0.36364] = 0.5(2.17950) ≈ **1.0898**.",
+      "(c) 1/x is concave up (f″ = 2/x³ > 0): the trapezoids lie above the curve, so **T₄ overestimates** (1.1167 > 1.0986); the midpoint rectangles' tangent-line tops lie below the curve, so **M₄ underestimates** (1.0898 < 1.0986)."
+     ],
+     "key": [
+      "(a) 1 pt: Δx and nodes; 2 pts: correct 1, 2, 2, 2, 1 weights; 1 pt: 1.1167.",
+      "(b) 1 pt: midpoints; 2 pts: sum of f(midpoints) × Δx; 1 pt: 1.0898.",
+      "(c) 1 pt: correct direction for both (T over, M under); 1 pt: reason from concavity (f″ > 0)."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I6",
+     "points": 10,
+     "q": "**Question 9: Improper integrals (Type 1).** (a) Evaluate ∫₁^∞ (ln x)/x² dx (5 pts). (b) Evaluate ∫_{−∞}^{0} e^{3x} dx (3 pts). (c) Use the comparison test to decide whether ∫₁^∞ 1/(x² + x + 1) dx converges (2 pts).",
+     "a": [
+      "(a) ∫₁^t (ln x)x^{−2} dx by parts (u = ln x, dv = x^{−2}dx): [−ln x/x]₁^t + ∫₁^t x^{−2} dx = −ln t/t − 1/t + 1.",
+      "As t → ∞, ln t/t → 0 (L'Hôpital: 1/t → 0) and 1/t → 0, so the integral **converges to 1**.",
+      "(b) lim_{t→−∞} [e^{3x}/3]_t^0 = 1/3 − lim e^{3t}/3 = **1/3** (convergent).",
+      "(c) For x ≥ 1, x² + x + 1 > x², so 0 < 1/(x² + x + 1) < 1/x². ∫₁^∞ 1/x² dx converges (p = 2 > 1), so by comparison **the integral converges**."
+     ],
+     "key": [
+      "(a) 1 pt: replaces ∞ by t; 2 pts: integration by parts; 1 pt: L'Hôpital for ln t/t; 1 pt: result 1 with 'converges'.",
+      "(b) 1 pt: limit at −∞; 1 pt: antiderivative; 1 pt: 1/3.",
+      "(c) 1 pt: inequality; 1 pt: compares with ∫1/x² (p = 2) and concludes."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "G1",
+     "points": 10,
+     "q": "**Question 10: Area and volume.** Let R be the region between y = √x and y = x². (a) Find the area of R (3 pts). (b) Find the volume when R is rotated about the x-axis (4 pts). (c) Find the volume when R is rotated about the line y = 2 (3 pts).",
+     "a": [
+      "Intersections: √x = x² → x = 0 and x = 1; on (0, 1) √x is on top.",
+      "(a) A = ∫₀¹ (√x − x²) dx = [2x^{3/2}/3 − x³/3]₀¹ = 2/3 − 1/3 = **1/3**.",
+      "(b) Washers about the x-axis: R = √x, r = x²: V = π∫₀¹ (x − x⁴) dx = π(1/2 − 1/5) = **3π/10**.",
+      "(c) About y = 2, radii measured from the line: outer R = 2 − x², inner r = 2 − √x. V = π∫₀¹ [(2 − x²)² − (2 − √x)²] dx = π∫₀¹ [4 − 4x² + x⁴ − 4 + 4√x − x] dx = π[−4/3 + 1/5 + 8/3 − 1/2] = **31π/30**."
+     ],
+     "key": [
+      "(a) 1 pt: limits 0 and 1 and top − bottom; 1 pt: antiderivative; 1 pt: 1/3.",
+      "(b) 1 pt: washer formula π(R² − r²); 1 pt: R = √x, r = x²; 1 pt: integrand x − x⁴; 1 pt: 3π/10.",
+      "(c) 1 pt: radii measured from y = 2 (outer 2 − x², inner 2 − √x, NOT the x-axis ones); 1 pt: expands correctly; 1 pt: 31π/30."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calF2",
+   "title": "Final-format mock 2",
+   "minutes": 90,
+   "final": true,
+   "format": "10 written questions (one per exam topic), 10 points each, 100 points, 90 min, scientific calculator + handwritten A4 sheet",
+   "source": "Modelled on the lecturer's notice: 10 exam topics (L'Hôpital, Newton, absolute max/min, related rates, MVT, Taylor/Maclaurin, FTC, midpoint/trapezoid, Type 1 improper integrals, area and volume). The pass mark is not known.",
+   "questions": [
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A5",
+     "points": 10,
+     "q": "**Question 1: L'Hôpital's rule.** Evaluate (a) lim_{x→0} (x − sin x)/x³  (5 pts); (b) lim_{x→∞} (1 + 2/x)^{3x}  (5 pts).",
+     "a": [
+      "(a) 0/0. L'Hôpital: (1 − cos x)/(3x²), still 0/0. Again: sin x/(6x), still 0/0. Again: cos x/6 → **1/6**.",
+      "(b) Form 1^∞. Let L = (1 + 2/x)^{3x}; ln L = 3x ln(1 + 2/x) = 3 ln(1 + 2/x)/(1/x), form 0/0.",
+      "L'Hôpital: 3·[(1/(1 + 2/x))·(−2/x²)]/(−1/x²) = 3·2/(1 + 2/x) → 6.",
+      "So ln L → 6 and **L = e⁶ ≈ 403.4**."
+     ],
+     "key": [
+      "(a) 1 pt: identifies 0/0; 3 pts: three correct applications (1 pt each) checking the form each time; 1 pt: answer 1/6.",
+      "(b) 1 pt: 1^∞ and ln; 1 pt: quotient form; 2 pts: correct derivative ratio and limit 6; 1 pt: exponentiates to e⁶."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A6",
+     "points": 10,
+     "q": "**Question 2: Newton's method.** Let f(x) = eˣ + x − 3. (a) Show f has a root in [0, 1] (2 pts). (b) Starting at x₀ = 1, find x₁ and x₂ to 5 decimal places (6 pts). (c) Describe geometrically what x₁ is (2 pts).",
+     "a": [
+      "(a) f is continuous; f(0) = 1 − 3 = −2 < 0, f(1) = e − 2 ≈ 0.71828 > 0. By the IVT there is a root in (0, 1).",
+      "(b) f′(x) = eˣ + 1, x_{n+1} = x_n − (e^{x_n} + x_n − 3)/(e^{x_n} + 1).",
+      "x₁ = 1 − (e − 2)/(e + 1) = 1 − 0.71828/3.71828 ≈ **0.80682**.",
+      "f(x₁) = e^{0.80682} + 0.80682 − 3 ≈ 2.24078 + 0.80682 − 3 = 0.04760; f′(x₁) = 2.24078 + 1 = 3.24078. x₂ = 0.80682 − 0.04760/3.24078 ≈ **0.79213**.",
+      "(c) x₁ is where the tangent line to y = f(x) at (x₀, f(x₀)) crosses the x-axis."
+     ],
+     "key": [
+      "(a) 1 pt: signs; 1 pt: IVT.",
+      "(b) 1 pt: f′ and the formula; 2 pts: x₁ ≈ 0.80682; 2 pts: f(x₁), f′(x₁) values; 1 pt: x₂ ≈ 0.79213 (accept 0.7921).",
+      "(c) 1 pt: tangent line at x₀; 1 pt: its x-intercept."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A2",
+     "points": 10,
+     "q": "**Question 3: Absolute maximum and minimum.** (a) Find the absolute maximum and minimum of f(x) = 2x^{2/3} − x^{5/3} on [−1, 3] (6 pts). (b) An open-top box with a square base must hold 32 m³. Find the dimensions that use the least material, and that least area (4 pts).",
+     "a": [
+      "(a) f′(x) = (4/3)x^{−1/3} − (5/3)x^{2/3} = x^{−1/3}(4 − 5x)/3. f′ = 0 at x = 4/5; f′ undefined at x = 0 (but f is defined there): critical numbers 0 and 4/5.",
+      "f(−1) = 2 + 1 = 3; f(0) = 0; f(4/5) = (0.8)^{2/3}(2 − 0.8) ≈ 0.8618 × 1.2 ≈ 1.034; f(3) = 3^{2/3}(2 − 3) ≈ −2.080.",
+      "**Absolute maximum 3 at x = −1; absolute minimum ≈ −2.080 at x = 3.**",
+      "(b) Base x, height h: x²h = 32 → h = 32/x². Material S = x² + 4xh = x² + 128/x, x > 0.",
+      "S′ = 2x − 128/x² = 0 → x³ = 64 → x = 4, h = 2. S″ = 2 + 256/x³ > 0 so a minimum. **Base 4 m × 4 m, height 2 m, S = 16 + 32 = 48 m².**"
+     ],
+     "key": [
+      "(a) 2 pts: f′ and both critical numbers (including where f′ is undefined); 3 pts: four values with endpoints; 1 pt: max and min.",
+      "(b) 1 pt: h in terms of x; 1 pt: S(x); 1 pt: solves S′ = 0 and justifies minimum; 1 pt: dimensions and 48 m²."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A1",
+     "points": 10,
+     "q": "**Question 4: Related rates.** Water is pumped at 2 m³/min into an inverted conical tank of height 10 m and top radius 4 m. When the water is 5 m deep, find (a) how fast the water level is rising (7 pts); (b) how fast the radius of the water surface is growing (3 pts).",
+     "a": [
+      "Similar triangles: r/h = 4/10 → r = 0.4h. V = (1/3)πr²h = (1/3)π(0.16h²)h = (0.16π/3)h³.",
+      "(a) dV/dt = 0.16π h² dh/dt. With dV/dt = 2, h = 5: 2 = 0.16π(25) dh/dt = 4π dh/dt → **dh/dt = 1/(2π) ≈ 0.159 m/min**.",
+      "(b) r = 0.4h, so dr/dt = 0.4 dh/dt = 0.4/(2π) = **1/(5π) ≈ 0.0637 m/min**."
+     ],
+     "key": [
+      "(a) 1 pt: r = 0.4h from similar triangles; 2 pts: V in terms of h only; 2 pts: differentiates in t; 1 pt: substitutes after differentiating; 1 pt: dh/dt = 1/(2π).",
+      "(b) 2 pts: differentiates r = 0.4h; 1 pt: value."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "A3",
+     "points": 10,
+     "q": "**Question 5: Mean Value Theorem.** (a) For f(x) = ln x on [1, e²], verify the hypotheses and find the c guaranteed by the MVT (4 pts). (b) f is differentiable, f(2) = 3 and f′(x) ≥ 2 for all x. Show f(6) ≥ 11 (3 pts). (c) Show 2x + cos x = 0 has exactly one real solution (3 pts).",
+     "a": [
+      "(a) ln x is continuous on [1, e²] and differentiable on (1, e²). Average slope = (ln e² − ln 1)/(e² − 1) = 2/(e² − 1) ≈ 0.3130.",
+      "f′(c) = 1/c = 2/(e² − 1) → **c = (e² − 1)/2 ≈ 3.195**, which lies in (1, e² ≈ 7.389).",
+      "(b) MVT on [2, 6]: f(6) − f(2) = 4f′(c) ≥ 8, so f(6) ≥ 3 + 8 = **11**.",
+      "(c) g(x) = 2x + cos x. g(−1) = −2 + cos 1 ≈ −1.46 < 0 and g(0) = 1 > 0 → a root by IVT. g′(x) = 2 − sin x ≥ 1 > 0, so g is strictly increasing; two roots would give g′(c) = 0 by Rolle. **Exactly one root.**"
+     ],
+     "key": [
+      "(a) 1 pt: hypotheses; 1 pt: average slope; 1 pt: 1/c = slope; 1 pt: c = (e² − 1)/2 inside the interval.",
+      "(b) 1 pt: MVT on [2, 6]; 1 pt: 4f′(c) ≥ 8; 1 pt: f(6) ≥ 11.",
+      "(c) 1 pt: IVT existence; 1 pt: g′ > 0; 1 pt: uniqueness argument."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "D5",
+     "points": 10,
+     "q": "**Question 6: Taylor and Maclaurin series.** (a) Find the Taylor polynomial T₂(x) of f(x) = √x at a = 4 and use it to approximate √5 (4 pts). (b) Use the Lagrange remainder to bound the error |R₂(5)| (3 pts). (c) Use the Maclaurin series of cos x to evaluate lim_{x→0} (cos x − 1 + x²/2)/x⁴ (3 pts).",
+     "a": [
+      "(a) f(4) = 2; f′(x) = 1/(2√x) → 1/4; f″(x) = −1/(4x^{3/2}) → −1/32. T₂(x) = 2 + (x − 4)/4 − (x − 4)²/64.",
+      "√5 ≈ T₂(5) = 2 + 1/4 − 1/64 = **2.234375** (calculator: 2.236068).",
+      "(b) f‴(x) = (3/8)x^{−5/2}, decreasing, so on [4, 5] |f‴| ≤ (3/8)/32 = 3/256 = M. |R₂(5)| ≤ M·1³/3! = 3/(256·6) = **1/512 ≈ 0.00195**. (True error 0.00169 is within this bound.)",
+      "(c) cos x = 1 − x²/2 + x⁴/24 − x⁶/720 + …; so cos x − 1 + x²/2 = x⁴/24 − …; dividing by x⁴ gives **1/24**."
+     ],
+     "key": [
+      "(a) 2 pts: f(4), f′(4), f″(4); 1 pt: T₂ with the 2! factor; 1 pt: 2.234375.",
+      "(b) 1 pt: f‴; 1 pt: bound M on [4, 5]; 1 pt: M·|x − a|³/3! = 1/512.",
+      "(c) 1 pt: series of cos x; 1 pt: cancels the first terms; 1 pt: 1/24."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I4",
+     "points": 10,
+     "q": "**Question 7: Fundamental Theorem of Calculus.** (a) Find g′(x) for g(x) = ∫_{sin x}^{3} √(1 + t⁴) dt (3 pts). (b) Evaluate ∫₀^{π/4} (sec²x + 4 sin x) dx (4 pts). (c) Evaluate lim_{x→0} (1/x) ∫₀^{x} e^{t²} dt (3 pts).",
+     "a": [
+      "(a) Flip the limits: g(x) = −∫₃^{sin x} √(1 + t⁴) dt, so **g′(x) = −cos x · √(1 + sin⁴x)**.",
+      "(b) [tan x − 4 cos x]₀^{π/4} = (1 − 4·√2/2) − (0 − 4) = 1 − 2√2 + 4 = **5 − 2√2 ≈ 2.172**.",
+      "(c) The form is 0/0 (the integral → 0). L'Hôpital with FTC part 1: d/dx ∫₀^x e^{t²} dt = e^{x²}, so the limit = lim e^{x²}/1 = **1**."
+     ],
+     "key": [
+      "(a) 1 pt: handles the variable lower limit (sign); 1 pt: chain rule cos x; 1 pt: final expression.",
+      "(b) 1 pt: antiderivatives (tan x, −4cos x); 1 pt: upper value; 1 pt: lower value; 1 pt: 5 − 2√2.",
+      "(c) 1 pt: 0/0; 1 pt: derivative of the numerator by FTC; 1 pt: limit 1."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I5",
+     "points": 10,
+     "q": "**Question 8: Approximate integration.** Use n = 4 subintervals to approximate ∫₀^π sin x dx with (a) the trapezoidal rule T₄ (4 pts) and (b) the midpoint rule M₄ (4 pts); 4 decimal places. (c) The exact value is 2. State which rule overestimates and explain from the shape of sin x on [0, π] (2 pts).",
+     "a": [
+      "Δx = π/4 ≈ 0.7854; nodes 0, π/4, π/2, 3π/4, π; midpoints π/8, 3π/8, 5π/8, 7π/8.",
+      "(a) T₄ = (π/8)[0 + 2(0.70711 + 1 + 0.70711) + 0] = (π/8)(4.82843) ≈ **1.8961**.",
+      "(b) M₄ = (π/4)[sin(π/8) + sin(3π/8) + sin(5π/8) + sin(7π/8)] = (π/4)(0.38268 + 0.92388 + 0.92388 + 0.38268) = (π/4)(2.61313) ≈ **2.0523**.",
+      "(c) sin x is concave down on [0, π] (f″ = −sin x ≤ 0): the trapezoids lie below the curve, so **T₄ underestimates** (1.8961 < 2) and **M₄ overestimates** (2.0523 > 2)."
+     ],
+     "key": [
+      "(a) 1 pt: Δx and nodes; 2 pts: weights 1, 2, 2, 2, 1 with sine values; 1 pt: 1.8961.",
+      "(b) 1 pt: midpoints; 2 pts: sum × Δx; 1 pt: 2.0523.",
+      "(c) 1 pt: correct direction; 1 pt: concavity reason."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "I6",
+     "points": 10,
+     "q": "**Question 9: Improper integrals (Type 1).** (a) Evaluate ∫₀^∞ x e^{−2x} dx (5 pts). (b) Evaluate ∫_{−∞}^{∞} 1/(x² + 4) dx (3 pts). (c) Show ∫₁^∞ (2 + cos x)/x dx diverges (2 pts).",
+     "a": [
+      "(a) By parts (u = x, dv = e^{−2x}dx): ∫₀^t x e^{−2x} dx = [−x e^{−2x}/2 − e^{−2x}/4]₀^t = 1/4 − t e^{−2t}/2 − e^{−2t}/4.",
+      "As t → ∞: t e^{−2t} → 0 (L'Hôpital: 1/(2e^{2t}) → 0) and e^{−2t} → 0. **Converges to 1/4.**",
+      "(b) ∫ dx/(x² + 4) = (1/2) arctan(x/2). Split at 0: ∫₀^∞ = lim (1/2) arctan(t/2) = (1/2)(π/2) = π/4; by symmetry the other half is π/4. **Total π/2** (convergent).",
+      "(c) 2 + cos x ≥ 1, so (2 + cos x)/x ≥ 1/x > 0 on [1, ∞). ∫₁^∞ 1/x dx diverges (p = 1), so by comparison **the integral diverges**."
+     ],
+     "key": [
+      "(a) 1 pt: limit definition; 2 pts: by parts; 1 pt: L'Hôpital for te^{−2t}; 1 pt: 1/4.",
+      "(b) 1 pt: arctan antiderivative; 1 pt: splits at 0 (or takes both limits separately); 1 pt: π/2.",
+      "(c) 1 pt: 2 + cos x ≥ 1; 1 pt: compares with ∫1/x (p = 1) and concludes divergence."
+     ]
+    },
+    {
+     "part": "Written exam (10 questions, 10 points each)",
+     "topic": "G1",
+     "points": 10,
+     "q": "**Question 10: Area and volume.** Let R be the region between y = x² and y = 2x. (a) Find its area (3 pts). (b) Find the volume when R is rotated about the x-axis (4 pts). (c) Find the volume when R is rotated about the y-axis using cylindrical shells (3 pts).",
+     "a": [
+      "Intersections: x² = 2x → x = 0, 2; on (0, 2) the line 2x is on top.",
+      "(a) A = ∫₀² (2x − x²) dx = [x² − x³/3]₀² = 4 − 8/3 = **4/3**.",
+      "(b) Washers: R = 2x, r = x²: V = π∫₀² (4x² − x⁴) dx = π[4x³/3 − x⁵/5]₀² = π(32/3 − 32/5) = **64π/15**.",
+      "(c) Shells: radius x, height 2x − x²: V = 2π∫₀² x(2x − x²) dx = 2π[2x³/3 − x⁴/4]₀² = 2π(16/3 − 4) = **8π/3**."
+     ],
+     "key": [
+      "(a) 1 pt: limits and top − bottom; 1 pt: antiderivative; 1 pt: 4/3.",
+      "(b) 1 pt: washer π(R² − r²); 1 pt: correct R and r; 1 pt: integrates; 1 pt: 64π/15.",
+      "(c) 1 pt: shell formula 2π·radius·height; 1 pt: radius x, height 2x − x²; 1 pt: 8π/3."
+     ]
+    }
+   ]
   }
- }
+ ],
+ "dropMocks": [
+  "calA",
+  "calB",
+  "calC"
+ ]
 }

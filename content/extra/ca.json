@@ -15953,5 +15953,356 @@
     "**Constant.** lui for the upper half, ori for the lower half."
    ]
   }
- }
+ },
+ "course": {
+  "mustStudy": [
+   "N2",
+   "N5",
+   "N6",
+   "N7",
+   "B2",
+   "B3",
+   "G2",
+   "K2",
+   "K3",
+   "K4",
+   "A1",
+   "A2",
+   "M1",
+   "M2",
+   "Z4",
+   "Z5",
+   "Z6",
+   "Z7",
+   "U4",
+   "U5",
+   "U6",
+   "U7",
+   "U8",
+   "X3",
+   "V2",
+   "V3",
+   "V4",
+   "V5",
+   "V7"
+  ],
+  "mustWhy": "Each of the 8 written questions on the final-format mocks comes from these lessons (number systems, Boolean algebra and K-maps, adders and mux/decoders, MIPS translation and encoding, datapath and control, performance and pipelining), plus the MIPS-from-zero lessons they depend on and the exam-style array procedure X3."
+ },
+ "mocks": [
+  {
+   "id": "caF1",
+   "title": "Final-format mock 1",
+   "minutes": 120,
+   "final": true,
+   "format": "8 written questions, 100 points, 120 minutes, open book (lectures 1–12 and both exercise sheets)",
+   "source": "Modelled on the real final: 120 min, written, open book, covering number systems, Boolean algebra, circuits, MIPS, the single-cycle datapath, performance and pipelining. The pass mark is not announced: aim for 50+ of 100.",
+   "questions": [
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "N5",
+     "points": 10,
+     "q": "**Question 1 (10 points): number systems.**\n(a) Convert 37.6875 to binary and to hexadecimal. (3)\n(b) Write −83 in 8-bit 2s complement, in binary and hex. (2)\n(c) Compute 90 + 50 in 8-bit 2s complement. Give the 8-bit result and say whether overflow occurs. (3)\n(d) Store −5.75 in the lecture's floating-point format: 1-bit sign, 5-bit normalised mantissa, 4-bit 2s-complement exponent. (2)",
+     "a": [
+      "**(a) Integer part.** 37 = 32 + 4 + 1 = 100101₂. **Fraction.** 0.6875 × 2 = 1.375 (1) → 0.375 × 2 = 0.75 (0) → 0.75 × 2 = 1.5 (1) → 0.5 × 2 = 1.0 (1), so .1011. Result **100101.1011₂**. Group in 4 bits from the point: 0010 0101 . 1011 = **25.B₁₆**.",
+      "**(b)** 83 = 01010011 → invert 10101100 → add 1 → **10101101 = 0xAD**. Check: 256 − 83 = 173 = 0xAD.",
+      "**(c)** 90 = 01011010, 50 = 00110010. Sum = **10001100**. Two positive numbers gave a negative result (the sign bit is 1; it reads −116), so **overflow**: the true sum 140 is above the maximum 127.",
+      "**(d)** 5.75 = 101.11₂ = 0.10111 × 2³. Sign 1, mantissa 10111, exponent 3 = 0011 → **1 10111 0011**."
+     ],
+     "key": [
+      "3 pts (a): 1 pt integer part, 1 pt fraction by repeated ×2, 1 pt hex grouping 25.B.",
+      "2 pts (b): 1 pt correct method (invert + 1 or 256 − 83), 1 pt result 10101101 / 0xAD.",
+      "3 pts (c): 1 pt both operands correct in binary, 1 pt sum 10001100, 1 pt overflow with a reason (positive + positive = negative).",
+      "2 pts (d): 1 pt for normalising 0.10111 × 2³, 1 pt for the three fields in the right order and width."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "B2",
+     "points": 10,
+     "q": "**Question 2 (10 points): Boolean algebra.**\nLet F = AB + A'C + BC.\n(a) Prove F = AB + A'C using the laws of Boolean algebra, naming the law at each step. (5)\n(b) Write F as a sum of minterms Σm(…) and as a product of maxterms ΠM(…). (3)\n(c) Give F' as a minimal SOP. (2)",
+     "a": [
+      "**(a)** BC = BC·1 = BC(A + A') (complement, identity) = ABC + A'BC (distributive). Then AB + ABC = AB(1 + C) = AB (distributive, 1 + C = 1), and A'C + A'BC = A'C(1 + B) = A'C. So **F = AB + A'C** (this is the consensus theorem).",
+      "**(b)** AB covers 110, 111 → m6, m7. A'C covers 001, 011 → m1, m3. **F = Σm(1, 3, 6, 7)** and **F = ΠM(0, 2, 4, 5)**.",
+      "**(c)** F is 0 on rows 0, 2, 4, 5. Group m0, m2 → A'C'; group m4, m5 → AB'. **F' = A'C' + AB'**. (DeMorgan check: (AB + A'C)' = (A' + B')(A + C') = A'C' + AB' + B'C', and B'C' is redundant.)"
+     ],
+     "key": [
+      "5 pts (a): 1 pt multiplying BC by (A + A'), 1 pt expanding, 1 pt absorbing ABC, 1 pt absorbing A'BC, 1 pt naming the laws.",
+      "3 pts (b): 1.5 pts each for the correct Σm and ΠM lists.",
+      "2 pts (c): 1 pt F' rows 0, 2, 4, 5 identified, 1 pt minimal groups A'C' + AB'."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "K3",
+     "points": 12,
+     "q": "**Question 3 (12 points): Karnaugh map.**\nF(A, B, C, D) = Σm(1, 3, 5, 7, 8, 9, 12, 13) + d(0, 4, 15).\n(a) Draw the K-map. (3)\n(b) List all prime implicants and say which are essential. (4)\n(c) Write the minimal SOP. (3)\n(d) Implement the minimal SOP with NAND gates only. How many gates? (2)",
+     "a": [
+      "**(a)** Rows AB = 00, 01, 11, 10, columns CD = 00, 01, 11, 10. 1s at m1, m3, m5, m7, m8, m9, m12, m13; X at m0, m4, m15.",
+      "**(b)** Prime implicants: **C'** (m0, 1, 4, 5, 8, 9, 12, 13, using X at m0 and m4), **A'D** (m1, 3, 5, 7) and **BD** (m5, 7, 13, 15, using X at m15). Essential: **C'** (only it covers m8, m9, m12) and **A'D** (only it covers m3). **BD** is not essential: every 1 in it is already covered.",
+      "**(c)** **F = C' + A'D.**",
+      "**(d)** A' = NAND(A, A); X = NAND(A', D) = (A'D)'; F = NAND(C, X) = C' + A'D. **3 NAND gates.**"
+     ],
+     "key": [
+      "3 pts (a): 1 pt correct map layout (Gray order), 1 pt all 1s, 1 pt X cells.",
+      "4 pts (b): 1 pt each for the three prime implicants, 1 pt for identifying the essential ones with the reason.",
+      "3 pts (c): 3 pts for C' + A'D; 1 pt only if a correct but non-minimal cover.",
+      "2 pts (d): 1 pt for the NAND(NAND(A',D), C) structure, 1 pt for 3 gates."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "M1",
+     "points": 12,
+     "q": "**Question 4 (12 points): combinational circuits.**\n(a) In the lecture's delay model (every gate has delay t, all inputs ready at time 0), when are S₁₂ and C₁₃ ready in a 12-bit ripple-carry adder? (3)\n(b) Implement F(x, y, z) = Σm(0, 1, 2, 4, 5, 7) with a 3×8 decoder and **one** gate with the fewest possible inputs. (4)\n(c) Implement G(A, B, C) = Σm(1, 2, 4, 7) with a 4:1 multiplexer, using A and B as the select lines. Give the four data inputs. (5)",
+     "a": [
+      "**(a)** Sₙ = 2n·t and Cₙ₊₁ = (2n + 1)·t. For n = 12: **S₁₂ = 24t, C₁₃ = 25t**.",
+      "**(b)** F has six minterms, so F' has only two: F' = Σm(3, 6). Connect decoder outputs 3 and 6 to a **2-input NOR**: F = (m3 + m6)'. (An OR on six outputs would need six inputs.)",
+      "**(c)** Group the rows by AB: AB = 00 (m0, m1) → 0, 1 → I₀ = C. AB = 01 (m2, m3) → 1, 0 → I₁ = C'. AB = 10 (m4, m5) → 1, 0 → I₂ = C'. AB = 11 (m6, m7) → 0, 1 → I₃ = C. So **I₀ = C, I₁ = C', I₂ = C', I₃ = C** (G = A ⊕ B ⊕ C), with one NOT gate for C'."
+     ],
+     "key": [
+      "3 pts (a): 1 pt each for the formulas, 1 pt for 24t and 25t.",
+      "4 pts (b): 1 pt F' = Σm(3, 6), 2 pts NOR of outputs 3 and 6, 1 pt gate has 2 inputs.",
+      "5 pts (c): 1 pt rows grouped by AB, 1 pt per data input (4 pts)."
+     ]
+    },
+    {
+     "part": "Part B: MIPS code",
+     "topic": "U6",
+     "points": 14,
+     "q": "**Question 5 (14 points): MIPS code.**\nTranslate to MIPS:\n`sum = 0; for (i = 0; i < n; i++) { if (A[i] > 10) sum = sum + A[i]; }`\nwith the base of A in $s0, n in $s1, sum in $s2 and i in $t0. Use `slt`, `beq`/`bne`, `j`, `sll`, `lw`; use $t1–$t4 as temporaries. (a) Write the code (8). (b) For n = 3 and A = {4, 12, 20}, what is $s2 at the end? (2) (c) How many instructions are executed in total? (4)",
+     "a": [
+      "**(a)** One correct solution (test at the top):",
+      {
+       "code": {
+        "text": "      add  $s2, $zero, $zero\n      add  $t0, $zero, $zero\nloop: slt  $t1, $t0, $s1\n      beq  $t1, $zero, done\n      sll  $t2, $t0, 2\n      add  $t2, $t2, $s0\n      lw   $t3, 0($t2)\n      addi $t4, $zero, 10\n      slt  $t4, $t4, $t3\n      beq  $t4, $zero, skip\n      add  $s2, $s2, $t3\nskip: addi $t0, $t0, 1\n      j    loop\ndone:"
+       }
+      },
+      "`sll` + `add` form the address A + 4i. `slt $t4, $t4, $t3` gives 1 when 10 < A[i].",
+      "**(b)** Only 12 and 20 are above 10: $s2 = 12 + 20 = **32**.",
+      "**(c)** Setup 2. Iteration with A[i] ≤ 10 (the value 4): slt, beq, sll, add, lw, addi, slt, beq, addi, j = **10**. Iteration with A[i] > 10 also executes the `add $s2…`: **11** each for 12 and 20. Last loop test: slt, beq = **2**. Total 2 + 10 + 11 + 11 + 2 = **36**."
+     ],
+     "key": [
+      "8 pts (a): 1 pt initialising sum and i, 2 pts loop test (slt + beq out of the loop), 2 pts address calculation (shift by 2, add base), 1 pt lw, 1 pt the comparison 10 < A[i] and the skip branch, 1 pt i++ and j back. Deduct 1 pt for each wrong register or offset; accept the loop test at the bottom if correct.",
+      "2 pts (b): 32.",
+      "4 pts (c): 1 pt setup, 1 pt per-iteration count (10 or 11), 1 pt the final test, 1 pt total 36. Accept consequences of a different but correct (a)."
+     ]
+    },
+    {
+     "part": "Part B: MIPS code",
+     "topic": "U7",
+     "points": 14,
+     "q": "**Question 6 (14 points): instruction encoding.**\n(a) Encode `sub $t2, $s1, $a0` in hex. (3)\n(b) Encode `lw $t0, -8($s3)` in hex. (3)\n(c) A `bne $t0, $zero, top` is at address 0x00400020 and `top` is at 0x00400008. Give the immediate field and the instruction in hex. (4)\n(d) Decode 0xAE280010 into a MIPS instruction. (4)\nUseful: $t0 = 8, $t2 = 10, $s1 = 17, $s3 = 19, $a0 = 4; sub funct 34; op: lw 35, sw 43, bne 5.",
+     "a": [
+      "**(a)** R-format, fields op | rs | rt | rd | shamt | funct = 0 | 17 | 4 | 10 | 0 | 34 → 000000 10001 00100 01010 00000 100010 = **0x02245022**.",
+      "**(b)** I-format: op 35, rs = 19 (base), rt = 8, imm = −8 = 0xFFF8 → 100011 10011 01000 1111111111111000 = **0x8E68FFF8**.",
+      "**(c)** imm = (target − (PC + 4)) / 4 = (0x00400008 − 0x00400024) / 4 = −0x1C / 4 = **−7 = 0xFFF9**. Fields 5 | 8 | 0 | 0xFFF9 → 000101 01000 00000 1111111111111001 = **0x1500FFF9**.",
+      "**(d)** 0xAE280010 = 101011 10001 01000 0000000000010000. op 43 = sw, rs = 17 ($s1), rt = 8 ($t0), imm = 16 → **sw $t0, 16($s1)**."
+     ],
+     "key": [
+      "3 pts (a): 1 pt fields in the right places (destination in rd), 1 pt binary, 1 pt hex.",
+      "3 pts (b): 1 pt rs = base 19 and rt = 8, 1 pt immediate in 16-bit 2s complement, 1 pt hex.",
+      "4 pts (c): 2 pts offset −7 (count from PC + 4), 1 pt 16-bit form, 1 pt hex.",
+      "4 pts (d): 1 pt splitting 6|5|5|16, 1 pt opcode → sw, 1 pt registers, 1 pt immediate 16."
+     ]
+    },
+    {
+     "part": "Part C: Processor and performance",
+     "topic": "V3",
+     "points": 14,
+     "q": "**Question 7 (14 points): the single-cycle datapath and control.**\nProgram start: $4 = 10, all other registers 0, PC = 2000.\n(a) For `addi $5, $4, -3` at PC = 2000, give the value of every probe A–K (A = Inst[15:0], B = write-register number, C = sign-extended A, D = C << 2, E = branch target, F = Inst[25:21], G = Read data 1, H = ALU input 2, I = ALU result, J = write data, K = next PC). Write X where the value is a don't-care. (8)\n(b) Give all 8 control signals (RegDst, ALUSrc, MemToReg, RegWrite, MemRead, MemWrite, Branch, ALUop) for `sw`. (3)\n(c) Give the 4-bit ALUcontrol for `and` (funct 100100) and `slt` (funct 101010). (3)",
+     "a": [
+      "**(a)** addi is I-format with rs = 4, rt = 5, imm = −3 = 0xFFFD. **A = 0xFFFD**, **B = 5** (RegDst = 0 → rt), **C = −3**, **D = −12**, **E = (2000 + 4) + (−12) = 1992**, **F = 4**, **G = 10**, **H = −3** (ALUSrc = 1), **I = 10 + (−3) = 7**, **J = 7** (MemToReg = 0), **K = 2004** (PCSrc = 0).",
+      "**(b)** sw: **RegDst X, ALUSrc 1, MemToReg X, RegWrite 0, MemRead 0, MemWrite 1, Branch 0, ALUop 00** (the ALU adds base + offset).",
+      "**(c)** ALUop = 10, so the funct field decides. and → **0000**; slt → **0111** (check: ALUcontrol2 = ALUop0 + ALUop1·F1 = 1 for slt, 0 for and)."
+     ],
+     "key": [
+      "8 pts (a): 0.75 pt for each of A–K (round to 8); E and K are the most often wrong. E is computed even for addi.",
+      "3 pts (b): 1 pt for the X values (RegDst, MemToReg), 1 pt RegWrite 0 and MemWrite 1, 1 pt the rest (ALUSrc 1, MemRead 0, Branch 0, ALUop 00).",
+      "3 pts (c): 1.5 pts each."
+     ]
+    },
+    {
+     "part": "Part C: Processor and performance",
+     "topic": "V5",
+     "points": 14,
+     "q": "**Question 8 (14 points): performance and pipelining.**\n(a) A 2 GHz processor runs 10⁹ instructions: 50% ALU (CPI 1), 30% load/store (CPI 3), 20% branch (CPI 2). Compute the average CPI and the CPU time. (5)\n(b) A program runs 40 s, of which 30 s is multiplication. The multiplier is made 6 times faster. New running time and overall speedup (Amdahl)? (4)\n(c) Using the lecture's stage times (Inst Mem 2, Reg read 1, ALU 2, Data Mem 2, Reg write 1 ns) and 0.3 ns pipeline-register overhead, compute the time of 500 instructions on the single-cycle processor and on the 5-stage pipeline, and the speedup. (5)",
+     "a": [
+      "**(a)** CPI = 0.5·1 + 0.3·3 + 0.2·2 = 0.5 + 0.9 + 0.4 = **1.8**. CPU time = IC × CPI / f = 10⁹ × 1.8 / (2×10⁹ Hz) = **0.9 s**.",
+      "**(b)** T_new = 10 + 30/6 = 10 + 5 = **15 s**. Speedup = 40 / 15 = **2.67**.",
+      "**(c)** Single-cycle: cycle = lw total = 8 ns → 500 × 8 = **4000 ns**. Pipeline: cycle = longest stage + overhead = 2 + 0.3 = 2.3 ns; cycles = 500 + 5 − 1 = 504 → 504 × 2.3 = **1159.2 ns**. Speedup = 4000 / 1159.2 ≈ **3.45** (below the ideal 5 because the stages are unequal and there is overhead)."
+     ],
+     "key": [
+      "5 pts (a): 3 pts CPI (weights × cycles), 2 pts CPU time with units.",
+      "4 pts (b): 1 pt unaffected 10 s, 1 pt 30/6 = 5, 1 pt T_new 15 s, 1 pt speedup 2.67.",
+      "5 pts (c): 1 pt single-cycle cycle 8 ns and 4000 ns, 1 pt pipelined cycle 2.3 ns, 1 pt cycles 504, 1 pt time 1159.2 ns, 1 pt speedup 3.45."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caF2",
+   "title": "Final-format mock 2",
+   "minutes": 120,
+   "final": true,
+   "format": "8 written questions, 100 points, 120 minutes, open book (lectures 1–12 and both exercise sheets)",
+   "source": "Modelled on the real final: 120 min, written, open book, covering number systems, Boolean algebra, circuits, MIPS, the single-cycle datapath, performance and pipelining. The pass mark is not announced: aim for 50+ of 100.",
+   "questions": [
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "N2",
+     "points": 10,
+     "q": "**Question 1 (10 points): number systems.**\n(a) Convert 100.8125 to binary and to hexadecimal. (3)\n(b) What decimal value is the 8-bit 2s-complement number 11010110? (2)\n(c) Compute (−70) + (−80) in 8-bit 2s complement. Give the 8-bit result and say whether overflow occurs. (3)\n(d) Store 0.15625 in the lecture's floating-point format: 1-bit sign, 5-bit normalised mantissa, 4-bit 2s-complement exponent. (2)",
+     "a": [
+      "**(a)** 100 = 64 + 32 + 4 = 1100100₂. Fraction 0.8125: ×2 = 1.625 (1) → 0.625 × 2 = 1.25 (1) → 0.25 × 2 = 0.5 (0) → 0.5 × 2 = 1.0 (1), so .1101. Result **1100100.1101₂**. Groups of 4 from the point: 0110 0100 . 1101 = **64.D₁₆**.",
+      "**(b)** The MSB has weight −128: −128 + 64 + 16 + 4 + 2 = **−42**. (Check by negating: 00101010 = 42.)",
+      "**(c)** −70 = 256 − 70 = 186 = 10111010; −80 = 176 = 10110000. Sum = 1 01101010; discard the carry → **01101010**. Two negatives gave a positive (the bit pattern reads +106), so **overflow**: the true sum −150 is below −128.",
+      "**(d)** 0.15625 = 5/32 = 0.00101₂ = 0.101 × 2⁻². Mantissa 10100, exponent −2 = 1110 (4-bit 2s complement), sign 0 → **0 10100 1110**."
+     ],
+     "key": [
+      "3 pts (a): 1 pt integer, 1 pt fraction method, 1 pt hex.",
+      "2 pts (b): 1 pt method, 1 pt −42.",
+      "3 pts (c): 1 pt both operands, 1 pt result 01101010, 1 pt overflow with reason.",
+      "2 pts (d): 1 pt normalisation 0.101 × 2⁻², 1 pt fields (exponent 1110)."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "G2",
+     "points": 10,
+     "q": "**Question 2 (10 points): Boolean algebra and gates.**\n(a) Simplify F = (X + Y)(X + Y')(X' + Z), naming the laws. (4)\n(b) Implement the XOR function A⊕B = AB' + A'B using NAND gates only. How many gates? (4)\n(c) Write A⊕B as Σm(…) and ΠM(…). (2)",
+     "a": [
+      "**(a)** (X + Y)(X + Y') = X + YY' (distributive) = X + 0 (complement) = X (identity). Then X(X' + Z) = XX' + XZ (distributive) = 0 + XZ = **XZ**.",
+      "**(b)** N1 = NAND(A, B) = (AB)'. N2 = NAND(A, N1) = (A(AB)')' = (AB')'. N3 = NAND(B, N1) = (A'B)'. F = NAND(N2, N3) = AB' + A'B. **4 NAND gates.**",
+      "**(c)** XOR is 1 on rows 01 and 10: **Σm(1, 2)**, **ΠM(0, 3)**."
+     ],
+     "key": [
+      "4 pts (a): 1 pt (X + Y)(X + Y') = X + YY', 1 pt complement/identity → X, 1 pt distributing X(X' + Z), 1 pt result XZ.",
+      "4 pts (b): 1 pt for the shared NAND(A, B), 1 pt each for the two middle gates, 1 pt for the output NAND. (Accept any correct 4-gate circuit; deduct 1 pt for a larger correct one.)",
+      "2 pts (c): 1 pt each."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "K4",
+     "points": 12,
+     "q": "**Question 3 (12 points): minimal POS with don't-cares.**\nF(A, B, C, D) = Σm(1, 2, 5, 6, 9, 10, 11, 13, 14) + d(0, 7, 15).\n(a) Draw the K-map. (3)\n(b) Group the 0s and give F' as a minimal SOP. (4)\n(c) Give F as a minimal POS. (3)\n(d) How many gates does the two-level POS circuit need, counting NOT gates? (2)",
+     "a": [
+      "**(a)** 1s at m1, 2, 5, 6, 9, 10, 11, 13, 14; X at m0, m7, m15; 0s at **m3, m4, m8, m12**.",
+      "**(b)** Group C'D' = m0, 4, 8, 12 (uses the X at m0) covers the 0s m4, m8, m12. The 0 at m3 pairs with the X at m7: A'CD = m3, m7. So **F' = C'D' + A'CD**. (CD would also take m11, a 1, so it cannot be used.)",
+      "**(c)** DeMorgan: F = (C'D' + A'CD)' = **(C + D)(A + C' + D')**.",
+      "**(d)** Inputs needed complemented: C' and D' → 2 NOT gates; two OR gates (2-input and 3-input); one 2-input AND. **5 gates.**"
+     ],
+     "key": [
+      "3 pts (a): layout, 1s, X cells (1 pt each).",
+      "4 pts (b): 1 pt identifying the four 0s, 1 pt C'D', 1 pt A'CD using the X, 1 pt F' complete.",
+      "3 pts (c): 2 pts DeMorgan applied correctly to both terms, 1 pt final expression.",
+      "2 pts (d): 1 pt gate types, 1 pt count 5."
+     ]
+    },
+    {
+     "part": "Part A: Number systems and logic design",
+     "topic": "A2",
+     "points": 12,
+     "q": "**Question 4 (12 points): adders and multiplexers.**\n(a) A 4-bit carry look-ahead adder adds X = 1011 and Y = 0110 with C₁ = 1 (X₄X₃X₂X₁ and Y₄Y₃Y₂Y₁). Give Gᵢ and Pᵢ for i = 1…4, then C₂…C₅ and the sum bits S₄…S₁. Write the look-ahead expression for C₃. (6)\n(b) Implement F(A, B, C) = Σm(0, 3, 5, 6, 7) with a 4:1 multiplexer, using A and B as select lines. Give the four data inputs. (4)\n(c) In the lecture's delay model, when are S₁₆ and C₁₇ ready in a 16-bit ripple-carry adder? (2)",
+     "a": [
+      "**(a)** X₁ = 1, X₂ = 1, X₃ = 0, X₄ = 1; Y₁ = 0, Y₂ = 1, Y₃ = 1, Y₄ = 0. Gᵢ = XᵢYᵢ, Pᵢ = Xᵢ⊕Yᵢ: **G₁ = 0, P₁ = 1; G₂ = 1, P₂ = 0; G₃ = 0, P₃ = 1; G₄ = 0, P₄ = 1.** Cᵢ₊₁ = Gᵢ + PᵢCᵢ: **C₂ = 0 + 1·1 = 1, C₃ = 1 + 0·1 = 1, C₄ = 0 + 1·1 = 1, C₅ = 0 + 1·1 = 1.** Look-ahead form: **C₃ = G₂ + P₂G₁ + P₂P₁C₁** = 1 + 0 + 0 = 1 ✓. Sᵢ = Pᵢ⊕Cᵢ: S₁ = 1⊕1 = 0, S₂ = 0⊕1 = 1, S₃ = 1⊕1 = 0, S₄ = 1⊕1 = 0. Result C₅S₄S₃S₂S₁ = **1 0010 = 18** (11 + 6 + 1 ✓).",
+      "**(b)** AB = 00 (m0, m1) → 1, 0 → I₀ = C'. AB = 01 (m2, m3) → 0, 1 → I₁ = C. AB = 10 (m4, m5) → 0, 1 → I₂ = C. AB = 11 (m6, m7) → 1, 1 → I₃ = 1. **I₀ = C', I₁ = C, I₂ = C, I₃ = 1.**",
+      "**(c)** Sₙ = 2n·t, Cₙ₊₁ = (2n + 1)·t, so **S₁₆ = 32t, C₁₇ = 33t**."
+     ],
+     "key": [
+      "6 pts (a): 2 pts G and P, 2 pts carries C₂…C₅, 1 pt sum bits, 1 pt C₃ expression.",
+      "4 pts (b): 1 pt per data input (I₃ = 1 and not C).",
+      "2 pts (c): 1 pt each."
+     ]
+    },
+    {
+     "part": "Part B: MIPS code",
+     "topic": "U6",
+     "points": 14,
+     "q": "**Question 5 (14 points): MIPS code.**\n(a) Translate `c = 0; while (x != 0) { if (x & 1) c = c + 1; x = x >> 1; }` with x in $s0 and c in $s1 (x ≥ 0; use `andi`, `srl`, `beq`, `j`, $t0 as temporary). (4) For x = 13, what is $s1 at the end (1) and how many instructions are executed (1)?\n(b) Translate `B[i] = A[i] - A[i+1]` with the base of A in $s3, the base of B in $s4 and i in $t0. (4)\n(c) A function `triple(x)` already exists (argument in $a0, result in $v0). Write `g(x)` that returns `triple(x) + 1`, following the calling convention. (4)",
+     "a": [
+      "**(a)**",
+      {
+       "code": {
+        "text": "      add  $s1, $zero, $zero\nloop: beq  $s0, $zero, done\n      andi $t0, $s0, 1\n      beq  $t0, $zero, skip\n      addi $s1, $s1, 1\nskip: srl  $s0, $s0, 1\n      j    loop\ndone:"
+       }
+      },
+      "For x = 13 = 1101₂ there are three 1 bits: **$s1 = 3**. Count: setup 1; x = 13: 6 instructions (beq, andi, beq, addi, srl, j); x = 6: 5 (the second beq is taken, so no addi); x = 3: 6; x = 1: 6; final test x = 0: 1. Total 1 + 6 + 5 + 6 + 6 + 1 = **25**.",
+      "**(b)**",
+      {
+       "code": {
+        "text": "sll $t1, $t0, 2      # 4i\nadd $t2, $s3, $t1    # &A[i]\nlw  $t3, 0($t2)      # A[i]\nlw  $t4, 4($t2)      # A[i+1]\nsub $t3, $t3, $t4\nadd $t2, $s4, $t1    # &B[i]\nsw  $t3, 0($t2)"
+       }
+      },
+      "A[i+1] is one word further on, so offset 4.",
+      "**(c)** g calls another function, so it must save $ra:",
+      {
+       "code": {
+        "text": "g: addi $sp, $sp, -4\n   sw   $ra, 0($sp)\n   jal  triple          # x is already in $a0\n   addi $v0, $v0, 1\n   lw   $ra, 0($sp)\n   addi $sp, $sp, 4\n   jr   $ra"
+       }
+      }
+     ],
+     "key": [
+      "6 pts (a): 1 pt c = 0, 1 pt loop exit test, 1 pt andi + beq, 1 pt addi, 1 pt srl and j; 1 pt for $s1 = 3, 1 pt for 25 (accept the consequence of a different correct code). Scale to 6.",
+      "4 pts (b): 1 pt address 4i + base, 1 pt both loads with offsets 0 and 4, 1 pt sub, 1 pt store address and sw.",
+      "4 pts (c): 1 pt saving $ra on the stack, 1 pt jal with the argument passed on, 1 pt +1 on $v0, 1 pt restoring $ra and $sp and jr $ra."
+     ]
+    },
+    {
+     "part": "Part B: MIPS code",
+     "topic": "U7",
+     "points": 14,
+     "q": "**Question 6 (14 points): instruction encoding.**\n(a) Encode `sll $t0, $s1, 3` in hex. (3)\n(b) Decode 0x8FA9FFF8 into a MIPS instruction. (4)\n(c) A `beq $t0, $t1, top` is at address 0x00400030 and `top` is at 0x00400010. Give the immediate and the hex code. (4)\n(d) Encode `or $s2, $t3, $s7` in hex. (3)\nUseful: $t0 = 8, $t1 = 9, $t3 = 11, $s1 = 17, $s2 = 18, $s7 = 23, $sp = 29; sll funct 0, or funct 37; op: lw 35, beq 4.",
+     "a": [
+      "**(a)** sll is R-format with rs = 0 and the source in rt: 0 | 0 | 17 | 8 | 3 | 0 → 000000 00000 10001 01000 00011 000000 = **0x001140C0**.",
+      "**(b)** 0x8FA9FFF8 = 100011 11101 01001 1111111111111000. op 35 = lw, rs = 29 ($sp), rt = 9 ($t1), imm = 0xFFF8 = −8 → **lw $t1, −8($sp)**.",
+      "**(c)** imm = (0x00400010 − 0x00400034) / 4 = −0x24 / 4 = **−9 = 0xFFF7**. Fields 4 | 8 | 9 | 0xFFF7 → 000100 01000 01001 1111111111110111 = **0x1109FFF7**.",
+      "**(d)** R-format: 0 | rs 11 | rt 23 | rd 18 | 0 | 37 → 000000 01011 10111 10010 00000 100101 = **0x01779025**."
+     ],
+     "key": [
+      "3 pts (a): 1 pt rs = 0 and source in rt, 1 pt shamt 3, 1 pt hex.",
+      "4 pts (b): 1 pt splitting, 1 pt lw, 1 pt registers, 1 pt −8.",
+      "4 pts (c): 2 pts offset −9 counted from PC + 4, 1 pt 16-bit form, 1 pt hex.",
+      "3 pts (d): 1 pt field order (rs, rt, rd), 1 pt funct 37, 1 pt hex."
+     ]
+    },
+    {
+     "part": "Part C: Processor and performance",
+     "topic": "V3",
+     "points": 14,
+     "q": "**Question 7 (14 points): the single-cycle datapath and control.**\nAll registers are 0 except $8 = 5 and $9 = 5; PC = 3000.\n(a) For `beq $8, $9, Skip` at PC = 3000, where Skip is 5 instructions after the instruction that follows the branch (Skip = 3024), give A–K (A = Inst[15:0], B = write-register number, C = sign-extended A, D = C << 2, E = branch target, F = Inst[25:21], G = Read data 1, H = ALU input 2, I = ALU result, J = write data, K = next PC). Write X for don't-cares. (8)\n(b) Give the control signals RegDst, ALUSrc, MemToReg, RegWrite, MemRead, MemWrite, Branch and ALUop for `lw`. (3)\n(c) If the MemToReg signal were stuck at 0, which instructions would stop working and why? (3)",
+     "a": [
+      "**(a)** imm = (3024 − 3004)/4 = 5. **A = 5, B = X** (RegDst is X for beq), **C = 5, D = 20, E = 3004 + 20 = 3024, F = 8, G = 5, H = 5** (ALUSrc = 0, value of $9), **I = 5 − 5 = 0** (isZero = 1), **J = X** (RegWrite = 0), **K = 3024** (Branch AND isZero = 1, so PCSrc = 1).",
+      "**(b)** lw: **RegDst 0, ALUSrc 1, MemToReg 1, RegWrite 1, MemRead 1, MemWrite 0, Branch 0, ALUop 00.**",
+      "**(c)** With MemToReg = 0 every register write takes the ALU result. **lw breaks** (it would write the address instead of the memory data). R-type and addi still write the ALU result, and sw and beq write no register, so they still work."
+     ],
+     "key": [
+      "8 pts (a): 0.75 pt for each of A–K (round to 8). Accept K = 3004 only with a reason if the student shows I ≠ 0, otherwise 0 pt for K.",
+      "3 pts (b): 1 pt for each of three groups (RegDst/ALUSrc/MemToReg, RegWrite/MemRead/MemWrite, Branch/ALUop).",
+      "3 pts (c): 1 pt lw, 1 pt reason (writes ALU result), 1 pt others unaffected."
+     ]
+    },
+    {
+     "part": "Part C: Processor and performance",
+     "topic": "V5",
+     "points": 14,
+     "q": "**Question 8 (14 points): performance and pipelining.**\n(a) Program P runs 8 s on machine A (500 MHz). Machine B needs 1.5 times as many cycles for P and must run it in 5 s. What clock does B need? (4)\n(b) Machine A has a 4 ns cycle and CPI 1.5; machine B has a 3 ns cycle and CPI 2.2. Same program. Which is faster and by how much? (5)\n(c) 12 independent instructions run on a 5-stage pipeline with a 2 ns clock, and on a single-cycle machine with an 8 ns cycle. Give both times and the speedup. (5)",
+     "a": [
+      "**(a)** Cycles on A = 8 s × 500×10⁶ /s = 4×10⁹. B needs 1.5 × 4×10⁹ = 6×10⁹ cycles. f_B = 6×10⁹ / 5 s = **1.2×10⁹ Hz = 1200 MHz (1.2 GHz)**.",
+      "**(b)** Time per instruction: A = 1.5 × 4 ns = 6 ns; B = 2.2 × 3 ns = 6.6 ns. **A is faster by 6.6 / 6 = 1.1 times.** (Time = IC × CPI × cycle time with the same IC.)",
+      "**(c)** Pipeline: (12 + 5 − 1) cycles = 16 cycles × 2 ns = **32 ns**. Single-cycle: 12 × 8 ns = **96 ns**. Speedup = 96 / 32 = **3.0** (below 5 because filling the pipeline costs 4 cycles)."
+     ],
+     "key": [
+      "4 pts (a): 1 pt cycles on A, 1 pt × 1.5, 1 pt division by 5 s, 1 pt units (1200 MHz).",
+      "5 pts (b): 1 pt formula time = IC × CPI × T, 1 pt each time per instruction, 1 pt ratio larger/smaller 1.1, 1 pt naming A as faster.",
+      "5 pts (c): 1 pt 16 cycles (I + N − 1), 1 pt 32 ns, 1 pt 96 ns, 1 pt speedup 3.0, 1 pt remark about the fill time."
+     ]
+    }
+   ]
+  }
+ ],
+ "dropMocks": [
+  "caA",
+  "caB"
+ ]
 }
