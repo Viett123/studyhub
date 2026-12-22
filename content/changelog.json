@@ -232,5 +232,20 @@
    "Law: exam is about 80% multiple choice and 20% written",
    "The old generic mocks were replaced by the final-format ones; real past papers stay"
   ]
+ },
+ {
+  "n": 17,
+  "v": "1.17.0",
+  "date": "2026-12-22",
+  "title": "The full Computer Architecture exam review video",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "A narrated review video at the top of the Computer Architecture page: ten parts, from MIPS and machine code to ISA design, the datapath, the A to K table, control and performance",
+   "Press a part to jump to it; the page remembers where you stopped",
+   "Exam scope added: everything after Part 1, no pipelining, 120 minutes, open book",
+   "★ must-study lessons now match that scope (Part 1 and pipelining lessons no longer starred)"
+  ]
  }
 ]

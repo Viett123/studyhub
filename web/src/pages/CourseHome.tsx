@@ -1,3 +1,4 @@
+import { ReviewVideo } from '../components/ReviewVideo';
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
 import type { Course } from '../lib/types';
@@ -42,6 +43,7 @@ export function CourseHome({ course }: { course: Course }) {
         <a className={'cta' + (due ? ' due' : '')} href={href(`/c/${course.id}/cards`)}><small>Flashcards due</small><b>{due} card{due === 1 ? '' : 's'}</b></a>
       </div>
       {course.examNote && <F s={course.examNote} as="p" className="exam-note" />}
+      {course.review && <ReviewVideo id={course.id} review={course.review} />}
       {course.intro && <F s={course.intro} as="p" className="intro" />}
       {course.parts.map((p, pi) => {
         const ts = course.topics.filter(t => t.part === p); if (!ts.length) return null;

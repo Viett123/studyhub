@@ -1,0 +1,568 @@
+{
+ "id": "ca-ULT01",
+ "course": "ca",
+ "topic": "_ult01",
+ "kit": "wb",
+ "title": "The machine",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 1 of 10",
+  "big": "The machine",
+  "next": "Next: machine code"
+ },
+ "lines": [
+  {
+   "say": "One video. Everything from MIPS to the datapath, the way we practiced it.",
+   "cap": "Everything from *MIPS* to the *datapath*",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "MIPS  ·  ISA  ·  Datapath",
+      "x": 960,
+      "y": 540,
+      "size": 120,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "the full exam review",
+      "x": 960,
+      "y": 670,
+      "size": 60,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Exam review",
+    "big": "The last class",
+    "color": 0
+   }
+  },
+  {
+   "say": "Your exam is two hours, and open book. So you don't need to memorize. You need to know which steps to follow, and which traps to avoid.",
+   "cap": "Open book: know the *steps* and the *traps*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 200,
+      "y": 400,
+      "w": 440,
+      "h": 220,
+      "label": "time",
+      "value": "120 min",
+      "size": 76,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 740,
+      "y": 400,
+      "w": 440,
+      "h": 220,
+      "label": "notes",
+      "value": "open book",
+      "size": 68,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "x3",
+      "type": "box",
+      "x": 1280,
+      "y": 400,
+      "w": 440,
+      "h": 220,
+      "label": "your job",
+      "value": "steps + traps",
+      "size": 54,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2.4,
+      "look": [
+       1500,
+       510
+      ]
+     }
+    ]
+   ],
+   "gap": 0.8
+  },
+  {
+   "say": "Here's the route. Machine code. Branches and jumps. Writing MIPS. ISA design. Then the datapath, the eh to K table, control, and performance.",
+   "cap": "The route: *eight topics*, then an exam plan",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r",
+      "type": "table",
+      "rows": [
+       [
+        "Part",
+        "Topic"
+       ],
+       [
+        "2",
+        "machine code"
+       ],
+       [
+        "3",
+        "branches, jumps"
+       ],
+       [
+        "4",
+        "writing MIPS"
+       ],
+       [
+        "5",
+        "ISA design"
+       ]
+      ],
+      "x": 200,
+      "y": 330,
+      "colw": [
+       140,
+       580
+      ],
+      "rowh": 92,
+      "size": 46,
+      "stagger": 0.5
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "table",
+      "rows": [
+       [
+        "Part",
+        "Topic"
+       ],
+       [
+        "6",
+        "the datapath"
+       ],
+       [
+        "7",
+        "the A–K table"
+       ],
+       [
+        "8",
+        "control, timing"
+       ],
+       [
+        "9",
+        "performance"
+       ]
+      ],
+      "x": 960,
+      "y": 330,
+      "colw": [
+       140,
+       520
+      ],
+      "rowh": 92,
+      "size": 46,
+      "stagger": 0.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "The route",
+    "big": "Ten short parts",
+    "color": 2
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "First, the machine itself. The processor only computes on registers. There are thirty-two of them, and each one holds thirty-two bits.",
+   "cap": "*32 registers*, *32 bits* each",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 160,
+      "y": 350,
+      "w": 420,
+      "h": 150,
+      "label": "$s0  (number 16)",
+      "value": "1000",
+      "size": 72,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 160,
+      "y": 580,
+      "w": 420,
+      "h": 150,
+      "label": "$t0  (number 8)",
+      "value": "?",
+      "size": 72,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "32 registers × 32 bits",
+      "x": 420,
+      "y": 850,
+      "size": 44,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Warm-up",
+    "big": "Registers and memory",
+    "color": 0
+   }
+  },
+  {
+   "say": "Memory is much bigger, and it's numbered byte by byte. A word is four bytes, so word addresses go up by four.",
+   "cap": "Word addresses go up by *4*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "m0",
+      "type": "box",
+      "x": 1160,
+      "y": 330,
+      "w": 440,
+      "h": 110,
+      "label": "1000",
+      "value": "7",
+      "size": 48,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m1",
+      "type": "box",
+      "x": 1160,
+      "y": 500,
+      "w": 440,
+      "h": 110,
+      "label": "1004",
+      "value": "12",
+      "size": 48,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "m2",
+      "type": "box",
+      "x": 1160,
+      "y": 670,
+      "w": 440,
+      "h": 110,
+      "label": "1008",
+      "value": "55",
+      "size": 48,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "m1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "+4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "MIPS is a load-store machine. l w brings a word from memory into a register. s w puts it back. Only loads and stores touch memory.",
+   "cap": "Only *loads* and *stores* touch memory",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       1140,
+       725
+      ],
+      "to": [
+       600,
+       655
+      ],
+      "label": "lw"
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "id": "ar"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "as",
+      "type": "arrow",
+      "from": [
+       600,
+       425
+      ],
+      "to": [
+       1140,
+       385
+      ],
+      "label": "sw"
+     }
+    ],
+    [
+     0.7,
+     "pulse",
+     {
+      "id": "as"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read it like this. l w, t zero, eight, bracket s zero. The register in the brackets is the base. Add the offset: one thousand plus eight. So t zero gets fifty-five.",
+   "cap": "*lw $t0, 8($s0)*: address = 1000 + 8",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "as",
+       "n"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "lw $t0, 8($s0)"
+      ],
+      "x": 560,
+      "y": 880,
+      "size": 60
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "r1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "m2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.72,
+     "pulse",
+     {
+      "id": "ar"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "r2",
+      "value": "55"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "OK"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "One rule to carry through the whole exam. Most constants are sign-extended: the sign bit is copied to the left. But and i, or i, and x or i fill with zeros.",
+   "cap": "*andi, ori, xori* fill with *zeros*. The rest copy the sign",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Extension",
+        "Instructions"
+       ],
+       [
+        "copy the sign bit",
+        "addi, lw, sw, beq, bne, slti"
+       ],
+       [
+        "fill with zeros",
+        "andi, ori, xori"
+       ]
+      ],
+      "x": 180,
+      "y": 400,
+      "colw": [
+       560,
+       880
+      ],
+      "rowh": 120,
+      "size": 46,
+      "stagger": 0.6
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2.4,
+      "look": [
+       900,
+       700
+      ]
+     }
+    ]
+   ],
+   "head": {
+    "small": "Remember",
+    "big": "Two ways to extend",
+    "color": 4
+   }
+  }
+ ]
+}

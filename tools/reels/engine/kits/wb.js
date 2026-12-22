@@ -143,7 +143,7 @@ const DRAW = {
         const ch = hlAmt(el, t, (h) => h.row === r && h.col === c);
         if (ch > 0 || fresh > 0) { ctx.fillStyle = `rgba(69,212,240,${0.22 * Math.max(ch, fresh)})`; ctx.fillRect(x + 2, y + 2, colw[c] - 4, rowh - 4); }
         ctx.save(); ctx.beginPath(); ctx.rect(x, y, colw[c], rowh); ctx.clip();
-        richText(ctx, String(v), x + colw[c] / 2, y + rowh / 2 + size * 0.36, font(size, r === 0 && el.head !== false ? 700 : 500, 'UI'), r === 0 && el.head !== false ? PAL.dim : PAL.ink, 'center');
+        richText(ctx, String(v), x + colw[c] / 2, y + rowh / 2 + (r ? el.bsize ?? size : size) * 0.36, font(r ? el.bsize ?? size : size, r === 0 && el.head !== false ? 700 : 500, 'UI'), r === 0 && el.head !== false ? PAL.dim : PAL.ink, 'center');
         ctx.restore();
         x += colw[c];
       });
@@ -157,7 +157,7 @@ const DRAW = {
     ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(k, k); ctx.translate(-w / 2, -h / 2);
     ctx.fillStyle = PAL.panel; rrect(ctx, 0, 0, w, h, 14); ctx.fill();
     ctx.strokeStyle = hl > 0 ? `rgba(69,212,240,${0.4 + 0.6 * hl})` : col(el.color, PAL.line); ctx.lineWidth = hl > 0 ? 5 : 3; ctx.stroke();
-    if (el.label) { ctx.fillStyle = col(el.color, PAL.dim); ctx.font = font(26, 600, 'UI'); ctx.fillText(el.label, 14, -12); }
+    if (el.label) { ctx.fillStyle = col(el.color, PAL.dim); ctx.font = font(el.ls ?? 26, 600, 'UI'); ctx.fillText(el.label, 14, -12); }
     if (v !== undefined && v !== null) richText(ctx, String(v), w / 2, h / 2 + (el.size ?? 44) * 0.36, font(el.size ?? 44, 700, 'UI'), PAL.ink, 'center');
     ctx.restore();
   },

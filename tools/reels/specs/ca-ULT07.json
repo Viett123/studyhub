@@ -1,0 +1,786 @@
+{
+ "id": "ca-ULT07",
+ "course": "ca",
+ "topic": "_ult07",
+ "kit": "wb",
+ "title": "The A to K table",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 7 of 10",
+  "big": "The A to K table",
+  "next": "Next: control"
+ },
+ "lines": [
+  {
+   "say": "This is the table question. Eleven wires, eh to K. Always fill them in this order, because each one uses the one before.",
+   "cap": "*11 wires*, always in order",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "Wire",
+        "lw"
+       ],
+       [
+        "A",
+        "Inst[15:0]",
+        ""
+       ],
+       [
+        "B",
+        "write register",
+        ""
+       ],
+       [
+        "C",
+        "sign-extended A",
+        ""
+       ],
+       [
+        "D",
+        "C × 4",
+        ""
+       ],
+       [
+        "E",
+        "(PC + 4) + D",
+        ""
+       ],
+       [
+        "F",
+        "rs number",
+        ""
+       ]
+      ],
+      "x": 110,
+      "y": 320,
+      "colw": [
+       90,
+       450,
+       290
+      ],
+      "rowh": 84,
+      "size": 42,
+      "stagger": 0.15
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "u",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "Wire",
+        "lw"
+       ],
+       [
+        "G",
+        "value in rs",
+        ""
+       ],
+       [
+        "H",
+        "ALU input 2",
+        ""
+       ],
+       [
+        "I",
+        "ALU result",
+        ""
+       ],
+       [
+        "J",
+        "write data",
+        ""
+       ],
+       [
+        "K",
+        "next PC",
+        ""
+       ]
+      ],
+      "x": 990,
+      "y": 320,
+      "colw": [
+       90,
+       450,
+       290
+      ],
+      "rowh": 84,
+      "size": 42,
+      "stagger": 0.15
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 5",
+    "big": "The A–K table",
+    "color": 0
+   }
+  },
+  {
+   "say": "Same instruction. l w, four, eight, bracket six. P C is three thousand, register six holds two hundred, and memory at two hundred and eight holds fifty-five.",
+   "cap": "PC = 3000, $6 = 200, Mem[208] = 55",
+   "do": [
+    [
+     0.05,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "lw $4, 8($6)   PC = *3000*",
+       "$6 = *200*   Mem[208] = *55*"
+      ],
+      "x": 1010,
+      "y": 60,
+      "size": 40,
+      "span": 4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "lw $4, 8($6)",
+    "color": 3
+   }
+  },
+  {
+   "say": "Eh is the constant in hex: zero zero zero eight. B is the register we write: four. C is eight.",
+   "cap": "A = 0x0008, B = 4, C = 8",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "0x0008"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "4"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "8"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "D is C times four: thirty-two. E is P C plus four, plus D: three thousand and thirty-six. Yes, l w isn't a branch, but the adder still works, so fill it in.",
+   "cap": "D = 32, E = 3004 + 32 = *3036*",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "32"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       2
+      ],
+      "val": "3036"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "F is the register number: six. G is the value inside it: two hundred. H is the constant, eight. I is the sum, two hundred and eight.",
+   "cap": "F = number 6, G = value 200, H = 8, I = 208",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       2
+      ],
+      "val": "6"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "200"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "8"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "208"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "J is what we write: from memory, fifty-five. And K, the next P C, is three thousand and four.",
+   "cap": "J = Mem[208] = *55*, K = *3004*",
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "55"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       5,
+       2
+      ],
+      "val": "3004"
+     }
+    ]
+   ],
+   "gap": 1.0
+  },
+  {
+   "say": "Now a branch. b e q, two, three, Skip. P C is six hundred, Skip is at six forty, and both registers hold five.",
+   "cap": "*beq $2, $3, Skip*: PC = 600, Skip = 640",
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "beq"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "beq"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       1,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       3,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       4,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       5,
+       2
+      ],
+      "val": ""
+     }
+    ],
+    [
+     0.05,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "beq $2, $3, Skip   PC = *600*",
+       "Skip = *640*   $2 = $3 = *5*"
+      ],
+      "x": 1010,
+      "y": 60,
+      "size": 40,
+      "span": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "beq $2, $3, Skip",
+    "color": 2
+   }
+  },
+  {
+   "say": "Eh is the offset: six forty minus six oh four is thirty-six. Divided by four, nine. D is thirty-six again, and E lands exactly on six forty. That's your check.",
+   "cap": "A = (640 − 604) ÷ 4 = *9*, E = *640*",
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "0x0009"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "9"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "36"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       2
+      ],
+      "val": "640"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.8,
+      "row": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "F is two, G is five. H is the value in register three, also five. The eh L U subtracts: zero. Zero means equal, so the branch is taken, and K is six forty.",
+   "cap": "I = 5 − 5 = 0: *taken*, K = 640",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       2
+      ],
+      "val": "2"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "5"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "5"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       5,
+       2
+      ],
+      "val": "640"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "B and J? A branch writes no register, and neither does store word. So they don't matter. Fill them in the way your lecturer's answer key does.",
+   "cap": "B and J on *sw, beq, bne*: follow the lecturer's key",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2.4,
+      "row": 4
+     }
+    ]
+   ],
+   "gap": 1.0
+  },
+  {
+   "say": "Three slips to check. E uses D, not C. F is a number, G is the value inside. And for add, H is the second register, not the constant.",
+   "cap": "*E* uses D · *F* number, *G* value · add: *H* = register",
+   "do": [
+    [
+     0.18,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2,
+      "row": 5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.6,
+      "row": 6
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "u",
+      "dur": 1.6,
+      "row": 1
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2.4,
+      "row": 2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Traps",
+    "big": "Check these three",
+    "color": 4
+   },
+   "gap": 0.8
+  },
+  {
+   "say": "And what's eh for an add? It has no constant, but the wire still carries bits. Take r d times two thousand forty-eight, plus thirty-two. For add eight, eight, ten: sixteen thousand, four hundred sixteen.",
+   "cap": "add: A = rd × 2048 + 32 = *16416*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "add $8, $8, $10",
+      "x": 960,
+      "y": 420,
+      "size": 90,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "A = rd × 2048 + shamt × 64 + funct",
+      "x": 960,
+      "y": 590,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "8 × 2048 + 32 = 16416",
+      "x": 960,
+      "y": 770,
+      "size": 90,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Special case",
+    "big": "Wire A for R-type",
+    "color": 1
+   }
+  }
+ ],
+ "bot": false
+}

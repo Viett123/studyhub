@@ -1,0 +1,404 @@
+{
+ "id": "ca-ULT10",
+ "course": "ca",
+ "topic": "_ult10",
+ "kit": "wb",
+ "title": "You are ready",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 10 of 10",
+  "big": "You are ready",
+  "next": "Sleep well. Good luck!"
+ },
+ "lines": [
+  {
+   "say": "Now your plan for the exam room. First, read every question, and mark which topic of your cheatsheet it belongs to.",
+   "cap": "1. Read it all, match each question to a *topic*",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1   Match each question to a cheatsheet topic",
+      "x": 200,
+      "y": 390,
+      "size": 54,
+      "align": "left",
+      "font": "display"
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Exam plan",
+    "big": "In the room",
+    "color": 0
+   }
+  },
+  {
+   "say": "Second, start with the ones that are pure steps: decoding, the eh to K table, control signals. Those are safe points.",
+   "cap": "2. *Safe points* first",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2   Safe points first: decode, A–K, control",
+      "x": 200,
+      "y": 510,
+      "size": 54,
+      "align": "left",
+      "font": "display"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2,
+      "look": [
+       700,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third, show every step. A wrong last line with right steps can still earn marks. And if you assume something, write it down.",
+   "cap": "3. Show every *step*, write your *assumptions*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "3   Show every step and every assumption",
+      "x": 200,
+      "y": 630,
+      "size": 54,
+      "align": "left",
+      "font": "display"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fourth, keep the last ten minutes for checking.",
+   "cap": "4. Keep *10 minutes* to check",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "4   Keep 10 minutes to check",
+      "x": 200,
+      "y": 750,
+      "size": 54,
+      "align": "left",
+      "font": "display"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "10"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Check what? These. Branches count from P C plus four. Hex one four is twenty. Negative hex needs its plus one.",
+   "cap": "PC + 4 · 0x14 = 20 · flip *+ 1*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Code checks"
+       ],
+       [
+        "branch: from PC + 4"
+       ],
+       [
+        "0x14 is 20"
+       ],
+       [
+        "negative hex: + 1"
+       ],
+       [
+        "strings: no shift"
+       ],
+       [
+        "answer is in $v0"
+       ]
+      ],
+      "x": 130,
+      "y": 320,
+      "colw": [
+       720
+      ],
+      "rowh": 92,
+      "size": 46,
+      "stagger": 0.5
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.6,
+      "row": 1
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.4,
+      "row": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.6,
+      "row": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "Checklist",
+    "big": "Your last look",
+    "color": 4
+   }
+  },
+  {
+   "say": "Strings don't shift. The answer goes in v zero. E uses D. For b e q, eh L U source is zero. And the unit on the last line.",
+   "cap": "Strings · $v0 · E from D · beq ALUSrc = 0 · *units*",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "u",
+      "type": "table",
+      "rows": [
+       [
+        "Processor checks"
+       ],
+       [
+        "E uses D, not C"
+       ],
+       [
+        "F number, G value"
+       ],
+       [
+        "beq: ALUSrc = 0"
+       ],
+       [
+        "add: H = register"
+       ],
+       [
+        "unit on the last line"
+       ]
+      ],
+      "x": 890,
+      "y": 320,
+      "colw": [
+       720
+      ],
+      "rowh": 92,
+      "size": 46,
+      "stagger": 0.25
+     }
+    ],
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.4,
+      "row": 4
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.4,
+      "row": 5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "u",
+      "dur": 1.4,
+      "row": 1
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "u",
+      "dur": 1.6,
+      "row": 3
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2,
+      "row": 5
+     }
+    ]
+   ],
+   "gap": 1.0
+  },
+  {
+   "say": "You've done this. You decoded the programs. You filled the eh to K table with every wire correct. You got the control signals right the first time.",
+   "cap": "You already did *all of this*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 180,
+      "y": 420,
+      "w": 460,
+      "h": 200,
+      "label": null,
+      "value": "decoded",
+      "size": 64,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 730,
+      "y": 420,
+      "w": 460,
+      "h": 200,
+      "label": null,
+      "value": "A–K: 11 / 11",
+      "size": 58,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 1280,
+      "y": 420,
+      "w": 460,
+      "h": 200,
+      "label": null,
+      "value": "control",
+      "size": 64,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "One last thing",
+    "big": "You know this",
+    "color": 3
+   }
+  },
+  {
+   "say": "So follow the steps, watch the traps, and check your units. Now get some sleep. You're ready.",
+   "cap": "Follow the steps. *You're ready.*",
+   "do": [
+    [
+     0.7,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "You're ready.",
+      "x": 960,
+      "y": 820,
+      "size": 110,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 4
+     }
+    ]
+   ]
+  }
+ ]
+}

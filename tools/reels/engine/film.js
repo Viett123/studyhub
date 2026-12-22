@@ -30,14 +30,15 @@ if (HEADS.length) HEADS[HEADS.length - 1].b = Math.min(HEADS[HEADS.length - 1].b
 
 // captions: chunks of each line's caption text, timed by character share; *word* is a key term (cyan)
 const CH = [];
-LINES.forEach((l) => {
+if (SPEC.capWhole) LINES.forEach((l) => { const d = Math.min(1.1, (l.t1 - l.t0) * 0.35); CH.push({ words: (l.cap ?? l.say).split(' '), a: l.t0, b: l.t0 + d, end: l.t1 + 0.45 }); });
+else LINES.forEach((l) => {
   const text = l.cap ?? l.say; const words = text.split(' '); const chunks = []; let cur = [];
   for (const w of words) { cur.push(w); if (cur.join(' ').replace(/\*/g, '').length > 22 || /[.,:;?!]\*?$/.test(w)) { chunks.push(cur); cur = []; } }
   if (cur.length) chunks.push(cur);
   const total = text.length; let acc = 0;
   chunks.forEach((c) => { const len = c.join(' ').length + 1; CH.push({ words: c, a: l.t0 + (acc / total) * (l.t1 - l.t0), b: l.t0 + ((acc + len) / total) * (l.t1 - l.t0) }); acc += len; });
 });
-CH.forEach((c, i) => { const n = CH[i + 1]; c.end = n && n.a - c.b < 0.6 ? n.a : c.b + 0.35; });
+if (!SPEC.capWhole) CH.forEach((c, i) => { const n = CH[i + 1]; c.end = n && n.a - c.b < 0.6 ? n.a : c.b + 0.35; });
 
 // ------------------------------------------------------------------ overlay
 function scrims(ctx) {
@@ -49,6 +50,7 @@ function header(ctx, t) {
   const c = colr(h.color), kin = spring(t - h.a, SPRING.snappy), kout = E.inCubic(clamp((t - h.b) / 0.35));
   const x = 96, y = 74;
   ctx.save(); ctx.globalAlpha = clamp(kin) * (1 - kout);
+  if (SPEC.headPanel) { ctx.font = font(104, 760, 'Display'); const pw = ctx.measureText(h.big).width; ctx.fillStyle = 'rgba(11,18,28,0.88)'; rrect(ctx, x - 40, y - 34, pw + 76, 226, 20); ctx.fill(); }
   ctx.fillStyle = c; rrect(ctx, x, y, 96 * clamp(kin * 1.1), 10, 5); ctx.fill();
   if (h.small) M.text(ctx, h.small, x, y + 54 + (1 - kin) * 20, font(34, 600, 'UI'), c);
   ctx.save(); ctx.beginPath(); ctx.rect(0, y + 64, W, 130); ctx.clip();
@@ -57,7 +59,8 @@ function header(ctx, t) {
 }
 function captions(ctx, t) {
   const c = CH.find((q) => t >= q.a - 0.04 && t < q.end); if (!c) return;
-  const f = font(58, 700, 'Display'), y = H - 62; ctx.font = f;
+  let f = font(58, 700, 'Display'); const y = H - 62; ctx.font = f;
+  if (SPEC.capWhole) { const tw = ctx.measureText(c.words.join(' ').replace(/\*/g, '')).width; if (tw > 1420) { f = font(Math.floor(58 * 1420 / tw), 700, 'Display'); ctx.font = f; } }
   const clean = c.words.map((w) => w.replace(/\*/g, '')); const sp = ctx.measureText(' ').width;
   const ws = clean.map((w) => ctx.measureText(w).width); let x = (W - (ws.reduce((p, q) => p + q, 0) + sp * (ws.length - 1))) / 2;
   let inKey = false;

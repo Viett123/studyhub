@@ -736,3 +736,15 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .wq-list{display:flex;flex-direction:column;gap:22px;padding-left:1.2em}
 .wq textarea{width:100%;margin:8px 0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink)}
 .wq-marks{list-style:none;padding:0;margin:6px 0}.wq-marks li{margin:4px 0}.wq-marks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+
+/* v1.17 full exam-review video */
+.rv{margin:18px 0 26px;padding:20px 22px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet)}
+.rv-head h2{margin:0;font-size:1.3em}.rv-head p{margin:4px 0 14px;color:var(--muted)}
+.rv-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.rv video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#0b121c;display:block}
+.rv-ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rv-ch button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;font:inherit;font-size:.93em;padding:7px 10px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.rv-ch button span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em}
+.rv-ch button:hover{background:var(--wash)}
+.rv-ch button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+@media(max-width:900px){.rv-body{grid-template-columns:minmax(0,1fr)}.rv{padding:16px}}

@@ -1,0 +1,621 @@
+{
+ "id": "ca-ULT09",
+ "course": "ca",
+ "topic": "_ult09",
+ "kit": "wb",
+ "title": "Performance",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 9 of 10",
+  "big": "Performance",
+  "next": "Next: your exam plan"
+ },
+ "lines": [
+  {
+   "say": "Performance comes down to one formula. Time equals instructions, times C P I, times cycle time. Or simply: cycles divided by frequency.",
+   "cap": "time = instructions × CPI × cycle time",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "time = instructions × CPI × cycle time",
+      "x": 960,
+      "y": 470,
+      "size": 78,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "time = cycles ÷ frequency",
+      "x": 960,
+      "y": 660,
+      "size": 78,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 7",
+    "big": "CPU time",
+    "color": 0
+   },
+   "gap": 0.8
+  },
+  {
+   "say": "Question one from the sheet. Machine eh takes ten seconds at four hundred megahertz. B must take six seconds, but needs one point two times the cycles.",
+   "cap": "A: *10 s* at *400 MHz*.  B: *6 s*, *1.2×* cycles",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 200,
+      "y": 320,
+      "w": 640,
+      "h": 130,
+      "label": "Machine A",
+      "value": "10 s at 400 MHz",
+      "size": 56,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 960,
+      "y": 320,
+      "w": 660,
+      "h": 130,
+      "label": "Machine B",
+      "value": "6 s, 1.2 × cycles",
+      "size": 56,
+      "ls": 34,
+      "color": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Find the clock",
+    "color": 3
+   }
+  },
+  {
+   "say": "Go through the cycles. Ten times four hundred million is four thousand million. Times one point two: four thousand eight hundred million. Divide by six seconds: eight hundred megahertz.",
+   "cap": "4000 M, then 4800 M, then ÷ 6 s = *800 MHz*",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "A:  10 × 400 M = 4000 M cycles",
+      "x": 220,
+      "y": 580,
+      "size": 58,
+      "align": "left",
+      "font": "ui"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "B:  × 1.2 = 4800 M cycles",
+      "x": 220,
+      "y": 700,
+      "size": 58,
+      "align": "left",
+      "font": "ui"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "4800 M ÷ 6 s = *800 MHz*",
+      "x": 220,
+      "y": 830,
+      "size": 66,
+      "align": "left",
+      "font": "ui"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Comparing machines? Work out the time for one instruction: C P I times cycle time. Eh is two times ten: twenty nanoseconds. B is one point two times twenty: twenty-four.",
+   "cap": "Time per instruction = *CPI × cycle time*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "CPI",
+        "cycle",
+        "per instruction"
+       ],
+       [
+        "A",
+        "2.0",
+        "10 ns",
+        ""
+       ],
+       [
+        "B",
+        "1.2",
+        "20 ns",
+        ""
+       ]
+      ],
+      "x": 260,
+      "y": 360,
+      "colw": [
+       200,
+       300,
+       340,
+       520
+      ],
+      "rowh": 120,
+      "size": 54,
+      "stagger": 0.3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "20 ns"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "24 ns"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 7",
+    "big": "Which is faster?",
+    "color": 1
+   }
+  },
+  {
+   "say": "Smaller is faster. So eh wins, by twenty-four over twenty: one point two times. And a ratio has no unit.",
+   "cap": "A is faster: 24 ÷ 20 = *1.2×*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 1
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "24 ÷ 20 = *1.2 ×*",
+      "x": 860,
+      "y": 840,
+      "size": 80,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "1.2"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Average C P I is total cycles over total instructions. Two of class eh, one B, two C, at one, two, and three cycles. That's ten cycles, over five instructions: two.",
+   "cap": "average CPI = 10 cycles ÷ 5 = *2.0*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Class",
+        "count",
+        "cycles each",
+        "total"
+       ],
+       [
+        "A",
+        "2",
+        "1",
+        "2"
+       ],
+       [
+        "B",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "C",
+        "2",
+        "3",
+        "6"
+       ]
+      ],
+      "x": 260,
+      "y": 320,
+      "colw": [
+       260,
+       300,
+       420,
+       340
+      ],
+      "rowh": 100,
+      "size": 50,
+      "stagger": 0.3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "10 ÷ 5 = *2.0*",
+      "x": 920,
+      "y": 860,
+      "size": 80,
+      "align": "center",
+      "font": "ui"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 7",
+    "big": "Average CPI",
+    "color": 2
+   }
+  },
+  {
+   "say": "Amdahl's law. You speed up one part, and the rest stays the same. A program takes a hundred seconds, and eighty of them are multiply. We want it four times faster.",
+   "cap": "Amdahl: only *part* of the time shrinks",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 260,
+      "y": 340,
+      "w": 1000,
+      "h": 150,
+      "label": "multiply",
+      "value": "80 s",
+      "size": 64,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 1270,
+      "y": 340,
+      "w": 250,
+      "h": 150,
+      "label": "the rest",
+      "value": "20 s",
+      "size": 64,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "4 × faster  =  25 s in total",
+      "x": 890,
+      "y": 610,
+      "size": 64,
+      "align": "center",
+      "font": "display"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 7",
+    "big": "Amdahl's law",
+    "color": 3
+   }
+  },
+  {
+   "say": "Four times faster means twenty-five seconds. Twenty of those don't change. That leaves five for multiply. Eighty over five: sixteen times faster.",
+   "cap": "25 − 20 = 5.  80 ÷ 5 = *16×*",
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "25 − 20 = 5 s for multiply",
+      "x": 890,
+      "y": 730,
+      "size": 60,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "80 ÷ 5 = *16 ×*",
+      "x": 890,
+      "y": 860,
+      "size": 84,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "a",
+      "value": "5 s"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow",
+      "dur": 2.4,
+      "say": "x16"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Could it be five times faster? That needs twenty seconds, and the rest already takes twenty. Nothing is left for multiply. So it's impossible, and that sentence is your answer.",
+   "cap": "5× needs 20 s: *impossible*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "x",
+       "y"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "q",
+      "text": "5 × faster  =  20 s in total"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "20 − 20 = 0 s  ·  impossible",
+      "x": 890,
+      "y": 770,
+      "size": 72,
+      "align": "center",
+      "font": "display",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2.4,
+      "say": "0"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "And here's the slip that costs you the most: units. You've written thirty nanoseconds for thirty seconds. Check the unit on the last line of every answer.",
+   "cap": "Check the *unit* on every last line",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w",
+      "type": "box",
+      "x": 260,
+      "y": 440,
+      "w": 600,
+      "h": 220,
+      "label": "wrong",
+      "value": "30 ns",
+      "size": 100,
+      "ls": 34,
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r",
+      "type": "box",
+      "x": 1000,
+      "y": 440,
+      "w": 600,
+      "h": 220,
+      "label": "right",
+      "value": "30 s",
+      "size": 100,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "1 s = 1000 ms = 1,000,000 µs = 10^9 ns",
+      "x": 930,
+      "y": 800,
+      "size": 50,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3,
+      "say": "ns?"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Trap",
+    "big": "Units",
+    "color": 4
+   }
+  }
+ ]
+}

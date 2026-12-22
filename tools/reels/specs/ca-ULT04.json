@@ -1,0 +1,886 @@
+{
+ "id": "ca-ULT04",
+ "course": "ca",
+ "topic": "_ult04",
+ "kit": "wb",
+ "title": "Writing MIPS",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 4 of 10",
+  "big": "Writing MIPS",
+  "next": "Next: ISA design"
+ },
+ "lines": [
+  {
+   "say": "Now writing code. Start with a plain expression. One operation per instruction, and temporaries for the pieces.",
+   "cap": "One operation per instruction",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "f = (g + h) − (i + j)",
+      "x": 960,
+      "y": 380,
+      "size": 84,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "add $t0, $s1, $s2    # g + h",
+       "add $t1, $s3, $s4    # i + j",
+       "sub $s0, $t0, $t1    # f"
+      ],
+      "x": 330,
+      "y": 520,
+      "size": 54,
+      "w": 1260
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "Expressions",
+    "color": 0
+   },
+   "gap": 0.8
+  },
+  {
+   "say": "An if. For less-than, s l t gives one when it's true, and zero when it's false. Then you branch away when the condition fails.",
+   "cap": "*slt* gives 1 or 0, then branch when it *fails*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "if (a < b)  x = x + 1;",
+      "x": 960,
+      "y": 370,
+      "size": 68,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "      slt  $t0, $s0, $s1    # a < b ?",
+       "      beq  $t0, $zero, skip  # no: skip",
+       "      addi $s2, $s2, 1",
+       "skip: ..."
+      ],
+      "x": 230,
+      "y": 500,
+      "size": 52,
+      "w": 1360
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2,
+      "line": 0
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "If",
+    "color": 1
+   }
+  },
+  {
+   "say": "A loop is that same idea with a jump back. Test at the top and leave when it's finished. Work in the middle. At the bottom, add one and jump to loop.",
+   "cap": "Loop: *test, work, i++, jump back*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "      addi $t0, $zero, 0   # i = 0",
+       "loop: slt  $t1, $t0, $s1    # i < n ?",
+       "      beq  $t1, $zero, end",
+       "      ...                  # the work",
+       "      addi $t0, $t0, 1     # i++",
+       "      j    loop",
+       "end:"
+      ],
+      "x": 230,
+      "y": 350,
+      "size": 50,
+      "w": 1330,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.2,
+      "line": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.6,
+      "line": 2
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.2,
+      "line": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.2,
+      "line": 4
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.6,
+      "line": 5
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "The loop template",
+    "color": 2
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "Arrays. Remember three words: shift, add, load. Here's one from your teacher's sheet. B of eight equals eh of i minus j.",
+   "cap": "Arrays: *shift, add, load*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.6,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "*B[8] = A[i − j]*"
+      ],
+      "x": 1180,
+      "y": 80,
+      "size": 56,
+      "span": 1
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 200,
+      "y": 310,
+      "w": 420,
+      "h": 100,
+      "label": null,
+      "value": "1  shift",
+      "size": 48,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 740,
+      "y": 310,
+      "w": 420,
+      "h": 100,
+      "label": null,
+      "value": "2  add base",
+      "size": 48,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1280,
+      "y": 310,
+      "w": 420,
+      "h": 100,
+      "label": null,
+      "value": "3  load",
+      "size": 48,
+      "ls": 34,
+      "color": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "Arrays",
+    "color": 3
+   }
+  },
+  {
+   "say": "Subtract to get the index. Shift left by two, because a word is four bytes. Add the base. Load. Then store at offset thirty-two, since eight times four is thirty-two.",
+   "cap": "index × 4, + base, lw. *B[8] is offset 32*",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "sub $t0, $s3, $s4    # i - j",
+       "sll $t0, $t0, 2      # x 4",
+       "add $t0, $t0, $s6    # + base of A",
+       "lw  $t1, 0($t0)      # A[i-j]",
+       "sw  $t1, 32($s7)     # B[8]"
+      ],
+      "x": 270,
+      "y": 510,
+      "size": 52,
+      "w": 1280,
+      "dur": 2.0
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.2,
+      "line": 0
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2,
+      "line": 1
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.2,
+      "line": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.2,
+      "line": 3
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "32"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Strings are different. A character is one byte, so there's no shift, and you load with l b u. And copy first, then test. That way the zero at the end gets copied too.",
+   "cap": "Strings: *no shift*, *lbu*, copy *then* test",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "      addi $v0, $zero, 0",
+       "loop: add  $t1, $a1, $v0",
+       "      lbu  $t2, 0($t1)     # load byte",
+       "      add  $t1, $a0, $v0",
+       "      sb   $t2, 0($t1)     # copy",
+       "      beq  $t2, $zero, end # then test",
+       "      addi $v0, $v0, 1",
+       "      j    loop",
+       "end:  jr   $ra"
+      ],
+      "x": 230,
+      "y": 330,
+      "size": 44,
+      "w": 1240,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.8,
+      "line": 2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.4,
+      "line": 4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.2,
+      "line": 5
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "Strings",
+    "color": 0
+   }
+  },
+  {
+   "say": "When you wrote this one, your loop was perfect, but nothing was put in v zero. So before you finish, ask: what does the question want back, and where?",
+   "cap": "Trap: the answer must be in *$v0*",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 0
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 6
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3,
+      "say": "$v0"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Trap",
+    "big": "Return the answer",
+    "color": 4
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "Bit masks. Three goals. To set bits to one, use or. To flip bits, use x or. In both, the mask has ones where you want the change.",
+   "cap": "*OR* sets, *XOR* flips: mask has *1* there",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Goal",
+        "Use",
+        "Mask has"
+       ],
+       [
+        "set to 1",
+        "ori",
+        "1 there"
+       ],
+       [
+        "flip",
+        "xori",
+        "1 there"
+       ],
+       [
+        "clear to 0",
+        "and",
+        "0 there"
+       ]
+      ],
+      "x": 200,
+      "y": 310,
+      "colw": [
+       440,
+       360,
+       440
+      ],
+      "rowh": 96,
+      "size": 50,
+      "stagger": 0.4
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.6,
+      "row": 1
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.6,
+      "row": 2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "Bit masks",
+    "color": 1
+   }
+  },
+  {
+   "say": "To clear bits, use and, with zeros where you want zeros. Example: clear bit zero. The mask is all ones, then a zero.",
+   "cap": "*AND* clears: mask has *0* there",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2,
+      "row": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "bits",
+      "bits": "10100111",
+      "x": 960,
+      "y": 780,
+      "cell": 90,
+      "align": "center",
+      "group": 4,
+      "color": 0,
+      "label": "$t1, low 8 bits"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "b",
+      "bits": "10100110"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the catch. and i fills the top half with zeros, so it would wipe the upper sixteen bits. So build the mask with add i, minus two, and then use and.",
+   "cap": "Build a clear mask with *addi*, not andi",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "t",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "addi $t2, $zero, -2    # 1111...1110",
+       "and  $t1, $t1, $t2     # clears bit 0"
+      ],
+      "x": 230,
+      "y": 470,
+      "size": 56,
+      "w": 1420
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 0
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2.4,
+      "say": "!"
+     }
+    ]
+   ],
+   "gap": 0.8
+  },
+  {
+   "say": "Need a full thirty-two bit constant? l u i for the top half, or i for the bottom half.",
+   "cap": "32-bit constant: *lui*, then *ori*",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "d",
+      "type": "code",
+      "lines": [
+       "lui $t0, 0xAAAA",
+       "ori $t0, $t0, 0xBBBB   # 0xAAAABBBB"
+      ],
+      "x": 230,
+      "y": 730,
+      "size": 56,
+      "w": 1420
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.4,
+      "line": 0
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.6,
+      "line": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And divisible by eight? The last three bits must be zero. So and i with seven. Remember: add i adds, and i masks.",
+   "cap": "Divisible by 8: *andi $t0, $s0, 7* gives 0",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "andi $t0, $s0, 7    # 0 means divisible"
+      ],
+      "x": 280,
+      "y": 400,
+      "size": 56,
+      "w": 1420
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "b",
+      "type": "bits",
+      "bits": "00011000",
+      "x": 960,
+      "y": 560,
+      "cell": 110,
+      "align": "center",
+      "group": 4,
+      "color": 0,
+      "label": "x = 24"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "b",
+      "dur": 3,
+      "cells": [
+       5,
+       6,
+       7
+      ]
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2,
+      "look": [
+       700,
+       400
+      ]
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "Divisibility",
+    "color": 3
+   },
+   "gap": 0.8
+  },
+  {
+   "say": "Last pattern: adding sixty-four bit numbers. Add the low words. If the result came out smaller than one of them, there was a carry. Then add the high words, plus that carry.",
+   "cap": "64-bit add: low words, *carry*, high words",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "addu $v1, $a1, $a3    # low words",
+       "sltu $t0, $v1, $a1    # carry?",
+       "addu $v0, $a0, $a2    # high words",
+       "addu $v0, $v0, $t0    # + carry"
+      ],
+      "x": 280,
+      "y": 430,
+      "size": 56,
+      "w": 1330
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.4,
+      "line": 0
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 1
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.6,
+      "line": 2
+     }
+    ],
+    [
+     0.93,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.8,
+      "line": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 3",
+    "big": "64-bit add",
+    "color": 2
+   }
+  },
+  {
+   "say": "Use s l t u, the unsigned one. The low word has no sign, so plain s l t can get it wrong.",
+   "cap": "Carry test: *sltu*, never slt",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.6,
+      "line": 1
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2.6,
+      "say": "u",
+      "look": [
+       600,
+       510
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

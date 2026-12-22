@@ -1,0 +1,853 @@
+{
+ "id": "ca-ULT08",
+ "course": "ca",
+ "topic": "_ult08",
+ "kit": "wb",
+ "title": "Control and timing",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 8 of 10",
+  "big": "Control and timing",
+  "next": "Next: performance"
+ },
+ "lines": [
+  {
+   "say": "The control unit reads the opcode, and sets every switch. You never have to memorize this table. You build each row by asking questions.",
+   "cap": "Build the control table with *questions*",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "RegDst",
+        "ALUSrc",
+        "MemToReg",
+        "RegWrite",
+        "MemRead",
+        "MemWrite",
+        "Branch",
+        "ALUop"
+       ],
+       [
+        "R-type",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "lw",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "sw",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "beq",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 110,
+      "y": 340,
+      "colw": [
+       180,
+       190,
+       190,
+       190,
+       190,
+       190,
+       190,
+       190,
+       190
+      ],
+      "rowh": 108,
+      "size": 35,
+      "stagger": 0.15,
+      "bsize": 48
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 6",
+    "big": "The control unit",
+    "color": 0
+   }
+  },
+  {
+   "say": "Do we write r d? Only R-type. Is the second eh L U input a constant? Yes for l w and s w.",
+   "cap": "*RegDst*: rd?  *ALUSrc*: constant?",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.31,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.33999999999999997,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       1
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.81,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does the written value come from memory? Only l w. Do we write a register at all? R-type and l w.",
+   "cap": "*MemToReg*: from memory?  *RegWrite*: write at all?",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.41,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.43999999999999995,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "X"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.8300000000000001,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.8600000000000001,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.89,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Do we read memory? l w. Write memory? s w. Is it a branch? b e q.",
+   "cap": "*MemRead*, *MemWrite*, *Branch*",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       5
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.31,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       5
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.33999999999999997,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       5
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       6
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.5800000000000001,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       6
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.6100000000000001,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       6
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       6
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       7
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       7
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.9099999999999999,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       7
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.94,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       7
+      ],
+      "val": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the X's? Store word and b e q write no register. So which register, and which value, simply doesn't matter.",
+   "cap": "RegWrite = 0, so RegDst and MemToReg are *X*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "dur": 3,
+      "row": 3,
+      "col": 1
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "dur": 3,
+      "row": 3,
+      "col": 3
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "dur": 3,
+      "row": 4,
+      "col": 1
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "dur": 3,
+      "row": 4,
+      "col": 3
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Last column: eh L U op. Zero zero means add, for the address. Zero one means subtract, for b e q. One zero means: go look at funct.",
+   "cap": "ALUop *00* add · *01* subtract · *10* look at funct",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       8
+      ],
+      "val": "00"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       8
+      ],
+      "val": "00"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       8
+      ],
+      "val": "01"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       8
+      ],
+      "val": "10"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Then the eh L U control turns that into four bits. When eh L U op is zero zero or zero one, funct is X. You only look at funct for R-type.",
+   "cap": "funct matters only when ALUop = *10*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "table",
+      "rows": [
+       [
+        "Instruction",
+        "ALUop",
+        "funct",
+        "ALU control",
+        "does"
+       ],
+       [
+        "lw, sw",
+        "00",
+        "X",
+        "0010",
+        "add"
+       ],
+       [
+        "beq",
+        "01",
+        "X",
+        "0110",
+        "subtract"
+       ],
+       [
+        "add",
+        "10",
+        "100000",
+        "0010",
+        "add"
+       ],
+       [
+        "sub",
+        "10",
+        "100010",
+        "0110",
+        "subtract"
+       ],
+       [
+        "and",
+        "10",
+        "100100",
+        "0000",
+        "AND"
+       ],
+       [
+        "or",
+        "10",
+        "100101",
+        "0001",
+        "OR"
+       ],
+       [
+        "slt",
+        "10",
+        "101010",
+        "0111",
+        "set less than"
+       ]
+      ],
+      "x": 190,
+      "y": 290,
+      "colw": [
+       320,
+       220,
+       320,
+       340,
+       340
+      ],
+      "rowh": 78,
+      "size": 40,
+      "stagger": 0.15
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "a",
+      "dur": 2.4,
+      "row": 1,
+      "col": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "a",
+      "dur": 2.4,
+      "row": 2,
+      "col": 2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 6",
+    "big": "ALU control",
+    "color": 1
+   }
+  },
+  {
+   "say": "One warning. The slide prints the funct of sub with a typo. The right one is one zero zero, zero one zero.",
+   "cap": "sub funct = *100010* (the slide has a typo)",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "a",
+      "dur": 3.4,
+      "row": 4
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Timing. Add up only the parts an instruction uses. Memory takes two, registers one, the eh L U two, data memory two, and writing back one.",
+   "cap": "Add up only the parts it *uses*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "p",
+      "type": "table",
+      "rows": [
+       [
+        "Inst. mem",
+        "Reg read",
+        "ALU",
+        "Data mem",
+        "Reg write"
+       ],
+       [
+        "2 ns",
+        "1 ns",
+        "2 ns",
+        "2 ns",
+        "1 ns"
+       ]
+      ],
+      "x": 210,
+      "y": 320,
+      "colw": [
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "rowh": 92,
+      "size": 42,
+      "stagger": 0.2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 6",
+    "big": "Single-cycle timing",
+    "color": 2
+   }
+  },
+  {
+   "say": "R-type skips data memory: six. Load word uses everything: eight. Store word doesn't write back: seven. b e q stops after the eh L U: five.",
+   "cap": "R-type 6 · lw *8* · sw 7 · beq 5 ns",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 210,
+      "y": 600,
+      "w": 330,
+      "h": 150,
+      "label": "R-type",
+      "value": "6 ns",
+      "size": 64,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 600,
+      "y": 600,
+      "w": 330,
+      "h": 150,
+      "label": "lw",
+      "value": "8 ns",
+      "size": 64,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "q3",
+      "type": "box",
+      "x": 990,
+      "y": 600,
+      "w": 330,
+      "h": 150,
+      "label": "sw",
+      "value": "7 ns",
+      "size": 64,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q4",
+      "type": "box",
+      "x": 1380,
+      "y": 600,
+      "w": 330,
+      "h": 150,
+      "label": "beq",
+      "value": "5 ns",
+      "size": 64,
+      "ls": 34,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The clock must fit the slowest one. So the cycle is eight nanoseconds, for everybody. Even a b e q waits the full eight.",
+   "cap": "Clock cycle = slowest = *8 ns*, for all",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "q2",
+      "dur": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "clock cycle = 8 ns",
+      "x": 960,
+      "y": 890,
+      "size": 76,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ]
+   ]
+  }
+ ],
+ "bot": false
+}

@@ -1,0 +1,610 @@
+{
+ "id": "ca-ULT05",
+ "course": "ca",
+ "topic": "_ult05",
+ "kit": "wb",
+ "title": "ISA design",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 5 of 10",
+  "big": "ISA design",
+  "next": "Next: the datapath"
+ },
+ "lines": [
+  {
+   "say": "ISA design asks: what should a machine's instructions look like? First, where do the operands live? Take C equals eh plus B.",
+   "cap": "Where do the *operands* live?",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "C = A + B",
+      "x": 960,
+      "y": 560,
+      "size": 140,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 4",
+    "big": "Storage types",
+    "color": 0
+   }
+  },
+  {
+   "say": "A stack machine pushes both, then add takes no operands at all. An accumulator has one hidden register, so you name only one operand.",
+   "cap": "*Stack*: 0 operands. *Accumulator*: 1",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Type",
+        "Code for C = A + B"
+       ],
+       [
+        "stack",
+        "push A · push B · add · pop C"
+       ],
+       [
+        "accumulator",
+        "load A · add B · store C"
+       ],
+       [
+        "register-memory",
+        "load R1,A · add R3,R1,B · store R3,C"
+       ],
+       [
+        "load-store",
+        "load · load · add · store"
+       ]
+      ],
+      "x": 130,
+      "y": 330,
+      "colw": [
+       440,
+       1080
+      ],
+      "rowh": 108,
+      "size": 44,
+      "stagger": 0.5
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 1
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.6,
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Register-memory lets one operand come from memory. And load-store, that's MIPS, only computes on registers.",
+   "cap": "MIPS is *load-store*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2,
+      "row": 3
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "OK"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Byte order. Store this word at address one thousand. Big-endian, like MIPS on your slides, puts the big end first: zero F at one thousand.",
+   "cap": "*Big-endian*: the big end comes first",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "0x0F1E2D3C",
+      "x": 960,
+      "y": 370,
+      "size": 96,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Address",
+        "1000",
+        "1001",
+        "1002",
+        "1003"
+       ],
+       [
+        "big-endian",
+        "0F",
+        "1E",
+        "2D",
+        "3C"
+       ],
+       [
+        "little-endian",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 200,
+      "y": 480,
+      "colw": [
+       420,
+       260,
+       260,
+       260,
+       260
+      ],
+      "rowh": 116,
+      "size": 52,
+      "stagger": 0.3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.8,
+      "row": 1,
+      "col": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 4",
+    "big": "Endianness",
+    "color": 3
+   }
+  },
+  {
+   "say": "Little-endian, like x eighty-six, is the reverse: three C comes first.",
+   "cap": "*Little-endian*: the little end comes first",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "3C"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "2D"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1E"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "0F"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.8,
+      "row": 2,
+      "col": 1
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Addressing modes. Read the brackets as: go to memory. No brackets, use the register itself. A hash sign, it's a constant.",
+   "cap": "*( )* means go to memory",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Mode",
+        "Written",
+        "Operand"
+       ],
+       [
+        "register",
+        "R3",
+        "R3"
+       ],
+       [
+        "immediate",
+        "#3",
+        "3"
+       ],
+       [
+        "displacement",
+        "100(R1)",
+        "Mem[100 + R1]"
+       ],
+       [
+        "memory indirect",
+        "@(R3)",
+        "Mem[Mem[R3]]"
+       ],
+       [
+        "auto-increment",
+        "(R2)+",
+        "Mem[R2], then R2 + size"
+       ]
+      ],
+      "x": 130,
+      "y": 310,
+      "colw": [
+       420,
+       340,
+       740
+      ],
+      "rowh": 98,
+      "size": 44,
+      "stagger": 0.25
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.4,
+      "row": 1
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.4,
+      "row": 2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 4",
+    "big": "Addressing modes",
+    "color": 1
+   }
+  },
+  {
+   "say": "A number in front gets added: one hundred plus R one. An at sign means go to memory twice. And a plus sign means the register moves on afterwards.",
+   "cap": "*@* = memory twice. *+* = then move on",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2,
+      "row": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2,
+      "row": 4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2.4,
+      "row": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How far does it move? By the size of the operand. Four for a word. Not by the value it read. That one caught you in practice.",
+   "cap": "R2 goes up by the *size* (4), not the value",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "dur": 3,
+      "row": 5,
+      "col": 2
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3,
+      "say": "+4"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Trap",
+    "big": "Auto-increment",
+    "color": 4
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "Expanding opcodes. It's only counting. A fourteen bit instruction. Type eh has two operands of four bits. So six bits are left for the opcode.",
+   "cap": "14 − 4 − 4 = *6 opcode bits*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "o",
+      "type": "box",
+      "x": 260,
+      "y": 330,
+      "w": 560,
+      "h": 120,
+      "label": "opcode",
+      "value": "6 bits",
+      "size": 52,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p",
+      "type": "box",
+      "x": 830,
+      "y": 330,
+      "w": 380,
+      "h": 120,
+      "label": "operand",
+      "value": "4",
+      "size": 52,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q",
+      "type": "box",
+      "x": 1220,
+      "y": 330,
+      "w": 380,
+      "h": 120,
+      "label": "operand",
+      "value": "4",
+      "size": 52,
+      "ls": 34,
+      "color": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 4",
+    "big": "Expanding opcodes",
+    "color": 2
+   }
+  },
+  {
+   "say": "Two to the six is sixty-four codes. Type eh uses thirty, so thirty-four are free.",
+   "cap": "2^6 = 64. 64 − 30 = *34 free*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "A:   64 − 30 = *34* free",
+      "x": 260,
+      "y": 580,
+      "size": 62,
+      "align": "left",
+      "font": "ui"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type B gives up one operand, so each free code grows by sixteen. Thirty-four times sixteen is five hundred forty-four. B uses two hundred. Three hundred forty-four left.",
+   "cap": "34 × 16 = 544. 544 − 200 = *344 free*",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "B:   34 × 16 = 544,  − 200 = *344* free",
+      "x": 260,
+      "y": 700,
+      "size": 62,
+      "align": "left",
+      "font": "ui"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "p",
+      "value": "opcode +4"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "x16"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type C gives up the last one. Times sixteen again: five thousand, five hundred and four. Free, times sixteen, minus used. That's the whole method.",
+   "cap": "344 × 16 = *5504*",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "C:   344 × 16 = *5504*",
+      "x": 260,
+      "y": 820,
+      "size": 62,
+      "align": "left",
+      "font": "ui"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "q",
+      "value": "opcode +4"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 2.4
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -15956,37 +15956,72 @@
  },
  "course": {
   "mustStudy": [
-   "N2",
-   "N5",
-   "N6",
-   "N7",
-   "B2",
-   "B3",
-   "G2",
-   "K2",
-   "K3",
-   "K4",
-   "A1",
-   "A2",
-   "M1",
-   "M2",
    "Z4",
    "Z5",
    "Z6",
    "Z7",
+   "U3",
    "U4",
    "U5",
    "U6",
    "U7",
    "U8",
    "X3",
+   "V1",
    "V2",
    "V3",
    "V4",
-   "V5",
-   "V7"
+   "V5"
   ],
-  "mustWhy": "Each of the 8 written questions on the final-format mocks comes from these lessons (number systems, Boolean algebra and K-maps, adders and mux/decoders, MIPS translation and encoding, datapath and control, performance and pipelining), plus the MIPS-from-zero lessons they depend on and the exam-style array procedure X3."
+  "mustWhy": "The final covers what comes after Part 1: MIPS translation and encoding, ISA design, datapath and control, and performance. These are those lessons, plus the MIPS-from-zero lessons they depend on and the exam-style array procedure X3.",
+  "examNote": "**Exam scope: everything after Part 1.** MIPS, machine code, ISA design, the single-cycle datapath, control and performance. **Not in the exam: Part 1 (number systems, Boolean algebra, K-maps, combinational circuits) and pipelining (lessons V6 and V7).** 120 minutes, open book. In the final-format mocks, skip Questions 1–4 and part (c) of Question 8.",
+  "review": {
+   "src": "content/media/reels/ca-ULT.mp4",
+   "title": "The full exam review video",
+   "note": "15 minutes, ten parts, everything in the exam scope. Press a part to jump to it.",
+   "chapters": [
+    [
+     0,
+     "The machine"
+    ],
+    [
+     70.0,
+     "Machine code"
+    ],
+    [
+     171.2,
+     "Branches and jumps"
+    ],
+    [
+     261.4,
+     "Writing MIPS"
+    ],
+    [
+     379.8,
+     "ISA design"
+    ],
+    [
+     480.6,
+     "The datapath"
+    ],
+    [
+     553.3,
+     "The A to K table"
+    ],
+    [
+     664.8,
+     "Control and timing"
+    ],
+    [
+     755.6,
+     "Performance"
+    ],
+    [
+     858.1,
+     "You are ready"
+    ]
+   ]
+  }
  },
  "mocks": [
   {

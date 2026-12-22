@@ -1,0 +1,992 @@
+{
+ "id": "ca-ULT02",
+ "course": "ca",
+ "topic": "_ult02",
+ "kit": "wb",
+ "title": "Machine code",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 2 of 10",
+  "big": "Machine code",
+  "next": "Next: branches and jumps"
+ },
+ "lines": [
+  {
+   "say": "Every MIPS instruction is thirty-two bits, cut into fields. R format is for register math, like add.",
+   "cap": "*R format*: 6 · 5 · 5 · 5 · 5 · 6 bits",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "r0",
+      "type": "box",
+      "x": 240,
+      "y": 330,
+      "w": 262,
+      "h": 120,
+      "label": "op 6",
+      "value": "0",
+      "size": 44,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 510,
+      "y": 330,
+      "w": 217,
+      "h": 120,
+      "label": "rs 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 735,
+      "y": 330,
+      "w": 217,
+      "h": 120,
+      "label": "rt 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.13999999999999999,
+     "add",
+     {
+      "id": "r3",
+      "type": "box",
+      "x": 960,
+      "y": 330,
+      "w": 217,
+      "h": 120,
+      "label": "rd 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 4
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "r4",
+      "type": "box",
+      "x": 1185,
+      "y": 330,
+      "w": 217,
+      "h": 120,
+      "label": "shamt 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "r5",
+      "type": "box",
+      "x": 1410,
+      "y": 330,
+      "w": 262,
+      "h": 120,
+      "label": "funct 6",
+      "value": "which",
+      "size": 44,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 1",
+    "big": "Three formats",
+    "color": 0
+   }
+  },
+  {
+   "say": "I format carries a sixteen bit constant: add i, l w, s w, and the branches. J format is just an opcode and a big target.",
+   "cap": "*I format* has a 16-bit constant, *J format* a 26-bit target",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "i0",
+      "type": "box",
+      "x": 240,
+      "y": 520,
+      "w": 262,
+      "h": 120,
+      "label": "op 6",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "i1",
+      "type": "box",
+      "x": 510,
+      "y": 520,
+      "w": 217,
+      "h": 120,
+      "label": "rs 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "i2",
+      "type": "box",
+      "x": 735,
+      "y": 520,
+      "w": 217,
+      "h": 120,
+      "label": "rt 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.13999999999999999,
+     "add",
+     {
+      "id": "i3",
+      "type": "box",
+      "x": 960,
+      "y": 520,
+      "w": 712,
+      "h": 120,
+      "label": "immediate 16",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "j0",
+      "type": "box",
+      "x": 240,
+      "y": 710,
+      "w": 262,
+      "h": 120,
+      "label": "op 6",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.6900000000000001,
+     "add",
+     {
+      "id": "j1",
+      "type": "box",
+      "x": 510,
+      "y": 710,
+      "w": 1162,
+      "h": 120,
+      "label": "target 26",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "i3",
+      "dur": 1.6
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Here's the first trap. The order you write isn't the order in the bits. You write add r d, r s, r t. In binary it's r s, r t, then r d.",
+   "cap": "Written: *rd, rs, rt*. In binary: *rs, rt, rd*",
+   "do": [
+    [
+     0.55,
+     "hl",
+     {
+      "id": "r1",
+      "dur": 1
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "r2",
+      "dur": 1
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "r3",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2.4,
+      "say": "!"
+     }
+    ],
+    [
+     0.2,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "add *rd*, rs, rt"
+      ],
+      "x": 1250,
+      "y": 90,
+      "size": 48
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Let's encode one. Add, register ten, register seven, register five.",
+   "cap": "Encode *add $10, $7, $5*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "code",
+      "lines": [
+       "add $10, $7, $5"
+      ],
+      "x": 700,
+      "y": 350,
+      "size": 56
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "e0",
+      "type": "box",
+      "x": 240,
+      "y": 450,
+      "w": 262,
+      "h": 120,
+      "label": "op 6",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "e1",
+      "type": "box",
+      "x": 510,
+      "y": 450,
+      "w": 217,
+      "h": 120,
+      "label": "rs 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "e2",
+      "type": "box",
+      "x": 735,
+      "y": 450,
+      "w": 217,
+      "h": 120,
+      "label": "rt 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e3",
+      "type": "box",
+      "x": 960,
+      "y": 450,
+      "w": 217,
+      "h": 120,
+      "label": "rd 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 4
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "e4",
+      "type": "box",
+      "x": 1185,
+      "y": 450,
+      "w": 217,
+      "h": 120,
+      "label": "shamt 5",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "e5",
+      "type": "box",
+      "x": 1410,
+      "y": 450,
+      "w": 262,
+      "h": 120,
+      "label": "funct 6",
+      "value": "",
+      "size": 44,
+      "ls": 34,
+      "color": 2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Assembly to hex",
+    "color": 3
+   }
+  },
+  {
+   "say": "The opcode is zero. r s is seven, r t is five, and r d is ten. No shift. And funct thirty-two means add.",
+   "cap": "op 0 · rs *7* · rt *5* · rd *10* · shamt 0 · funct *32*",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "e0",
+      "value": "0"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "e1",
+      "value": "7"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "e2",
+      "value": "5"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "e3",
+      "value": "10"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e4",
+      "value": "0"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "e5",
+      "value": "32"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write each number in binary, then cut the thirty-two bits into groups of four. Each group is one hex digit.",
+   "cap": "Binary, then groups of *4 bits* = 1 hex digit",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "e0",
+      "value": "000000"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "e1",
+      "value": "00111"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "e2",
+      "value": "00101"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "e3",
+      "value": "01010"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e4",
+      "value": "00000"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "e5",
+      "value": "100000"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "0000 0000 1110 0101 0101 0000 0010 0000",
+      "x": 960,
+      "y": 710,
+      "size": 54,
+      "align": "center",
+      "font": "ui"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Zero, zero, E, five, five, zero, two, zero. That's the machine code.",
+   "cap": "= *0x00E55020*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "0x00E55020",
+      "x": 960,
+      "y": 860,
+      "size": 110,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "gap": 1.0
+  },
+  {
+   "say": "Now backwards. You're given a hex word. Write it in binary, and look at the first six bits.",
+   "cap": "Decode *0x8C220004*: first look at *6 bits*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "0x8C220004",
+      "x": 960,
+      "y": 380,
+      "size": 100,
+      "align": "center",
+      "font": "display",
+      "color": "key"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "1000 1100 0010 0010 0000 0000 0000 0100",
+      "x": 960,
+      "y": 500,
+      "size": 54,
+      "align": "center",
+      "font": "ui"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Hex to assembly",
+    "color": 2
+   }
+  },
+  {
+   "say": "One zero zero, zero one one is thirty-five. That's l w. The opcode isn't zero, so split five, five, sixteen.",
+   "cap": "100011 = 35 = *lw*, so split *5 · 5 · 16*",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "d0",
+      "type": "box",
+      "x": 240,
+      "y": 590,
+      "w": 262,
+      "h": 120,
+      "label": "op 6",
+      "value": "100011",
+      "size": 44,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.38999999999999996,
+     "add",
+     {
+      "id": "d1",
+      "type": "box",
+      "x": 510,
+      "y": 590,
+      "w": 217,
+      "h": 120,
+      "label": "rs 5",
+      "value": "00001",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "d2",
+      "type": "box",
+      "x": 735,
+      "y": 590,
+      "w": 217,
+      "h": 120,
+      "label": "rt 5",
+      "value": "00010",
+      "size": 44,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.47,
+     "add",
+     {
+      "id": "d3",
+      "type": "box",
+      "x": 960,
+      "y": 590,
+      "w": 712,
+      "h": 120,
+      "label": "immediate 16",
+      "value": "0000 0000 0000 0100",
+      "size": 44,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "d0",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write",
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "r s is one, that's eh t. r t is two, that's v zero. The constant is four. So it's l w, v zero, four, bracket eh t.",
+   "cap": "= *lw $v0, 4($at)*",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "d1",
+      "value": "1 = $at"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "d2",
+      "value": "2 = $v0"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "d3",
+      "value": "4"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "an",
+      "type": "text",
+      "text": "lw $v0, 4($at)",
+      "x": 960,
+      "y": 850,
+      "size": 84,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "OK"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "In practice, you once copied the registers from the example on your sheet. Decode the word in front of you, field by field, every time.",
+   "cap": "Decode *this* word, not the example on your sheet",
+   "do": [
+    [
+     0.55,
+     "hl",
+     {
+      "id": "g",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 3,
+      "say": "!"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "d1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "d2",
+      "dur": 1.2
+     }
+    ]
+   ],
+   "head": {
+    "small": "Trap",
+    "big": "Copying the example",
+    "color": 4
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "Negative constants. Use the flip trick. Take minus twenty. Twenty in hex is one four.",
+   "cap": "*−20*: start with 20 = 0x0014",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "s0",
+      "type": "text",
+      "text": "−20",
+      "x": 960,
+      "y": 400,
+      "size": 110,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "0014",
+      "x": 460,
+      "y": 620,
+      "size": 110,
+      "align": "center",
+      "font": "ui"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Quick tool",
+    "big": "Negative hex",
+    "color": 1
+   }
+  },
+  {
+   "say": "Flip every digit: fifteen minus the digit. That gives F, F, E, B. Then add one: F, F, E, C.",
+   "cap": "flip: *FFEB*, then +1: *FFEC*",
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "FFEB",
+      "x": 960,
+      "y": 620,
+      "size": 110,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "FFEC",
+      "x": 1430,
+      "y": 620,
+      "size": 110,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "flip",
+      "x": 960,
+      "y": 720,
+      "size": 48,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "+ 1",
+      "x": 1430,
+      "y": 720,
+      "size": 48,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "start",
+      "x": 460,
+      "y": 720,
+      "size": 48,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "+1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't forget the plus one. Without it, you're one too low: F, F, E, B is minus twenty-one.",
+   "cap": "Forget the +1 and you get *−21*",
+   "do": [
+    [
+     0.55,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 2.2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2.4,
+      "say": "!"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "id": "ca-ULT03",
+ "course": "ca",
+ "topic": "_ult03",
+ "kit": "wb",
+ "title": "Branches and jumps",
+ "voice": "am_adam",
+ "speed": 1.02,
+ "tail": 2.4,
+ "capWhole": true,
+ "end": {
+  "small": "Part 3 of 10",
+  "big": "Branches and jumps",
+  "next": "Next: writing MIPS"
+ },
+ "lines": [
+  {
+   "say": "Which instructions have a target? Only the branches and the jumps. Everything else just goes on to P C plus four, so write that.",
+   "cap": "Only *beq, bne, j, jal* have a target",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 200,
+      "y": 380,
+      "w": 660,
+      "h": 200,
+      "label": "branches",
+      "value": "beq   bne",
+      "size": 80,
+      "ls": 34,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 1000,
+      "y": 380,
+      "w": 620,
+      "h": 200,
+      "label": "jumps",
+      "value": "j   jal",
+      "size": 80,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "everything else:  PC + 4",
+      "x": 910,
+      "y": 760,
+      "size": 64,
+      "align": "center",
+      "font": "display",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave",
+      "dur": 2.4
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 2",
+    "big": "Who has a target?",
+    "color": 2
+   },
+   "gap": 0.8
+  },
+  {
+   "say": "You asked me about four formulas. They're really two pairs. When you encode, you need the number stored inside the instruction.",
+   "cap": "*Encoding*: the number stored inside",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "beq, bne",
+        "j, jal"
+       ],
+       [
+        "encode",
+        "(target − (PC + 4)) ÷ 4",
+        "address ÷ 4"
+       ],
+       [
+        "decode",
+        "",
+        ""
+       ]
+      ],
+      "x": 140,
+      "y": 360,
+      "colw": [
+       240,
+       820,
+       500
+      ],
+      "rowh": 130,
+      "size": 50,
+      "stagger": 0.3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "f",
+      "dur": 2.6,
+      "row": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Topic 2",
+    "big": "Two pairs of formulas",
+    "color": 0
+   }
+  },
+  {
+   "say": "When you decode, you need the address it goes to. For a branch: P C plus four, plus the immediate times four. For a jump: the field times four.",
+   "cap": "*Decoding*: the address it goes to",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "f",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "(PC + 4) + imm × 4"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "f",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "field × 4"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "f",
+      "dur": 3,
+      "row": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "x4"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Decode a branch. It sits at address four hundred thousand and eight, with an immediate of three. Start from P C plus four. That ends in zero C.",
+   "cap": "Start from *PC + 4* = 0x0040000C",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "0x00400008  beq $t0, $zero, +3",
+       "0x0040000C  addu ...   # PC + 4",
+       "0x00400010  addiu ...",
+       "0x00400014  j ...",
+       "0x00400018  addu ..."
+      ],
+      "x": 170,
+      "y": 380,
+      "size": 50,
+      "w": 1150
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 1
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Forward branch",
+    "color": 3
+   }
+  },
+  {
+   "say": "Three instructions forward: one, two, three. The target ends in one eight.",
+   "cap": "target = 0x0040000C + 12 = *0x00400018*",
+   "do": [
+    [
+     0.35,
+     "hl",
+     {
+      "id": "c",
+      "dur": 0.9,
+      "line": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "c",
+      "dur": 0.9,
+      "line": 3
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2.4,
+      "line": 4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "0x00400018",
+      "x": 960,
+      "y": 860,
+      "size": 84,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "dur": 2.4,
+      "say": "+3"
+     }
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "say": "Backwards is the same, but negative. P C plus four ends in one four, and the immediate is minus three. Count back: one zero, zero C, zero eight.",
+   "cap": "14, then *10, 0C, 08*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "PC + 4 = 0x00400014     imm = −3",
+      "x": 960,
+      "y": 390,
+      "size": 56,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k0",
+      "type": "box",
+      "x": 260,
+      "y": 520,
+      "w": 260,
+      "h": 150,
+      "label": "start",
+      "value": "14",
+      "size": 72,
+      "ls": 34,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 580,
+      "y": 520,
+      "w": 260,
+      "h": 150,
+      "label": "1 back",
+      "value": "10",
+      "size": 72,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 900,
+      "y": 520,
+      "w": 260,
+      "h": 150,
+      "label": "2 back",
+      "value": "0C",
+      "size": 72,
+      "ls": 34,
+      "color": 1
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "k3",
+      "type": "box",
+      "x": 1220,
+      "y": 520,
+      "w": 260,
+      "h": 150,
+      "label": "3 back",
+      "value": "08",
+      "size": 72,
+      "ls": 34,
+      "color": 3
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Backward branch",
+    "color": 2
+   }
+  },
+  {
+   "say": "Careful. That one four is hex, so it means twenty. Twenty minus twelve is eight. If you do fourteen minus twelve, you get two, and that's wrong.",
+   "cap": "0x14 = *20*, so 20 − 12 = 8",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "0x14 = 1×16 + 4 = 20",
+      "x": 960,
+      "y": 840,
+      "size": 72,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "k0",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2.4,
+      "say": "!"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "k3",
+      "dur": 1.8
+     }
+    ]
+   ],
+   "head": {
+    "small": "Trap",
+    "big": "Hex is not decimal",
+    "color": 4
+   },
+   "gap": 0.9
+  },
+  {
+   "say": "Encoding a branch, the classic slide. a b e q at address twelve jumps back to address zero. Target minus P C plus four: zero minus sixteen.",
+   "cap": "(0 − *16*) ÷ 4",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "beq at 12, back to 0",
+      "x": 960,
+      "y": 400,
+      "size": 64,
+      "align": "center",
+      "font": "display"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "(0 − 16) ÷ 4",
+      "x": 960,
+      "y": 560,
+      "size": 90,
+      "align": "center",
+      "font": "ui"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "Find the offset",
+    "color": 0
+   }
+  },
+  {
+   "say": "Divide by four. That's minus four, so the field is F, F, F, C.",
+   "cap": "= −4 = *0xFFFC*",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "= −4",
+      "x": 960,
+      "y": 700,
+      "size": 90,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "0xFFFC",
+      "x": 960,
+      "y": 860,
+      "size": 110,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer",
+      "dur": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Jumps are easier. Take zero eight, one zero, zero zero, zero two. The opcode is two, so it's a jump. The field times four gives address four hundred thousand and eight.",
+   "cap": "0x100002 × 4 = *0x00400008*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "0x08100002",
+      "x": 960,
+      "y": 430,
+      "size": 110,
+      "align": "center",
+      "font": "ui"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "op 2 = j     field 0x100002",
+      "x": 960,
+      "y": 590,
+      "size": 60,
+      "align": "center",
+      "font": "ui",
+      "color": "dim"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "× 4 = 0x00400008",
+      "x": 960,
+      "y": 780,
+      "size": 92,
+      "align": "center",
+      "font": "ui",
+      "color": "key"
+     }
+    ]
+   ],
+   "head": {
+    "small": "Worked example",
+    "big": "A jump",
+    "color": 1
+   }
+  },
+  {
+   "say": "And jal does one extra thing. It saves the return address in r a, so j r, r a can come back.",
+   "cap": "*jal* saves PC + 4 in *$ra*",
+   "do": [
+    [
+     0,
+     "clear",
+     {}
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "jal  func      # $ra = PC + 4",
+       "...",
+       "func:  ...",
+       "jr   $ra       # go back"
+      ],
+      "x": 380,
+      "y": 440,
+      "size": 56,
+      "w": 1160
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.8,
+      "line": 0
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.8,
+      "line": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "dur": 2,
+      "look": [
+       700,
+       680
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

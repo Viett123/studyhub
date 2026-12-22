@@ -77,7 +77,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
           </div>
         </motion.header>
 
-        {sec('watch', <div className="reel"><video controls playsInline preload="none" poster={topic.reel?.replace(/\.mp4$/, '.jpg')} src={topic.reel} /><p>A one-minute overview with narration. Sound on.</p></div>)}
+        {sec('watch', <div className="reel"><video controls playsInline preload="none" poster={topic.reel?.replace(/\.mp4$/, '.jpg')} src={topic.reel} /><p>A short narrated overview. Sound on.</p></div>)}
         {sec('goals', <ul className="goals">{objectivesFor(topic).map((o, j) => <F key={j} s={o} as="li" />)}</ul>)}
         {sec('prereq', <div className="prereq">{pre.map(p => { const pm = mastery(s, course.id, p, cardsFor(course.id, p)); return (
           <a key={p.id} href={href(`/c/${course.id}/t/${p.id}`)} className={'pq' + (pm < 3 ? ' weak' : '')}><b>{p.id}</b><F s={p.title} /><MasteryDots m={pm} /></a>); })}
