@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from './lib/types';
 import { courseIndex, loadCourse, loadState, useAppState, isLoaded } from './lib/store';
@@ -15,6 +15,8 @@ import { NoticesPage, useUnreadNotices } from './pages/Notices';
 import { PALETTES, DARK } from './lib/palettes';
 import { MasteryDots, Ring, Kbd } from './components/ui';
 import { UpdateToast, WhatsNew } from './components/UpdateToast';
+
+const Ovaltine = lazy(() => import('./ovaltine/Ovaltine')); // loaded only when opened: it brings its own maths input
 
 function setTheme(k: string) {
   const D = document.documentElement; if (k === 'auto') D.removeAttribute('data-reading'); else D.setAttribute('data-reading', k);
@@ -43,7 +45,7 @@ export default function App() {
 
   const [r0, cid, r2, tid] = route;
   const unread = useUnreadNotices(route.join('/'));
-  const course = courses?.find(c => c.id === cid);
+  const course = r0 === 'c' ? courses?.find(c => c.id === cid) : undefined;
   const byExam = (courses || []).slice().sort((a, b) => a.exam.localeCompare(b.exam));
   const current = byExam.filter(c => !isPast(s, c)), past = byExam.filter(c => isPast(s, c));
   const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
@@ -55,6 +57,7 @@ export default function App() {
     else if (r0 === 'calendar') page = <CalendarPage courses={courses} />;
     else if (r0 === 'past') page = <PastPage courses={courses} />;
     else if (r0 === 'notices') page = <NoticesPage courses={courses} />;
+    else if (r0 === 'ovaltine') page = <Suspense fallback={page}><Ovaltine route={route} courses={courses} /></Suspense>;
     else if (r0 === 'c' && course) {
       if (!r2) page = <CourseHome course={course} />;
       else if (r2 === 't' && topic) page = <Lesson course={course} topic={topic} />;
@@ -82,7 +85,7 @@ export default function App() {
         <div className="side-h">Courses</div>
         <ul className="clist">
           {current.map(c => {
-            const on = c.id === cid; const d = daysUntil(c.exam); const st = courseStats(s, c); const due = dueCards(s, c).length;
+            const on = c.id === course?.id; const d = daysUntil(c.exam); const st = courseStats(s, c); const due = dueCards(s, c).length;
             return <li key={c.id} className={on ? 'on' : ''}>
               <a href={href('/c/' + c.id)} className={'cl hue-' + c.hue}><span className="mono">{c.mono}</span><span className="cn">{c.short}</span>
                 {due > 0 && <span className="due" title={`${due} flashcards due`}>{due}</span>}
@@ -93,11 +96,14 @@ export default function App() {
           })}
           {courses && !current.length && <li className="none-left">No exams left.</li>}
         </ul>
+        <div className="side-h"><a href="#/ovaltine" className={r0 === 'ovaltine' && !cid ? 'on' : ''}>Ovaltine</a></div>
+        <ul className="clist">{([['algebra', 'Σ', 'Algebra', 'violet'], ['calc', '∫', 'Calculus', 'teal']] as const).map(([id, mono, n, hue]) => <li key={id} className={r0 === 'ovaltine' && cid === id ? 'on' : ''}>
+          <a href={href('/ovaltine/' + id)} className={'cl hue-' + hue}><span className="mono">{mono}</span><span className="cn">{n} practice</span></a></li>)}</ul>
         {past.length > 0 && <>
           <div className="side-h"><a href="#/past" className={r0 === 'past' ? 'on' : ''}>Past subjects</a></div>
-          <ul className="clist past">{past.map(c => <li key={c.id} className={c.id === cid ? 'on' : ''}>
+          <ul className="clist past">{past.map(c => <li key={c.id} className={c.id === course?.id ? 'on' : ''}>
             <a href={href('/c/' + c.id)} className={'cl hue-' + c.hue}><span className="mono">{c.mono}</span><span className="cn">{c.short}</span></a>
-            {c.id === cid && <ModuleTree course={c} tid={topic?.id} />}
+            {c.id === course?.id && <ModuleTree course={c} tid={topic?.id} />}
           </li>)}</ul>
         </>}
         <ThemePicker />
@@ -108,7 +114,7 @@ export default function App() {
         <header className="topbar">
           <button className="icon menu" onClick={toggleSide} aria-label={collapsed ? 'Open sidebar' : 'Close sidebar'} aria-expanded={!collapsed} title="Show or hide the sidebar (Ctrl+B)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 3.5v13" stroke="currentColor" strokeWidth="1.5" />{!collapsed && <path d="M4.5 7h1.5M4.5 10h1.5M4.5 13h1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />}</svg></button>
           <button className="searchbtn" onClick={() => setSearch(true)}><span>Search lessons</span><Kbd>Ctrl K</Kbd></button>
-          <TimerClock course={course?.id} />
+          <TimerClock course={course?.id ?? (r0 === 'ovaltine' ? cid : undefined)} />
         </header>
         <motion.main key={route.slice(0, 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
       </div>

@@ -261,5 +261,23 @@
    "Past subjects no longer take space on Today, but every lesson, video, flashcard and mock still opens, and your progress is kept",
    "You can move any course there early, or bring one back, with a button on its course page"
   ]
+ },
+ {
+  "n": 19,
+  "v": "1.19.0",
+  "date": "2026-12-23",
+  "title": "Ovaltine: maths practice that checks your answer",
+  "parts": [
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "A new section in the sidebar with 1,449 Algebra and Calculus questions, kept apart, each with a worked solution",
+   "Type maths with / or : for fractions and ^ for powers. Any correct form counts, so 4/2 and 2 are the same",
+   "Useful feedback: wrong sign, wrong order, missing + C, not simplified yet, and which matrix entries are off",
+   "Missed questions come back, and nothing is planned for after your exam",
+   "Four Algebra past papers, with help or as a 90-minute exam",
+   "Copy for AI puts the question, your answer and the solution on your clipboard, ready for the tutor skill"
+  ]
  }
 ]

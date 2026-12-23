@@ -35,5 +35,7 @@ export interface AppState {
   mistakes: { at: number; course: string; topic: string; text: string }[];
   focus?: { at: number; min: number; course?: string; label?: string }[];
   notes?: Record<string, { text: string; done?: boolean }[]>;
+  ov?: Record<string, CardState>;          // Ovaltine: key question id
+  ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
   past?: Record<string, boolean>; // set by hand: true = in Past subjects, false = kept with the current courses
 }
