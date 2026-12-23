@@ -35,4 +35,5 @@ export interface AppState {
   mistakes: { at: number; course: string; topic: string; text: string }[];
   focus?: { at: number; min: number; course?: string; label?: string }[];
   notes?: Record<string, { text: string; done?: boolean }[]>;
+  past?: Record<string, boolean>; // set by hand: true = in Past subjects, false = kept with the current courses
 }

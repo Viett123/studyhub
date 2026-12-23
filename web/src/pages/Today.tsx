@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
 import type { Course } from '../lib/types';
-import { cardsFor, courseStats, daysUntil, dueCards, mastery, plain, today, DAY, MASTERY_NAMES } from '../lib/learn';
+import { cardsFor, courseStats, daysUntil, dueCards, isPast, mastery, plain, today, DAY, MASTERY_NAMES } from '../lib/learn';
 import { useAppState } from '../lib/store';
 import { ROADMAP, isoToday, todayPlan } from '../lib/roadmap';
 import { href } from '../lib/router';
@@ -11,31 +11,33 @@ export function Today({ courses }: { courses: Course[] }) {
   const s = useAppState();
   const plan = todayPlan(); const iso = isoToday();
   const byId = Object.fromEntries(courses.map(c => [c.id, c]));
-  const upcoming = courses.filter(c => daysUntil(c.exam) >= 0).sort((a, b) => a.exam.localeCompare(b.exam));
+  const upcoming = courses.filter(c => !isPast(s, c)).sort((a, b) => a.exam.localeCompare(b.exam));
+  const nPast = courses.length - upcoming.length;
   const nextExam = upcoming[0];
-  const due = useMemo(() => courses.map(c => ({ c, n: dueCards(s, c).length })), [s, courses]);
+  const due = useMemo(() => courses.filter(c => !isPast(s, c)).map(c => ({ c, n: dueCards(s, c).length })), [s, courses]);
   const weak = useMemo(() => {
     const c = plan ? byId[plan.course] : nextExam; if (!c) return [];
     return c.topics.map(t => ({ t, m: mastery(s, c.id, t, cardsFor(c.id, t)) })).filter(x => x.m > 0 && x.m < 3).slice(0, 5).map(x => ({ ...x, c }));
   }, [s, courses, plan]);
-  const last = s.last ? byId[s.last.course]?.topics.find(t => t.id === s.last!.topic) : undefined;
+  const lastC = s.last ? byId[s.last.course] : undefined;
+  const last = lastC && !isPast(s, lastC) ? lastC.topics.find(t => t.id === s.last!.topic) : undefined;
   const week = useMemo(() => { const out: number[] = []; for (let i = 6; i >= 0; i--) { const d0 = today() - i * DAY; out.push(s.log.filter(x => x.at >= d0 && x.at < d0 + DAY).length); } return out; }, [s.log]);
   const maxW = Math.max(10, ...week);
   const hour = new Date().getHours();
   const hello = hour < 11 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  const recent = s.mistakes.slice(-5).reverse();
+  const recent = s.mistakes.filter(m => byId[m.course] && !isPast(s, byId[m.course])).slice(-5).reverse();
 
   return (
     <div className="page today">
       <motion.header className="hero" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
         <p className="date">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>{hello}.</h1>
-        {plan ? <p className="lead">{plan.exam && <><b className="examtag">{byId[plan.exam]?.name} exam today</b> </>}Today's main block is <a href={href('/c/' + plan.course)}><b>{byId[plan.course]?.name}</b></a>: {plan.main}.</p>
+        {plan ? <p className="lead">{plan.exam && <><b className="examtag">{byId[plan.exam]?.name} exam {byId[plan.exam] && isPast(s, byId[plan.exam]) ? 'done' : 'today'}</b> </>}Today's main block is <a href={href('/c/' + plan.course)}><b>{byId[plan.course]?.name}</b></a>: {plan.main}.</p>
           : <p className="lead">All exams are behind you.</p>}
       </motion.header>
 
       <section className="exams" aria-label="Exam countdown">
-        {courses.slice().sort((a, b) => a.exam.localeCompare(b.exam)).map((c, i) => { const d = daysUntil(c.exam); const st = courseStats(s, c); return (
+        {upcoming.map((c, i) => { const d = daysUntil(c.exam); const st = courseStats(s, c); return (
           <motion.a key={c.id} href={href('/c/' + c.id)} className={'exam hue-' + c.hue + (c === nextExam ? ' next' : '') + (d < 0 ? ' past' : '')}
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .05 * i }}>
             <span className="mono">{c.mono}</span><span className="en">{c.short}</span>
@@ -43,6 +45,7 @@ export function Today({ courses }: { courses: Course[] }) {
             <Ring value={st.pct} size={22} stroke={3} />
           </motion.a>); })}
       </section>
+      {nPast > 0 && <p className="past-link"><a href="#/past">Past subjects ({nPast})</a></p>}
 
       <div className="today-grid">
         <section className="panel plan">
@@ -79,10 +82,10 @@ export function ProgressPage({ courses }: { courses: Course[] }) {
   return (
     <div className="page">
       <header className="hero small"><h1>Progress report</h1><p className="lead">Mastery per lesson, 0 to 5. Exam target: 4 everywhere, 5 on high-weight lessons.</p></header>
-      {courses.map(c => { const st = courseStats(s, c); const counts = [0, 0, 0, 0, 0, 0]; c.topics.forEach(t => counts[mastery(s, c.id, t, cardsFor(c.id, t))]++);
+      {courses.slice().sort((a, b) => Number(isPast(s, a)) - Number(isPast(s, b)) || a.exam.localeCompare(b.exam)).map(c => { const st = courseStats(s, c); const counts = [0, 0, 0, 0, 0, 0]; c.topics.forEach(t => counts[mastery(s, c.id, t, cardsFor(c.id, t))]++);
         const mk = s.mocks.filter(x => x.course === c.id); return (
         <section key={c.id} className="panel prog">
-          <h2><a href={href('/c/' + c.id)}>{c.name}</a><small>{Math.round(st.pct * 100)}% · exam {c.exam}</small></h2>
+          <h2><a href={href('/c/' + c.id)}>{c.name}</a><small>{Math.round(st.pct * 100)}% · {isPast(s, c) ? 'past subject' : 'exam ' + c.exam}</small></h2>
           <div className="stack">{counts.map((n, i) => n ? <span key={i} className={'seg m' + i} style={{ flex: n }} title={`${n} lessons at ${i} (${MASTERY_NAMES[i]})`}>{n}</span> : null)}</div>
           <div className="heat">{c.topics.map(t => { const m = mastery(s, c.id, t, cardsFor(c.id, t)); return <a key={t.id} href={href(`/c/${c.id}/t/${t.id}`)} className={'hc m' + m} title={`${t.id} ${plain(t.title)}: ${m}/5`}>{t.id}</a>; })}</div>
           {mk.length > 0 && <p className="muted small">Mocks: {mk.map(x => `${x.score}/${x.max}`).join(', ')}</p>}

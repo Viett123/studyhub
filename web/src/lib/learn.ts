@@ -140,6 +140,13 @@ export function mastery(s: AppState, course: string, t: Topic, cards?: Card[]): 
   return m;
 }
 
+/** When the exam is over (start time + length), local time. */
+export function examOver(c: { exam: string; time: string; len: number }) {
+  const [y, m, d] = c.exam.split('-').map(Number), [h, mi] = c.time.split(':').map(Number);
+  return Date.now() > new Date(y, m - 1, d, h, mi).getTime() + c.len * 60000;
+}
+/** A course moves to Past subjects by itself once its exam is over, unless the person chose otherwise. */
+export function isPast(s: AppState, c: Course) { return s.past?.[c.id] ?? examOver(c); }
 export function courseStats(s: AppState, c: Course) {
   let sum = 0, started = 0;
   const ts = c.topics.filter(t => !t.tutorial);

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from '../lib/types';
 import { ROADMAP, isoToday } from '../lib/roadmap';
-import { daysUntil, DAY } from '../lib/learn';
+import { daysUntil, isPast, DAY } from '../lib/learn';
 import { update, useAppState } from '../lib/store';
 import { href } from '../lib/router';
 
@@ -54,7 +54,7 @@ export function CalendarPage({ courses }: { courses: Course[] }) {
   return (
     <div className="page cal-page">
       <header className="hero small"><h1>Exam calendar</h1>
-        <p className="lead">{courses.filter(c => daysUntil(c.exam) >= 0).length} exams left. Pick a day to see its plan, exams and your notes; arrow keys move the selection.</p></header>
+        <p className="lead">{courses.filter(c => !isPast(s, c)).length} exams left. Pick a day to see its plan, exams and your notes; arrow keys move the selection.</p></header>
       <div className="cal-wrap">
         <section className="panel cal">
           <div className="cal-bar">

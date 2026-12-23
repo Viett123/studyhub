@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from './lib/types';
 import { courseIndex, loadCourse, loadState, useAppState, isLoaded } from './lib/store';
 import { useRoute, href, go } from './lib/router';
-import { cardsFor, daysUntil, mastery, plain, courseStats, dueCards } from './lib/learn';
+import { PastPage } from './pages/Past';
+import { cardsFor, daysUntil, mastery, plain, courseStats, dueCards, isPast } from './lib/learn';
 import { Today, ProgressPage } from './pages/Today';
 import { CourseHome } from './pages/CourseHome';
 import { Lesson } from './pages/Lesson';
@@ -43,6 +44,8 @@ export default function App() {
   const [r0, cid, r2, tid] = route;
   const unread = useUnreadNotices(route.join('/'));
   const course = courses?.find(c => c.id === cid);
+  const byExam = (courses || []).slice().sort((a, b) => a.exam.localeCompare(b.exam));
+  const current = byExam.filter(c => !isPast(s, c)), past = byExam.filter(c => isPast(s, c));
   const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
 
   let page: React.ReactNode = <div className="loading"><span /><span /><span /></div>;
@@ -50,6 +53,7 @@ export default function App() {
     if (!r0) page = <Today courses={courses} />;
     else if (r0 === 'progress') page = <ProgressPage courses={courses} />;
     else if (r0 === 'calendar') page = <CalendarPage courses={courses} />;
+    else if (r0 === 'past') page = <PastPage courses={courses} />;
     else if (r0 === 'notices') page = <NoticesPage courses={courses} />;
     else if (r0 === 'c' && course) {
       if (!r2) page = <CourseHome course={course} />;
@@ -77,7 +81,7 @@ export default function App() {
         </nav>
         <div className="side-h">Courses</div>
         <ul className="clist">
-          {(courses || []).slice().sort((a, b) => a.exam.localeCompare(b.exam)).map(c => {
+          {current.map(c => {
             const on = c.id === cid; const d = daysUntil(c.exam); const st = courseStats(s, c); const due = dueCards(s, c).length;
             return <li key={c.id} className={on ? 'on' : ''}>
               <a href={href('/c/' + c.id)} className={'cl hue-' + c.hue}><span className="mono">{c.mono}</span><span className="cn">{c.short}</span>
@@ -87,7 +91,15 @@ export default function App() {
               {!on && <span className="cbar"><i style={{ width: st.pct * 100 + '%' }} /></span>}
             </li>;
           })}
+          {courses && !current.length && <li className="none-left">No exams left.</li>}
         </ul>
+        {past.length > 0 && <>
+          <div className="side-h"><a href="#/past" className={r0 === 'past' ? 'on' : ''}>Past subjects</a></div>
+          <ul className="clist past">{past.map(c => <li key={c.id} className={c.id === cid ? 'on' : ''}>
+            <a href={href('/c/' + c.id)} className={'cl hue-' + c.hue}><span className="mono">{c.mono}</span><span className="cn">{c.short}</span></a>
+            {c.id === cid && <ModuleTree course={c} tid={topic?.id} />}
+          </li>)}</ul>
+        </>}
         <ThemePicker />
         <Version />
       </aside>
@@ -100,7 +112,7 @@ export default function App() {
         </header>
         <motion.main key={route.slice(0, 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
       </div>
-      {search && courses && <Search courses={courses} onClose={() => setSearch(false)} />}
+      {search && courses && <Search courses={[...current, ...past]} onClose={() => setSearch(false)} />}
       <UpdateToast />
       <WhatsNew />
     </div>

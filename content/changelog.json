@@ -247,5 +247,19 @@
    "Exam scope added: everything after Part 1, no pipelining, 120 minutes, open book",
    "★ must-study lessons now match that scope (Part 1 and pipelining lessons no longer starred)"
   ]
+ },
+ {
+  "n": 18,
+  "v": "1.18.0",
+  "date": "2026-12-23",
+  "title": "Past subjects",
+  "parts": [
+   "Whole site"
+  ],
+  "items": [
+   "A course moves to Past subjects by itself once its exam is over; Computer Architecture is the first one there",
+   "Past subjects no longer take space on Today, but every lesson, video, flashcard and mock still opens, and your progress is kept",
+   "You can move any course there early, or bring one back, with a button on its course page"
+  ]
  }
 ]

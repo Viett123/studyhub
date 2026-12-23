@@ -748,3 +748,12 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .rv-ch button:hover{background:var(--wash)}
 .rv-ch button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
 @media(max-width:900px){.rv-body{grid-template-columns:minmax(0,1fr)}.rv{padding:16px}}
+
+/* v1.18 past subjects */
+.side-h a{color:inherit}.side-h a:hover,.side-h a.on{color:var(--accent)}
+.clist.past>li:not(.on) .mono{opacity:.6}.clist.past>li:not(.on) .cn{color:var(--muted)}
+.clist .none-left{padding:7px 10px;color:var(--muted);font-size:14px}
+.past-link{margin:-14px 0 24px;font-size:14px}
+.past-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet2)}
+.past-bar p{margin:0;font-size:14.5px}
+.past-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
