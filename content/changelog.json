@@ -411,5 +411,22 @@
   "items": [
    "The cup's eyes follow your mouse or pen, everywhere the cup appears"
   ]
+ },
+ {
+  "n": 28,
+  "v": "1.24.5",
+  "date": "2026-12-24",
+  "title": "Percent answers and pens",
+  "parts": [
+   "Ovaltine",
+   "Algebra",
+   "Calculus",
+   "Intro CS"
+  ],
+  "items": [
+   "In a box with % beside it, 0.39, 39 and 39% all count as 39%",
+   "If you type the unit yourself, or answer in the wrong unit (seconds instead of ns), you get a hint instead of a miss",
+   "With a pen, what you type now always goes into the box you tapped, also when Ovaltine had already selected another box"
+  ]
  }
 ]

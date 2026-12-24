@@ -4,6 +4,7 @@ import { tex } from './tex.ts';
 import { F } from '../components/ui';
 import { comma } from './check.ts';
 import { checkAny, type Given, type Part, type Result, type Spec } from './kinds.ts';
+import { withUnit } from './unit.ts';
 import { pretty, rows, type Lang } from './logic.ts';
 import './answer.css';
 
@@ -19,7 +20,7 @@ export default function AnswerBox({ parts, note, given, onGiven, tries, solved, 
   const live = useRef(g); live.current = g;
   const set = (i: number, v: Given) => { const n = live.current.map((x, j) => j === i ? v : x); live.current = n; onGiven(n); if (res[i]) setRes(r => r.map((x, j) => j === i ? null : x)); };
   const check = () => {
-    const r = parts.map((p, i) => res[i]?.ok ? res[i]! : checkAny(p.s, live.current[i])); setRes(r);
+    const r = parts.map((p, i) => res[i]?.ok ? res[i]! : withUnit(p.r, p.s.t === 'x' ? p.s.v : '', live.current[i], g => checkAny(p.s, g))); setRes(r);
     if (r.every(x => x.ok)) onSolved(); else if (r.some(x => !x.ok && !x.need)) onTry();
   };
   const enter = () => { setTimeout(check); }; // after the last keystroke has been stored

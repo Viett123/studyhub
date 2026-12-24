@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Answer, givenText } from './Answer';
 import { checkPart, type Given, type Result } from './check.ts';
+import { withUnit } from './unit.ts';
 import { copy, forAI } from './copy.ts';
 import { dispute, record, type CourseId, type Deck, type Outcome, type Q } from './data.ts';
 import { card } from './tex.ts';
@@ -12,7 +13,7 @@ export const Card = ({ html, className = '' }: { html: string; className?: strin
 const mathsOf = (html: string) => [...html.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)].map(m => m[1] ?? m[2]);
 /** Checks every blank. verdict: need = something to fix first (never counts as a miss). */
 export function check(q: Q, given: Given[]) {
-  const qm = mathsOf(q.q), r: Result[] = q.p!.map((p, i) => given[i] == null || given[i] === '' ? { ok: false, need: p.s.t === 'pick' ? 'Choose one.' : 'Type an answer first.' } : checkPart(p.s, given[i], qm));
+  const qm = mathsOf(q.q), r: Result[] = q.p!.map((p, i) => given[i] == null || given[i] === '' ? { ok: false, need: p.s.t === 'pick' ? 'Choose one.' : 'Type an answer first.' } : withUnit(p.r, p.s.t === 'x' ? p.s.v : '', given[i], g => checkPart(p.s, g, qm)));
   return { r, verdict: r.every(x => x.ok) ? 'right' as const : r.some(x => x.need) ? 'need' as const : 'wrong' as const };
 }
 

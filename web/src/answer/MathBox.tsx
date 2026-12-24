@@ -6,7 +6,7 @@ MathfieldElement.soundsDirectory = null;
 const SHORT = { oo: '\\infty', inf: '\\infty', infinity: '\\infty', union: '\\cup', cup: '\\cup', arcsin: '\\arcsin', arccos: '\\arccos', arctan: '\\arctan' };
 let last: MathfieldElement | null = null;
 /** Types into the box used last (for the symbol buttons). */
-export function insert(tex: string) { if (!last?.isConnected) return; last.dispatchEvent(new Event('an-insert')); last.executeCommand(['insert', tex, { focus: true, scrollIntoView: false } as any]); last.focus(); }
+export function insert(tex: string) { if (!last?.isConnected) return; last.dispatchEvent(new Event('an-insert')); last.executeCommand(['insert', tex, { focus: true, scrollIntoView: false } as any]); last.focus(); const m = tapped = last; for (const t of [90, 260, 600]) setTimeout(() => { if (tapped === m) hold(m); }, t); }
 
 /** Opens or closes the on-screen maths keyboard for the box used last. */
 export function keyboard() { const k = window.mathVirtualKeyboard; if (k.visible) { k.hide(); return; } if (!last?.isConnected) return; last.focus(); k.show({ animate: true });
@@ -15,6 +15,20 @@ export function keyboard() { const k = window.mathVirtualKeyboard; if (k.visible
   const end = () => { document.removeEventListener('pointerdown', off, true); document.removeEventListener('keydown', off, true); };
   document.addEventListener('pointerdown', off, true); document.addEventListener('keydown', off, true);
 }
+
+// A drawing pen (XP-Pen, Wacom …) can leave the keyboard in another box, or nowhere, after a tap. The box tapped last gets it, whatever the driver does:
+// checked a few times after the tap, and once more at the first key.
+let tapped: MathfieldElement | null = null;
+const sink = (m: MathfieldElement) => m.shadowRoot?.querySelector<HTMLElement>('.ML__keyboard-sink');
+const hold = (m: MathfieldElement) => { const s = sink(m); if (!s || !m.isConnected || m.readOnly || (document.activeElement === m && m.shadowRoot!.activeElement === s)) return; s.focus({ preventScroll: true }); };
+document.addEventListener('pointerdown', e => { const f = (e.composedPath() as Element[]).find(x => x instanceof MathfieldElement) as MathfieldElement | undefined; tapped = f && !f.readOnly && f.closest('.an-box') ? f : null; }, true);
+document.addEventListener('keydown', e => {
+  const m = tapped; if (!m || /^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return; tapped = null;
+  const s = sink(m); if (!s || !m.isConnected || m.readOnly || document.activeElement === m || e.ctrlKey || e.metaKey) return;
+  hold(m); if (e.key.length > 1 && !/^(Backspace|Delete|Enter)$/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); // give this key to the tapped box
+  const k = new KeyboardEvent('keydown', { key: e.key, code: e.code, shiftKey: e.shiftKey, bubbles: true, cancelable: true, composed: true }); s.dispatchEvent(k);
+  if (!k.defaultPrevented && e.key.length === 1) s.dispatchEvent(new InputEvent('input', { data: e.key, inputType: 'insertText', bubbles: true, composed: true }));
+}, true);
 
 /** One pair of round brackets around everything? */
 const whole = (g: string) => { let d = 0; for (let i = 0; i < g.length; i++) { if (g[i] === '(') d++; else if (g[i] === ')' && !--d) return i === g.length - 1; } return false; };
@@ -32,12 +46,7 @@ export function MathBox({ value, onChange, onEnter, onMove, label, disabled, mar
     let sent = value; const input = () => { const v = m.getValue('latex'); if (v !== sent) { sent = v; cb.current.onChange(v); } }, // the input event can arrive after Enter: never report the same value twice
       focus = () => { last = m; };
     let typed = true; const visual = () => { typed = false; };
-    // A drawing pen (XP-Pen, Wacom …) can take the focus away again right after the tap: the box looks active but ignores the keyboard.
-    // So after every tap, make sure that the box really has it.
-    const timers: number[] = []; const live = () => document.activeElement === m && !!m.shadowRoot?.activeElement;
-    const settle = () => {
-      timers.splice(0).forEach(clearTimeout); for (const t of [90, 260]) timers.push(window.setTimeout(() => { if (!m.isConnected || m.readOnly || live()) return; const a = document.activeElement; if (a && a !== m && a.matches('input,textarea,button,math-field')) return; m.blur(); m.focus(); }, t));
-    };
+    const settle = () => { if (tapped === m) for (const t of [0, 90, 260, 600]) timers.push(window.setTimeout(() => { if (tapped === m) hold(m); }, t)); }, timers: number[] = [];
     /** what stands before the cursor in this root, power, numerator …; start is 0 on the main line */
     const here = () => { const p = m.position; m.executeCommand('moveToGroupStart'); const start = m.position, before = m.getValue(start, p, 'latex').trim(); m.position = p; return { start, before }; };
     const open = (g: string) => { let d = 0; for (const c of g) d += c === '(' || c === '[' ? 1 : c === ')' || c === ']' ? -1 : 0; return d > 0; };
