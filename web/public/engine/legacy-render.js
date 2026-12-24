@@ -4,12 +4,14 @@ var S={};var KEY="lr";
 
 /* ---------- small helpers ---------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+// Typed maths becomes real formulas before the rest is formatted: web/src/lib/mathtext.ts
+function fmt1(s){return window.__mathText?window.__mathText(s,fmt2):fmt2(s);}
 function fmt(s){
   s=String(s==null?"":s);
   if(s.indexOf("`")>=0&&/`[^`]+`/.test(s))return s.split(/(`[^`]+`)/).map(function(seg){return /^`[^`]+`$/.test(seg)?'<code class="ic">'+esc(seg.slice(1,-1))+'</code>':fmt1(seg);}).join("");
   return fmt1(s);
 }
-function fmt1(s){
+function fmt2(s){
   var h=esc(s);
   h=h.replace(/\{\{([\s\S]*?)\}\}/g,function(_,x){return '<span class="m">'+x+'</span>';});
   h=h.replace(/\*\*([\s\S]*?)\*\*/g,"<b>$1</b>");
@@ -18,7 +20,7 @@ function fmt1(s){
   h=h.replace(/([A-Za-z]*)([A-Za-z\)])_([A-Za-z0-9]{1,4})(?![A-Za-z0-9_])/g,function(m,w,c,x){return (w&&/^\d/.test(x))?m:w+c+"<sub>"+x+"</sub>";});
   return h;
 }
-function plain(s){return String(s).replace(/\{\{|\}\}|\*\*|`/g,"").replace(/_\{([^}]*)\}/g,"_$1").replace(/\^\{([^}]*)\}/g,"^$1");}
+function plain(s){return String(s).replace(/\\[()]/g,"").replace(/\{\{|\}\}|\*\*|`/g,"").replace(/_\{([^}]*)\}/g,"_$1").replace(/\^\{([^}]*)\}/g,"^$1");}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function $(id){return document.getElementById(id);}
 function store(key,val){try{if(val===undefined){var v=localStorage.getItem(key);return v?JSON.parse(v):null;}localStorage.setItem(key,JSON.stringify(val));}catch(e){return null;}}

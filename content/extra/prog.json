@@ -2533,9 +2533,9 @@
    },
    "whyNot": [
     null,
-    "Left to right without precedence.",
+    "Computed a - b first: (5 - 2) * 2 + 5 % 2 = 7.",
     "Wrong grouping.",
-    "Wrong grouping."
+    "Left to right without precedence: ((5 - 2) * 2 + 5) % 2 = 1."
    ]
   },
   "q15": {
@@ -3739,7 +3739,7 @@
     null,
     "That is a[0], a[2].",
     "p + 2 is a[3].",
-    "Adds to the value instead of the address."
+    "a[3] is 8, not 10."
    ]
   },
   "q61": {
@@ -5230,7 +5230,7 @@
      ],
      "correct": 2,
      "a": [
-      "The recursive call comes first, so the lowest-level digit prints first: bin(1) prints 1, then 2 % 2 = 0, 5 % 2 = 1, 10 % 2 = 0: 1010."
+      "The recursive call comes first, so the deepest call prints first: bin(1) prints 1, then 2 % 2 = 0, 5 % 2 = 1, 10 % 2 = 0: 1010."
      ]
     },
     {
@@ -5660,7 +5660,7 @@
      ],
      "correct": 0,
      "a": [
-      "Save the next pointer before freeing the node, then move on. The second loop reads `h->next` after `free(h)` (use after free). `free(h)` alone frees only the head and leaks the rest. The last loop frees nodes twice and never frees the head."
+      "Save the next pointer before freeing the node, then move on. The second loop reads `h->next` after `free(h)` (use after free). `free(h)` alone frees only the head and leaks the rest. The last loop steps onto a node it has just freed and reads its next pointer (use after free), and it never frees the head."
      ]
     },
     {

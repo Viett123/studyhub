@@ -10,6 +10,7 @@ import { CourseHome } from './pages/CourseHome';
 import { Lesson } from './pages/Lesson';
 import { CardsPage, MatchPage, PracticePage, MocksPage, LabPage, RunPage } from './pages/Study';
 import { VideosPage } from './components/MicroVideos';
+import { setMathCourse } from './lib/mathtext';
 import { TimerClock } from './components/Timer';
 import { CalendarPage } from './pages/Calendar';
 import { NoticesPage, useUnreadNotices } from './pages/Notices';
@@ -51,6 +52,7 @@ export default function App() {
   const current = byExam.filter(c => !isPast(s, c)), past = byExam.filter(c => isPast(s, c));
   const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
 
+  setMathCourse(r0 === 'c' ? cid : undefined);
   let page: React.ReactNode = <div className="loading"><span /><span /><span /></div>;
   if (courses && isLoaded()) {
     if (!r0) page = <Today courses={courses} />;

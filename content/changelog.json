@@ -328,5 +328,28 @@
    "Intro CS, Law and Programming now start this week in small daily blocks, instead of one or two days before their exam",
    "The full roadmap on Today shows every subject of each day, and matches the KPI tracker"
   ]
+ },
+ {
+  "n": 23,
+  "v": "1.23.0",
+  "date": "2026-12-24",
+  "title": "Real formulas, and every equation checked",
+  "parts": [
+   "Algebra",
+   "Calculus",
+   "Intro CS",
+   "Comp. Arch.",
+   "Programming",
+   "Law"
+  ],
+  "items": [
+   "Every equation is now drawn like in your textbook and in Ovaltine: real fractions, roots, powers, indices, integrals, limits and matrices, everywhere in the lessons",
+   "All equations and numbers in the lessons, exercises, solutions and mocks were compared with the lecturers' files and calculated again",
+   "Fixed, Algebra: Linear Systems sheet Q1 (S1), the parallelepiped from the Matrices sheet (D2, volume 11), and the Caesar question of the 2020 exam (T4 and mock): the answer is MES ZUFF, not SKY FALL",
+   "Fixed, Calculus: exercise sheet 31d (L4) is (3 − √x)/(9 − x), and the integral estimate in I3 starts at 2, not √2",
+   "Fixed, Intro CS: the CNN output size is rounded down, the training rule for the slides' loss ½(y − ŷ)², and the sign of −6.75",
+   "Fixed, Comp. Arch.: a carry row in N6, two K-map explanations in W4, a MIPS loop in U6 and the carry in X2. Programming: the exam topic list is now complete",
+    "Ovaltine Algebra: nine cut-off answers completed, four answer boxes repaired"
+  ]
  }
 ]

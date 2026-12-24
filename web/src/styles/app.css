@@ -782,3 +782,13 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .past-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet2)}
 .past-bar p{margin:0;font-size:14.5px}
 .past-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+
+/* v1.23 formulas in lessons (lib/mathtext.ts) */
+.fx .katex{font-size:1.12em;line-height:1.25}
+b .fx .katex,strong .fx .katex,th .fx .katex,h1 .fx .katex,h2 .fx .katex,h3 .fx .katex,h4 .fx .katex{font-weight:700}
+h1 .fx .katex,h2 .fx .katex{font-size:1.02em}
+.fx-m,.fx-l{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+p:has(.fx .mfrac),li:has(.fx .mfrac),.ex-q:has(.mfrac),.mcq-q:has(.mfrac){line-height:1.95}
+.m .fx .katex,.mono .fx .katex{font-size:1.05em}
+.lx table .fx{white-space:normal}.fx{overflow-wrap:normal}
+.mv-n{min-width:0}

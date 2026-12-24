@@ -231,7 +231,7 @@
    "hints": {
     "0": [
      "Line the six fields up on a scale from \"closest to the hardware\" to \"closest to the organisation and its business\".",
-     "Two of them are mostly hardware, one sits in between, two are about software, two about organisations' needs. Their initials are EE, CE, CS, SE, IT, IS.",
+     "Two of them are mostly hardware, two are about software, two about organisations' needs. Their initials are EE, CE, CS, SE, IT, IS.",
      "For each one, finish the sentence \"It mainly deals with…\"."
     ],
     "1": [
@@ -3599,7 +3599,7 @@
      "Pick any five."
     ],
     "5": [
-     "They are funny household items connected long before \"IoT\" existed.",
+     "They are funny household items connected before or around the time \"IoT\" was coined.",
      "A drinks machine, a kitchen appliance, a coffee pot with a camera, and a fridge.",
      "Put them in date order."
     ]
@@ -3997,7 +3997,7 @@
       }
      ],
      "check": "Data flows up from perception to application.",
-     "trap": "Calling the bottom layer \"physical\" (that is the 7-layer model)."
+     "trap": "Naming the bottom layer \"Physical devices and controllers\" (that is layer 1 of the 7-layer model)."
     },
     "1": {
      "steps": [
@@ -4258,14 +4258,14 @@
       },
       {
        "t": "Others",
-       "b": "Zigbee, BLE, LoRaWAN: far less; e.g. 0.1 µA asleep."
+       "b": "Zigbee, BLE, LoRaWAN: far less; LoRaWAN sleeps at only 0.1 µA."
       },
       {
        "t": "Conclusion",
        "b": "A coin cell running Wi-Fi would die quickly."
       }
      ],
-     "check": "30 µA asleep is 300 × the 0.1 µA of the low-power options.",
+     "check": "30 µA asleep is 300 × the 0.1 µA of LoRaWAN.",
      "trap": "Only mentioning range."
     }
    },
@@ -4549,7 +4549,7 @@
      "steps": [
       {
        "t": "Convolution",
-       "b": "(W − F + 2P) / S + 1."
+       "b": "⌊(W − F + 2P) / S⌋ + 1 (division rounded down)."
       },
       {
        "t": "IEEE 754 single",
@@ -5496,7 +5496,7 @@
    },
    "whyNot": [
     null,
-    "Off by a factor of about 17.",
+    "Off by a factor of about 18.",
     "Off by 10.",
     "Off by 10."
    ]
@@ -5690,7 +5690,7 @@
     null,
     "That ignores the unit difference.",
     "Multiplied instead of divided.",
-    "Used 2³⁰ / 10⁹ wrongly."
+    "Divided by 2²⁰ and then by 1000."
    ]
   },
   "i45": {
@@ -6053,7 +6053,7 @@
     null,
     "Grouped from the left.",
     "Last group misread (1011 = B, not 3).",
-    "Grouped from the left."
+    "Wrong digits."
    ]
   },
   "i60": {
@@ -6530,7 +6530,7 @@
    "whyNot": [
     null,
     "Exponent too large by one (that is 9).",
-    "Significand missing (that is 2.25).",
+    "Exponent too small by one (that is 2.25).",
     "Sign bit set (that is −4.5)."
    ]
   },
@@ -6559,7 +6559,7 @@
     null,
     "Sign bit is 0: that is +6.75.",
     "Exponent too large by one.",
-    "Significand shifted."
+    "Exponent too small by one."
    ]
   },
   "i80": {
@@ -6926,7 +6926,7 @@
    "whyNot": [
     null,
     "y alone is wrong when x = 1, y = 0.",
-    "Not equal when x = 1, y = 0.",
+    "Not equal when x = 0, y = 1.",
     "Not equal when x = 1, y = 0."
    ]
   },

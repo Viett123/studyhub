@@ -1352,8 +1352,8 @@
      ],
      "trap": "Writing M_S ⊙ M_R for S ∘ R. The matrices stand in walking order: R first. And 1 ∨ 1 is 1, never 2.",
      "check": [
-      "Compute [1 0; 1 1] ⊙ [0 1; 1 0]. If the first matrix belongs to R and the second to S, both on {1, 2}, which relation did you find? List it.",
-      "Row 1: (1∧0)∨(0∧1) = 0, (1∧1)∨(0∧0) = 1. Row 2: (1∧0)∨(1∧1) = 1, (1∧1)∨(1∧0) = 1. Result [0 1; 1 1] is the matrix of S ∘ R = {(1,2), (2,1), (2,2)}."
+      "Compute [[1, 0], [1, 1]] ⊙ [[0, 1], [1, 0]]. If the first matrix belongs to R and the second to S, both on {1, 2}, which relation did you find? List it.",
+      "Row 1: (1∧0)∨(0∧1) = 0, (1∧1)∨(0∧0) = 1. Row 2: (1∧0)∨(1∧1) = 1, (1∧1)∨(1∧0) = 1. Result [[0, 1], [1, 1]] is the matrix of S ∘ R = {(1,2), (2,1), (2,2)}."
      ]
     }
    ]
@@ -1646,7 +1646,7 @@
      "sec": 127,
      "understand": "Powers mod n run in a circle. After φ(n) steps you are back at 1, so full circles in the exponent can be thrown away. For a prime p the circle closes after p − 1 steps.",
      "remember": [
-      "Fermat: aᵖ⁻¹ ≡ 1 (mod p) for a prime p that does not divide a. Euler: a^φ(n) ≡ 1 (mod n) if gcd(a, n) = 1.",
+      "Fermat: aᵖ⁻¹ ≡ 1 (mod p) for a prime p that does not divide a. Euler: a^(φ(n)) ≡ 1 (mod n) if gcd(a, n) = 1.",
       "Write the exponent as q·φ(n) + r. Then only aʳ is left.",
       "Exponent already small? Square and reduce: a², a⁴, a⁸, … and multiply the ones you need."
      ],
