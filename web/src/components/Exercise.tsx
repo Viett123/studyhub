@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { readSaved, sigOf, writeSaved } from '../lib/saved';
 import { CodeRunner, StartEditor, codeKeys, guessStart, modelCode, type Start } from './CodeRunner';
 import { AnimatePresence, motion } from 'motion/react';
@@ -6,6 +6,15 @@ import type { Exercise as Ex, Walk } from '../lib/types';
 import { plain, tkey, bodyHTML } from '../lib/learn';
 import { update, useAppState } from '../lib/store';
 import { F, Html } from './ui';
+import type { Given } from '../answer/kinds';
+
+const AnswerBox = lazy(() => import('../answer/AnswerBox')); // brings its own maths input, so it loads only when an exercise needs it
+/** Mounts its content only when it comes near the screen: a lesson can hold many answer boxes. */
+function Near({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null), [on, set] = useState(false);
+  useEffect(() => { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { set(true); o.disconnect(); } }, { rootMargin: '700px' }); o.observe(ref.current!); return () => o.disconnect(); }, []);
+  return <div ref={ref}>{on ? <Suspense fallback={<div className="ex-wait" />}>{children}</Suspense> : <div className="ex-wait" />}</div>;
+}
 
 /** "Detailed key": the method and reasoning behind a solution. */
 export function KeyBlock({ items }: { items?: any[] }) {
@@ -43,6 +52,11 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
   const sig = useMemo(() => sigOf([ex.q, ex.a]), [ex]);
   const saved = useMemo(() => readSaved<any>(sid, sig) || {}, [sid, sig]);
   const [attempt, setAttempt] = useState<string>(saved.attempt || '');
+  const boxes = ex.p?.length ? ex.p : null;
+  const [given, setGiven] = useState<Given[] | null>(saved.given || null);
+  const [tries, setTries] = useState<number>(saved.tries || 0);
+  const [solved, setSolved] = useState<boolean>(!!saved.solved);
+  const [notes, setNotes] = useState<boolean>(!!saved.attempt);
   const [hints, setHints] = useState<number>(saved.hints || 0);
   const [mode, setMode] = useState<null | 'steps' | 'full' | 'walk'>(saved.mode || null);
   const [wk, setWk] = useState<number>(saved.wk || 1);
@@ -56,8 +70,8 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
   const [showModel, setShowModel] = useState<boolean>(!!saved.showModel);
   useEffect(() => {
     const custom = start && suggested && JSON.stringify(start) !== JSON.stringify(suggested) ? start : undefined;
-    writeSaved(sid, sig, attempt || hints || mode || custom ? { attempt, hints, mode, k, stuck, wrongAt, start: custom, showModel: showModel || undefined, wk: wk > 1 ? wk : undefined } : null);
-  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt, start, showModel, suggested, wk]);
+    writeSaved(sid, sig, attempt || hints || mode || custom || given ? { attempt, given: given || undefined, tries: tries || undefined, solved: solved || undefined, hints, mode, k, stuck, wrongAt, start: custom, showModel: showModel || undefined, wk: wk > 1 ? wk : undefined } : null);
+  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt, start, showModel, suggested, wk, given, tries, solved]);
   const hl = ex.hint ? (Array.isArray(ex.hint) ? ex.hint : [ex.hint]) : [];
   const ans = Array.isArray(ex.a) ? ex.a : [ex.a];
   const done = mode === 'steps' && k >= ans.length;
@@ -90,11 +104,15 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
           onChange={e => setAttempt(e.target.value)} onKeyDown={e => codeKeys(e, setAttempt)} placeholder={'Write your MIPS here, one instruction per line, e.g.\nadd $t0, $s1, $s2'} aria-label="Your MIPS code" />
         <StartEditor value={start} onChange={setStart} onReset={() => setStart(suggested)} />
         <CodeRunner code={attempt} start={start} title="Your code" />
-      </> : <textarea className="ex-try" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Work it out on paper or here first…" />}
+      </> : boxes ? <><Near><AnswerBox parts={boxes} note={ex.pn} given={given} onGiven={setGiven} tries={tries} solved={solved} onTry={() => setTries(t => t + 1)}
+        onSolved={() => { if (!solved) { setSolved(true); grade(tries || hints || mode ? .5 : 1); } }} onAgain={() => { setGiven(null); setTries(0); setSolved(false); setHints(0); reset(); }}
+        actions={!notes && !solved && <button type="button" className="btn ghost sm" onClick={() => setNotes(true)}>Write notes</button>} /></Near>
+        {notes && <textarea className="ex-try ex-notes" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Your working…" />}</>
+      : <textarea className="ex-try" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Work it out on paper or here first…" />}
       {!mode && <div className="ex-actions">
         {hints < hl.length && <button className="btn ghost" onClick={() => setHints(h => h + 1)}>{hl.length > 1 ? `Hint ${hints + 1} of ${hl.length}` : 'Hint'}</button>}
         {ex.walk && <button className="btn ghost" onClick={() => setMode('walk')}>Walk me through it</button>}
-        <button className="btn primary" onClick={() => { setMode('steps'); setK(0); }}>Check my work step by step</button>
+        <button className={'btn ' + (boxes ? 'ghost' : 'primary')} onClick={() => { setMode('steps'); setK(0); }}>{boxes ? 'Compare step by step' : 'Check my work step by step'}</button>
         <button className="btn ghost" onClick={() => setMode('full')}>Show full solution</button>
       </div>}
       <AnimatePresence>

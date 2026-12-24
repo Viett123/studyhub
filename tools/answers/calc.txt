@@ -1,0 +1,166 @@
+Q1.0 ;; $a_n =$ :: x (-\frac23)^{n-1}
+Q1.1 ;; $a_n =$ :: x 5n-1 ;; $a_{20} =$ :: x 99
+Q1.2 ;; (a) limit :: x 3 !u Divergent ;; (b) limit :: x 0 !u Divergent ;; (c) limit :: x 0 !u Divergent ;; (d) limit :: none !u Divergent
+Q1.3 ;; An N that works for ε = 0.01 :: in 300 oo ;; note Compare your ε–N proof with the solution.
+Q1.4 ;; :: x 6
+Q2.0 ;; :: pick increasing / *decreasing ;; Bounded? :: yn Y ;; Limit :: x 0 !u Divergent
+Q2.1 ;; :: x 0
+Q2.2 ;; :: x 0
+Q2.3 ;; Limit :: x 2
+Q2.4 ;; :: cd D
+Q3.0 ;; :: conv -
+Q3.1 ;; :: x \frac{73}{99}
+Q3.2 ;; :: x \frac12
+Q3.3 ;; :: conv \frac52
+Q3.4 ;; :: cd D
+Q3.5 ;; Sum = :: x 3 ;; $a_1 =$ :: x \frac52 ;; $a_n =$ (for n ≥ 2) :: x \frac{n-2}{2^n}
+Q3.6 ;; Total distance :: x 70 !r m
+Q4.0 ;; Σ 1/√n :: cd D ;; Σ 1/n^{1.01} :: cd C ;; Σ n^{−3/2} :: cd C
+Q4.1 ;; :: cd C
+Q4.2 ;; :: cd C
+Q4.3 ;; Limit of the ratio :: x \frac12 ;; :: cd C
+Q4.4 ;; Limit of the ratio :: x \infty ;; :: cd D
+Q4.5 ;; Limit of the n-th root :: x \frac12 ;; :: cd C
+Q4.6 ;; The ratio goes to :: x 1 ;; The series :: cd C
+Q5.0 ;; :: abs C
+Q5.1 ;; :: abs D
+Q5.2 ;; :: abs A
+Q5.3 ;; $R =$ :: x 3 ;; Interval :: ivl [-3, 3]
+Q5.4 ;; $R =$ :: x 4 ;; Interval :: ivl (-4, 4)
+Q5.5 ;; Interval :: ivl [-3, -1)
+F1.0 ;; Domain :: ivl [-2, 2]
+F1.1 ;; Domain :: ivl \mathbb{R}\setminus\{2, 3\}
+F1.2 ;; x³ − x :: eo O ;; x² + cos x :: eo E ;; x + 1 :: eo N ;; x sin x :: eo E
+F1.3 ;; Range :: ivl (-\infty, 3)
+F1.4 ;; $y =$ :: x 3x-1
+F2.0 ;; First :: pick shift right 2 / *shift left 2 ;; then :: pick shift up 3 / *shift down 3 ;; New vertex :: tup (-2, -3)
+F2.1 ;; $(f \circ g)(x) =$ :: x 9x^2-12x+5 ;; $(g \circ f)(1) =$ :: x 4
+F2.2 ;; $f^{-1}(x) =$ :: x \frac12\ln(x-1) ;; Domain :: ivl (1, \infty)
+F2.3 ;; One-to-one on ℝ? :: yn N ;; Invertible on :: pick [−1, 1] / *[0, ∞) / [−2, ∞) / ℝ
+F2.4 ;; arcsin(½) = :: x \frac{\pi}{6} ;; arctan(1) = :: x \frac{\pi}{4} ;; arccos(−1) = :: x \pi
+L1.0 ;; $\lim_{x\to1^+}$ :: x 0 !u Does not exist ;; $\lim_{x\to1^-}$ :: x 0 !u Does not exist ;; $\lim_{x\to1}$ :: x 0 !u Does not exist ;; $\lim_{x\to-1}$ :: none !u Does not exist
+L1.1 ;; $x\to0^+$ :: x 0 ;; $x\to0^-$ :: x -\infty
+L1.2 ;; $\delta =$ :: le 0.005
+L2.0 ;; :: x 8
+L2.1 ;; :: x -1
+L2.2 ;; First :: x \frac35 ;; Second :: x 1
+L2.3 ;; :: x \frac12
+L2.4 ;; :: x 0
+L2.5 ;; :: x 1
+L3.0 ;; Vertical: $x =$ :: x -2 ;; Horizontal: $y =$ :: x 1
+L3.1 ;; First :: x \frac52 ;; Second :: x -\infty
+L3.2 ;; :: x \frac12
+L3.3 ;; :: tf F
+L3.4 ;; :: yn N ;; At most :: x 2
+L4.0 ;; (a) :: pick *removable / jump / infinite ;; (a) fix it with $g(-4) =$ :: x 48 ;; (b) :: pick removable / *jump / infinite
+L4.1 ;; Removable? :: yn Y ;; $g(x) =$ :: x \frac{1}{3+\sqrt{x}} ;; $g(9) =$ :: x \frac16
+L4.2 ;; $k =$ :: x \frac43
+L4.3 ;; :: tf F
+L5.2 ;; :: yn Y
+D1.0 ;; $f'(x) =$ :: x 3x^2-3
+D1.1 ;; Differentiable at 0? :: yn N
+D1.2 ;; Differentiable at 0? :: yn Y ;; $f'(0) =$ :: x 0
+D1.3 ;; Tangent: $y =$ :: x -2x+2 ;; Horizontal tangent at x = :: set \{-1+\frac{\sqrt6}{3}, -1-\frac{\sqrt6}{3}\}
+D1.4 ;; :: x 20\pi !r m² per metre
+D2.0 ;; $y' =$ :: x 20x^4+6x^{-3}+x^{-\frac12}
+D2.1 ;; $y' =$ :: x 3x^2\ln x+x^2
+D2.2 ;; $y' =$ :: x \frac{7}{(x+3)^2}
+D2.3 ;; $y' =$ :: x \frac{x\sec^2x-\tan x}{x^2}
+D2.4 ;; $(\tan x)' =$ :: x \sec^2x
+D3.0 ;; $y' =$ :: x -\frac{12t^3}{(t^4+1)^4}
+D3.1 ;; $y' =$ :: x \frac{2+3x^2}{4(1+2x+x^3)^{\frac34}}
+D3.2 ;; $h'(1) =$ :: x \frac65
+D3.3 ;; $r'(1) =$ :: x 120
+D3.4 ;; $\frac{y'}{y} =$ :: x \frac{2x}{x^2+1}+\frac{1}{2(x+3)}-\frac{1}{x-1}
+D3.5 ;; $y =$ :: x x
+D4.0 ;; $y' =$ :: x \frac{3-2xy-y^2}{x^2+2xy}
+D4.1 ;; Slope :: x \frac34
+D4.2 ;; $(\arcsin x)' =$ :: x \frac{1}{\sqrt{1-x^2}}
+D4.3 ;; $(f^{-1})'(1) =$ :: x \frac13
+D4.4 ;; Slope at $t = \frac{\pi}{4}$ :: x -\frac{b}{a} ;; Point :: tup (\frac{a}{\sqrt2}, \frac{b}{\sqrt2})
+D5.0 ;; Coefficient of $x^n$ :: x \frac{(-1)^n5^n}{2^{n+1}} ;; Valid for $|x| <$ :: x \frac25
+D5.1 ;; :: x e^{\frac35}
+D5.2 ;; :: x -1
+D5.3 ;; $T_2(x) =$ :: x 1+x+\frac{x^2}{2} ;; $e^{0.1} \approx$ :: x 1.105 ;; Error at most :: in 0.000166 0.0003 0.000184
+D5.4 ;; $f^{(n)}(x) =$ :: x \frac{(n+1)!}{(1-x)^{n+2}}
+D6.0 ;; :: x 1.36
+D6.1 ;; $L(x) =$ :: x 1-8x ;; $f(0.0001) \approx$ :: x 0.9992
+D6.2 ;; :: x 1-\frac{x}{3}
+D6.3 ;; $dV =$ :: x 1.5 !r cm³
+A1.0 ;; The top falls at :: x 0.75 !r m/s
+A1.1 ;; :: x 4\pi !r m²/s
+A1.2 ;; :: x \frac{8}{9\pi} !r m/min
+A1.3 ;; :: x 100 !r km/h
+A2.0 ;; Local maximum at $x =$ :: x -1 ;; Local minimum at $x =$ :: x \frac13
+A2.1 ;; Maximum value :: x 4 ;; Minimum value :: x -5
+A2.2 ;; :: set \{-\frac45, 0\}
+A2.3 ;; Both sides :: x \sqrt{1000} !r m
+A2.4 ;; Point :: tup (\frac52, \sqrt{\frac52})
+A3.0 ;; $c =$ :: x 1
+A3.1 ;; $c =$ :: x 2
+A3.3 ;; $f(4) \geq$ :: x 16
+A4.0 ;; Increasing on :: ivl (-\infty, -3)\cup(-1, \infty) ;; Decreasing on :: ivl (-3, -1) ;; Local maximum (point) :: tup (-3, 0) ;; Local minimum (point) :: tup (-1, -4)
+A4.1 ;; Concave up on :: ivl (-2, \infty) ;; Inflection point :: tup (-2, -2)
+A4.2 ;; Local maximum at x = :: set \{0\} ;; Local minimum at x = :: set \{-1, 1\}
+A4.4 ;; Vertical asymptotes at x = :: set \{-3, 3\} ;; Horizontal: $y =$ :: x 1 ;; Local maximum (point) :: tup (0, 0)
+A5.0 ;; :: x 2
+A5.1 ;; :: x 3
+A5.2 ;; :: x \frac12
+A5.3 ;; :: x \sqrt2
+A5.4 ;; :: x -\frac12
+A5.5 ;; :: x 1
+A6.0 ;; $x_1 =$ :: x -1.2 ;; $x_2 =$ :: in -1.15295 -1.15285 -1.1529
+A6.1 ;; $x_1 =$ :: in 1.642 1.6425 1.6421 ;; $x_2 =$ :: in 1.5702 1.5712 1.5707
+A6.2 ;; $x_{n+1} =$ (with x for x_n) :: x \frac{1}{2}\left(x+\frac{a}{x}\right) ;; $x_1 =$ :: x \frac{19}{6} ;; $x_2 =$ :: in 3.1621 3.1625 3.16228
+A6.3 ;; Because :: pick f(1) = 0 / *f′(1) = 0 / f″(1) = 0 / f is not continuous
+I1.0 ;; :: anti \frac23x^{\frac32}+\frac34x^{\frac43}+C
+I1.1 ;; $g(x) =$ :: anti -4\cos x+\frac25x^5-2\sqrt{x}+C
+I1.2 ;; $f(x) =$ :: x \frac25x^{\frac52}+\frac85
+I1.3 ;; $f(x) =$ :: x x^4+x^3-2x^2-3x+4
+I1.4 ;; ∫ sin 2x dx = :: anti -\frac12\cos(2x)+C ;; ∫ cos(x/2) dx = :: anti 2\sin(\frac{x}{2})+C
+I2.0 ;; :: anti \frac{(2x+3)^6}{12}+C
+I2.1 ;; :: anti \frac12\ln(x^2+4)+C
+I2.2 ;; :: anti \frac{x\sin(3x)}{3}+\frac{\cos(3x)}{9}+C
+I2.3 ;; :: x \frac{e^2+1}{4}
+I2.4 ;; :: anti \ln|\frac{x+2}{x+3}|+C
+I2.5 ;; :: x \frac{\pi}{2}
+I3.0 ;; ∫₂⁵ 3f = :: x 30 ;; ∫₁⁵ (4f − g) = :: x 16
+I3.1 ;; Value :: x \frac15 ;; note Compare your integral with the solution.
+I3.2 ;; $R_4 =$ :: x 3.75
+I3.4 ;; :: x 25
+I4.0 ;; :: x 13.25
+I4.1 ;; First :: x x^2\cos x ;; Second :: x \cos x\sqrt{1+\sin^2x}
+I4.2 ;; :: x 2xe^{x^2}-2e^{2x}
+I4.3 ;; :: x 1
+I4.4 ;; Local minimum at $x =$ :: x 2
+I5.0 ;; Trapezoidal :: x 2.75 ;; Exact :: x \frac83
+I5.1 ;; :: x \frac83
+I5.2 ;; :: x \frac{\pi\sqrt2}{2}
+I5.3 ;; $n \geq$ :: x 41
+I6.0 ;; :: conv \frac18
+I6.1 ;; :: conv -
+I6.2 ;; :: conv 3\sqrt[3]{3}
+I6.3 ;; :: conv - ;; note Compare your reason with the solution.
+I6.4 ;; :: cd C
+G1.0 ;; Area :: x \frac{32}{3}
+G1.1 ;; Area :: x e-\frac32
+G1.2 ;; Area :: x 2(\sqrt2-1)
+G1.3 ;; Area :: x \frac83
+G2.0 ;; Volume :: x 8\pi
+G2.1 ;; Volume :: x \frac{32\pi}{5}
+G2.2 ;; Volume :: x \frac{8\pi}{3}
+G2.3 ;; $V =$ :: x \frac{\pi r^2h}{3}
+G3.0 ;; Average :: x 2
+G3.1 ;; c = :: set \{-1, 1\}
+G3.2 ;; Length :: x \frac{8}{27}(10\sqrt{10}-1)
+G3.3 ;; :: x 20+\frac{8}{\pi} !r °C
+X1.0 ;; (a) :: pick *L'Hospital / squeeze theorem / ratio test ;; (b) :: pick integral test / *ratio test / Leibniz ;; (c) :: pick substitution / *by parts / partial fractions ;; (d) :: pick *substitution / by parts / partial fractions ;; (e) :: pick conjugate / *take ln first / squeeze theorem
+X1.1 ;; (a) :: pick ratio test / *Leibniz / geometric series ;; (b) :: pick substitution / *by parts, as a limit / partial fractions ;; (c) :: pick *∫ (x + 2 − x²) dx from −1 to 2 / ∫ (x² − x − 2) dx from −1 to 2 / ∫ (x + 2 − x²) dx from 0 to 2 ;; (d) :: ivl [2, 4)
+X2.0 ;; :: pick *increasing / decreasing ;; Bounded? :: yn Y ;; Limit :: x \frac53
+X2.2 ;; Limit :: x 4 ;; note Compare your two inductions with the solution.
+X2.3 ;; Now the sequence is :: pick increasing / *decreasing ;; and bounded :: pick above by 4 / *below by 4 ;; Limit :: x 4
+X3.0 ;; $g'(x) =$ :: x 3x^2\cos(x^6)
+X3.1 ;; $h'(x) =$ :: x -\cos x\sqrt{1+\sin^4x}
+X3.2 ;; $y' =$ :: x 2xe^{x^4}-\frac{e^x}{2\sqrt{x}}
+X3.3 ;; :: x e^{-\frac92}
+X3.4 ;; :: conv \frac{\pi^2}{24}

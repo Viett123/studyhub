@@ -1,7 +1,7 @@
 export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
 /** A tutor-style walkthrough: words first, one operation per step, then a check and the usual trap. */
 export interface Walk { terms?: [string, string][]; steps: { t: string; b: string | Item | (string | Item)[] }[]; check?: string; trap?: string; }
-export interface Exercise { q: string; pre?: Item; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; walk?: Walk; src?: string; board?: boolean; }
+export interface Exercise { q: string; pre?: Item; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; walk?: Walk; src?: string; board?: boolean; p?: import('../answer/kinds').Part[]; /** p: answer boxes, pn: what to compare by hand. Written by tools/answers/build.mjs */ pn?: string; }
 /** A micro-lecture (about 2 minutes, one idea) and what to keep from it. */
 export interface Micro { id: string; src: string; title: string; part?: string; sec?: number; understand?: string; remember?: string[]; trap?: string; check?: [string, string]; }
 export interface Topic {

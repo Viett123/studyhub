@@ -1,0 +1,5 @@
+* out
+C3.2 ;; :: pick 8 2 / 9 1 / 8 1 / *undefined behaviour
+C17.0 ;; t.s :: pick gcc -E t.c / *gcc -S t.c / gcc -c t.c ;; t.o :: pick gcc -E t.c / gcc -S t.c / *gcc -c t.c
+C17.1 ;; :: pick the old ./t runs / *it does not run / it runs and crashes
+E1.0 ;; :: pick 0 / 6 / 10 / *it does not compile

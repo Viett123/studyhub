@@ -1,0 +1,36 @@
+/* Answer boxes in the lessons. Own styles: Ovaltine has its own file. */
+.an-answer{display:flex;flex-direction:column;gap:12px;margin:14px 0 4px}
+.an-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.an-line.wide{align-items:flex-start;flex-direction:column}
+.an-lab{display:inline-flex;align-items:center;gap:7px;font-size:15.5px}.an-unit{color:var(--muted);font-size:15px}
+.an-box{display:inline-block;min-width:200px;max-width:100%}
+.an-box math-field,.an-txt,.an-out{display:block;width:100%;min-width:200px;font-size:18px;border:1.5px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:9px;background:var(--sheet);color:var(--ink);padding:7px 11px;
+  --hue:var(--mf-h,215);--caret-color:var(--accent);--selection-background-color:color-mix(in srgb,var(--accent) 26%,transparent);--selection-color:var(--ink);--contains-highlight-background-color:transparent;--smart-fence-color:var(--muted);--placeholder-color:var(--muted);--text-font-family:var(--font-ui)}
+.an-txt{font:500 16.5px/1.4 var(--font-mono);width:min(340px,100%)}
+.an-out{font:500 15px/1.5 var(--font-mono);width:min(520px,100%);resize:vertical}
+.an-box math-field:focus-within,.an-txt:focus,.an-out:focus{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:0;border-color:var(--accent)}
+.an-box math-field::part(menu-toggle){display:none}@media (pointer:fine){.an-box math-field::part(virtual-keyboard-toggle){display:none}}
+.an-box.small,.an-box.small math-field{min-width:116px}.an-mat .an-box.small,.an-mat .an-box.small math-field{min-width:54px}.an-mat .an-box.small math-field{font-size:16px;padding:4px 7px;text-align:center}
+.an-box.ok math-field,.an-txt.ok,.an-out.ok{border-color:var(--T);background:var(--T-wash)}.an-box.no math-field,.an-txt.no,.an-out.no{border-color:var(--F)}
+.an-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.an-pick.long{flex-direction:column;align-items:flex-start}
+.an-opt{display:inline-flex;align-items:center;gap:9px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--sheet);color:var(--ink);border-radius:9px;padding:7px 14px;font-size:15px;line-height:1.35;text-align:left;min-height:40px}
+.an-opt:hover:not(:disabled){border-color:var(--accent)}.an-opt.on{border-color:var(--accent);background:var(--wash);color:var(--accent)}
+.an-opt.on.ok{border-color:var(--T);background:var(--T-wash);color:var(--T)}.an-opt.on.no{border-color:var(--F);background:var(--F-wash);color:var(--F)}.an-opt:disabled{cursor:default}
+.an-opt.box i{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:5px;font:700 12.5px/1 var(--font-ui)}.ord .an-opt.box i{border-radius:50%}
+.an-ask{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.an-matwrap{display:inline-flex;max-width:100%;overflow-x:auto}.an-mat{position:relative;display:inline-grid;gap:6px;padding:7px 13px}
+.an-mat::before,.an-mat::after{content:"";position:absolute;top:0;bottom:0;width:8px;border:2px solid var(--ink)}.an-mat::before{left:0;border-right:0}.an-mat::after{right:0;border-left:0}
+.an-ttw{max-width:100%;overflow-x:auto}.an-tt{border-collapse:collapse;font-size:15px}
+.an-tt th,.an-tt td{border:1px solid var(--rule);padding:6px 14px;text-align:center}.an-tt th{background:var(--wash);font-weight:600;white-space:nowrap}.an-tt td.q{padding:3px}
+.an-tt button{width:100%;min-width:54px;height:36px;border:1.5px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--ink);font:600 15px var(--font-ui)}
+.an-tt button:hover:not(:disabled){border-color:var(--accent)}.an-tt button.ok{background:var(--T-wash);color:var(--T)}.an-tt button.no{background:var(--F-wash);color:var(--F)}
+.an-logic{display:inline-flex;flex-direction:column;gap:7px;max-width:100%}
+.an-keys,.an-syms{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.an-keys button,.an-syms button{min-width:36px;height:36px;border:1px solid var(--rule);background:transparent;border-radius:8px;padding:0 8px;color:var(--ink);font-size:16px}
+.an-keys button:hover,.an-syms button:hover{border-color:var(--accent);background:var(--sheet)}.an-syms .katex{font-size:.9em}
+.an-tick{font-weight:700}.an-tick.ok{color:var(--T)}.an-tick.no{color:var(--F)}
+.an-say{margin:5px 0 0;font-size:14px}.an-say.need{color:var(--amber)}.an-say.no{color:var(--F)}.an-how{font-feature-settings:"calt" 0;font-variant-ligatures:none;margin:4px 0 0;font-size:13px;color:var(--muted)}.an-keys .an-how,.an-syms .an-how{margin:0 0 0 4px}
+.an-do{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:2px}
+.an-verdict{font-size:14.5px}.an-verdict.no{color:var(--F)}.an-verdict.ok{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;flex-basis:100%;background:var(--T-wash);border-radius:9px;padding:9px 13px}.an-verdict.ok b{color:var(--T)}.an-verdict.ok .btn{margin-left:auto}
+.ex-notes{margin-top:8px}.ex-wait{min-height:92px}
+@media (max-width:640px){.an-box,.an-box math-field,.an-txt{min-width:140px}.an-out{width:100%}}
+.an-answer+.ex-actions,.an-answer~.ex-actions{margin-top:10px}.ex:has(.an-answer) .ex-actions{margin-top:12px}

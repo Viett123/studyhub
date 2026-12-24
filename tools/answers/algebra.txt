@@ -1,0 +1,217 @@
+V1.0 ;; :: pick a ⊥ b / a ⊥ c / *b ⊥ c / none of them
+V1.1 ;; ∠ABC = :: deg 60 !r ° ;; Area = :: x \frac{\sqrt3}{2}
+V1.2 ;; Distance = :: x \sqrt3
+V1.3 ;; u·v = :: x 0 ;; ‖u‖ = :: x \sqrt{26} ;; Unit vector :: tup (-\frac{1}{\sqrt{26}}, \frac{4}{\sqrt{26}}, -\frac{3}{\sqrt{26}}) ;; Is u ⊥ v? :: yn Y ;; Distance = :: x 5\sqrt5
+S1.0 ;; Linear: :: many (a) / (b) / *(c)
+S1.1 ;; $A =$ :: mat 1, 2, \lambda; -2, 1, -2\lambda; 2, 5, -1 ;; $[A \mid b] =$ :: mat 1, 2, \lambda, -3; -2, 1, -2\lambda, 6; 2, 5, -1, 3
+S1.2 ;; :: tf T
+S1.3 ;; Consistent for every h except $h =$ :: x 4
+S1.4 ;; With g free: $s =$ :: x 5-g ;; $d =$ :: x 8-g ;; Number of possible portfolios :: x 6
+S2.0 ;; $x =$ :: x -17 ;; $y =$ :: x 11 ;; $z =$ :: x 3
+S2.1 ;; x₂ is free. $x_1 =$ :: x 2x_2-17 ;; $x_3 =$ :: x -2 ;; $x_4 =$ :: x 5
+S2.2 ;; Unique for every λ except $\lambda =$ :: x -\frac12
+S2.3 ;; (a) $h =$ :: x 12 ;; (a) and $k \neq$ :: x 8 ;; (b) $h \neq$ :: x 12 ;; (c) $h =$ :: x 12 ;; (c) and $k =$ :: x 8
+S2.4 ;; $x =$ :: x 7 ;; $y =$ :: x -1
+S2.5 ;; $x =$ :: x 1 ;; $y =$ :: x -1
+S2.6 ;; $x =$ :: x -2 ;; $y =$ :: x 2
+S2.7 ;; y is free. $x =$ :: x 1+3y
+S2.8 ;; y is free. $x =$ :: x 3+y
+S3.0 ;; (a) $A =$ :: mat 1, 2, -1, 2; 2, 4, 1, -2; 3, 6, 2, -6 ;; (c) Basis of W :: span -2,1,0,0 ;; $\dim W =$ :: x 1 ;; note Part (b) is a proof: compare yours with the solution.
+S3.1 ;; $\dim \mathrm{Nul}(A) =$ :: x 2 ;; Basis :: span -1,2,0,0,0; -3,0,-3,-2,6
+S3.2 ;; Basis :: span -1,3,5 ;; Dimension :: x 1
+S3.3 ;; Basis of Nul A :: span 2,1,0,0; -3,0,4,1 ;; Dimension :: x 2
+X1.0 ;; $PQ =$ :: mat -4, 2; 16, -11
+X1.1 ;; $AB + 2C^T =$ :: mat -1, -1; 9, -3; 6, -7
+X1.2 ;; $(A+B)^2 =$ :: nc A^2+AB+BA+B^2
+X1.3 ;; $AB =$ :: mat 2, 7; -6, 7 ;; $BA =$ :: mat 4, 12; -3, 5 ;; Size of D (rows × columns) :: size (3,5)
+X1.5 ;; $f_{10} =$ :: x 89
+X2.0 ;; :: tf T
+X2.1 ;; Inverse :: mat 2, -1; -5, 3
+X2.2 ;; (a) :: tf F ;; (b) :: tf T ;; (c) :: tf T
+X2.3 ;; $A^{-1} =$ :: mat 1, -2, 6; 0, 1, -3; 0, 0, 1
+D1.0 ;; $\det =$ :: x 5 ;; Bonus: $D_n =$ :: x n+1
+D1.1 ;; $\det =$ :: x 52
+D1.2 ;; $\det = 0$ when $x =$ :: x 1 ;; or $y =$ :: x 1 ;; or $z =$ :: x 1
+D1.3 ;; $\det =$ :: x 1
+D1.4 ;; $\det(2A) =$ :: x -48 ;; $\det(A^TA) =$ :: x 9 ;; $\det(A^{-1}) =$ :: x -\frac13
+D1.5 ;; $\det =$ :: x 4
+D2.0 ;; $x =$ :: x 2 ;; $y =$ :: x 1
+D2.1 ;; Values k must not have :: set \{-1, 1\}
+D2.2 ;; $x_1 =$ :: x \frac56 ;; $x_2 =$ :: x -\frac16
+D2.3 ;; Volume = :: x 11
+W1.0 ;; Is H a subspace? :: yn N
+W1.1 ;; $h =$ :: x 5
+W1.2 ;; :: many a plane / *a line / a point / *a subspace / *the null space of A / the column space of A
+W1.3 ;; (a) Is H a subspace? :: yn N ;; (b) W is spanned by :: spang 1,3,0; 2,0,-1
+W1.4 ;; L is spanned by :: spang 1,-2
+W2.0 ;; First set :: pick *independent / dependent ;; Second set :: pick independent / *dependent
+W2.1 ;; $v_1, v_2, v_3$ are :: pick independent / *dependent
+W2.2 ;; :: yn N
+W2.3 ;; $h =$ :: x 6
+W2.4 ;; Coordinates in that basis, in order :: tup (-2, 1, 1)
+W3.0 ;; Basis :: span 3,1,0; -2,0,1
+W3.1 ;; Basis :: span 1,0,0,-1; 0,1,0,-1; 0,0,1,-1 ;; Dimension :: x 3
+W3.2 ;; The three vectors are :: pick independent / *dependent ;; Basis of their span :: span 0,2,-1; 2,2,0
+W3.3 ;; Basis of Col A :: span 1,2,3; 0,1,1 ;; $\dim \mathrm{Col} A =$ :: x 2 ;; Basis of Nul A :: span -2,1,0,0; 1,0,-3,1 ;; $\dim \mathrm{Nul} A =$ :: x 2
+W3.4 ;; Basis of N(A) :: span 1,-2,1,0; 2,-3,0,1 ;; $\dim N(A) =$ :: x 2 ;; Basis of C(A) :: span 1,2,3; 4,5,6 ;; $\dim C(A) =$ :: x 2
+W3.5 ;; One particular solution (x, y) :: lin 1,-2=1 ;; Basis of N(A) :: span 2,1
+F1.0 ;; $T(e_1) =$ :: tup (5, -11) ;; $T(e_2) =$ :: tup (-4, 9) ;; Matrix of T :: mat 5, -4; -11, 9
+F1.1 ;; Linear: :: many (b) / (c) / *(d) / *(g)
+F1.2 ;; $T(3, 1) =$ :: tup (2, 2) ;; Matrix of T :: mat 0, 2; 0, 2
+F1.3 ;; Standard matrix :: mat 1, -2; -1, 3; 3, -2 ;; Is S linear? :: yn N
+F1.4 ;; Linear: :: many *(a) / (b) / (c) / *(d) / (e) / (f) / *(g)
+F1.5 ;; $T(2, 2) =$ :: tup (4, 4) ;; $T(3, 1) =$ :: tup (2, 2) ;; Matrix of T :: mat 0, 2; 0, 2 ;; $T(a, b) =$ :: tup (2b, 2b) ;; $T^2(2, 2) =$ :: tup (8, 8) ;; Basis of Ker T :: span 1,0 ;; Basis of Im T :: span 1,1
+F2.0 ;; :: mat 2, -1; 3, 4; 1, -5
+F2.1 ;; Basis of ker T :: span 0,1 ;; Basis of im T :: span 1,1
+F2.2 ;; :: mat 0, 1; 1, 0
+F2.3 ;; $A =$ :: mat 0, 1; 1, 0 ;; T is the :: pick rotation by 180° / *reflection in the line x₂ = x₁ / reflection in the x₂-axis / rotation by 90°
+L1.0 ;; Statements: :: many *(a) / (b) / (c) / *(d) / (e)
+L1.2 ;; (a) :: pick true proposition / *false proposition / not a proposition ;; (b) :: pick true proposition / false proposition / *not a proposition ;; (c) :: pick true proposition / false proposition / *not a proposition ;; (d) :: pick *true proposition / false proposition / not a proposition ;; note Compare your negation of (a) with the solution.
+L2.0 ;; In symbols :: logic ¬p ∨ q ;; Value :: tfv F
+L2.1 ;; Fill in the truth table :: tt logic p,q : p ∧ ¬q / ¬(p ∧ ¬q) ;; True for (p, q) = :: many *(T, T) / (T, F) / *(F, T) / *(F, F)
+L2.2 ;; Rows :: x 8
+L2.3 ;; (a) :: logic p ∧ ¬q ;; (b) :: logic ¬p ∨ q ;; (c) :: logic q → p
+L3.0 ;; Value :: tfv T
+L3.1 ;; p = "you can enter", q = "you have a ticket" :: logic p → q
+L3.2 ;; p → q :: tfv T ;; q → p :: tfv T ;; p ↔ q :: tfv T
+L3.3 ;; Using only ¬ and ∨ :: logic q ∨ ¬p !only ! | ;; Check it :: tt logic p,q : q ∨ ¬p / p → q
+L3.4 ;; Equivalent to the original: :: pick the converse / *the contrapositive / the inverse ;; note Compare your three sentences with the solution.
+L4.0 ;; Rows :: x 16
+L4.1 ;; :: pick *((¬p) ∨ (q ∧ r)) → s / ((¬p ∨ q) ∧ r) → s / ¬(p ∨ (q ∧ r)) → s / (¬p) ∨ (q ∧ (r → s))
+L4.2 ;; Value :: tfv F
+L4.3 ;; (a) Rows :: x 16 ;; (b) :: tt logic p,q : p ⊕ q / p ∧ q / (p ⊕ q) → (p ∧ q)
+L5.0 ;; :: x 256
+L5.1 ;; :: x 4
+L5.2 ;; T for p = T, T for p = F :: logic p ∨ ¬p ;; T for p = T, F for p = F :: logic p ;; F for p = T, T for p = F :: logic ¬p ;; F for p = T, F for p = F :: logic p ∧ ¬p
+L5.3 ;; $F =$ :: alg xyz' + xy'z + x'yz !sop
+L6.0 ;; Fill in both columns :: tt logic p,q : ¬(p ∨ q) / ¬p ∧ ¬q
+L6.1 ;; :: logic p → q !max 2
+L6.2 ;; :: yn N
+L6.3 ;; Fill in both columns :: tt logic p,q : p → q / ¬q → ¬p
+L6.4 ;; :: tt logic p,q : p → q / (p → q) ∧ ¬q / ((p → q) ∧ ¬q) → ¬p ;; Is it a tautology? :: yn Y
+L6.5 ;; :: pick Minh is not tired and Lan is hungry. / *Minh is not tired or Lan is hungry. / Minh is not tired or Lan is not hungry. / Minh is tired or Lan is hungry.
+L7.0 ;; CNF :: logic ¬p ∨ q !cnf
+L7.1 ;; DNF :: logic (p ∧ q) ∨ (¬p ∧ q) ∨ (¬p ∧ ¬q) !dnf
+L7.2 ;; CNF :: logic (¬p ∨ ¬q) ∧ (p ∨ q) !cnf
+L7.3 ;; DNF :: logic (p ∧ q) ∨ (¬p ∧ ¬q) !dnf ;; CNF :: logic (¬p ∨ q) ∧ (p ∨ ¬q) !cnf
+L8.0 ;; p ∨ ¬p :: pick *tautology / contradiction / satisfiable, but no tautology ;; p ∧ ¬p :: pick tautology / *contradiction / satisfiable, but no tautology ;; p → ¬p :: pick tautology / contradiction / *satisfiable, but no tautology
+L8.1 ;; :: yn N
+L8.3 ;; :: yn N
+L9.0 ;; :: pick *direct proof (modus ponens) / contrapositive (modus tollens) / successive implications / proof by contradiction
+L9.1 ;; :: pick direct proof (modus ponens) / contrapositive (modus tollens) / *successive implications / proof by contradiction
+L9.2 ;; Valid? :: yn N ;; Counterexample: p = :: tfv F ;; q = :: tfv T
+L9b.5 ;; Correct? :: yn N ;; Counterexample: p = :: tfv F ;; q = :: tfv T
+L10.0 ;; (a) :: tfv T ;; (b) :: tfv F ;; (c) :: tfv T
+L10.1 ;; A counterexample: $x =$ :: in 0 1
+L10.2 ;; :: pick *∃x P(x) / ∀x P(x) / ¬∃x P(x) / ∃x ¬P(x)
+L10.3 ;; L(x): x has a laptop :: pick ∃x L(x) / *∀x L(x) / ¬∀x L(x) / ∀x ¬L(x) ;; Negation :: pick ∀x ¬L(x) / *∃x ¬L(x) / ¬∃x L(x) / ∃x L(x) ;; note Compare your English sentence with the solution.
+L11.0 ;; :: pick ∀x ∃y ¬P(x, y) / ∀x ∀y ¬P(x, y) / *∃x ∀y ¬P(x, y) / ∃x ∃y ¬P(x, y)
+L11.1 ;; (a) :: tfv T ;; (b) :: tfv F
+L11.2 ;; Negation :: pick *∀x ∃y (x + y ≠ 0) / ∃x ∀y (x + y ≠ 0) / ∀x ∀y (x + y ≠ 0) / ∃x ∃y (x + y ≠ 0) ;; The original is :: tfv F ;; The negation is :: tfv T
+L11.3 ;; (a) :: tfv T ;; (b) :: tfv F ;; (c) :: pick ∃x ∀y (y < x²) / *∃x ∀y (y ≤ x²) / ∀x ∃y (y ≤ x²) / ∃x ∃y (y ≤ x²)
+R1.0 ;; B ⊆ A :: tf T ;; A ⊆ B :: tf F ;; 2 ∈ B :: tf T ;; {2} ∈ B :: tf F ;; {2} ⊆ B :: tf T
+R1.1 ;; :: yn Y
+R1.2 ;; (a) :: set \{-2, -1, 0, 1, 2\} ;; (b) 1 ∈ A :: tf T ;; {1} ∈ A :: tf T ;; {1} ⊆ A :: tf T ;; {{1}} ⊆ A :: tf T
+R2.0 ;; X̄ = :: set \{1, 4, 6, 8\}
+R2.1 ;; Complement of U :: pick *∅ / U ;; Complement of ∅ :: pick ∅ / *U
+R3.0 ;; A ∪ B = :: set \{a, b, c, d, e\} ;; A ∩ B = :: set \{c, d\} ;; A \ B = :: set \{a, b\} ;; B \ A = :: set \{e\} ;; A ⊕ B = :: set \{a, b, e\}
+R3.1 ;; |X ∪ Y| = :: x 14
+R3.2 ;; X ⊕ X = :: pick *∅ / X / U ;; X ⊕ ∅ = :: pick ∅ / *X / U
+R3.3 ;; A ∪ B = :: set \{1, 2, 3, 4, 5, 6, 7\} ;; A ∩ B = :: set \{4, 5\} ;; A − B = :: set \{1, 2, 3\} ;; B − A = :: set \{6, 7\} ;; A ⊕ B = :: set \{1, 2, 3, 6, 7\} ;; Ā = :: set \{6, 7, 8, 9, 10\}
+R3.4 ;; A = :: set \{1, 3, 4, 5\} ;; B = :: set \{4, 5, 6, 8\}
+R4.0 ;; Complement of X ∪ Y :: set \{4\} ;; X̄ ∩ Ȳ = :: set \{4\}
+R4.1 ;; :: setx X !max 1 !only Y
+R4.3 ;; Membership table (∈ or ∉) :: tt set A,B : A ∪ B / A ∩ (A ∪ B)
+R5.0 ;; X × Y = :: set \{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\} ;; |X × Y| = :: x 6
+R5.1 ;; |X × Y| = :: x 20 ;; |Y × X| = :: x 20
+R5.3 ;; A × B = :: set \{(0, x), (0, y), (0, z), (1, x), (1, y), (1, z)\} ;; |B × A| = :: x 6 ;; |A × B × A| = :: x 12
+R6.0 ;; :: code 010101
+R6.1 ;; :: set \{1, 2, 5\}
+R6.2 ;; X ∩ Y :: code 010000 ;; X ∪ Y :: code 110111 ;; X ⊕ Y :: code 100111
+R6.3 ;; :: x 32
+R6.4 ;; A = :: set \{1, 3, 4, 7\} ;; A ∪ B :: code 1111 1010 ;; A ∩ B :: code 0010 0010 ;; Ā :: code 0100 1101
+R7.0 ;; Number of subsets :: x 8 ;; P({1, 2, 3}) = :: set \{\varnothing, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}
+R7.1 ;; |X| = :: x 6
+R7.2 ;; :: x 2
+R7.3 ;; P({x, y, z}) = :: set \{\varnothing, \{x\}, \{y\}, \{z\}, \{x, y\}, \{x, z\}, \{y, z\}, \{x, y, z\}\} ;; |P(P({a}))| = :: x 4
+R8.0 ;; R = :: set \{(1, 2), (1, 3), (2, 3)\}
+R8.1 ;; Is (10, 2) in R? :: yn Y ;; Is (7, 2) in R? :: yn N
+R8.2 ;; :: x 64
+R8.3 ;; R = :: set \{(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)\}
+R9.0 ;; R₁ ∪ R₂ = :: set \{(1, 2), (2, 3), (3, 1)\} ;; R₁ ∩ R₂ = :: set \{(2, 3)\} ;; R₁ \ R₂ = :: set \{(1, 2)\} ;; R₁ ⊕ R₂ = :: set \{(1, 2), (3, 1)\} ;; R₁⁻¹ = :: set \{(2, 1), (3, 2)\}
+R9.1 ;; (a, b) ∈ R⁻¹ when :: pick a < b / *a > b / a ≤ b / a ≥ b
+R9.2 ;; R₁ ∪ R₂ = :: set \{(1, 1), (1, 3), (2, 1), (2, 2), (3, 3)\} ;; R₁ ∩ R₂ = :: set \{(1, 3)\} ;; R₁ − R₂ = :: set \{(1, 1), (2, 2)\} ;; R₁⁻¹ = :: set \{(1, 1), (3, 1), (2, 2)\}
+R9.3 ;; R \ R′ = :: set \{(a, 2)\} ;; R′ \ R = :: set \{(b, 2)\} ;; R ⊕ R′ = :: set \{(a, 2), (b, 2)\}
+R10.0 ;; S ∘ R = :: set \{(1, x), (2, x), (3, y), (3, z)\}
+R10.1 ;; R ∘ R = :: set \{(1, 3)\}
+R10.2 ;; S ∘ R = :: set \{(1, 1), (2, 2), (3, 1)\}
+R11.0 ;; $M_R =$ :: mat 1, 0, 1; 0, 1, 0; 1, 0, 0
+R11.1 ;; :: mat 0, 1; 1, 1
+R11.2 ;; :: pick swap every 0 and 1 / *transpose it / reverse the order of the rows / square it
+R11.3 ;; $M =$ :: mat 1, 1, 1; 0, 1, 1; 0, 0, 1 ;; The relation is :: many *reflexive / symmetric / *antisymmetric
+R11.4 ;; $M_R =$ (rows a, b, c) :: mat 1, 1; 0, 0; 1, 0 ;; $J - M_R =$ :: mat 0, 0; 1, 1; 0, 1 ;; R̄ = :: set \{(b, 1), (b, 2), (c, 2)\}
+R11.5 ;; $c_{N,Sw} =$ :: x 0 ;; $c_{K,S} =$ :: x 0
+R12.0 ;; It is :: many reflexive / symmetric / *antisymmetric / *transitive
+R12.1 ;; It is :: many *reflexive / *symmetric / antisymmetric / *transitive
+R12.2 ;; It is :: many *reflexive / *symmetric / *antisymmetric / *transitive
+R12.3 ;; It is :: many *reflexive / *symmetric / antisymmetric / transitive
+R13.0 ;; Number of classes :: x 3 ;; [5] is the same class as :: pick [0] / [1] / *[2] ;; Smallest three positive members of [0] :: set \{3, 6, 9\}
+R13.1 ;; Pairs :: x 13
+R13.3 ;; (a) :: yn N ;; (b) Pairs :: x 14
+R13.4 ;; −13 is in the class of :: x 2 ;; 23 is in the class of :: x 3
+R13.5 ;; :: yn Y
+R14.0 ;; Symmetric closure :: set \{(1, 2), (2, 1), (2, 3), (3, 2)\} ;; Reflexive closure :: set \{(1, 2), (2, 3), (1, 1), (2, 2), (3, 3)\} ;; Transitive closure :: set \{(1, 2), (2, 3), (1, 3)\}
+R14.1 ;; Matrix of the transitive closure :: mat 1, 1, 1; 1, 1, 1; 1, 1, 1 ;; Number of pairs :: x 9
+R14.3 ;; Reflexive closure :: set \{(1, 2), (2, 3), (3, 3), (1, 1), (2, 2)\} ;; Symmetric closure :: set \{(1, 2), (2, 3), (3, 3), (2, 1), (3, 2)\} ;; Transitive closure :: set \{(1, 2), (1, 3), (2, 3), (3, 3)\}
+R15.0 ;; Matrix of the closure :: mat 0, 1, 1; 0, 0, 1; 0, 0, 0
+R15.1 ;; About how many times fewer? :: x 100
+R15.2 ;; $W_1 =$ :: mat 0, 1, 0; 1, 1, 1; 0, 0, 0 ;; $W_2 =$ :: mat 1, 1, 1; 1, 1, 1; 0, 0, 0 ;; $W_3 =$ :: mat 1, 1, 1; 1, 1, 1; 0, 0, 0
+R16.0 ;; Partial order? :: yn Y ;; Equivalence relation? :: yn N
+R16.1 ;; Edges, smaller number first :: set \{(1, 2), (1, 3), (2, 6), (3, 6)\}
+R16.2 ;; :: set \{4, 6\}
+R16.3 ;; It is :: many *reflexive / symmetric / *antisymmetric / *transitive ;; |R| = :: x 9 ;; So R is :: pick an equivalence relation / *a partial order / both / neither
+R16.4 ;; Edges, smaller number first :: set \{(1, 2), (1, 3), (2, 6), (3, 6), (3, 9), (6, 18), (9, 18)\} ;; Minimal :: set \{1\} ;; Maximal :: set \{18\}
+R16.5 ;; R² = :: pick ∅ / the equality relation / *R / all pairs
+R17.0 ;; R is :: many *reflexive / *symmetric / antisymmetric / transitive / an equivalence relation / a partial order
+R17.2 ;; a) $M_R =$ (order ∅, {1}, {2}, {1, 2}) :: mat 1, 1, 1, 1; 0, 1, 0, 1; 0, 0, 1, 1; 0, 0, 0, 1 ;; b) R is :: many *reflexive / symmetric / *antisymmetric / *transitive ;; c) R² = :: pick ∅ / *R / all pairs
+R17.4 ;; $M_R \odot M_R =$ :: mat 1, 1, 1; 0, 1, 0; 1, 1, 1 ;; Transitive? :: yn N
+T1.0 ;; 14 mod 9 = :: x 5 ;; −1 mod 9 = :: x 8 ;; −11 mod 9 = :: x 7 ;; 21·38 mod 9 = :: x 6 ;; 2²⁰¹⁶ mod 9 = :: x 1
+T1.1 ;; :: x 7
+T1.2 ;; :: x 1
+T1.3 ;; :: yn N ;; Its smallest prime factor :: x 7
+T1.4 ;; (a) $q =$ :: x -16 ;; (a) $r =$ :: x 5 ;; (b) −45 mod 7 = :: x 4 ;; 200 mod 13 = :: x 5
+T1.5 ;; 3²⁰²⁷ mod 4 = :: x 3 ;; 7¹⁰⁰ mod 5 = :: x 1
+T2.0 ;; gcd(108, 30) = :: x 6 ;; gcd(210, 126) = :: x 42 ;; gcd(1000, 5040) = :: x 40
+T2.1 ;; (s, t) with 21s + 44t = 1 :: lin 21,44=1
+T2.2 ;; gcd = :: x 125 ;; lcm = :: x 5000
+T2.3 ;; :: tf F
+T2.4 ;; gcd = :: x 18 ;; (s, t) = :: lin 252,198=18 ;; lcm = :: x 2772
+T2.5 ;; gcd = :: x 3 ;; (s, t) = :: lin 54321,12345=3
+T3.0 ;; φ(4) = :: x 2 ;; φ(10) = :: x 4 ;; φ(13) = :: x 12 ;; φ(1024) = :: x 512
+T3.1 ;; 5⁻¹ in Z₁₁ :: x 9 !u No inverse ;; 3⁻¹ in Z₁₀ :: x 7 !u No inverse ;; 2⁻¹ in Z₁₀ :: none !u No inverse
+T3.2 ;; :: x 7
+T3.3 ;; $x =$ :: x 6
+T3.4 ;; (a) 7⁻¹ mod 31 = :: x 9 ;; (b) $x \equiv$ :: x 14
+T3.5 ;; :: x 4
+T3.6 ;; Valid key? :: yn Y ;; $m =$ :: x 19
+T3.7 ;; φ(63) = :: x 36 ;; φ(100) = :: x 40
+T4.0 ;; $k =$ :: x 7 ;; $k^{-1} =$ :: x 43 ;; $x =$ :: x 57
+T4.1 ;; :: code KHUH LV D PHVVDJH
+T4.2 ;; Plaintext :: code MES ZUFF
+T4.3 ;; gcd(c₁, c₂) gives :: pick x₁ / x₂ / *k / x₁·x₂
+T4.4 ;; Plaintext :: code MATH IS FUN
+T4.5 ;; Ciphertext :: code INLARE
+T4.6 ;; Ciphertext (fill the last block with X) :: code IZCZR BELAY XXRXS
+T4.7 ;; Plaintext :: code BEWARE OF MARTIANS
+T4.8 ;; VGU becomes :: code YJX ;; WKHRUB means :: code THEORY
+T5.0 ;; $e =$ :: x 7 ;; $d =$ :: x 43
+T5.1 ;; φ(n) = :: x 72 ;; $e =$ :: x 7 ;; Encrypted x :: x 87 ;; $d =$ :: x 31
+T5.3 ;; :: tf T
+T5.4 ;; $n =$ :: x 55 ;; φ(n) = :: x 40 ;; $d =$ :: x 27 ;; Encrypted m :: x 17
+T6.0 ;; Elements :: set \{1, 5, 7, 11\} ;; Order :: x 4 ;; Cyclic? :: yn N ;; note Compare your multiplication table with the solution.
+T6.1 ;; Z₈× = :: set \{1, 3, 5, 7\} ;; Z₁₁× = :: set \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}
+T6.2 ;; Possible values of |H| :: set \{84, 210\}
+T6.3 ;; (a) Because :: pick it has no neutral element / *it is not closed: 2·2 ≡ 0 / the operation is not commutative ;; (b) Inverse of 13 in (Z₂₀, +) :: x 7 ;; in U(20) :: x 17
+T6.4 ;; |1| = :: x 1 ;; |3| = :: x 4 ;; |7| = :: x 4 ;; |9| = :: x 2 ;; Is U(10) cyclic? :: yn Y ;; Generators of Z₈ :: set \{1, 3, 5, 7\}
+E1.0 ;; Expected points :: x 0.2 ;; Answer it? :: yn Y
+E1.1 ;; :: x 87
