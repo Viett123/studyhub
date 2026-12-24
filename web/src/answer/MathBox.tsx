@@ -8,6 +8,14 @@ let last: MathfieldElement | null = null;
 /** Types into the box used last (for the symbol buttons). */
 export function insert(tex: string) { if (!last?.isConnected) return; last.dispatchEvent(new Event('an-insert')); last.executeCommand(['insert', tex, { focus: true, scrollIntoView: false } as any]); last.focus(); }
 
+/** Opens or closes the on-screen maths keyboard for the box used last. */
+export function keyboard() { const k = window.mathVirtualKeyboard; if (k.visible) { k.hide(); return; } if (!last?.isConnected) return; last.focus(); k.show({ animate: true });
+  // it can cover its own button, so Esc or a tap anywhere else closes it too
+  const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key !== 'Escape' : (e.composedPath() as Element[]).some(x => x.matches?.('math-field, .ML__keyboard, .an-syms'))) return; k.hide(); end(); };
+  const end = () => { document.removeEventListener('pointerdown', off, true); document.removeEventListener('keydown', off, true); };
+  document.addEventListener('pointerdown', off, true); document.addEventListener('keydown', off, true);
+}
+
 /** One pair of round brackets around everything? */
 const whole = (g: string) => { let d = 0; for (let i = 0; i < g.length; i++) { if (g[i] === '(') d++; else if (g[i] === ')' && !--d) return i === g.length - 1; } return false; };
 
@@ -25,10 +33,9 @@ export function MathBox({ value, onChange, onEnter, onMove, label, disabled, mar
       focus = () => { last = m; };
     let typed = true; const visual = () => { typed = false; };
     // A drawing pen (XP-Pen, Wacom …) can take the focus away again right after the tap: the box looks active but ignores the keyboard.
-    // So after every tap, make sure that the box really has it. A pen also gets a button for the on-screen maths keyboard.
+    // So after every tap, make sure that the box really has it.
     const timers: number[] = []; const live = () => document.activeElement === m && !!m.shadowRoot?.activeElement;
-    const settle = (e: Event) => {
-      if ((e as PointerEvent).pointerType === 'pen') host.current?.classList.add('pen');
+    const settle = () => {
       timers.splice(0).forEach(clearTimeout); for (const t of [90, 260]) timers.push(window.setTimeout(() => { if (!m.isConnected || m.readOnly || live()) return; const a = document.activeElement; if (a && a !== m && a.matches('input,textarea,button,math-field')) return; m.blur(); m.focus(); }, t));
     };
     /** what stands before the cursor in this root, power, numerator …; start is 0 on the main line */

@@ -373,7 +373,7 @@
  },
  {
   "n": 25,
-  "v": "1.24.1",
+  "v": "1.24.2",
   "date": "2026-12-24",
   "title": "Answer boxes and drawing pens",
   "parts": [
@@ -384,7 +384,7 @@
   ],
   "items": [
    "Tapping an answer box with a pen (XP-Pen, Wacom) keeps the keyboard in the box",
-   "After a pen tap, a small keyboard button in the box opens an on-screen maths keyboard that you can tap with the pen"
+   "The on-screen maths keyboard is one small button next to the symbols, not inside every box"
   ]
  }
 ]

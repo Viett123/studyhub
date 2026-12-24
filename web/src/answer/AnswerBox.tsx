@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { MathBox, insert } from './MathBox';
+import { MathBox, insert, keyboard } from './MathBox';
 import { tex } from './tex.ts';
 import { F } from '../components/ui';
 import { comma } from './check.ts';
@@ -97,5 +97,5 @@ const EXTRA: Partial<Record<Spec['t'], [string, string, string][]>> = { ivl: [['
 function Symbols({ kinds }: { kinds: Set<Spec['t']> }) {
   if (![...kinds].some(k => ['x', 'mat', 'tup', 'set', 'ivl', 'span', 'in'].includes(k))) return null;
   const list = [...BASE, ...(EXTRA.ivl && kinds.has('ivl') ? EXTRA.ivl : []), ...(kinds.has('set') ? EXTRA.set! : [])];
-  return <div className="an-syms" role="toolbar" aria-label="Maths symbols">{list.map(([show, ins, t]) => <button type="button" key={t} title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => insert(ins)}><M s={show} /></button>)}<span className="an-how">Type / for a fraction, ^ for a power, sqrt for a root.</span></div>;
+  return <div className="an-syms" role="toolbar" aria-label="Maths symbols">{list.map(([show, ins, t]) => <button type="button" key={t} title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => insert(ins)}><M s={show} /></button>)}<button type="button" title="On-screen maths keyboard" aria-label="On-screen maths keyboard" onMouseDown={e => e.preventDefault()} onClick={keyboard}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{ verticalAlign: 'middle' }}><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8" /></svg></button><span className="an-how">Type / for a fraction, ^ for a power, sqrt for a root.</span></div>;
 }
