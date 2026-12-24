@@ -24,6 +24,13 @@ export function MathBox({ value, onChange, onEnter, onMove, label, disabled, mar
     let sent = value; const input = () => { const v = m.getValue('latex'); if (v !== sent) { sent = v; cb.current.onChange(v); } }, // the input event can arrive after Enter: never report the same value twice
       focus = () => { last = m; };
     let typed = true; const visual = () => { typed = false; };
+    // A drawing pen (XP-Pen, Wacom …) can take the focus away again right after the tap: the box looks active but ignores the keyboard.
+    // So after every tap, make sure that the box really has it. A pen also gets a button for the on-screen maths keyboard.
+    const timers: number[] = []; const live = () => document.activeElement === m && !!m.shadowRoot?.activeElement;
+    const settle = (e: Event) => {
+      if ((e as PointerEvent).pointerType === 'pen') host.current?.classList.add('pen');
+      timers.splice(0).forEach(clearTimeout); for (const t of [90, 260]) timers.push(window.setTimeout(() => { if (!m.isConnected || m.readOnly || live()) return; const a = document.activeElement; if (a && a !== m && a.matches('input,textarea,button,math-field')) return; m.blur(); m.focus(); }, t));
+    };
     /** what stands before the cursor in this root, power, numerator …; start is 0 on the main line */
     const here = () => { const p = m.position; m.executeCommand('moveToGroupStart'); const start = m.position, before = m.getValue(start, p, 'latex').trim(); m.position = p; return { start, before }; };
     const open = (g: string) => { let d = 0; for (const c of g) d += c === '(' || c === '[' ? 1 : c === ')' || c === ']' ? -1 : 0; return d > 0; };
@@ -57,9 +64,9 @@ export function MathBox({ value, onChange, onEnter, onMove, label, disabled, mar
     // sqrt(…), 1/(…) and x^(…): the closing bracket also leaves the root, fraction or power, so typing on works as expected
     const close = (e: KeyboardEvent) => { if (e.key !== ')') return; const { start, before } = here(); if (start > 0 && before[0] === '(' && whole(before) && !inFraction()) m.executeCommand('moveAfterParent'); };
     const out = (e: Event) => { const d = (e as CustomEvent).detail?.direction; if (cb.current.onMove && d) { e.preventDefault(); cb.current.onMove(d); } };
-    m.addEventListener('input', input); m.addEventListener('focusin', focus); m.addEventListener('keydown', keys, { capture: true }); m.addEventListener('keyup', close); m.addEventListener('pointerdown', visual); m.addEventListener('an-insert', visual); m.addEventListener('move-out', out);
+    m.addEventListener('input', input); m.addEventListener('focusin', focus); m.addEventListener('keydown', keys, { capture: true }); m.addEventListener('keyup', close); m.addEventListener('pointerdown', visual); m.addEventListener('an-insert', visual); for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click']) m.addEventListener(t, settle); m.addEventListener('move-out', out);
     if (auto && !matchMedia('(pointer: coarse)').matches) setTimeout(() => m.isConnected && m.focus(), 60);
-    return () => { m.remove(); if (last === m) last = null; };
+    return () => { timers.forEach(clearTimeout); m.remove(); if (last === m) last = null; };
   }, []);
   useEffect(() => { const m = mf.current; if (m && m.getValue('latex') !== value && !m.hasFocus()) m.setValue(value, { silenceNotifications: true } as any); }, [value]);
   useEffect(() => { if (mf.current) mf.current.readOnly = !!disabled; }, [disabled]);

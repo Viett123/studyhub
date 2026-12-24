@@ -1,1 +1,390 @@
-[{"n": 1, "date": "2026-12-16", "title": "Lesson 14: Pipelining 1", "parts": ["Processor course"], "items": ["New lesson V7 with the laundry example, pipeline registers and the performance formulas"], "v": "1.1.0"}, {"n": 2, "date": "2026-12-16", "title": "Lesson 4b: register groups and calling convention", "parts": ["MIPS course"], "items": ["Why 32 registers, $t vs $s, $a/$v/$ra/$sp, and lw explained in detail"], "v": "1.2.0"}, {"n": 3, "date": "2026-12-16", "title": "MIPS from zero: 7 beginner lessons", "parts": ["MIPS from zero"], "items": ["Z1 to Z7: computer basics, bits and addresses, registers, first instructions, memory, decisions and loops, functions and the stack", "The step-through simulator now understands jal and jr"], "v": "1.3.0"}, {"n": 4, "date": "2026-12-16", "title": "Detailed answer keys for every Comp. Arch. question", "parts": ["Computer Architecture"], "items": ["327 exercises and 16 mock questions now have a detailed key: idea, steps, check, common trap", "Check yourself, flashcards, matching and multiple choice now show the key after you answer"], "v": "1.4.0"}, {"n": 5, "date": "2026-12-16", "title": "Your answers now stay after a refresh", "parts": ["All courses"], "items": ["Typed work, hints, revealed solutions, Check yourself answers and an open mock exam are kept", "A saved answer resets only when that question is updated"], "v": "1.5.0"}, {"n": 6, "v": "1.6.0", "date": "2026-12-16", "title": "Live MIPS runner in every code exercise, and version numbers", "parts": ["Computer Architecture"], "items": ["Exercises that ask for MIPS code now run your code as you type: registers appear with their values and update step by step", "Editable start values, and a button to run the model answer with the same values", "The site version is shown at the bottom of the sidebar, with a list of changes"]}, {"n": 7, "v": "1.7.0", "date": "2026-12-17", "title": "Law redesigned for multiple choice", "parts": ["Law and Data Protection"], "items": ["The 40 class-quiz questions, each with a detailed key: why the answer is right and why every other option is wrong", "Detailed keys for all 198 Law questions, plus 14 new scenario questions on choosing the lawful basis", "Timed multiple-choice mock in exam style: flag questions, submit, then a review with keys and a score per lesson", "New lessons: R6 (when processing is unlawful) and X2 (beating the multiple choice); R5 gets a lawful-basis picker", "Every lesson with multiple-choice questions now has an \"Exam-style questions\" part"]}, {"n": 8, "v": "1.8.0", "date": "2026-12-17", "title": "Step-by-step walkthroughs and three hints for every Comp. Arch. exercise", "parts": ["Computer Architecture", "Programming"], "items": ["Every Comp. Arch. exercise has three hints that get more specific, and a \"Walk me through it\" explanation: the words you need, then numbered steps you open one at a time, a way to check your answer, and the usual trap", "The walkthrough also appears after \"Show full solution\" and after checking your work step by step, and it remembers how far you got", "Fixed: Programming \"What does this print?\" exercises now show their code"]}, {"n": 9, "v": "1.9.0", "date": "2026-12-17", "title": "Intro CS: walkthroughs and hints for every exercise and multiple-choice question", "parts": ["Introduction to CS"], "items": ["All 148 Intro CS exercises have three hints and a step-by-step \"Walk me through it\"", "All 208 Intro CS multiple-choice questions have hints you can open before answering, a step-by-step explanation after, and why each wrong option is wrong", "Multiple-choice hints are hidden in the timed mock, as in a real exam"]}, {"n": 10, "v": "1.10.0", "date": "2026-12-17", "title": "Programming: step-by-step walkthroughs", "parts": ["Programming"], "items": ["Every Programming exercise now has 3 graded hints and a \"Walk me through it\" walkthrough that you open one step at a time", "All 94 Programming exam-style questions now have 2 hints before you answer, a step-by-step walkthrough after, and a note on why each wrong option is wrong", "Write-from-memory tasks (swap, argc/argv, linked lists, macros…) show the finished code built up line by line"]}, {"n": 11, "v": "1.11.0", "date": "2026-12-19", "title": "Lesson videos: Watch step", "parts": ["Processor course"], "items": ["New first step in lessons: Watch, a one-minute narrated 3D video", "First video: Lesson 11, building the datapath stage by stage (more coming)", "The local server now streams videos so you can scrub through them"]}, {"n": 12, "v": "1.12.0", "date": "2026-12-19", "title": "Five new lesson videos (16:9)", "parts": ["Computer Architecture"], "items": ["New narrated videos in the Watch step: N5 (2s complement), U1 (MIPS registers and memory), V4 (control unit, 3D), V5 (performance and Amdahl), V7 (pipelining)", "Videos now play at laptop size; the Lesson 11 vertical video still fits", "The reel engine (tools/reels) is in the repo, so more videos can be made from short scripts"]}, {"n": 13, "date": "2026-12-20", "title": "Lesson reels: 4-5 minute mini-classes", "parts": ["Processor course"], "items": ["Comp. Arch. Lessons 10, 12, 13, 14 (performance), 14 (pipelining 1) and 15 now have 4-5 minute narrated reels", "Each reel recaps the last lesson, lists today's parts, works one example step by step, gives you a problem to try, shows the trap and sums up", "Slower narration and a new sidekick, Pip"], "v": "1.13.0"}, {"n": 14, "v": "1.14.0", "date": "2026-12-21", "title": "Intro to CS: exam is 100% multiple choice", "parts": ["Intro to CS"], "items": ["The Intro to CS course page now states the confirmed format: 100% multiple choice, every lecture", "Practise with the timed MCQ mock (208 questions) and the exam questions in each lesson", "From the next update on, you'll see a 'What's new' summary when you come back to the site after an update"]}, {"n": 15, "v": "1.15.0", "date": "2026-12-21", "title": "Exam notices: new Notices page and updated exam info", "parts": ["Intro to CS", "Law", "Algebra", "Calculus"], "items": ["New Notices page in the main menu with every lecturer's exam announcement and what it means for your revision", "Intro to CS: about 10 multiple-choice + 5 written questions, 120 minutes, open book, calculator allowed", "Law: multiple choice + written questions", "Algebra: 8–10 questions, 90 minutes, 45% linear algebra / 55% general algebra, one cheat sheet, no calculator", "Calculus: the 10 exam topics are marked 'Exam topic' on the course page; calculator and a handwritten A4 sheet allowed", "The calendar shows each exam's format and allowed materials, and the .ics export includes them"]}, {"n": 16, "v": "1.16.0", "date": "2026-12-21", "title": "Final-format mock exams, must-study stars, written-answer practice", "parts": ["Computer Architecture", "Algebra", "Intro to CS", "Calculus", "Law", "Programming"], "items": ["New mock exams in the same shape as each real final (Mock exams tab, marked 'Same format as the final'): Comp. Arch. 8 written questions/120 min, Algebra 9 questions/90 min (45/55), Intro CS 10 MCQ + 5 written/120 min, Calculus one question per exam topic/90 min, Law 40 MCQ + 2 scenarios/90 min, Programming 50 MCQ/90 min", "Multiple-choice parts of a mock are marked automatically; written parts open a model answer and mark scheme to score yourself", "★ on the course page marks the lessons you must study to pass", "Intro CS: every lesson has a new 'Written answers' step with exam-style short answers, model answers and a mark scheme to tick off", "Law: exam is about 80% multiple choice and 20% written", "The old generic mocks were replaced by the final-format ones; real past papers stay"]}, {"n": 17, "v": "1.17.0", "date": "2026-12-22", "title": "The full Computer Architecture exam review video", "parts": ["Computer Architecture"], "items": ["A narrated review video at the top of the Computer Architecture page: ten parts, from MIPS and machine code to ISA design, the datapath, the A to K table, control and performance", "Press a part to jump to it; the page remembers where you stopped", "Exam scope added: everything after Part 1, no pipelining, 120 minutes, open book", "★ must-study lessons now match that scope (Part 1 and pipelining lessons no longer starred)"]}, {"n": 18, "v": "1.18.0", "date": "2026-12-23", "title": "Past subjects", "parts": ["Whole site"], "items": ["A course moves to Past subjects by itself once its exam is over; Computer Architecture is the first one there", "Past subjects no longer take space on Today, but every lesson, video, flashcard and mock still opens, and your progress is kept", "You can move any course there early, or bring one back, with a button on its course page"]}, {"n": 19, "v": "1.19.0", "date": "2026-12-23", "title": "Ovaltine: maths practice that checks your answer", "parts": ["Algebra", "Calculus"], "items": ["A new section in the sidebar with 1,449 Algebra and Calculus questions, kept apart, each with a worked solution", "Type maths with / or : for fractions and ^ for powers. Any correct form counts, so 4/2 and 2 are the same", "Useful feedback: wrong sign, wrong order, missing + C, not simplified yet, and which matrix entries are off", "Missed questions come back, and nothing is planned for after your exam", "Four Algebra past papers, with help or as a 90-minute exam", "Copy for AI puts the question, your answer and the solution on your clipboard, ready for the tutor skill"]}, {"n": 20, "v": "1.20.0", "date": "2026-12-24", "title": "Algebra in 2-minute videos", "parts": ["Algebra"], "items": ["64 short videos for the whole Algebra course: one idea each, with a picture first, then the why, an exam-style example and the usual trap", "They sit at the top of their lesson. Under each one: Understand, Remember for the exam, Common trap, and a quick self-check with a hidden answer", "A new Videos tab on the course page lists them all in order, ticks the ones you've watched and can play the next one by itself", "Two lecturer's exercises added: transposition ciphers (sheet Q26 and Q27)", "Fixed: the reason for det A₂ = 0 in Cramer's rule (D2) and the direction of the transposition cipher (T4)"]}, {"n": 21, "v": "1.21.0", "date": "2026-12-24", "title": "Ovaltine: maths you can watch, sprints, and a livelier mug", "parts": ["Algebra", "Calculus"], "items": ["See it move: eight animations you can play with. Remainders, inverses mod n, Euclid, row reduction on your own matrix, 2 × 2 matrices, tangents, Riemann sums, and sequences with the ε band", "After a wrong try, the matching animation and (in Algebra) the 2-minute video open right under the question", "Try one like it: after a miss, get another question on the same idea straight away", "Solutions you needed open one step at a time, so you can try to continue on your own", "3-minute sprint with your best score, Fix your mistakes, and a list of the topics you miss most", "The mug has a face now: it fills when you're right, thinks when you're not, and steams from three in a row", "A path from Today to Ovaltine: 20 stones, one per question, and the drink runs further along it as you practise"]}, {"n": 22, "v": "1.22.0", "date": "2026-12-24", "title": "A mixed study plan", "parts": ["Today", "Calendar"], "items": ["Intro CS, Law and Programming now start this week in small daily blocks, instead of one or two days before their exam", "The full roadmap on Today shows every subject of each day, and matches the KPI tracker"]}, {"n": 23, "v": "1.23.0", "date": "2026-12-24", "title": "Real formulas, and every equation checked", "parts": ["Algebra", "Calculus", "Intro CS", "Comp. Arch.", "Programming", "Law"], "items": ["Every equation is now drawn like in your textbook and in Ovaltine: real fractions, roots, powers, indices, integrals, limits and matrices, everywhere in the lessons", "All equations and numbers in the lessons, exercises, solutions and mocks were compared with the lecturers' files and calculated again", "Fixed, Algebra: Linear Systems sheet Q1 (S1), the parallelepiped from the Matrices sheet (D2, volume 11), and the Caesar question of the 2020 exam (T4 and mock): the answer is MES ZUFF, not SKY FALL", "Fixed, Calculus: exercise sheet 31d (L4) is (3 − √x)/(9 − x), and the integral estimate in I3 starts at 2, not √2", "Fixed, Intro CS: the CNN output size is rounded down, the training rule for the slides' loss ½(y − ŷ)², and the sign of −6.75", "Fixed, Comp. Arch.: a carry row in N6, two K-map explanations in W4, a MIPS loop in U6 and the carry in X2. Programming: the exam topic list is now complete", "Ovaltine Algebra: nine cut-off answers completed, four answer boxes repaired"]}, {"n": 24, "v": "1.24.0", "date": "2026-12-24", "title": "Type your answer and get it checked", "parts": ["Algebra", "Calculus", "Intro CS", "Programming"], "items": ["520 exercises now have real answer boxes instead of a writing box: a matrix gets a matrix to fill in, x and y each get their own box, and yes/no gets buttons", "New kinds: truth tables you tap, logic and Boolean formulas, tick all that apply, put in order, and what a program prints", "Equivalent answers count: 7/13 or 14/26, any correct basis, any order inside a set. When you are close, it says what is off", "Right the first time marks the exercise as solved. Right after a miss or a hint marks it as partly solved", "Proofs and explanations keep the writing box, and you can open a notes box everywhere"]}]
+[
+ {
+  "n": 1,
+  "date": "2026-12-16",
+  "title": "Lesson 14: Pipelining 1",
+  "parts": [
+   "Processor course"
+  ],
+  "items": [
+   "New lesson V7 with the laundry example, pipeline registers and the performance formulas"
+  ],
+  "v": "1.1.0"
+ },
+ {
+  "n": 2,
+  "date": "2026-12-16",
+  "title": "Lesson 4b: register groups and calling convention",
+  "parts": [
+   "MIPS course"
+  ],
+  "items": [
+   "Why 32 registers, $t vs $s, $a/$v/$ra/$sp, and lw explained in detail"
+  ],
+  "v": "1.2.0"
+ },
+ {
+  "n": 3,
+  "date": "2026-12-16",
+  "title": "MIPS from zero: 7 beginner lessons",
+  "parts": [
+   "MIPS from zero"
+  ],
+  "items": [
+   "Z1 to Z7: computer basics, bits and addresses, registers, first instructions, memory, decisions and loops, functions and the stack",
+   "The step-through simulator now understands jal and jr"
+  ],
+  "v": "1.3.0"
+ },
+ {
+  "n": 4,
+  "date": "2026-12-16",
+  "title": "Detailed answer keys for every Comp. Arch. question",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "327 exercises and 16 mock questions now have a detailed key: idea, steps, check, common trap",
+   "Check yourself, flashcards, matching and multiple choice now show the key after you answer"
+  ],
+  "v": "1.4.0"
+ },
+ {
+  "n": 5,
+  "date": "2026-12-16",
+  "title": "Your answers now stay after a refresh",
+  "parts": [
+   "All courses"
+  ],
+  "items": [
+   "Typed work, hints, revealed solutions, Check yourself answers and an open mock exam are kept",
+   "A saved answer resets only when that question is updated"
+  ],
+  "v": "1.5.0"
+ },
+ {
+  "n": 6,
+  "v": "1.6.0",
+  "date": "2026-12-16",
+  "title": "Live MIPS runner in every code exercise, and version numbers",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "Exercises that ask for MIPS code now run your code as you type: registers appear with their values and update step by step",
+   "Editable start values, and a button to run the model answer with the same values",
+   "The site version is shown at the bottom of the sidebar, with a list of changes"
+  ]
+ },
+ {
+  "n": 7,
+  "v": "1.7.0",
+  "date": "2026-12-17",
+  "title": "Law redesigned for multiple choice",
+  "parts": [
+   "Law and Data Protection"
+  ],
+  "items": [
+   "The 40 class-quiz questions, each with a detailed key: why the answer is right and why every other option is wrong",
+   "Detailed keys for all 198 Law questions, plus 14 new scenario questions on choosing the lawful basis",
+   "Timed multiple-choice mock in exam style: flag questions, submit, then a review with keys and a score per lesson",
+   "New lessons: R6 (when processing is unlawful) and X2 (beating the multiple choice); R5 gets a lawful-basis picker",
+   "Every lesson with multiple-choice questions now has an \"Exam-style questions\" part"
+  ]
+ },
+ {
+  "n": 8,
+  "v": "1.8.0",
+  "date": "2026-12-17",
+  "title": "Step-by-step walkthroughs and three hints for every Comp. Arch. exercise",
+  "parts": [
+   "Computer Architecture",
+   "Programming"
+  ],
+  "items": [
+   "Every Comp. Arch. exercise has three hints that get more specific, and a \"Walk me through it\" explanation: the words you need, then numbered steps you open one at a time, a way to check your answer, and the usual trap",
+   "The walkthrough also appears after \"Show full solution\" and after checking your work step by step, and it remembers how far you got",
+   "Fixed: Programming \"What does this print?\" exercises now show their code"
+  ]
+ },
+ {
+  "n": 9,
+  "v": "1.9.0",
+  "date": "2026-12-17",
+  "title": "Intro CS: walkthroughs and hints for every exercise and multiple-choice question",
+  "parts": [
+   "Introduction to CS"
+  ],
+  "items": [
+   "All 148 Intro CS exercises have three hints and a step-by-step \"Walk me through it\"",
+   "All 208 Intro CS multiple-choice questions have hints you can open before answering, a step-by-step explanation after, and why each wrong option is wrong",
+   "Multiple-choice hints are hidden in the timed mock, as in a real exam"
+  ]
+ },
+ {
+  "n": 10,
+  "v": "1.10.0",
+  "date": "2026-12-17",
+  "title": "Programming: step-by-step walkthroughs",
+  "parts": [
+   "Programming"
+  ],
+  "items": [
+   "Every Programming exercise now has 3 graded hints and a \"Walk me through it\" walkthrough that you open one step at a time",
+   "All 94 Programming exam-style questions now have 2 hints before you answer, a step-by-step walkthrough after, and a note on why each wrong option is wrong",
+   "Write-from-memory tasks (swap, argc/argv, linked lists, macros…) show the finished code built up line by line"
+  ]
+ },
+ {
+  "n": 11,
+  "v": "1.11.0",
+  "date": "2026-12-19",
+  "title": "Lesson videos: Watch step",
+  "parts": [
+   "Processor course"
+  ],
+  "items": [
+   "New first step in lessons: Watch, a one-minute narrated 3D video",
+   "First video: Lesson 11, building the datapath stage by stage (more coming)",
+   "The local server now streams videos so you can scrub through them"
+  ]
+ },
+ {
+  "n": 12,
+  "v": "1.12.0",
+  "date": "2026-12-19",
+  "title": "Five new lesson videos (16:9)",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "New narrated videos in the Watch step: N5 (2s complement), U1 (MIPS registers and memory), V4 (control unit, 3D), V5 (performance and Amdahl), V7 (pipelining)",
+   "Videos now play at laptop size; the Lesson 11 vertical video still fits",
+   "The reel engine (tools/reels) is in the repo, so more videos can be made from short scripts"
+  ]
+ },
+ {
+  "n": 13,
+  "date": "2026-12-20",
+  "title": "Lesson reels: 4-5 minute mini-classes",
+  "parts": [
+   "Processor course"
+  ],
+  "items": [
+   "Comp. Arch. Lessons 10, 12, 13, 14 (performance), 14 (pipelining 1) and 15 now have 4-5 minute narrated reels",
+   "Each reel recaps the last lesson, lists today's parts, works one example step by step, gives you a problem to try, shows the trap and sums up",
+   "Slower narration and a new sidekick, Pip"
+  ],
+  "v": "1.13.0"
+ },
+ {
+  "n": 14,
+  "v": "1.14.0",
+  "date": "2026-12-21",
+  "title": "Intro to CS: exam is 100% multiple choice",
+  "parts": [
+   "Intro to CS"
+  ],
+  "items": [
+   "The Intro to CS course page now states the confirmed format: 100% multiple choice, every lecture",
+   "Practise with the timed MCQ mock (208 questions) and the exam questions in each lesson",
+   "From the next update on, you'll see a 'What's new' summary when you come back to the site after an update"
+  ]
+ },
+ {
+  "n": 15,
+  "v": "1.15.0",
+  "date": "2026-12-21",
+  "title": "Exam notices: new Notices page and updated exam info",
+  "parts": [
+   "Intro to CS",
+   "Law",
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "New Notices page in the main menu with every lecturer's exam announcement and what it means for your revision",
+   "Intro to CS: about 10 multiple-choice + 5 written questions, 120 minutes, open book, calculator allowed",
+   "Law: multiple choice + written questions",
+   "Algebra: 8–10 questions, 90 minutes, 45% linear algebra / 55% general algebra, one cheat sheet, no calculator",
+   "Calculus: the 10 exam topics are marked 'Exam topic' on the course page; calculator and a handwritten A4 sheet allowed",
+   "The calendar shows each exam's format and allowed materials, and the .ics export includes them"
+  ]
+ },
+ {
+  "n": 16,
+  "v": "1.16.0",
+  "date": "2026-12-21",
+  "title": "Final-format mock exams, must-study stars, written-answer practice",
+  "parts": [
+   "Computer Architecture",
+   "Algebra",
+   "Intro to CS",
+   "Calculus",
+   "Law",
+   "Programming"
+  ],
+  "items": [
+   "New mock exams in the same shape as each real final (Mock exams tab, marked 'Same format as the final'): Comp. Arch. 8 written questions/120 min, Algebra 9 questions/90 min (45/55), Intro CS 10 MCQ + 5 written/120 min, Calculus one question per exam topic/90 min, Law 40 MCQ + 2 scenarios/90 min, Programming 50 MCQ/90 min",
+   "Multiple-choice parts of a mock are marked automatically; written parts open a model answer and mark scheme to score yourself",
+   "★ on the course page marks the lessons you must study to pass",
+   "Intro CS: every lesson has a new 'Written answers' step with exam-style short answers, model answers and a mark scheme to tick off",
+   "Law: exam is about 80% multiple choice and 20% written",
+   "The old generic mocks were replaced by the final-format ones; real past papers stay"
+  ]
+ },
+ {
+  "n": 17,
+  "v": "1.17.0",
+  "date": "2026-12-22",
+  "title": "The full Computer Architecture exam review video",
+  "parts": [
+   "Computer Architecture"
+  ],
+  "items": [
+   "A narrated review video at the top of the Computer Architecture page: ten parts, from MIPS and machine code to ISA design, the datapath, the A to K table, control and performance",
+   "Press a part to jump to it; the page remembers where you stopped",
+   "Exam scope added: everything after Part 1, no pipelining, 120 minutes, open book",
+   "★ must-study lessons now match that scope (Part 1 and pipelining lessons no longer starred)"
+  ]
+ },
+ {
+  "n": 18,
+  "v": "1.18.0",
+  "date": "2026-12-23",
+  "title": "Past subjects",
+  "parts": [
+   "Whole site"
+  ],
+  "items": [
+   "A course moves to Past subjects by itself once its exam is over; Computer Architecture is the first one there",
+   "Past subjects no longer take space on Today, but every lesson, video, flashcard and mock still opens, and your progress is kept",
+   "You can move any course there early, or bring one back, with a button on its course page"
+  ]
+ },
+ {
+  "n": 19,
+  "v": "1.19.0",
+  "date": "2026-12-23",
+  "title": "Ovaltine: maths practice that checks your answer",
+  "parts": [
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "A new section in the sidebar with 1,449 Algebra and Calculus questions, kept apart, each with a worked solution",
+   "Type maths with / or : for fractions and ^ for powers. Any correct form counts, so 4/2 and 2 are the same",
+   "Useful feedback: wrong sign, wrong order, missing + C, not simplified yet, and which matrix entries are off",
+   "Missed questions come back, and nothing is planned for after your exam",
+   "Four Algebra past papers, with help or as a 90-minute exam",
+   "Copy for AI puts the question, your answer and the solution on your clipboard, ready for the tutor skill"
+  ]
+ },
+ {
+  "n": 20,
+  "v": "1.20.0",
+  "date": "2026-12-24",
+  "title": "Algebra in 2-minute videos",
+  "parts": [
+   "Algebra"
+  ],
+  "items": [
+   "64 short videos for the whole Algebra course: one idea each, with a picture first, then the why, an exam-style example and the usual trap",
+   "They sit at the top of their lesson. Under each one: Understand, Remember for the exam, Common trap, and a quick self-check with a hidden answer",
+   "A new Videos tab on the course page lists them all in order, ticks the ones you've watched and can play the next one by itself",
+   "Two lecturer's exercises added: transposition ciphers (sheet Q26 and Q27)",
+   "Fixed: the reason for det A₂ = 0 in Cramer's rule (D2) and the direction of the transposition cipher (T4)"
+  ]
+ },
+ {
+  "n": 21,
+  "v": "1.21.0",
+  "date": "2026-12-24",
+  "title": "Ovaltine: maths you can watch, sprints, and a livelier mug",
+  "parts": [
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "See it move: eight animations you can play with. Remainders, inverses mod n, Euclid, row reduction on your own matrix, 2 × 2 matrices, tangents, Riemann sums, and sequences with the ε band",
+   "After a wrong try, the matching animation and (in Algebra) the 2-minute video open right under the question",
+   "Try one like it: after a miss, get another question on the same idea straight away",
+   "Solutions you needed open one step at a time, so you can try to continue on your own",
+   "3-minute sprint with your best score, Fix your mistakes, and a list of the topics you miss most",
+   "The mug has a face now: it fills when you're right, thinks when you're not, and steams from three in a row",
+   "A path from Today to Ovaltine: 20 stones, one per question, and the drink runs further along it as you practise"
+  ]
+ },
+ {
+  "n": 22,
+  "v": "1.22.0",
+  "date": "2026-12-24",
+  "title": "A mixed study plan",
+  "parts": [
+   "Today",
+   "Calendar"
+  ],
+  "items": [
+   "Intro CS, Law and Programming now start this week in small daily blocks, instead of one or two days before their exam",
+   "The full roadmap on Today shows every subject of each day, and matches the KPI tracker"
+  ]
+ },
+ {
+  "n": 23,
+  "v": "1.23.0",
+  "date": "2026-12-24",
+  "title": "Real formulas, and every equation checked",
+  "parts": [
+   "Algebra",
+   "Calculus",
+   "Intro CS",
+   "Comp. Arch.",
+   "Programming",
+   "Law"
+  ],
+  "items": [
+   "Every equation is now drawn like in your textbook and in Ovaltine: real fractions, roots, powers, indices, integrals, limits and matrices, everywhere in the lessons",
+   "All equations and numbers in the lessons, exercises, solutions and mocks were compared with the lecturers' files and calculated again",
+   "Fixed, Algebra: Linear Systems sheet Q1 (S1), the parallelepiped from the Matrices sheet (D2, volume 11), and the Caesar question of the 2020 exam (T4 and mock): the answer is MES ZUFF, not SKY FALL",
+   "Fixed, Calculus: exercise sheet 31d (L4) is (3 − √x)/(9 − x), and the integral estimate in I3 starts at 2, not √2",
+   "Fixed, Intro CS: the CNN output size is rounded down, the training rule for the slides' loss ½(y − ŷ)², and the sign of −6.75",
+   "Fixed, Comp. Arch.: a carry row in N6, two K-map explanations in W4, a MIPS loop in U6 and the carry in X2. Programming: the exam topic list is now complete",
+   "Ovaltine Algebra: nine cut-off answers completed, four answer boxes repaired"
+  ]
+ },
+ {
+  "n": 24,
+  "v": "1.24.0",
+  "date": "2026-12-24",
+  "title": "Type your answer and get it checked",
+  "parts": [
+   "Algebra",
+   "Calculus",
+   "Intro CS",
+   "Programming"
+  ],
+  "items": [
+   "520 exercises now have real answer boxes instead of a writing box: a matrix gets a matrix to fill in, x and y each get their own box, and yes/no gets buttons",
+   "New kinds: truth tables you tap, logic and Boolean formulas, tick all that apply, put in order, and what a program prints",
+   "Equivalent answers count: 7/13 or 14/26, any correct basis, any order inside a set. When you are close, it says what is off",
+   "Right the first time marks the exercise as solved. Right after a miss or a hint marks it as partly solved",
+   "Proofs and explanations keep the writing box, and you can open a notes box everywhere"
+  ]
+ },
+ {
+  "n": 25,
+  "v": "1.24.1",
+  "date": "2026-12-24",
+  "title": "Answer boxes and drawing pens",
+  "parts": [
+   "Algebra",
+   "Calculus",
+   "Intro CS",
+   "Programming"
+  ],
+  "items": [
+   "Tapping an answer box with a pen (XP-Pen, Wacom) keeps the keyboard in the box",
+   "After a pen tap, a small keyboard button in the box opens an on-screen maths keyboard that you can tap with the pen"
+  ]
+ }
+]
