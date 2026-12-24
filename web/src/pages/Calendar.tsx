@@ -90,7 +90,7 @@ export function CalendarPage({ courses }: { courses: Course[] }) {
             {pl ? <div className="day-plan">
               <h3>Plan</h3>
               <p><span className={'dot hue-' + byId[pl.course]?.hue} /> <a href={href('/c/' + pl.course)}><b>{byId[pl.course]?.name}</b></a>: {pl.main}</p>
-              {pl.side && <p className="muted small">Side slot: {pl.side}</p>}
+              {pl.side && <p className="muted small">Then: {pl.side}</p>}
               {pl.check && <p className="muted small">Check: {pl.check}</p>}
             </div> : !ex.length && <p className="muted">No roadmap block on this day.</p>}
             {(focusOn[sel] || actsOn[sel]) ? <p className="small">You focused {focusOn[sel] || 0} min and did {actsOn[sel] || 0} study actions.</p> : null}

@@ -56,14 +56,14 @@ export function Today({ courses }: { courses: Course[] }) {
           {plan ? <ol className="todo">
             {last && <li><a href={href(`/c/${s.last!.course}/t/${last.id}`)}><b>Continue</b> {last.id} · {plain(last.title)}</a></li>}
             <li><a href={href('/c/' + plan.course)}><b>Main block</b> {plan.main}</a></li>
-            {plan.side && <li><span><b>Side slot</b> {plan.side}</span></li>}
+            {plan.side && <li><span><b>Then</b> {plan.side}</span></li>}
             {plan.check && <li><span><b>Check before bed</b> {plan.check}</span></li>}
             {due.filter(x => x.n).map(x => <li key={x.c.id}><a href={href(`/c/${x.c.id}/cards`)}><b>Flashcards</b> {x.n} due in {x.c.short}</a></li>)}
           </ol> : <p>No plan left.</p>}
           <details className="road"><summary>Full roadmap to 7 Jan</summary>
             <table><tbody>{ROADMAP.map(d => <tr key={d.date} className={d.date === iso ? 'now' : d.date < iso ? 'past' : ''}>
               <td>{new Date(d.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</td>
-              <td>{d.exam && <b className="examtag">{byId[d.exam]?.short} exam</b>} <span className={'dot hue-' + byId[d.course]?.hue} /> {d.main}</td></tr>)}</tbody></table>
+              <td>{d.exam && <b className="examtag">{byId[d.exam]?.short} exam</b>} <span className={'dot hue-' + byId[d.course]?.hue} /> {d.main}{d.side && <><br /><small className="muted">Then {d.side}</small></>}</td></tr>)}</tbody></table>
           </details>
         </section>
 

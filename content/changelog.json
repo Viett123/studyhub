@@ -314,5 +314,19 @@
    "The mug has a face now: it fills when you're right, thinks when you're not, and steams from three in a row",
    "A path from Today to Ovaltine: 20 stones, one per question, and the drink runs further along it as you practise"
   ]
+ },
+ {
+  "n": 22,
+  "v": "1.22.0",
+  "date": "2026-12-24",
+  "title": "A mixed study plan",
+  "parts": [
+   "Today",
+   "Calendar"
+  ],
+  "items": [
+   "Intro CS, Law and Programming now start this week in small daily blocks, instead of one or two days before their exam",
+   "The full roadmap on Today shows every subject of each day, and matches the KPI tracker"
+  ]
  }
 ]
