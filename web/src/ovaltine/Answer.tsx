@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { MathBox, insert } from './MathBox';
+import { MathBox, insert, keyboard } from './MathBox';
 import { tex } from './tex.ts';
 import { comma, type Given, type Part, type Result, type Spec } from './check.ts';
 
@@ -57,7 +57,7 @@ const EXTRA: Partial<Record<string, [string, string, string][]>> = { x: [['|x|',
 function Symbols({ kinds }: { kinds: Set<string> }) {
   if (![...kinds].some(k => !['pick', 'txt', 'cyc', 'lin'].includes(k))) return null;
   const list = [...BASE, ...['x', 'ivl', 'set'].flatMap(k => kinds.has(k) || (k === 'x' && kinds.has('mat')) ? EXTRA[k]! : [])];
-  return <div className="ov-syms" role="toolbar" aria-label="Maths symbols">{list.map(([show, ins, t]) => <button type="button" key={t} title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => insert(ins)}><M s={show} /></button>)}<span className="ov-how">Type / or : for a fraction and ^ for a power. Use brackets to keep terms together, as on a calculator.</span></div>;
+  return <div className="ov-syms" role="toolbar" aria-label="Maths symbols">{list.map(([show, ins, t]) => <button type="button" key={t} title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => insert(ins)}><M s={show} /></button>)}<button type="button" title="On-screen maths keyboard" aria-label="On-screen maths keyboard" onMouseDown={e => e.preventDefault()} onClick={keyboard}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{ verticalAlign: 'middle' }}><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8" /></svg></button><span className="ov-how">Type / or : for a fraction and ^ for a power. Use brackets to keep terms together, as on a calculator.</span></div>;
 }
 /** The learner's answer as text, for copying and for disputes. */
 export function givenText(parts: Part[], given: Given[]): string {

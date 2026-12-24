@@ -386,5 +386,18 @@
    "Tapping an answer box with a pen (XP-Pen, Wacom) keeps the keyboard in the box",
    "The on-screen maths keyboard is one small button next to the symbols, not inside every box"
   ]
+ },
+ {
+  "n": 26,
+  "v": "1.24.3",
+  "date": "2026-12-24",
+  "title": "Drawing pens in Ovaltine",
+  "parts": [
+   "Ovaltine"
+  ],
+  "items": [
+   "Tapping an answer box with a pen now keeps the keyboard in the box, like in the lessons",
+   "One small button next to the symbols opens an on-screen maths keyboard. Esc or a tap elsewhere closes it"
+  ]
  }
 ]
