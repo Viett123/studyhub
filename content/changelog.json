@@ -399,5 +399,17 @@
    "Tapping an answer box with a pen now keeps the keyboard in the box, like in the lessons",
    "One small button next to the symbols opens an on-screen maths keyboard. Esc or a tap elsewhere closes it"
   ]
+ },
+ {
+  "n": 27,
+  "v": "1.24.4",
+  "date": "2026-12-24",
+  "title": "The Ovaltine cup is watching",
+  "parts": [
+   "Ovaltine"
+  ],
+  "items": [
+   "The cup's eyes follow your mouse or pen, everywhere the cup appears"
+  ]
  }
 ]

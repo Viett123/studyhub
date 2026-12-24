@@ -7,7 +7,7 @@
 .mug-stream{fill:var(--malt);transform-origin:50% -14px;transform:scaleY(0)}
 .pour .mug-stream{animation:ov-pour .9s ease-in-out}.pour .mug-wave{animation:ov-slosh 1.3s ease-out}
 .mug-eyes circle{fill:#fff}.mug-eyes .mug-pupils circle{fill:#23180f}
-.mug-eyes{transform-origin:52px 56px;animation:ov-blink 5.5s infinite}.mug-pupils{transition:transform .2s ease-out}
+.mug-eyes{transform-origin:52px 56px;animation:ov-blink 5.5s infinite}.mug-pupils{transition:transform .12s ease-out}
 .m-hmm .mug-pupils{transform:translate(-2px,2px)}.m-happy .mug-pupils{transform:translateY(-1.5px)}
 .mug-mouth{fill:none;stroke:#23180f;stroke-width:3.2;stroke-linecap:round}
 [data-mode="dark"] .mug-mouth{stroke:#fff}
