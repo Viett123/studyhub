@@ -4,6 +4,9 @@ import { checkPart, type Given, type Result } from './check.ts';
 import { copy, forAI } from './copy.ts';
 import { dispute, record, type CourseId, type Deck, type Outcome, type Q } from './data.ts';
 import { card } from './tex.ts';
+import { MOVES, moveFor, useVideo } from './links.ts';
+import { Move } from './Moves';
+import { href } from '../lib/router';
 
 export const Card = ({ html, className = '' }: { html: string; className?: string }) => { const h = useMemo(() => card(html), [html]); return <div className={'ov-card ' + className} dangerouslySetInnerHTML={{ __html: h }} />; };
 const mathsOf = (html: string) => [...html.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)].map(m => m[1] ?? m[2]);
@@ -22,20 +25,31 @@ export function CopyAI({ deck, q, course, given, solved, feedback, primary }: { 
     <span className="ov-copied" role="status">{st === 'ok' && pic ? 'Pictures are not copied. Add a screenshot.' : st === 'no' ? 'Copying is blocked in this browser.' : ''}</span></span>;
 }
 
-export function Solution({ q, open = true }: { q: Q; open?: boolean }) {
-  const [show, setShow] = useState(open);
+/** `steps`: show the working one step at a time. */
+export function Solution({ q, open = true, steps = false }: { q: Q; open?: boolean; steps?: boolean }) {
+  const [show, setShow] = useState(open), [n, setN] = useState(steps ? 1 : q.e.length), more = q.e.length - n;
   return <section className="ov-sol"><h3>Answer</h3><Card html={q.a} className="ov-a" />
-    {q.e.length > 0 && (show ? <><h3>How to get there</h3>{q.e.map((e, i) => <Card key={i} html={e} />)}</> : <button type="button" className="btn sm" onClick={() => setShow(true)}>Show how to get there</button>)}</section>;
+    {q.e.length > 0 && (show ? <><h3>How to get there</h3>{q.e.slice(0, n).map((e, i) => <Card key={i} html={e} className={steps && i ? 'ov-in' : ''} />)}{more > 0 && <div className="ov-do ov-more"><button type="button" className="btn sm" onClick={() => setN(n + 1)}>Next step</button><button type="button" className="btn sm ghost" onClick={() => setN(q.e.length)}>Show all {q.e.length} steps</button></div>}</> : <button type="button" className="btn sm" onClick={() => setShow(true)}>Show how to get there</button>)}</section>;
 }
 
-interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o: Outcome) => void; last?: boolean }
-export function Question({ deck, q, course, exam, onNext, last }: Props) {
+/** The short lesson video and the moving picture that fit this question. */
+function Aids({ deck, q, course, on }: { deck: Deck; q: Q; course: CourseId; on: boolean }) {
+  const vid = useVideo(course, deck, q, on), mv = moveFor(course, deck, q), [open, setOpen] = useState<'' | 'v' | 'm'>('');
+  if (!on || (!vid && !mv)) return null;
+  const b = (k: 'v' | 'm', l: string) => <button type="button" className={'btn sm' + (open === k ? ' on' : '')} aria-expanded={open === k} onClick={() => setOpen(open === k ? '' : k)}>{l}</button>;
+  return <section className="ov-aids"><div className="ov-do">{vid && b('v', 'Watch: ' + vid.v.title)}{mv && b('m', 'See it move: ' + MOVES[mv].name)}</div>
+    {open === 'v' && vid && <div className="ov-vid ov-in"><video controls autoPlay playsInline src={vid.v.src} poster={vid.v.src.replace(/\.mp4$/, '.jpg')} /><a href={href(`/c/${course}/t/${vid.t.id}`)}>Open the whole lesson</a></div>}
+    {open === 'm' && mv && <div className="ov-in"><Move id={mv} /></div>}</section>;
+}
+
+interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o: Outcome, like?: Q) => void; onMark?: (m: Outcome | 'wrong') => void; like?: Q; last?: boolean }
+export function Question({ deck, q, course, exam, onNext, onMark, like, last }: Props) {
   const [given, setGiven] = useState<Given[]>(() => (q.p || []).map(() => null)), [res, setRes] = useState<{ r: Result[]; verdict: string } | null>(null);
   const [tries, setTries] = useState(0), [steps, setSteps] = useState(0), [done, setDone] = useState<Outcome | null>(null), [shown, setShown] = useState(false);
   const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0;
-  const finish = (o: Outcome) => { if (done) return; setDone(o); record(course, q, o, exam); };
+  const finish = (o: Outcome) => { if (done) return; setDone(o); record(course, q, o, exam); onMark?.(o); };
   const set = (i: number, g: Given) => { setGiven(x => x.map((y, j) => j === i ? g : y)); setRes(x => x && { ...x, verdict: '', r: x.r.map((y, j) => j === i ? null as any : y) }); };
-  const submit = () => { if (done) return onNext(done); const c = check(q, given); setRes(c); if (c.verdict === 'right') finish(tries || steps ? 'helped' : 'clean'); else if (c.verdict === 'wrong') setTries(t => t + 1); };
+  const submit = () => { if (done) return onNext(done); const c = check(q, given); setRes(c); if (c.verdict === 'right') finish(tries || steps ? 'helped' : 'clean'); else if (c.verdict === 'wrong') { setTries(t => t + 1); onMark?.('wrong'); } };
   const giveUp = () => { setShown(true); finish('missed'); };
   const step = () => { if (steps + 1 >= q.e.length) return giveUp(); setSteps(s => s + 1); };
   useEffect(() => { if (done) setTimeout(() => next.current?.focus({ preventScroll: true }), 40); }, [done]);
@@ -58,7 +72,8 @@ export function Question({ deck, q, course, exam, onNext, last }: Props) {
 
     {steps > 0 && !solved && <section className="ov-steps" aria-live="polite"><h3>{steps <= hints ? 'Hint' : 'First steps'}</h3>{q.e.slice(0, steps).map((e, i) => <Card key={i} html={e} />)}</section>}
 
-    {(res?.verdict === 'right' || res?.verdict === 'wrong' || done === 'missed') && q.p && <div className={'ov-verdict ' + (res?.verdict === 'right' ? 'ok' : done ? 'end' : 'no')} role="status">
+    {(res?.verdict === 'right' || res?.verdict === 'wrong' || done === 'missed') && q.p && <div key={res?.verdict === 'right' ? 'ok' : done ? 'end' : 'no' + tries} className={'ov-verdict ' + (res?.verdict === 'right' ? 'ok' : done ? 'end' : 'no')} role="status">
+      {res?.verdict === 'right' && <svg className="ov-check" viewBox="0 0 20 20" width="20" height="20" aria-hidden><path pathLength={1} d="M4 10.5l4 4 8-9" /></svg>}
       <b>{res?.verdict === 'right' ? (tries || steps ? 'Right, with some help.' : 'Right.') : done === 'missed' ? 'This one comes back soon.' : 'Not yet.'}</b>{say && <span>{say.replace(/^Not yet\. /, '')}</span>}</div>}
 
     <div className="ov-do">
@@ -68,9 +83,10 @@ export function Question({ deck, q, course, exam, onNext, last }: Props) {
         {tries > 0 && <button type="button" className="btn ghost ov-dispute" onClick={() => { dispute(q, course, text); setShown(true); finish('clean'); }}>My answer is right</button>}</>}
       {!q.p && !shown && <><button type="button" className="btn primary" onClick={() => setShown(true)}>Show the solution</button>{hints > steps && <button type="button" className="btn" onClick={() => setSteps(s => s + 1)}>{steps ? 'Another hint' : 'Get a hint'}</button>}</>}
       {!q.p && shown && !done && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn g-' + o} onClick={() => { finish(o); onNext(o); }}>{l}</button>)}</div>}
-      {done && q.p && <><button type="button" className="btn primary" ref={next} onClick={() => onNext(done)}>{last ? 'Finish' : 'Next question'}</button><CopyAI primary deck={deck} q={q} course={course} given={text} solved feedback={say} /></>}
+      {done && q.p && <><button type="button" className="btn primary" ref={next} onClick={() => onNext(done)}>{last ? 'Finish' : 'Next question'}</button>{like && done !== 'clean' && <button type="button" className="btn" onClick={() => onNext(done, like)}>Try one like it</button>}<CopyAI primary deck={deck} q={q} course={course} given={text} solved feedback={say} /></>}
     </div>
     {done && q.m && res?.verdict === 'right' && <p className="ov-how">Only the main result was checked. Compare the rest with the full answer below.</p>}
-    {solved && <Solution q={q} open={done !== 'clean' || !q.p} />}
+    <Aids deck={deck} q={q} course={course} on={solved || tries > 0} />
+    {solved && <Solution q={q} open={done !== 'clean' || !q.p} steps={!!q.p && done !== 'clean' && q.e.length > 2} />}
   </article>;
 }

@@ -39,6 +39,7 @@ export interface AppState {
   focus?: { at: number; min: number; course?: string; label?: string }[];
   notes?: Record<string, { text: string; done?: boolean }[]>;
   ov?: Record<string, CardState>;          // Ovaltine: key question id
+  ovBest?: Record<string, number>;         // Ovaltine: best sprint, key course
   ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
   watched?: Record<string, number>; // videos watched to the end: key course:video id
   past?: Record<string, boolean>; // set by hand: true = in Past subjects, false = kept with the current courses

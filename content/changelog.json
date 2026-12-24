@@ -295,5 +295,23 @@
    "Two lecturer's exercises added: transposition ciphers (sheet Q26 and Q27)",
    "Fixed: the reason for det A₂ = 0 in Cramer's rule (D2) and the direction of the transposition cipher (T4)"
   ]
+ },
+ {
+  "n": 21,
+  "v": "1.21.0",
+  "date": "2026-12-24",
+  "title": "Ovaltine: maths you can watch, sprints, and a livelier mug",
+  "parts": [
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "See it move: eight animations you can play with. Remainders, inverses mod n, Euclid, row reduction on your own matrix, 2 × 2 matrices, tangents, Riemann sums, and sequences with the ε band",
+   "After a wrong try, the matching animation and (in Algebra) the 2-minute video open right under the question",
+   "Try one like it: after a miss, get another question on the same idea straight away",
+   "Solutions you needed open one step at a time, so you can try to continue on your own",
+   "3-minute sprint with your best score, Fix your mistakes, and a list of the topics you miss most",
+   "The mug has a face now: it fills when you're right, thinks when you're not, and steams from three in a row"
+  ]
  }
 ]

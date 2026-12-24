@@ -53,3 +53,31 @@ export function mix(d: Deck, minutes: number): Q[] {
 }
 /** One chapter: due and new questions in the deck's order; everything again once it is all done. */
 export function chapter(d: Deck, c: number): Q[] { const s = getState(), all = d.q.filter(q => q.c === c); const open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return open.length ? open : all; }
+
+// ---------- mistakes, topics, similar questions ----------
+/** Missed and not yet put right. One right answer takes it off the list (the normal review still follows). */
+export const isMistake = (c?: CardState) => !!c && c.lapses > 0 && c.box <= 1 && due(c);
+export function mistakes(d: Deck, s = getState()): Q[] { return d.q.filter(q => !q.d && isMistake(stateOf(s, q))).sort((a, b) => stateOf(s, b)!.last - stateOf(s, a)!.last); }
+export interface Weak { k: number; name: string; miss: number; tries: number }
+/** Topics where at least a quarter of the tries went wrong, worst first. */
+export function weakTopics(d: Deck, s: AppState): Weak[] {
+  const m = new Map<number, Weak & { seen: number }>();
+  for (const q of d.q) { const c = !q.d && stateOf(s, q); if (!c) continue; for (const k of q.k || []) { const w = m.get(k) || { k, name: d.skills[k], miss: 0, tries: 0, seen: 0 }; w.seen++; w.miss += c.lapses; w.tries += c.reps; m.set(k, w); } }
+  return [...m.values()].filter(w => w.seen > 1 && w.miss > 1 && w.miss / w.tries >= .25).sort((a, b) => b.miss / b.tries - a.miss / a.tries || b.miss - a.miss).slice(0, 5);
+}
+/** One topic: open questions first, about ten minutes' worth. Past-paper questions stay unseen. */
+export function topic(d: Deck, k: number): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && q.k?.includes(k)), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return fill(shuffle(open.length ? open : all), 600); }
+/** Another question on the same idea: the same exercise with other numbers, then the same main topic, then its neighbour in the deck. */
+export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {
+  const s = getState(), no = new Set(skip), stem = (x: string) => x.replace(/[a-z]$/, ''), at = d.q.indexOf(q); let best: Q | undefined, top = -1e9;
+  d.q.forEach((x, i) => {
+    if (x === q || x.d || d.chapters[x.c].exam || no.has(x.id) || !x.p !== !q.p) return;
+    const same = (x.k || []).filter(k => q.k?.includes(k)).length, kin = stem(x.id) === stem(q.id);
+    if (q.k ? !same : x.c !== q.c || (!kin && Math.abs(i - at) > 12)) return; // must share a topic, or sit right next to it where topics are missing
+    const v = (kin ? 6 : 0) + (x.c === q.c ? 5 : 0) + same * 2 + (q.k && x.k?.[0] === q.k[0] ? 2 : 0) - (x.k ? (x.k.length - same) * .5 : 0) - (stateOf(s, x) ? 3 : 0) - Math.min(1, Math.abs(i - at) / 100);
+    if (v > top) { top = v; best = x; }
+  });
+  return best;
+}
+/** Sprint: quick questions with one blank. */
+export const quick = (d: Deck) => { const s = getState(); return shuffle(d.q.filter(q => !q.d && !q.m && q.p?.length === 1 && q.t <= 90 && !/<img/.test(q.q) && !d.chapters[q.c].exam && !['mat', 'none', 'txt'].includes(q.p[0].s.t))).sort((a, b) => +!!stateOf(s, a) - +!!stateOf(s, b)); };

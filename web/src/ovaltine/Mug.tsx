@@ -1,11 +1,20 @@
-/** The mug fills up as you practise. value: 0 to 1. */
-export function Mug({ value, size = 96, label }: { value: number; size?: number; label?: string }) {
-  const v = Math.max(0, Math.min(1, value)), y = 92 - 66 * v;
-  return <svg className={'ov-mug' + (v >= 1 ? ' full' : '')} viewBox="0 0 120 112" width={size} height={size * 112 / 120} role="img" aria-label={label || `${Math.round(v * 100)}% full`}>
-    <defs><clipPath id={'mugclip' + size}><path d="M20 24h64v52a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18z" /></clipPath></defs>
+import { useEffect, useRef, useState } from 'react';
+
+export type Mood = 'calm' | 'happy' | 'hmm';
+const MOUTH: Record<Mood, string> = { calm: 'M46 69q6 4 12 0', happy: 'M44 67q8 11 16 0', hmm: 'M47 71q5-4 10 0' };
+let n = 0;
+/** The mug fills up as you practise. value: 0 to 1. A new `beat` pours some in; `hot` lets it steam. */
+export function Mug({ value, size = 96, label, mood = 'calm', beat = 0, hot }: { value: number; size?: number; label?: string; mood?: Mood; beat?: number; hot?: boolean }) {
+  const v = Math.max(0, Math.min(1, value)), y = 92 - 66 * v, [id] = useState(() => 'mug' + ++n), first = useRef(beat), [pour, setPour] = useState(false);
+  useEffect(() => { if (beat === first.current) return; first.current = beat; setPour(false); const a = requestAnimationFrame(() => setPour(true)), t = setTimeout(() => setPour(false), 1300); return () => { cancelAnimationFrame(a); clearTimeout(t); }; }, [beat]);
+  return <svg className={`ov-mug m-${mood}${v >= 1 || hot ? ' full' : ''}${pour ? ' pour' : ''}`} viewBox="0 0 120 112" width={size} height={size * 112 / 120} role="img" aria-label={label || `${Math.round(v * 100)}% full`}>
+    <defs><clipPath id={id}><path d="M20 24h64v52a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18z" /></clipPath></defs>
     <path className="mug-in" d="M20 24h64v52a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18z" />
-    <g clipPath={`url(#mugclip${size})`}>{v > 0 && <g className="mug-milk" style={{ transform: `translateY(${y}px)` }}><path d="M-40 4q15-7 30 0t30 0 30 0 30 0 30 0 30 0V110H-40z" /></g>}</g>
+    <g clipPath={`url(#${id})`}><rect className="mug-stream" x="49" y="-14" width="6" height="110" rx="3" />
+      <g className="mug-milk" style={{ transform: `translateY(${v > 0 ? y : 104}px)` }}><path className="mug-wave" d="M-40 4q15-7 30 0t30 0 30 0 30 0 30 0 30 0V110H-40z" /></g></g>
+    <rect className="mug-stream" x="49" y="-14" width="6" height="40" rx="3" />
+    <g className="mug-face"><g className="mug-eyes"><circle cx="39" cy="56" r="7" /><circle cx="65" cy="56" r="7" /><g className="mug-pupils"><circle cx="39" cy="56" r="3.8" /><circle cx="65" cy="56" r="3.8" /></g></g><path className="mug-mouth" d={MOUTH[mood]} /></g>
     <path className="mug-line" d="M20 24h64v52a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18zM84 36h8a14 14 0 0 1 0 34h-9" />
-    <path className="mug-steam" d="M40 15q-5-5 0-10M53 15q-5-5 0-10M66 15q-5-5 0-10" />
+    <path className="mug-steam" d="M36 15q-5-5 0-10M52 15q-5-5 0-10M68 15q-5-5 0-10" />
   </svg>;
 }
