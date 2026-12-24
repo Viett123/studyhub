@@ -2,6 +2,8 @@ export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
 /** A tutor-style walkthrough: words first, one operation per step, then a check and the usual trap. */
 export interface Walk { terms?: [string, string][]; steps: { t: string; b: string | Item | (string | Item)[] }[]; check?: string; trap?: string; }
 export interface Exercise { q: string; pre?: Item; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; walk?: Walk; src?: string; board?: boolean; }
+/** A micro-lecture (about 2 minutes, one idea) and what to keep from it. */
+export interface Micro { id: string; src: string; title: string; part?: string; sec?: number; understand?: string; remember?: string[]; trap?: string; check?: [string, string]; }
 export interface Topic {
   id: string; part: string; title: string; nutshell?: string;
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
@@ -9,6 +11,7 @@ export interface Topic {
   tutorial?: boolean;
   written?: { q: any; points: number; model: any[]; marks: string[] }[];
   reel?: string; // short narrated video (content/media/reels/<course>-<id>.mp4)
+  videos?: Micro[]; // several short videos, one idea each; written by tools/reels/register.py
   after?: string; beforePart?: string;
   objectives?: string[]; mistakes?: string[]; cards?: ([string, string] | [string, string, string])[]; pairs?: [string, string][]; summary?: string[];
 }
@@ -37,5 +40,6 @@ export interface AppState {
   notes?: Record<string, { text: string; done?: boolean }[]>;
   ov?: Record<string, CardState>;          // Ovaltine: key question id
   ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
+  watched?: Record<string, number>; // videos watched to the end: key course:video id
   past?: Record<string, boolean>; // set by hand: true = in Past subjects, false = kept with the current courses
 }

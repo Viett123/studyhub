@@ -1,0 +1,1571 @@
+{
+ "id": "algebra-X2",
+ "course": "algebra",
+ "topic": "X2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The inverse of a matrix",
+ "part": null,
+ "end": {
+  "small": "Algebra X2",
+  "big": "The inverse of a matrix",
+  "next": "Next: determinants"
+ },
+ "lines": [
+  {
+   "say": "A secret X goes into a machine. The machine multiplies it by A, and out comes B. How do you get X back?",
+   "cap": "In goes $x$, out comes $b=Ax$. *How do you get $x$ back?*",
+   "head": {
+    "small": "The question",
+    "big": "How do you get x back?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "x",
+      "type": "box",
+      "value": "$x$",
+      "x": 300,
+      "y": 450,
+      "w": 220,
+      "h": 190,
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       540,
+       545
+      ],
+      "to": [
+       810,
+       545
+      ],
+      "color": "ink",
+      "width": 8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "mA",
+      "type": "box",
+      "value": "$A$",
+      "x": 830,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "size": 110,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1110,
+       545
+      ],
+      "to": [
+       1380,
+       545
+      ],
+      "color": "ink",
+      "width": 8
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "value": "$b$",
+      "x": 1400,
+      "y": 450,
+      "w": 220,
+      "h": 190,
+      "size": 100,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "x",
+      "dur": 2
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With numbers, you'd divide. Three X is twelve, so X is four. And dividing by three means multiplying by one third.",
+   "cap": "With numbers: multiply by *$\\tfrac13$* to undo the 3.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "n",
+      "type": "steps",
+      "lines": [
+       "3\\,x&=12",
+       "{\\color{cyan}{\\tfrac13}}\\cdot 3\\,x&={\\color{cyan}{\\tfrac13}}\\cdot 12",
+       "x&=4"
+      ],
+      "x": 620,
+      "y": 400,
+      "size": 100
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "n",
+      "n": 2
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "n",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can't divide by a matrix. But often there is a matrix that runs A backwards. It's called A inverse.",
+   "cap": "*$A^{-1}$* is the matrix that *undoes* $A$.",
+   "head": {
+    "small": "The idea",
+    "big": "A matrix that runs backwards"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x",
+      "type": "box",
+      "value": "$x$",
+      "x": 300,
+      "y": 450,
+      "w": 220,
+      "h": 190,
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "value": "$b$",
+      "x": 1400,
+      "y": 450,
+      "w": 220,
+      "h": 190,
+      "size": 100,
+      "color": 3
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "f",
+      "type": "arrow",
+      "from": [
+       540,
+       480
+      ],
+      "to": [
+       1380,
+       480
+      ],
+      "via": [
+       [
+        660,
+        420
+       ],
+       [
+        800,
+        390
+       ],
+       [
+        960,
+        380
+       ],
+       [
+        1120,
+        390
+       ],
+       [
+        1260,
+        420
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "fA",
+      "type": "tex",
+      "tex": "A",
+      "x": 960,
+      "y": 350,
+      "size": 92,
+      "align": "center",
+      "color": "ink"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g",
+      "type": "arrow",
+      "from": [
+       1380,
+       610
+      ],
+      "to": [
+       540,
+       610
+      ],
+      "via": [
+       [
+        1260,
+        670
+       ],
+       [
+        1120,
+        700
+       ],
+       [
+        960,
+        710
+       ],
+       [
+        800,
+        700
+       ],
+       [
+        660,
+        670
+       ]
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "gA",
+      "type": "tex",
+      "tex": "A^{-1}",
+      "x": 960,
+      "y": 815,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       960,
+       760
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Go forward with A, then back with A inverse, and nothing has changed. The matrix that changes nothing is the identity, I.",
+   "cap": "There and back changes nothing: $A^{-1}A=$ *$I$*, the identity.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "pulse",
+     {
+      "id": "f"
+     }
+    ],
+    [
+     0.25,
+     "pulse",
+     {
+      "id": "g"
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "x",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.44,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "id",
+      "type": "tex",
+      "tex": "A^{-1}A\\;=\\;I\\;=",
+      "x": 330,
+      "y": 598,
+      "size": 120
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "I",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "x": 1130,
+      "y": 420,
+      "size": 100
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "I",
+      "diag": true,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Can you always go back? No. Look at this matrix. Two different inputs land on the same output.",
+   "cap": "Not always! *Two inputs*, one output.",
+   "head": {
+    "small": "The test",
+    "big": "Can you always go back?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "S",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "x": 170,
+      "y": 420,
+      "size": 100
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        900,
+        420
+       ],
+       "q": [
+        900,
+        690
+       ],
+       "r": [
+        1420,
+        555
+       ]
+      },
+      "names": {
+       "p": "$(2,0)$",
+       "q": "$(0,1)$",
+       "r": "$(2,4)$"
+      },
+      "r": 95,
+      "size": 56,
+      "edges": []
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "p>r"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "q>r"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "g",
+      "node": "r",
+      "color": 4
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If you only see two four, you can't tell which one it was. So there's no inverse.",
+   "cap": "From $(2,4)$ you can't tell where you started: *no inverse*.",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "g",
+      "node": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "g",
+      "node": [
+       "p",
+       "q"
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.75,
+     "cross",
+     {
+      "id": "S"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The test is the determinant. For two by two, it's [a] d minus b c. Here, that's four minus four, so zero.",
+   "cap": "$ad-bc=1\\cdot 4-2\\cdot 2=0$: *no inverse*.",
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "g"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "d",
+      "type": "steps",
+      "lines": [
+       "\\det A&=ad-bc",
+       "&=1\\cdot 4-2\\cdot 2",
+       "&=0"
+      ],
+      "x": 850,
+      "y": 450,
+      "size": 92
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "d",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "S",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "S",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "d",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Zero means no inverse. Anything else means there is one.",
+   "cap": "For a square matrix: *$\\det A\\neq 0$* means the inverse exists.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\det A\\neq 0\\;\\Longleftrightarrow\\;A^{-1}\\text{ exists}",
+      "x": 960,
+      "y": 580,
+      "size": 112,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How do we find it? Write A on the left and I on the right. Use row steps until the left side becomes I.",
+   "cap": "Start with $(A\\mid I)$. Row steps, until the *left side is $I$*.",
+   "head": {
+    "small": "The method",
+    "big": "Let the row steps build it"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "(\\,\\cssId{l}{A}\\;\\mid\\;\\cssId{r}{I}\\,)",
+      "x": 390,
+      "y": 580,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       690,
+       540
+      ],
+      "to": [
+       1130,
+       540
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.53,
+     "add",
+     {
+      "id": "rt",
+      "type": "text",
+      "text": "row steps",
+      "x": 905,
+      "y": 490,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "(\\,\\cssId{l}{I}\\;\\mid\\;\\cssId{r}{{\\color{cyan}{A^{-1}}}}\\,)",
+      "hide": [
+       "r"
+      ],
+      "x": 1480,
+      "y": 580,
+      "size": 130,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does that work? Together, the steps turn A into I. So together, they are the undo matrix.",
+   "cap": "The steps turn $A$ into $I$: together they *are* the undo matrix.",
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "p1",
+      "part": "l",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "p2",
+      "part": "l",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "id": "ar"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "rt",
+      "text": "steps = *undo $A$*"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The same steps also hit I on the right. Undo, times I, is just undo. So the right side becomes A inverse.",
+   "cap": "On the right: $A^{-1}\\cdot I=$ *$A^{-1}$*. The steps write it down for you.",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "p1",
+      "part": "r",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "pulse",
+     {
+      "id": "ar"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "u",
+      "type": "tex",
+      "tex": "{\\color{cyan}{A^{-1}}}\\cdot I={\\color{cyan}{A^{-1}}}",
+      "x": 905,
+      "y": 780,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "p2",
+      "show": "r"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "p2",
+      "part": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's do one. The determinant is five minus eight, minus three. Not zero, so go.",
+   "cap": "$\\det A=1\\cdot 5-2\\cdot 4=-3\\neq 0$. *Go!*",
+   "head": {
+    "small": "Example from the lecture",
+    "big": "Turn the left side into I"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2,
+        1,
+        0
+       ],
+       [
+        4,
+        5,
+        0,
+        1
+       ]
+      ],
+      "aug": 2,
+      "x": 430,
+      "y": 400,
+      "size": 120
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row two starts with four, so take away four times row one. All four columns.",
+   "cap": "*$R_2-4R_1$*, all four columns.",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       1,
+       "$R_2-4R_1$"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       0,
+       -3,
+       -4,
+       1
+      ]
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We need a one in the corner. So divide row two by minus three.",
+   "cap": "Make this a 1: *$R_2:(-3)$*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "M",
+      "cell": [
+       1,
+       1
+      ],
+      "color": 4,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       1,
+       "$R_2:(-3)$"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       0,
+       1,
+       "$\\tfrac{4}{3}$",
+       "$-\\tfrac{1}{3}$"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And clear the two above it. Row one, minus two times row two.",
+   "cap": "Clear the 2: *$R_1-2R_2$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "M",
+      "cell": [
+       0,
+       1
+      ],
+      "color": 4,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       0,
+       "$R_1-2R_2$"
+      ]
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "M",
+      "row": 0,
+      "vals": [
+       1,
+       0,
+       "$-\\tfrac{5}{3}$",
+       "$\\tfrac{2}{3}$"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The left side is I. So the right side is A inverse.",
+   "cap": "Left side $I$, so the right side is *$A^{-1}$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "color": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only for two by two, there's a shortcut. Swap [a] and d, put a minus on b and c, and divide by the determinant.",
+   "cap": "Only $2\\times 2$: *swap* $a,d$, *minus* on $b,c$, *divide* by $\\det A$.",
+   "head": {
+    "small": "Shortcut",
+    "big": "The two by two trick"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "K",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        5
+       ]
+      ],
+      "label": "$A=$",
+      "x": 170,
+      "y": 410,
+      "size": 100
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "L",
+      "type": "matrix",
+      "rows": [
+       [
+        5,
+        "$\\cdot$"
+       ],
+       [
+        "$\\cdot$",
+        1
+       ]
+      ],
+      "label": "$A^{-1}=\\frac{1}{-3}$",
+      "x": 890,
+      "y": 410,
+      "size": 100
+     }
+    ],
+    [
+     0.37,
+     "hl",
+     {
+      "id": "L",
+      "diag": true,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.37,
+     "hl",
+     {
+      "id": "K",
+      "diag": true,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "L",
+      "cell": [
+       0,
+       1
+      ],
+      "val": -2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "L",
+      "cell": [
+       1,
+       0
+      ],
+      "val": -4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "K",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now X comes back: it is A inverse times B. Say B is three, six. Row times column gives minus one, and two.",
+   "cap": "$x=A^{-1}b$. For $b=(3,6)$: *$x=(-1,2)$*.",
+   "head": {
+    "small": "Use it",
+    "big": "Solve Ax = b"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "x=A^{-1}\\,b",
+      "x": 960,
+      "y": 370,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "I2",
+      "type": "matrix",
+      "rows": [
+       [
+        "$-\\tfrac{5}{3}$",
+        "$\\tfrac{2}{3}$"
+       ],
+       [
+        "$\\tfrac{4}{3}$",
+        "$-\\tfrac{1}{3}$"
+       ]
+      ],
+      "label": "$x=$",
+      "x": 250,
+      "y": 490,
+      "size": 100
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "bv",
+      "type": "matrix",
+      "rows": [
+       [
+        3
+       ],
+       [
+        6
+       ]
+      ],
+      "x": 965,
+      "y": 490,
+      "size": 100
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "I2",
+      "row": 0,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "I2",
+      "row": 1,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "bv",
+      "dur": 2.6
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "xv",
+      "type": "matrix",
+      "rows": [
+       [
+        "$\\cdot$"
+       ],
+       [
+        "$\\cdot$"
+       ]
+      ],
+      "label": "$=$",
+      "x": 1190,
+      "y": 490,
+      "size": 100
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "xv",
+      "cell": [
+       0,
+       0
+      ],
+      "val": -1
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "xv",
+      "cell": [
+       1,
+       0
+      ],
+      "val": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: the side matters. A inverse goes on the left of B, because A stood on the left of X.",
+   "cap": "$A$ stood on the *left*, so $A^{-1}$ goes on the *left* too.",
+   "head": {
+    "small": "Watch out",
+    "big": "Left stays left",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "x=b\\,A^{-1}",
+      "x": 560,
+      "y": 560,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "x=A^{-1}\\,b",
+      "x": 1330,
+      "y": 560,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: determinant first. Then turn A I into I A inverse. And multiply back to check that you get I.",
+   "cap": "*$\\det\\neq 0$*, then $(A\\mid I)\\to(I\\mid A^{-1})$, then *check*.",
+   "head": {
+    "small": "Remember",
+    "big": "Test, reduce, check",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  $\\det A\\neq 0$ ?",
+      "x": 300,
+      "y": 400,
+      "size": 80
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  $(A\\mid I)\\;\\to\\;(I\\mid A^{-1})$",
+      "x": 300,
+      "y": 550,
+      "size": 80
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  check: $A\\cdot A^{-1}=I$",
+      "x": 300,
+      "y": 700,
+      "size": 80
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 13,
+ "notes": {
+  "understand": "A⁻¹ is the matrix that undoes A. It exists exactly when A never sends two different inputs to the same output, and the determinant tests that: det A ≠ 0.",
+  "remember": [
+   "For a square matrix A: A⁻¹ exists ⇔ det A ≠ 0.",
+   "Any size: row-reduce (A | I) to (I | A⁻¹). Only 2 × 2: 1/(ad − bc) · [d −b; −c a].",
+   "Ax = b has the one solution x = A⁻¹b. Check by multiplying A·A⁻¹ = I."
+  ],
+  "trap": "Writing the factors in the wrong order: x = A⁻¹b (not bA⁻¹), and (AB)⁻¹ = B⁻¹A⁻¹ (the order flips).",
+  "check": {
+   "q": "Find the inverse of [1 1 0; 0 1 2; 0 0 1] with (A | I).",
+   "a": "R₂ − 2R₃ gives the right-hand row (0, 1, −2). Then R₁ − R₂ gives (1, −1, 2). So A⁻¹ = [1 −1 2; 0 1 −2; 0 0 1]."
+  }
+ }
+}

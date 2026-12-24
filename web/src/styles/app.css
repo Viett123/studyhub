@@ -682,11 +682,36 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .mcq-hints .hints{width:100%}
 .mfb .walk{background:var(--sheet)}
 
-/* v1.11 lesson reel */
-.reel{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
-.reel video{width:auto;height:auto;max-width:min(820px,100%);max-height:72vh;border-radius:14px;background:#0b121c;border:1px solid color-mix(in srgb,currentColor 10%,transparent)}
-.reel p{margin:0;opacity:.7;font-size:.92em;max-width:28ch}
-.reel{flex-direction:column;align-items:flex-start;gap:10px}
+/* v1.20 micro-lectures: several short videos per lesson, and a page with all of them */
+.mv{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.mv video{width:auto;height:auto;max-width:min(860px,100%);max-height:72vh;border-radius:14px;background:#0b121c;border:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.mv video[poster*="algebra-"]{width:min(860px,100%);aspect-ratio:16/9}
+.mv-cap{margin:0;color:var(--muted);font-size:.92em}
+.mv-parts{display:flex;flex-wrap:wrap;gap:8px}
+.mv-parts button{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:14.5px;text-align:left;padding:7px 14px 7px 8px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.mv-parts button:hover{background:var(--wash)}
+.mv-parts button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--sheet));font-weight:600}
+.mv-parts small,.mv-list small{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.mv-k{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:600;background:var(--wash);color:var(--muted)}
+.mv-parts .on .mv-k{background:var(--accent-fill);color:#fff}
+.mv-notes{width:min(860px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+.mv-n h3{margin:0 0 4px;font-size:14px;font-weight:650;color:var(--accent)}
+.mv-n p{margin:0 0 6px;line-height:1.55}.mv-n ul{margin:0;padding-left:1.15em}.mv-n li{margin:3px 0;line-height:1.5}
+.mv-n.trap h3{color:var(--F)}
+.mv-n .mv-a{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--T-wash)}
+.mv-count{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.mv-page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.mv-main h2{margin:0;font-size:1.3em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mv-main h2 small{font-size:.65em;font-weight:400;color:var(--muted)}
+.mv-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14.5px}.mv-bar label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;color:var(--muted)}
+.mv-list{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;padding:14px 10px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+.mv-list h3{margin:12px 8px 4px;font-size:13.5px;color:var(--muted);font-weight:600}.mv-list section:first-child h3{margin-top:0}
+.mv-list ol{list-style:none;margin:0;padding:0}
+.mv-list button{width:100%;display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;font:inherit;font-size:14px;padding:7px 8px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.mv-list button:hover{background:var(--wash)}.mv-list button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.mv-list .mv-k{border:1px solid var(--rule);background:none}.mv-list .mv-k.ok{border-color:transparent;background:var(--T-wash);color:var(--T)}
+.mv-list .tid .star{margin-left:0;font-size:11px;margin-right:2px}
+@media(max-width:1080px){.mv-page{grid-template-columns:minmax(0,1fr)}.mv-list{position:static;max-height:none}}
+@media(max-width:640px){.mv-notes{grid-template-columns:1fr;padding:16px}.mv-parts{width:100%;flex-direction:column}.mv-parts button{width:100%}.mv-parts small{margin-left:auto}}
 
 /* v1.14 what's new since your last visit */
 .wn-wrap{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--ink) 22%,transparent);backdrop-filter:blur(3px)}

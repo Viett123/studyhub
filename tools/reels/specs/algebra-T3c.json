@@ -1,0 +1,991 @@
+{
+ "id": "algebra-T3c",
+ "course": "algebra",
+ "topic": "T3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Big powers mod n by hand",
+ "part": "Part 3 of 3",
+ "end": {
+  "small": "Algebra T3 · Part 3 of 3",
+  "big": "Big powers mod n by hand",
+  "next": "Next: classical ciphers"
+ },
+ "lines": [
+  {
+   "say": "Three to the power one hundred, mod seven. That number has forty-eight digits, and you have no calculator.",
+   "cap": "$3^{100}\\bmod 7$: a number with *48 digits*, no calculator.",
+   "head": {
+    "small": "The question",
+    "big": "How do you tame a huge power?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "3^{100}\\bmod 7=\\,?",
+      "x": 960,
+      "y": 490,
+      "size": 170,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "*48* digits",
+      "x": 960,
+      "y": 690,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You never calculate it. You shrink the exponent, the small number on top. Let's see why that's allowed.",
+   "cap": "Don't calculate: *shrink the exponent*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "q",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "q2",
+      "text": "shrink the *exponent*"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start at one. Multiply by three again and again, always mod seven. Three. Then nine, which is two. Then six.",
+   "cap": "Times 3, again and again, mod 7: $1,3,2,6,\\dots$",
+   "head": {
+    "small": "The idea",
+    "big": "Powers run in a circle"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "ring",
+      "n": 6,
+      "r": 215,
+      "x": 500,
+      "y": 555,
+      "at": 0,
+      "labels": [
+       "1",
+       "3",
+       "2",
+       "6",
+       "4",
+       "5"
+      ],
+      "label": "$\\cdot\\,3$",
+      "size": 56,
+      "ls": 84
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "1\\cdot 3&=3",
+       "3\\cdot 3&=9\\equiv 2",
+       "2\\cdot 3&=6",
+       "6\\cdot 3&=18\\equiv 4",
+       "4\\cdot 3&=12\\equiv 5",
+       "5\\cdot 3&=15\\equiv {\\color{green}{1}}"
+      ],
+      "n": 1,
+      "x": 1080,
+      "y": 315,
+      "size": 76,
+      "lh": 0.38
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.87,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.87,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eighteen is four. Twelve is five. And fifteen is one. We're back at the start!",
+   "cap": "$\\dots ,4,5,$ and back to *1*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "s",
+      "n": 5
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "c",
+      "step": 1,
+      "dur": 0.6
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "s",
+      "n": 6
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "c",
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So six threes multiplied together count as one. Every six steps are a full circle, and change nothing.",
+   "cap": "*$3^6\\equiv 1$*: six steps are a full circle.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "3^6\\equiv 1\\pmod 7",
+      "x": 1290,
+      "y": 520,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "c",
+      "step": 6,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why six? Take the numbers one to six, and multiply each by three. You get the same six numbers, just shuffled.",
+   "cap": "Times 3 only *shuffles* the numbers 1 to 6.",
+   "head": {
+    "small": "Why it works",
+    "big": "The same numbers, shuffled"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "u",
+      "type": "tiles",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "cell": 130,
+      "gap": 24,
+      "x": 700,
+      "y": 275
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v",
+      "type": "tiles",
+      "cells": [
+       3,
+       6,
+       2,
+       5,
+       1,
+       4
+      ],
+      "cell": 130,
+      "gap": 24,
+      "x": 700,
+      "y": 470
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ul",
+      "type": "tex",
+      "tex": "a",
+      "x": 440,
+      "y": 362,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "vl",
+      "type": "tex",
+      "tex": "3\\cdot a\\bmod 7",
+      "x": 340,
+      "y": 557,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "v",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So both rows have the same product. But the second one has six extra threes in it. Cancel the rest, and those six threes must be one.",
+   "cap": "Same product, but *six extra 3s*: so $3^6\\equiv 1$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "3^6\\cdot (1\\cdot 2\\cdots 6)\\equiv 1\\cdot 2\\cdots 6",
+      "x": 960,
+      "y": 750,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "v",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "w",
+      "tex": "3^6\\equiv 1\\pmod 7"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's Fermat's little theorem. For a prime p, and [a] not a multiple of p, [a] to the p minus one is one.",
+   "cap": "*Fermat*: $a^{p-1}\\equiv 1 \\pmod p$ if $p$ is prime, $p\\nmid a$.",
+   "head": {
+    "small": "The rule",
+    "big": "Fermat and Euler"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "a^{p-1}\\equiv 1\\pmod p",
+      "x": 960,
+      "y": 430,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For any n, Euler uses phi of n, the count of numbers with an inverse. The gcd of [a] and n must be one.",
+   "cap": "*Euler*: $a^{\\varphi(n)}\\equiv 1 \\pmod n$ if $\\gcd(a,n)=1$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "a^{\\varphi(n)}\\equiv 1\\pmod n",
+      "x": 960,
+      "y": 610,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "t3",
+      "type": "tex",
+      "tex": "\\gcd(a,n)=1",
+      "x": 960,
+      "y": 780,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to our question. How many full circles are in one hundred? Sixteen times six is ninety-six, and four are left.",
+   "cap": "$100=16\\cdot 6+4$",
+   "head": {
+    "small": "Exam style",
+    "big": "Find $3^{100}\\bmod 7$"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "ring",
+      "n": 6,
+      "r": 215,
+      "x": 500,
+      "y": 555,
+      "at": 0,
+      "labels": [
+       "1",
+       "3",
+       "2",
+       "6",
+       "4",
+       "5"
+      ],
+      "label": "$\\cdot\\,3$",
+      "size": 56,
+      "ls": 84
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k",
+      "type": "steps",
+      "lines": [
+       "100&=16\\cdot 6+4",
+       "3^{100}&=(3^6)^{16}\\cdot 3^4",
+       "&\\equiv 1\\cdot 3^4",
+       "&=81=77+4",
+       "&\\equiv {\\color{green}{4}}"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 340,
+      "size": 80,
+      "lh": 0.42
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "c",
+      "step": 12,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sixteen circles count as one. So only four threes matter.",
+   "cap": "16 circles count as 1. Only *$3^4$* is left.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "c",
+      "step": 4,
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three to the four is eighty-one. That's seventy-seven plus four. So the answer is four, just like on the circle.",
+   "cap": "$3^4=81=11\\cdot 7+4$, so $3^{100}\\bmod 7=$ *4*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "k",
+      "n": 4
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "k",
+      "n": 5
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "c",
+      "mark": {
+       "4": 3
+      }
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "k",
+      "line": 4,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sometimes the exponent is already small. Five to the thirteen, mod twenty-three. A full circle is twenty-two steps, so there is nothing to throw away.",
+   "cap": "$5^{13}\\bmod 23$: 13 is smaller than $\\varphi(23)=22$.",
+   "head": {
+    "small": "When shrinking doesn't help",
+    "big": "Keep squaring"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "h",
+      "type": "tex",
+      "tex": "5^{13}\\bmod 23",
+      "x": 960,
+      "y": 350,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h2",
+      "type": "tex",
+      "tex": "\\varphi(23)=22>13",
+      "x": 960,
+      "y": 590,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then square, reduce, and square again. Five squared is twenty-five, so two. Two squared is four. Four squared is sixteen.",
+   "cap": "*Square and reduce*, again and again.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "h2"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g",
+      "type": "steps",
+      "lines": [
+       "5^2&=25\\equiv 2",
+       "5^4&\\equiv 2^2=4",
+       "5^8&\\equiv 4^2=16"
+      ],
+      "n": 1,
+      "x": 180,
+      "y": 530,
+      "size": 88,
+      "lh": 0.45
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "n": 2
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "g",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Thirteen is eight plus four plus one. So multiply sixteen, four and five, and reduce on the way. You get twenty-one.",
+   "cap": "$13=8+4+1$: $16\\cdot 4\\cdot 5\\equiv$ *21*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "m",
+      "type": "steps",
+      "lines": [
+       "13&=8+4+1",
+       "16\\cdot 4&=64\\equiv 18",
+       "18\\cdot 5&=90\\equiv {\\color{green}{21}}"
+      ],
+      "n": 1,
+      "x": 970,
+      "y": 530,
+      "size": 88,
+      "lh": 0.45
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "m",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "m",
+      "n": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: shrinking the exponent mod seven. The circle has six steps, not seven. So the exponent goes mod six.",
+   "cap": "The trap: the *exponent* goes mod $\\varphi(7)=6$, not mod 7.",
+   "head": {
+    "small": "Watch out",
+    "big": "Two different clocks",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "100\\bmod 7=2:\\ \\ 3^2\\equiv 2",
+      "x": 960,
+      "y": 420,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.35,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "100\\bmod 6=4:\\ \\ 3^4\\equiv {\\color{green}{4}}",
+      "x": 960,
+      "y": 640,
+      "size": 110,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: the base, that's the big number below, goes mod n. The exponent goes mod phi of n. Then finish with small numbers.",
+   "cap": "If $\\gcd(\\text{base},n)=1$: base mod $n$, *exponent mod $\\varphi(n)$*.",
+   "head": {
+    "small": "Remember",
+    "big": "Shrink both",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "base:  mod $n$",
+      "x": 960,
+      "y": 420,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "*exponent:*  mod $\\varphi(n)$",
+      "x": 960,
+      "y": 590,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "\\gcd(\\text{base},n)=1",
+      "x": 960,
+      "y": 750,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "Powers mod n run in a circle. After φ(n) steps you are back at 1, so full circles in the exponent can be thrown away. For a prime p the circle closes after p − 1 steps.",
+  "remember": [
+   "Fermat: aᵖ⁻¹ ≡ 1 (mod p) for a prime p that does not divide a. Euler: a^φ(n) ≡ 1 (mod n) if gcd(a, n) = 1.",
+   "Write the exponent as q·φ(n) + r. Then only aʳ is left.",
+   "Exponent already small? Square and reduce: a², a⁴, a⁸, … and multiply the ones you need."
+  ],
+  "trap": "Reducing the exponent mod n. The exponent goes mod φ(n) (for a prime p: mod p − 1), only the base goes mod n.",
+  "check": {
+   "q": "Find 7¹²¹ mod 13.",
+   "a": "13 is prime, so 7¹² ≡ 1 (mod 13). 121 = 10·12 + 1, so 7¹²¹ ≡ 7¹ = **7**."
+  }
+ }
+}

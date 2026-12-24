@@ -1,0 +1,1115 @@
+{
+ "id": "algebra-L6",
+ "course": "algebra",
+ "topic": "L6",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Equivalence and De Morgan",
+ "part": null,
+ "end": {
+  "small": "Algebra L6",
+  "big": "Equivalence and De Morgan",
+  "next": "Next: DNF and CNF"
+ },
+ "lines": [
+  {
+   "say": "Somebody says: I'm rich and famous. You say: that's not true. What exactly did you just claim?",
+   "cap": "“I'm rich *and* famous.” Not true! So what *is* true?",
+   "head": {
+    "small": "The question",
+    "big": "What does “not” do to “and”?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "banknote",
+      "x": 520,
+      "y": 500,
+      "size": 300,
+      "color": 3
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "rt",
+      "type": "text",
+      "text": "rich",
+      "x": 520,
+      "y": 750,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "an",
+      "type": "text",
+      "text": "and",
+      "x": 960,
+      "y": 525,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "star",
+      "x": 1400,
+      "y": 490,
+      "size": 280,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ft",
+      "type": "text",
+      "text": "famous",
+      "x": 1400,
+      "y": 750,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not rich and not famous? That's too much. Maybe they have the money, but nobody knows them. Then the sentence is already wrong.",
+   "cap": "One missing part is *already enough*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "r",
+      "color": 4
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "f",
+      "color": 4
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "r",
+      "color": 3
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "ft",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So you only claim: not rich, or not famous. At least one part fails. The and has turned into an or.",
+   "cap": "Not rich *or* not famous.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.18,
+     "set",
+     {
+      "id": "rt",
+      "text": "*not* rich"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "ft",
+      "text": "*not* famous"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "an",
+      "text": "or",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "an"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In symbols: not, p and q, is the same as not p, or not q. This is De Morgan's law.",
+   "cap": "*De Morgan*: $\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q$",
+   "head": {
+    "small": "The law",
+    "big": "Same meaning, same table"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "\\neg(p\\land q)",
+      "x": 500,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "\\equiv",
+      "x": 945,
+      "y": 560,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "rr",
+      "type": "tex",
+      "tex": "\\neg p\\lor\\neg q",
+      "x": 1390,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "l",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "rr",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's prove it with a table. p and q is true only in row one. Not flips that: false, true, true, true.",
+   "cap": "$\\neg(p\\land q)$: *F, T, T, T*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$\\neg(p\\land q)$",
+        "$\\neg p\\lor\\neg q$"
+       ],
+       [
+        "T",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "",
+        ""
+       ]
+      ],
+      "x": 350,
+      "y": 285,
+      "colw": [
+       180,
+       180,
+       400,
+       400
+      ],
+      "rowh": 106,
+      "size": 64,
+      "vline": [
+       2,
+       3
+      ]
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.94,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the other side. Row one: both are true, so no not holds. False. In every other row at least one is false, so its not is true.",
+   "cap": "$\\neg p\\lor\\neg q$: *F, T, T, T*",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The columns match in every row. That's what equivalent means. We write three bars.",
+   "cap": "*Equivalent* ($\\equiv$): the same value in *every* row.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 4
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "col": 3,
+      "dur": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a formula that is true in every row is called a tautology. Like: it rains, or it doesn't rain.",
+   "cap": "*Tautology*: T in every row, like $p\\lor\\neg p$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$\\neg p$",
+        "$p\\lor\\neg p$"
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ]
+      ],
+      "x": 560,
+      "y": 350,
+      "colw": [
+       220,
+       220,
+       360
+      ],
+      "rowh": 130,
+      "size": 76,
+      "vline": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Or works the same way. No, tea or coffee, means: no tea, and no coffee. So not goes inside, and the sign flips.",
+   "cap": "$\\neg(p\\lor q)\\equiv\\neg p\\land\\neg q$: *the sign flips*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "leaf",
+      "x": 640,
+      "y": 400,
+      "size": 190,
+      "color": 3
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "or",
+      "type": "text",
+      "text": "or",
+      "x": 960,
+      "y": 430,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "coffee",
+      "x": 1280,
+      "y": 400,
+      "size": 190,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "i1",
+      "color": 4
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "or",
+      "text": "and",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "i2",
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\neg(p\\lor q)\\equiv\\neg p\\,\\cssId{s}{\\land}\\,\\neg q",
+      "x": 960,
+      "y": 720,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "d",
+      "part": "s",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more tool: how to remove an arrow. If you do your homework, you can play. That holds when you skip the homework, or when you play.",
+   "cap": "$p\\to q\\equiv$ *$\\neg p\\lor q$*",
+   "head": {
+    "small": "One more tool",
+    "big": "Turn an arrow into an or"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "p\\to q",
+      "x": 530,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "ae",
+      "type": "tex",
+      "tex": "\\equiv",
+      "x": 930,
+      "y": 430,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\cssId{n}{\\neg p}\\lor \\cssId{q}{q}",
+      "x": 1330,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "homework $\\to$ play",
+      "x": 530,
+      "y": 660,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "b",
+      "part": "n",
+      "dur": 2
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "*no* homework",
+      "x": 1160,
+      "y": 660,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "g2",
+      "type": "text",
+      "text": "or play",
+      "x": 1540,
+      "y": 660,
+      "size": 68,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "b",
+      "part": "q",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam question. Negate: p or q, implies r, and leave no arrow. First, put a not in front of everything.",
+   "cap": "Negate $(p\\lor q)\\to r$, *no arrow* left.",
+   "head": {
+    "small": "Exam question",
+    "big": "Negate it, step by step"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "(p\\lor q)\\to r",
+      "x": 960,
+      "y": 560,
+      "size": 150,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.72,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "&\\neg\\big((p\\lor q)\\to r\\big)",
+       [
+        "\\equiv\\ &\\neg\\big(\\neg(p\\lor q)\\lor r\\big)",
+        "arrow into or"
+       ],
+       [
+        "\\equiv\\ &\\neg\\neg(p\\lor q)\\land\\neg r",
+        "De Morgan"
+       ],
+       [
+        "\\equiv\\ &(p\\lor q)\\land\\neg r",
+        "double negation"
+       ]
+      ],
+      "x": 200,
+      "y": 360,
+      "size": 96,
+      "lh": 0.62
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one: remove the arrow. Negate the left part, and write or.",
+   "cap": "*Arrow into or*: $x\\to r\\equiv\\neg x\\lor r$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: De Morgan. The not goes inside. The left part gets a second not, or becomes and, and r becomes not r.",
+   "cap": "*De Morgan*: $\\lor$ becomes $\\land$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three: two nots cancel. So we get: p or q, and not r. The condition came true, but the promise didn't.",
+   "cap": "*Double negation*: $(p\\lor q)\\land\\neg r$",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: to negate an if, people write another if. Wrong! A broken promise is an and: p is true, and q is not.",
+   "cap": "$\\neg(p\\to q)\\equiv$ *$p\\land\\neg q$*, never another arrow.",
+   "head": {
+    "small": "Watch out",
+    "big": "Not (if) is an “and”",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "\\neg(p\\to q)",
+      "x": 960,
+      "y": 370,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\neg p\\to\\neg q",
+      "x": 510,
+      "y": 640,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.46,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "p\\land\\neg q",
+      "x": 1390,
+      "y": 640,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "good"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: when not goes into a bracket, every part gets a not, and the sign flips.",
+   "cap": "*Not goes in, the sign flips.*",
+   "head": {
+    "small": "Remember",
+    "big": "Not goes in, the sign flips",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q",
+      "x": 200,
+      "y": 400,
+      "size": 90
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "\\neg(p\\lor q)\\equiv\\neg p\\land\\neg q",
+      "x": 200,
+      "y": 550,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And write the name of the law next to each step.",
+   "cap": "*Name the law* at each step.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "write the law next to each step",
+      "x": 200,
+      "y": 700,
+      "size": 72,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "Two formulas are equivalent (≡) when they have the same value in every row of the truth table. De Morgan says what “not” does to a bracket: every part is negated and the sign flips.",
+  "remember": [
+   "¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+   "p → q ≡ ¬p ∨ q, so ¬(p → q) ≡ p ∧ ¬q.",
+   "A tautology is T in every row, like p ∨ ¬p. A ≡ B means that A ↔ B is a tautology."
+  ],
+  "trap": "Negating “if p, then q” with another “if”. The negation is “p **and not** q”.",
+  "check": {
+   "q": "Negate without “if”: “If it is cold, then Lan wears a hat and a coat.”",
+   "a": "¬(c → (h ∧ m)) ≡ c ∧ ¬(h ∧ m) ≡ c ∧ (¬h ∨ ¬m): **“It is cold, and Lan wears no hat or no coat.”**"
+  }
+ }
+}

@@ -428,5 +428,1317 @@
     }
    ]
   }
- ]
+ ],
+ "topics": {
+  "S2": {
+   "videos": [
+    {
+     "id": "S2a",
+     "src": "content/media/reels/algebra-S2a.mp4",
+     "title": "Gaussian elimination",
+     "part": "Part 1 of 2",
+     "sec": 99,
+     "understand": "Row operations rewrite a system into an easier one with the same solutions. The goal is a staircase of pivots with zeros below, so the last row can be read straight away.",
+     "remember": [
+      "Three allowed moves: swap two rows, multiply a row by c ≠ 0, add a multiple of one row to another.",
+      "Forward: zeros below each pivot, from left to right. Backward: solve from the bottom row up.",
+      "Write every operation next to its row (R₂ − 2R₁): the steps earn marks."
+     ],
+     "trap": "Applying the operation only to the left side. The number behind the bar changes too.",
+     "check": [
+      "Reduce [1 4 | 3; 2 9 | 5] to row-echelon form and solve.",
+      "R₂ − 2R₁ gives [1 4 | 3; 0 1 | −1]. So y = −1 and x = 3 − 4·(−1) = 7."
+     ]
+    },
+    {
+     "id": "S2b",
+     "src": "content/media/reels/algebra-S2b.mp4",
+     "title": "Free variables and parameters",
+     "part": "Part 2 of 2",
+     "sec": 131,
+     "understand": "A pivot fixes its variable. A column without a pivot leaves its variable free: you choose it and the others follow, so the solutions form a starting point plus a direction. With a parameter, the letter decides whether the last pivot exists.",
+     "remember": [
+      "Free variable = column without a pivot. Write the solution as point + y · direction, one direction per free variable.",
+      "Parameter: eliminate, then ask for which values the last pivot is 0. Look at each of those values separately.",
+      "Pivot ≠ 0: one solution. Pivot 0 and right side ≠ 0: none. Pivot 0 and right side 0: infinitely many (if there is no other impossible row)."
+     ],
+     "trap": "Dividing by an expression with the parameter before checking that it can't be 0. And a² = 16 has two solutions: 4 and −4.",
+     "check": [
+      "x + 3y = 2, 4x + hy = k. For which h and k is there no solution, exactly one, infinitely many?",
+      "R₂ − 4R₁ gives (0, h − 12 | k − 8). **h ≠ 12**: exactly one. **h = 12, k ≠ 8**: none. **h = 12, k = 8**: infinitely many."
+     ]
+    }
+   ]
+  },
+  "V1": {
+   "videos": [
+    {
+     "id": "V1a",
+     "src": "content/media/reels/algebra-V1a.mp4",
+     "title": "Dot product, length and angle",
+     "part": "Part 1 of 2",
+     "sec": 135,
+     "understand": "The dot product turns two arrows into one number that says how much they agree: positive for the same general direction, 0 at a right angle, negative when they pull against each other. Dividing by both lengths leaves only the angle.",
+     "remember": [
+      "Length: |u| = √(u₁² + u₂² + u₃²). Unit vector (length 1, same direction): u / |u|.",
+      "u ⊥ v (orthogonal) exactly when u·v = 0.",
+      "cos θ = u·v / (|u| |v|). Know by heart: cos 60° = 1/2, cos 45° = √2/2, cos 30° = √3/2, cos 90° = 0."
+     ],
+     "trap": "For the angle at B use BA = A − B and BC = C − B. With AB instead, you get 180° minus the right answer.",
+     "check": [
+      "a = (1, 2, 2) and b = (2, k, −1). For which k are they orthogonal? Then find a unit vector in the direction of a.",
+      "a·b = 2 + 2k − 2 = 2k, which is 0 only for **k = 0**. |a| = √(1 + 4 + 4) = 3, so the unit vector is **(1/3, 2/3, 2/3)**."
+     ]
+    },
+    {
+     "id": "V1b",
+     "src": "content/media/reels/algebra-V1b.mp4",
+     "title": "Areas with vectors",
+     "part": "Part 2 of 2",
+     "sec": 137,
+     "understand": "Two arrows span a parallelogram. In the plane its area is the size of the determinant, because cutting the corners off the surrounding box leaves exactly ad − bc (up to sign). In space the cross product does the same job: its length is the area.",
+     "remember": [
+      "Plane: area = |ad − bc|, with u and v as the columns.",
+      "Space: u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁), area = |u × v|. Check: u × v must have dot product 0 with u and with v.",
+      "A triangle has half the area of the parallelogram."
+     ],
+     "trap": "Forgetting to flip the sign of the middle coordinate, or forgetting the half for a triangle.",
+     "check": [
+      "Find the area of the triangle with corners P = (1, 0), Q = (4, 2), R = (2, 5).",
+      "Both arrows from P: PQ = (3, 2), PR = (1, 5). Determinant 3·5 − 1·2 = 13. The triangle is half: **13/2**."
+     ]
+    }
+   ]
+  },
+  "S1": {
+   "videos": [
+    {
+     "id": "S1",
+     "src": "content/media/reels/algebra-S1.mp4",
+     "title": "How many solutions?",
+     "sec": 144,
+     "understand": "Every equation is a condition, and a solution must satisfy all of them at once. Conditions can pin down one point, contradict each other, or repeat each other. That is why there are only three cases: one, none, infinitely many.",
+     "remember": [
+      "A row (0 … 0 | c) with c ≠ 0 means no solution: rank(A) < rank(A | b).",
+      "No such row: rank = number of unknowns gives exactly one solution; rank smaller gives infinitely many.",
+      "Homogeneous systems (all right sides 0) always have at least the solution 0."
+     ],
+     "trap": "Reading a zero row (0 … 0 | 0) as \"no solution\". It only says 0 = 0. And it means infinitely many only if some unknown has no pivot.",
+     "check": [
+      "For which h does the system x + hy = 3, 2x + 8y = 5 have a solution, and how many?",
+      "R₂ − 2R₁ gives (0, 8 − 2h | −1). If h = 4 the row says 0 = −1: no solution. If **h ≠ 4** both unknowns have a pivot: **exactly one** solution."
+     ]
+    }
+   ]
+  },
+  "S3": {
+   "videos": [
+    {
+     "id": "S3",
+     "src": "content/media/reels/algebra-S3.mp4",
+     "title": "The null space",
+     "sec": 129,
+     "understand": "The null space collects every input that the matrix crushes to zero. It always contains 0. Every free variable is one direction in which you can move without leaving it, so the free variables count its dimension.",
+     "remember": [
+      "Reduce A, mark the pivots, solve the pivot variables in terms of the free ones.",
+      "Basis: set one free variable to 1 and the others to 0, once for each free variable.",
+      "dim Nul(A) = number of columns − number of pivots (rank)."
+     ],
+     "trap": "Giving the number of pivots as the dimension, or losing a sign when you move a term to the other side. Check: A times each basis vector must be 0.",
+     "check": [
+      "Find a basis and the dimension of the solution space of x + 2y − z + 2t = 0, 2x + 4y + z − 2t = 0, 3x + 6y + 2z − 6t = 0 (exam 2020).",
+      "Reducing gives x + 2y = 0, z = 0, t = 0. Only y is free. With y = 1 we get the basis **{(−2, 1, 0, 0)}**, dimension **1**."
+     ]
+    }
+   ]
+  },
+  "X1": {
+   "videos": [
+    {
+     "id": "X1",
+     "src": "content/media/reels/algebra-X1.mp4",
+     "title": "Why matrices multiply that way",
+     "sec": 129,
+     "understand": "AB is two steps packed into one matrix: first B, then A. Each entry adds up everything that passes through the middle, and that is exactly row of A times column of B.",
+     "remember": [
+      "(m × n)(n × p) gives m × p. The inside numbers must be equal.",
+      "Entry (i, j) of AB = row i of A · column j of B.",
+      "AB ≠ BA in general, and (AB)ᵀ = BᵀAᵀ."
+     ],
+     "trap": "Swapping the order. For example (A + B)² = A² + AB + BA + B², not A² + 2AB + B².",
+     "check": [
+      "A = [1 2; 0 3; −1 1] and B = [2 1; 4 −2]. Which of AB and BA exists? Compute it.",
+      "A is 3 × 2, B is 2 × 2. AB exists and is 3 × 2: rows (1·2 + 2·4, 1·1 − 2·2) = (10, −3), then (12, −6), then (2, −3). BA does not exist, because 2 × 2 times 3 × 2 does not fit."
+     ]
+    }
+   ]
+  },
+  "L1": {
+   "videos": [
+    {
+     "id": "L1",
+     "src": "content/media/reels/algebra-L1.mp4",
+     "title": "Statements and logic",
+     "sec": 126,
+     "understand": "Logic works only with statements: sentences that are definitely true or definitely false. Once every statement has a letter, a long argument becomes a short line of symbols you can check.",
+     "remember": [
+      "Test: ask “is that true?”. A clear yes or no (even if we don't know which) means it is a statement. Questions, commands and formulas with an open x are not.",
+      "“If p, then q” is p → q. “p is sufficient for q” is p → q.",
+      "“g is necessary for j” is j → g: whoever has j must have g."
+     ],
+     "trap": "Turning “necessary” around. “Good grades are necessary for a good job” is j → g, **not** g → j.",
+     "check": [
+      "Which are statements: (a) 2⁵ = 32, (b) 2x = 10, (c) Is it raining? Then write in symbols: “A ticket is necessary to enter.”",
+      "(a) is a statement (true). (b) is not, it depends on x. (c) is not, it is a question. With e = “you enter” and t = “you have a ticket”: **e → t**."
+     ]
+    }
+   ]
+  },
+  "L2": {
+   "videos": [
+    {
+     "id": "L2",
+     "src": "content/media/reels/algebra-L2.mp4",
+     "title": "Not, and, or",
+     "sec": 118,
+     "understand": "Not flips a value. “p and q” needs both parts true. “p or q” needs at least one part true, so both true is fine.",
+     "remember": [
+      "p ∧ q is T in exactly one row: p = T, q = T.",
+      "p ∨ q is F in exactly one row: p = F, q = F. The logical “or” includes both.",
+      "¬p means “it is not the case that p”. In English, “but” is an “and”."
+     ],
+     "trap": "Reading “or” as “one but not both”, or writing the opposite instead of the negation: the negation of “it's 10 pm” is “it's not 10 pm”.",
+     "check": [
+      "p = “It is raining”, q = “Linh takes the bus”. Write “It is raining but Linh does not take the bus” in symbols. What is its value for p = T, q = F?",
+      "“But” means “and”: **p ∧ ¬q**. With q = F, ¬q = T, so T ∧ T = **T**."
+     ]
+    }
+   ]
+  },
+  "T5": {
+   "videos": [
+    {
+     "id": "T5a",
+     "src": "content/media/reels/algebra-T5a.mp4",
+     "title": "RSA: how it works",
+     "part": "Part 1 of 2",
+     "sec": 132,
+     "understand": "The public pair (n, e) is an open padlock that anyone can snap shut. Only the owner has the key d. Going to the power e and then d gives m to the power e·d, which is one more than whole laps of φ(n), so m comes back.",
+     "remember": [
+      "**Keys:** primes p, q → n = p·q → φ(n) = (p − 1)(q − 1) → e with gcd(e, φ(n)) = 1 → d = e⁻¹ mod φ(n).",
+      "**Public:** n and e. **Secret:** p, q, φ(n) and d.",
+      "**Encrypt** c = mᵉ mod n, **decrypt** m = c^d mod n. Safe because nobody can factor a huge n."
+     ],
+     "trap": "Computing d mod n. The inverse d belongs to φ(n); only the messages live mod n.",
+     "check": [
+      "RSA with p = 3, q = 11 and e = 7. Find d, then decrypt c = 31.",
+      "φ(33) = 2·10 = 20 and 7·3 = 21 ≡ 1, so d = 3. 31 ≡ −2, so 31³ ≡ −8 ≡ 25 (mod 33). The message is 25."
+     ]
+    },
+    {
+     "id": "T5b",
+     "src": "content/media/reels/algebra-T5b.mp4",
+     "title": "A full RSA exam question",
+     "part": "Part 2 of 2",
+     "sec": 140,
+     "understand": "Every RSA question is the same chain. Split n to get φ(n), test e against φ(n), work out messages mod n, and find d by running Euclid backwards on φ(n) and e.",
+     "remember": [
+      "φ(n) = (p − 1)(q − 1), and e is valid when gcd(e, φ(n)) = 1.",
+      "Powers by hand: use a small negative number if you can, square, and reduce mod n every time.",
+      "d: Euclid on φ(n) and e, then backwards. If the number in front of e is negative, add φ(n). Check e·d ≡ 1."
+     ],
+     "trap": "Testing gcd(e, n) instead of gcd(e, φ(n)). For n = 91, e = 7 is valid although 7 divides 91.",
+     "check": [
+      "RSA with n = 55 and e = 3. Find φ(n), show that e is valid, encrypt m = 8, and find d.",
+      "55 = 5·11, φ = 4·10 = 40. gcd(3, 40) = 1, so e is valid. c = 8³ = 512 = 9·55 + 17, so c = 17. 40 = 13·3 + 1 gives 1 = 40 − 13·3, so d = −13 + 40 = 27. Check: 3·27 = 81 = 2·40 + 1 ✓."
+     ]
+    }
+   ]
+  },
+  "X2": {
+   "videos": [
+    {
+     "id": "X2",
+     "src": "content/media/reels/algebra-X2.mp4",
+     "title": "The inverse of a matrix",
+     "sec": 132,
+     "understand": "A⁻¹ is the matrix that undoes A. It exists exactly when A never sends two different inputs to the same output, and the determinant tests that: det A ≠ 0.",
+     "remember": [
+      "For a square matrix A: A⁻¹ exists ⇔ det A ≠ 0.",
+      "Any size: row-reduce (A | I) to (I | A⁻¹). Only 2 × 2: 1/(ad − bc) · [d −b; −c a].",
+      "Ax = b has the one solution x = A⁻¹b. Check by multiplying A·A⁻¹ = I."
+     ],
+     "trap": "Writing the factors in the wrong order: x = A⁻¹b (not bA⁻¹), and (AB)⁻¹ = B⁻¹A⁻¹ (the order flips).",
+     "check": [
+      "Find the inverse of [1 1 0; 0 1 2; 0 0 1] with (A | I).",
+      "R₂ − 2R₃ gives the right-hand row (0, 1, −2). Then R₁ − R₂ gives (1, −1, 2). So A⁻¹ = [1 −1 2; 0 1 −2; 0 0 1]."
+     ]
+    }
+   ]
+  },
+  "D1": {
+   "videos": [
+    {
+     "id": "D1a",
+     "src": "content/media/reels/algebra-D1a.mp4",
+     "title": "What a determinant is",
+     "part": "Part 1 of 2",
+     "sec": 135,
+     "understand": "The determinant is the factor by which a matrix scales area (2 × 2) or volume (3 × 3). A minus means the picture is mirrored. Zero means it is squashed flat, so the matrix has no inverse.",
+     "remember": [
+      "2 × 2: det = ad − bc.",
+      "Bigger: go along one row or column: place sign (+ − + …) times the number times the determinant left after covering its row and column.",
+      "Any row or column gives the same answer, so take the one with the most zeros."
+     ],
+     "trap": "Forgetting the sign of the place. For −1 on a minus place you need −(−1) = +1.",
+     "check": [
+      "Find det [2 0 1; 1 3 4; 0 0 5]. Pick a good row.",
+      "Row 3 has two zeros. The 5 sits on a plus place, and [2 0; 1 3] is left: 5·(2·3 − 0·1) = 30."
+     ]
+    },
+    {
+     "id": "D1b",
+     "src": "content/media/reels/algebra-D1b.mp4",
+     "title": "Determinant shortcuts",
+     "part": "Part 2 of 2",
+     "sec": 136,
+     "understand": "Think of the rows as sides of a box. Swapping mirrors it, stretching one side stretches the area, and sliding the top along changes nothing. All the determinant shortcuts come from that.",
+     "remember": [
+      "Swap: sign flips. One row times c: det times c. Add a multiple of another row: no change. Triangular: multiply the diagonal.",
+      "det(AB) = det A · det B and det Aᵀ = det A.",
+      "det(cA) = cⁿ · det A for an n × n matrix, one c per row."
+     ],
+     "trap": "Writing det(−2M²) = −2 · 4 = −8. The −2 multiplies all 5 rows, so it is (−2)⁵ · 4 = −128.",
+     "check": [
+      "A is 3 × 3 with det A = 5. Find det(2A) and det(−AᵀA).",
+      "det(2A) = 2³ · 5 = 40. det(−AᵀA) = (−1)³ · 5 · 5 = −25."
+     ]
+    }
+   ]
+  },
+  "D2": {
+   "videos": [
+    {
+     "id": "D2",
+     "src": "content/media/reels/algebra-D2.mp4",
+     "title": "Cramer's rule",
+     "sec": 131,
+     "understand": "Replacing column i by b gives a box whose area is xᵢ times the area of the original box. So xᵢ is the ratio of the two determinants.",
+     "remember": [
+      "det A ≠ 0 ⇔ exactly one solution for every b.",
+      "xᵢ = det Aᵢ / det A, where Aᵢ is A with column i replaced by b.",
+      "Best for one unknown or a parameter. For everything, elimination is faster."
+     ],
+     "trap": "Using Cramer when det A = 0. Then the system has no solution or infinitely many, and only elimination decides which.",
+     "check": [
+      "Solve 3x + 2y = 7, x + 4y = 9 with Cramer's rule.",
+      "det A = 12 − 2 = 10. x = (7·4 − 2·9)/10 = 10/10 = 1. y = (3·9 − 7·1)/10 = 20/10 = 2. Check: 3 + 4 = 7 and 1 + 8 = 9."
+     ]
+    }
+   ]
+  },
+  "W1": {
+   "videos": [
+    {
+     "id": "W1",
+     "src": "content/media/reels/algebra-W1.mp4",
+     "title": "What is a subspace?",
+     "sec": 113,
+     "understand": "A subspace is a set you cannot leave by adding its vectors or multiplying them by numbers. In R² and R³ that means {0}, a line through 0, a plane through 0, or the whole space.",
+     "remember": [
+      "Three checks: 0 ∈ H; u, v ∈ H gives u + v ∈ H; u ∈ H gives cu ∈ H for every number c.",
+      "A yes is proved with letters (any u, v, c). A no needs only one counterexample.",
+      "The solutions of a homogeneous system Ax = 0 always form a subspace."
+     ],
+     "trap": "Seeing 0 in the set and stopping. x ≥ 0 contains 0 and still fails: times −1 takes you out.",
+     "check": [
+      "Is H = {(x, y, z) : x − 2y + z = 0} a subspace of R³? And K = {(x, y, z) : x − 2y + z = 4}?",
+      "H: yes. 0 − 2·0 + 0 = 0; for u, v ∈ H the sum gives (u₁ − 2u₂ + u₃) + (v₁ − 2v₂ + v₃) = 0 + 0 = 0; and cu gives c·0 = 0. K: no, because (0, 0, 0) gives 0 ≠ 4."
+     ]
+    }
+   ]
+  },
+  "W2": {
+   "videos": [
+    {
+     "id": "W2a",
+     "src": "content/media/reels/algebra-W2a.mp4",
+     "title": "Span: what can you reach?",
+     "part": "Part 1 of 2",
+     "sec": 110,
+     "understand": "The span of some vectors is everything you can reach by scaling them and adding: all points a·u + b·v. One vector (not 0) gives a line through 0, two independent ones give a plane, and a third may add nothing.",
+     "remember": [
+      "w ∈ Span{v₁, …, vₖ} exactly when the system with columns v₁, …, vₖ and right side w has a solution.",
+      "A span always contains 0 and is always a subspace.",
+      "Is there an h in the vector? Reduce to the last row and ask when it becomes 0 = 0."
+     ],
+     "trap": "Writing the vectors as rows. They are the columns of the system, and the target goes behind the bar.",
+     "check": [
+      "For which h is (2, 5, h) in Span{(1, 2, 1), (0, 1, 3)}?",
+      "a = 2 from the first row. Second row: 2·2 + b = 5, so b = 1. Third row: h = 2·1 + 1·3 = 5. Only h = 5."
+     ]
+    },
+    {
+     "id": "W2b",
+     "src": "content/media/reels/algebra-W2b.mp4",
+     "title": "Linear independence",
+     "part": "Part 2 of 2",
+     "sec": 122,
+     "understand": "Vectors are independent when none of them can be built from the others. Then the only way to combine them to 0 is with all coefficients 0.",
+     "remember": [
+      "Vectors as columns, row-reduce: a pivot in every column ⇔ independent.",
+      "n vectors in Rⁿ: independent ⇔ det ≠ 0.",
+      "Dependent at once: the list contains 0, one is a multiple of another, or there are more than n vectors in Rⁿ."
+     ],
+     "trap": "Checking only pairs. (1,0,0), (0,1,1), (1,1,1) contain no multiples, but w = u + v makes them dependent.",
+     "check": [
+      "For which h are (1, −1, 4), (3, −5, 7), (−1, 5, h) dependent?",
+      "Put them as columns. The determinant is 12 − 2h, and dependent means det = 0. So h = 6."
+     ]
+    }
+   ]
+  },
+  "W3": {
+   "videos": [
+    {
+     "id": "W3",
+     "src": "content/media/reels/algebra-W3.mp4",
+     "title": "Basis and dimension",
+     "sec": 119,
+     "understand": "A basis reaches the whole space and wastes no vector: it spans and it is independent. The dimension is the number of vectors in a basis, and it is the same for every basis.",
+     "remember": [
+      "Basis of a span: vectors as columns, reduce, keep the ORIGINAL vectors in the pivot columns. dim = number of pivots.",
+      "In Rⁿ, n independent vectors are already a basis. For 3 vectors in R³: det ≠ 0.",
+      "True/false classic: “S spans V, so dim V = |S|” is false. S may contain wasted vectors."
+     ],
+     "trap": "Copying the pivot columns from the reduced matrix. The pivots only tell you which original columns to take.",
+     "check": [
+      "Find a basis and the dimension of the span of (0, 2, −1), (2, 2, 0), (6, 16, −5).",
+      "v₃ = 5v₁ + 3v₂, and v₁, v₂ are not multiples of each other. Pivots are in columns 1 and 2: basis {(0, 2, −1), (2, 2, 0)}, dimension 2."
+     ]
+    }
+   ]
+  },
+  "F1": {
+   "videos": [
+    {
+     "id": "F1a",
+     "src": "content/media/reels/algebra-F1a.mp4",
+     "title": "Linear maps and their matrix",
+     "part": "Part 1 of 3",
+     "sec": 121,
+     "understand": "A linear map moves the whole grid together, so it is fixed by where e₁ and e₂ land. Those two results are the columns of its matrix.",
+     "remember": [
+      "Linear means T(u + v) = T(u) + T(v) and T(cu) = cT(u). “Prove that T is linear”: put in letters, u = (x, y) and v = (x′, y′), and show that both sides are equal.",
+      "Matrix of T: column 1 is T(e₁), column 2 is T(e₂).",
+      "Not linear at once: T(0) ≠ 0, or products and powers like xy, x²."
+     ],
+     "trap": "Using the given outputs as columns although the inputs are not e₁ and e₂.",
+     "check": [
+      "T is linear with T(1, 1) = (2, 2) and T(2, 0) = (0, 0). Find the matrix of T.",
+      "e₁ = ½(2, 0), so T(e₁) = (0, 0). e₂ = (1, 1) − e₁, so T(e₂) = (2, 2) − (0, 0) = (2, 2). A = [0 2; 0 2]."
+     ]
+    },
+    {
+     "id": "F1b",
+     "src": "content/media/reels/algebra-F1b.mp4",
+     "title": "Kernel and image",
+     "part": "Part 2 of 3",
+     "sec": 119,
+     "understand": "The kernel is everything the map crushes to 0. The image is everything the map can hit. Each input direction is either crushed or survives, so the two dimensions add up to the dimension of the input space.",
+     "remember": [
+      "Kernel: solve Ax = 0 and write the solutions as a span (one vector per free variable).",
+      "Image: span of the columns; a basis is the pivot columns of the original A.",
+      "dim V = dim ker T + dim im T, where V is the input space (number of columns)."
+     ],
+     "trap": "Using the output dimension as the total. For T : R³ → R² the two dimensions add up to 3.",
+     "check": [
+      "T(x, y) = (x, x). Find kernel and image and check the dimensions.",
+      "Kernel: x = 0, so (0, y): Span{(0, 1)}. Image: all (x, x): Span{(1, 1)}. Check: 1 + 1 = 2 = dim R²."
+     ]
+    },
+    {
+     "id": "F1c",
+     "src": "content/media/reels/algebra-F1c.mp4",
+     "title": "Prove that a map is linear",
+     "part": "Part 3 of 3",
+     "sec": 101,
+     "understand": "Linear means the map respects adding and stretching. A proof shows both with letters, so it holds for every vector.",
+     "remember": [
+      "T(u + v): put u + v into the rule, sort, split into T(u) + T(v).",
+      "T(cu): put cu into the rule and pull out c.",
+      "To show **not** linear, one counterexample is enough, or T(0) ≠ 0."
+     ],
+     "trap": "T(0) = 0 alone does not prove linearity: S(x, y) = xy sends 0 to 0 and is not linear.",
+     "check": [
+      "Is T(x, y) = (x − 3y, 2x) linear? Prove it or give a counterexample.",
+      "Yes. T(u + v) = ((x + x′) − 3(y + y′), 2(x + x′)) = (x − 3y, 2x) + (x′ − 3y′, 2x′) = T(u) + T(v). T(cu) = (cx − 3cy, 2cx) = c·(x − 3y, 2x) = c·T(u). Both hold for all u, v, c, so T is **linear**."
+     ]
+    }
+   ]
+  },
+  "F2": {
+   "videos": [
+    {
+     "id": "F2",
+     "src": "content/media/reels/algebra-F2.mp4",
+     "title": "Rotations, reflections, projections",
+     "sec": 113,
+     "understand": "Every one of these matrices comes from the same question: where do e₁ and e₂ land? Write the two answers as columns.",
+     "remember": [
+      "Rotation by φ: columns (cos φ, sin φ) and (−sin φ, cos φ). Quarter turn: (a, b) ↦ (−b, a).",
+      "Reflection in the x-axis: columns (1, 0) and (0, −1). Projection onto the x-axis: columns (1, 0) and (0, 0).",
+      "First S, then T has the matrix T·S. Two rotations add their angles."
+     ],
+     "trap": "Multiplying in reading order. The map that acts first stands on the right, next to the vector.",
+     "check": [
+      "Find the matrix of the map that first projects onto the x-axis and then rotates by 90° (counterclockwise).",
+      "e₁ stays (1, 0), then turns to (0, 1). e₂ goes to (0, 0) and stays there. A = [0 0; 1 0]."
+     ]
+    }
+   ]
+  },
+  "L3": {
+   "videos": [
+    {
+     "id": "L3",
+     "src": "content/media/reels/algebra-L3.mp4",
+     "title": "If p, then q",
+     "sec": 117,
+     "understand": "p → q is a promise. It is broken only when the condition p happens and the promised q does not. If p is false, the promise was never tested, so it counts as true.",
+     "remember": [
+      "p → q is F only for p = T, q = F. A false condition always gives T.",
+      "Contrapositive ¬q → ¬p has the same value as p → q. The converse q → p does not.",
+      "p ↔ q is T when p and q have the same value. “p only if q” means p → q."
+     ],
+     "trap": "Swapping the arrow. “If it rains, the street is wet” does not say “if the street is wet, it rained”.",
+     "check": [
+      "“If the program compiles, then it has no syntax errors.” Give the converse and the contrapositive. Which one always has the same value as the original?",
+      "Converse: if it has no syntax errors, then it compiles. Contrapositive: **if it has syntax errors, then it does not compile**. Only the contrapositive matches the original."
+     ]
+    }
+   ]
+  },
+  "L4": {
+   "videos": [
+    {
+     "id": "L4",
+     "src": "content/media/reels/algebra-L4.mp4",
+     "title": "Building truth tables",
+     "sec": 109,
+     "understand": "A truth table lists every possible case once and works out the formula piece by piece. Each small piece gets its own column, so you never have to do two steps in your head.",
+     "remember": [
+      "n letters give 2ⁿ rows. First column half T, half F; each next column halves the blocks.",
+      "Order: ¬, then ∧, ∨, →, and ↔ last. Brackets beat everything.",
+      "Work from the inside out, one column per step."
+     ],
+     "trap": "Letting ¬ reach too far: ¬p ∨ q means (¬p) ∨ q, not ¬(p ∨ q).",
+     "check": [
+      "Put brackets into p ∨ q → ¬p ∧ q and find its value for p = F, q = T.",
+      "(p ∨ q) → ((¬p) ∧ q). Left: F ∨ T = T. Right: T ∧ T = T. So T → T = **T**."
+     ]
+    }
+   ]
+  },
+  "L5": {
+   "videos": [
+    {
+     "id": "L5",
+     "src": "content/media/reels/algebra-L5.mp4",
+     "title": "Boolean functions",
+     "sec": 114,
+     "understand": "A Boolean function is a box: truth values go in, one truth value comes out. Its truth table is the whole function, because every row is one free choice between T and F.",
+     "remember": [
+      "n variables: 2ⁿ rows, and 2^(2ⁿ) different Boolean functions. n = 1: 4, n = 2: 16, n = 3: 256.",
+      "Same table = same function, even if the formulas look different.",
+      "There are infinitely many formulas, but only finitely many functions of n variables."
+     ],
+     "trap": "Answering 2ⁿ when the question asks for functions. 2ⁿ is only the number of rows.",
+     "check": [
+      "How many Boolean functions of p and q are T in exactly one row? Name the one that is T only for p = T, q = F.",
+      "Choose the one T row out of 4: **4 functions**. The one for p = T, q = F is **p ∧ ¬q**."
+     ]
+    }
+   ]
+  },
+  "L6": {
+   "videos": [
+    {
+     "id": "L6",
+     "src": "content/media/reels/algebra-L6.mp4",
+     "title": "Equivalence and De Morgan",
+     "sec": 117,
+     "understand": "Two formulas are equivalent (≡) when they have the same value in every row of the truth table. De Morgan says what “not” does to a bracket: every part is negated and the sign flips.",
+     "remember": [
+      "¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+      "p → q ≡ ¬p ∨ q, so ¬(p → q) ≡ p ∧ ¬q.",
+      "A tautology is T in every row, like p ∨ ¬p. A ≡ B means that A ↔ B is a tautology."
+     ],
+     "trap": "Negating “if p, then q” with another “if”. The negation is “p **and not** q”.",
+     "check": [
+      "Negate without “if”: “If it is cold, then Lan wears a hat and a coat.”",
+      "¬(c → (h ∧ m)) ≡ c ∧ ¬(h ∧ m) ≡ c ∧ (¬h ∨ ¬m): **“It is cold, and Lan wears no hat or no coat.”**"
+     ]
+    }
+   ]
+  },
+  "L7": {
+   "videos": [
+    {
+     "id": "L7",
+     "src": "content/media/reels/algebra-L7.mp4",
+     "title": "DNF and CNF",
+     "sec": 109,
+     "understand": "A DNF describes the rows where f is T: one “and” per T row. A CNF forbids the rows where f is F: one “or” per F row, built to be false on exactly that row.",
+     "remember": [
+      "DNF: T rows, copy the row (p if T, ¬p if F) with ∧, join the rows with ∨.",
+      "CNF: F rows, flip the row (¬p if T, p if F) with ∨, join the rows with ∧.",
+      "Both formulas have the same truth table as f, so they are equivalent."
+     ],
+     "trap": "Using the F rows without flipping. For the F row (T, F) the clause is ¬p ∨ q, not p ∨ ¬q.",
+     "check": [
+      "Find a DNF and a CNF of p ⊕ q (true when exactly one of p, q is true).",
+      "T rows (T,F) and (F,T): DNF (p ∧ ¬q) ∨ (¬p ∧ q). F rows (T,T) and (F,F): CNF (¬p ∨ ¬q) ∧ (p ∨ q)."
+     ]
+    }
+   ]
+  },
+  "L8": {
+   "videos": [
+    {
+     "id": "L8",
+     "src": "content/media/reels/algebra-L8.mp4",
+     "title": "Satisfiable, tautology, contradiction",
+     "sec": 119,
+     "understand": "A formula is satisfiable if at least one choice of T and F makes it true. A tautology is true for every choice, a contradiction for none.",
+     "remember": [
+      "Satisfiable: write down one row that gives T. That is the whole proof.",
+      "Not a tautology: write down one row that gives F.",
+      "Contradiction: show that every choice is forced to fail (or give the full table)."
+     ],
+     "trap": "One F row does not mean “not satisfiable”. It only shows that the formula is not a tautology.",
+     "check": [
+      "Is (p ∨ q) ∧ (¬p ∨ q) ∧ ¬q satisfiable?",
+      "No. ¬q forces q = F. Then p ∨ q needs p = T, but ¬p ∨ q needs p = F. Clash, so it is a contradiction."
+     ]
+    }
+   ]
+  },
+  "L9": {
+   "videos": [
+    {
+     "id": "L9",
+     "src": "content/media/reels/algebra-L9.mp4",
+     "title": "Is the argument valid?",
+     "sec": 119,
+     "understand": "An argument is valid if there is no row where all premises are true and the conclusion is false. Whether the sentences are true in real life doesn't matter, only the form.",
+     "remember": [
+      "Good moves: p, p → q give q (modus ponens). ¬q, p → q give ¬p (modus tollens). p → q, q → r give p → r (syllogism).",
+      "“A is sufficient for B” is A → B. “A is necessary for B” is B → A.",
+      "Test: make the conclusion F and try to keep every premise T. One such row = not valid."
+     ],
+     "trap": "From p → q and q you cannot conclude p. From p → q and ¬p you cannot conclude ¬q.",
+     "check": [
+      "Valid? “If Tom cooks, the kitchen is messy. If the kitchen is messy, Ana is angry. Ana is not angry. So Tom did not cook.”",
+      "Valid. Try the conclusion F: Tom cooks is T. Then messy is T, so angry is T. But “not angry” must be T: clash. (Chain c → m → a, then modus tollens with ¬a.)"
+     ]
+    }
+   ]
+  },
+  "L9b": {
+   "videos": [
+    {
+     "id": "L9b1",
+     "src": "content/media/reels/algebra-L9b1.mp4",
+     "title": "Direct proof and contraposition",
+     "part": "Part 1 of 2",
+     "sec": 117,
+     "understand": "A proof of “if p then q” starts by assuming p, writes out what the words mean, and calculates until q appears. The contrapositive ¬q → ¬p says exactly the same thing, so you may prove that instead.",
+     "remember": [
+      "Even: n = 2k. Odd: n = 2k + 1 (k an integer). Use a new letter for each new number.",
+      "Direct: assume p, unfold, reach q. Contrapositive: write “We prove the contrapositive”, assume ¬q, reach ¬p.",
+      "Flip when the conclusion is easier to start from, for example when p talks about n² and q about n."
+     ],
+     "trap": "Proving q → p (the converse) instead. The contrapositive swaps **and** negates both parts.",
+     "check": [
+      "Prove: if 3n + 2 is odd, then n is odd (n an integer).",
+      "We prove the contrapositive: if n is even, then 3n + 2 is even. Let n = 2k. Then 3n + 2 = 6k + 2 = 2(3k + 1), and 3k + 1 is an integer, so 3n + 2 is even. ∎"
+     ]
+    },
+    {
+     "id": "L9b2",
+     "src": "content/media/reels/algebra-L9b2.mp4",
+     "title": "Proof by contradiction",
+     "part": "Part 2 of 2",
+     "sec": 109,
+     "understand": "Assume that the goal is false and follow the rules. If you reach something impossible (x and ¬x), the assumption was the mistake, so the goal is true.",
+     "remember": [
+      "Skeleton: assume ¬goal, small steps with premises above the line and the conclusion below, reach x ∧ ¬x = F, so the goal holds.",
+      "Steps you may use: direct proof (p; p → q gives q), successive implications, contrapositive (p → q; ¬q gives ¬p), cases (p ∨ q; ¬p gives q).",
+      "Name the rule next to each step, and use only premises or lines you already have."
+     ],
+     "trap": "Assuming the goal instead of its negation, or stopping at the contradiction without writing “so the goal holds”.",
+     "check": [
+      "Premises: p → q;  ¬r → p;  ¬q. Prove r by contradiction.",
+      "Assume ¬r. With ¬r → p we get p (direct proof). With p → q we get q (direct proof). But ¬q is a premise: q ∧ ¬q = F. So ¬r is false and r holds."
+     ]
+    }
+   ]
+  },
+  "L10": {
+   "videos": [
+    {
+     "id": "L10",
+     "src": "content/media/reels/algebra-L10.mp4",
+     "title": "For all, there exists",
+     "sec": 109,
+     "understand": "∀x f(x) says that f(x) is true for every x in the domain (a long “and”). ∃x f(x) says it is true for at least one x (a long “or”).",
+     "remember": [
+      "Disprove ∀: one counterexample. Prove ∃: one witness.",
+      "Prove ∀, or disprove ∃: a reason that covers every x in the domain.",
+      "“Every, all, each” is ∀. “Some, there is, at least one” is ∃. Always check the domain."
+     ],
+     "trap": "Trying a few values and concluding ∀. Test 0, ½ and a negative number before you believe it.",
+     "check": [
+      "x is a real number. True or false, with reason: (a) ∀x, x² ≥ x   (b) ∃x, x² = x.",
+      "(a) False: x = ½ gives ¼ ≥ ½, which is false. (b) True: x = 1 is a witness, since 1² = 1 (x = 0 works too)."
+     ]
+    }
+   ]
+  },
+  "L11": {
+   "videos": [
+    {
+     "id": "L11",
+     "src": "content/media/reels/algebra-L11.mp4",
+     "title": "Order and negation of quantifiers",
+     "sec": 111,
+     "understand": "In ∀x ∃y the y may be a different one for each x. In ∃y ∀x a single y has to work for every x, which is a much stronger claim.",
+     "remember": [
+      "¬∀x f(x) ≡ ∃x ¬f(x) and ¬∃x f(x) ≡ ∀x ¬f(x).",
+      "Several quantifiers: flip each one from left to right, keep the order, negate the inside.",
+      "Opposites: > and ≤, < and ≥, = and ≠. Also ¬(p → q) is p ∧ ¬q."
+     ],
+     "trap": "The negation of “every bird can fly” is not “no bird can fly”. It is “some bird cannot fly”.",
+     "check": [
+      "Integers. Negate ∃x ∀y (x + y = 5). Which one is true, the statement or its negation?",
+      "Negation: ∀x ∃y (x + y ≠ 5). The negation is true: for any x take y = 6 − x, then x + y = 6 ≠ 5. So the statement is false."
+     ]
+    }
+   ]
+  },
+  "R1": {
+   "videos": [
+    {
+     "id": "R1",
+     "src": "content/media/reels/algebra-R1.mp4",
+     "title": "Sets, elements, subsets",
+     "sec": 103,
+     "understand": "A set is a box with things inside. x ∈ B asks whether exactly that thing lies in the box. A ⊆ B compares two boxes: is everything from the first also in the second?",
+     "remember": [
+      "x ∈ B: x itself is listed in B. A ⊆ B: every element of A is in B.",
+      "To show A ⊄ B, name **one** element of A that is not in B.",
+      "∅ ⊆ X and X ⊆ X for every set X. Order and repeats do not matter."
+     ],
+     "trap": "Writing {2} ∈ {2, 3}. The box {2} is not in there, only the number 2. Correct: 2 ∈ {2, 3} and {2} ⊆ {2, 3}.",
+     "check": [
+      "D = {4, {5}}. True or false: 5 ∈ D, {5} ∈ D, {5} ⊆ D, {4} ⊆ D, ∅ ⊆ D?",
+      "5 ∈ D is **F** (only the box {5} is in D). {5} ∈ D is **T**. {5} ⊆ D is **F**, because 5 ∉ D. {4} ⊆ D is **T**. ∅ ⊆ D is **T**."
+     ]
+    }
+   ]
+  },
+  "R2": {
+   "videos": [
+    {
+     "id": "R2",
+     "src": "content/media/reels/algebra-R2.mp4",
+     "title": "Universe and complement",
+     "sec": 101,
+     "understand": "The complement X̄ is everything in the universal set U that is not in X. Without a U the question \"what is not in X?\" has no answer, and a different U gives a different complement.",
+     "remember": [
+      "X̄ = {u ∈ U : u ∉ X}: in U **and** not in X.",
+      "The complement of X̄ is X. The complement of U is ∅, the complement of ∅ is U.",
+      "Check for a finite U: |X| + |X̄| = |U|."
+     ],
+     "trap": "Putting something in X̄ that is not in U at all. With U = {1, …, 8}, the number 9 is not in X, but it is not in X̄ either.",
+     "check": [
+      "U = {0, 1, …, 12} and X = the multiples of 3 in U. Find X̄ and check its size.",
+      "X = {0, 3, 6, 9, 12}, so X̄ = {1, 2, 4, 5, 7, 8, 10, 11}. Check: 5 + 8 = 13 = |U| (0 counts too)."
+     ]
+    }
+   ]
+  },
+  "R3": {
+   "videos": [
+    {
+     "id": "R3",
+     "src": "content/media/reels/algebra-R3.mp4",
+     "title": "Union, intersection, difference",
+     "sec": 97,
+     "understand": "Two sets cut the picture into three regions: only X, both, only Y. Each operation just says which regions you keep, and each has a logic twin: ∪ is or, ∩ is and, \\ is and-not, ⊕ is exclusive or.",
+     "remember": [
+      "X ∪ Y: in X or Y or both. X ∩ Y: in both. X \\ Y: in X and not in Y. X ⊕ Y: in exactly one.",
+      "X ⊕ Y = (X \\ Y) ∪ (Y \\ X) = (X ∪ Y) \\ (X ∩ Y).",
+      "|X ∪ Y| = |X| + |Y| − |X ∩ Y|, because the middle is counted twice."
+     ],
+     "trap": "Leaving the common elements out of the union. \"Or\" in maths includes both; only ⊕ throws the middle away.",
+     "check": [
+      "A = {2, 4, 6, 8, 10} and B = {3, 6, 9, 10}. Find A ∪ B, A ∩ B, A \\ B and A ⊕ B, and check the size of the union.",
+      "Middle: {6, 10}. A ∪ B = {2, 3, 4, 6, 8, 9, 10}, A ∩ B = {6, 10}, A \\ B = {2, 4, 8}, A ⊕ B = {2, 3, 4, 8, 9}. Size: 5 + 4 − 2 = 7 ✓."
+     ]
+    }
+   ]
+  },
+  "R4": {
+   "videos": [
+    {
+     "id": "R4",
+     "src": "content/media/reels/algebra-R4.mp4",
+     "title": "Set laws and how to prove them",
+     "sec": 116,
+     "understand": "Set laws are logic laws in disguise: ∪ is or, ∩ is and, complement is not. Two sets are equal when they have exactly the same elements, so a proof follows one element x from the left side to the right side.",
+     "remember": [
+      "De Morgan: the complement of X ∪ Y is X̄ ∩ Ȳ, and the complement of X ∩ Y is X̄ ∪ Ȳ.",
+      "Proof with ⇔ on every line, **or** show X ⊆ Y and Y ⊆ X. Give a reason for each step.",
+      "Distributive: X ∪ (Y ∩ Z) = (X ∪ Y) ∩ (X ∪ Z), and the same with ∪ and ∩ swapped."
+     ],
+     "trap": "Moving the bar inside without flipping the sign. The complement of X ∪ Y is X̄ ∩ Ȳ, not X̄ ∪ Ȳ. One example with numbers can show that a law is wrong, but it never proves that a law is right.",
+     "check": [
+      "Prove that X \\ (Y ∪ Z) = (X \\ Y) ∩ (X \\ Z).",
+      "x ∈ X \\ (Y ∪ Z) ⇔ x ∈ X and x ∉ Y ∪ Z ⇔ x ∈ X and x ∉ Y and x ∉ Z ⇔ (x ∈ X and x ∉ Y) and (x ∈ X and x ∉ Z) ⇔ x ∈ (X \\ Y) ∩ (X \\ Z). ∎"
+     ]
+    }
+   ]
+  },
+  "R5": {
+   "videos": [
+    {
+     "id": "R5",
+     "src": "content/media/reels/algebra-R5.mp4",
+     "title": "Cartesian product and counting",
+     "sec": 100,
+     "understand": "X × Y is the set of all ordered pairs (x, y): the first part comes from X, the second from Y. Picture a grid with a row for every x and a column for every y; each crossing is one pair.",
+     "remember": [
+      "|X × Y| = |X| · |Y| for finite sets: |X| rows with |Y| pairs each.",
+      "Order matters: (a, b) ≠ (b, a) unless a = b. In general X × Y ≠ Y × X, but both have the same size.",
+      "If one of the sets is empty, there are no pairs at all: X × ∅ = ∅."
+     ],
+     "trap": "Writing {1, a} instead of (1, a), or adding the sizes instead of multiplying them.",
+     "check": [
+      "A = {p, q} and B = {5, 7}. List A × B and B × A. Do they share a pair? How many elements does A × A × B have?",
+      "A × B = {(p, 5), (p, 7), (q, 5), (q, 7)}, B × A = {(5, p), (5, q), (7, p), (7, q)}. They share no pair, though both have 4 elements. |A × A × B| = 2 · 2 · 2 = 8."
+     ]
+    }
+   ]
+  },
+  "R6": {
+   "videos": [
+    {
+     "id": "R6",
+     "src": "content/media/reels/algebra-R6.mp4",
+     "title": "Sets as bit strings",
+     "sec": 103,
+     "understand": "Fix an order of the universe and give every element one position. A 1 means the element is in the set, a 0 means it is out. Then every set operation is a logic operation done column by column.",
+     "remember": [
+      "∪ is OR, ∩ is AND, ⊕ is XOR (1 where the bits differ), complement is flipping every bit.",
+      "The string always has |U| bits: write the zeros too.",
+      "There are 2ⁿ bit strings of length n, one for each subset of an n-element U."
+     ],
+     "trap": "Reading positions as elements. With U = {1, 3, 5, 7, 9}, the string 01100 is {3, 5}, not {2, 3}. Write U above the string.",
+     "check": [
+      "U = {a, b, c, d, e, f}, X = {a, c, d}, Y = {c, f}. Write both bit strings and use them to find X ∪ Y, X ∩ Y, X ⊕ Y and X̄.",
+      "X = 101100, Y = 001001. OR 101101 = {a, c, d, f}. AND 001000 = {c}. XOR 100101 = {a, d, f}. Flip X: 010011 = {b, e, f}."
+     ]
+    }
+   ]
+  },
+  "R7": {
+   "videos": [
+    {
+     "id": "R7",
+     "src": "content/media/reels/algebra-R7.mp4",
+     "title": "The power set",
+     "sec": 103,
+     "understand": "The power set P(X) is the set of all subsets of X. A subset is made by answering one question for each element, in or out, so every extra element doubles the number of subsets.",
+     "remember": [
+      "|P(X)| = 2ⁿ when X has n elements. ∅ and X always belong to P(X).",
+      "Subsets that must contain (or must avoid) certain elements: only the other elements are free. Containing both 1 and n: 2ⁿ⁻².",
+      "The elements of P(X) are sets: {a} ∈ P({a}), but a ∉ P({a})."
+     ],
+     "trap": "Forgetting ∅ or X itself when listing P(X). Check with 2ⁿ: a list for 3 elements needs 8 entries.",
+     "check": [
+      "How many subsets of {1, 2, …, 7} contain 1 and 2 but not 7? List P({x, y}) too.",
+      "1 and 2 are locked in, 7 is locked out, so 3, 4, 5, 6 are free: 2⁴ = 16. P({x, y}) = {∅, {x}, {y}, {x, y}}."
+     ]
+    }
+   ]
+  },
+  "R8": {
+   "videos": [
+    {
+     "id": "R8",
+     "src": "content/media/reels/algebra-R8.mp4",
+     "title": "What is a relation?",
+     "sec": 126,
+     "understand": "A relation from X to Y is just a set of pairs (x, y): the arrows you decide to draw. Pairs, arrows and a 0/1 matrix are three ways to write the same thing.",
+     "remember": [
+      "R ⊆ X × Y. (x, y) ∈ R means: there is an arrow from x to y.",
+      "Matrix: row = start, column = end, 1 = arrow. The number of 1s is the number of pairs.",
+      "From m elements to n elements there are 2^(m·n) relations, because each possible arrow is in or out."
+     ],
+     "trap": "Answering m·n for the number of relations. That is only the number of possible arrows; each one can be in or out, so the answer is 2^(m·n).",
+     "check": [
+      "On X = {2, 3, 6} let (x, y) ∈ R when x divides y. (a) List R. (b) How many relations on X are there in total?",
+      "(a) R = {(2,2), (2,6), (3,3), (3,6), (6,6)}. (b) X × X has 3·3 = 9 pairs, so there are 2⁹ = 512 relations."
+     ]
+    }
+   ]
+  },
+  "R9": {
+   "videos": [
+    {
+     "id": "R9",
+     "src": "content/media/reels/algebra-R9.mp4",
+     "title": "Operations and the inverse relation",
+     "sec": 122,
+     "understand": "A relation is a set of arrows, so you can unite, intersect and subtract relations like any sets. The inverse is new: it keeps every arrow and turns it around.",
+     "remember": [
+      "R ∪ R′ = or, R ∩ R′ = and, R \\ R′ = but not, R ⊕ R′ = in exactly one of them.",
+      "Complement: all pairs of A × B that are not in R (flip every 0 and 1 in the matrix).",
+      "Inverse: swap the entries of every pair. R from A to B gives R⁻¹ from B to A."
+     ],
+     "trap": "Mixing up inverse and complement. For x < y the inverse is x > y, but the complement is x ≥ y.",
+     "check": [
+      "On X = {1, 2, 3}: R₁ = {(1,1), (1,3), (2,2)} and R₂ = {(1,3), (2,1), (3,3)}. Find R₁ ∩ R₂, R₁ \\ R₂ and R₁⁻¹.",
+      "R₁ ∩ R₂ = {(1,3)}. R₁ \\ R₂ = {(1,1), (2,2)}. R₁⁻¹ = {(1,1), (3,1), (2,2)}."
+     ]
+    }
+   ]
+  },
+  "R10": {
+   "videos": [
+    {
+     "id": "R10",
+     "src": "content/media/reels/algebra-R10.mp4",
+     "title": "Composition of relations",
+     "sec": 119,
+     "understand": "Composition joins two relations into one: x is linked to z when you can go from x to some middle y with R, and on from y to z with S.",
+     "remember": [
+      "S ∘ R means R first, then S (read right to left, like g(f(x))).",
+      "(x, z) ∈ S ∘ R ⇔ there is a y with (x, y) ∈ R and (y, z) ∈ S. One such y is enough.",
+      "R² = R ∘ R: exactly two steps of R."
+     ],
+     "trap": "Starting with the left letter. S ∘ R starts with R. In general S ∘ R ≠ R ∘ S, and R ∘ S may not even be defined.",
+     "check": [
+      "On {1, 2, 3}: R = {(1,2), (2,3), (3,1)} and S = {(1,1), (2,1), (3,2)}. Find S ∘ R and R ∘ S.",
+      "S ∘ R (R first): 1→2→1, 2→3→2, 3→1→1, so {(1,1), (2,2), (3,1)}. R ∘ S (S first): 1→1→2, 2→1→2, 3→2→3, so {(1,2), (2,2), (3,3)}. They are different."
+     ]
+    }
+   ]
+  },
+  "R11": {
+   "videos": [
+    {
+     "id": "R11",
+     "src": "content/media/reels/algebra-R11.mp4",
+     "title": "Relations as matrices",
+     "sec": 109,
+     "understand": "The matrix of a relation is a table of its arrows: 1 for an arrow, 0 for none. So every operation on arrows turns into a simple job with 0s and 1s.",
+     "remember": [
+      "Row = start, column = end. Union = OR, intersection = AND (place by place), inverse = transpose.",
+      "Boolean product ⊙: row times column with ∧ instead of · and ∨ instead of +. Entries are only 0 or 1.",
+      "M_{S∘R} = M_R ⊙ M_S: the relation you use first stands on the left."
+     ],
+     "trap": "Writing M_S ⊙ M_R for S ∘ R. The matrices stand in walking order: R first. And 1 ∨ 1 is 1, never 2.",
+     "check": [
+      "Compute [1 0; 1 1] ⊙ [0 1; 1 0]. If the first matrix belongs to R and the second to S, both on {1, 2}, which relation did you find? List it.",
+      "Row 1: (1∧0)∨(0∧1) = 0, (1∧1)∨(0∧0) = 1. Row 2: (1∧0)∨(1∧1) = 1, (1∧1)∨(1∧0) = 1. Result [0 1; 1 1] is the matrix of S ∘ R = {(1,2), (2,1), (2,2)}."
+     ]
+    }
+   ]
+  },
+  "R12": {
+   "videos": [
+    {
+     "id": "R12a",
+     "src": "content/media/reels/algebra-R12a.mp4",
+     "title": "Reflexive and symmetric",
+     "part": "Part 1 of 2",
+     "sec": 105,
+     "understand": "Reflexive and symmetric are patterns in the arrows. Reflexive: every point has a loop. Symmetric: every arrow has a return arrow.",
+     "remember": [
+      "Reflexive: (x, x) ∈ R for all x. Matrix: all 1s on the main diagonal.",
+      "Symmetric: (x, y) ∈ R ⇒ (y, x) ∈ R. Matrix: M = Mᵀ.",
+      "To say no, give one counterexample. To say yes, argue for every case."
+     ],
+     "trap": "Calling a relation reflexive because some loops are there. One missing loop is enough to make it not reflexive.",
+     "check": [
+      "R = {(1,1), (2,2), (1,3), (3,1)} on {1, 2, 3}. Is R reflexive? Is it symmetric?",
+      "Not reflexive: (3,3) is missing. Symmetric: (1,3) has (3,1), and loops are their own way back."
+     ]
+    },
+    {
+     "id": "R12b",
+     "src": "content/media/reels/algebra-R12b.mp4",
+     "title": "Antisymmetric and transitive",
+     "part": "Part 2 of 2",
+     "sec": 119,
+     "understand": "Antisymmetric: two different points never have arrows in both directions. Transitive: whenever you can go x → y → z in two steps, the direct arrow x → z is there too.",
+     "remember": [
+      "Antisymmetric: (x,y) and (y,x) in R ⇒ x = y. Matrix: off the diagonal no 1 has a 1 as mirror partner.",
+      "Transitive: (x,y) and (y,z) in R ⇒ (x,z) in R. Matrix: M ⊙ M ≤ M, that is R² ⊆ R. Also test paths that come back, like x → y → x.",
+      "If the \"if\" part never happens, the property holds."
+     ],
+     "trap": "Reading antisymmetric as \"not symmetric\". Equality is both, and {(1,2), (2,1), (2,3)} is neither.",
+     "check": [
+      "R = {(1,2), (2,3), (3,1), (4,4)} on {1, 2, 3, 4}. Is R antisymmetric? Is it transitive?",
+      "Antisymmetric: yes, no two different points have arrows both ways. Transitive: no, (1,2) and (2,3) are in R but (1,3) is not."
+     ]
+    }
+   ]
+  },
+  "R13": {
+   "videos": [
+    {
+     "id": "R13a",
+     "src": "content/media/reels/algebra-R13a.mp4",
+     "title": "Equivalence relations",
+     "part": "Part 1 of 2",
+     "sec": 131,
+     "understand": "An equivalence relation is the exact way to say \"these two are the same kind\". Same kind always works with itself, in both directions, and in chains: that is reflexive, symmetric and transitive.",
+     "remember": [
+      "Reflexive: show a ~ a. Symmetric: assume a ~ b, show b ~ a. Transitive: assume a ~ b and b ~ c, show a ~ c.",
+      "For a ≡ b (mod n) write the difference as n·k. Then flip the sign (symmetric) and add the two equations (transitive).",
+      "A rule \"a and b have the same ...\" is an equivalence relation. Finish with: all three hold, so R is an equivalence relation."
+     ],
+     "trap": "Checking examples instead of proving it for any letters. An example can only show that a property fails, never that it always holds.",
+     "check": [
+      "On X = {1, 2, 3}, let R = {(1,1), (2,2), (3,3), (1,2), (2,1), (2,3), (3,2)}. Is R an equivalence relation?",
+      "No. It is reflexive (all three loops) and symmetric (every pair also appears reversed). But (1,2) and (2,3) are in R and (1,3) is not, so it is **not transitive**."
+     ]
+    },
+    {
+     "id": "R13b",
+     "src": "content/media/reels/algebra-R13b.mp4",
+     "title": "Classes and partitions",
+     "part": "Part 2 of 2",
+     "sec": 126,
+     "understand": "An equivalence relation sorts a set into boxes of the same kind, called classes. Two classes that share one element are the same class, so the boxes never overlap: they form a partition.",
+     "remember": [
+      "[a] = all elements related to a. For an equivalence relation, a ~ b means exactly [a] = [b].",
+      "Partition: the blocks cover the whole set, never overlap and are never empty.",
+      "Number of pairs in the relation = sum of the squared block sizes."
+     ],
+     "trap": "Listing blocks that overlap or leave an element out. Check that every element appears exactly once.",
+     "check": [
+      "A₃ is the set of bit strings of length 3, and s ~ t when s and t have the same number of 1s. Give the partition of A₃ and the number of pairs in the relation.",
+      "Kinds: zero, one, two or three 1s. Blocks: {000}, {001, 010, 100}, {011, 101, 110}, {111}. Pairs: 1² + 3² + 3² + 1² = **20**."
+     ]
+    }
+   ]
+  },
+  "R14": {
+   "videos": [
+    {
+     "id": "R14",
+     "src": "content/media/reels/algebra-R14.mp4",
+     "title": "Closures of a relation",
+     "sec": 120,
+     "understand": "The closure of R is the smallest relation that contains R and has the property you want. You keep every arrow and add only the arrows that are forced.",
+     "remember": [
+      "Reflexive: R ∪ {(x, x)}. Symmetric: R ∪ R⁻¹.",
+      "Transitive: R* = R ∪ R² ∪ … ∪ Rⁿ with n = |X|. (x, y) is in R* exactly when there is a path from x to y.",
+      "Repeat the search for two-step trips until a round adds nothing new."
+     ],
+     "trap": "Forgetting loops: x → y → x forces (x, x) in the transitive closure. But a point with no way back to itself gets no loop.",
+     "check": [
+      "R = {(1, 2), (1, 4), (3, 3), (4, 1)} on {1, 2, 3, 4}. Find the transitive closure.",
+      "1 → 4 → 1 gives (1, 1). 4 → 1 → 4 gives (4, 4). 4 → 1 → 2 gives (4, 2). Nothing else is new. **R* = {(1,1), (1,2), (1,4), (3,3), (4,1), (4,2), (4,4)}**."
+     ]
+    }
+   ]
+  },
+  "R15": {
+   "videos": [
+    {
+     "id": "R15",
+     "src": "content/media/reels/algebra-R15.mp4",
+     "title": "Warshall's algorithm",
+     "sec": 114,
+     "understand": "Warshall finds the transitive closure by allowing one more middle stop at a time. If i reaches k and k reaches j, then i reaches j through k.",
+     "remember": [
+      "Start with W₀ = M_R. In step k: every row with a 1 in column k gets row k or-ed in. The last matrix is the matrix of R*.",
+      "A 1 never turns back into a 0. A column or row k full of zeros changes nothing.",
+      "It costs about n³ steps; multiplying matrices the naive way costs about n⁴."
+     ],
+     "trap": "Using the original matrix in a later step. Always read column k and row k from the newest matrix.",
+     "check": [
+      "Use Warshall for R = {(1, 2), (2, 1), (2, 3)} on {1, 2, 3}.",
+      "W₀ = [0 1 0; 1 0 1; 0 0 0]. k = 1: row 2 gets row 1: [0 1 0; 1 1 1; 0 0 0]. k = 2: rows 1 and 2 get row 2: [1 1 1; 1 1 1; 0 0 0]. k = 3: row 3 is zero, no change. So 1 and 2 reach everything, 3 reaches nothing."
+     ]
+    }
+   ]
+  },
+  "R16": {
+   "videos": [
+    {
+     "id": "R16a",
+     "src": "content/media/reels/algebra-R16a.mp4",
+     "title": "Partial orders",
+     "part": "Part 1 of 2",
+     "sec": 120,
+     "understand": "A partial order says \"comes before, or is the same\". Different elements never point at each other, and some pairs may have no order at all.",
+     "remember": [
+      "Partial order = reflexive + antisymmetric + transitive. Equivalence relation = reflexive + symmetric + transitive.",
+      "The set together with its partial order is called a poset, for example (P(X), ⊆) or divides on the positive integers.",
+      "Total order: a partial order in which every two elements can be compared, like ≤ on ℝ."
+     ],
+     "trap": "Calling (ℤ, |) a partial order. 2 | −2 and −2 | 2 but 2 ≠ −2, so it is not antisymmetric. Use the positive integers.",
+     "check": [
+      "R on {a, b, c} has the matrix with rows (1 1 1), (1 1 0), (0 0 1). Is R a partial order?",
+      "No. (a, b) and (b, a) are both in R with a ≠ b, so R is **not antisymmetric**. (It is reflexive: the diagonal is all 1.)"
+     ]
+    },
+    {
+     "id": "R16b",
+     "src": "content/media/reels/algebra-R16b.mp4",
+     "title": "Hasse diagrams",
+     "part": "Part 2 of 2",
+     "sec": 121,
+     "understand": "A Hasse diagram is the arrow diagram of a partial order with everything guessable removed: no loops, no shortcuts, no arrowheads. Walking up along lines means \"comes before\".",
+     "remember": [
+      "Draw a line from a up to b only if b covers a: a ≠ b, a comes before b, and nothing lies in between.",
+      "Minimal: nothing below it. Maximal: nothing above it. There can be several of each.",
+      "Least: below everyone. Greatest: above everyone. There is at most one, and sometimes none."
+     ],
+     "trap": "Drawing a shortcut such as 3–45 when 3–9–45 is already there, or calling the top element greatest without checking that every element is below it.",
+     "check": [
+      "Draw the Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}. List the lines and name the least and greatest element.",
+      "Lines: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12. No 1–4, 1–6, 1–12, 2–12 or 3–12, because something lies in between. Least: **1**. Greatest: **12**."
+     ]
+    }
+   ]
+  },
+  "T1": {
+   "videos": [
+    {
+     "id": "T1",
+     "src": "content/media/reels/algebra-T1.mp4",
+     "title": "Division with remainder and mod",
+     "part": "Part 1 of 2",
+     "sec": 124,
+     "understand": "a mod n is the place where a lands on a clock with the numbers 0 to n − 1. Full rounds don't count, only the rest does.",
+     "remember": [
+      "a = q·n + r with 0 ≤ r < n, and then a mod n = r.",
+      "Negative number: find the rest without the minus, put the minus back, add n (a rest of 0 stays 0).",
+      "a ≡ b (mod n) means the same remainder. In sums and products, reduce every number first."
+     ],
+     "trap": "Writing −2020 mod 7 = −4 (or 4). The rest is never negative: −4 + 7 = 3.",
+     "check": [
+      "Find −45 mod 7 and the last digit of 38 · 27.",
+      "45 = 6·7 + 3, so −45 mod 7 = −3 + 7 = **4**. Last digit: 8 · 7 = 56 ≡ **6** (mod 10)."
+     ]
+    },
+    {
+     "id": "T1b",
+     "src": "content/media/reels/algebra-T1b.mp4",
+     "title": "The check digit",
+     "part": "Part 2 of 2",
+     "sec": 110,
+     "understand": "A check digit is chosen so that the weighted sum 1·x₁ + 2·x₂ + 3·x₃ + … is 0 mod 11. One wrong digit, or two neighbours swapped, always breaks that.",
+     "remember": [
+      "Find S = Σ i·xᵢ mod 11 for the number you have (k digits).",
+      "The new digit has weight k + 1: solve S + (k + 1)·x ≡ 0 (mod 11), if needed by trying x = 0, …, 10.",
+      "x = 10 is written X. ISBN-10 uses the same rule with ten places."
+     ],
+     "trap": "Adding the check digit without its weight. In place 9 it counts 9 times.",
+     "check": [
+      "Sheet Q25: the first nine digits of an ISBN-10 are 0-07-119881. Find the check digit.",
+      "S = 1·0 + 2·0 + 3·7 + 4·1 + 5·1 + 6·9 + 7·8 + 8·8 + 9·1 = 213 ≡ 4 (mod 11). Now 4 + 10x ≡ 0, and 10 ≡ −1, so x = **4**. Check: 213 + 40 = 253 = 23·11."
+     ]
+    }
+   ]
+  },
+  "T2": {
+   "videos": [
+    {
+     "id": "T2a",
+     "src": "content/media/reels/algebra-T2a.mp4",
+     "title": "Euclid's algorithm",
+     "part": "Part 1 of 2",
+     "sec": 120,
+     "understand": "Any number that divides a and b also divides the remainder r, and the other way round. So (a, b) and (b, r) have the same gcd, and the numbers shrink fast.",
+     "remember": [
+      "Write a = q·b + r, then go on with b and r, until r = 0.",
+      "The gcd is the last remainder that is not 0.",
+      "lcm(a, b) = a·b / gcd(a, b). Divide first, then multiply: 252 · (198 / 18) = 252 · 11 = 2772."
+     ],
+     "trap": "Reading off the 0 or the last quotient. The gcd is the number you divided by in the last line.",
+     "check": [
+      "Find gcd(210, 126) and lcm(210, 126).",
+      "210 = 1·126 + 84, 126 = 1·84 + 42, 84 = 2·42 + 0. So gcd = **42** and lcm = 210 · (126 / 42) = 210 · 3 = **630**."
+     ]
+    },
+    {
+     "id": "T2b",
+     "src": "content/media/reels/algebra-T2b.mp4",
+     "title": "Bézout: Euclid backwards",
+     "part": "Part 2 of 2",
+     "sec": 119,
+     "understand": "Each line of Euclid's algorithm is a recipe for its remainder. If you replace the remainders one after another, from the bottom up, only the two original numbers stay: gcd(a, b) = s·a + t·b.",
+     "remember": [
+      "Euclid down, then write each line as remainder = a − q·b.",
+      "Start with the line that gives the gcd and replace the remainders upwards, always in brackets.",
+      "Check at the end: 2·60 − 17·7 = 120 − 119 = 1."
+     ],
+     "trap": "Multiplying 8·7 out to 56. Keep the original numbers and the remainders like letters, and only count how many you have.",
+     "check": [
+      "Write gcd(44, 21) as s·44 + t·21.",
+      "44 = 2·21 + 2 and 21 = 10·2 + 1, so the gcd is 1. Backwards: 1 = 21 − 10·2 = 21 − 10·(44 − 2·21) = **21·21 − 10·44**. Check: 441 − 440 = 1."
+     ]
+    }
+   ]
+  },
+  "T3": {
+   "videos": [
+    {
+     "id": "T3a",
+     "src": "content/media/reels/algebra-T3a.mp4",
+     "title": "Inverses mod n",
+     "part": "Part 1 of 3",
+     "sec": 119,
+     "understand": "On a clock you can't divide, but you can undo a multiplication. The inverse a⁻¹ is the number with a · a⁻¹ ≡ 1 (mod n). It exists exactly when gcd(a, n) = 1, because otherwise the multiples of a jump over 1.",
+     "remember": [
+      "a⁻¹ exists in Zₙ exactly when gcd(a, n) = 1.",
+      "Euclid backwards: 1 = s·n + t·a, so a⁻¹ ≡ t. If t is negative, add n.",
+      "ax ≡ b (mod n) with gcd(a, n) = 1: x ≡ a⁻¹ · b. Check by plugging in."
+     ],
+     "trap": "Taking the number in front of n. The inverse of a is the number in front of a, brought into 0 … n − 1.",
+     "check": [
+      "Solve 7x ≡ 5 (mod 31).",
+      "31 = 4·7 + 3 and 7 = 2·3 + 1, so 1 = 7 − 2·(31 − 4·7) = 9·7 − 2·31 and 7⁻¹ ≡ 9. Then x ≡ 9·5 = 45 ≡ **14**. Check: 7·14 = 98 = 3·31 + 5."
+     ]
+    },
+    {
+     "id": "T3b",
+     "src": "content/media/reels/algebra-T3b.mp4",
+     "title": "Euler's phi",
+     "part": "Part 2 of 3",
+     "sec": 124,
+     "understand": "φ(n) counts the numbers from 1 to n that share no divisor with n except 1. These are exactly the numbers with an inverse mod n, so φ(n) is the size of Zₙ×. You find it by crossing out the multiples of each prime in n.",
+     "remember": [
+      "φ(p) = p − 1 and φ(pᵏ) = pᵏ − pᵏ⁻¹.",
+      "If a and b share no divisor except 1: φ(a·b) = φ(a)·φ(b). So φ(pq) = (p − 1)(q − 1) for two different primes.",
+      "First split n into primes, then multiply the φ of each prime power."
+     ],
+     "trap": "Using (p − 1)(q − 1) when the prime appears twice. φ(25) = 25 − 5 = 20, not 4·4 = 16.",
+     "check": [
+      "Find φ(63) and φ(100).",
+      "63 = 3²·7: φ = (9 − 3)·6 = **36**. 100 = 2²·5²: φ = (4 − 2)·(25 − 5) = **40**."
+     ]
+    },
+    {
+     "id": "T3c",
+     "src": "content/media/reels/algebra-T3c.mp4",
+     "title": "Big powers mod n by hand",
+     "part": "Part 3 of 3",
+     "sec": 127,
+     "understand": "Powers mod n run in a circle. After φ(n) steps you are back at 1, so full circles in the exponent can be thrown away. For a prime p the circle closes after p − 1 steps.",
+     "remember": [
+      "Fermat: aᵖ⁻¹ ≡ 1 (mod p) for a prime p that does not divide a. Euler: a^φ(n) ≡ 1 (mod n) if gcd(a, n) = 1.",
+      "Write the exponent as q·φ(n) + r. Then only aʳ is left.",
+      "Exponent already small? Square and reduce: a², a⁴, a⁸, … and multiply the ones you need."
+     ],
+     "trap": "Reducing the exponent mod n. The exponent goes mod φ(n) (for a prime p: mod p − 1), only the base goes mod n.",
+     "check": [
+      "Find 7¹²¹ mod 13.",
+      "13 is prime, so 7¹² ≡ 1 (mod 13). 121 = 10·12 + 1, so 7¹²¹ ≡ 7¹ = **7**."
+     ]
+    }
+   ]
+  },
+  "T4": {
+   "videos": [
+    {
+     "id": "T4",
+     "src": "content/media/reels/algebra-T4.mp4",
+     "title": "Caesar and multiplicative ciphers",
+     "sec": 145,
+     "understand": "A cipher is only useful if it can be undone. A shift is undone by shifting back; a multiplication mod n is undone by the inverse of the key, and that inverse exists only when the key shares no factor with n.",
+     "remember": [
+      "**Caesar:** c = (m + k) mod 26, m = (c − k) mod 26, with A = 0, …, Z = 25.",
+      "**Multiplicative:** c = m·k mod n, m = c·k⁻¹ mod n. Valid key: gcd(k, n) = 1. Get k⁻¹ from Euclid backwards.",
+      "**Transposition** changes no letters, it only reorders them inside each block. Undo it with the inverse permutation."
+     ],
+     "trap": "Dividing the secret number by the key. In Zₙ you multiply by k⁻¹, and you check with k·k⁻¹ ≡ 1.",
+     "check": [
+      "Multiplicative cipher mod 30: find the smallest valid key k > 1, its inverse, and decrypt c = 19.",
+      "30 = 2·3·5, so 2, 3, 4, 5, 6 fail and k = 7. 7·13 = 91 = 3·30 + 1, so 7⁻¹ = 13. m = 19·13 = 247 = 8·30 + 7, so m = 7. Check: 7·7 = 49 ≡ 19 ✓."
+     ]
+    }
+   ]
+  },
+  "T6": {
+   "videos": [
+    {
+     "id": "T6a",
+     "src": "content/media/reels/algebra-T6a.mp4",
+     "title": "What is a group?",
+     "part": "Part 1 of 2",
+     "sec": 113,
+     "understand": "A group is a set with one operation in which you never fall out and every step can be undone. Clocks with + are groups. With · you must first throw out every number that has no inverse.",
+     "remember": [
+      "Four checks: **closed, associative, identity, inverse for every element**.",
+      "**(Zₙ, +)**: identity 0, inverse of a is n − a. **(Zₙ×, ·)**: identity 1, contains the a with gcd(a, n) = 1, so it has φ(n) elements.",
+      "Not groups: (Zₙ, ·) because 0 has no inverse, (ℤ without 0, ·) because 2x = 1 has no whole solution."
+     ],
+     "trap": "Using identity 0 for multiplication. With · the identity is 1, so an inverse means a·x ≡ 1.",
+     "check": [
+      "In (Z₂₀, +) and in (Z₂₀×, ·): what is the inverse of 13?",
+      "With +: 13 + 7 = 20 ≡ 0, so it is 7. With ·: 13·17 = 221 = 11·20 + 1, so it is 17."
+     ]
+    },
+    {
+     "id": "T6b",
+     "src": "content/media/reels/algebra-T6b.mp4",
+     "title": "Order and cyclic groups",
+     "part": "Part 2 of 2",
+     "sec": 113,
+     "understand": "The order of an element is how many steps it needs to come back to the identity. If one element visits the whole group on the way, the group is cyclic and that element is a generator.",
+     "remember": [
+      "**ord(a)** = smallest k > 0 with a∗a∗…∗a (k times) = identity. ⟨a⟩ is the set of places you visit.",
+      "**Lagrange:** the order of every element divides the size of the group.",
+      "**Cyclic** = some element has order equal to the size. (Zₙ, +) is always cyclic: 1 generates it."
+     ],
+     "trap": "Waiting for 0 in a multiplicative group. In (Zₙ×, ·) you are back when the power is 1.",
+     "check": [
+      "List Z₈× and decide whether it is cyclic.",
+      "Z₈× = {1, 3, 5, 7}, size 4. 3² = 9 ≡ 1, 5² = 25 ≡ 1, 7² = 49 ≡ 1, so no element has order 4. Not cyclic."
+     ]
+    }
+   ]
+  },
+  "E1": {
+   "videos": [
+    {
+     "id": "E1",
+     "src": "content/media/reels/algebra-E1.mp4",
+     "title": "How to get every point",
+     "sec": 123,
+     "understand": "The exam repeats the same topics, so points come from calm routine: fair time per question, easy points first, visible steps, and a quick check that proves your answer.",
+     "remember": [
+      "About **3 minutes per point**. Do your fastest questions first and leave 10 minutes to check.",
+      "True/false: +1, −1, 0. Leave it blank when it is only a guess.",
+      "Checks: A·A⁻¹ = I, A·x = b, A·v = 0, e·d ≡ 1 (mod φ(n))."
+     ],
+     "trap": "Spending 25 minutes on one hard question while easy points wait on the next page.",
+     "check": [
+      "You found that the inverse of 7 mod 60 is 43 and that v = (1, −1) solves the system x + y = 0, 2x + 2y = 0. Check both in one line each.",
+      "7·43 = 301 = 5·60 + 1 ≡ 1 ✓. 1 + (−1) = 0 and 2·1 + 2·(−1) = 0 ✓."
+     ]
+    }
+   ]
+  }
+ }
 }

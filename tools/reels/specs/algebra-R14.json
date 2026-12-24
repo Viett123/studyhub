@@ -1,0 +1,962 @@
+{
+ "id": "algebra-R14",
+ "course": "algebra",
+ "topic": "R14",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Closures of a relation",
+ "part": null,
+ "end": {
+  "small": "Algebra R14",
+  "big": "Closures of a relation",
+  "next": "Next: Warshall's algorithm"
+ },
+ "lines": [
+  {
+   "say": "Three cities and three train lines. From [a] to b, from b back to [a], and from [a] to c.",
+   "cap": "Three train lines: $R=\\{(a,b),(b,a),(a,c)\\}$.",
+   "head": {
+    "small": "The question",
+    "big": "Which lines are missing?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        560,
+        420
+       ],
+       "b": [
+        330,
+        690
+       ],
+       "c": [
+        790,
+        690
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "r": 62,
+      "size": 70
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "a>b"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "b>a"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "a>c"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "New rule: every line must also run back. Tracks are expensive. What is the least you have to build?",
+   "cap": "New rule: every line also runs *back*. Build as *little* as possible.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "icon",
+      "name": "train-front",
+      "x": 1350,
+      "y": 540,
+      "size": 300,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Just one line: from c back to [a]. That is a closure.",
+   "cap": "Just one: *$c\\to a$*. That is a *closure*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "c>a",
+      "color": 2,
+      "dash": true
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "edge": "c>a"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A closure keeps every arrow you have, and adds the fewest arrows that make a property true.",
+   "cap": "*Closure*: keep all arrows, add the *fewest* to get the property.",
+   "head": {
+    "small": "The idea",
+    "big": "Add only what is forced"
+   },
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "i1",
+      "type": "text",
+      "text": "keep every arrow",
+      "x": 1080,
+      "y": 490,
+      "size": 64
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "i2",
+      "type": "text",
+      "text": "add only what is *forced*",
+      "x": 1080,
+      "y": 620,
+      "size": 64
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So for each property, ask one question: which arrows are forced?",
+   "cap": "For each property ask: which arrows are *forced*?",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        560,
+        420
+       ],
+       "b": [
+        330,
+        690
+       ],
+       "c": [
+        790,
+        690
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "edges": [
+       "a>b",
+       "b>a",
+       "a>c"
+      ],
+      "stagger": 0.02,
+      "r": 62,
+      "size": 70
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "R=\\{(a,b),(b,a),(a,c)\\}",
+      "x": 1000,
+      "y": 390,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reflexive closure. Every point needs a loop. So add the three loops, and nothing else.",
+   "cap": "*Reflexive*: add every missing loop.",
+   "head": {
+    "small": "Reflexive, symmetric",
+    "big": "Loops, or arrows back"
+   },
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "a>a",
+      "color": 3,
+      "dash": true
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "b>b",
+      "color": 3,
+      "dash": true
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "c>c",
+      "color": 3,
+      "dash": true
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "+\\,(a,a),(b,b),(c,c)",
+      "x": 1000,
+      "y": 560,
+      "size": 72,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Symmetric closure. Start again from the original. Every arrow needs its reverse. Only c to [a] is missing.",
+   "cap": "*Symmetric*: add every missing reverse arrow.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "rm",
+     {
+      "id": [
+       "g",
+       "f"
+      ]
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "h",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        560,
+        420
+       ],
+       "b": [
+        330,
+        690
+       ],
+       "c": [
+        790,
+        690
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "edges": [
+       "a>b",
+       "b>a",
+       "a>c"
+      ],
+      "stagger": 0.02,
+      "r": 62,
+      "size": 70
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "h",
+      "addEdge": "c>a",
+      "color": 2,
+      "dash": true
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "+\\,(c,a)",
+      "x": 1000,
+      "y": 560,
+      "size": 72,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Transitive closure. Start again. If you can go in two steps, there must be a direct arrow. So hunt for two-step trips.",
+   "cap": "*Transitive*: every two-step trip needs a *direct arrow*.",
+   "head": {
+    "small": "Transitive",
+    "big": "Every trip gets a direct arrow"
+   },
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "h",
+       "f2"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        560,
+        420
+       ],
+       "b": [
+        330,
+        690
+       ],
+       "c": [
+        790,
+        690
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "edges": [
+       "a>b",
+       "b>a",
+       "a>c"
+      ],
+      "stagger": 0.02,
+      "r": 62,
+      "size": 70
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "edge": "b>a"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "t",
+      "edge": "a>c"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "b to [a], then [a] to c. So b to c is forced.",
+   "cap": "$b\\to a\\to c$ forces *$b\\to c$*.",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "edge": "b>a"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "edge": "a>c"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "addEdge": "b>c",
+      "color": "cyan",
+      "dash": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "f3",
+      "type": "tex",
+      "tex": "+\\,(b,c)",
+      "x": 1000,
+      "y": 520,
+      "size": 72,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now look closely. [a] to b, and back to [a]. That's a trip from [a] to [a]. So [a] needs a loop.",
+   "cap": "$a\\to b\\to a$ forces the *loop* $(a,a)$.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "edge": "a>b"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "edge": "b>a"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "addEdge": "a>a",
+      "color": "yellow",
+      "dash": true
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "f4",
+      "type": "tex",
+      "tex": "+\\,(a,a)",
+      "x": 1000,
+      "y": 640,
+      "size": 72,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       450,
+       560
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The same from b: to [a] and back. So b needs a loop too.",
+   "cap": "$b\\to a\\to b$ forces $(b,b)$.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "edge": "b>a"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "edge": "a>b"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "addEdge": "b>b",
+      "color": "yellow",
+      "dash": true
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "f4",
+      "tex": "+\\,(a,a),(b,b)"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check once more: no new trips. We're done. Notice that c gets no loop, because no line leaves c.",
+   "cap": "No new trips: done. *No loop at $c$*: nothing leaves $c$.",
+   "gap": 0.95,
+   "do": [
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "node": "c",
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "f5",
+      "type": "tex",
+      "tex": "6\\text{ pairs in total}",
+      "x": 1000,
+      "y": 760,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One round isn't always enough. Take a chain: one, two, three, four.",
+   "cap": "A chain: $1\\to 2\\to 3\\to 4$.",
+   "head": {
+    "small": "Careful",
+    "big": "One round is not enough"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ch",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        300,
+        580
+       ],
+       "2": [
+        740,
+        580
+       ],
+       "3": [
+        1180,
+        580
+       ],
+       "4": [
+        1620,
+        580
+       ]
+      },
+      "edges": [
+       "1>2",
+       "2>3",
+       "3>4"
+      ],
+      "stagger": 0.3,
+      "bend": {
+       "1>3": -0.17,
+       "2>4": 0.17,
+       "1>4": -0.25
+      },
+      "r": 62,
+      "size": 62
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Round one adds the two-step trips. One to three, and two to four.",
+   "cap": "Round 1: $1\\to 3$ and $2\\to 4$.",
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "ch",
+      "addEdge": "1>3",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "ch",
+      "addEdge": "2>4",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But the new arrows make a new trip: one to three to four. So one to four is forced as well.",
+   "cap": "New trip $1\\to 3\\to 4$ forces *$1\\to 4$*.",
+   "do": [
+    [
+     0.4,
+     "hl",
+     {
+      "id": "ch",
+      "edge": "1>3"
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "ch",
+      "edge": "3>4"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "ch",
+      "addEdge": "1>4",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So repeat until a round adds nothing new. In symbols: R, plus the two-step trips, plus the three-step trips, and so on.",
+   "cap": "$R^2$: two-step trips, $R^3$: three-step trips. *Collect them all*.",
+   "do": [
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "F",
+      "type": "tex",
+      "tex": "R^*=R\\cup R^2\\cup R^3\\cup\\dots\\cup R^n",
+      "x": 960,
+      "y": 850,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With n points you can stop at n steps. A longer trip visits a point twice, and you can cut that loop out.",
+   "cap": "$n$ points: *stop at $R^n$*. Longer trips visit a point twice.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "F",
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The classic mistake: forgetting the loops. There and back again is a trip too.",
+   "cap": "The trap: *there and back* is a trip too.",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't forget the loops",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "R^*=\\{(a,b),(a,c),(b,a),(b,c)\\}",
+      "x": 960,
+      "y": 400,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "R^*=\\{(a,b),(a,c),(b,a),(b,c),\\color{yellow}{(a,a),(b,b)}\\}",
+      "x": 960,
+      "y": 640,
+      "size": 84,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember. Reflexive: add loops. Symmetric: add reverse arrows. Transitive: add shortcuts, until nothing new appears.",
+   "cap": "*Loops. Reverse arrows. Shortcuts*, until nothing is new.",
+   "head": {
+    "small": "Remember",
+    "big": "Add only what is forced",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "reflexive:  add *loops*",
+      "x": 200,
+      "y": 390,
+      "size": 68
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "symmetric:  add *reverse arrows*",
+      "x": 200,
+      "y": 520,
+      "size": 68
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "transitive:  add *shortcuts*, and repeat",
+      "x": 200,
+      "y": 650,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if the exam says R star, it means the transitive closure: all the trips you can make.",
+   "cap": "*$R^*$* = transitive closure = all trips you can make.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "$R^*$ :  every trip you can make",
+      "x": 200,
+      "y": 780,
+      "size": 68
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "The closure of R is the smallest relation that contains R and has the property you want. You keep every arrow and add only the arrows that are forced.",
+  "remember": [
+   "Reflexive: R ∪ {(x, x)}. Symmetric: R ∪ R⁻¹.",
+   "Transitive: R* = R ∪ R² ∪ … ∪ Rⁿ with n = |X|. (x, y) is in R* exactly when there is a path from x to y.",
+   "Repeat the search for two-step trips until a round adds nothing new."
+  ],
+  "trap": "Forgetting loops: x → y → x forces (x, x) in the transitive closure. But a point with no way back to itself gets no loop.",
+  "check": {
+   "q": "R = {(1, 2), (1, 4), (3, 3), (4, 1)} on {1, 2, 3, 4}. Find the transitive closure.",
+   "a": "1 → 4 → 1 gives (1, 1). 4 → 1 → 4 gives (4, 4). 4 → 1 → 2 gives (4, 2). Nothing else is new. **R* = {(1,1), (1,2), (1,4), (3,3), (4,1), (4,2), (4,4)}**."
+  }
+ }
+}

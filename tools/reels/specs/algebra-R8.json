@@ -1,0 +1,1412 @@
+{
+ "id": "algebra-R8",
+ "course": "algebra",
+ "topic": "R8",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What is a relation?",
+ "part": null,
+ "end": {
+  "small": "Algebra R8",
+  "big": "What is a relation?",
+  "next": "Next: operations on relations"
+ },
+ "lines": [
+  {
+   "say": "Anna likes apples and bananas. Chloe likes bananas. And Ben? Ben likes nothing.",
+   "cap": "Who likes what? *Arrows* show it.",
+   "head": {
+    "small": "The question",
+    "big": "Who goes with what?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "An": [
+        250,
+        380
+       ],
+       "Be": [
+        250,
+        560
+       ],
+       "Ch": [
+        250,
+        740
+       ],
+       "f1": [
+        760,
+        380
+       ],
+       "f2": [
+        760,
+        560
+       ],
+       "f3": [
+        760,
+        740
+       ]
+      },
+      "names": {
+       "An": "Anna",
+       "Be": "Ben",
+       "Ch": "Chloe",
+       "f1": " ",
+       "f2": " ",
+       "f3": " "
+      },
+      "color": {
+       "f1": 2,
+       "f2": 2,
+       "f3": 2
+      },
+      "r": 66,
+      "size": 38
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "apple",
+      "x": 760,
+      "y": 380,
+      "size": 74
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "citrus",
+      "x": 760,
+      "y": 560,
+      "size": 74
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "i3",
+      "type": "icon",
+      "name": "banana",
+      "x": 760,
+      "y": 740,
+      "size": 74
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "An>f1"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "An>f3"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "Ch>f3"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "g",
+      "node": "Be",
+      "dur": 2
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The picture is clear. But how do you write it down exactly? Turn each arrow into a pair.",
+   "cap": "Turn each arrow into a *pair*.",
+   "do": [
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "p0",
+      "type": "text",
+      "text": "(start, end)",
+      "x": 1330,
+      "y": 330,
+      "size": 62,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start first, then end. Anna, apple. Anna, banana. Chloe, banana. Three arrows, three pairs.",
+   "cap": "3 arrows, *3 pairs*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "p0",
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "(Anna, apple)",
+      "x": 1330,
+      "y": 460,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "g",
+      "edge": "An>f1"
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "(Anna, banana)",
+      "x": 1330,
+      "y": 570,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.43,
+     "hl",
+     {
+      "id": "g",
+      "edge": "An>f3"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "p3",
+      "type": "text",
+      "text": "(Chloe, banana)",
+      "x": 1330,
+      "y": 680,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "g",
+      "edge": "Ch>f3"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the whole idea. A relation is a set of pairs. One pair for every arrow.",
+   "cap": "A *relation* is a *set of pairs*.",
+   "head": {
+    "small": "The idea",
+    "big": "A relation is a set of arrows"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "p0",
+      "text": "$R=\\{$ these pairs $\\}$"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "g",
+      "edge": [
+       "An>f1",
+       "An>f3",
+       "Ch>f3"
+      ],
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In symbols: the left set is X, the right set is Y. X cross Y holds every arrow you could draw. Three times three, so nine.",
+   "cap": "$X\\times Y$: *every possible* arrow, $3\\cdot 3=9$.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p0",
+       "p1",
+       "p2",
+       "p3"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "X",
+      "x": 100,
+      "y": 585,
+      "size": 84,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "Y",
+      "x": 910,
+      "y": 585,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "X\\times Y",
+      "x": 1390,
+      "y": 440,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "An>f2",
+       "Be>f1",
+       "Be>f2",
+       "Be>f3",
+       "Ch>f1",
+       "Ch>f2"
+      ],
+      "dash": true,
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "3\\cdot 3=9\\text{ arrows}",
+      "x": 1390,
+      "y": 570,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A relation from X to Y picks some of those arrows. It's a subset of X cross Y. Even none, or all of them, is allowed.",
+   "cap": "$R\\subseteq X\\times Y$: *pick some* of the arrows.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "g",
+      "rmEdge": [
+       "An>f2",
+       "Be>f1",
+       "Be>f2",
+       "Be>f3",
+       "Ch>f1",
+       "Ch>f2"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "g",
+      "edge": [
+       "An>f1",
+       "An>f3",
+       "Ch>f3"
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "rm",
+     {
+      "id": [
+       "t2"
+      ]
+     }
+    ],
+    [
+     0.47,
+     "set",
+     {
+      "id": "t1",
+      "tex": "R\\subseteq X\\times Y"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam style one. Take the numbers one to four on the left, one to three on the right. Draw an arrow when the left number is bigger.",
+   "cap": "$(a,b)\\in R$ when *$a>b$*.",
+   "head": {
+    "small": "Example",
+    "big": "One relation, three views"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "G",
+      "type": "graph",
+      "nodes": {
+       "a1": [
+        230,
+        325
+       ],
+       "a2": [
+        230,
+        480
+       ],
+       "a3": [
+        230,
+        635
+       ],
+       "a4": [
+        230,
+        790
+       ],
+       "b1": [
+        700,
+        402
+       ],
+       "b2": [
+        700,
+        557
+       ],
+       "b3": [
+        700,
+        712
+       ]
+      },
+      "names": {
+       "a1": "1",
+       "a2": "2",
+       "a3": "3",
+       "a4": "4",
+       "b1": "1",
+       "b2": "2",
+       "b3": "3"
+      },
+      "color": {
+       "b1": 2,
+       "b2": 2,
+       "b3": 2
+      },
+      "r": 52,
+      "size": 54
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "rule",
+      "type": "tex",
+      "tex": "a>b",
+      "x": 1330,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1330,
+       560
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next to it we build a matrix: a table of zeros and ones. Each row is a start, each column is an end. One means arrow, zero means no arrow.",
+   "cap": "Matrix: row = start, column = end, *1 = arrow*.",
+   "gap": 0.7,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "rule"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "M",
+      "type": "table",
+      "rows": [
+       [
+        " ",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "2",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "3",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "4",
+        "1",
+        "1",
+        "1"
+       ]
+      ],
+      "x": 960,
+      "y": 250,
+      "size": 54,
+      "rowh": 88,
+      "colw": [
+       130,
+       130,
+       130,
+       130
+      ],
+      "vline": 1,
+      "n": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "G",
+      "node": [
+       "a1",
+       "a2",
+       "a3",
+       "a4"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "G",
+      "node": [
+       "b1",
+       "b2",
+       "b3"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "M",
+      "row": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One isn't bigger than one, two or three. No arrows, so a row of zeros.",
+   "cap": "Start 1: no arrows, so *0 0 0*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "G",
+      "node": "a1",
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "M",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two is bigger than one, and nothing else. One arrow, and a one in column one.",
+   "cap": "$2>1$: one arrow, *one 1*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "G",
+      "addEdge": "a2>b1"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "M",
+      "n": 3
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a2>b1",
+      "dur": 2.2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "M",
+      "row": 2,
+      "col": 1,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three is bigger than one and two. Four is bigger than all three.",
+   "cap": "$3>1,2$ and $4>1,2,3$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "G",
+      "addEdge": [
+       "a3>b1",
+       "a3>b2"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "M",
+      "n": 4
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "M",
+      "row": 3
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "G",
+      "edge": [
+       "a3>b1",
+       "a3>b2"
+      ]
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "G",
+      "addEdge": [
+       "a4>b1",
+       "a4>b2",
+       "a4>b3"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "M",
+      "n": 5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "M",
+      "row": 4
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "G",
+      "edge": [
+       "a4>b1",
+       "a4>b2",
+       "a4>b3"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now list the pairs. Read each one in the matrix as row, then column.",
+   "cap": "Each 1 is a pair *(row, column)*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "L",
+      "type": "steps",
+      "lines": [
+       "R=\\{&(2,1),(3,1),(3,2),",
+       "&(4,1),(4,2),(4,3)\\}"
+      ],
+      "n": 2,
+      "x": 960,
+      "y": 765,
+      "size": 56,
+      "lh": 0.3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "row": 2,
+      "col": 1,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.44999999999999996,
+     "hl",
+     {
+      "id": "M",
+      "row": 3,
+      "col": 1,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "M",
+      "row": 3,
+      "col": 2,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "M",
+      "row": 4,
+      "col": 1,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "M",
+      "row": 4,
+      "col": 2,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "M",
+      "row": 4,
+      "col": 3,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a2>b1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.44999999999999996,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a3>b1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a3>b2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a4>b1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a4>b2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "G",
+      "edge": "a4>b3",
+      "dur": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Six arrows, six ones, six pairs. Three views of the same relation.",
+   "cap": "6 arrows = 6 ones = 6 pairs: *the same relation*.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "G",
+      "edge": [
+       "a2>b1",
+       "a3>b1",
+       "a3>b2",
+       "a4>b1",
+       "a4>b2",
+       "a4>b3"
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "L"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How many relations are there from a two element set to a three element set? The matrix tells you.",
+   "cap": "How many relations with $|X|=2$, $|Y|=3$?",
+   "head": {
+    "small": "How many?",
+    "big": "Count the matrices"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "C",
+      "type": "matrix",
+      "rows": [
+       [
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "x": 230,
+      "y": 340,
+      "size": 130
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two rows, three columns, so six places. Each place is a free choice: zero or one, arrow or no arrow.",
+   "cap": "6 places, each one *0 or 1*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "C",
+      "row": 0
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "C",
+      "col": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "2\\cdot 3=6\\text{ places}",
+      "x": 1000,
+      "y": 430,
+      "size": 84
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "C",
+      "rows": [
+       [
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "C",
+      "rows": [
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0"
+       ]
+      ]
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "C",
+      "rows": [
+       [
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two choices, six times. Two to the power six, that's sixty-four relations.",
+   "cap": "$2^6=$ *64 relations*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "2\\cdot 2\\cdot 2\\cdot 2\\cdot 2\\cdot 2",
+      "x": 1000,
+      "y": 570,
+      "size": 84
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c3",
+      "type": "tex",
+      "tex": "=2^6=64",
+      "x": 1000,
+      "y": 710,
+      "size": 100,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "64"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to answer six. Six is the number of possible arrows. Each arrow can be in or out, and that's what gives sixty-four.",
+   "cap": "6 counts the *arrows*, $2^6$ counts the *relations*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Arrows or relations?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "2\\cdot 3=6",
+      "x": 480,
+      "y": 500,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.24,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "bt",
+      "type": "text",
+      "text": "possible arrows",
+      "x": 480,
+      "y": 640,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "2^{2\\cdot 3}=64",
+      "x": 1330,
+      "y": 500,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ot",
+      "type": "text",
+      "text": "relations",
+      "x": 1330,
+      "y": 640,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: an arrow, a pair, and a one in the matrix are the same thing. A relation is just the set of them.",
+   "cap": "arrow = pair = 1. A relation is *a set of pairs*.",
+   "head": {
+    "small": "Remember",
+    "big": "Three ways to say it",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e1",
+      "type": "graph",
+      "nodes": {
+       "x": [
+        230,
+        440
+       ],
+       "y": [
+        530,
+        440
+       ]
+      },
+      "names": {
+       "x": "$x$",
+       "y": "$y$"
+      },
+      "color": {
+       "y": 2
+      },
+      "edges": [
+       "x>y"
+      ],
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "=",
+      "x": 690,
+      "y": 462,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "e2",
+      "type": "tex",
+      "tex": "(x,y)\\in R",
+      "x": 980,
+      "y": 465,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "=",
+      "x": 1270,
+      "y": 462,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e3",
+      "type": "matrix",
+      "rows": [
+       [
+        "1"
+       ]
+      ],
+      "x": 1510,
+      "y": 365,
+      "size": 110,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And with m starts and n ends, there are two to the power m times n relations.",
+   "cap": "$|X|=m$, $|Y|=n$: *$2^{m\\cdot n}$ relations*.",
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "2^{\\,m\\cdot n}\\text{ relations}",
+      "x": 870,
+      "y": 720,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "A relation from X to Y is just a set of pairs (x, y): the arrows you decide to draw. Pairs, arrows and a 0/1 matrix are three ways to write the same thing.",
+  "remember": [
+   "R ⊆ X × Y. (x, y) ∈ R means: there is an arrow from x to y.",
+   "Matrix: row = start, column = end, 1 = arrow. The number of 1s is the number of pairs.",
+   "From m elements to n elements there are 2^(m·n) relations, because each possible arrow is in or out."
+  ],
+  "trap": "Answering m·n for the number of relations. That is only the number of possible arrows; each one can be in or out, so the answer is 2^(m·n).",
+  "check": {
+   "q": "On X = {2, 3, 6} let (x, y) ∈ R when x divides y. (a) List R. (b) How many relations on X are there in total?",
+   "a": "(a) R = {(2,2), (2,6), (3,3), (3,6), (6,6)}. (b) X × X has 3·3 = 9 pairs, so there are 2⁹ = 512 relations."
+  }
+ }
+}

@@ -1,0 +1,1335 @@
+{
+ "id": "algebra-W2b",
+ "course": "algebra",
+ "topic": "W2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Linear independence",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra W2 · Part 2 of 2",
+  "big": "Linear independence",
+  "next": "Next: basis and dimension"
+ },
+ "lines": [
+  {
+   "say": "Here are three arrows from the practice test. One, zero, zero. Zero, one, one. And one, one, one.",
+   "cap": "$u=(1,0,0)\\quad v=(0,1,1)\\quad w=(1,1,1)$",
+   "head": {
+    "small": "The question",
+    "big": "Do we need all three arrows?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "plane",
+      "x": 430,
+      "y": 648,
+      "unit": 245,
+      "xr": [
+       0,
+       -0.4
+      ],
+      "yr": [
+       0,
+       1
+      ],
+      "grid": false,
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "q",
+      "fade": 0.001
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "axx",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       1.24,
+       -0.698
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$x$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "axy",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       1.163,
+       0.651
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$y$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "axz",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       0.0,
+       1.55
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$z$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       0.8,
+       -0.45
+      ],
+      "color": 2,
+      "label": "$u$",
+      "lpos": 0.6,
+      "ld": -46,
+      "width": 11
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       0.75,
+       1.42
+      ],
+      "color": 3,
+      "label": "$v$",
+      "width": 11
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "w",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       1.55,
+       0.97
+      ],
+      "color": 4,
+      "label": "$w$",
+      "width": 11,
+      "lx": 14
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "tu",
+      "type": "tex",
+      "tex": "u=(1,0,0)",
+      "x": 1180,
+      "y": 400,
+      "size": 80,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "tv",
+      "type": "tex",
+      "tex": "v=(0,1,1)",
+      "x": 1180,
+      "y": 520,
+      "size": 80,
+      "color": 3
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "tw",
+      "type": "tex",
+      "tex": "w=(1,1,1)",
+      "x": 1180,
+      "y": 640,
+      "size": 80,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look closely. Walk along u, then along v. You end up exactly at the tip of w.",
+   "cap": "Walk $u$, then $v$: you're at the tip of *$w$*.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "u",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v2",
+      "type": "vec",
+      "on": "q",
+      "from": [
+       0.8,
+       -0.45
+      ],
+      "to": [
+       1.55,
+       0.97
+      ],
+      "color": 3,
+      "dash": true,
+      "width": 9
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So w is wasted. It takes us nowhere new, because u and v already get there.",
+   "cap": "$w=u+v$: *wasted*, nothing new.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "w",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "tw",
+      "tex": "w=u+v"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "P",
+      "type": "poly",
+      "on": "q",
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.8,
+        -0.45
+       ],
+       [
+        1.55,
+        0.97
+       ],
+       [
+        0.75,
+        1.42
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the whole idea. Dependent means: at least one arrow is wasted. The others can build it.",
+   "cap": "*Dependent*: one vector can be built from the others.",
+   "head": {
+    "small": "The idea",
+    "big": "Is any arrow wasted?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a0",
+      "type": "plane",
+      "x": 490,
+      "y": 610,
+      "unit": 96,
+      "xr": [
+       -1,
+       3
+      ],
+      "yr": [
+       -1,
+       2.6
+      ],
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a1",
+      "type": "vec",
+      "on": "a0",
+      "to": [
+       2,
+       0
+      ],
+      "color": 2,
+      "width": 11
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a2",
+      "type": "vec",
+      "on": "a0",
+      "to": [
+       0,
+       2
+      ],
+      "color": 3,
+      "width": 11
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a3",
+      "type": "vec",
+      "on": "a0",
+      "to": [
+       2,
+       2
+      ],
+      "color": 4,
+      "width": 11
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a4",
+      "type": "vec",
+      "on": "a0",
+      "from": [
+       2,
+       0
+      ],
+      "to": [
+       2,
+       2
+      ],
+      "color": 3,
+      "width": 8,
+      "dash": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ta",
+      "type": "text",
+      "text": "*dependent*",
+      "x": 590,
+      "y": 800,
+      "size": 62,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Independent means: nobody is wasted. Every arrow opens a new direction.",
+   "cap": "*Independent*: every vector opens a *new direction*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b0",
+      "type": "plane",
+      "three": true,
+      "x": 1190,
+      "y": 610,
+      "unit": 120,
+      "xr": [
+       0,
+       2
+      ],
+      "yr": [
+       0,
+       2.5
+      ],
+      "zr": [
+       0,
+       2.3
+      ],
+      "grid": false
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b1",
+      "type": "vec",
+      "on": "b0",
+      "to": [
+       1.6,
+       0,
+       0
+      ],
+      "color": 2,
+      "width": 11
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b2",
+      "type": "vec",
+      "on": "b0",
+      "to": [
+       0,
+       2,
+       0
+      ],
+      "color": 3,
+      "width": 11
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b3",
+      "type": "vec",
+      "on": "b0",
+      "to": [
+       0,
+       0,
+       2
+      ],
+      "color": 4,
+      "width": 11
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "tb",
+      "type": "text",
+      "text": "*independent*",
+      "x": 1260,
+      "y": 800,
+      "size": 62,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How do you test that without a picture? Try to walk back home. Go along u, along v, then backwards along w.",
+   "cap": "Test: can you walk a loop *back to 0*?",
+   "head": {
+    "small": "The test",
+    "big": "Can you walk home?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "plane",
+      "x": 430,
+      "y": 648,
+      "unit": 245,
+      "xr": [
+       0,
+       -0.4
+      ],
+      "yr": [
+       0,
+       1
+      ],
+      "grid": false,
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "q",
+      "fade": 0.001
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "axx",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       1.24,
+       -0.698
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$x$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "axy",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       1.163,
+       0.651
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$y$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "axz",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       0.0,
+       1.55
+      ],
+      "color": "dim",
+      "width": 4,
+      "label": "$z$",
+      "size": 38,
+      "ld": 30
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "q",
+      "to": [
+       0.8,
+       -0.45
+      ],
+      "color": 2,
+      "label": "$u$",
+      "lpos": 0.6,
+      "ld": -46,
+      "width": 11
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "q",
+      "from": [
+       0.8,
+       -0.45
+      ],
+      "to": [
+       1.55,
+       0.97
+      ],
+      "color": 3,
+      "label": "$v$",
+      "lpos": 0.5,
+      "ld": -44,
+      "width": 11
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "w",
+      "type": "vec",
+      "on": "q",
+      "from": [
+       1.55,
+       0.97
+      ],
+      "to": [
+       0.0,
+       0.0
+      ],
+      "color": 4,
+      "label": "$-w$",
+      "lpos": 0.5,
+      "ld": -52,
+      "width": 11
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "eq",
+      "type": "tex",
+      "tex": "u+v-w=0",
+      "x": 1330,
+      "y": 390,
+      "size": 92,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We're back at zero. A loop like that means one arrow undoes the others, so it was wasted.",
+   "cap": "A loop back to 0 means: *dependent*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "o",
+      "type": "pt",
+      "on": "q",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "r": 17
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "eq",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "dd",
+      "type": "text",
+      "text": "a loop: *dependent*",
+      "x": 1330,
+      "y": 500,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not moving at all also gives zero, but that doesn't count. So here's the definition.",
+   "cap": "All coefficients zero always works. That *doesn't count*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "tr",
+      "type": "tex",
+      "tex": "0u+0v+0w=0",
+      "x": 1330,
+      "y": 640,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "tr"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Independent means: you only get zero when every number in front is zero. These numbers are called coefficients.",
+   "cap": "Independent: only *coefficients* $c_1=c_2=c_3=0$ give zero.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d1",
+      "type": "tex",
+      "tex": "c_1u+c_2v+c_3w=0",
+      "x": 960,
+      "y": 450,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "d2",
+      "type": "tex",
+      "tex": "\\text{only for}\\;\\; c_1=c_2=c_3=0",
+      "x": 960,
+      "y": 630,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we solve a system again. The arrows are the columns, and the right side is all zeros, so we leave it out.",
+   "cap": "$u,v,w$ are the *columns*. The right side is all 0.",
+   "head": {
+    "small": "In the exam",
+    "big": "Count the pivots"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        1
+       ]
+      ],
+      "x": 170,
+      "y": 340,
+      "size": 110
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "color": 2,
+      "dur": 1
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 3,
+      "dur": 1
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "M",
+      "col": 2,
+      "color": 4,
+      "dur": 1
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row three minus row two: everything cancels. A row of zeros.",
+   "cap": "$R_3-R_2$ gives a row of zeros.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       2,
+       "$R_3-R_2$"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "M",
+      "row": 2,
+      "vals": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now circle the pivots, the first non-zero number in each row. Column one has one. Column two has one. Column three has none.",
+   "cap": "Pivots in columns 1 and 2. Column 3 has *none*.",
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "M",
+      "col": 2,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No pivot means a free coefficient. We can pick it, say one, and get a loop. So they're dependent.",
+   "cap": "No pivot: a *free* coefficient, so a loop exists: *dependent*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "f1",
+      "type": "text",
+      "text": "$c_3$ is free",
+      "x": 1250,
+      "y": 430,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "c_3=1:\\;-u-v+w=0",
+      "x": 1250,
+      "y": 560,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "f3",
+      "type": "text",
+      "text": "*dependent*",
+      "x": 1250,
+      "y": 690,
+      "size": 72,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a pivot in every column would mean: independent. That's the test.",
+   "cap": "*A pivot in every column* $\\Leftrightarrow$ independent",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "f1",
+       "f2",
+       "f3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "unmark": true
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        5
+       ]
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "f4",
+      "type": "text",
+      "text": "*independent*",
+      "x": 1250,
+      "y": 560,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three vectors in space make a square matrix. Then use the determinant. Not zero means a pivot in every column, so independent.",
+   "cap": "Square matrix: $\\det\\neq 0$ $\\Leftrightarrow$ *independent*",
+   "head": {
+    "small": "Shortcuts",
+    "big": "Save time in the exam"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "square:  $\\det\\neq 0$, so *independent*",
+      "x": 200,
+      "y": 390,
+      "size": 66
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The zero vector in the list? Dependent, it takes you nowhere new. More vectors than rows? Dependent, because you run out of pivots.",
+   "cap": "Contains 0, or more vectors than rows: *dependent*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "zero vector in the list: *dependent*",
+      "x": 200,
+      "y": 520,
+      "size": 66
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "more vectors than rows: *dependent*",
+      "x": 200,
+      "y": 650,
+      "size": 66
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trap. No two of our arrows are multiples of each other. And still, all three together were dependent.",
+   "cap": "No two are multiples, yet *all three* are dependent.",
+   "head": {
+    "small": "Watch out",
+    "big": "Checking pairs isn't enough",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "x1",
+      "type": "tex",
+      "tex": "{\\color{orange}(1,0,0)}\\quad{\\color{green}(0,1,1)}\\quad{\\color{red}(1,1,1)}",
+      "x": 960,
+      "y": 420,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "no multiples, so independent?",
+      "x": 960,
+      "y": 590,
+      "size": 66,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "cross",
+     {
+      "id": "x2"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "x3",
+      "type": "tex",
+      "tex": "w=u+v",
+      "x": 960,
+      "y": 740,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: vectors as columns, reduce, count pivots. A pivot in every column means nobody is wasted.",
+   "cap": "*Columns*, reduce, count: a pivot in every column = independent.",
+   "head": {
+    "small": "Remember",
+    "big": "A pivot in every column",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  vectors as columns",
+      "x": 230,
+      "y": 420,
+      "size": 70
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  reduce and count the pivots",
+      "x": 230,
+      "y": 560,
+      "size": 70
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  every column has one: *independent*",
+      "x": 230,
+      "y": 700,
+      "size": 70
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "Vectors are independent when none of them can be built from the others. Then the only way to combine them to 0 is with all coefficients 0.",
+  "remember": [
+   "Vectors as columns, row-reduce: a pivot in every column ⇔ independent.",
+   "n vectors in Rⁿ: independent ⇔ det ≠ 0.",
+   "Dependent at once: the list contains 0, one is a multiple of another, or there are more than n vectors in Rⁿ."
+  ],
+  "trap": "Checking only pairs. (1,0,0), (0,1,1), (1,1,1) contain no multiples, but w = u + v makes them dependent.",
+  "check": {
+   "q": "For which h are (1, −1, 4), (3, −5, 7), (−1, 5, h) dependent?",
+   "a": "Put them as columns. The determinant is 12 − 2h, and dependent means det = 0. So h = 6."
+  }
+ }
+}

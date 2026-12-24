@@ -1,0 +1,1306 @@
+{
+ "id": "algebra-R6",
+ "course": "algebra",
+ "topic": "R6",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Sets as bit strings",
+ "part": null,
+ "end": {
+  "small": "Algebra R6",
+  "big": "Sets as bit strings",
+  "next": "Next: the power set"
+ },
+ "lines": [
+  {
+   "say": "Your computer only knows zeros and ones. So how does it remember a set, like one, five, nine?",
+   "cap": "Only zeros and ones. How do you store *$\\{1,5,9\\}$*?",
+   "head": {
+    "small": "The question",
+    "big": "Can zeros and ones hold a set?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cpu",
+      "x": 480,
+      "y": 540,
+      "size": 320,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "\\{1,5,9\\}\\;?",
+      "x": 880,
+      "y": 580,
+      "size": 140
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Give every element a light switch. On means it's in the set. Off means it's out.",
+   "cap": "One *switch* per element: on = in, off = out.",
+   "head": {
+    "small": "The idea",
+    "big": "One switch per element"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "on",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 620,
+      "y": 470,
+      "size": 260,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ont",
+      "type": "text",
+      "text": "on = in = *1*",
+      "x": 620,
+      "y": 730,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "off",
+      "type": "icon",
+      "name": "lightbulb-off",
+      "x": 1280,
+      "y": 470,
+      "size": 260,
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "offt",
+      "type": "text",
+      "text": "off = out = *0*",
+      "x": 1280,
+      "y": 730,
+      "size": 68,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First we fix the universe, in a fixed order: one, three, five, seven, nine. Five elements, so five switches.",
+   "cap": "Fix the *order* of $U=\\{1,3,5,7,9\\}$: five elements, five switches.",
+   "head": {
+    "small": "From set to string",
+    "big": "Ask: in or out?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "u0",
+      "type": "text",
+      "text": "1",
+      "x": 501.0,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.49,
+     "add",
+     {
+      "id": "u1",
+      "type": "text",
+      "text": "3",
+      "x": 637.0,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "5",
+      "x": 773.0,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "u3",
+      "type": "text",
+      "text": "7",
+      "x": 909.0,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "u4",
+      "type": "text",
+      "text": "9",
+      "x": 1045.0,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "ul",
+      "type": "text",
+      "text": "$U$",
+      "x": 416,
+      "y": 300,
+      "size": 60,
+      "align": "right",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "x",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 440,
+      "y": 330,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "lx",
+      "type": "text",
+      "text": "$X$",
+      "x": 408,
+      "y": 412,
+      "size": 66,
+      "align": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now X is one, five, nine. Is one in X? Yes, so write a one. Is three in X? No, so write a zero.",
+   "cap": "$1\\in X$: write 1. $3\\notin X$: write 0.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "xs",
+      "type": "tex",
+      "tex": "\\{1,5,9\\}",
+      "x": 1180,
+      "y": 416,
+      "size": 80
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "u0",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "x",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "u1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "x",
+      "i": 1,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Five is in. Seven is out. Nine is in. So the whole set is one string: one, zero, one, zero, one.",
+   "cap": "$X=\\{1,5,9\\}$ becomes *10101*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "x",
+      "i": 2,
+      "val": "1"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "x",
+      "i": 3,
+      "val": "0"
+     }
+    ],
+    [
+     0.34,
+     "set",
+     {
+      "id": "x",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "x",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It works backwards too. Y is one, one, zero, zero, one. Look at which switches are on: one, three and nine.",
+   "cap": "Backwards: *11001* means $\\{1,3,9\\}$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.22,
+     "add",
+     {
+      "id": "y",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 440,
+      "y": 480,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "ly",
+      "type": "text",
+      "text": "$Y$",
+      "x": 408,
+      "y": 562,
+      "size": 66,
+      "align": "right"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "y",
+      "cells": [
+       0,
+       1,
+       4
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "ys",
+      "type": "tex",
+      "tex": "\\{1,3,9\\}",
+      "x": 1180,
+      "y": 566,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the nice part. For the union, ask in every column: on in X, or on in Y? That's just or.",
+   "cap": "*Union = OR*: is at least one bit a 1?",
+   "head": {
+    "small": "The operations",
+    "big": "Work column by column"
+   },
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "ln",
+      "type": "line",
+      "pts": [
+       [
+        310,
+        641
+       ],
+       [
+        1560,
+        641
+       ]
+      ],
+      "width": 3,
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 440,
+      "y": 680,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "lr",
+      "type": "text",
+      "text": "$X\\cup Y$",
+      "x": 408,
+      "y": 762,
+      "size": 66,
+      "align": "right"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "x",
+      "cells": [
+       0
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "y",
+      "cells": [
+       0
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "r",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "r",
+      "i": 1,
+      "val": "1"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "r",
+      "i": 2,
+      "val": "1"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "r",
+      "i": 3,
+      "val": "0"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "r",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       800,
+       560
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only seven is off in both, so only seven stays off. The union is one, three, five, nine.",
+   "cap": "$X\\cup Y$ = 11101 = *$\\{1,3,5,9\\}$*",
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "r",
+      "cells": [
+       3
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "u3",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "rs",
+      "type": "tex",
+      "tex": "\\{1,3,5,9\\}",
+      "x": 1180,
+      "y": 766,
+      "size": 80,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The intersection is and: both bits must be one. That happens at one and at nine.",
+   "cap": "*Intersection = AND*: $X\\cap Y$ = 10001 = $\\{1,9\\}$",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "rs"
+      ]
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 440,
+      "y": 680,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "lr",
+      "text": "$X\\cap Y$"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "a",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "x",
+      "cells": [
+       0,
+       4
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "y",
+      "cells": [
+       0,
+       4
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "as",
+      "type": "tex",
+      "tex": "\\{1,9\\}",
+      "x": 1180,
+      "y": 766,
+      "size": 80,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The symmetric difference is exclusive or: a one where the two bits are different. Here, three and five.",
+   "cap": "*Symmetric difference = XOR*: 01100 = $\\{3,5\\}$",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "as"
+      ]
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 440,
+      "y": 680,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "lr",
+      "text": "$X\\oplus Y$"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "d",
+      "cells": [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "x",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "y",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ds",
+      "type": "tex",
+      "tex": "\\{3,5\\}",
+      "x": 1180,
+      "y": 766,
+      "size": 80,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the complement of X? In becomes out, and out becomes in. So flip every bit. Three and seven.",
+   "cap": "*Complement = flip every bit*: 01010 = $\\{3,7\\}$",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ds"
+      ]
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "y",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "ys",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "n",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 440,
+      "y": 680,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "lr",
+      "text": "$\\bar{X}$"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "ly",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "n",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "1",
+       "0"
+      ]
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "ns",
+      "type": "tex",
+      "tex": "\\{3,7\\}",
+      "x": 1180,
+      "y": 766,
+      "size": 80,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why do computers like this? No searching, no loop over the elements. One instruction does all the columns at once.",
+   "cap": "Why? *No loop*: one instruction does all columns *at once*.",
+   "head": {
+    "small": "Why it's useful",
+    "big": "All columns in one go"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "cp",
+      "type": "icon",
+      "name": "cpu",
+      "x": 380,
+      "y": 540,
+      "size": 280,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w1",
+      "type": "tex",
+      "tex": "10101\\ \\text{or}\\ 11001",
+      "x": 760,
+      "y": 470,
+      "size": 110
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "=\\;11101",
+      "x": 760,
+      "y": 660,
+      "size": 110,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: reading the position instead of the element. Zero, one, one, zero, zero is not the set two, three.",
+   "cap": "The trap: 01100 is *not* $\\{2,3\\}$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Position is not the element",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 200,
+      "y": 410,
+      "cell": 122,
+      "gap": 14,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\{2,3\\}",
+      "x": 1180,
+      "y": 500,
+      "size": 110
+     }
+    ],
+    [
+     1,
+     "cross",
+     {
+      "id": "b"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write the universe above it. The second switch belongs to three, the third one to five. So it's three, five.",
+   "cap": "Write $U$ *above* the string: it is $\\{3,5\\}$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "u0",
+      "type": "text",
+      "text": "1",
+      "x": 261.0,
+      "y": 375,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "u1",
+      "type": "text",
+      "text": "3",
+      "x": 397.0,
+      "y": 375,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "5",
+      "x": 533.0,
+      "y": 375,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "u3",
+      "type": "text",
+      "text": "7",
+      "x": 669.0,
+      "y": 375,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "u4",
+      "type": "text",
+      "text": "9",
+      "x": 805.0,
+      "y": 375,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "u1",
+      "dur": 2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       1
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "u2",
+      "dur": 2
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       2
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\{3,5\\}",
+      "x": 1180,
+      "y": 700,
+      "size": 110,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: write U on top, one for in, zero for out. Then work column by column: or, and, exclusive or, flip.",
+   "cap": "$U$ on top, 1 = in, 0 = out. Then *column by column*.",
+   "head": {
+    "small": "Remember",
+    "big": "One column, one element",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "k",
+      "type": "table",
+      "rows": [
+       [
+        "sets",
+        "bits"
+       ],
+       [
+        "$X\\cup Y$",
+        "OR"
+       ],
+       [
+        "$X\\cap Y$",
+        "AND"
+       ],
+       [
+        "$X\\oplus Y$",
+        "XOR"
+       ],
+       [
+        "$\\bar{X}$",
+        "flip"
+       ]
+      ],
+      "x": 560,
+      "y": 265,
+      "size": 62,
+      "rowh": 116,
+      "colw": [
+       400,
+       400
+      ],
+      "n": 1,
+      "vline": 1
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "k",
+      "n": 4
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "k",
+      "n": 5
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Fix an order of the universe and give every element one position. A 1 means the element is in the set, a 0 means it is out. Then every set operation is a logic operation done column by column.",
+  "remember": [
+   "∪ is OR, ∩ is AND, ⊕ is XOR (1 where the bits differ), complement is flipping every bit.",
+   "The string always has |U| bits: write the zeros too.",
+   "There are 2ⁿ bit strings of length n, one for each subset of an n-element U."
+  ],
+  "trap": "Reading positions as elements. With U = {1, 3, 5, 7, 9}, the string 01100 is {3, 5}, not {2, 3}. Write U above the string.",
+  "check": {
+   "q": "U = {a, b, c, d, e, f}, X = {a, c, d}, Y = {c, f}. Write both bit strings and use them to find X ∪ Y, X ∩ Y, X ⊕ Y and X̄.",
+   "a": "X = 101100, Y = 001001. OR 101101 = {a, c, d, f}. AND 001000 = {c}. XOR 100101 = {a, d, f}. Flip X: 010011 = {b, e, f}."
+  }
+ }
+}

@@ -1,0 +1,960 @@
+{
+ "id": "algebra-T3a",
+ "course": "algebra",
+ "topic": "T3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Inverses mod n",
+ "part": "Part 1 of 3",
+ "end": {
+  "small": "Algebra T3 · Part 1 of 3",
+  "big": "Inverses mod n",
+  "next": "Next: Euler's phi"
+ },
+ "lines": [
+  {
+   "say": "Five times x equals eight. Normally you divide by five. But here we count on a clock with eleven numbers.",
+   "cap": "$5x=8$, but on a *clock with 11 numbers*: in $\\Z_{11}$.",
+   "head": {
+    "small": "The question",
+    "big": "How do you divide on a clock?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "5\\cdot x= 8",
+      "x": 1330,
+      "y": 430,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "c",
+      "type": "ring",
+      "n": 11,
+      "r": 220,
+      "x": 500,
+      "y": 555,
+      "at": 0,
+      "label": "mod 11",
+      "size": 48
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "q1",
+      "type": "tex",
+      "tex": "\\text{in }\\mathbb{Z}_{11}",
+      "x": 1330,
+      "y": 570,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There is no eight fifths on this clock, only zero to ten. So what does dividing mean here?",
+   "cap": "There is no $\\frac{8}{5}$ here, only $0,1,\\dots ,10$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "fr",
+      "type": "tex",
+      "tex": "x=\\frac{8}{5}\\,?",
+      "x": 1330,
+      "y": 740,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "cross",
+     {
+      "id": "fr"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Dividing by five means undoing times five. So we need a number that turns five back into one.",
+   "cap": "Dividing by 5 = *undoing* $\\cdot\\,5$: turn 5 back into 1.",
+   "head": {
+    "small": "The idea",
+    "big": "Undo the multiplication"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q",
+       "q1",
+       "fr"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "i",
+      "type": "tex",
+      "tex": "5\\cdot {\\color{cyan}{?}}\\equiv 1\\pmod{11}",
+      "x": 1330,
+      "y": 430,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "c",
+      "mark": {
+       "1": 3
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That number is called the inverse of five. Let's find it: jump in steps of five, and count until we land on one.",
+   "cap": "The *inverse* $5^{-1}$. Jump in steps of 5 until you hit 1.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "i2",
+      "type": "text",
+      "text": "the *inverse* of 5",
+      "x": 1330,
+      "y": 570,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 1"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.47,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 2"
+     }
+    ],
+    [
+     0.47,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.59,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 3"
+     }
+    ],
+    [
+     0.59,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.71,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 4"
+     }
+    ],
+    [
+     0.71,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.83,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 5"
+     }
+    ],
+    [
+     0.83,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Six, seven, eight, nine. Nine jumps land on one! Five times nine is forty-five, and that is four rounds plus one.",
+   "cap": "9 jumps: $5\\cdot 9=45=4\\cdot 11+1$. So *$5^{-1}=9$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 6"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.07,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 7"
+     }
+    ],
+    [
+     0.07,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.13,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump 8"
+     }
+    ],
+    [
+     0.13,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.19,
+     "set",
+     {
+      "id": "i2",
+      "text": "jump *9*"
+     }
+    ],
+    [
+     0.19,
+     "set",
+     {
+      "id": "c",
+      "step": 5,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "i",
+      "tex": "5\\cdot {\\color{green}{9}}\\equiv 1\\pmod{11}"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "i3",
+      "type": "tex",
+      "tex": "45=4\\cdot 11+1",
+      "x": 1330,
+      "y": 710,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does every number have an inverse? Try two, on a clock with ten numbers.",
+   "cap": "Does every number have one? Try *2 in* $\\Z_{10}$.",
+   "head": {
+    "small": "When does it work?",
+    "big": "Sometimes you never hit 1"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "d",
+      "type": "ring",
+      "n": 10,
+      "r": 220,
+      "x": 500,
+      "y": 555,
+      "at": 0,
+      "label": "mod 10",
+      "size": 48,
+      "mark": {
+       "1": 3
+      }
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "j",
+      "type": "tex",
+      "tex": "2\\cdot {\\color{cyan}{?}}\\equiv 1\\pmod{10}",
+      "x": 1330,
+      "y": 430,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two, four, six, eight, zero. And round again. We jump over one, forever.",
+   "cap": "$2,4,6,8,0,\\dots$ We *never* land on 1.",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "d",
+      "step": 2,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "2": 2
+      }
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "d",
+      "step": 2,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "4": 2
+      }
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "d",
+      "step": 2,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "6": 2
+      }
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "d",
+      "step": 2,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "8": 2
+      }
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "d",
+      "step": 2,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "d",
+      "step": 10,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "d",
+      "mark": {
+       "1": 4
+      }
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "j"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why? Two divides the jumps, and two divides the full round. So every landing place is even.",
+   "cap": "2 divides the jump *and* the round: every landing place is even.",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "\\gcd(2,10)=2",
+      "x": 1330,
+      "y": 580,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "d",
+      "nums": [
+       0,
+       2,
+       4,
+       6,
+       8
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If the gcd is one, Bézout promises you a way to reach one. So the rule is: an inverse exists exactly when the gcd is one.",
+   "cap": "*$a^{-1}$ exists in $\\Z_n$ exactly when $\\gcd(a,n)=1$.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.55,
+     "add",
+     {
+      "id": "y2",
+      "type": "tex",
+      "tex": "\\gcd(a,n)=1",
+      "x": 1330,
+      "y": 730,
+      "size": 104,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "y2",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Counting jumps is slow for big numbers. Use Euclid instead: eleven is two times five, plus one.",
+   "cap": "For big numbers use *Euclid*: $11=2\\cdot 5+1$",
+   "head": {
+    "small": "Exercise sheet",
+    "big": "Solve $5x=8$ in $\\Z_{11}$"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "11&=2\\cdot 5+1",
+       "1&=11-2\\cdot 5",
+       "5^{-1}&\\equiv -2\\equiv {\\color{green}{9}}"
+      ],
+      "n": 1,
+      "x": 140,
+      "y": 370,
+      "size": 92,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Backwards: one is eleven, minus two times five. Elevens are full rounds, so they count as zero.",
+   "cap": "Backwards: $1=11-2\\cdot 5$, and *11 counts as 0*.",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So minus two times five gives one. Minus two is the inverse, and plus eleven, that's nine. The same nine.",
+   "cap": "$5^{-1}\\equiv -2\\equiv -2+11=$ *9*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "9"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now solve. Multiply both sides by nine. On the left, nine times five is one, so only x is left.",
+   "cap": "Multiply *both sides* by $9$: only $x$ is left.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "steps",
+      "lines": [
+       "5x&\\equiv 8",
+       "9\\cdot 5x&\\equiv 9\\cdot 8",
+       "x&\\equiv 72\\equiv {\\color{green}{6}}"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 370,
+      "size": 92,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "line": 1,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Nine times eight is seventy-two. Take away six rounds, sixty-six, and x is six.",
+   "cap": "$72-66=6$, so *$x=6$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "line": 2,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check it: five times six is thirty, and thirty is two rounds plus eight. Correct.",
+   "cap": "*Check:* $5\\cdot 6=30=2\\cdot 11+8$",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "ck",
+      "type": "tex",
+      "tex": "5\\cdot 6=30=2\\cdot 11+8",
+      "x": 860,
+      "y": 790,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: taking the wrong number from Bézout. The inverse of five stands in front of the five, not in front of the eleven.",
+   "cap": "The trap: take the number *in front of $a$*, not in front of $n$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Which number is the inverse?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "1=\\cssId{p}{1}\\cdot 11+\\cssId{g}{(-2)}\\cdot 5",
+      "x": 960,
+      "y": 430,
+      "size": 124,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "b",
+      "part": "g",
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "b",
+      "part": "p",
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "5^{-1}\\equiv -2\\equiv 9",
+      "x": 960,
+      "y": 650,
+      "size": 112,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: gcd one? Then Euclid backwards gives the inverse. Multiply both sides by it, and check.",
+   "cap": "gcd 1? *Euclid backwards*, multiply both sides, check.",
+   "head": {
+    "small": "Remember",
+    "big": "Dividing = times the inverse",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "\\gcd(a,n)=1\\,?",
+      "x": 960,
+      "y": 390,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "1=s\\cdot n+t\\cdot a\\ \\Rightarrow\\ a^{-1}\\equiv t",
+      "x": 960,
+      "y": 560,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "ax\\equiv b\\ \\Rightarrow\\ x\\equiv a^{-1}\\cdot b",
+      "x": 960,
+      "y": 730,
+      "size": 100,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "On a clock you can't divide, but you can undo a multiplication. The inverse a⁻¹ is the number with a · a⁻¹ ≡ 1 (mod n). It exists exactly when gcd(a, n) = 1, because otherwise the multiples of a jump over 1.",
+  "remember": [
+   "a⁻¹ exists in Zₙ exactly when gcd(a, n) = 1.",
+   "Euclid backwards: 1 = s·n + t·a, so a⁻¹ ≡ t. If t is negative, add n.",
+   "ax ≡ b (mod n) with gcd(a, n) = 1: x ≡ a⁻¹ · b. Check by plugging in."
+  ],
+  "trap": "Taking the number in front of n. The inverse of a is the number in front of a, brought into 0 … n − 1.",
+  "check": {
+   "q": "Solve 7x ≡ 5 (mod 31).",
+   "a": "31 = 4·7 + 3 and 7 = 2·3 + 1, so 1 = 7 − 2·(31 − 4·7) = 9·7 − 2·31 and 7⁻¹ ≡ 9. Then x ≡ 9·5 = 45 ≡ **14**. Check: 7·14 = 98 = 3·31 + 5."
+  }
+ }
+}

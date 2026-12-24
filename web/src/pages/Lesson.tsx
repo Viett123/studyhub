@@ -10,6 +10,7 @@ import { Match } from '../components/Match';
 import { Exercise, levelOf } from '../components/Exercise';
 import { Checkpoint } from '../components/Checkpoint';
 import { TopicMcqs } from '../components/Mcq';
+import { LessonVideos, videosOf } from '../components/MicroVideos';
 import { WrittenPractice } from '../components/Written';
 
 const STAGES: { k: string; n: string }[] = [
@@ -30,7 +31,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
   const real = topic.real ? (typeof topic.real === 'string' ? [topic.real] : topic.real) : [];
   const tools = (topic.tools || []).map(k => course.toolLinks[k]).filter(Boolean);
   const has: Record<string, boolean> = {
-    watch: !!topic.reel, goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
+    watch: videosOf(topic).length > 0, goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
     examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, exam: course.mcq.some(q => q.topic === topic.id), written: !!topic.written?.length, summary: true, cards: cards.length > 0, match: pairs.length >= 3,
   };
   if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'exam', 'written', 'summary', 'cards', 'match']) has[k] = false;
@@ -77,7 +78,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
           </div>
         </motion.header>
 
-        {sec('watch', <div className="reel"><video controls playsInline preload="none" poster={topic.reel?.replace(/\.mp4$/, '.jpg')} src={topic.reel} /><p>A short narrated overview. Sound on.</p></div>)}
+        {sec('watch', <LessonVideos course={course} topic={topic} />)}
         {sec('goals', <ul className="goals">{objectivesFor(topic).map((o, j) => <F key={j} s={o} as="li" />)}</ul>)}
         {sec('prereq', <div className="prereq">{pre.map(p => { const pm = mastery(s, course.id, p, cardsFor(course.id, p)); return (
           <a key={p.id} href={href(`/c/${course.id}/t/${p.id}`)} className={'pq' + (pm < 3 ? ' weak' : '')}><b>{p.id}</b><F s={p.title} /><MasteryDots m={pm} /></a>); })}

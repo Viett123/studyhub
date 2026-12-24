@@ -1,0 +1,1701 @@
+{
+ "id": "algebra-V1a",
+ "course": "algebra",
+ "topic": "V1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Dot product, length and angle",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra V1 · Part 1 of 2",
+  "big": "Dot product, length and angle",
+  "next": "Next: areas with vectors"
+ },
+ "lines": [
+  {
+   "say": "Here are three points in space. How big is the angle at B?",
+   "cap": "Three points in space. How big is the *angle at $B$*?",
+   "head": {
+    "small": "The question",
+    "big": "What is this angle?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "qf",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        780
+       ],
+       [
+        380,
+        780
+       ],
+       [
+        380,
+        440
+       ],
+       [
+        720,
+        440
+       ],
+       [
+        720,
+        780
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qt",
+      "type": "line",
+      "pts": [
+       [
+        380,
+        440
+       ],
+       [
+        227,
+        321
+       ],
+       [
+        567,
+        321
+       ],
+       [
+        720,
+        440
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qs",
+      "type": "line",
+      "pts": [
+       [
+        227,
+        321
+       ],
+       [
+        227,
+        661
+       ],
+       [
+        380,
+        780
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qh",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        780
+       ],
+       [
+        567,
+        661
+       ],
+       [
+        227,
+        661
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 3,
+      "dash": true
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qk",
+      "type": "line",
+      "pts": [
+       [
+        567,
+        661
+       ],
+       [
+        567,
+        321
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 3,
+      "dash": true
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "A",
+      "type": "pt",
+      "at": [
+       720,
+       780
+      ],
+      "label": "$A(1,1,1)$",
+      "lx": -90,
+      "ly": 68,
+      "size": 46,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "B",
+      "type": "pt",
+      "at": [
+       227,
+       661
+      ],
+      "label": "$B(2,2,1)$",
+      "lx": -42,
+      "ly": 84,
+      "size": 46,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "C",
+      "type": "pt",
+      "at": [
+       567,
+       321
+      ],
+      "label": "$C(2,1,2)$",
+      "lx": 0,
+      "ly": -28,
+      "size": 46,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ba",
+      "type": "vec",
+      "from": [
+       227,
+       661
+      ],
+      "to": [
+       720,
+       780
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "bc",
+      "type": "vec",
+      "from": [
+       227,
+       661
+      ],
+      "to": [
+       567,
+       321
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "an",
+      "type": "angle",
+      "at": [
+       227,
+       661
+      ],
+      "from": [
+       720,
+       780
+      ],
+      "to": [
+       567,
+       321
+      ],
+      "r": 100,
+      "label": "?",
+      "size": 60
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can't hold a protractor in space. But the coordinates are enough. We need two tools: length, and the dot product.",
+   "cap": "No protractor needed. Two tools: *length* and the *dot product*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "1.  length",
+      "x": 1130,
+      "y": 470,
+      "size": 68
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "2.  dot product",
+      "x": 1130,
+      "y": 600,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, length. This arrow goes three to the right and four up.",
+   "cap": "The arrow $(3,4)$: *3 right, 4 up*.",
+   "head": {
+    "small": "Tool 1",
+    "big": "Length is Pythagoras"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 260,
+      "y": 800,
+      "unit": 112,
+      "xr": [
+       0,
+       4
+      ],
+      "yr": [
+       0,
+       4
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       3,
+       4
+      ],
+      "width": 9
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "leg1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       3,
+       0
+      ],
+      "color": 2,
+      "head": false,
+      "label": "3",
+      "lpos": 0.5,
+      "ld": -32,
+      "size": 52
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "leg2",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       3,
+       0
+      ],
+      "to": [
+       3,
+       4
+      ],
+      "color": 2,
+      "head": false,
+      "label": "4",
+      "lpos": 0.5,
+      "ld": -34,
+      "size": 52
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's a right triangle. So square both sides, add, and take the root. The length is five.",
+   "cap": "Right triangle: square, add, take the root. *Length 5*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "ra",
+      "type": "angle",
+      "on": "p",
+      "at": [
+       3,
+       0
+      ],
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       3,
+       4
+      ],
+      "r": 60,
+      "right": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "l1",
+      "type": "steps",
+      "lines": [
+       "|u|&=\\sqrt{3^2+4^2}",
+       "&=\\sqrt{25}=5"
+      ],
+      "n": 1,
+      "x": 960,
+      "y": 450,
+      "size": 84
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "l1",
+      "n": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In space there's a third square under the root. That's all that changes.",
+   "cap": "In space: just *one more square* under the root.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "l2",
+      "type": "tex",
+      "tex": "|u|=\\sqrt{u_1^2+u_2^2+\\color{orange}{u_3^2}}",
+      "x": 960,
+      "y": 745,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if you divide an arrow by its own length, you get length one. That's called a unit vector.",
+   "cap": "Divide by its own length: a *unit vector* (length 1).",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "l1",
+       "l2"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "uv",
+      "type": "steps",
+      "lines": [
+       "\\frac{u}{|u|}&=\\frac{1}{5}\\,(3,4)",
+       "&=\\left(\\tfrac35,\\,\\tfrac45\\right)"
+      ],
+      "n": 1,
+      "x": 960,
+      "y": 460,
+      "size": 84
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "uv",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "un",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0.6,
+       0.8
+      ],
+      "color": "yellow",
+      "width": 13
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "un",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the dot product. Multiply matching coordinates, then add. You get one single number.",
+   "cap": "*Dot product*: multiply matching coordinates, then *add*.",
+   "head": {
+    "small": "Tool 2",
+    "big": "Do two arrows agree?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "plane",
+      "x": 530,
+      "y": 700,
+      "unit": 122,
+      "xr": [
+       -3,
+       3
+      ],
+      "yr": [
+       0,
+       3
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "g",
+      "to": [
+       3,
+       1
+      ],
+      "color": 0,
+      "width": 9,
+      "label": "$u$",
+      "size": 54
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "g",
+      "to": [
+       1,
+       3
+      ],
+      "color": 2,
+      "width": 9,
+      "label": "$v$",
+      "size": 54,
+      "ld": 46
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "d0",
+      "type": "tex",
+      "tex": "u=(3,\\,1)",
+      "x": 1130,
+      "y": 370,
+      "size": 72,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "d1",
+      "type": "tex",
+      "tex": "v=(1,\\,3)",
+      "x": 1130,
+      "y": 475,
+      "size": 72,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "d2",
+      "type": "steps",
+      "lines": [
+       "u\\cdot v&=3\\cdot 1+1\\cdot 3",
+       "&=6"
+      ],
+      "n": 1,
+      "x": 1080,
+      "y": 620,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "d2",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What does that number mean? It says how much the two arrows agree. Same general direction: positive.",
+   "cap": "It measures how much they *agree*. Same general direction: *positive*.",
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "u"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "v"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "d2",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now turn the orange arrow until there's a right angle. Look: minus three plus three. That's zero.",
+   "cap": "Turn $v$ to a *right angle*: $-3+3=0$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "v",
+      "to": [
+       -1,
+       3
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "d1",
+      "tex": "v=(-1,\\,3)"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r",
+      "type": "angle",
+      "on": "g",
+      "at": [
+       0,
+       0
+      ],
+      "from": [
+       3,
+       1
+      ],
+      "to": [
+       -1,
+       3
+      ],
+      "r": 80,
+      "right": true
+     }
+    ],
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "d2"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "d3",
+      "type": "steps",
+      "lines": [
+       "u\\cdot v&=3\\cdot(-1)+1\\cdot 3",
+       "&=0"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 620,
+      "size": 72
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "d3",
+      "n": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does it cancel? A quarter turn swaps the two coordinates and flips one sign. So the two products are always opposite.",
+   "cap": "Why: a quarter turn *swaps* the coordinates and *flips one sign*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "d0",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "d1",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "d3",
+      "line": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Turn further, and the arrows pull against each other. Now the number is negative.",
+   "cap": "Turn further: they pull *against* each other. *Negative*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r",
+       "d3"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "v",
+      "to": [
+       -3,
+       1
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "d1",
+      "tex": "v=(-3,\\,1)"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d4",
+      "type": "steps",
+      "lines": [
+       "u\\cdot v&=3\\cdot(-3)+1\\cdot 1",
+       "&=-8"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 620,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "d4",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So keep this. The dot product is zero exactly when the arrows make a right angle. The exam word is orthogonal.",
+   "cap": "*$u\\cdot v=0$* exactly at a right angle. The word: *orthogonal*.",
+   "head": {
+    "small": "Tool 2",
+    "big": "Zero means right angle"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "u\\cdot v=0\\iff u\\perp v",
+      "x": 960,
+      "y": 510,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "kw",
+      "type": "text",
+      "text": "*orthogonal*",
+      "x": 960,
+      "y": 680,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "k",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For any other angle, there's a catch. Longer arrows give a bigger number, even at the same angle.",
+   "cap": "But *longer arrows* give a bigger number at the *same angle*.",
+   "head": {
+    "small": "Both tools",
+    "big": "From dot product to angle"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "plane",
+      "x": 170,
+      "y": 790,
+      "unit": 84,
+      "xr": [
+       0,
+       6
+      ],
+      "yr": [
+       0,
+       5
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "g",
+      "to": [
+       3,
+       1
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "g",
+      "to": [
+       1,
+       3
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "th",
+      "type": "angle",
+      "on": "g",
+      "at": [
+       0,
+       0
+      ],
+      "from": [
+       3,
+       1
+      ],
+      "to": [
+       1,
+       3
+      ],
+      "r": 90,
+      "label": "$\\theta$",
+      "size": 50
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "u\\cdot v=6",
+      "x": 1020,
+      "y": 560,
+      "size": 96
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "u",
+      "to": [
+       6,
+       2
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "c1",
+      "tex": "(2u)\\cdot v=12"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So divide by both lengths. What's left depends only on the angle. It's called the cosine.",
+   "cap": "Divide by *both lengths*: what's left is the *cosine* of the angle.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "c1"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "cf",
+      "type": "tex",
+      "tex": "\\cos\\theta=\\frac{u\\cdot v}{|u|\\,|v|}",
+      "x": 960,
+      "y": 560,
+      "size": 104
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "th",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to our triangle. The angle sits at B, so both arrows must start at B.",
+   "cap": "The angle is at $B$, so *both arrows start at $B$*.",
+   "head": {
+    "small": "Exam example",
+    "big": "The angle at B"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qf",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        780
+       ],
+       [
+        380,
+        780
+       ],
+       [
+        380,
+        440
+       ],
+       [
+        720,
+        440
+       ],
+       [
+        720,
+        780
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qt",
+      "type": "line",
+      "pts": [
+       [
+        380,
+        440
+       ],
+       [
+        227,
+        321
+       ],
+       [
+        567,
+        321
+       ],
+       [
+        720,
+        440
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qs",
+      "type": "line",
+      "pts": [
+       [
+        227,
+        321
+       ],
+       [
+        227,
+        661
+       ],
+       [
+        380,
+        780
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 4
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qh",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        780
+       ],
+       [
+        567,
+        661
+       ],
+       [
+        227,
+        661
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 3,
+      "dash": true
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "qk",
+      "type": "line",
+      "pts": [
+       [
+        567,
+        661
+       ],
+       [
+        567,
+        321
+       ]
+      ],
+      "color": "#5b6b85",
+      "width": 3,
+      "dash": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "A",
+      "type": "pt",
+      "at": [
+       720,
+       780
+      ],
+      "label": "$A(1,1,1)$",
+      "lx": -90,
+      "ly": 68,
+      "size": 46,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "B",
+      "type": "pt",
+      "at": [
+       227,
+       661
+      ],
+      "label": "$B(2,2,1)$",
+      "lx": -42,
+      "ly": 84,
+      "size": 46,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "C",
+      "type": "pt",
+      "at": [
+       567,
+       321
+      ],
+      "label": "$C(2,1,2)$",
+      "lx": 0,
+      "ly": -28,
+      "size": 46,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "B",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ba",
+      "type": "vec",
+      "from": [
+       227,
+       661
+      ],
+      "to": [
+       720,
+       780
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "bc",
+      "type": "vec",
+      "from": [
+       227,
+       661
+      ],
+      "to": [
+       567,
+       321
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "an",
+      "type": "angle",
+      "at": [
+       227,
+       661
+      ],
+      "from": [
+       720,
+       780
+      ],
+      "to": [
+       567,
+       321
+      ],
+      "r": 100,
+      "label": "?",
+      "size": 60
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       227,
+       661
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "From B to A is A minus B. That's minus one, minus one, zero.",
+   "cap": "$\\overrightarrow{BA}=A-B$: *end minus start*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "ba",
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "\\overrightarrow{BA}&=A-B=(-1,-1,\\,0)",
+       "\\overrightarrow{BC}&=C-B=(0,-1,\\,1)",
+       "\\overrightarrow{BA}\\cdot\\overrightarrow{BC}&=0+1+0=1",
+       "|\\overrightarrow{BA}|&=\\sqrt2,\\;\\;|\\overrightarrow{BC}|=\\sqrt2",
+       "\\cos\\theta&=\\frac{1}{\\sqrt2\\cdot\\sqrt2}=\\frac12"
+      ],
+      "n": 1,
+      "x": 848,
+      "y": 320,
+      "size": 56,
+      "lh": 0.34
+     }
+    ]
+   ]
+  },
+  {
+   "say": "From B to C is C minus B. Zero, minus one, one.",
+   "cap": "$\\overrightarrow{BC}=C-B$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "bc",
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the dot product. Zero, plus one, plus zero. That's one.",
+   "cap": "Multiply matching parts, then add: *1*.",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "e",
+      "n": 3
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each arrow has two ones to square. So both lengths are the square root of two.",
+   "cap": "Both lengths: $\\sqrt{1+1+0}=\\sqrt2$.",
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "e",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Root two times root two is two. So the cosine is one half, and the angle is sixty degrees.",
+   "cap": "$\\cos\\theta=\\frac12$, so *$\\theta=60^\\circ$*.",
+   "gap": 1.1,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "e",
+      "n": 5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e",
+      "line": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.75,
+     "rm",
+     {
+      "id": [
+       "an"
+      ]
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "an2",
+      "type": "angle",
+      "at": [
+       227,
+       661
+      ],
+      "from": [
+       720,
+       780
+      ],
+      "to": [
+       567,
+       321
+      ],
+      "r": 100,
+      "label": "$60^\\circ$",
+      "ld": 62,
+      "size": 54
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: taking the arrow from A to B. It points into the corner, and you'd get a hundred and twenty degrees.",
+   "cap": "Trap: $\\overrightarrow{AB}$ points *into* the corner. You'd get $120^\\circ$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Both arrows leave the corner",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-1\\;\\Rightarrow\\;120^\\circ",
+      "x": 960,
+      "y": 470,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.75,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=1\\;\\Rightarrow\\;60^\\circ",
+      "x": 960,
+      "y": 690,
+      "size": 88,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, when the exam says orthogonal: check that the dot product is zero.",
+   "cap": "*Orthogonal?* Check $u\\cdot v=0$.",
+   "head": {
+    "small": "Remember",
+    "big": "Two questions, one tool",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "f1",
+      "type": "text",
+      "text": "*orthogonal?*",
+      "x": 200,
+      "y": 430,
+      "size": 76
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "u\\cdot v=0",
+      "x": 860,
+      "y": 430,
+      "size": 88
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When it says angle: dot product, divided by both lengths.",
+   "cap": "*Angle?* Dot product over both lengths.",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "f3",
+      "type": "text",
+      "text": "*angle?*",
+      "x": 200,
+      "y": 670,
+      "size": 76
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "f4",
+      "type": "tex",
+      "tex": "\\cos\\theta=\\frac{u\\cdot v}{|u|\\,|v|}",
+      "x": 860,
+      "y": 670,
+      "size": 88
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "The dot product turns two arrows into one number that says how much they agree: positive for the same general direction, 0 at a right angle, negative when they pull against each other. Dividing by both lengths leaves only the angle.",
+  "remember": [
+   "Length: |u| = √(u₁² + u₂² + u₃²). Unit vector (length 1, same direction): u / |u|.",
+   "u ⊥ v (orthogonal) exactly when u·v = 0.",
+   "cos θ = u·v / (|u| |v|). Know by heart: cos 60° = 1/2, cos 45° = √2/2, cos 30° = √3/2, cos 90° = 0."
+  ],
+  "trap": "For the angle at B use BA = A − B and BC = C − B. With AB instead, you get 180° minus the right answer.",
+  "check": {
+   "q": "a = (1, 2, 2) and b = (2, k, −1). For which k are they orthogonal? Then find a unit vector in the direction of a.",
+   "a": "a·b = 2 + 2k − 2 = 2k, which is 0 only for **k = 0**. |a| = √(1 + 4 + 4) = 3, so the unit vector is **(1/3, 2/3, 2/3)**."
+  }
+ }
+}

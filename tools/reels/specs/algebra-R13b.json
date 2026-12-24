@@ -1,0 +1,1583 @@
+{
+ "id": "algebra-R13b",
+ "course": "algebra",
+ "topic": "R13",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Classes and partitions",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra R13 · Part 2 of 2",
+  "big": "Classes and partitions",
+  "next": "Next: closures"
+ },
+ "lines": [
+  {
+   "say": "Here is an equivalence relation on the numbers one to five. Thirteen arrows. It looks like a mess.",
+   "cap": "An equivalence relation on $\\{1,2,3,4,5\\}$: 13 arrows, a *mess*.",
+   "head": {
+    "small": "The question",
+    "big": "What is hiding in these arrows?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "m",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        960,
+        375
+       ],
+       "2": [
+        1290,
+        505
+       ],
+       "3": [
+        1160,
+        740
+       ],
+       "4": [
+        760,
+        740
+       ],
+       "5": [
+        630,
+        505
+       ]
+      },
+      "edges": [
+       "1>1",
+       "3>3",
+       "5>5",
+       "1>3",
+       "3>1",
+       "3>5",
+       "5>3",
+       "1>5",
+       "5>1",
+       "2>2",
+       "4>4",
+       "2>4",
+       "4>2"
+      ],
+      "stagger": 0.16,
+      "r": 54,
+      "size": 54
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now move the points, and keep every arrow. The mess falls apart into two islands.",
+   "cap": "Same arrows, points moved: *two islands*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "m"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "A",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        560,
+        420
+       ],
+       "3": [
+        330,
+        690
+       ],
+       "5": [
+        790,
+        690
+       ]
+      },
+      "edges": [
+       "1>1",
+       "3>3",
+       "5>5",
+       "1>3",
+       "3>1",
+       "3>5",
+       "5>3",
+       "1>5",
+       "5>1"
+      ],
+      "stagger": 0.03,
+      "r": 62,
+      "size": 58
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "B",
+      "type": "graph",
+      "nodes": {
+       "2": [
+        1200,
+        560
+       ],
+       "4": [
+        1500,
+        560
+       ]
+      },
+      "edges": [
+       "2>2",
+       "4>4",
+       "2>4",
+       "4>2"
+      ],
+      "stagger": 0.03,
+      "r": 62,
+      "size": 58
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "SA",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 572,
+      "w": 840,
+      "h": 610,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "SB",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1350,
+      "y": 572,
+      "w": 640,
+      "h": 400,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That always happens. An equivalence relation means same kind. So it sorts the set into boxes, one box for each kind.",
+   "cap": "\"Same kind\" sorts the set into *boxes*, one per kind.",
+   "head": {
+    "small": "The idea",
+    "big": "One box for each kind"
+   },
+   "do": [
+    [
+     0.55,
+     "hl",
+     {
+      "id": "SA",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "SB",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The box of one is called its equivalence class. It holds everything related to one: that's one, three and five.",
+   "cap": "The *class* of 1, everything related to 1: $[1]=\\{1,3,5\\}$.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A",
+      "node": "1"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "[1]=\\{1,3,5\\}",
+      "x": 1350,
+      "y": 320,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "A",
+      "node": "1"
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "A",
+      "node": "3"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "A",
+      "node": "5"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three sits in the same box. So the class of three is the same set. One box, with three names.",
+   "cap": "One box, three names: *$[1]=[3]=[5]$*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A",
+      "node": "3"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "c1",
+      "tex": "[1]=[3]=[5]"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But why can two boxes never overlap? Let's try it. The box of [a] and the box of b share one element, c.",
+   "cap": "Try it: $[a]$ and $[b]$ share one element $c$.",
+   "head": {
+    "small": "Why",
+    "big": "Can two boxes overlap?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "E1",
+      "type": "shape",
+      "rx": 400,
+      "ry": 230,
+      "x": 680,
+      "y": 570,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        460,
+        610
+       ],
+       "c": [
+        960,
+        610
+       ],
+       "b": [
+        1460,
+        610
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "bend": {
+       "a>b": -0.2
+      },
+      "r": 60,
+      "size": 70
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "E2",
+      "type": "shape",
+      "rx": 400,
+      "ry": 230,
+      "x": 1240,
+      "y": 570,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "g",
+      "node": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "c is in the box of [a], so [a] is related to c. c is also in the box of b, so b is related to c.",
+   "cap": "$c\\in[a]$ means $a\\sim c$. And $c\\in[b]$ means $b\\sim c$.",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "a>c",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "b>c",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Symmetric: the second arrow also runs back, from c to b.",
+   "cap": "*Symmetric*: also $c\\sim b$.",
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "c>b",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now go from [a] to c to b. Transitive gives the shortcut: [a] is related to b.",
+   "cap": "$a\\to c\\to b$. *Transitive*: $a\\sim b$.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "g",
+      "edge": "a>c"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "g",
+      "edge": "c>b"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "a>b",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So [a] and b are the same kind. The two boxes were one box all along.",
+   "cap": "Same kind, so *$[a]=[b]$*: it was one box all along.",
+   "do": [
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "E1",
+       "E2"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "E3",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 560,
+      "w": 1300,
+      "h": 540,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two classes that touch are equal. Otherwise they share nothing.",
+   "cap": "Two classes are *equal* or *disjoint* (share nothing).",
+   "gap": 0.95,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "E3",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Boxes that cover everything, never overlap, and are never empty: that is called a partition.",
+   "cap": "*Partition*: covers everything, no overlap, no empty box.",
+   "head": {
+    "small": "Exam task",
+    "big": "From the boxes back to the pairs"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "P",
+      "type": "tex",
+      "tex": "\\{1,2,3,4,5\\}=\\color{blue}{\\{1,3,5\\}}\\;\\cup\\;\\color{orange}{\\{2,4\\}}",
+      "x": 960,
+      "y": 350,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "covers everything",
+      "x": 960,
+      "y": 510,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "no overlap",
+      "x": 960,
+      "y": 630,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "no empty box",
+      "x": 960,
+      "y": 750,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It works backwards too. If you get the boxes, the relation is every pair inside a box. How many pairs is that?",
+   "cap": "Backwards: the relation is *every pair inside a box*. How many?",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "k1",
+       "k2",
+       "k3"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "move",
+     {
+      "id": "P",
+      "y": 300,
+      "s": 0.75
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "x": 240,
+      "y": 425,
+      "size": 60
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h0",
+      "type": "text",
+      "text": "1",
+      "x": 304.0,
+      "y": 405,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "3",
+      "x": 395.2,
+      "y": 405,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "5",
+      "x": 486.4,
+      "y": 405,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "2",
+      "x": 577.6,
+      "y": 405,
+      "size": 46,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h4",
+      "type": "text",
+      "text": "4",
+      "x": 668.8,
+      "y": 405,
+      "size": 46,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v0",
+      "type": "text",
+      "text": "1",
+      "x": 200,
+      "y": 484.0,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "3",
+      "x": 200,
+      "y": 569.2,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "5",
+      "x": 200,
+      "y": 654.4,
+      "size": 46,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "2",
+      "x": 200,
+      "y": 739.6,
+      "size": 46,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v4",
+      "type": "text",
+      "text": "4",
+      "x": 200,
+      "y": 824.8,
+      "size": 46,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the first box, each of the three numbers is related to all three. Three times three is nine.",
+   "cap": "Box 1: $3$ numbers, each related to all $3$: *$3\\cdot 3=9$*.",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "M",
+      "row": 0,
+      "vals": [
+       1,
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       1,
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.44999999999999996,
+     "set",
+     {
+      "id": "M",
+      "row": 2,
+      "vals": [
+       1,
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "3\\cdot 3&=9",
+       "2\\cdot 2&=4",
+       "9+4&=13"
+      ],
+      "n": 1,
+      "x": 1080,
+      "y": 510,
+      "size": 96
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the second box: two times two is four. Together, thirteen. Our thirteen arrows.",
+   "cap": "Box 2: $2\\cdot 2=4$. Together *13 pairs*.",
+   "gap": 0.95,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "row": 3,
+      "vals": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "M",
+      "row": 4,
+      "vals": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer",
+      "say": "13"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For remainders mod five there are five kinds. So five boxes, and every whole number lands in exactly one.",
+   "cap": "Mod 5: five remainders, so *five classes*.",
+   "head": {
+    "small": "Classes mod 5",
+    "big": "Sort by remainder"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b0",
+      "type": "shape",
+      "kind": "rect",
+      "x": 290,
+      "y": 530,
+      "w": 300,
+      "h": 350,
+      "color": 0
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "b1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 625,
+      "y": 530,
+      "w": 300,
+      "h": 350,
+      "color": 1
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "b2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 530,
+      "w": 300,
+      "h": 350,
+      "color": 2
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "b3",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1295,
+      "y": 530,
+      "w": 300,
+      "h": 350,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b4",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1630,
+      "y": 530,
+      "w": 300,
+      "h": 350,
+      "color": 4
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "l0",
+      "type": "tex",
+      "tex": "[0]",
+      "x": 290,
+      "y": 325,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.21000000000000002,
+     "add",
+     {
+      "id": "l1",
+      "type": "tex",
+      "tex": "[1]",
+      "x": 625,
+      "y": 325,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "l2",
+      "type": "tex",
+      "tex": "[2]",
+      "x": 960,
+      "y": 325,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.35000000000000003,
+     "add",
+     {
+      "id": "l3",
+      "type": "tex",
+      "tex": "[3]",
+      "x": 1295,
+      "y": 325,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "l4",
+      "type": "tex",
+      "tex": "[4]",
+      "x": 1630,
+      "y": 325,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "0",
+      "x": 290,
+      "y": 440,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.5800000000000001,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1",
+      "x": 625,
+      "y": 440,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.6100000000000001,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2",
+      "x": 960,
+      "y": 440,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "3",
+      "x": 1295,
+      "y": 440,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "4",
+      "x": 1630,
+      "y": 440,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "n5",
+      "type": "text",
+      "text": "5",
+      "x": 290,
+      "y": 545,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "n6",
+      "type": "text",
+      "text": "6",
+      "x": 625,
+      "y": 545,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.81,
+     "add",
+     {
+      "id": "n7",
+      "type": "text",
+      "text": "7",
+      "x": 960,
+      "y": 545,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "n8",
+      "type": "text",
+      "text": "8",
+      "x": 1295,
+      "y": 545,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.87,
+     "add",
+     {
+      "id": "n9",
+      "type": "text",
+      "text": "9",
+      "x": 1630,
+      "y": 545,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Where does minus three go? Minus three is minus one times five, plus two. Remainder two, so box two.",
+   "cap": "$-3=(-1)\\cdot 5+2$, so *$-3\\in[2]$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "-3=(-1)\\cdot 5+\\cssId{r}{2}",
+      "x": 960,
+      "y": 825,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "q",
+      "part": "r"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n10",
+      "type": "text",
+      "text": "$-3$",
+      "x": 960,
+      "y": 650,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap. Is this a partition of one to six? No. Two sits in two boxes.",
+   "cap": "The trap: $2$ sits in *two* boxes, so no partition.",
+   "head": {
+    "small": "Watch out",
+    "big": "Every element in exactly one box",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "\\{1,2\\},\\;\\{2,3\\},\\;\\{4,5,6\\}",
+      "x": 960,
+      "y": 340,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e1",
+      "type": "shape",
+      "rx": 215,
+      "ry": 140,
+      "x": 510,
+      "y": 620,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e2",
+      "type": "shape",
+      "rx": 215,
+      "ry": 140,
+      "x": 770,
+      "y": 620,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e3",
+      "type": "shape",
+      "rx": 250,
+      "ry": 140,
+      "x": 1310,
+      "y": 620,
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "u",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        420,
+        620
+       ],
+       "2": [
+        640,
+        620
+       ],
+       "3": [
+        860,
+        620
+       ],
+       "4": [
+        1160,
+        620
+       ],
+       "5": [
+        1310,
+        620
+       ],
+       "6": [
+        1460,
+        620
+       ]
+      },
+      "r": 48,
+      "size": 50
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "u",
+      "node": "2",
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "cross",
+     {
+      "id": "t"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: same kind, same box. To find the partition, ask which kinds there are.",
+   "cap": "*Same kind, same box.* Ask: which kinds are there?",
+   "head": {
+    "small": "Remember",
+    "big": "Same kind, same box",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  which kinds are there? one box each",
+      "x": 200,
+      "y": 400,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And to count the pairs, square the size of each box and add.",
+   "cap": "Pairs: *square each box size and add*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  every element in exactly one box",
+      "x": 200,
+      "y": 530,
+      "size": 68
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  pairs: $3^2+2^2=13$",
+      "x": 200,
+      "y": 660,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "An equivalence relation sorts a set into boxes of the same kind, called classes. Two classes that share one element are the same class, so the boxes never overlap: they form a partition.",
+  "remember": [
+   "[a] = all elements related to a. For an equivalence relation, a ~ b means exactly [a] = [b].",
+   "Partition: the blocks cover the whole set, never overlap and are never empty.",
+   "Number of pairs in the relation = sum of the squared block sizes."
+  ],
+  "trap": "Listing blocks that overlap or leave an element out. Check that every element appears exactly once.",
+  "check": {
+   "q": "A₃ is the set of bit strings of length 3, and s ~ t when s and t have the same number of 1s. Give the partition of A₃ and the number of pairs in the relation.",
+   "a": "Kinds: zero, one, two or three 1s. Blocks: {000}, {001, 010, 100}, {011, 101, 110}, {111}. Pairs: 1² + 3² + 3² + 1² = **20**."
+  }
+ }
+}

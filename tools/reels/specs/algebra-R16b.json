@@ -1,0 +1,1108 @@
+{
+ "id": "algebra-R16b",
+ "course": "algebra",
+ "topic": "R16",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Hasse diagrams",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra R16 · Part 2 of 2",
+  "big": "Hasse diagrams",
+  "next": "Next: division and mod"
+ },
+ "lines": [
+  {
+   "say": "Here is divides on three, four, six and twelve. Eight arrows for only four numbers.",
+   "cap": "$a\\mid b$ on $\\{3,4,6,12\\}$: *8 arrows* for 4 numbers.",
+   "head": {
+    "small": "The question",
+    "big": "Do we need all these arrows?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "d",
+      "type": "graph",
+      "nodes": {
+       "3": [
+        640,
+        760
+       ],
+       "6": [
+        640,
+        550
+       ],
+       "4": [
+        1130,
+        550
+       ],
+       "12": [
+        885,
+        370
+       ]
+      },
+      "r": 54,
+      "size": 56
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "3>6"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "3>12"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "6>12"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "4>12"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "3>3"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "4>4"
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "6>6"
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "12>12"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Many of these arrows you could guess. A Hasse diagram draws only the ones you can't guess.",
+   "cap": "*Hasse diagram*: draw only the arrows you *can't guess*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3>3"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "d",
+      "edge": "12>12"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3>6"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6>12"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one. A partial order is reflexive: everyone always has a loop. So we don't draw the loops.",
+   "cap": "Reflexive: every loop is there anyway. *Drop the loops*.",
+   "head": {
+    "small": "Step 1",
+    "big": "Drop the loops"
+   },
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "d",
+      "edgeColor": [
+       "3>3",
+       "4>4",
+       "6>6",
+       "12>12"
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "d",
+      "rmEdge": [
+       "3>3",
+       "4>4",
+       "6>6",
+       "12>12"
+      ]
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two. Three goes to six, and six goes to twelve. It's transitive, so three to twelve is clear.",
+   "cap": "$3\\to 6\\to 12$, so $3\\to 12$ is clear.",
+   "head": {
+    "small": "Step 2",
+    "big": "Drop the shortcuts"
+   },
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3>6"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6>12"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "d",
+      "edgeColor": "3>12",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we erase that shortcut too.",
+   "cap": "Transitive: *drop the shortcuts*.",
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "d",
+      "rmEdge": "3>12"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three. Always put the smaller element lower. Then every arrow points up, and a plain line is enough.",
+   "cap": "Smaller elements lower: every arrow points *up*, so a plain line will do.",
+   "head": {
+    "small": "Step 3",
+    "big": "Everything points up"
+   },
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "d",
+      "node": "3"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "up",
+      "type": "arrow",
+      "from": [
+       380,
+       790
+      ],
+      "to": [
+       380,
+       340
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "id": "up"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "d",
+      "rmEdge": [
+       "3>6",
+       "6>12",
+       "4>12"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "d",
+      "addEdge": [
+       "3-6",
+       "6-12",
+       "4-12"
+      ],
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three lines instead of eight arrows, and nothing is lost. That's the Hasse diagram.",
+   "cap": "*3 lines* instead of 8 arrows, and nothing is lost.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3-6"
+     }
+    ],
+    [
+     0.13,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6-12"
+     }
+    ],
+    [
+     0.21,
+     "hl",
+     {
+      "id": "d",
+      "edge": "4-12"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read it by walking up. From three you can climb to twelve. So three divides twelve.",
+   "cap": "*Walk up*: $3\\to 6\\to 12$, so $3\\mid 12$.",
+   "head": {
+    "small": "Read it",
+    "big": "Walk upwards"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "up"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3-6",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6-12",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "From four you can't climb to six. So they are incomparable. A line means: directly above, with nothing in between. We say twelve covers six.",
+   "cap": "A line: *directly above*, nothing in between. $12$ *covers* $6$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "d",
+      "node": "4"
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "d",
+      "node": "6"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6-12",
+      "dur": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "d",
+      "node": "12"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a real exam question: divides on three, five, nine, fifteen, twenty-four and forty-five.",
+   "cap": "Exam: draw the Hasse diagram of $a\\mid b$ on $\\{3,5,9,15,24,45\\}$.",
+   "head": {
+    "small": "Exam task",
+    "big": "Draw the Hasse diagram"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "\\{3,\\ 5,\\ 9,\\ 15,\\ 24,\\ 45\\}",
+      "x": 960,
+      "y": 560,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Nothing smaller divides three or five. So they go at the bottom.",
+   "cap": "Nothing below $3$ and $5$: they go to the *bottom*.",
+   "do": [
+    [
+     0,
+     "move",
+     {
+      "id": "s",
+      "x": 1370,
+      "y": 300,
+      "s": 0.45
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n3",
+      "type": "graph",
+      "nodes": {
+       "3": [
+        500,
+        790
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "n5",
+      "type": "graph",
+      "nodes": {
+       "5": [
+        980,
+        790
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Nine: only three divides it. Twenty-four: from our list, only three. Fifteen: three and five.",
+   "cap": "$9$: only 3. $24$: only 3. $15$: *3 and 5*.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "n9",
+      "type": "graph",
+      "nodes": {
+       "9": [
+        500,
+        570
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "l3_9",
+      "type": "line",
+      "pts": [
+       [
+        500.0,
+        732.0
+       ],
+       [
+        500.0,
+        628.0
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "n24",
+      "type": "graph",
+      "nodes": {
+       "24": [
+        200,
+        570
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "l3_24",
+      "type": "line",
+      "pts": [
+       [
+        453.2285102403691,
+        755.700907509604
+       ],
+       [
+        246.77148975963092,
+        604.299092490396
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "n15",
+      "type": "graph",
+      "nodes": {
+       "15": [
+        860,
+        570
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "l3_15",
+      "type": "line",
+      "pts": [
+       [
+        549.4903463518136,
+        759.7558994516695
+       ],
+       [
+        810.5096536481864,
+        600.2441005483305
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "l5_15",
+      "type": "line",
+      "pts": [
+       [
+        952.2265764205267,
+        739.0820567709657
+       ],
+       [
+        887.7734235794733,
+        620.9179432290343
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Forty-five: three, five, nine and fifteen all divide it. But three goes through nine, and five goes through fifteen.",
+   "cap": "$45$: divided by $3,5,9,15$. But $3$ goes through $9$, $5$ through $15$.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "n45",
+      "type": "graph",
+      "nodes": {
+       "45": [
+        680,
+        345
+       ]
+      },
+      "r": 56,
+      "size": 56
+     }
+    ],
+    [
+     0.13,
+     "hl",
+     {
+      "id": "n3",
+      "node": "3"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "n5",
+      "node": "5"
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "n9",
+      "node": "9"
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "n15",
+      "node": "15"
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "id": "l3_9"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "n9",
+      "node": "9"
+     }
+    ],
+    [
+     0.85,
+     "pulse",
+     {
+      "id": "l5_15"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "n15",
+      "node": "15"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So only nine and fifteen get a line to forty-five. Six lines, done.",
+   "cap": "Only *9 and 15* get a line to $45$. Six lines.",
+   "gap": 0.95,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "l9_45",
+      "type": "line",
+      "pts": [
+       [
+        536.2323127581566,
+        524.7096090523042
+       ],
+       [
+        643.7676872418434,
+        390.29039094769576
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "l15_45",
+      "type": "line",
+      "pts": [
+       [
+        823.7676872418434,
+        524.7096090523042
+       ],
+       [
+        716.2323127581566,
+        390.29039094769576
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now read it. Minimal means nothing is below it: three and five.",
+   "cap": "*Minimal*: nothing below. $3$ and $5$.",
+   "head": {
+    "small": "Read it",
+    "big": "Top and bottom"
+   },
+   "do": [
+    [
+     0.55,
+     "set",
+     {
+      "id": "n3",
+      "node": "3",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "n5",
+      "node": "5",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "minimal:  3, 5",
+      "x": 1130,
+      "y": 430,
+      "size": 64,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Maximal means nothing is above it: forty-five. And twenty-four too, because no line goes up from there.",
+   "cap": "*Maximal*: nothing above. $45$ and $24$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "n45",
+      "node": "45",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "n24",
+      "node": "24",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "maximal:  24, 45",
+      "x": 1130,
+      "y": 540,
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: calling forty-five the greatest. Greatest means above everyone. But twenty-four doesn't divide forty-five.",
+   "cap": "*Greatest* = above *everyone*. But $24\\nmid 45$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Maximal is not greatest",
+    "color": 4
+   },
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "m3",
+      "type": "text",
+      "text": "greatest:  45",
+      "x": 1130,
+      "y": 650,
+      "size": 64
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "m3"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "n24",
+      "node": "24",
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "n45",
+      "node": "45",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So there is no greatest element here. And no least one either: three doesn't divide five.",
+   "cap": "No greatest. No *least* (below everyone) either: $3\\nmid 5$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "m3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m4",
+      "type": "text",
+      "text": "greatest:  none",
+      "x": 1130,
+      "y": 650,
+      "size": 64
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "m5",
+      "type": "text",
+      "text": "least:  none",
+      "x": 1130,
+      "y": 760,
+      "size": 64
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "n3",
+      "node": "3"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "n5",
+      "node": "5"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So remember: no loops, no shortcuts, small at the bottom.",
+   "cap": "*No loops, no shortcuts, small at the bottom.*",
+   "head": {
+    "small": "Remember",
+    "big": "Only what you can't guess",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  no loops",
+      "x": 200,
+      "y": 390,
+      "size": 68
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  no shortcuts",
+      "x": 200,
+      "y": 520,
+      "size": 68
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  small at the bottom",
+      "x": 200,
+      "y": 650,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And before you draw a line, ask: is there something in between?",
+   "cap": "Before each line ask: is something *in between*?",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "4.  each line: nothing *in between*?",
+      "x": 200,
+      "y": 780,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "A Hasse diagram is the arrow diagram of a partial order with everything guessable removed: no loops, no shortcuts, no arrowheads. Walking up along lines means \"comes before\".",
+  "remember": [
+   "Draw a line from a up to b only if b covers a: a ≠ b, a comes before b, and nothing lies in between.",
+   "Minimal: nothing below it. Maximal: nothing above it. There can be several of each.",
+   "Least: below everyone. Greatest: above everyone. There is at most one, and sometimes none."
+  ],
+  "trap": "Drawing a shortcut such as 3–45 when 3–9–45 is already there, or calling the top element greatest without checking that every element is below it.",
+  "check": {
+   "q": "Draw the Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}. List the lines and name the least and greatest element.",
+   "a": "Lines: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12. No 1–4, 1–6, 1–12, 2–12 or 3–12, because something lies in between. Least: **1**. Greatest: **12**."
+  }
+ }
+}

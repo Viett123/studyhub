@@ -1,0 +1,1055 @@
+{
+ "id": "algebra-E1",
+ "course": "algebra",
+ "topic": "E1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "How to get every point",
+ "part": null,
+ "end": {
+  "small": "Algebra E1",
+  "big": "How to get every point",
+  "next": "Good luck!"
+ },
+ "lines": [
+  {
+   "say": "Here's good news. Three past papers, and they all asked the same eight things.",
+   "cap": "Three past papers, the *same eight topics*.",
+   "head": {
+    "small": "The exam",
+    "big": "It's more predictable than you think"
+   },
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b0",
+      "type": "box",
+      "x": 130,
+      "y": 330,
+      "w": 350,
+      "h": 160,
+      "value": "matrices",
+      "color": 0,
+      "size": 46
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 515,
+      "y": 330,
+      "w": 350,
+      "h": 160,
+      "value": "elimination",
+      "color": 0,
+      "size": 46
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 900,
+      "y": 330,
+      "w": 350,
+      "h": 160,
+      "value": "determinants",
+      "color": 0,
+      "size": 46
+     }
+    ],
+    [
+     0.37,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 1285,
+      "y": 330,
+      "w": 350,
+      "h": 160,
+      "value": "linear maps",
+      "color": 0,
+      "size": 46
+     }
+    ],
+    [
+     0.45999999999999996,
+     "add",
+     {
+      "id": "b4",
+      "type": "box",
+      "x": 130,
+      "y": 540,
+      "w": 350,
+      "h": 160,
+      "value": "true / false",
+      "color": 2,
+      "size": 46
+     }
+    ],
+    [
+     0.5499999999999999,
+     "add",
+     {
+      "id": "b5",
+      "type": "box",
+      "x": 515,
+      "y": 540,
+      "w": 350,
+      "h": 160,
+      "value": "logic",
+      "color": 1,
+      "size": 46
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "b6",
+      "type": "box",
+      "x": 900,
+      "y": 540,
+      "w": 350,
+      "h": 160,
+      "value": "relations",
+      "color": 3,
+      "size": 46
+     }
+    ],
+    [
+     0.73,
+     "add",
+     {
+      "id": "b7",
+      "type": "box",
+      "x": 1285,
+      "y": 540,
+      "w": 350,
+      "h": 160,
+      "value": "numbers, RSA",
+      "color": 3,
+      "size": 46
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You have ninety minutes for about thirty points. That's three minutes per point.",
+   "cap": "$90$ minutes, about $30$ points: *3 minutes per point*",
+   "head": {
+    "small": "Your time",
+    "big": "Three minutes per point"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "90 : 30 = 3",
+      "x": 870,
+      "y": 520,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "*3 minutes per point*",
+      "x": 870,
+      "y": 680,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a four-point question gets twelve minutes. Time's up? Leave some space, move on, and come back later.",
+   "cap": "4 points: *12 minutes*. Time's up? Move on, come back.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "tex": "4\\cdot 3=12"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t2",
+      "text": "4 points: *12 minutes*"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's a simple plan. First ten minutes: read everything, and do the true or false you're sure of.",
+   "cap": "First 10 minutes: *read all*, sure true/false.",
+   "head": {
+    "small": "Your order",
+    "big": "Fast questions first"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 110,
+      "y": 460,
+      "w": 180,
+      "h": 190,
+      "value": "10",
+      "label": "look",
+      "color": 0,
+      "size": 80,
+      "ls": 46
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       200,
+       550
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then your fastest questions. Easy points first, because they count just as much. Then the hard ones. And keep ten minutes to check.",
+   "cap": "*Fast ones*, then *hard ones*, then *check*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 305,
+      "y": 460,
+      "w": 690,
+      "h": 190,
+      "value": "45",
+      "label": "fast questions",
+      "color": 3,
+      "size": 80,
+      "ls": 46
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 1010,
+      "y": 460,
+      "w": 390,
+      "h": 190,
+      "value": "25",
+      "label": "hard ones",
+      "color": 2,
+      "size": 80,
+      "ls": 46
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "p4",
+      "type": "box",
+      "x": 1415,
+      "y": 460,
+      "w": 180,
+      "h": 190,
+      "value": "10",
+      "label": "check",
+      "color": 1,
+      "size": 80,
+      "ls": 46
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "sum",
+      "type": "tex",
+      "tex": "10+45+25+10=90",
+      "x": 850,
+      "y": 770,
+      "size": 72,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "True or false has a catch. Right is plus one, wrong is minus one, and blank is zero.",
+   "cap": "Right $+1$, wrong $-1$, blank *$0$*",
+   "head": {
+    "small": "True or false",
+    "big": "A wrong answer costs a point",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r",
+      "type": "box",
+      "x": 200,
+      "y": 350,
+      "w": 400,
+      "h": 190,
+      "value": "$+1$",
+      "label": "right",
+      "color": 3,
+      "size": 96,
+      "ls": 50
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "box",
+      "x": 670,
+      "y": 350,
+      "w": 400,
+      "h": 190,
+      "value": "$-1$",
+      "label": "wrong",
+      "color": 4,
+      "size": 96,
+      "ls": 50
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "o",
+      "type": "box",
+      "x": 1140,
+      "y": 350,
+      "w": 400,
+      "h": 190,
+      "value": "$0$",
+      "label": "blank",
+      "color": 0,
+      "size": 96,
+      "ls": 50
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A coin flip wins one and loses one, so on average you get nothing. Not sure? Leave it blank.",
+   "cap": "Coin flip: $\\frac{1}{2}\\cdot 1-\\frac{1}{2}\\cdot 1=0$. *Not sure? Blank.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "ev",
+      "type": "tex",
+      "tex": "\\tfrac{1}{2}\\cdot(+1)+\\tfrac{1}{2}\\cdot(-1)=0",
+      "x": 870,
+      "y": 730,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "o",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But these traps you can know. Zeros on the right side? That system always has a solution. Moving everything by a fixed step isn't linear. And a remainder is never negative.",
+   "cap": "Known traps: learn them, collect the points.",
+   "head": {
+    "small": "True or false",
+    "big": "The same traps come back",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "tr",
+      "type": "table",
+      "rows": [
+       [
+        "trap",
+        "truth"
+       ],
+       [
+        "$A\\cdot x=0$",
+        "always has a solution"
+       ],
+       [
+        "$T(x)=x+b,\\ b\\neq 0$",
+        "not linear"
+       ],
+       [
+        "$-2020 \\bmod 7$",
+        "$3$, never negative"
+       ]
+      ],
+      "n": 1,
+      "x": 250,
+      "y": 310,
+      "size": 60,
+      "rowh": 125,
+      "colw": [
+       600,
+       700
+      ]
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "tr",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "tr",
+      "n": 3
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "tr",
+      "n": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "All later questions need full working. The steps earn marks, so write every step, like this row operation.",
+   "cap": "Full working: *every step* on paper.",
+   "head": {
+    "small": "Full working",
+    "big": "Steps earn marks"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        0
+       ],
+       [
+        2,
+        4,
+        -3,
+        1
+       ]
+      ],
+      "aug": 3,
+      "x": 330,
+      "y": 400,
+      "size": 100
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "m",
+      "op": [
+       1,
+       "$R_2-2R_1$"
+      ]
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "m",
+      "row": 1,
+      "vals": [
+       0,
+       2,
+       -7,
+       1
+      ]
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Stuck? Never hand in an empty answer. Write the definition, then the first step. For an inverse mod n, start Euclid. For transitive, write what it says.",
+   "cap": "Stuck? Write the *definition* and the *first step*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s0",
+      "type": "text",
+      "text": "*definition*, then *first step*",
+      "x": 870,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s1",
+      "type": "steps",
+      "lines": [
+       "7^{-1}\\bmod 72:\\quad 72&=10\\cdot 7+2"
+      ],
+      "x": 330,
+      "y": 530,
+      "size": 80
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s2",
+      "type": "tex",
+      "tex": "aRb \\,\\wedge\\, bRc \\;\\Rightarrow\\; aRc",
+      "x": 330,
+      "y": 700,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the best trick: check your answer. An inverse matrix? Multiply. You must get the identity.",
+   "cap": "Inverse matrix: *multiply back*, $A\\cdot A^{-1}=I$.",
+   "head": {
+    "small": "Ten minutes to check",
+    "big": "Let the answer prove itself"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "c",
+      "type": "table",
+      "rows": [
+       [
+        "you found",
+        "check"
+       ],
+       [
+        "$A^{-1}$",
+        "$A\\cdot A^{-1}=I$"
+       ],
+       [
+        "solution $x$",
+        "$A\\cdot x=b$"
+       ],
+       [
+        "null space $v$",
+        "$A\\cdot v=0$"
+       ],
+       [
+        "$d=31$ (RSA)",
+        "$7\\cdot 31\\equiv 1\\ (\\mathrm{mod}\\ 72)$"
+       ]
+      ],
+      "n": 1,
+      "x": 290,
+      "y": 280,
+      "size": 58,
+      "rowh": 114,
+      "colw": [
+       520,
+       640
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A solution? Plug it in. A null space vector? Multiply, and you must get zero.",
+   "cap": "Solution, null space: *plug it in*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "c",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "c",
+      "row": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "c",
+      "n": 4
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "c",
+      "row": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An inverse mod n? Seven times thirty-one is two hundred seventeen. Mod seventy-two, that's one. It's right.",
+   "cap": "Inverse mod 72: $217=3\\cdot 72+1$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "c",
+      "n": 5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "c",
+      "row": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No calculator, so keep numbers small. Mod ninety-one, eighty-seven is just minus four.",
+   "cap": "Reduce at every step: $87\\equiv$ *$-4$* $\\pmod{91}$",
+   "head": {
+    "small": "No calculator",
+    "big": "Keep the numbers small"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "87^7",
+      "x": 560,
+      "y": 580,
+      "size": 170,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "k"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "(-4)^7",
+      "x": 1180,
+      "y": 580,
+      "size": 170,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your one sheet of notes. Don't copy the course. Write recipes: the RSA steps, the Euclid layout, what row operations do to a determinant.",
+   "cap": "Your A4 sheet: *recipes*, not theory.",
+   "head": {
+    "small": "Your A4 sheet",
+    "big": "Recipes, not theory"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n",
+      "type": "icon",
+      "name": "notebook-pen",
+      "x": 330,
+      "y": 550,
+      "size": 300,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "RSA steps",
+      "x": 640,
+      "y": 360,
+      "size": 60
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "Euclid forwards and backwards",
+      "x": 640,
+      "y": 452,
+      "size": 60
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "row operations and det",
+      "x": 640,
+      "y": 544,
+      "size": 60
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then the four relation properties, the logic laws, and the rotation and reflection matrices.",
+   "cap": "One line each, on *both sides*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "four relation properties",
+      "x": 640,
+      "y": 636,
+      "size": 60
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "logic laws, De Morgan",
+      "x": 640,
+      "y": 728,
+      "size": 60
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n5",
+      "type": "text",
+      "text": "rotation, reflection",
+      "x": 640,
+      "y": 820,
+      "size": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: three minutes per point, fast ones first, show every step, and check. You've practised this. Now go and collect your points.",
+   "cap": "*3 min per point. Fast first. Every step. Check.*",
+   "head": {
+    "small": "Remember",
+    "big": "Four habits",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "z0",
+      "type": "text",
+      "text": "1.  3 minutes per point",
+      "x": 430,
+      "y": 400,
+      "size": 76
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "z1",
+      "type": "text",
+      "text": "2.  fast questions first",
+      "x": 430,
+      "y": 525,
+      "size": 76
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "z2",
+      "type": "text",
+      "text": "3.  write every step",
+      "x": 430,
+      "y": 650,
+      "size": 76
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "z3",
+      "type": "text",
+      "text": "4.  check the answer",
+      "x": 430,
+      "y": 775,
+      "size": 76
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "The exam repeats the same topics, so points come from calm routine: fair time per question, easy points first, visible steps, and a quick check that proves your answer.",
+  "remember": [
+   "About **3 minutes per point**. Do your fastest questions first and leave 10 minutes to check.",
+   "True/false: +1, −1, 0. Leave it blank when it is only a guess.",
+   "Checks: A·A⁻¹ = I, A·x = b, A·v = 0, e·d ≡ 1 (mod φ(n))."
+  ],
+  "trap": "Spending 25 minutes on one hard question while easy points wait on the next page.",
+  "check": {
+   "q": "You found that the inverse of 7 mod 60 is 43 and that v = (1, −1) solves the system x + y = 0, 2x + 2y = 0. Check both in one line each.",
+   "a": "7·43 = 301 = 5·60 + 1 ≡ 1 ✓. 1 + (−1) = 0 and 2·1 + 2·(−1) = 0 ✓."
+  }
+ }
+}

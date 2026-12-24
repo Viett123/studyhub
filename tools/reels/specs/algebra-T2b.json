@@ -1,0 +1,838 @@
+{
+ "id": "algebra-T2b",
+ "course": "algebra",
+ "topic": "T2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Bézout: Euclid backwards",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra T2 · Part 2 of 2",
+  "big": "Bézout: Euclid backwards",
+  "next": "Next: inverses mod n"
+ },
+ "lines": [
+  {
+   "say": "In a strange country there are only two notes: sixty and seven. Can you pay exactly one?",
+   "cap": "Only notes of *60* and *7*. Can you pay exactly *1*?",
+   "head": {
+    "small": "The question",
+    "big": "Can you pay exactly 1?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "n60",
+      "type": "box",
+      "value": "60",
+      "x": 300,
+      "y": 300,
+      "w": 560,
+      "h": 230,
+      "color": "cyan",
+      "size": 120
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "n7",
+      "type": "box",
+      "value": "7",
+      "x": 1060,
+      "y": 300,
+      "w": 560,
+      "h": 230,
+      "color": 1,
+      "size": 120
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "n60",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "n7",
+      "dur": 1.2
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes. Give two sixties, that's a hundred and twenty. Get back seventeen sevens, that's a hundred and nineteen.",
+   "cap": "Give $2\\cdot 60=120$, get back $17\\cdot 7=119$.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "n60",
+      "dur": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "p",
+      "type": "steps",
+      "lines": [
+       "2\\cdot 60&=120",
+       "17\\cdot 7&=119"
+      ],
+      "n": 1,
+      "x": 300,
+      "y": 650,
+      "size": 84
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "n7",
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "p",
+      "n": 2
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "120-119=1",
+      "x": 1340,
+      "y": 700,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But who finds the two and the seventeen? Euclid does, if you run the algorithm backwards.",
+   "cap": "How to find the 2 and the 17? *Euclid backwards*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "1=\\cssId{s}{2}\\cdot {\\color{cyan}{60}}-\\cssId{t}{17}\\cdot {\\color{cyan}{7}}",
+      "x": 960,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "z",
+      "part": "s",
+      "dur": 1.5,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "z",
+      "part": "t",
+      "dur": 1.5,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "This always works. The gcd of [a] and b is some whole number times [a], plus some whole number times b. Negative ones are fine. That's Bézout.",
+   "cap": "*Bézout*: $\\gcd(a,b)=s\\cdot a+t\\cdot b$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "bz",
+      "type": "tex",
+      "tex": "\\gcd(a,b)=s\\cdot a+t\\cdot b",
+      "x": 960,
+      "y": 650,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "bz",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one: Euclid as usual. Divide, shift left, repeat. Sixty is eight sevens, plus four.",
+   "cap": "Euclid as usual: $60=8\\cdot 7+4$",
+   "head": {
+    "small": "Step 1",
+    "big": "Euclid down"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "60&=8\\cdot 7+4",
+       "7&=1\\cdot 4+3",
+       "4&=1\\cdot 3+1",
+       "3&=3\\cdot 1+0"
+      ],
+      "n": 1,
+      "x": 640,
+      "y": 370,
+      "size": 104
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seven is one four, plus three. Four is one three, plus one. Three leaves zero, so the gcd is one.",
+   "cap": "$\\ldots\\ 4=1\\cdot 3+$ *1*, so $\\gcd(60,7)=1$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "e",
+      "n": 3
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "e",
+      "n": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "e",
+      "line": 2,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: turn each line around, so its remainder stands alone. Four is sixty minus eight sevens.",
+   "cap": "Remainder alone: $4=60-8\\cdot 7$",
+   "head": {
+    "small": "Step 2",
+    "big": "Turn every line around"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "60&=8\\cdot 7+4",
+       "7&=1\\cdot 4+3",
+       "4&=1\\cdot 3+1"
+      ],
+      "n": 3,
+      "x": 150,
+      "y": 420,
+      "size": 92,
+      "lh": 0.7
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "e",
+      "line": 0,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       820,
+       510
+      ],
+      "to": [
+       990,
+       510
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "{\\color{orange}{4}}&={\\color{cyan}{60}}-8\\cdot {\\color{cyan}{7}}",
+       "{\\color{orange}{3}}&={\\color{cyan}{7}}-1\\cdot {\\color{orange}{4}}",
+       "1&={\\color{orange}{4}}-1\\cdot {\\color{orange}{3}}"
+      ],
+      "n": 1,
+      "x": 1090,
+      "y": 420,
+      "size": 92,
+      "lh": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three is seven minus one four. And one is four minus one three.",
+   "cap": "$3=7-1\\cdot 4$ and $1=4-1\\cdot 3$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "e",
+      "line": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "e",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "c",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now every remainder has a recipe. It tells you how to build it from the numbers above.",
+   "cap": "Each line is a *recipe* for one remainder.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "c",
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three: climb up. Start with the last line. One is four minus three.",
+   "cap": "Start with the last recipe: $1=4-3$",
+   "head": {
+    "small": "Step 3",
+    "big": "Climb back up"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "{\\color{orange}{4}}&={\\color{cyan}{60}}-8\\cdot {\\color{cyan}{7}}",
+       "{\\color{orange}{3}}&={\\color{cyan}{7}}-1\\cdot {\\color{orange}{4}}"
+      ],
+      "n": 2,
+      "x": 130,
+      "y": 420,
+      "size": 84,
+      "lh": 0.7
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "1&={\\color{orange}{4}}-{\\color{orange}{3}}",
+       "&={\\color{orange}{4}}-({\\color{cyan}{7}}-{\\color{orange}{4}})",
+       "&=2\\cdot {\\color{orange}{4}}-{\\color{cyan}{7}}",
+       "&=2\\cdot ({\\color{cyan}{60}}-8\\cdot {\\color{cyan}{7}})-{\\color{cyan}{7}}",
+       "&=2\\cdot {\\color{cyan}{60}}-17\\cdot {\\color{cyan}{7}}"
+      ],
+      "n": 1,
+      "x": 880,
+      "y": 335,
+      "size": 78,
+      "lh": 0.38
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We want sixties and sevens, so the three has to go. Its recipe says seven minus four. Use brackets!",
+   "cap": "Replace the 3 by its recipe, in *brackets*.",
+   "do": [
+    [
+     0.4,
+     "hl",
+     {
+      "id": "c",
+      "line": 1,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "w",
+      "line": 1,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Minus a minus four is plus four. So we have two fours, and one seven taken away.",
+   "cap": "$4-7+4$: *two* fours, minus one seven.",
+   "do": [
+    [
+     0.55,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, the four has to go. Put in its recipe: sixty minus eight sevens. Brackets again.",
+   "cap": "Replace the 4 by *its recipe*.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "c",
+      "line": 0,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "w",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Twice eight is sixteen sevens. One more seven makes seventeen, all taken away.",
+   "cap": "$16+1=17$ sevens, all taken away.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w",
+      "line": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "w",
+      "n": 5
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "w",
+      "line": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only sixty and seven are left, so we're done. Now check: one hundred twenty minus one hundred nineteen is one.",
+   "cap": "*Check:* $120-119=1$",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "w",
+      "line": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ck",
+      "type": "tex",
+      "tex": "120-119=1",
+      "x": 395,
+      "y": 740,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 750,
+      "y": 712,
+      "size": 64
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is multiplying out. Write fifty-six for eight times seven, and your sevens are gone. You can't count them any more.",
+   "cap": "The trap: $8\\cdot 7=56$, and the *sevens are gone*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Never multiply out",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "1=2\\cdot ({\\color{cyan}{60}}-56)-{\\color{cyan}{7}}",
+      "x": 960,
+      "y": 420,
+      "size": 112,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "1=2\\cdot ({\\color{cyan}{60}}-8\\cdot {\\color{cyan}{7}})-{\\color{cyan}{7}}",
+      "x": 960,
+      "y": 640,
+      "size": 112,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Treat sixty, seven and the remainders like letters. Only calculate with the numbers in front.",
+   "cap": "Treat 60 and 7 like *letters*: only count how many.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "good",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: Euclid down, turn the lines around, climb back up. And always check the last line.",
+   "cap": "*Down, turn around, climb up.* Then check.",
+   "head": {
+    "small": "Remember",
+    "big": "Four moves",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  Euclid *down* to the gcd",
+      "x": 420,
+      "y": 390,
+      "size": 72
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  every remainder *alone*",
+      "x": 420,
+      "y": 510,
+      "size": 72
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  *replace* remainders, bottom to top",
+      "x": 420,
+      "y": 630,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "4.  *check* by calculating",
+      "x": 420,
+      "y": 750,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 13,
+ "notes": {
+  "understand": "Each line of Euclid's algorithm is a recipe for its remainder. If you replace the remainders one after another, from the bottom up, only the two original numbers stay: gcd(a, b) = s·a + t·b.",
+  "remember": [
+   "Euclid down, then write each line as remainder = a − q·b.",
+   "Start with the line that gives the gcd and replace the remainders upwards, always in brackets.",
+   "Check at the end: 2·60 − 17·7 = 120 − 119 = 1."
+  ],
+  "trap": "Multiplying 8·7 out to 56. Keep the original numbers and the remainders like letters, and only count how many you have.",
+  "check": {
+   "q": "Write gcd(44, 21) as s·44 + t·21.",
+   "a": "44 = 2·21 + 2 and 21 = 10·2 + 1, so the gcd is 1. Backwards: 1 = 21 − 10·2 = 21 − 10·(44 − 2·21) = **21·21 − 10·44**. Check: 441 − 440 = 1."
+  }
+ }
+}

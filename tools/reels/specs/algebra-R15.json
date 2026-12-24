@@ -1,0 +1,1131 @@
+{
+ "id": "algebra-R15",
+ "course": "algebra",
+ "topic": "R15",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Warshall's algorithm",
+ "part": null,
+ "end": {
+  "small": "Algebra R15",
+  "big": "Warshall's algorithm",
+  "next": "Next: partial orders"
+ },
+ "lines": [
+  {
+   "say": "Four points and four arrows. Who can reach whom? You could hunt for trips by hand, but it's easy to miss one.",
+   "cap": "Who can reach whom? By hand you easily *miss a trip*.",
+   "head": {
+    "small": "The question",
+    "big": "Who can reach whom?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "g0",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        800,
+        400
+       ],
+       "b": [
+        560,
+        700
+       ],
+       "c": [
+        1040,
+        700
+       ],
+       "d": [
+        1280,
+        400
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$",
+       "d": "$d$"
+      },
+      "r": 66,
+      "size": 74
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "a>c"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "a>d"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "b>a"
+     }
+    ],
+    [
+     0.26,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "c>b"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Warshall's algorithm finds the transitive closure, all possible trips, and never misses one. The trick: allow one more middle stop at a time.",
+   "cap": "*Warshall*: allow *one more middle stop* at a time.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "g0",
+      "edge": "b>a"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "g0",
+      "edge": "a>d"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "g0",
+      "node": "a",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "g0",
+      "node": "a"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       800,
+       400
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, only [a] may be a middle stop. Who goes into [a]? b does. Where can you go from [a]? To c and d.",
+   "cap": "Middle stop $a$. Into $a$: *$b$*. Out of $a$: *$c$ and $d$*.",
+   "head": {
+    "small": "The idea",
+    "big": "Use a as a middle stop"
+   },
+   "do": [
+    [
+     0.28,
+     "hl",
+     {
+      "id": "g0",
+      "edge": "b>a",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "g0",
+      "edge": "a>c",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "g0",
+      "edge": "a>d",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So through [a], b reaches c and d. Two new arrows.",
+   "cap": "Through $a$: $b\\to c$ and $b\\to d$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "b>c",
+      "color": "cyan",
+      "dash": true
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g0",
+      "addEdge": "b>d",
+      "color": "cyan",
+      "dash": true
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the same step in the matrix. A one in row b, column [a], means an arrow from b to [a].",
+   "cap": "In the matrix: $1$ in row $b$, column $a$ means $b\\to a$.",
+   "head": {
+    "small": "Step a",
+    "big": "The same move in the matrix"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "x": 230,
+      "y": 345,
+      "size": 84
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h0",
+      "type": "text",
+      "text": "$a$",
+      "x": 311.84000000000003,
+      "y": 323,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v0",
+      "type": "text",
+      "text": "$a$",
+      "x": 180,
+      "y": 424.64,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "$b$",
+      "x": 439.52,
+      "y": 323,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "$b$",
+      "x": 180,
+      "y": 543.9200000000001,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "$c$",
+      "x": 567.2,
+      "y": 323,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "$c$",
+      "x": 180,
+      "y": 663.2,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "$d$",
+      "x": 694.88,
+      "y": 323,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "$d$",
+      "x": 180,
+      "y": 782.48,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        1400,
+        380
+       ],
+       "b": [
+        1210,
+        600
+       ],
+       "c": [
+        1590,
+        600
+       ],
+       "d": [
+        1720,
+        380
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$",
+       "d": "$d$"
+      },
+      "edges": [
+       "a>c",
+       "a>d",
+       "b>a",
+       "c>b"
+      ],
+      "stagger": 0.05,
+      "r": 50,
+      "size": 58
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "g",
+      "edge": "b>a"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Who goes into [a]? Look down column [a]. Where can you go from [a]? Look along row [a].",
+   "cap": "Into $a$: *column $a$*. Out of $a$: *row $a$*.",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 2.5,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So here is the rule. Every row with a one in column [a] gets row [a] joined in with or. A one in either row gives a one.",
+   "cap": "Rule: a $1$ in column $a$? Then *or* row $a$ into that row.",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       1,
+       "or row $a$"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 2.5,
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       1,
+       0,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row b had a one there. Now it also has ones at c and d. Those are our two new arrows.",
+   "cap": "Row $b$: $(1,0,0,0)$ or $(0,0,1,1)=$ *$(1,0,1,1)$*.",
+   "gap": 0.85,
+   "do": [
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "b>c",
+       "b>d"
+      ],
+      "color": "cyan",
+      "dash": true
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next middle stop: b. Look down column b. Only row c has a one.",
+   "cap": "Column $b$: only *row $c$* has a $1$.",
+   "head": {
+    "small": "Step b",
+    "big": "Repeat with the next point"
+   },
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "M",
+      "unmark": true
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So row c gets row b: one, zero, one, one. Together with its own one, row c is full.",
+   "cap": "Row $c$: $(0,1,0,0)$ or $(1,0,1,1)=$ *$(1,1,1,1)$*.",
+   "gap": 0.85,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       2,
+       "or row $b$"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "M",
+      "row": 1,
+      "color": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "M",
+      "row": 2,
+      "vals": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "c>a",
+       "c>d",
+       "c>c"
+      ],
+      "color": "cyan",
+      "dash": true
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next: c. Column c has ones in rows [a], b and c. All of them get row c, and row c is all ones.",
+   "cap": "Column $c$: rows $a,\\ b,\\ c$ get row $c=(1,1,1,1)$.",
+   "head": {
+    "small": "Step c",
+    "big": "Repeat with the next point"
+   },
+   "gap": 0.85,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "M",
+      "unmark": true
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "M",
+      "col": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "M",
+      "row": 2,
+      "color": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "M",
+      "row": 0,
+      "vals": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "a>a",
+       "a>b",
+       "b>b"
+      ],
+      "color": "cyan",
+      "dash": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last: d. Rows [a], b and c have a one there. But row d is all zeros. Nothing goes out of d, so nothing changes.",
+   "cap": "Row $d$ is all $0$: *nothing changes*.",
+   "head": {
+    "small": "Step d",
+    "big": "The last point"
+   },
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "unmark": true
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "M",
+      "col": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "M",
+      "row": 3,
+      "color": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every point has had its turn as a middle stop, so every trip is in. This is the matrix of R star.",
+   "cap": "All stops used: this is *$M_{R^*}$*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "M",
+      "diag": true
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "node": "a"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "g",
+      "node": "b"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "g",
+      "node": "c"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "res",
+      "type": "tex",
+      "tex": "=M_{R^*}",
+      "x": 810.72,
+      "y": 608.56,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read it: [a], b and c reach every point. d reaches nobody.",
+   "cap": "$a,b,c$ reach *every* point, $d$ reaches *nobody*.",
+   "gap": 0.95,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "M",
+      "row": 3,
+      "color": 4,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: going back to the first matrix. In step b, row b was already updated. Always use the newest row.",
+   "cap": "The trap: using the *old* row $b$. Always take the *newest* one.",
+   "head": {
+    "small": "Watch out",
+    "big": "Always use the newest matrix",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b1",
+      "type": "tex",
+      "tex": "\\text{row }c\\text{ or old row }b:\\;(0,1,0,0)\\lor(1,0,0,0)=(1,1,0,0)",
+      "x": 960,
+      "y": 420,
+      "size": 74,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "b1"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "\\text{row }c\\text{ or new row }b:\\;(0,1,0,0)\\lor(1,0,1,1)=(1,1,1,1)",
+      "x": 960,
+      "y": 620,
+      "size": 74,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So remember. For each point in order: look down its column. Every row with a one there gets the point's row.",
+   "cap": "Look down its *column*. Every row with a $1$ gets its *row*.",
+   "head": {
+    "small": "Remember",
+    "big": "Column asks, row answers",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "for $k=a,\\ b,\\ c,\\ d$ in order:",
+      "x": 200,
+      "y": 390,
+      "size": 68
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "1.  look down *column $k$*",
+      "x": 200,
+      "y": 520,
+      "size": 68
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "2.  each row with a $1$ there: or in *row $k$*",
+      "x": 200,
+      "y": 650,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And write the matrix after every step. That way small slips cost little.",
+   "cap": "Write *$W_1,W_2,W_3,W_4$*: the matrix after each step.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "3.  write the matrix $W_k$ after each step",
+      "x": 200,
+      "y": 780,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "Warshall finds the transitive closure by allowing one more middle stop at a time. If i reaches k and k reaches j, then i reaches j through k.",
+  "remember": [
+   "Start with W₀ = M_R. In step k: every row with a 1 in column k gets row k or-ed in. The last matrix is the matrix of R*.",
+   "A 1 never turns back into a 0. A column or row k full of zeros changes nothing.",
+   "It costs about n³ steps; multiplying matrices the naive way costs about n⁴."
+  ],
+  "trap": "Using the original matrix in a later step. Always read column k and row k from the newest matrix.",
+  "check": {
+   "q": "Use Warshall for R = {(1, 2), (2, 1), (2, 3)} on {1, 2, 3}.",
+   "a": "W₀ = [0 1 0; 1 0 1; 0 0 0]. k = 1: row 2 gets row 1: [0 1 0; 1 1 1; 0 0 0]. k = 2: rows 1 and 2 get row 2: [1 1 1; 1 1 1; 0 0 0]. k = 3: row 3 is zero, no change. So 1 and 2 reach everything, 3 reaches nothing."
+  }
+ }
+}

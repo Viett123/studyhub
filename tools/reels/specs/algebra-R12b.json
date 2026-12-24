@@ -1,0 +1,1618 @@
+{
+ "id": "algebra-R12b",
+ "course": "algebra",
+ "topic": "R12",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Antisymmetric and transitive",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra R12 · Part 2 of 2",
+  "big": "Antisymmetric and transitive",
+  "next": "Next: equivalence relations"
+ },
+ "lines": [
+  {
+   "say": "Say x is at most y. And y is at most x. What do you know? They must be the same number.",
+   "cap": "$x\\leq y$ and $y\\leq x$: then *$x=y$*.",
+   "head": {
+    "small": "The question",
+    "big": "Can both ways be true?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "x\\leq y",
+      "x": 500,
+      "y": 470,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "y\\leq x",
+      "x": 1100,
+      "y": 470,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "\\Rightarrow\\ x=y",
+      "x": 800,
+      "y": 700,
+      "size": 140,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's called antisymmetric. Two different points never have arrows both ways.",
+   "cap": "*Antisymmetric*: both ways only if $x=y$",
+   "head": {
+    "small": "Antisymmetric",
+    "big": "No two-way arrows"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        420,
+        380
+       ],
+       "2": [
+        230,
+        700
+       ],
+       "3": [
+        610,
+        700
+       ]
+      },
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "1>2",
+       "2>1"
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "g",
+      "rmEdge": "2>1"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "g",
+      "edgeColor": "1>2",
+      "color": "ink"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "(x,y),(y,x)\\in R\\ \\Rightarrow\\ x=y",
+      "x": 1260,
+      "y": 560,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take at most on one, two, three. One goes to two and three, two goes to three. Nothing goes back.",
+   "cap": "$x\\leq y$ on $\\{1,2,3\\}$: *no arrow goes back*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "m",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "1",
+        " ",
+        " "
+       ],
+       [
+        "2",
+        " ",
+        "1",
+        " "
+       ],
+       [
+        "3",
+        " ",
+        " ",
+        "1"
+       ]
+      ],
+      "x": 1010,
+      "y": 340,
+      "size": 62,
+      "rowh": 112,
+      "colw": [
+       130,
+       120,
+       120,
+       120
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "g",
+      "addEdge": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "g",
+      "edge": "1>2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "1>3"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "g",
+      "edge": "1>3",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "2>3"
+     }
+    ],
+    [
+     0.67,
+     "hl",
+     {
+      "id": "g",
+      "edge": "2>3",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the matrix: off the diagonal, a one never has a one as its mirror partner. Loops don't matter here.",
+   "cap": "Off the diagonal: *no 1 with a mirrored 1*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "m",
+      "row": 1,
+      "col": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "m",
+      "row": 2,
+      "col": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "m",
+      "row": 1,
+      "col": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "m",
+      "row": 3,
+      "col": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "m",
+      "row": 2,
+      "col": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "m",
+      "row": 3,
+      "col": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "g",
+      "edge": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The name is a trap. Antisymmetric isn't the opposite of symmetric. Equality has only loops, and it's both.",
+   "cap": "$x=y$: only loops, so symmetric *and* antisymmetric",
+   "head": {
+    "small": "Watch out",
+    "big": "Not the opposite of symmetric",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Relation",
+        "sym.",
+        "antisym."
+       ],
+       [
+        "$x=y$",
+        " ",
+        " "
+       ],
+       [
+        "$\\{(1,2),(2,1),(2,3)\\}$",
+        " ",
+        " "
+       ]
+      ],
+      "x": 760,
+      "y": 350,
+      "size": 54,
+      "rowh": 130,
+      "colw": [
+       560,
+       210,
+       260
+      ],
+      "vline": 1,
+      "n": 1,
+      "tf": false
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "h",
+      "type": "graph",
+      "edges": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ],
+      "nodes": {
+       "1": [
+        420,
+        420
+       ],
+       "2": [
+        230,
+        700
+       ],
+       "3": [
+        610,
+        700
+       ]
+      },
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "yes"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "yes"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And this one is neither. One and two go both ways. But two to three has no way back.",
+   "cap": "Two-way *and* one-way arrows: *neither*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "h",
+      "rmEdge": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h",
+      "addEdge": [
+       "1>2",
+       "2>1",
+       "2>3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "h",
+      "edge": [
+       "1>2",
+       "2>1"
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "no"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "h",
+      "edge": "2>3",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "no"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now transitive. If x goes to y, and y goes to z, then x goes straight to z. Every two-step path has a shortcut.",
+   "cap": "*Transitive*: every two-step path has a *shortcut*.",
+   "head": {
+    "small": "Transitive",
+    "big": "Every detour has a shortcut"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "k",
+      "type": "graph",
+      "nodes": {
+       "x": [
+        440,
+        620
+       ],
+       "y": [
+        960,
+        620
+       ],
+       "z": [
+        1480,
+        620
+       ]
+      },
+      "names": {
+       "x": "$x$",
+       "y": "$y$",
+       "z": "$z$"
+      },
+      "bend": {
+       "x>z": -0.22
+      },
+      "r": 80,
+      "size": 76
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "k",
+      "addEdge": "x>y"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "k",
+      "addEdge": "y>z"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "k",
+      "addEdge": "x>z",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "k",
+      "edge": [
+       "x>y",
+       "y>z"
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.95,
+     "hl",
+     {
+      "id": "k",
+      "edge": "x>z",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At most is transitive. One to two, two to three, and yes: one to three is there.",
+   "cap": "$1\\leq 2$, $2\\leq 3$ and *$1\\leq 3$*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "edges": [
+       "1>1",
+       "2>2",
+       "3>3",
+       "1>2",
+       "2>3",
+       "1>3"
+      ],
+      "nodes": {
+       "1": [
+        420,
+        380
+       ],
+       "2": [
+        230,
+        700
+       ],
+       "3": [
+        610,
+        700
+       ]
+      },
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "m",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "3",
+        "0",
+        "0",
+        "1"
+       ]
+      ],
+      "x": 1010,
+      "y": 340,
+      "size": 62,
+      "rowh": 112,
+      "colw": [
+       130,
+       120,
+       120,
+       120
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "edge": "1>2",
+      "dur": 3
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "m",
+      "row": 1,
+      "col": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "g",
+      "edge": "2>3",
+      "dur": 2.6
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "m",
+      "row": 2,
+      "col": 3,
+      "dur": 2.6
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "g",
+      "edgeColor": "1>3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "m",
+      "mark": [
+       [
+        1,
+        3
+       ]
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With matrices: the Boolean product of M with itself lists all two-step paths. It may not have a one where M has a zero.",
+   "cap": "$M\\odot M\\leq M$: *no new 1s* in two steps",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "m",
+      "mark": [
+       [
+        1,
+        3
+       ]
+      ],
+      "color": "ink"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "mm",
+      "type": "tex",
+      "tex": "M\\odot M\\leq M",
+      "x": 1255,
+      "y": 870,
+      "size": 66,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m",
+      "row": 2,
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m",
+      "row": 3,
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m",
+      "row": 3,
+      "col": 2,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "From a real final exam: two people are related if they speak a common language. Is that transitive?",
+   "cap": "Final WS22/23: *speak a common language*. Transitive?",
+   "head": {
+    "small": "Exam question",
+    "big": "Find a missing shortcut"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "l",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        360,
+        560
+       ],
+       "b": [
+        960,
+        560
+       ],
+       "c": [
+        1560,
+        560
+       ]
+      },
+      "names": {
+       "a": "$a$",
+       "b": "$b$",
+       "c": "$c$"
+      },
+      "bend": {
+       "a-c": -0.22
+      },
+      "r": 84,
+      "size": 80
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Say [a] and b share German, b and c share English. But [a] and c share nothing. The shortcut is missing, so it's not transitive.",
+   "cap": "No common language for $a$ and $c$: *not transitive*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "la",
+      "type": "text",
+      "text": "Vietnamese, German",
+      "x": 360,
+      "y": 730,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "lb",
+      "type": "text",
+      "text": "German, English",
+      "x": 960,
+      "y": 730,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "lc",
+      "type": "text",
+      "text": "English",
+      "x": 1560,
+      "y": 730,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "l",
+      "addEdge": "a-b",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "l",
+      "addEdge": "b-c",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "l",
+      "addEdge": "a-c",
+      "color": 4,
+      "dash": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "nx",
+      "type": "mark",
+      "kind": "no",
+      "x": 960,
+      "y": 330,
+      "size": 90
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's one people miss, from the practice test. [A] goes to C, and C goes back to [a]. That's a two-step path too.",
+   "cap": "$A\\to C\\to A$ is a *two-step path* too.",
+   "head": {
+    "small": "Watch out",
+    "big": "The start may equal the end",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "w",
+      "type": "graph",
+      "nodes": {
+       "A": [
+        240,
+        390
+       ],
+       "B": [
+        640,
+        390
+       ],
+       "C": [
+        240,
+        720
+       ],
+       "D": [
+        640,
+        720
+       ]
+      },
+      "edges": [
+       "A>C",
+       "B>D",
+       "C>A",
+       "D>B"
+      ],
+      "r": 64,
+      "size": 64
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       [
+        "A",
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "B",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "C",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "D",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      ],
+      "x": 850,
+      "y": 320,
+      "size": 54,
+      "rowh": 94,
+      "colw": [
+       120,
+       96,
+       96,
+       96,
+       96
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "w",
+      "edge": "A>C",
+      "dur": 3.2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "e",
+      "row": 1,
+      "col": 3,
+      "dur": 3.2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "w",
+      "edge": "C>A",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e",
+      "row": 3,
+      "col": 1,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Its shortcut is the loop from [a] to [a]. That loop is missing, so it's not transitive. X and z may be the same point.",
+   "cap": "$(A,A)\\notin R$, so *not transitive*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "w",
+      "addEdge": "A>A",
+      "dash": true,
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "e",
+      "mark": [
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "e",
+      "row": 1,
+      "col": 1,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "n1",
+      "type": "tex",
+      "tex": "(A,A)\\notin R",
+      "x": 1610,
+      "y": 500,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "not transitive",
+      "x": 1610,
+      "y": 630,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last surprise: a relation with one single arrow. Is it transitive? Look for a two-step path. There is none.",
+   "cap": "$R=\\{(1,2)\\}$: *no two-step path* at all",
+   "head": {
+    "small": "The empty case",
+    "big": "Nothing to check"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "o",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        330,
+        540
+       ],
+       "2": [
+        780,
+        540
+       ]
+      },
+      "r": 80,
+      "size": 80
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "o",
+      "addEdge": "1>2"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "o1",
+      "type": "text",
+      "text": "transitive ?",
+      "x": 1330,
+      "y": 480,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "o",
+      "node": "2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then yes, it's transitive. The rule says: if there's a path, there's a shortcut. No path, so nothing can break the rule.",
+   "cap": "Nothing breaks the *if*, so the answer is *yes*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "o1",
+      "text": "transitive"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "oy",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1330,
+      "y": 610,
+      "size": 120
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "o1",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: antisymmetric means no two-way arrows. Transitive means no missing shortcut.",
+   "cap": "*No two-way arrows*. *No missing shortcut*.",
+   "head": {
+    "small": "Remember",
+    "big": "Hunt for the one that breaks it",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "z1",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        250,
+        520
+       ],
+       "q": [
+        650,
+        520
+       ]
+      },
+      "names": {
+       "p": "$x$",
+       "q": "$y$"
+      },
+      "edges": [
+       "p>q"
+      ],
+      "r": 66,
+      "size": 66
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "z2",
+      "type": "text",
+      "text": "*antisymmetric*",
+      "x": 450,
+      "y": 700,
+      "size": 58,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "z3",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        960,
+        520
+       ],
+       "q": [
+        1290,
+        520
+       ],
+       "r": [
+        1620,
+        520
+       ]
+      },
+      "names": {
+       "p": "$x$",
+       "q": "$y$",
+       "r": "$z$"
+      },
+      "edges": [
+       "p>q",
+       "q>r"
+      ],
+      "bend": {
+       "p>r": -0.24
+      },
+      "r": 66,
+      "size": 66
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "z4",
+      "type": "text",
+      "text": "*transitive*",
+      "x": 1290,
+      "y": 700,
+      "size": 58,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "z3",
+      "addEdge": "p>r",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Hunt for one arrow pattern that breaks the rule. If you can't find any, the property holds.",
+   "cap": "Hunt for *one that breaks it*. None? Then it holds.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "z1",
+      "edge": "p>q",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "z3",
+      "edge": "p>r",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "Antisymmetric: two different points never have arrows in both directions. Transitive: whenever you can go x → y → z in two steps, the direct arrow x → z is there too.",
+  "remember": [
+   "Antisymmetric: (x,y) and (y,x) in R ⇒ x = y. Matrix: off the diagonal no 1 has a 1 as mirror partner.",
+   "Transitive: (x,y) and (y,z) in R ⇒ (x,z) in R. Matrix: M ⊙ M ≤ M, that is R² ⊆ R. Also test paths that come back, like x → y → x.",
+   "If the \"if\" part never happens, the property holds."
+  ],
+  "trap": "Reading antisymmetric as \"not symmetric\". Equality is both, and {(1,2), (2,1), (2,3)} is neither.",
+  "check": {
+   "q": "R = {(1,2), (2,3), (3,1), (4,4)} on {1, 2, 3, 4}. Is R antisymmetric? Is it transitive?",
+   "a": "Antisymmetric: yes, no two different points have arrows both ways. Transitive: no, (1,2) and (2,3) are in R but (1,3) is not."
+  }
+ }
+}

@@ -9,7 +9,8 @@ import { F, MasteryDots, Ring } from '../components/ui';
 
 export function CourseTabs({ course, on }: { course: Course; on: string }) {
   const tabs: [string, string][] = [['', 'Lessons'], ['cards', 'Flashcards'], ['match', 'Nối từ'], ['practice', 'Practice'], ['mocks', 'Mock exams'], ['lab', 'Workbench']];
-  if (course.id === 'prog' && !isStatic()) tabs.splice(5, 0, ['run', 'C runner']);
+  if (course.topics.some(t => t.videos?.length || t.reel)) tabs.splice(1, 0, ['videos', 'Videos']);
+  if (course.id === 'prog' && !isStatic()) tabs.splice(tabs.length - 1, 0, ['run', 'C runner']);
   return <nav className="ctabs" aria-label="Course sections">{tabs.map(([k, n]) => <a key={k} href={href(`/c/${course.id}${k ? '/' + k : ''}`)} className={on === k ? 'on' : ''} aria-current={on === k ? 'page' : undefined}>{n}{on === k && <motion.span layoutId="ctab-u" className="u" />}</a>)}</nav>;
 }
 

@@ -279,5 +279,21 @@
    "Four Algebra past papers, with help or as a 90-minute exam",
    "Copy for AI puts the question, your answer and the solution on your clipboard, ready for the tutor skill"
   ]
+ },
+ {
+  "n": 20,
+  "v": "1.20.0",
+  "date": "2026-12-24",
+  "title": "Algebra in 2-minute videos",
+  "parts": [
+   "Algebra"
+  ],
+  "items": [
+   "64 short videos for the whole Algebra course: one idea each, with a picture first, then the why, an exam-style example and the usual trap",
+   "They sit at the top of their lesson. Under each one: Understand, Remember for the exam, Common trap, and a quick self-check with a hidden answer",
+   "A new Videos tab on the course page lists them all in order, ticks the ones you've watched and can play the next one by itself",
+   "Two lecturer's exercises added: transposition ciphers (sheet Q26 and Q27)",
+   "Fixed: the reason for det A₂ = 0 in Cramer's rule (D2) and the direction of the transposition cipher (T4)"
+  ]
  }
 ]

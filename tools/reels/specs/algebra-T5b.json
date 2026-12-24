@@ -1,0 +1,994 @@
+{
+ "id": "algebra-T5b",
+ "course": "algebra",
+ "topic": "T5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "A full RSA exam question",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra T5 · Part 2 of 2",
+  "big": "A full RSA exam question",
+  "next": "Next: groups"
+ },
+ "lines": [
+  {
+   "say": "This is question ten of the 2020 final. RSA with n equals ninety-one, and four things to find.",
+   "cap": "2020 final, question 10: RSA with *$n=91$*",
+   "head": {
+    "small": "The question",
+    "big": "Every line you have to write"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "n=91",
+      "x": 870,
+      "y": 360,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "1.  $\\varphi(n)$",
+      "x": 330,
+      "y": 510,
+      "size": 60
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "2.  $e$: the second smallest valid one",
+      "x": 330,
+      "y": 600,
+      "size": 60
+     }
+    ],
+    [
+     0.87,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "3.  encrypt $x=87$",
+      "x": 330,
+      "y": 690,
+      "size": 60
+     }
+    ],
+    [
+     0.94,
+     "add",
+     {
+      "id": "q4",
+      "type": "text",
+      "text": "4.  the private $d$",
+      "x": 330,
+      "y": 780,
+      "size": 60
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, split n into two primes. Two, three and five don't divide ninety-one. Seven does: seven times thirteen.",
+   "cap": "Split $n$ into *two primes*: try 2, 3, 5, 7.",
+   "head": {
+    "small": "Part 1",
+    "big": "Find phi of n"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "steps",
+      "lines": [
+       "n&=91=7\\cdot 13",
+       "\\varphi(91)&=(7-1)(13-1)",
+       "&=6\\cdot 12=72"
+      ],
+      "n": 0,
+      "x": 430,
+      "y": 440,
+      "size": 100
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "a",
+      "n": 1
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Phi is each prime minus one, multiplied. Six times twelve is seventy-two.",
+   "cap": "$\\varphi(n)=(p-1)(q-1)=$ *72*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "a",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "a",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "a",
+      "line": 2,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, e. It must share no factor with phi, or it has no inverse, and nobody could decrypt.",
+   "cap": "$e$ needs an inverse, so *$\\gcd(e,\\varphi(n))=1$*.",
+   "head": {
+    "small": "Part 2",
+    "big": "Find a valid e"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\gcd(e,72)=1",
+      "x": 870,
+      "y": 380,
+      "size": 100,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seventy-two is built from twos and threes. So two, three, four and six are out. Five works. Seven works.",
+   "cap": "$72=2^3\\cdot 3^2$: no 2s, no 3s in $e$",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "72=2^3\\cdot 3^2",
+      "x": 870,
+      "y": 510,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "x": 870,
+      "y": 590,
+      "cell": 140,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "0": 4
+      }
+     }
+    ],
+    [
+     0.51,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "1": 4
+      }
+     }
+    ],
+    [
+     0.57,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "2": 4
+      }
+     }
+    ],
+    [
+     0.63,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "3": 3
+      }
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "5": 3
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Smallest is five, second smallest is seven. So e is seven.",
+   "cap": "Smallest: 5. Second smallest: *$e=7$*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       3
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       5
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\gcd(7,72)=1\\;\\Rightarrow\\; e=7",
+      "x": 870,
+      "y": 840,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trap. Seven divides ninety-one. Doesn't matter! You test e against phi, never against n.",
+   "cap": "The trap: test $e$ against *$\\varphi(n)$*, never against $n$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Compare e with phi, not with n",
+    "color": 4
+   },
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\gcd(7,91)=7",
+      "x": 870,
+      "y": 470,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\gcd(7,72)=1",
+      "x": 870,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "yes",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1330,
+      "y": 625,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now encrypt eighty-seven: raise it to the power e, that's seven, mod ninety-one. Eighty-seven is four below ninety-one, so use minus four. Much smaller.",
+   "cap": "$87=91-4$, so use *$-4$*.",
+   "head": {
+    "small": "Part 3",
+    "big": "Encrypt x = 87"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "c&=87^7\\equiv(-4)^7 \\pmod{91}",
+       "(-4)^2&=16",
+       "(-4)^4&=16^2=256\\equiv 256-182=74\\equiv -17",
+       "(-4)^7&=(-4)^4\\cdot(-4)^2\\cdot(-4)",
+       "&\\equiv(-17)\\cdot 16\\cdot(-4)=1088",
+       "&=1088-11\\cdot 91=87"
+      ],
+      "n": 1,
+      "x": 230,
+      "y": 320,
+      "size": 70
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "line": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Square it: sixteen. Square again: two hundred fifty-six. Take away two times ninety-one, that's seventy-four, or minus seventeen.",
+   "cap": "Square, *reduce*, square, *reduce*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "c",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "c",
+      "line": 2,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seven is four plus two plus one, so multiply those three powers.",
+   "cap": "$7=4+2+1$: multiply the powers.",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "c",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's one thousand eighty-eight. Take away eleven times ninety-one, and we get eighty-seven.",
+   "cap": "$1088-1001=$ *87*",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "c",
+      "n": 5
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "c",
+      "n": 6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The same as the message! Here that's just a coincidence, not a mistake.",
+   "cap": "$c=87=x$: a *coincidence*, not a mistake",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "c",
+      "line": 5,
+      "dur": 3
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last, d. It's the inverse of seven, mod seventy-two. So run Euclid on seventy-two and seven, until the remainder is one.",
+   "cap": "$d=7^{-1} \\bmod 72$. *Euclid* until the remainder is 1.",
+   "head": {
+    "small": "Part 4",
+    "big": "Find d with Euclid backwards"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "eu",
+      "type": "steps",
+      "lines": [
+       "d&=7^{-1} \\bmod 72",
+       "72&=10\\cdot 7+2",
+       "7&=3\\cdot 2+1"
+      ],
+      "n": 1,
+      "x": 110,
+      "y": 350,
+      "size": 72
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "eu",
+      "n": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "eu",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now backwards. The last line says: one is seven, minus three times two.",
+   "cap": "Last line, turned around: $1=7-3\\cdot 2$",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "eu",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ba",
+      "type": "steps",
+      "lines": [
+       "1&=7-3\\cdot 2",
+       "&=7-3\\cdot(72-10\\cdot 7)",
+       "&=7-3\\cdot 72+30\\cdot 7",
+       "&=31\\cdot 7-3\\cdot 72",
+       "d&=31",
+       "7\\cdot 31&=217=3\\cdot 72+1"
+      ],
+      "n": 1,
+      "x": 820,
+      "y": 350,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The line above gives us the two: seventy-two minus ten sevens. Put that in.",
+   "cap": "Replace: *$2=72-10\\cdot 7$*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "eu",
+      "line": 1,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "ba",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Open the bracket. Minus three times minus ten is plus thirty. One seven and thirty sevens: thirty-one sevens.",
+   "cap": "$1+30=31$ sevens",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "ba",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "ba",
+      "line": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "ba",
+      "n": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seventy-two counts as zero here, so thirty-one times seven is one. That's the inverse: d is thirty-one.",
+   "cap": "$72\\equiv 0$, so $31\\cdot 7\\equiv 1$ and *$d=31$*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "ba",
+      "line": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "ba",
+      "n": 5
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Always check. Seven times thirty-one is two hundred seventeen: three seventy-twos, plus one.",
+   "cap": "Check: $7\\cdot 31=217\\equiv 1 \\pmod{72}$",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "ba",
+      "n": 6
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more part asks: what if x shares a factor with n? Then c shares it too. Their gcd is p or q, so n is split, and the attacker finds d.",
+   "cap": "If $x$ shares a factor with $n$, a gcd reveals *$p$ or $q$*.",
+   "head": {
+    "small": "Last part",
+    "big": "A dangerous message"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "z1",
+      "type": "box",
+      "x": 110,
+      "y": 490,
+      "w": 330,
+      "h": 150,
+      "value": "$\\gcd(c,n)$",
+      "size": 60
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "z2",
+      "type": "box",
+      "x": 520,
+      "y": 490,
+      "w": 330,
+      "h": 150,
+      "value": "$p,\\ q$",
+      "size": 60
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z3",
+      "type": "box",
+      "x": 930,
+      "y": 490,
+      "w": 330,
+      "h": 150,
+      "value": "$\\varphi(n)$",
+      "size": 60
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "z4",
+      "type": "box",
+      "x": 1340,
+      "y": 490,
+      "w": 330,
+      "h": 150,
+      "value": "$d$",
+      "size": 60,
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "y1",
+      "type": "arrow",
+      "from": [
+       449,
+       565
+      ],
+      "to": [
+       511,
+       565
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "y2",
+      "type": "arrow",
+      "from": [
+       859,
+       565
+      ],
+      "to": [
+       921,
+       565
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "y3",
+      "type": "arrow",
+      "from": [
+       1269,
+       565
+      ],
+      "to": [
+       1331,
+       565
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write it in this order: split n, phi, e against phi, power mod n, then d mod phi, and check.",
+   "cap": "*Split, phi, e, power, d, check.* Always this order.",
+   "head": {
+    "small": "Remember",
+    "big": "Same five lines every time",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r",
+      "type": "steps",
+      "lines": [
+       "n&=p\\cdot q",
+       "\\varphi(n)&=(p-1)(q-1)",
+       "\\gcd(e,\\varphi(n))&=1",
+       "c&=x^e \\bmod n",
+       "e\\cdot d&\\equiv 1 \\pmod{\\varphi(n)}"
+      ],
+      "n": 1,
+      "x": 430,
+      "y": 330,
+      "size": 84
+     }
+    ],
+    [
+     0.33,
+     "set",
+     {
+      "id": "r",
+      "n": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "r",
+      "n": 3
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "r",
+      "n": 4
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "r",
+      "n": 5
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 13,
+ "notes": {
+  "understand": "Every RSA question is the same chain. Split n to get φ(n), test e against φ(n), work out messages mod n, and find d by running Euclid backwards on φ(n) and e.",
+  "remember": [
+   "φ(n) = (p − 1)(q − 1), and e is valid when gcd(e, φ(n)) = 1.",
+   "Powers by hand: use a small negative number if you can, square, and reduce mod n every time.",
+   "d: Euclid on φ(n) and e, then backwards. If the number in front of e is negative, add φ(n). Check e·d ≡ 1."
+  ],
+  "trap": "Testing gcd(e, n) instead of gcd(e, φ(n)). For n = 91, e = 7 is valid although 7 divides 91.",
+  "check": {
+   "q": "RSA with n = 55 and e = 3. Find φ(n), show that e is valid, encrypt m = 8, and find d.",
+   "a": "55 = 5·11, φ = 4·10 = 40. gcd(3, 40) = 1, so e is valid. c = 8³ = 512 = 9·55 + 17, so c = 17. 40 = 13·3 + 1 gives 1 = 40 − 13·3, so d = −13 + 40 = 27. Check: 3·27 = 81 = 2·40 + 1 ✓."
+  }
+ }
+}

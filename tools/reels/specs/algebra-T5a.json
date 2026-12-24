@@ -1,0 +1,848 @@
+{
+ "id": "algebra-T5a",
+ "course": "algebra",
+ "topic": "T5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "RSA: how it works",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra T5 · Part 1 of 2",
+  "big": "RSA: how it works",
+  "next": "Next: a full RSA question"
+ },
+ "lines": [
+  {
+   "say": "You want to send a secret to a shop you've never met. Everything you send, a stranger can read.",
+   "cap": "Send a *secret* while a stranger reads everything.",
+   "head": {
+    "small": "The question",
+    "big": "A secret, with no shared key?"
+   },
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "you",
+      "type": "icon",
+      "name": "user",
+      "x": 330,
+      "y": 520,
+      "size": 230,
+      "color": 0,
+      "label": "you",
+      "ls": 48
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "shop",
+      "type": "icon",
+      "name": "store",
+      "x": 1410,
+      "y": 520,
+      "size": 230,
+      "color": 3,
+      "label": "shop",
+      "ls": 48
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ln",
+      "type": "arrow",
+      "from": [
+       490,
+       520
+      ],
+      "to": [
+       1250,
+       520
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "spy",
+      "type": "icon",
+      "name": "eye",
+      "x": 870,
+      "y": 370,
+      "size": 170,
+      "color": 4,
+      "label": "stranger",
+      "ls": 44,
+      "over": true
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Agreeing on a key first doesn't work. The stranger would read the key too.",
+   "cap": "Sending a key first? The stranger reads *the key* too.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "ky",
+      "type": "icon",
+      "name": "key-round",
+      "x": 870,
+      "y": 640,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "spy"
+     }
+    ],
+    [
+     0.75,
+     "cross",
+     {
+      "id": "ky"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trick. The shop hands out open padlocks, and keeps the only key.",
+   "cap": "The shop hands out *open padlocks* and keeps the *only key*.",
+   "head": {
+    "small": "The idea",
+    "big": "An open padlock for everyone"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "lo",
+      "type": "icon",
+      "name": "lock-open",
+      "x": 520,
+      "y": 500,
+      "size": 300,
+      "color": "cyan",
+      "label": "public: everyone",
+      "ls": 52
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1220,
+      "y": 500,
+      "size": 270,
+      "color": "yellow",
+      "label": "private: only the shop",
+      "ls": 52
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Anyone can snap a padlock shut. That's encrypting. Only the key opens it again. That's decrypting.",
+   "cap": "Snap shut = *encrypt*. Open with the key = *decrypt*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "lo",
+      "name": "lock"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "lo",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "k",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1220,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "RSA builds that padlock from numbers. Step one: the shop picks two primes. We take three and eleven.",
+   "cap": "Step 1: two *primes*, $p=3$ and $q=11$",
+   "head": {
+    "small": "How it works",
+    "big": "Five steps to make the keys"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "p&=3,\\quad q=11",
+       "n&=3\\cdot 11=33",
+       "\\varphi(n)&=(3-1)(11-1)=20",
+       "e&=3,\\quad \\gcd(3,20)=1",
+       "d&=7,\\quad 3\\cdot 7=21\\equiv 1\\ (\\mathrm{mod}\\ 20)"
+      ],
+      "n": 1,
+      "x": 100,
+      "y": 350,
+      "size": 68
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: multiply them. n is thirty-three.",
+   "cap": "Step 2: $n=p\\cdot q=33$",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three: phi of n. It counts the numbers below n that share no factor with n. For two primes: p minus one, times q minus one. Twenty.",
+   "cap": "Step 3: *$\\varphi(n)=(p-1)(q-1)$*. How many share no factor with $n$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step four: choose e that shares no factor with phi. Only then can it be undone. Three works: the gcd of three and twenty is one.",
+   "cap": "Step 4: choose $e$ with *$\\gcd(e,\\varphi(n))=1$*",
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step five: d is the inverse of e, mod phi. Three times seven is twenty-one, one more than twenty. So d is seven.",
+   "cap": "Step 5: $d=e^{-1} \\bmod \\varphi(n)$, so *$d=7$*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "s",
+      "line": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now sort them. n and e are the open padlock: tell everyone. p, q, phi and d stay secret.",
+   "cap": "Public: *$n$ and $e$*. Secret: $p,\\ q,\\ \\varphi(n),\\ d$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "pub",
+      "type": "box",
+      "x": 1290,
+      "y": 350,
+      "w": 500,
+      "h": 140,
+      "label": "public: the padlock",
+      "value": "$n=33,\\; e=3$",
+      "color": 0,
+      "size": 60,
+      "ls": 40
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "pri",
+      "type": "box",
+      "x": 1290,
+      "y": 580,
+      "w": 500,
+      "h": 140,
+      "label": "private: the key",
+      "value": "$d=7$",
+      "color": 2,
+      "size": 60,
+      "ls": 40
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Lock the message four with the public numbers. Four to the power e: sixty-four. Minus thirty-three, that's thirty-one.",
+   "cap": "Encrypt $m=4$: *$c=m^e \\bmod n$*",
+   "head": {
+    "small": "Use it",
+    "big": "Lock with e, open with d"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "lk",
+      "type": "icon",
+      "name": "lock",
+      "x": 250,
+      "y": 390,
+      "size": 150,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "en",
+      "type": "steps",
+      "lines": [
+       "c&=m^e=4^3=64",
+       "&\\equiv 64-33=31"
+      ],
+      "n": 1,
+      "x": 430,
+      "y": 370,
+      "size": 84
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "en",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The shop opens it with d: thirty-one to the seventh. Thirty-one is just two below thirty-three, so use minus two.",
+   "cap": "Decrypt: *$m=c^d \\bmod n$*. Trick: $31\\equiv -2$.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "ko",
+      "type": "icon",
+      "name": "key-round",
+      "x": 250,
+      "y": 680,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "de",
+      "type": "steps",
+      "lines": [
+       "m&=c^d=31^7\\equiv(-2)^7",
+       "&=-128\\equiv -128+4\\cdot 33=4"
+      ],
+      "n": 1,
+      "x": 430,
+      "y": 650,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "de",
+      "line": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Minus one hundred twenty-eight. Add four times thirty-three, and there's our four again.",
+   "cap": "$-128+132=$ *4*. The message is back!",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "de",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does it come back? We raised four to the third, then to the seventh. Together that's four to the twenty-one.",
+   "cap": "Why? $(4^3)^7=4^{3\\cdot 7}=$ *$4^{21}$*",
+   "head": {
+    "small": "Why it works",
+    "big": "One full lap, plus one"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "(4^3)^7&=4^{21}",
+       "&=4^{20}\\cdot 4",
+       "&\\equiv 1\\cdot 4=4"
+      ],
+      "n": 1,
+      "x": 880,
+      "y": 430,
+      "size": 100
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Euler's theorem: if m and n share no factor, m to the power phi is one. So four to the twenty is one.",
+   "cap": "*Euler*: $m^{\\varphi(n)}\\equiv 1$ if $\\gcd(m,n)=1$. So $4^{20}\\equiv 1$.",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "r",
+      "type": "ring",
+      "n": 20,
+      "r": 235,
+      "size": 34,
+      "at": 0,
+      "label": "exponent",
+      "x": 460,
+      "y": 570
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "r",
+      "step": 20
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So twenty-one steps are one full lap, plus one. One times four is four. That's exactly why e times d must be one, mod phi.",
+   "cap": "One lap, plus one: that's why *$e\\cdot d\\equiv 1 \\pmod{\\varphi(n)}$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "r",
+      "step": 1
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "1": 3
+      }
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And why is it safe? To get d you need phi, and for phi you need p and q. Splitting thirty-three is easy. Splitting a number with six hundred digits is hopeless.",
+   "cap": "To find $d$ you need $\\varphi(n)$, so you must *split $n$ into $p\\cdot q$*.",
+   "head": {
+    "small": "Why it's safe",
+    "big": "Splitting n is too hard"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 1230,
+      "y": 480,
+      "w": 300,
+      "h": 150,
+      "value": "$d$",
+      "color": 2,
+      "size": 84
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 750,
+      "y": 480,
+      "w": 300,
+      "h": 150,
+      "value": "$\\varphi(n)$",
+      "size": 84
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1065,
+       555
+      ],
+      "to": [
+       1215,
+       555
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 270,
+      "y": 480,
+      "w": 300,
+      "h": 150,
+      "value": "$p,\\ q$",
+      "size": 84
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       585,
+       555
+      ],
+      "to": [
+       735,
+       555
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "600 digits: nobody can split it",
+      "x": 900,
+      "y": 770,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "b1",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember: encrypt with e, decrypt with d. Both powers are mod n. But d itself is found mod phi.",
+   "cap": "Powers are mod *$n$*. But $d$ is found mod *$\\varphi(n)$*.",
+   "head": {
+    "small": "Remember",
+    "big": "Lock with e, open with d",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "c=m^e \\bmod n",
+      "x": 870,
+      "y": 400,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "m=c^d \\bmod n",
+      "x": 870,
+      "y": 570,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "f3",
+      "type": "tex",
+      "tex": "d=e^{-1}\\bmod \\varphi(n)",
+      "x": 870,
+      "y": 750,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "The public pair (n, e) is an open padlock that anyone can snap shut. Only the owner has the key d. Going to the power e and then d gives m to the power e·d, which is one more than whole laps of φ(n), so m comes back.",
+  "remember": [
+   "**Keys:** primes p, q → n = p·q → φ(n) = (p − 1)(q − 1) → e with gcd(e, φ(n)) = 1 → d = e⁻¹ mod φ(n).",
+   "**Public:** n and e. **Secret:** p, q, φ(n) and d.",
+   "**Encrypt** c = mᵉ mod n, **decrypt** m = c^d mod n. Safe because nobody can factor a huge n."
+  ],
+  "trap": "Computing d mod n. The inverse d belongs to φ(n); only the messages live mod n.",
+  "check": {
+   "q": "RSA with p = 3, q = 11 and e = 7. Find d, then decrypt c = 31.",
+   "a": "φ(33) = 2·10 = 20 and 7·3 = 21 ≡ 1, so d = 3. 31 ≡ −2, so 31³ ≡ −8 ≡ 25 (mod 33). The message is 25."
+  }
+ }
+}

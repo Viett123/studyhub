@@ -1,0 +1,1381 @@
+{
+ "id": "algebra-L2",
+ "course": "algebra",
+ "topic": "L2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Not, and, or",
+ "part": null,
+ "end": {
+  "small": "Algebra L2",
+  "big": "Not, and, or",
+  "next": "Next: if ... then"
+ },
+ "lines": [
+  {
+   "say": "Linh says: I'll bring cake or drinks. Then Linh turns up with both. Was the sentence true?",
+   "cap": "“I'll bring cake *or* drinks.” Linh brings *both*. True?",
+   "head": {
+    "small": "The question",
+    "big": "Did Linh keep their word?"
+   },
+   "do": [
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "cake",
+      "type": "icon",
+      "name": "cake",
+      "x": 520,
+      "y": 530,
+      "size": 300,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "or",
+      "type": "text",
+      "text": "or",
+      "x": 960,
+      "y": 560,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "cup",
+      "type": "icon",
+      "name": "cup-soda",
+      "x": 1400,
+      "y": 530,
+      "size": 300,
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "or",
+      "text": "and",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In daily talk, people argue about that. In logic, small words get one fixed meaning. Let's fix three of them: not, and, or.",
+   "cap": "Logic gives *not*, *and*, *or* one fixed meaning each.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "not",
+      "x": 430,
+      "y": 500,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "s1",
+      "type": "tex",
+      "tex": "\\neg",
+      "x": 430,
+      "y": 690,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "and",
+      "x": 960,
+      "y": 500,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "s2",
+      "type": "tex",
+      "tex": "\\land",
+      "x": 960,
+      "y": 690,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "or",
+      "x": 1490,
+      "y": 500,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "s3",
+      "type": "tex",
+      "tex": "\\lor",
+      "x": 1490,
+      "y": 690,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not is a flip. Let p be: the wifi is on. Then not p is: the wifi is not on.",
+   "cap": "*Not* flips: $p$ becomes $\\neg p$.",
+   "head": {
+    "small": "Not",
+    "big": "Flip the value"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "wifi",
+      "x": 480,
+      "y": 430,
+      "size": 220,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "p",
+      "x": 480,
+      "y": 680,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "wifi-off",
+      "x": 860,
+      "y": 430,
+      "size": 220,
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "\\neg p",
+      "x": 860,
+      "y": 680,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If p is true, not p is false. If p is false, not p is true. This little list is a truth table: one row for every case.",
+   "cap": "A *truth table*: one row for *every* case.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$\\neg p$"
+       ],
+       [
+        "T",
+        ""
+       ],
+       [
+        "F",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 1160,
+      "y": 370,
+      "colw": [
+       200,
+       220
+      ],
+      "rowh": 110,
+      "size": 66,
+      "vline": 1
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now and. To get online, two things must hold. p: the wifi is on. And q: you know the password.",
+   "cap": "Online means: *$p$ and $q$*, written $p\\land q$.",
+   "head": {
+    "small": "And",
+    "big": "Both must be true"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "wifi",
+      "x": 390,
+      "y": 430,
+      "size": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "p",
+      "x": 390,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "key-round",
+      "x": 710,
+      "y": 430,
+      "size": 200,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "q",
+      "x": 710,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two statements, each true or false. That makes four cases, so four rows.",
+   "cap": "$2\\cdot 2=4$ cases, so *4 rows*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$p\\land q$"
+       ],
+       [
+        "T",
+        "T",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 970,
+      "y": 290,
+      "colw": [
+       170,
+       170,
+       260
+      ],
+      "rowh": 104,
+      "size": 62,
+      "vline": 2
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Wifi on, and you know the password: you're online. True.",
+   "cap": "Both true: *T*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 1
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Wifi, but no password? False. Password, but no wifi? False. Neither one? False.",
+   "cap": "One is missing: *F*",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "row": 2
+     }
+    ],
+    [
+     0.02,
+     "hl",
+     {
+      "id": "i2",
+      "color": 4
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "t",
+      "row": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "t",
+      "row": 4
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So and is picky. It has only one true row: the one where both are true.",
+   "cap": "*And*: only *one* true row.",
+   "gap": 1,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now back to Linh. p: Linh brings cake. q: Linh brings drinks. The sentence is p or q.",
+   "cap": "The sentence: *$p$ or $q$*, written $p\\lor q$.",
+   "head": {
+    "small": "Or",
+    "big": "At least one is true"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "cake",
+      "x": 390,
+      "y": 430,
+      "size": 200,
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "p",
+      "x": 390,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "cup-soda",
+      "x": 710,
+      "y": 430,
+      "size": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "q",
+      "x": 710,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$p\\lor q$"
+       ],
+       [
+        "T",
+        "T",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        ""
+       ]
+      ],
+      "x": 970,
+      "y": 290,
+      "colw": [
+       170,
+       170,
+       260
+      ],
+      "rowh": 104,
+      "size": 62,
+      "vline": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only cake? Fine, true. Only drinks? Also true. Empty hands? Now it's false.",
+   "cap": "One is enough. Empty hands: *F*",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "row": 2
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "t",
+      "row": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "t",
+      "row": 4
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And both? In logic, or means at least one. Both is at least one. So it's true. Linh kept the promise.",
+   "cap": "*Or* = *at least one*. Both true gives T.",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 3
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try an exam step. It is not raining, or I have an umbrella. With p for raining and q for umbrella, that's not p, or q.",
+   "cap": "“Not raining, or I have an umbrella”: *$\\neg p\\lor q$*",
+   "head": {
+    "small": "Example",
+    "big": "Put in the values"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "cloud-rain",
+      "x": 380,
+      "y": 430,
+      "size": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "umbrella",
+      "x": 720,
+      "y": 430,
+      "size": 200,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "p",
+      "x": 380,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "q",
+      "x": 720,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "&\\neg p\\lor q",
+       "&\\neg \\color{green}{T}\\lor \\color{red}{F}",
+       "&\\color{red}{F}\\lor \\color{red}{F}",
+       "&\\color{red}{F}"
+      ],
+      "x": 1080,
+      "y": 390,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Say it is raining, and you have no umbrella. So p is true, and q is false.",
+   "cap": "$p=T$, $q=F$",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "p1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "p2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "p1",
+      "tex": "p=\\color{green}{T}"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "p2",
+      "tex": "q=\\color{red}{F}"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Do the not first. Not true is false. Then false or false: nobody is true, so the whole thing is false.",
+   "cap": "$\\neg T=F$, then $F\\lor F=$ *F*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One trap. Negation means: the sentence with a not. Take: it's ten p.m. now. The negation isn't: it's ten a.m. It could be noon! The negation is: it's not ten p.m.",
+   "cap": "Negation is not “the opposite”. It covers *every other case*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Not is not “the opposite”",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "It's 10 pm now.",
+      "x": 960,
+      "y": 340,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "It's 10 am now.",
+      "x": 530,
+      "y": 580,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.54,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.68,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "It's *not* 10 pm now.",
+      "x": 1330,
+      "y": 580,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.94,
+     "hl",
+     {
+      "id": "d"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, look for the rare row. And has a single true: both true. Or has a single false: both false.",
+   "cap": "*And*: a single T. *Or*: a single F.",
+   "head": {
+    "small": "Remember",
+    "big": "Find the rare row",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$p\\land q$",
+        "$p\\lor q$"
+       ],
+       [
+        "T",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "",
+        ""
+       ]
+      ],
+      "x": 500,
+      "y": 290,
+      "colw": [
+       180,
+       180,
+       280,
+       280
+      ],
+      "rowh": 104,
+      "size": 62,
+      "vline": [
+       2,
+       3
+      ]
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write that one first. Then fill all the others with the opposite letter.",
+   "cap": "Write the *rare row first*, then fill the rest.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 2,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 3,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "Not flips a value. “p and q” needs both parts true. “p or q” needs at least one part true, so both true is fine.",
+  "remember": [
+   "p ∧ q is T in exactly one row: p = T, q = T.",
+   "p ∨ q is F in exactly one row: p = F, q = F. The logical “or” includes both.",
+   "¬p means “it is not the case that p”. In English, “but” is an “and”."
+  ],
+  "trap": "Reading “or” as “one but not both”, or writing the opposite instead of the negation: the negation of “it's 10 pm” is “it's not 10 pm”.",
+  "check": {
+   "q": "p = “It is raining”, q = “Linh takes the bus”. Write “It is raining but Linh does not take the bus” in symbols. What is its value for p = T, q = F?",
+   "a": "“But” means “and”: **p ∧ ¬q**. With q = F, ¬q = T, so T ∧ T = **T**."
+  }
+ }
+}

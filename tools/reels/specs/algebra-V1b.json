@@ -1,0 +1,1575 @@
+{
+ "id": "algebra-V1b",
+ "course": "algebra",
+ "topic": "V1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Areas with vectors",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra V1 · Part 2 of 2",
+  "big": "Areas with vectors",
+  "next": "Next: linear systems"
+ },
+ "lines": [
+  {
+   "say": "Here are two arrows, u and v. Slide a copy of each to the tip of the other. You get a slanted box: a parallelogram.",
+   "cap": "Two arrows $u$ and $v$ span a *parallelogram*.",
+   "head": {
+    "small": "The question",
+    "big": "How big is this area?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 190,
+      "y": 810,
+      "unit": 112,
+      "xr": [
+       0,
+       6
+      ],
+      "yr": [
+       0,
+       4
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       2,
+       3
+      ],
+      "color": 0,
+      "width": 9,
+      "label": "$u$",
+      "size": 54
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       4,
+       1
+      ],
+      "color": 2,
+      "width": 9,
+      "label": "$v$",
+      "size": 54
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "u2",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       4,
+       1
+      ],
+      "to": [
+       6,
+       4
+      ],
+      "color": 0,
+      "dash": true,
+      "head": false
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v2",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       2,
+       3
+      ],
+      "to": [
+       6,
+       4
+      ],
+      "color": 2,
+      "dash": true,
+      "head": false
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "par",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "color": "cyan",
+      "stroke": false,
+      "fill": 0.25
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How big is its area? Nobody gave us a height. But four coordinates are enough.",
+   "cap": "No height given. But *four coordinates* are enough.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "par",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "uu",
+      "type": "tex",
+      "tex": "u=(2,\\,3)",
+      "x": 1130,
+      "y": 470,
+      "size": 90,
+      "color": 0
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "vv",
+      "type": "tex",
+      "tex": "v=(4,\\,1)",
+      "x": 1130,
+      "y": 610,
+      "size": 90,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put a big box around it. It's two plus four wide, and three plus one high. That's twenty-four.",
+   "cap": "Big box: $(2+4)\\cdot(3+1)=24$",
+   "head": {
+    "small": "The idea",
+    "big": "Cut away the corners"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "uu",
+       "vv"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "big",
+      "type": "line",
+      "on": "p",
+      "pts": [
+       [
+        190,
+        810
+       ],
+       [
+        862,
+        810
+       ],
+       [
+        862,
+        362
+       ],
+       [
+        190,
+        362
+       ],
+       [
+        190,
+        810
+       ]
+      ],
+      "color": "yellow",
+      "width": 6
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "\\text{big box}\\quad&\\;\\;24",
+       "\\text{2 rectangles}\\quad&{-}4",
+       "\\text{2 flat triangles}\\quad&{-}4",
+       "\\text{2 steep triangles}\\quad&{-}6",
+       "\\text{area}\\quad&=10"
+      ],
+      "n": 1,
+      "x": 1000,
+      "y": 360,
+      "size": 62,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now cut off what's too much. Two small rectangles, each two wide and one high. Minus four.",
+   "cap": "Two rectangles, each $2\\cdot 1$: *minus 4*.",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "color": 4,
+      "label": "2",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r2",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "color": 4,
+      "label": "2",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two flat triangles. Each is half of four times one, so two. Together, minus four.",
+   "cap": "Two flat triangles, each $\\frac12\\cdot 4\\cdot 1=2$: *minus 4*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t1",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "color": 1,
+      "label": "2",
+      "fill": 0.45,
+      "lx": 14,
+      "ly": 2,
+      "size": 38
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t2",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        6,
+        4
+       ]
+      ],
+      "color": 1,
+      "label": "2",
+      "fill": 0.45,
+      "lx": -14,
+      "ly": 0,
+      "size": 38
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "c",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two steep triangles. Half of two times three is three. Together, minus six.",
+   "cap": "Two steep triangles, each $\\frac12\\cdot 2\\cdot 3=3$: *minus 6*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t3",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "color": 3,
+      "label": "3",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t4",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        4,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        4
+       ]
+      ],
+      "color": 3,
+      "label": "3",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "c",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Twenty-four minus fourteen. The parallelogram has area ten.",
+   "cap": "$24-4-4-6=$ *10*",
+   "gap": 1,
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "c",
+      "n": 5
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "c",
+      "line": 4,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "par",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You don't have to cut corners every time. Do the same cutting with letters, and almost everything cancels.",
+   "cap": "Box $(a+b)(c+d)$ minus the corners: almost everything *cancels*.",
+   "head": {
+    "small": "The shortcut",
+    "big": "The determinant"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "matrix",
+      "rows": [
+       [
+        "$a$",
+        "$b$"
+       ],
+       [
+        "$c$",
+        "$d$"
+       ]
+      ],
+      "bracket": "|",
+      "x": 250,
+      "y": 330,
+      "size": 110
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "mu",
+      "type": "text",
+      "text": "$u$",
+      "x": 345,
+      "y": 735,
+      "size": 70,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "mv",
+      "type": "text",
+      "text": "$v$",
+      "x": 495,
+      "y": 735,
+      "size": 70,
+      "color": 2,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "k",
+      "type": "steps",
+      "lines": [
+       "&(a+b)(c+d)",
+       "&-2ad-bd-ac",
+       "&=bc-ad"
+      ],
+      "n": 1,
+      "x": 880,
+      "y": 420,
+      "size": 84,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What's left is the determinant: [a] d minus b c, up to the sign. So write u and v as columns, and multiply along the diagonals.",
+   "cap": "What's left is the *determinant* $ad-bc$, up to the sign.",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "k",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "k"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\text{area}=|\\,ad-bc\\,|",
+      "x": 860,
+      "y": 420,
+      "size": 88
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "m",
+      "rows": [
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "m",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "m",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two times one, minus four times three. That's minus ten.",
+   "cap": "$2\\cdot 1-4\\cdot 3=-10$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "m",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "m",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n",
+      "type": "steps",
+      "lines": [
+       "2\\cdot 1-4\\cdot 3&=-10",
+       "\\text{area}&=|-10|=10"
+      ],
+      "n": 1,
+      "x": 860,
+      "y": 590,
+      "size": 78
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The minus only tells you which arrow you wrote first. An area is never negative. So ten.",
+   "cap": "An area is *never negative*: $|-10|=10$.",
+   "gap": 1,
+   "do": [
+    [
+     0.6,
+     "set",
+     {
+      "id": "n",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "n",
+      "line": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In space, the arrows have three coordinates, so there's no two by two determinant. Here you use the cross product.",
+   "cap": "In space, use the *cross product* $u\\times v$.",
+   "head": {
+    "small": "In space",
+    "big": "The cross product"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "fl",
+      "type": "poly",
+      "pts": [
+       [
+        230,
+        760
+       ],
+       [
+        620,
+        800
+       ],
+       [
+        860,
+        660
+       ],
+       [
+        470,
+        620
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.25,
+      "stroke": false
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "vec",
+      "from": [
+       230,
+       760
+      ],
+      "to": [
+       620,
+       800
+      ],
+      "color": 0,
+      "width": 9,
+      "label": "$u$",
+      "size": 54
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a2",
+      "type": "vec",
+      "from": [
+       230,
+       760
+      ],
+      "to": [
+       470,
+       620
+      ],
+      "color": 2,
+      "width": 9,
+      "label": "$v$",
+      "size": 54
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a3",
+      "type": "vec",
+      "from": [
+       230,
+       760
+      ],
+      "to": [
+       230,
+       370
+      ],
+      "color": "yellow",
+      "width": 11,
+      "label": "$u\\times v$",
+      "size": 54,
+      "lx": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's a new arrow, at a right angle to both. And its length is exactly the area.",
+   "cap": "A new arrow, *perpendicular to both*. Its *length is the area*.",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "a3",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "rt",
+      "type": "angle",
+      "at": [
+       230,
+       760
+      ],
+      "from": [
+       230,
+       370
+      ],
+      "to": [
+       620,
+       800
+      ],
+      "r": 90,
+      "right": true
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "fl",
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "ar",
+      "type": "tex",
+      "tex": "\\text{area}=|u\\times v|",
+      "x": 960,
+      "y": 450,
+      "size": 92
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why? Each coordinate is [a] d minus b c again: the area of the shadow on one wall. Pythagoras combines the three.",
+   "cap": "Each coordinate is a *shadow area*, again an $ad-bc$ (up to sign).",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "cr",
+      "type": "tex",
+      "tex": "u\\times v=(\\cssId{x}{s_1},\\,\\cssId{y}{s_2},\\,\\cssId{z}{s_3})",
+      "x": 960,
+      "y": 600,
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "cr",
+      "part": "x"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "cr",
+      "part": "y"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "cr",
+      "part": "z"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "py",
+      "type": "tex",
+      "tex": "|u\\times v|=\\sqrt{s_1^2+s_2^2+s_3^2}",
+      "x": 960,
+      "y": 735,
+      "size": 62
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the triangle A, B, C from part one. Write the two arrows from B under each other.",
+   "cap": "Triangle $ABC$ from part 1: write $\\overrightarrow{BA}$ over $\\overrightarrow{BC}$.",
+   "head": {
+    "small": "Exam example",
+    "big": "Area of a triangle"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        -1,
+        -1,
+        0
+       ],
+       [
+        0,
+        -1,
+        1
+       ]
+      ],
+      "x": 300,
+      "y": 390,
+      "size": 100,
+      "bracket": "["
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "lb1",
+      "type": "tex",
+      "tex": "\\overrightarrow{BA}",
+      "x": 130,
+      "y": 490,
+      "size": 68,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "lb2",
+      "type": "tex",
+      "tex": "\\overrightarrow{BC}",
+      "x": 130,
+      "y": 640,
+      "size": 68,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       500,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First coordinate: cover column one. Minus one times one, minus zero times minus one. That's minus one.",
+   "cap": "Cover column 1: $(-1)\\cdot 1-0\\cdot(-1)=$ *$-1$*",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "M",
+      "dim": {
+       "col": 0
+      }
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "x",
+      "type": "steps",
+      "lines": [
+       "\\text{1st:}\\quad&{-}1",
+       "\\text{2nd:}\\quad&{-}(-1)=1",
+       "\\text{3rd:}\\quad&\\;\\;\\;1"
+      ],
+      "n": 1,
+      "x": 1100,
+      "y": 460,
+      "size": 78,
+      "lh": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second: cover column two. We get minus one. But the middle one always flips its sign. So plus one.",
+   "cap": "Cover column 2: $(-1)\\cdot 1-0\\cdot 0=-1$. *Flip the middle*: $+1$.",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "M",
+      "dim": {
+       "col": 1
+      }
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "x",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third: cover column three. Minus one times minus one, minus minus one times zero. That's one.",
+   "cap": "Cover column 3: $(-1)(-1)-(-1)\\cdot 0=$ *1*",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "M",
+      "dim": {
+       "col": 2
+      }
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "x",
+      "n": 3
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The length is the square root of three. That's the parallelogram. A triangle is half of it.",
+   "cap": "Length $\\sqrt3$ is the parallelogram. The triangle is *half*.",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L",
+      "type": "tex",
+      "tex": "|(-1,1,1)|=\\sqrt{1+1+1}=\\sqrt3",
+      "x": 880,
+      "y": 440,
+      "size": 66
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "P",
+      "type": "poly",
+      "pts": [
+       [
+        150,
+        780
+       ],
+       [
+        560,
+        780
+       ],
+       [
+        760,
+        420
+       ],
+       [
+        350,
+        420
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.22
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "T",
+      "type": "poly",
+      "pts": [
+       [
+        150,
+        780
+       ],
+       [
+        560,
+        780
+       ],
+       [
+        350,
+        420
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.5
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "H",
+      "type": "tex",
+      "tex": "\\text{triangle}=\\frac{\\sqrt3}{2}",
+      "x": 880,
+      "y": 640,
+      "size": 92
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the classic mistake is to stop at root three. If the question says triangle, take half.",
+   "cap": "The trap: stopping at $\\sqrt3$. *Triangle means half.*",
+   "head": {
+    "small": "Watch out",
+    "big": "Triangle means half",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\text{triangle}=\\sqrt3",
+      "x": 960,
+      "y": 450,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\text{triangle}=\\tfrac12\\cdot\\sqrt3",
+      "x": 960,
+      "y": 680,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember: in the plane, the determinant without its sign. In space, the length of the cross product.",
+   "cap": "Plane: *determinant*, no sign. Space: *length of $u\\times v$*.",
+   "head": {
+    "small": "Remember",
+    "big": "Which area tool?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g1",
+      "type": "text",
+      "text": "*in the plane*",
+      "x": 190,
+      "y": 450,
+      "size": 72
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "|\\,ad-bc\\,|",
+      "x": 900,
+      "y": 450,
+      "size": 96
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g3",
+      "type": "text",
+      "text": "*in space*",
+      "x": 190,
+      "y": 650,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "g4",
+      "type": "tex",
+      "tex": "|\\,u\\times v\\,|",
+      "x": 900,
+      "y": 650,
+      "size": 96
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "Two arrows span a parallelogram. In the plane its area is the size of the determinant, because cutting the corners off the surrounding box leaves exactly ad − bc (up to sign). In space the cross product does the same job: its length is the area.",
+  "remember": [
+   "Plane: area = |ad − bc|, with u and v as the columns.",
+   "Space: u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁), area = |u × v|. Check: u × v must have dot product 0 with u and with v.",
+   "A triangle has half the area of the parallelogram."
+  ],
+  "trap": "Forgetting to flip the sign of the middle coordinate, or forgetting the half for a triangle.",
+  "check": {
+   "q": "Find the area of the triangle with corners P = (1, 0), Q = (4, 2), R = (2, 5).",
+   "a": "Both arrows from P: PQ = (3, 2), PR = (1, 5). Determinant 3·5 − 1·2 = 13. The triangle is half: **13/2**."
+  }
+ }
+}

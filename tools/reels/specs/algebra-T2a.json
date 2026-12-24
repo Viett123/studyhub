@@ -1,0 +1,1592 @@
+{
+ "id": "algebra-T2a",
+ "course": "algebra",
+ "topic": "T2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Euclid's algorithm",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra T2 · Part 1 of 2",
+  "big": "Euclid's algorithm",
+  "next": "Next: Bézout backwards"
+ },
+ "lines": [
+  {
+   "say": "A floor is two hundred fifty-two centimetres long and one hundred ninety-eight wide.",
+   "cap": "A floor: *252 cm* by *198 cm*.",
+   "head": {
+    "small": "The question",
+    "big": "The biggest square tile"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "fl",
+      "type": "poly",
+      "pts": [
+       [
+        190.0,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        190.0,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": "ink",
+      "fill": 0.02
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "252",
+      "x": 542.8,
+      "y": 268,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "198",
+      "x": 125,
+      "y": 583.2,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What is the biggest square tile that covers it exactly, with no cutting?",
+   "cap": "The *biggest square tile* that fits, with no cutting?",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "tq",
+      "type": "poly",
+      "pts": [
+       [
+        190.0,
+        290.0
+       ],
+       [
+        302.0,
+        290.0
+       ],
+       [
+        302.0,
+        402.0
+       ],
+       [
+        190.0,
+        402.0
+       ]
+      ],
+      "over": true,
+      "color": "yellow",
+      "label": "?"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Its side has to divide both numbers. The largest number that does is the greatest common divisor, the gcd.",
+   "cap": "The *gcd*: the largest number that divides both.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "h",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\gcd(252,198)=\\,?",
+      "x": 1370,
+      "y": 540,
+      "size": 96,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "These numbers are too big to guess. So cut off the biggest square you can. A strip is left, fifty-four wide.",
+   "cap": "Cut off the biggest square. A strip of *54* is left.",
+   "head": {
+    "small": "The idea",
+    "big": "Cut off squares"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "tq",
+       "g"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "a",
+      "type": "poly",
+      "pts": [
+       [
+        190.0,
+        290.0
+       ],
+       [
+        744.4,
+        290.0
+       ],
+       [
+        744.4,
+        844.4
+       ],
+       [
+        190.0,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": 0,
+      "label": "198"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "st",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        744.4,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": "yellow",
+      "label": "54"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "252-198=54",
+      "x": 1370,
+      "y": 400,
+      "size": 92,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now think. A tile that fits the floor also fits along the square. So it has to fit the strip too. In numbers: if d divides both, it divides the difference.",
+   "cap": "Fits the floor and the square? Then it *fits the strip*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "fl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "st",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       600,
+       500
+      ]
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "m1",
+      "type": "tex",
+      "tex": "d\\mid 252,\\ d\\mid 198",
+      "x": 1370,
+      "y": 560,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "m2",
+      "type": "tex",
+      "tex": "\\Rightarrow\\ d\\mid 54",
+      "x": 1370,
+      "y": 670,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It works the other way too: a tile that fits the square and the strip fits the whole floor.",
+   "cap": "Fits the square and the strip? Then it *fits the floor*.",
+   "do": [
+    [
+     0.4,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "st",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "fl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "rm",
+     {
+      "id": [
+       "m1",
+       "m2"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the small problem has the same answer. We may swap the big number for the remainder.",
+   "cap": "Same answer: swap the big number for the *remainder*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "k",
+      "type": "steps",
+      "lines": [
+       "&\\gcd(252,198)",
+       "&=\\gcd(198,54)"
+      ],
+      "n": 1,
+      "x": 1090,
+      "y": 560,
+      "size": 88
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "k",
+      "line": 1,
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write it as divisions. Two hundred fifty-two is one times one hundred ninety-eight, plus fifty-four.",
+   "cap": "$252=1\\cdot 198+54$",
+   "head": {
+    "small": "The method",
+    "big": "Divide, shift left, repeat"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "m",
+       "k"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "252&=1\\cdot 198+54",
+       "198&=3\\cdot 54+36",
+       "54&=1\\cdot 36+18",
+       "36&=2\\cdot 18+0"
+      ],
+      "n": 1,
+      "x": 1080,
+      "y": 345,
+      "size": 82,
+      "lh": 0.42
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "st",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Shift left: the one ninety-eight moves to the front. Three squares of fifty-four fit, and thirty-six is left.",
+   "cap": "Shift left: $198=3\\cdot 54+36$",
+   "do": [
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "st"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b1",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        441.2
+       ],
+       [
+        744.4,
+        441.2
+       ]
+      ],
+      "over": true,
+      "color": 1,
+      "label": "54"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b2",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        441.2
+       ],
+       [
+        895.5999999999999,
+        441.2
+       ],
+       [
+        895.5999999999999,
+        592.4
+       ],
+       [
+        744.4,
+        592.4
+       ]
+      ],
+      "over": true,
+      "color": 1,
+      "label": "54"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b3",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        592.4
+       ],
+       [
+        895.5999999999999,
+        592.4
+       ],
+       [
+        895.5999999999999,
+        743.5999999999999
+       ],
+       [
+        744.4,
+        743.5999999999999
+       ]
+      ],
+      "over": true,
+      "color": 1,
+      "label": "54"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "r3",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        744.4,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": "yellow",
+      "label": "36"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same again. Fifty-four is one times thirty-six, plus eighteen.",
+   "cap": "Again: $54=1\\cdot 36+18$",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "r3"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c1",
+      "type": "poly",
+      "pts": [
+       [
+        744.4,
+        743.5999999999999
+       ],
+       [
+        845.1999999999999,
+        743.5999999999999
+       ],
+       [
+        845.1999999999999,
+        844.4
+       ],
+       [
+        744.4,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": 2,
+      "label": "36"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r4",
+      "type": "poly",
+      "pts": [
+       [
+        845.1999999999999,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        845.1999999999999,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": "yellow",
+      "label": "18",
+      "size": 32
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And thirty-six is two times eighteen, with nothing left. So we stop.",
+   "cap": "$36=2\\cdot 18+0$: nothing left, *stop*.",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "r4"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "d1",
+      "type": "poly",
+      "pts": [
+       [
+        845.1999999999999,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        794.0
+       ],
+       [
+        845.1999999999999,
+        794.0
+       ]
+      ],
+      "over": true,
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d2",
+      "type": "poly",
+      "pts": [
+       [
+        845.1999999999999,
+        794.0
+       ],
+       [
+        895.5999999999999,
+        794.0
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        845.1999999999999,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The last remainder that isn't zero is the gcd. Eighteen. And that tile really fits the whole floor.",
+   "cap": "*Last non-zero remainder* = gcd = *18*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\gcd=18",
+      "x": 1330,
+      "y": 855,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "rm",
+     {
+      "id": [
+       "a",
+       "b1",
+       "b2",
+       "b3",
+       "c1",
+       "d1",
+       "d2"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "full",
+      "type": "poly",
+      "pts": [
+       [
+        190.0,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        290.0
+       ],
+       [
+        895.5999999999999,
+        844.4
+       ],
+       [
+        190.0,
+        844.4
+       ]
+      ],
+      "over": true,
+      "color": 3
+     }
+    ],
+    [
+     0.592,
+     "add",
+     {
+      "id": "v1",
+      "type": "line",
+      "pts": [
+       [
+        240.4,
+        290
+       ],
+       [
+        240.4,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.604,
+     "add",
+     {
+      "id": "v2",
+      "type": "line",
+      "pts": [
+       [
+        290.8,
+        290
+       ],
+       [
+        290.8,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.616,
+     "add",
+     {
+      "id": "v3",
+      "type": "line",
+      "pts": [
+       [
+        341.2,
+        290
+       ],
+       [
+        341.2,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.628,
+     "add",
+     {
+      "id": "v4",
+      "type": "line",
+      "pts": [
+       [
+        391.6,
+        290
+       ],
+       [
+        391.6,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.6399999999999999,
+     "add",
+     {
+      "id": "v5",
+      "type": "line",
+      "pts": [
+       [
+        442.0,
+        290
+       ],
+       [
+        442.0,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.6519999999999999,
+     "add",
+     {
+      "id": "v6",
+      "type": "line",
+      "pts": [
+       [
+        492.4,
+        290
+       ],
+       [
+        492.4,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.6639999999999999,
+     "add",
+     {
+      "id": "v7",
+      "type": "line",
+      "pts": [
+       [
+        542.8,
+        290
+       ],
+       [
+        542.8,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.6759999999999999,
+     "add",
+     {
+      "id": "v8",
+      "type": "line",
+      "pts": [
+       [
+        593.2,
+        290
+       ],
+       [
+        593.2,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.688,
+     "add",
+     {
+      "id": "v9",
+      "type": "line",
+      "pts": [
+       [
+        643.5999999999999,
+        290
+       ],
+       [
+        643.5999999999999,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "v10",
+      "type": "line",
+      "pts": [
+       [
+        694.0,
+        290
+       ],
+       [
+        694.0,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.712,
+     "add",
+     {
+      "id": "v11",
+      "type": "line",
+      "pts": [
+       [
+        744.4,
+        290
+       ],
+       [
+        744.4,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.724,
+     "add",
+     {
+      "id": "v12",
+      "type": "line",
+      "pts": [
+       [
+        794.8,
+        290
+       ],
+       [
+        794.8,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.736,
+     "add",
+     {
+      "id": "v13",
+      "type": "line",
+      "pts": [
+       [
+        845.1999999999999,
+        290
+       ],
+       [
+        845.1999999999999,
+        844.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.632,
+     "add",
+     {
+      "id": "z1",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        340.4
+       ],
+       [
+        895.5999999999999,
+        340.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.644,
+     "add",
+     {
+      "id": "z2",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        390.8
+       ],
+       [
+        895.5999999999999,
+        390.8
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.656,
+     "add",
+     {
+      "id": "z3",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        441.2
+       ],
+       [
+        895.5999999999999,
+        441.2
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.668,
+     "add",
+     {
+      "id": "z4",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        491.6
+       ],
+       [
+        895.5999999999999,
+        491.6
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.6799999999999999,
+     "add",
+     {
+      "id": "z5",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        542.0
+       ],
+       [
+        895.5999999999999,
+        542.0
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.692,
+     "add",
+     {
+      "id": "z6",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        592.4
+       ],
+       [
+        895.5999999999999,
+        592.4
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.704,
+     "add",
+     {
+      "id": "z7",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        642.8
+       ],
+       [
+        895.5999999999999,
+        642.8
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.716,
+     "add",
+     {
+      "id": "z8",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        693.2
+       ],
+       [
+        895.5999999999999,
+        693.2
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.728,
+     "add",
+     {
+      "id": "z9",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        743.5999999999999
+       ],
+       [
+        895.5999999999999,
+        743.5999999999999
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "z10",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        794.0
+       ],
+       [
+        895.5999999999999,
+        794.0
+       ]
+      ],
+      "color": 3,
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the lcm, the least common multiple: the smallest number that both divide. Split off the eighteen first.",
+   "cap": "The *lcm*: the smallest number that both divide.",
+   "head": {
+    "small": "Bonus",
+    "big": "The lcm comes for free"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "l",
+      "type": "steps",
+      "lines": [
+       "252&=18\\cdot 14",
+       "198&=18\\cdot 11",
+       "\\text{lcm}&=18\\cdot 14\\cdot 11=2772"
+      ],
+      "n": 2,
+      "x": 520,
+      "y": 330,
+      "size": 92,
+      "lh": 0.42
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Both share the eighteen, so the lcm needs it only once. Eighteen times fourteen times eleven is two thousand seven hundred seventy-two.",
+   "cap": "The shared 18 counts *only once*: lcm = *2772*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "l",
+      "line": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "l",
+      "line": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "l",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's why the exam shortcut works: multiply the two numbers, then divide by the gcd.",
+   "cap": "Exam shortcut: *$a\\cdot b$ divided by the gcd*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\text{lcm}(a,b)=\\frac{a\\cdot b}{\\gcd(a,b)}",
+      "x": 960,
+      "y": 790,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is the last line. The answer isn't the zero, and it isn't the two in front.",
+   "cap": "The trap: not the *0*, and not the *2*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Read off the right number",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "36=\\cssId{q}{2}\\cdot \\cssId{g}{18}+\\cssId{z}{0}",
+      "x": 960,
+      "y": 440,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "part": "z",
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "part": "q",
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's the number you divided by: the last remainder before the zero.",
+   "cap": "Take the last remainder *before the zero*: 18.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "tex": "36=2\\cdot {\\color{green}{18}}+0"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "\\gcd(252,198)=18",
+      "x": 960,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: divide, shift left, repeat, until the remainder is zero. Then look one line up.",
+   "cap": "*Divide, shift left, repeat.* At remainder 0, look one line up.",
+   "head": {
+    "small": "Remember",
+    "big": "Keep the small one and the rest",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "a=q\\cdot b+r",
+      "x": 960,
+      "y": 430,
+      "size": 116,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "\\gcd(a,b)=\\gcd(b,r)",
+      "x": 960,
+      "y": 620,
+      "size": 116,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "Any number that divides a and b also divides the remainder r, and the other way round. So (a, b) and (b, r) have the same gcd, and the numbers shrink fast.",
+  "remember": [
+   "Write a = q·b + r, then go on with b and r, until r = 0.",
+   "The gcd is the last remainder that is not 0.",
+   "lcm(a, b) = a·b / gcd(a, b). Divide first, then multiply: 252 · (198 / 18) = 252 · 11 = 2772."
+  ],
+  "trap": "Reading off the 0 or the last quotient. The gcd is the number you divided by in the last line.",
+  "check": {
+   "q": "Find gcd(210, 126) and lcm(210, 126).",
+   "a": "210 = 1·126 + 84, 126 = 1·84 + 42, 84 = 2·42 + 0. So gcd = **42** and lcm = 210 · (126 / 42) = 210 · 3 = **630**."
+  }
+ }
+}

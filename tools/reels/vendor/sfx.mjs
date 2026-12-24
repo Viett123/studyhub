@@ -227,7 +227,8 @@ const film = args[0];
 if (!film) { console.error('usage: sfx.mjs <film> | --list'); process.exit(1); }
 const ROOT = process.cwd();
 const RENDER = path.join(path.dirname(fileURLToPath(import.meta.url)), 'render.mjs');
-const r = spawnSync('node', [RENDER, '--film', film, '--hits'], { cwd: ROOT, encoding: 'utf8' });
+// HITS_READY=1: out/<film>/hits.json is already written (micro.py)
+const r = process.env.HITS_READY ? { status: 0 } : spawnSync('node', [RENDER, '--film', film, '--hits'], { cwd: ROOT, encoding: 'utf8' });
 if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(1); }
 const hits = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', film, 'hits.json'), 'utf8'));
 const cfgPath = path.join(ROOT, film, 'film.json');

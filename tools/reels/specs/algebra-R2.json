@@ -1,0 +1,1233 @@
+{
+ "id": "algebra-R2",
+ "course": "algebra",
+ "topic": "R2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Universe and complement",
+ "part": null,
+ "end": {
+  "small": "Algebra R2",
+  "big": "Universe and complement",
+  "next": "Next: set operations"
+ },
+ "lines": [
+  {
+   "say": "Here's a set X: two, three, five, seven. What is not in X?",
+   "cap": "$X=\\{2,3,5,7\\}$. What is *not* in $X$?",
+   "head": {
+    "small": "The question",
+    "big": "What is NOT in the set?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "X",
+      "type": "tex",
+      "tex": "X=\\{2,3,5,7\\}",
+      "x": 960,
+      "y": 380,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "not in $X$:",
+      "x": 170,
+      "y": 640,
+      "size": 72,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One. Four. A hundred. Minus two. A banana! This list never ends.",
+   "cap": "One, four, a hundred, minus two, a banana ... it *never ends*.",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "1",
+      "x": 640,
+      "y": 640,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "4",
+      "x": 800,
+      "y": 640,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "100",
+      "x": 990,
+      "y": 640,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h4",
+      "type": "text",
+      "text": "-2",
+      "x": 1190,
+      "y": 640,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "h5",
+      "type": "icon",
+      "name": "banana",
+      "x": 1390,
+      "y": 610,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "h6",
+      "type": "text",
+      "text": "...",
+      "x": 1540,
+      "y": 640,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the question has no answer yet. First we must agree: what are we talking about?",
+   "cap": "No answer yet. First: *what are we talking about?*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "w",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h1",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h2",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h3",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h4",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h5",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h6",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "X",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the universal set, U. It holds every object we talk about today. Here: the numbers one to eight.",
+   "cap": "The *universal set* $U$: all the objects we talk about. Here $U=\\{1,\\dots,8\\}$.",
+   "head": {
+    "small": "The idea",
+    "big": "Draw the big box first"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "v",
+      "type": "venn",
+      "x": 510,
+      "y": 550,
+      "r": 205,
+      "one": true,
+      "u": true,
+      "labels": [
+       "$X$"
+      ],
+      "over": true
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1",
+      "x": 215,
+      "y": 480,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.665,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2",
+      "x": 440,
+      "y": 500,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.71,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "3",
+      "x": 580,
+      "y": 500,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.755,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "4",
+      "x": 815,
+      "y": 480,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n5",
+      "type": "text",
+      "text": "5",
+      "x": 440,
+      "y": 650,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.845,
+     "add",
+     {
+      "id": "n6",
+      "type": "text",
+      "text": "6",
+      "x": 215,
+      "y": 680,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.89,
+     "add",
+     {
+      "id": "n7",
+      "type": "text",
+      "text": "7",
+      "x": 580,
+      "y": 650,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.935,
+     "add",
+     {
+      "id": "n8",
+      "type": "text",
+      "text": "8",
+      "x": 815,
+      "y": 680,
+      "size": 68,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "u",
+      "type": "tex",
+      "tex": "U=\\{1,2,\\dots,8\\}",
+      "x": 1030,
+      "y": 390,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "X is the circle inside. Two, three, five and seven live there.",
+   "cap": "$X=\\{2,3,5,7\\}$ sits *inside* $U$.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "v",
+      "fill": "A",
+      "color": 0
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "n2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "n5",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "n7",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "X=\\{2,3,5,7\\}",
+      "x": 1030,
+      "y": 540,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the rest of the box is the complement of X. It's written X with a bar on top.",
+   "cap": "The rest of the box is the *complement* $\\bar{X}$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "v",
+      "fill": "out",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{1,4,6,8\\}",
+      "x": 1030,
+      "y": 690,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1200,
+       660
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read the definition slowly. Take everything in U, and keep what is not in X. Both parts count.",
+   "cap": "*In $U$*, and *not in $X$*. Both parts count.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "u",
+       "x",
+       "c"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{u\\in \\cssId{a}{U}:\\;\\cssId{b}{u\\notin X}\\}",
+      "x": 965,
+      "y": 510,
+      "size": 80
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "d",
+      "part": "a",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "d",
+      "part": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "On paper you do it like this. Write down the whole universe. Then cross out everything in X.",
+   "cap": "On paper: write *all of $U$*, then *cross out $X$*.",
+   "head": {
+    "small": "How to find it",
+    "big": "Cross out, keep the rest"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "x": 960,
+      "y": 330,
+      "cell": 130,
+      "gap": 16,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "tl",
+      "type": "text",
+      "text": "$U$",
+      "x": 240,
+      "y": 420,
+      "size": 72,
+      "color": "dim"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "1": 4
+      }
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "2": 4
+      }
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.8999999999999999,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "6": 4
+      }
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What's left is the answer: one, four, six, eight.",
+   "cap": "What is left: *$\\bar{X}=\\{1,4,6,8\\}$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "3": 3
+      }
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "5": 3
+      }
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{1,4,6,8\\}",
+      "x": 960,
+      "y": 650,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Quick check: four numbers in X, four outside. Together that's eight, all of U.",
+   "cap": "Check: $|X|+|\\bar{X}|=4+4=8=|U|$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "ck",
+      "type": "tex",
+      "tex": "{\\color{red}{4}}+{\\color{green}{4}}=8",
+      "x": 960,
+      "y": 810,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now keep X, but let U run up to ten. Nine and ten were never in X, so they join the complement.",
+   "cap": "Same $X$, but $U=\\{1,\\dots,10\\}$: 9 and 10 *join* $\\bar{X}$.",
+   "head": {
+    "small": "Why U matters",
+    "big": "New universe, new complement"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "x": 960,
+      "y": 330,
+      "cell": 124,
+      "gap": 16,
+      "align": "center",
+      "mark": {
+       "1": 4,
+       "2": 4,
+       "4": 4,
+       "6": 4,
+       "0": 3,
+       "3": 3,
+       "5": 3,
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       8,
+       9
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "8": 3,
+       "9": 3
+      }
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{1,4,6,8,{\\color{cyan}{9,10}}\\}",
+      "x": 960,
+      "y": 650,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another one. X is the even natural numbers. If U is the natural numbers, the complement is the odd ones.",
+   "cap": "$X=$ even natural numbers, $U=\\N$: *$\\bar{X}=$ the odd ones*.",
+   "head": {
+    "small": "Example",
+    "big": "Even numbers, two universes"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "nl",
+      "type": "text",
+      "text": "$U=\\N$",
+      "x": 100,
+      "y": 400,
+      "size": 68
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "N",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "..."
+      ],
+      "x": 790,
+      "y": 325,
+      "cell": 120,
+      "gap": 14
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "N",
+      "mark": {
+       "0": 4,
+       "2": 4,
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "N",
+      "mark": {
+       "1": 3,
+       "3": 3,
+       "5": 3
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But if U is all integers, every negative number joins too. Even minus two! It's even, but it isn't a natural number.",
+   "cap": "$U=\\Z$: every *negative* number joins, even $-2$, because $-2\\notin X$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "zl",
+      "type": "text",
+      "text": "$U=\\Z$",
+      "x": 100,
+      "y": 655,
+      "size": 68
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "Z",
+      "type": "tiles",
+      "cells": [
+       "...",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "..."
+      ],
+      "x": 388,
+      "y": 575,
+      "cell": 120,
+      "gap": 14,
+      "mark": {
+       "3": 4,
+       "5": 4,
+       "7": 4,
+       "4": 3,
+       "6": 3,
+       "8": 3
+      }
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "Z",
+      "mark": {
+       "1": 3,
+       "2": 3
+      }
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "Z",
+      "cells": [
+       1
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What if you take the complement twice? Not in X, then flip again: you're back in X.",
+   "cap": "Flip twice and you are *back*: $\\bar{\\bar{X}}=X$.",
+   "head": {
+    "small": "A quick law",
+    "big": "Not not = back again"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "v",
+      "type": "venn",
+      "x": 510,
+      "y": 550,
+      "r": 205,
+      "one": true,
+      "u": true,
+      "labels": [
+       "$X$"
+      ],
+      "over": true,
+      "fill": "A",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "v",
+      "fill": "out",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "v",
+      "fill": "A",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "dd",
+      "type": "tex",
+      "tex": "\\bar{\\bar{X}}=X",
+      "x": 1350,
+      "y": 480,
+      "size": 110,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if X is the whole universe, nothing is left. The complement of U is the empty set.",
+   "cap": "Nothing left over: *$\\bar{U}=\\emptyset$*, and $\\bar{\\emptyset}=U$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "v",
+      "fill": [
+       "A",
+       "out"
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "v",
+      "fill": "none"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "ee",
+      "type": "tex",
+      "tex": "\\bar{U}=\\emptyset\\quad \\bar{\\emptyset}=U",
+      "x": 1350,
+      "y": 680,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: with U from one to eight, someone adds nine. Nine isn't in X, true. But it isn't in U either.",
+   "cap": "$U=\\{1,\\dots,8\\}$: *9 is not in $U$*, so it can't be in $\\bar{X}$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Stay inside the universe",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{1,4,6,8,9\\}",
+      "x": 960,
+      "y": 430,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.65,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "\\bar{X}=\\{1,4,6,8\\}",
+      "x": 960,
+      "y": 670,
+      "size": 104,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So always ask first: what is U? Then cross out X, and keep the rest.",
+   "cap": "First *what is $U$?* Then cross out $X$ and *keep the rest*.",
+   "head": {
+    "small": "Remember",
+    "big": "Universe first",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  What is $U$?  Write it down.",
+      "x": 200,
+      "y": 400,
+      "size": 76
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  Cross out everything in $X$.",
+      "x": 200,
+      "y": 550,
+      "size": 76
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  What is left is $\\bar{X}$.",
+      "x": 200,
+      "y": 700,
+      "size": 76
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The complement X̄ is everything in the universal set U that is not in X. Without a U the question \"what is not in X?\" has no answer, and a different U gives a different complement.",
+  "remember": [
+   "X̄ = {u ∈ U : u ∉ X}: in U **and** not in X.",
+   "The complement of X̄ is X. The complement of U is ∅, the complement of ∅ is U.",
+   "Check for a finite U: |X| + |X̄| = |U|."
+  ],
+  "trap": "Putting something in X̄ that is not in U at all. With U = {1, …, 8}, the number 9 is not in X, but it is not in X̄ either.",
+  "check": {
+   "q": "U = {0, 1, …, 12} and X = the multiples of 3 in U. Find X̄ and check its size.",
+   "a": "X = {0, 3, 6, 9, 12}, so X̄ = {1, 2, 4, 5, 7, 8, 10, 11}. Check: 5 + 8 = 13 = |U| (0 counts too)."
+  }
+ }
+}

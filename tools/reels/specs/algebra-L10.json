@@ -1,0 +1,866 @@
+{
+ "id": "algebra-L10",
+ "course": "algebra",
+ "topic": "L10",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "For all, there exists",
+ "part": null,
+ "end": {
+  "small": "Algebra L10",
+  "big": "For all, there exists",
+  "next": "Next: order and negation"
+ },
+ "lines": [
+  {
+   "say": "x plus two equals five. True or false? You can't say. It depends on x.",
+   "cap": "$x+2=5$: true or false? It *depends on $x$*.",
+   "head": {
+    "small": "The question",
+    "big": "True or false?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "x+2=5",
+      "x": 960,
+      "y": 520,
+      "size": 170,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think",
+      "say": "T/F?"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "e",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it isn't a statement yet. We have to say which x we mean: every x, or just some x.",
+   "cap": "Say which $x$: *every $x$*, or *some $x$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.6,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "every $x$ ?",
+      "x": 560,
+      "y": 740,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "some $x$ ?",
+      "x": 1300,
+      "y": 740,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take a small world: x can be one, two, three, four or five. That's called the domain.",
+   "cap": "The *domain*: which values $x$ may take.",
+   "head": {
+    "small": "The idea",
+    "big": "Check every value"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$x$",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "$x+2=5$",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 200,
+      "y": 300,
+      "size": 60,
+      "rowh": 120,
+      "colw": [
+       380,
+       190,
+       190,
+       190,
+       190,
+       190
+      ],
+      "tf": true,
+      "vline": 1
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "row": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now check each one. One plus two is three, not five: false. Two: false. Three: true. Four and five: false.",
+   "cap": "Check each $x$: only *$x=3$* works.",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.66,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1000,
+       470
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For all x means: every answer must be true. It's one long and. One false kills it.",
+   "cap": "*$\\forall x$* (for all): a long *and*. One F kills it.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\forall x:\\;\\F\\land\\F\\land\\T\\land\\F\\land\\F=\\cssId{r}{\\color{red}{\\F}}",
+      "x": 200,
+      "y": 660,
+      "size": 80,
+      "hide": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "f",
+      "show": "r"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There exists x means: at least one answer is true. It's one long or. One true is enough.",
+   "cap": "*$\\exists x$* (there exists): a long *or*. One T is enough.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\exists x:\\;\\F\\lor\\F\\lor\\T\\lor\\F\\lor\\F=\\cssId{r}{\\color{green}{\\T}}",
+      "x": 200,
+      "y": 800,
+      "size": 80,
+      "hide": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "g",
+      "show": "r"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That tells you what to write. To disprove a for all, one counterexample is the whole answer.",
+   "cap": "Disprove $\\forall$: *one counterexample*.",
+   "head": {
+    "small": "How to answer",
+    "big": "One value, or an argument?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "h",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "to show it's T",
+        "to show it's F"
+       ],
+       [
+        "$\\forall x$",
+        "",
+        ""
+       ],
+       [
+        "$\\exists x$",
+        "",
+        ""
+       ]
+      ],
+      "x": 200,
+      "y": 290,
+      "size": 56,
+      "rowh": 140,
+      "colw": [
+       220,
+       620,
+       640
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "h",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "one counterexample"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "h",
+      "cell": [
+       1,
+       2
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To prove a there exists, one example is enough. It's called a witness.",
+   "cap": "Prove $\\exists$: *one witness*.",
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "h",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "one witness"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "h",
+      "cell": [
+       2,
+       1
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The other two need a reason that covers every x, not just some examples.",
+   "cap": "The other two: *a reason for every $x$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "h",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "reason for every $x$"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "h",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "reason for every $x$"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam style, with x a real number. For all x, x squared is at least zero.",
+   "cap": "$x$ real: *$\\forall x,\\ x^2\\geq 0$*",
+   "head": {
+    "small": "Exam style",
+    "big": "True or false, and why? ($x\\in\\R$)"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "\\forall x:\\; x^2\\ge 0",
+      "x": 200,
+      "y": 370,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "True. A square is never negative: minus times minus is plus. That reason covers every x.",
+   "cap": "*T*: a square is never negative.",
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "T:  a square is never negative",
+      "x": 880,
+      "y": 370,
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "a1",
+      "color": 3,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There exists x with x squared equal to minus one. False, for the same reason. No real x can do it.",
+   "cap": "*$\\exists x,\\ x^2=-1$*: *F*, same reason.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "\\exists x:\\; x^2=-1",
+      "x": 200,
+      "y": 530,
+      "size": 84
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "F:  a square is never negative",
+      "x": 880,
+      "y": 530,
+      "size": 60,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For all x, x squared is bigger than x. Try some. Two: four is bigger. Three: nine is bigger. Looks true.",
+   "cap": "*$\\forall x,\\ x^2>x$*. $4>2$, $9>3$. Looks true...",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "p3",
+      "type": "tex",
+      "tex": "\\forall x:\\; x^2>x",
+      "x": 200,
+      "y": 690,
+      "size": 84
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "4>2",
+      "x": 880,
+      "y": 690,
+      "size": 76
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "9>3",
+      "x": 1180,
+      "y": 690,
+      "size": 76
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But try one half. One half squared is one quarter, and that's smaller. A counterexample, so it's false.",
+   "cap": "$x=\\tfrac12$: $\\tfrac14>\\tfrac12$ is false. *Counterexample.*",
+   "gap": 1.0,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "t1",
+       "t2"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "F:  $x=\\frac12$ gives $\\frac14>\\frac12$, false",
+      "x": 880,
+      "y": 690,
+      "size": 60,
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "a3",
+      "color": 4,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And here the domain decides. If x may only be two, three, four and so on, the same sentence is true.",
+   "cap": "The *domain* decides: for $x\\in\\{2,3,4,\\dots\\}$ it is true.",
+   "head": {
+    "small": "Watch out",
+    "big": "Domain and examples",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "\\forall x:\\; x^2>x",
+      "x": 960,
+      "y": 350,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "$x\\in\\R$:   *F*",
+      "x": 560,
+      "y": 560,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d2",
+      "type": "text",
+      "text": "$x\\in\\{2,3,4,\\dots\\}$:   *T*",
+      "x": 1300,
+      "y": 560,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the trap: a few good examples never prove a for all. Try zero, one half and minus one first.",
+   "cap": "Examples *never prove* $\\forall$. Test $0$, $\\tfrac12$, $-1$ first.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "works for 2 and 3  $\\Rightarrow$  true for all",
+      "x": 960,
+      "y": 730,
+      "size": 68,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "b"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For all: hunt for one counterexample. There exists: hunt for one witness.",
+   "cap": "$\\forall$: hunt a *counterexample*. $\\exists$: hunt a *witness*.",
+   "head": {
+    "small": "Remember",
+    "big": "Read it, then hunt",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "$\\forall$   every, all, each:   look for one *counterexample*",
+      "x": 200,
+      "y": 440,
+      "size": 64
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "$\\exists$   some, there is:   look for one *witness*",
+      "x": 200,
+      "y": 600,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If your hunt fails, write a reason that works for every x.",
+   "cap": "Hunt fails? Write *a reason for every $x$*.",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "not found?   write a reason for every $x$",
+      "x": 200,
+      "y": 760,
+      "size": 64
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "∀x f(x) says that f(x) is true for every x in the domain (a long “and”). ∃x f(x) says it is true for at least one x (a long “or”).",
+  "remember": [
+   "Disprove ∀: one counterexample. Prove ∃: one witness.",
+   "Prove ∀, or disprove ∃: a reason that covers every x in the domain.",
+   "“Every, all, each” is ∀. “Some, there is, at least one” is ∃. Always check the domain."
+  ],
+  "trap": "Trying a few values and concluding ∀. Test 0, ½ and a negative number before you believe it.",
+  "check": {
+   "q": "x is a real number. True or false, with reason: (a) ∀x, x² ≥ x   (b) ∃x, x² = x.",
+   "a": "(a) False: x = ½ gives ¼ ≥ ½, which is false. (b) True: x = 1 is a witness, since 1² = 1 (x = 0 works too)."
+  }
+ }
+}

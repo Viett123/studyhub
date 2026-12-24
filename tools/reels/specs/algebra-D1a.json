@@ -1,0 +1,1440 @@
+{
+ "id": "algebra-D1a",
+ "course": "algebra",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What a determinant is",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra D1 · Part 1 of 2",
+  "big": "What a determinant is",
+  "next": "Next: determinant shortcuts"
+ },
+ "lines": [
+  {
+   "say": "Here's a small square with a letter F on it. Its area is one. Now watch what a matrix does to it.",
+   "cap": "One small square, *area 1*.",
+   "head": {
+    "small": "The question",
+    "big": "What does a matrix do to area?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "bg",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       0,
+       8
+      ],
+      "yr": [
+       0,
+       5
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       8,
+       8
+      ],
+      "yr": [
+       5,
+       5
+      ],
+      "ticks": false,
+      "axes": false,
+      "grid": false
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "sq",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "tf": true,
+      "color": 0
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "F",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.15
+       ],
+       [
+        0.25,
+        0.85
+       ],
+       [
+        0.75,
+        0.85
+       ],
+       [
+        0.75,
+        0.7
+       ],
+       [
+        0.42,
+        0.7
+       ],
+       [
+        0.42,
+        0.57
+       ],
+       [
+        0.65,
+        0.57
+       ],
+       [
+        0.65,
+        0.42
+       ],
+       [
+        0.42,
+        0.42
+       ],
+       [
+        0.42,
+        0.15
+       ]
+      ],
+      "tf": true,
+      "color": 2,
+      "fill": 0.75,
+      "stroke": false
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "sq",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "x": 1300,
+      "y": 245,
+      "size": 104
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The columns say where the two sides go. The square turns into a slanted box, and it's much bigger.",
+   "cap": "The *columns* say where the two sides go.",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "tf": true,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c2",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "tf": true,
+      "color": 0,
+      "fill": 0.09
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "tf": true,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "dur": 1.4,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       1,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "sq",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How many times bigger? That one number is the determinant.",
+   "cap": "*Determinant* (square matrices only): how many times bigger the area gets.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\det = \\,?",
+      "x": 1230,
+      "y": 665,
+      "size": 88,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start easy. This matrix stretches three times to the side, and two times up. So the area is three times two, six.",
+   "cap": "Only stretching: area $3\\cdot 2=$ *6*",
+   "head": {
+    "small": "The idea",
+    "big": "How much bigger?"
+   },
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       0,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det ="
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "M",
+      "cell": [
+       0,
+       0
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "M",
+      "cell": [
+       1,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det = 3\\cdot 2=6"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now let the sides lean towards each other. That costs area: one times one. Six minus one is five.",
+   "cap": "Leaning costs area: $6-1\\cdot 1=$ *5*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       1,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "M",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "d",
+      "tex": "6-1\\cdot 1=5"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "sq",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the formula for two by two: [a] d minus b c. And every shape gets five times bigger, not only this square.",
+   "cap": "$2\\times 2$: *$\\det = ad-bc$*. It scales *every* area.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "d",
+      "tex": "ad-bc=5"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "d",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "F",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What if it's negative? Swap the two columns. The box has the same size, but the F is now a mirror image. So, minus five.",
+   "cap": "Negative: the picture is *flipped*. $1\\cdot 1-3\\cdot 2=$ *$-5$*",
+   "head": {
+    "small": "The sign",
+    "big": "Minus means mirror"
+   },
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det =\\,?"
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       1,
+       3,
+       2,
+       1
+      ]
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "F",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "d",
+      "tex": "1\\cdot 1-3\\cdot 2=-5"
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And zero? Then the whole picture is squashed flat, onto a line. No area left. You can't undo that, so there's no inverse.",
+   "cap": "*$\\det=0$*: squashed flat, so *no inverse*.",
+   "head": {
+    "small": "Zero",
+    "big": "Squashed flat",
+    "color": 4
+   },
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       2,
+       2,
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        2,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det =\\,?"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "d",
+      "tex": "2\\cdot 1-2\\cdot 1=0"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.5,
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For three by three, the determinant scales volume. We build it from small two by two ones. That's cofactor expansion.",
+   "cap": "$3\\times 3$: *cofactor expansion*, many small $2\\times 2$ determinants.",
+   "head": {
+    "small": "Bigger matrices",
+    "big": "Break it into small ones"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "A",
+      "type": "matrix",
+      "rows": [
+       [
+        0,
+        -1,
+        3
+       ],
+       [
+        2,
+        -6,
+        4
+       ],
+       [
+        3,
+        1,
+        2
+       ]
+      ],
+      "bracket": "|",
+      "x": 150,
+      "y": 300,
+      "size": 112
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Walk along one row. Each number is multiplied by what's left when you cover its own row and column.",
+   "cap": "Each number times *what is left* after covering its row and column.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A",
+      "row": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "A",
+      "mark": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 0
+      }
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       400,
+       380
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each place also has a sign, like a chessboard. One step to the side is one column swap, and a swap flips the sign.",
+   "cap": "*Chessboard signs*: each step is one swap, one flip.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "dim": null
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "unmark": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "S",
+      "type": "matrix",
+      "rows": [
+       [
+        "$+$",
+        "$-$",
+        "$+$"
+       ],
+       [
+        "$-$",
+        "$+$",
+        "$-$"
+       ],
+       [
+        "$+$",
+        "$-$",
+        "$+$"
+       ]
+      ],
+      "bracket": "|",
+      "x": 1080,
+      "y": 300,
+      "size": 112
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "S",
+      "cell": [
+       0,
+       0
+      ],
+      "color": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "S",
+      "cell": [
+       0,
+       1
+      ],
+      "color": 4,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "S",
+      "cell": [
+       0,
+       1
+      ],
+      "color": 4,
+      "dur": 1
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "S",
+      "cell": [
+       0,
+       2
+      ],
+      "color": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You may use any row or column, so pick one with zeros. Row one starts with zero, so that piece is gone.",
+   "cap": "Pick the row or column with the *most zeros*.",
+   "head": {
+    "small": "Exercise sheet, Q18",
+    "big": "Choose the row with zeros"
+   },
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "A",
+      "row": 0,
+      "dur": 3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "A",
+      "mark": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "S"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "&+0",
+       "&-(-1)\\cdot(-8)",
+       "&+3\\cdot 20",
+       "&=0-8+60=52"
+      ],
+      "x": 1120,
+      "y": 375,
+      "size": 78,
+      "lh": 0.55
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, the minus one. Cover its row and column. Two times two, minus four times three. That's minus eight.",
+   "cap": "Left over: $2\\cdot 2-4\\cdot 3=$ *$-8$*",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "A",
+      "unmark": true
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "A",
+      "mark": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 1
+      }
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "dur": 1.3
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "This place has a minus. So: minus, times minus one, times minus eight. That gives minus eight.",
+   "cap": "Place sign *$-$*: $\\;-(-1)\\cdot(-8)=$ *$-8$*",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "w",
+      "line": 1,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "A",
+      "op": [
+       0,
+       "sign $-$"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the three, on a plus. Left over: two times one, minus minus six times three. Two plus eighteen is twenty.",
+   "cap": "Left over: $2\\cdot 1-(-6)\\cdot 3=$ *20*",
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "dim": null
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "unmark": true
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "op": []
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "A",
+      "mark": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "A",
+      "op": [
+       0,
+       "sign $+$"
+      ]
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 2
+      }
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Zero, minus eight, plus sixty. The determinant is fifty-two. Not zero, so this matrix has an inverse.",
+   "cap": "$0-8+60=$ *52*, not zero: there is an inverse.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "dim": null
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "op": []
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "unmark": true
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "w",
+      "n": 4
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "w",
+      "line": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: two signs. The number has its own sign, and its place has one too. Write both down.",
+   "cap": "*Two signs*: the sign of the place *and* the sign of the number.",
+   "head": {
+    "small": "Watch out",
+    "big": "The minus of the place",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "(-1)\\cdot(-8)=8",
+      "x": 520,
+      "y": 560,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.35,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\cssId{s}{\\color{red}{-}}\\cssId{n}{(-1)}\\cdot(-8)=-8",
+      "x": 1370,
+      "y": 560,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "ok",
+      "part": "n",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "ok",
+      "part": "s",
+      "dur": 1.8,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: the determinant says how much area or volume grows. Negative means flipped. Zero means flat.",
+   "cap": "*Size* of the change, *minus* = flipped, *0* = flat.",
+   "head": {
+    "small": "Remember",
+    "big": "One number, three messages",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "$|\\det A|$ :  how much area or volume grows",
+      "x": 250,
+      "y": 400,
+      "size": 68
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "$\\det A<0$ :  flipped",
+      "x": 250,
+      "y": 540,
+      "size": 68
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "$\\det A=0$ :  flat, no inverse",
+      "x": 250,
+      "y": 680,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And to compute it, take the row or column with the most zeros.",
+   "cap": "Expand along the line with the *most zeros*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "expand where the *zeros* are",
+      "x": 250,
+      "y": 820,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "The determinant is the factor by which a matrix scales area (2 × 2) or volume (3 × 3). A minus means the picture is mirrored. Zero means it is squashed flat, so the matrix has no inverse.",
+  "remember": [
+   "2 × 2: det = ad − bc.",
+   "Bigger: go along one row or column: place sign (+ − + …) times the number times the determinant left after covering its row and column.",
+   "Any row or column gives the same answer, so take the one with the most zeros."
+  ],
+  "trap": "Forgetting the sign of the place. For −1 on a minus place you need −(−1) = +1.",
+  "check": {
+   "q": "Find det [2 0 1; 1 3 4; 0 0 5]. Pick a good row.",
+   "a": "Row 3 has two zeros. The 5 sits on a plus place, and [2 0; 1 3] is left: 5·(2·3 − 0·1) = 30."
+  }
+ }
+}

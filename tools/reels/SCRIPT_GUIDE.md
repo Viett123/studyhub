@@ -1,3 +1,5 @@
+> New videos are **micro-lectures**: about 2 minutes, one idea each. Follow `MICRO_GUIDE.md` (how to teach), `MICRO_SPEC.md` (format) and `micro/PLAN.md`. This file describes the older 4-5 minute reels.
+
 # How to write a reel script (a short class, not a definition list)
 
 A reel is a **4-5 minute mini-class** (3:45-5:00), like a good teacher at the start of a lecture: remind the

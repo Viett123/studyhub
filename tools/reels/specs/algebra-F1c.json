@@ -1,0 +1,713 @@
+{
+ "id": "algebra-F1c",
+ "course": "algebra",
+ "topic": "F1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Prove that a map is linear",
+ "part": "Part 3 of 3",
+ "end": {
+  "small": "Algebra F1 · Part 3 of 3",
+  "big": "Prove that a map is linear",
+  "next": "Next: rotations and reflections"
+ },
+ "lines": [
+  {
+   "say": "Prove that this map is linear. That was a whole question on the practice test. The proof is always the same few lines.",
+   "cap": "Practice test, Q4: *prove that $T$ is linear*.",
+   "head": {
+    "small": "The question",
+    "big": "How do you prove \"linear\"?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "T",
+      "type": "tex",
+      "tex": "T(x,y,z)=(2x+y,\\ 2y-z)",
+      "x": 930,
+      "y": 460,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "linear?",
+      "x": 930,
+      "y": 640,
+      "size": 72,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Linear means two things. Adding first and then mapping gives the same as mapping first and then adding.",
+   "cap": "1. $T(u+v)=T(u)+T(v)$",
+   "head": {
+    "small": "What it means",
+    "big": "Two conditions"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "T",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "T(u+v)=T(u)+T(v)",
+      "x": 930,
+      "y": 620,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "c1",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       930,
+       600
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And stretching first, by a number c, gives the same as stretching afterwards.",
+   "cap": "2. $T(c\\,u)=c\\,T(u)$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "T(c\\,u)=c\\,T(u)",
+      "x": 930,
+      "y": 760,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "c2",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Testing it with numbers is only an example. A proof must work for all vectors. So we use letters.",
+   "cap": "Numbers are only an example. For *all* vectors, use *letters*.",
+   "head": {
+    "small": "Condition 1",
+    "big": "Use letters, not numbers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "T"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "T",
+      "fade": 1
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "T",
+      "x": 930,
+      "y": 330,
+      "s": 0.72
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "u=(1,2,3)",
+      "x": 560,
+      "y": 560,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "n"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "u=(x,y,z)",
+      "x": 1250,
+      "y": 560,
+      "size": 88,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let u be x, y, z. And let v be x prime, y prime, z prime. Now add them, place by place.",
+   "cap": "$u+v$: add *place by place*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "n",
+       "l"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "uv",
+      "type": "tex",
+      "tex": "u=(x,y,z)\\qquad v=(x',y',z')",
+      "x": 930,
+      "y": 450,
+      "size": 68,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "T(u+v)&=T(x+x',\\ y+y',\\ z+z')",
+       "&=\\big(2(x+x')+(y+y'),\\ \\ 2(y+y')-(z+z')\\big)",
+       "&=\\big((2x+y)+(2x'+y'),\\ \\ (2y-z)+(2y'-z')\\big)",
+       "&=(2x+y,\\ 2y-z)+(2x'+y',\\ 2y'-z')",
+       "&=T(u)+T(v)"
+      ],
+      "n": 1,
+      "x": 150,
+      "y": 548,
+      "size": 58,
+      "lh": 0.38
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put that into the rule. Wherever the rule says x, write x plus x prime. The same for y and z.",
+   "cap": "Into the rule: $x$ becomes *$x+x'$*, and so on.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "T",
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now sort. Everything without a prime together, and everything with a prime together.",
+   "cap": "Sort: *without* prime, and *with* prime.",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Split it into two vectors. The left one is the rule for u. The right one is the rule for v.",
+   "cap": "Split: the rule for *$u$* plus the rule for *$v$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it's T of u, plus T of v. The first condition is done.",
+   "cap": "$T(u+v)=T(u)+T(v)$. *Done.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s",
+      "n": 5
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "s",
+      "line": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second condition is shorter. c times u is c x, c y, c z. Put it into the rule.",
+   "cap": "$c\\,u=(cx,cy,cz)$, into the rule.",
+   "head": {
+    "small": "Condition 2",
+    "big": "Pull out the c"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s",
+       "uv"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k",
+      "type": "steps",
+      "lines": [
+       "T(c\\,u)&=(2cx+cy,\\ 2cy-cz)",
+       "&=c\\,(2x+y,\\ 2y-z)",
+       "&=c\\,T(u)"
+      ],
+      "n": 1,
+      "x": 420,
+      "y": 500,
+      "size": 78
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every term has a c, so pull it out. What's left is the rule for u.",
+   "cap": "Pull out *$c$*: what's left is $T(u)$.",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "k",
+      "line": 2,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then write the last sentence: both hold for all u, v and c, so T is linear. That sentence earns a mark too.",
+   "cap": "Last line: *for all $u,v,c$, so $T$ is linear.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "end",
+      "type": "text",
+      "text": "Both hold for all $u,v$ and $c$. So $T$ is *linear*.",
+      "x": 930,
+      "y": 835,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if a map is not linear? Then one counterexample is enough. Take S, which multiplies x and y.",
+   "cap": "*Not* linear: one *counterexample* is enough.",
+   "head": {
+    "small": "Not linear",
+    "big": "One counterexample is enough"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "S",
+      "type": "tex",
+      "tex": "S(x,y)=x\\cdot y",
+      "x": 930,
+      "y": 370,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One, one gives one. Double the input, two, two, and you get four. It should be two. Not linear.",
+   "cap": "$S(2,2)=4$, but $2\\cdot S(1,1)=2$. *Not linear.*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "steps",
+      "lines": [
+       "2\\cdot S(1,1)&=2\\cdot 1=2",
+       "S(2,2)&=2\\cdot 2=4"
+      ],
+      "n": 1,
+      "x": 590,
+      "y": 540,
+      "size": 84
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "a1",
+      "n": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "no",
+      "x": 1530,
+      "y": 580,
+      "size": 120
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: checking only that zero goes to zero. S does that too, and it still isn't linear.",
+   "cap": "Trap: $S(0,0)=0$ alone proves *nothing*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Zero to zero is not a proof",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "T(0)=0\\ \\Rightarrow\\ T\\text{ linear}",
+      "x": 930,
+      "y": 460,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "z2",
+      "type": "tex",
+      "tex": "T(0)\\neq 0\\ \\Rightarrow\\ T\\text{ not linear}",
+      "x": 930,
+      "y": 650,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: two letter vectors, put in, sort, split. Then pull out the c, and write the last sentence.",
+   "cap": "*Put in, sort, split.* Then pull out $c$.",
+   "head": {
+    "small": "Remember",
+    "big": "The same lines every time",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1. $T(u+v)$: put in, sort, split",
+      "x": 300,
+      "y": 430,
+      "size": 64
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2. $T(c\\,u)$: pull out $c$",
+      "x": 300,
+      "y": 555,
+      "size": 64
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3. \"for all $u,v,c$, so $T$ is *linear*\"",
+      "x": 300,
+      "y": 680,
+      "size": 64
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Linear means the map respects adding and stretching. A proof shows both with letters, so it holds for every vector.",
+  "remember": [
+   "T(u + v): put u + v into the rule, sort, split into T(u) + T(v).",
+   "T(cu): put cu into the rule and pull out c.",
+   "To show **not** linear, one counterexample is enough, or T(0) ≠ 0."
+  ],
+  "trap": "T(0) = 0 alone does not prove linearity: S(x, y) = xy sends 0 to 0 and is not linear.",
+  "check": {
+   "q": "Is T(x, y) = (x − 3y, 2x) linear? Prove it or give a counterexample.",
+   "a": "Yes. T(u + v) = ((x + x′) − 3(y + y′), 2(x + x′)) = (x − 3y, 2x) + (x′ − 3y′, 2x′) = T(u) + T(v). T(cu) = (cx − 3cy, 2cx) = c·(x − 3y, 2x) = c·T(u). Both hold for all u, v, c, so T is **linear**."
+  }
+ }
+}

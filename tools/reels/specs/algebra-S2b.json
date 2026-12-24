@@ -1,0 +1,987 @@
+{
+ "id": "algebra-S2b",
+ "course": "algebra",
+ "topic": "S2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Free variables and parameters",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra S2 · Part 2 of 2",
+  "big": "Free variables and parameters",
+  "next": "Next: the null space"
+ },
+ "lines": [
+  {
+   "say": "You eliminate, just like in part one. And suddenly the last row is all zeros. Did you do something wrong?",
+   "cap": "The last row is *all zeros*. Did you do something wrong?",
+   "head": {
+    "small": "The question",
+    "big": "What if a row disappears?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        -3,
+        1
+       ],
+       [
+        4,
+        -12,
+        4
+       ]
+      ],
+      "aug": 2,
+      "x": 620,
+      "y": 390,
+      "size": 120
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       1,
+       "$R_2-4R_1$"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No. Row two was four times row one. It told you nothing new, so it disappears.",
+   "cap": "No: row 2 was *4 times row 1*. Nothing new.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "M",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So one real equation is left, for two unknowns: x minus three y equals one.",
+   "cap": "One equation for *two unknowns*: $x-3y=1$.",
+   "head": {
+    "small": "The idea",
+    "big": "A free variable"
+   },
+   "do": [
+    [
+     0.1,
+     "move",
+     {
+      "id": "M",
+      "x": 150,
+      "y": 370,
+      "s": 0.85
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "x-3y&=1",
+       "x&=1+3y"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 480,
+      "size": 100,
+      "lh": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at the columns. The x column has a pivot. The y column has none.",
+   "cap": "$x$ has a *pivot*. The $y$ column has *none*.",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "M",
+      "mark": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       300,
+       480
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No pivot means no row fixes y. So you may choose it. That's a free variable.",
+   "cap": "No row fixes $y$, so *you choose it*: a *free variable*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "fr",
+      "type": "text",
+      "text": "$y$ is *free*",
+      "x": 1010,
+      "y": 805,
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And x follows from your choice. Move the three y to the other side: x is one plus three y.",
+   "cap": "$x$ follows: *$x=1+3y$*.",
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "e",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's see all these solutions. Choose y equals zero: x is one. That's our first point.",
+   "cap": "Choose $y=0$: the point *$(1,0)$*.",
+   "head": {
+    "small": "The picture",
+    "big": "Point plus direction"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 170,
+      "y": 740,
+      "unit": 104,
+      "xr": [
+       0,
+       8
+      ],
+      "yr": [
+       0,
+       3
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       1,
+       0
+      ],
+      "r": 16,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "x=1+3y",
+      "x": 1160,
+      "y": 380,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Choose y equals one: x is four. y equals two: x is seven. Each step goes three right and one up.",
+   "cap": "Each step: *3 right, 1 up*.",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "b",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       4,
+       1
+      ],
+      "r": 16,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       7,
+       2
+      ],
+      "r": 16,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "d1",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       1,
+       0
+      ],
+      "to": [
+       4,
+       1
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "d2",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       4,
+       1
+      ],
+      "to": [
+       7,
+       2
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write it as a starting point, plus y times a direction. That's the form the exam wants.",
+   "cap": "*Starting point* plus $y$ times a *direction*.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "ln",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       7,
+       2
+      ],
+      "to": [
+       8.2,
+       2.4
+      ],
+      "color": "cyan",
+      "head": false,
+      "dash": true,
+      "width": 6
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "v",
+      "type": "tex",
+      "tex": "\\begin{pmatrix}x\\\\y\\end{pmatrix}={\\color{yellow}{\\begin{pmatrix}1\\\\0\\end{pmatrix}}}+y\\,{\\color{orange}{\\begin{pmatrix}3\\\\1\\end{pmatrix}}}",
+      "x": 1080,
+      "y": 590,
+      "size": 74
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "a",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d1",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the exam's favourite. There's a letter in the system, and they ask: for which [a] is there one solution, none, or infinitely many?",
+   "cap": "For which $a$: *one, none or infinitely many* solutions?",
+   "head": {
+    "small": "Exam example",
+    "big": "A letter in the system"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "A",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2,
+        -3,
+        4
+       ],
+       [
+        3,
+        -1,
+        5,
+        2
+       ],
+       [
+        4,
+        1,
+        "$a^2-14$",
+        "$a+2$"
+       ]
+      ],
+      "aug": 3,
+      "x": 200,
+      "y": 360,
+      "size": 88
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "A",
+      "cells": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "color": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't be scared of the letter. Eliminate as usual. Row two minus three times row one.",
+   "cap": "Eliminate as usual: $R_2-3R_1$.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A",
+      "row": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "A",
+      "op": [
+       1,
+       "$R_2-3R_1$"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "A",
+      "row": 1,
+      "vals": [
+       0,
+       -7,
+       14,
+       -10
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row three minus four times row one. Minus fourteen plus twelve is minus two. Two minus sixteen is minus fourteen.",
+   "cap": "$R_3-4R_1$: $\\;-14-4\\cdot(-3)=-2$ and $2-4\\cdot 4=-14$.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "A",
+      "op": [
+       2,
+       "$R_3-4R_1$"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "A",
+      "row": 2,
+      "vals": [
+       0,
+       -7,
+       "$a^2-2$",
+       "$a-14$"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "A",
+      "cell": [
+       2,
+       2
+      ],
+      "color": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "A",
+      "cell": [
+       2,
+       3
+      ],
+      "color": 2,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then row three minus row two. Now everything depends on the last row.",
+   "cap": "$R_3-R_2$. Now the *last row* decides.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "A",
+      "op": [
+       2,
+       "$R_3-R_2$"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "A",
+      "row": 2,
+      "vals": [
+       0,
+       0,
+       "$a^2-16$",
+       "$a-4$"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "A",
+      "row": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Ask one question: can this pivot be zero? [a] squared minus sixteen is zero when [a] is four, or minus four.",
+   "cap": "*Can the pivot be 0?* $a^2-16=0$ for $a=4$ or $a=-4$.",
+   "head": {
+    "small": "Exam example",
+    "big": "Can the pivot be zero?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "(0\\;\\;\\;0\\;\\;\\;\\cssId{q}{a^2-16}\\;\\;|\\;\\;a-4)",
+      "x": 960,
+      "y": 340,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "r",
+      "part": "q",
+      "dur": 3
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "T",
+      "type": "table",
+      "rows": [
+       [
+        "case",
+        "last row",
+        "solutions"
+       ],
+       [
+        "$a\\neq\\pm4$",
+        "a real pivot",
+        "exactly one"
+       ],
+       [
+        "$a=-4$",
+        "$0=-8$",
+        "none"
+       ],
+       [
+        "$a=4$",
+        "$0=0$",
+        "infinitely many"
+       ]
+      ],
+      "n": 1,
+      "x": 230,
+      "y": 430,
+      "size": 52,
+      "rowh": 84,
+      "colw": [
+       380,
+       440,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Any other [a]: the pivot isn't zero, so z is fixed, then y, then x. Exactly one solution.",
+   "cap": "*$a\\neq\\pm4$*: every variable has a pivot. *One solution.*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "T",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "T",
+      "row": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "[a] equals minus four: the right side is minus eight. Zero equals minus eight is impossible. No solution.",
+   "cap": "*$a=-4$*: $0=-8$, *no solution*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "T",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "T",
+      "row": 2,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "[a] equals four: the right side is zero too. The row disappears, z is free. Infinitely many.",
+   "cap": "*$a=4$*: $0=0$, so $z$ is free. *Infinitely many.*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "T",
+      "n": 4
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "T",
+      "row": 3,
+      "color": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: dividing by [a] squared minus sixteen straight away. If it's zero, you've just divided by zero, and two cases are gone.",
+   "cap": "Trap: dividing by $a^2-16$ *before* asking if it's 0.",
+   "head": {
+    "small": "Watch out",
+    "big": "Ask before you divide",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "z=\\frac{a-4}{a^2-16}",
+      "x": 520,
+      "y": 540,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "a^2-16=0\\,?",
+      "x": 1330,
+      "y": 540,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: a column without a pivot is a variable you choose.",
+   "cap": "Column *without a pivot*: a *free variable*.",
+   "head": {
+    "small": "Remember",
+    "big": "Look at the pivots",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "f1",
+      "type": "text",
+      "text": "no pivot in the column:  *free variable*",
+      "x": 200,
+      "y": 460,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And with a letter, always ask first: can the pivot be zero?",
+   "cap": "With a letter: *can the pivot be 0?*",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "f2",
+      "type": "text",
+      "text": "a letter in the pivot:  *can it be 0?*",
+      "x": 200,
+      "y": 630,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 17,
+ "notes": {
+  "understand": "A pivot fixes its variable. A column without a pivot leaves its variable free: you choose it and the others follow, so the solutions form a starting point plus a direction. With a parameter, the letter decides whether the last pivot exists.",
+  "remember": [
+   "Free variable = column without a pivot. Write the solution as point + y · direction, one direction per free variable.",
+   "Parameter: eliminate, then ask for which values the last pivot is 0. Look at each of those values separately.",
+   "Pivot ≠ 0: one solution. Pivot 0 and right side ≠ 0: none. Pivot 0 and right side 0: infinitely many (if there is no other impossible row)."
+  ],
+  "trap": "Dividing by an expression with the parameter before checking that it can't be 0. And a² = 16 has two solutions: 4 and −4.",
+  "check": {
+   "q": "x + 3y = 2, 4x + hy = k. For which h and k is there no solution, exactly one, infinitely many?",
+   "a": "R₂ − 4R₁ gives (0, h − 12 | k − 8). **h ≠ 12**: exactly one. **h = 12, k ≠ 8**: none. **h = 12, k = 8**: infinitely many."
+  }
+ }
+}

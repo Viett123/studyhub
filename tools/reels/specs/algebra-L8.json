@@ -1,0 +1,1100 @@
+{
+ "id": "algebra-L8",
+ "course": "algebra",
+ "topic": "L8",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Satisfiable, tautology, contradiction",
+ "part": null,
+ "end": {
+  "small": "Algebra L8",
+  "big": "Satisfiable, tautology, contradiction",
+  "next": "Next: valid arguments"
+ },
+ "lines": [
+  {
+   "say": "A real exam question. If p, then q. And also: if p, then not q.",
+   "cap": "From a real exam: *$p\\to q$* and also *$p\\to\\neg q$*.",
+   "head": {
+    "small": "The question",
+    "big": "Can this ever be true?"
+   },
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\cssId{a}{(p\\to q)}\\cssId{b}{\\;\\land\\;(p\\to\\neg q)}",
+      "x": 960,
+      "y": 470,
+      "size": 120,
+      "align": "center",
+      "hide": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "f",
+      "show": "a"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "f",
+      "show": "b"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It looks impossible. p seems to lead to q, and to not q. Can it ever be true?",
+   "cap": "It looks *impossible*. Can it ever be true?",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "f",
+      "part": "a",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "f",
+      "part": "b",
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "Show that it is *satisfiable*.",
+      "x": 960,
+      "y": 670,
+      "size": 68,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every formula gives a last column in its truth table. That column decides the name.",
+   "cap": "The *last column* decides the name.",
+   "head": {
+    "small": "The idea",
+    "big": "Look down the last column"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "T",
+        "",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 150,
+      "y": 265,
+      "size": 56,
+      "rowh": 90,
+      "colw": [
+       130,
+       130,
+       385,
+       385,
+       385
+      ],
+      "tf": true,
+      "vline": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "p or not p. One of the two always holds. So it's true, true, true, true: a tautology.",
+   "cap": "All T: a *tautology*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "$p\\lor\\neg p$"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "tautology",
+      "x": 602,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "p and not p. Never both. All false: a contradiction.",
+   "cap": "No T at all: a *contradiction*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       4
+      ],
+      "val": "$p\\land\\neg p$"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "contradiction",
+      "x": 1372,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And p implies q has at least one true row. That is all satisfiable means: you can make it true.",
+   "cap": "At least one T: *satisfiable*. You *can* make it true.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "$p\\to q$"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "satisfiable",
+      "x": 987,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a tautology is satisfiable too. It has plenty of true rows.",
+   "cap": "A tautology is satisfiable *too*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "n1b",
+      "type": "text",
+      "text": "also satisfiable",
+      "x": 602,
+      "y": 862,
+      "size": 48,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       700,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the exam question. We don't need the whole table. One true row is enough, so let's hunt for it.",
+   "cap": "No full table needed: *hunt for one true row*.",
+   "head": {
+    "small": "Exam question",
+    "big": "Hunt for one true row"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\cssId{a}{(p\\to q)}\\;\\land\\;\\cssId{b}{(p\\to\\neg q)}",
+      "x": 960,
+      "y": 340,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's an and, so both parts must be true. Try p true first.",
+   "cap": "Both parts must be T. *Try $p=\\T$.*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "g",
+      "part": "a",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "part": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "$p=\\T$:",
+      "x": 250,
+      "y": 500,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then the first part needs q true. The second part needs q false. That's a clash.",
+   "cap": "$q=\\T$ and $q=\\F$: *clash*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "$q=\\T$",
+      "x": 560,
+      "y": 500,
+      "size": 76,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "g",
+      "part": "a",
+      "dur": 2
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "and  $q=\\F$",
+      "x": 800,
+      "y": 500,
+      "size": 76,
+      "color": 4
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "g",
+      "part": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1260,
+      "y": 478,
+      "size": 80
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now try p false. If p is false, the promise p implies something is never broken. It counts as true.",
+   "cap": "*Try $p=\\F$*: then $\\F\\to$ anything is T.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "$p=\\F$:",
+      "x": 250,
+      "y": 640,
+      "size": 76
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b1",
+      "type": "tex",
+      "tex": "(\\F\\to q)\\land(\\F\\to\\neg q)",
+      "x": 560,
+      "y": 640,
+      "size": 76
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "=\\T\\land\\T",
+      "x": 1230,
+      "y": 640,
+      "size": 76,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So both parts are true, whatever q is. Found it.",
+   "cap": "Both parts are T, *whatever $q$ is*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "g",
+      "part": "a",
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "g",
+      "part": "b",
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "yes",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1690,
+      "y": 618,
+      "size": 80
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write this: for p false and q true, the formula is true. So it is satisfiable. Done.",
+   "cap": "The answer: one row, and the word *satisfiable*.",
+   "gap": 1.0,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "For $p=\\F$, $q=\\T$ the formula is T, so it is *satisfiable*.",
+      "x": 250,
+      "y": 800,
+      "size": 50
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What if no row works? Take this one. p or q, and not p, and not q.",
+   "cap": "What if *no row* works?",
+   "head": {
+    "small": "The other case",
+    "big": "When every try is forced to fail"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "\\cssId{a}{(p\\lor q)}\\;\\land\\;\\cssId{b}{\\neg p}\\;\\land\\;\\cssId{c}{\\neg q}",
+      "x": 960,
+      "y": 370,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not p forces p false. Not q forces q false. But then p or q is false. No choice is left: a contradiction.",
+   "cap": "Forced: $p=\\F$, $q=\\F$. Then $p\\lor q=\\F$: *contradiction*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "c",
+      "part": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "p=\\F",
+      "x": 330,
+      "y": 560,
+      "size": 90
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "c",
+      "part": "c",
+      "dur": 2
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "q=\\F",
+      "x": 680,
+      "y": 560,
+      "size": 90
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "c",
+      "part": "a",
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "c3",
+      "type": "tex",
+      "tex": "p\\lor q=\\F",
+      "x": 1050,
+      "y": 560,
+      "size": 90,
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c4",
+      "type": "text",
+      "text": "not satisfiable: a contradiction",
+      "x": 960,
+      "y": 740,
+      "size": 68,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Checking every row works, but ten variables already mean over a thousand rows. For big formulas no efficient method is known. That is the SAT problem.",
+   "cap": "*SAT problem*: is it satisfiable? No efficient method is known.",
+   "head": {
+    "small": "Good to know",
+    "big": "The SAT problem",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "k",
+      "type": "steps",
+      "lines": [
+       "n\\text{ variables} &: \\;2^n\\text{ rows}",
+       "n=10 &: \\;1024\\text{ rows}"
+      ],
+      "n": 1,
+      "x": 480,
+      "y": 480,
+      "size": 96
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One trap. Finding one false row does not make a formula unsatisfiable. It only shows: not a tautology.",
+   "cap": "One F row only shows: *not a tautology*.",
+   "head": {
+    "small": "Watch out",
+    "big": "What one false row tells you",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "x1",
+      "type": "text",
+      "text": "one F row  $\\Rightarrow$  not satisfiable",
+      "x": 960,
+      "y": 430,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "x1"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "one F row  $\\Rightarrow$  *not a tautology*",
+      "x": 960,
+      "y": 620,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Satisfiable: show one true row. Not a tautology: show one false row.",
+   "cap": "One row is a full answer: *one T* or *one F*.",
+   "head": {
+    "small": "Remember",
+    "big": "One row, or all rows?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r",
+      "type": "table",
+      "rows": [
+       [
+        "to show",
+        "you need"
+       ],
+       [
+        "satisfiable",
+        "one T row"
+       ],
+       [
+        "not a tautology",
+        "one F row"
+       ],
+       [
+        "tautology",
+        "all rows T"
+       ],
+       [
+        "contradiction",
+        "all rows F"
+       ]
+      ],
+      "n": 1,
+      "x": 360,
+      "y": 270,
+      "size": 60,
+      "rowh": 104,
+      "colw": [
+       620,
+       580
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "r",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "r",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Tautology or contradiction: argue for all rows. Hunt first, and only then draw the table.",
+   "cap": "Tautology, contradiction: *all rows*. Hunt first, table second.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "r",
+      "n": 4
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "r",
+      "n": 5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "A formula is satisfiable if at least one choice of T and F makes it true. A tautology is true for every choice, a contradiction for none.",
+  "remember": [
+   "Satisfiable: write down one row that gives T. That is the whole proof.",
+   "Not a tautology: write down one row that gives F.",
+   "Contradiction: show that every choice is forced to fail (or give the full table)."
+  ],
+  "trap": "One F row does not mean “not satisfiable”. It only shows that the formula is not a tautology.",
+  "check": {
+   "q": "Is (p ∨ q) ∧ (¬p ∨ q) ∧ ¬q satisfiable?",
+   "a": "No. ¬q forces q = F. Then p ∨ q needs p = T, but ¬p ∨ q needs p = F. Clash, so it is a contradiction."
+  }
+ }
+}

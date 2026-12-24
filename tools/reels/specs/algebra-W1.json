@@ -1,0 +1,1189 @@
+{
+ "id": "algebra-W1",
+ "course": "algebra",
+ "topic": "W1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What is a subspace?",
+ "part": null,
+ "end": {
+  "small": "Algebra W1",
+  "big": "What is a subspace?",
+  "next": "Next: span"
+ },
+ "lines": [
+  {
+   "say": "Here's a line through zero. Its rule is: two x plus y equals zero.",
+   "cap": "A line through zero. Its rule: $2x+y=0$.",
+   "head": {
+    "small": "The question",
+    "big": "Can you leave this line?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 500,
+      "y": 560,
+      "unit": 88,
+      "xr": [
+       -4,
+       4
+      ],
+      "yr": [
+       -3,
+       3.35
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "L",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       -1.5,
+       3
+      ],
+      "to": [
+       1.5,
+       -3
+      ],
+      "head": false,
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "rule",
+      "type": "tex",
+      "tex": "2x+y=0",
+      "x": 1370,
+      "y": 400,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Walk along u. Then walk along v. You're still on the line.",
+   "cap": "Walk $u$, then $v$: *still on the line*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "u",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       -2
+      ],
+      "color": 2,
+      "label": "$u$",
+      "lpos": 0.5,
+      "ld": 44,
+      "width": 10
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "v",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       1,
+       -2
+      ],
+      "to": [
+       1.5,
+       -3
+      ],
+      "color": 3,
+      "label": "$v$",
+      "lpos": 0.5,
+      "ld": 44,
+      "width": 10
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "add: still inside",
+      "x": 1370,
+      "y": 560,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now stretch u, or flip it around. Still on the line. You can't get out.",
+   "cap": "Stretch $u$, flip $u$: *still on the line*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "v"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "u",
+      "to": [
+       1.45,
+       -2.9
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "u",
+      "to": [
+       -1.3,
+       2.6
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "scale: still inside",
+      "x": 1370,
+      "y": 690,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's all a subspace is. A set you can't leave by adding, or by scaling.",
+   "cap": "*Subspace*: a set you can't leave by *adding* or *scaling*.",
+   "head": {
+    "small": "The idea",
+    "big": "A set you can't escape"
+   },
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t2",
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "L",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Scaling includes times zero. That brings any arrow back to the origin. So zero must always be inside.",
+   "cap": "$0\\cdot u=0$, so a subspace *always contains 0*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "t1",
+       "t2"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "u",
+      "to": [
+       0.01,
+       -0.02
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "o",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       0,
+       0
+      ],
+      "r": 16
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "0\\cdot u=0",
+      "x": 1370,
+      "y": 600,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "o",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now shift the line, so the rule says equals one.",
+   "cap": "Shift the line: now $2x+y=1$.",
+   "head": {
+    "small": "The idea",
+    "big": "Shift it, and it breaks"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "u",
+       "z"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "L",
+      "to": [
+       2,
+       -3
+      ],
+      "from": [
+       -1,
+       3
+      ]
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "rule",
+      "tex": "2x+y={\\color{orange}1}"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Zero one is on it. So is one, minus one. Add them, and you land at one, zero. That's off the line!",
+   "cap": "$(0,1)+(1,-1)=(1,0)$: *off the line*.",
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "a",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "b",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       -1
+      ],
+      "color": 3,
+      "width": 9
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b2",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0
+      ],
+      "color": 3,
+      "dash": true,
+      "width": 7
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "s",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       1,
+       0
+      ],
+      "color": 4,
+      "r": 16,
+      "label": "$(1,0)$",
+      "lx": 24,
+      "ly": -22,
+      "size": 48
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "(0,1)+(1,-1)=(1,0)",
+      "x": 1370,
+      "y": 580,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And look, it misses zero. So this set is not a subspace.",
+   "cap": "It misses 0 too: *not a subspace*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "o",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "mark",
+      "kind": "no",
+      "x": 1370,
+      "y": 720,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In space it's the same. A plane through zero is a subspace. Lift it off zero, and it isn't.",
+   "cap": "In space: planes *through 0* are subspaces. Lifted off 0: no.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q",
+      "type": "plane",
+      "three": true,
+      "x": 900,
+      "y": 610,
+      "unit": 95,
+      "xr": [
+       0,
+       4
+      ],
+      "yr": [
+       0,
+       5
+      ],
+      "zr": [
+       0,
+       3
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "P",
+      "type": "poly",
+      "on": "q",
+      "pts": [
+       [
+        2,
+        -3,
+        -0.9
+       ],
+       [
+        2,
+        3,
+        0.9
+       ],
+       [
+        -2,
+        3,
+        0.9
+       ],
+       [
+        -2,
+        -3,
+        -0.9
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "o3",
+      "type": "pt",
+      "on": "q",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "r": 16
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "y3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 420,
+      "size": 110
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "P",
+      "flat": [
+       2,
+       -3,
+       0.7,
+       2,
+       3,
+       2.5,
+       -2,
+       3,
+       2.5,
+       -2,
+       -3,
+       0.7
+      ]
+     }
+    ],
+    [
+     0.62,
+     "rm",
+     {
+      "id": [
+       "y3"
+      ]
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "o3",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "n3",
+      "type": "mark",
+      "kind": "no",
+      "x": 1500,
+      "y": 420,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam you prove it with three checks. Let's do our first line. Call it H.",
+   "cap": "Exam proof: *three checks* for $H=\\{(x,y):2x+y=0\\}$.",
+   "head": {
+    "small": "In the exam",
+    "big": "Three checks"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "H",
+      "type": "tex",
+      "tex": "H=\\{(x,y):\\;2x+y=0\\}",
+      "x": 150,
+      "y": 330,
+      "size": 80
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check one. Is zero inside? Two times zero plus zero is zero. Yes.",
+   "cap": "1. Zero: $2\\cdot 0+0=0$, so $0\\in H$.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "1.  *zero*",
+      "x": 150,
+      "y": 470,
+      "size": 62
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e1",
+      "type": "tex",
+      "tex": "2\\cdot 0+0=0",
+      "x": 520,
+      "y": 470,
+      "size": 70
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "k1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1680,
+      "y": 448,
+      "size": 54
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check two, adding. Take any u and v in H. Put their sum into the rule. Is it still zero?",
+   "cap": "2. Add: take *any* $u,v\\in H$ and put $u+v$ into the rule.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "2.  *add*",
+      "x": 150,
+      "y": 600,
+      "size": 62
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e2",
+      "type": "tex",
+      "tex": "2({\\color{orange}u_1}+{\\color{green}v_1})+({\\color{orange}u_2}+{\\color{green}v_2})",
+      "x": 520,
+      "y": 600,
+      "size": 70
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Regroup it. The u part is zero, because u is on the line. The v part is zero too. So yes.",
+   "cap": "Regroup: the $u$ part is $0$ and the $v$ part is $0$.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "e2",
+      "tex": "(2{\\color{orange}u_1}+{\\color{orange}u_2})+(2{\\color{green}v_1}+{\\color{green}v_2})"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e2",
+      "tex": "(2{\\color{orange}u_1}+{\\color{orange}u_2})+(2{\\color{green}v_1}+{\\color{green}v_2})=0+0"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "k2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1680,
+      "y": 578,
+      "size": 54
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check three, scaling. Multiply u by any number c. Pull the c out, and you get c times zero. That's zero.",
+   "cap": "3. Scale: pull out $c$, and $c\\cdot 0=0$.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "3.  *scale*",
+      "x": 150,
+      "y": 730,
+      "size": 62
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "e3",
+      "type": "tex",
+      "tex": "2(c\\,u_1)+c\\,u_2",
+      "x": 520,
+      "y": 730,
+      "size": 70
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "e3",
+      "tex": "2(c\\,u_1)+c\\,u_2=c\\,(2u_1+u_2)"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "e3",
+      "tex": "2(c\\,u_1)+c\\,u_2=c\\,(2u_1+u_2)=c\\cdot 0"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "k3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1680,
+      "y": 708,
+      "size": 54
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three yeses, so H is a subspace. Write that sentence down.",
+   "cap": "So *$H$ is a subspace*. Write the conclusion!",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "con",
+      "type": "tex",
+      "tex": "\\Rightarrow\\; H\\text{ is a subspace}",
+      "x": 520,
+      "y": 850,
+      "size": 74,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To say no, one counterexample is enough. Look at all points with x at least zero.",
+   "cap": "A *no* needs one counterexample. Try $x\\geq 0$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Fast ways to say no",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "p1",
+      "type": "plane",
+      "x": 480,
+      "y": 542,
+      "unit": 82,
+      "xr": [
+       -3,
+       3
+      ],
+      "yr": [
+       -3,
+       3.35
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h",
+      "type": "poly",
+      "on": "p1",
+      "pts": [
+       [
+        0,
+        -3
+       ],
+       [
+        3,
+        -3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n1",
+      "type": "tex",
+      "tex": "x\\geq 0",
+      "x": 480,
+      "y": 868,
+      "size": 64,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Zero is inside, and adding is fine. But multiply this arrow by minus one, and you're out.",
+   "cap": "$-1\\cdot(2,0)=(-2,0)$: *out*.",
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "a1",
+      "type": "vec",
+      "on": "p1",
+      "to": [
+       2,
+       0
+      ],
+      "color": 2,
+      "width": 11
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "a1",
+      "to": [
+       -2,
+       0
+      ]
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "a1",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Or x times y equals zero. That's the two axes. Add one from each, and you fall off.",
+   "cap": "$xy=0$: $(1,0)+(0,1)=(1,1)$, *out*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p2",
+      "type": "plane",
+      "x": 1220,
+      "y": 542,
+      "unit": 82,
+      "xr": [
+       -3,
+       3
+      ],
+      "yr": [
+       -3,
+       3.35
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n2",
+      "type": "tex",
+      "tex": "xy=0",
+      "x": 1220,
+      "y": 868,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ax",
+      "type": "vec",
+      "on": "p2",
+      "from": [
+       -3,
+       0
+      ],
+      "to": [
+       3,
+       0
+      ],
+      "head": false,
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "ay",
+      "type": "vec",
+      "on": "p2",
+      "from": [
+       0,
+       -3
+      ],
+      "to": [
+       0,
+       3
+      ],
+      "head": false,
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "i",
+      "type": "vec",
+      "on": "p2",
+      "to": [
+       1,
+       0
+      ],
+      "color": 2,
+      "width": 11
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "j",
+      "type": "vec",
+      "on": "p2",
+      "from": [
+       1,
+       0
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "color": 3,
+      "width": 11
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ij",
+      "type": "pt",
+      "on": "p2",
+      "at": [
+       1,
+       1
+      ],
+      "color": 4,
+      "r": 16,
+      "label": "$(1,1)$",
+      "size": 48
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So test zero first. If zero is missing, stop: the answer is no.",
+   "cap": "Test *zero first*. Missing? Stop: *no*.",
+   "head": {
+    "small": "Remember",
+    "big": "Zero, add, scale",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  $0$ missing: *not* a subspace",
+      "x": 230,
+      "y": 430,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If it's there, check adding and scaling, with letters. Testing a few numbers proves nothing.",
+   "cap": "Then check *add* and *scale*, with letters.",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  $u+v$ still inside?",
+      "x": 230,
+      "y": 570,
+      "size": 72
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  $c\\,u$ still inside?",
+      "x": 230,
+      "y": 710,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "A subspace is a set you cannot leave by adding its vectors or multiplying them by numbers. In R² and R³ that means {0}, a line through 0, a plane through 0, or the whole space.",
+  "remember": [
+   "Three checks: 0 ∈ H; u, v ∈ H gives u + v ∈ H; u ∈ H gives cu ∈ H for every number c.",
+   "A yes is proved with letters (any u, v, c). A no needs only one counterexample.",
+   "The solutions of a homogeneous system Ax = 0 always form a subspace."
+  ],
+  "trap": "Seeing 0 in the set and stopping. x ≥ 0 contains 0 and still fails: times −1 takes you out.",
+  "check": {
+   "q": "Is H = {(x, y, z) : x − 2y + z = 0} a subspace of R³? And K = {(x, y, z) : x − 2y + z = 4}?",
+   "a": "H: yes. 0 − 2·0 + 0 = 0; for u, v ∈ H the sum gives (u₁ − 2u₂ + u₃) + (v₁ − 2v₂ + v₃) = 0 + 0 = 0; and cu gives c·0 = 0. K: no, because (0, 0, 0) gives 0 ≠ 4."
+  }
+ }
+}

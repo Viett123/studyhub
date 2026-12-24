@@ -1,0 +1,938 @@
+{
+ "id": "algebra-T1b",
+ "course": "algebra",
+ "topic": "T1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The check digit",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra T1 · Part 2 of 2",
+  "big": "The check digit",
+  "next": "Next: the gcd"
+ },
+ "lines": [
+  {
+   "say": "You type your student number, and you swap two digits by accident. How could a computer notice that?",
+   "cap": "Two digits *swapped*. How could a computer notice?",
+   "head": {
+    "small": "The question",
+    "big": "How to catch a typing mistake?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "id",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "x": 330,
+      "y": 430,
+      "cell": 130
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "id",
+      "mark": {
+       "3": 4,
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "id",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "5",
+       "4",
+       "6",
+       "7",
+       "8"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With one extra digit at the end. It's called the check digit, and you find it with mod eleven.",
+   "cap": "One extra digit at the end: the *check digit*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "id",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "mark": {
+       "3": null,
+       "4": null
+      }
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "ck",
+      "type": "tiles",
+      "cells": [
+       "?"
+      ],
+      "x": 1440,
+      "y": 430,
+      "cell": 130,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "ck",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1500,
+       490
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every place gets a weight. The first digit counts once, the second digit twice, the third three times, and so on.",
+   "cap": "Every place has a *weight*: 1, 2, 3, and so on.",
+   "head": {
+    "small": "The idea",
+    "big": "Every place has a weight"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ck"
+      ]
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "w0",
+      "type": "tex",
+      "tex": "\\times 1",
+      "x": 399,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "w1",
+      "type": "tex",
+      "tex": "\\times 2",
+      "x": 537,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "\\times 3",
+      "x": 675,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "w3",
+      "type": "tex",
+      "tex": "\\times 4",
+      "x": 813,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "w4",
+      "type": "tex",
+      "tex": "\\times 5",
+      "x": 951,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6299999999999999,
+     "add",
+     {
+      "id": "w5",
+      "type": "tex",
+      "tex": "\\times 6",
+      "x": 1089,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "w6",
+      "type": "tex",
+      "tex": "\\times 7",
+      "x": 1227,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.81,
+     "add",
+     {
+      "id": "w7",
+      "type": "tex",
+      "tex": "\\times 8",
+      "x": 1365,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Multiply, and add everything up. The rule is: the total must be zero, mod eleven.",
+   "cap": "Total $1\\cdot x_1+2\\cdot x_2+3\\cdot x_3+\\dots\\equiv 0 \\pmod{11}$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "1\\cdot x_1+2\\cdot x_2+3\\cdot x_3+\\dots\\ \\equiv\\ 0 \\pmod{11}",
+      "x": 870,
+      "y": 800,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why weights? Swap the four and the five. A plain sum doesn't change. But with weights, it does.",
+   "cap": "Why weights? A swap changes the *weighted* sum.",
+   "head": {
+    "small": "Why it works",
+    "big": "Why weights, and why eleven?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "4, 5",
+        "5, 4"
+       ],
+       [
+        "plain sum",
+        "$4+5=9$",
+        "$5+4=9$"
+       ],
+       [
+        "with weights",
+        "$4\\cdot 4+5\\cdot 5=41$",
+        "$4\\cdot 5+5\\cdot 4=40$"
+       ]
+      ],
+      "x": 290,
+      "y": 360,
+      "size": 54,
+      "rowh": 110,
+      "colw": [
+       380,
+       470,
+       470
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "t",
+      "row": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And why eleven? It's a prime, and bigger than every digit and every weight. So one wrong digit always breaks the rule.",
+   "cap": "11 is *prime* and bigger than every digit and weight.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "why",
+      "type": "tex",
+      "tex": "\\text{weight}\\cdot\\text{mistake}\\ \\not\\equiv\\ 0\\pmod{11}",
+      "x": 900,
+      "y": 800,
+      "size": 72,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "why",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The twenty-twenty final asked exactly this, for your own student number. Let's take an invented one: one to eight.",
+   "cap": "2020 final, Q9: find the check digit of *your own number*.",
+   "head": {
+    "small": "2020 final, question 9",
+    "big": "Step 1: the sum"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "id",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "x"
+      ],
+      "x": 120,
+      "y": 270,
+      "cell": 104,
+      "mark": {
+       "8": 2
+      },
+      "under": [
+       "×1",
+       "×2",
+       "×3",
+       "×4",
+       "×5",
+       "×6",
+       "×7",
+       "×8",
+       "×9"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       600,
+       320
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one, the sum. One times one, two times two, three times three, up to eight times eight.",
+   "cap": "$1\\cdot 1+2\\cdot 2+3\\cdot 3+\\dots+8\\cdot 8$",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "&1+4+9+16+25+36+49+64",
+       "&=204=18\\cdot 11+6",
+       "&\\equiv {\\color{green}{6}}\\pmod{11}"
+      ],
+      "n": 1,
+      "x": 300,
+      "y": 580,
+      "size": 80
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "id",
+      "cells": [
+       0
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "id",
+      "cells": [
+       1
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "id",
+      "cells": [
+       2
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "id",
+      "cells": [
+       7
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That makes two hundred and four. Eighteen elevens are one hundred ninety-eight, so six is left.",
+   "cap": "$204-18\\cdot 11=204-198=$ *6*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two. The check digit x stands in place nine, so it counts nine times. Six plus nine x must be zero, mod eleven.",
+   "cap": "Place 9 has weight 9: *$6+9x\\equiv 0$*.",
+   "head": {
+    "small": "2020 final, question 9",
+    "big": "Step 2: the last digit"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "id",
+      "cells": [
+       8
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "6+9x&\\equiv 0\\pmod{11}",
+       "9x&\\equiv 5\\pmod{11}"
+      ],
+      "n": 1,
+      "x": 200,
+      "y": 580,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Six plus five makes eleven. So nine x has to leave five.",
+   "cap": "$6+5=11$, so $9x$ must leave *5*.",
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "e",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now just try the digits. Nine times one leaves nine. Nine times two is eighteen, that leaves seven. Nine times three is twenty-seven, that leaves five. Found it!",
+   "cap": "Try digits: $9\\cdot 1\\to 9$, $9\\cdot 2\\to 7$, *$9\\cdot 3\\to 5$*.",
+   "do": [
+    [
+     0.14,
+     "add",
+     {
+      "id": "q",
+      "type": "steps",
+      "lines": [
+       "9\\cdot 1&=9",
+       "9\\cdot 2&=18\\equiv 7",
+       "9\\cdot 3&=27\\equiv {\\color{green}{5}}"
+      ],
+      "n": 1,
+      "x": 1160,
+      "y": 540,
+      "size": 76
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "q",
+      "n": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "q",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "q",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "id",
+      "i": 8,
+      "val": "3",
+      "mark": {
+       "8": 3
+      }
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The check digit is three. Test it: two hundred four plus twenty-seven is two hundred thirty-one. That's twenty-one elevens, exactly.",
+   "cap": "Check: $204+9\\cdot 3=231=21\\cdot 11$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "rm",
+     {
+      "id": [
+       "q",
+       "e"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "204+9\\cdot 3=231=21\\cdot 11",
+      "x": 870,
+      "y": 640,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OK"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: x is multiplied by its own place, here nine. Don't just add it. And if x comes out as ten, write a capital X.",
+   "cap": "Trap: use the *weight of the last place*. And 10 is written *X*.",
+   "head": {
+    "small": "Watch out",
+    "big": "The last digit has a weight too",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "6+x\\equiv 0",
+      "x": 520,
+      "y": 470,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "6+9x\\equiv 0",
+      "x": 1180,
+      "y": 470,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "X",
+      "type": "tex",
+      "tex": "x=10\\ \\Rightarrow\\ \\text{write X}",
+      "x": 850,
+      "y": 680,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: weights one, two, three. The sum mod eleven. Then the last digit that brings it to zero.",
+   "cap": "*Weights*, *sum mod 11*, then the digit that makes it *0*.",
+   "head": {
+    "small": "Remember",
+    "big": "Weights, sum, bring it to zero",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "1. weights 1, 2, 3, ...",
+      "x": 300,
+      "y": 420,
+      "size": 66
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "2. sum mod 11",
+      "x": 300,
+      "y": 545,
+      "size": 66
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "m3",
+      "type": "text",
+      "text": "3. last digit: bring it to *0*",
+      "x": 300,
+      "y": 670,
+      "size": 66
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "A check digit is chosen so that the weighted sum 1·x₁ + 2·x₂ + 3·x₃ + … is 0 mod 11. One wrong digit, or two neighbours swapped, always breaks that.",
+  "remember": [
+   "Find S = Σ i·xᵢ mod 11 for the number you have (k digits).",
+   "The new digit has weight k + 1: solve S + (k + 1)·x ≡ 0 (mod 11), if needed by trying x = 0, …, 10.",
+   "x = 10 is written X. ISBN-10 uses the same rule with ten places."
+  ],
+  "trap": "Adding the check digit without its weight. In place 9 it counts 9 times.",
+  "check": {
+   "q": "Sheet Q25: the first nine digits of an ISBN-10 are 0-07-119881. Find the check digit.",
+   "a": "S = 1·0 + 2·0 + 3·7 + 4·1 + 5·1 + 6·9 + 7·8 + 8·8 + 9·1 = 213 ≡ 4 (mod 11). Now 4 + 10x ≡ 0, and 10 ≡ −1, so x = **4**. Check: 213 + 40 = 253 = 23·11."
+  }
+ }
+}

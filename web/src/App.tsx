@@ -9,6 +9,7 @@ import { Today, ProgressPage } from './pages/Today';
 import { CourseHome } from './pages/CourseHome';
 import { Lesson } from './pages/Lesson';
 import { CardsPage, MatchPage, PracticePage, MocksPage, LabPage, RunPage } from './pages/Study';
+import { VideosPage } from './components/MicroVideos';
 import { TimerClock } from './components/Timer';
 import { CalendarPage } from './pages/Calendar';
 import { NoticesPage, useUnreadNotices } from './pages/Notices';
@@ -61,6 +62,7 @@ export default function App() {
     else if (r0 === 'c' && course) {
       if (!r2) page = <CourseHome course={course} />;
       else if (r2 === 't' && topic) page = <Lesson course={course} topic={topic} />;
+      else if (r2 === 'videos') page = <VideosPage course={course} vid={tid} />;
       else if (r2 === 'cards') page = <CardsPage course={course} />;
       else if (r2 === 'match') page = <MatchPage course={course} />;
       else if (r2 === 'practice') page = <PracticePage course={course} />;
@@ -116,7 +118,7 @@ export default function App() {
           <button className="searchbtn" onClick={() => setSearch(true)}><span>Search lessons</span><Kbd>Ctrl K</Kbd></button>
           <TimerClock course={course?.id ?? (r0 === 'ovaltine' ? cid : undefined)} />
         </header>
-        <motion.main key={route.slice(0, 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
+        <motion.main key={route.slice(0, r2 === 'videos' ? 3 : 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
       </div>
       {search && courses && <Search courses={[...current, ...past]} onClose={() => setSearch(false)} />}
       <UpdateToast />

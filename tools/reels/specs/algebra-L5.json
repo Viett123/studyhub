@@ -1,0 +1,1186 @@
+{
+ "id": "algebra-L5",
+ "course": "algebra",
+ "topic": "L5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Boolean functions",
+ "part": null,
+ "end": {
+  "small": "Algebra L5",
+  "big": "Boolean functions",
+  "next": "Next: equivalence and De Morgan"
+ },
+ "lines": [
+  {
+   "say": "One switch. A box with hidden wires. One lamp. In how many different ways can that box behave?",
+   "cap": "One switch, one lamp. How many *different boxes*?",
+   "head": {
+    "small": "The question",
+    "big": "What can one box do?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "sw",
+      "type": "icon",
+      "name": "toggle-right",
+      "x": 390,
+      "y": 530,
+      "size": 280,
+      "color": 3
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       560,
+       530
+      ],
+      "to": [
+       740,
+       530
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 760,
+      "y": 400,
+      "w": 400,
+      "h": 260,
+      "value": "?",
+      "size": 140,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1180,
+       530
+      ],
+      "to": [
+       1340,
+       530
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1500,
+      "y": 530,
+      "size": 270,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.04,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The switch is on or off. Call that p, true or false. The lamp is on or off too. True or false goes in, true or false comes out.",
+   "cap": "T or F goes *in*, T or F comes *out*.",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "sw"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "sw",
+      "name": "toggle-left",
+      "color": 4
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "$p$ = T or F",
+      "x": 390,
+      "y": 770,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "l",
+      "name": "lightbulb-off",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "o",
+      "type": "text",
+      "text": "T or F",
+      "x": 1500,
+      "y": 770,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.66,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ],
+    [
+     0.82,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A box like that is called a Boolean function. You already know some: not, for example, or the arrow.",
+   "cap": "*Boolean function* $f$: truth values in, one truth value out.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "b",
+      "value": "$f$"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "b",
+      "value": "$\\neg p$"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "sw",
+      "name": "toggle-right",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To know the box, test it. Switch on: what does the lamp do? Switch off: what does it do? Two rows tell you everything.",
+   "cap": "The *table* is the whole function.",
+   "head": {
+    "small": "One switch",
+    "big": "Count the possible tables"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$f_1$",
+        "$f_2$",
+        "$f_3$",
+        "$f_4$"
+       ],
+       [
+        "T",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 290,
+      "y": 300,
+      "colw": [
+       220,
+       280,
+       280,
+       280,
+       280
+      ],
+      "rowh": 130,
+      "size": 74,
+      "vline": 1
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Lamp on both times: it's always on. On, then off: the lamp copies the switch. That's p itself.",
+   "cap": "$T,T$: always on. $T,F$: this is *$p$*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "always T",
+      "x": 650,
+      "y": 780,
+      "size": 52,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "$p$",
+      "x": 930,
+      "y": 780,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Off, then on: the lamp does the opposite. That's not p. And off both times: never on.",
+   "cap": "$F,T$: this is *$\\neg p$*. $F,F$: never on.",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "$\\neg p$",
+      "x": 1210,
+      "y": 780,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "always F",
+      "x": 1490,
+      "y": 780,
+      "size": 52,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There's no fifth way. Two choices in row one, times two choices in row two. That makes four functions.",
+   "cap": "2 choices per row: $2\\cdot 2=$ *4 functions*.",
+   "gap": 1,
+   "do": [
+    [
+     0.28,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now take two switches, p and q. That gives four cases. So the table has four rows.",
+   "cap": "$p$ and $q$: $2^2=4$ rows.",
+   "head": {
+    "small": "Two switches",
+    "big": "Every row is a free choice"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$f$"
+       ],
+       [
+        "T",
+        "T",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 200,
+      "y": 280,
+      "colw": [
+       190,
+       190,
+       240
+      ],
+      "rowh": 108,
+      "size": 66,
+      "vline": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In every row the lamp can be on or off. Two choices, times two, times two, times two. Sixteen functions.",
+   "cap": "$2\\cdot 2\\cdot 2\\cdot 2=2^4=$ *16 functions*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "T or F: *2*",
+      "x": 890,
+      "y": 465,
+      "size": 62
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "T or F: *2*",
+      "x": 890,
+      "y": 573,
+      "size": 62
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "T or F: *2*",
+      "x": 890,
+      "y": 681,
+      "size": 62
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "T or F: *2*",
+      "x": 890,
+      "y": 789,
+      "size": 62
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "?"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "?"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "?"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "?"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "2^4=16",
+      "x": 1530,
+      "y": 600,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the pattern. n letters give two to the n rows. Every row doubles the count. So we get two to the power of the number of rows.",
+   "cap": "$2^n$ rows, 2 choices each: *$2^{(2^n)}$ functions*",
+   "head": {
+    "small": "The formula",
+    "big": "Two to the number of rows"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "$n$ letters",
+      "x": 230,
+      "y": 430,
+      "size": 84
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "x1",
+      "type": "arrow",
+      "from": [
+       660,
+       405
+      ],
+      "to": [
+       800,
+       405
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "bb",
+      "type": "text",
+      "text": "$2^n$ rows",
+      "x": 850,
+      "y": 430,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "bb"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "cc",
+      "type": "tex",
+      "tex": "2^{(\\cssId{k}{2^n})}\\text{ functions}",
+      "x": 960,
+      "y": 690,
+      "size": 150,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "cc",
+      "part": "k",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try three letters. Eight rows. Two to the eighth: two hundred fifty-six functions.",
+   "cap": "$n=3$: $2^3=8$ rows, $2^8=$ *256 functions*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "a",
+      "text": "$3$ letters"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "bb",
+      "text": "$2^3=8$ rows"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "cc",
+      "tex": "2^{\\cssId{k}{8}}=256\\text{ functions}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now read one from its table. The lamp is off in just one row: p true, q false. Which function is that?",
+   "cap": "One single F, at $p=T$, $q=F$. Which function?",
+   "head": {
+    "small": "Example",
+    "big": "Name the function"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$f$"
+       ],
+       [
+        "T",
+        "T",
+        "T"
+       ],
+       [
+        "T",
+        "F",
+        "F"
+       ],
+       [
+        "F",
+        "T",
+        "T"
+       ],
+       [
+        "F",
+        "F",
+        "T"
+       ]
+      ],
+      "x": 200,
+      "y": 280,
+      "colw": [
+       190,
+       190,
+       240
+      ],
+      "rowh": 108,
+      "size": 66,
+      "vline": 2
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The broken promise! It's p implies q. False only for true, then false.",
+   "cap": "F only for $T\\to F$: it is *$p\\to q$*.",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "p\\to q",
+      "x": 1270,
+      "y": 440,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now test not p, or q. In that row, not p is false, and q is false. So it fails there too, and nowhere else. Two formulas, one function.",
+   "cap": "*$\\neg p\\lor q$* has the same table: two formulas, *one* function.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "\\neg p\\lor q",
+      "x": 1270,
+      "y": 680,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "f2",
+      "tex": "\\neg T\\lor F"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "f2",
+      "tex": "F\\lor F=F"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "f2",
+      "tex": "\\neg p\\lor q"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "f1"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "f2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap in true or false questions: mixing up rows and functions. For three letters, eight is the number of rows. Not of functions.",
+   "cap": "8 is the number of *rows*, not of functions.",
+   "head": {
+    "small": "Watch out",
+    "big": "Rows are not functions",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "How many functions of 3 letters?",
+      "x": 960,
+      "y": 370,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "2^3=8",
+      "x": 530,
+      "y": 630,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.72,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "2^{8}=256",
+      "x": 1350,
+      "y": 630,
+      "size": 130,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So do it in two steps. First count the rows. Then take two to that number.",
+   "cap": "*Count the rows*, then take *2 to that number*.",
+   "head": {
+    "small": "Remember",
+    "big": "First rows, then functions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  rows: $2^n$",
+      "x": 200,
+      "y": 440,
+      "size": 84
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  functions: 2 to the number of rows, $2^{(2^n)}$",
+      "x": 200,
+      "y": 630,
+      "size": 72
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 10,
+ "notes": {
+  "understand": "A Boolean function is a box: truth values go in, one truth value comes out. Its truth table is the whole function, because every row is one free choice between T and F.",
+  "remember": [
+   "n variables: 2ⁿ rows, and 2^(2ⁿ) different Boolean functions. n = 1: 4, n = 2: 16, n = 3: 256.",
+   "Same table = same function, even if the formulas look different.",
+   "There are infinitely many formulas, but only finitely many functions of n variables."
+  ],
+  "trap": "Answering 2ⁿ when the question asks for functions. 2ⁿ is only the number of rows.",
+  "check": {
+   "q": "How many Boolean functions of p and q are T in exactly one row? Name the one that is T only for p = T, q = F.",
+   "a": "Choose the one T row out of 4: **4 functions**. The one for p = T, q = F is **p ∧ ¬q**."
+  }
+ }
+}

@@ -1,0 +1,1312 @@
+{
+ "id": "algebra-D2",
+ "course": "algebra",
+ "topic": "D2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Cramer's rule",
+ "part": null,
+ "end": {
+  "small": "Algebra D2",
+  "big": "Cramer's rule",
+  "next": "Next: vector spaces"
+ },
+ "lines": [
+  {
+   "say": "Three equations, three unknowns. But the question only asks for X two. Do you have to solve everything?",
+   "cap": "Three unknowns, but you only want *$x_2$*.",
+   "head": {
+    "small": "The question",
+    "big": "Can you get just one unknown?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "sys",
+      "type": "steps",
+      "lines": [
+       "x_1+2x_2+x_3&=-3",
+       "-2x_1+x_2-2x_3&=6",
+       "2x_1+5x_2-x_3&=3"
+      ],
+      "n": 3,
+      "x": 300,
+      "y": 440,
+      "size": 92,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "x_2=\\;?",
+      "x": 1290,
+      "y": 570,
+      "size": 120,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "w",
+      "dur": 2
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No. Cramer's rule gives you one unknown as one fraction: a determinant over a determinant.",
+   "cap": "*Cramer's rule*: one unknown, one fraction.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "fr",
+      "type": "tex",
+      "tex": "\\text{one unknown}\\;=\\;\\frac{\\cssId{a}{\\det(\\ldots)}}{\\cssId{b}{\\det A}}",
+      "x": 960,
+      "y": 580,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "fr",
+      "part": "a",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "fr",
+      "part": "b",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's see why, on a tiny system. Read it by columns: X times column one, plus Y times column two, gives B.",
+   "cap": "By columns: *$x\\,a_1+y\\,a_2=b$*",
+   "head": {
+    "small": "Why it works",
+    "big": "Compare two areas"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "2x+y&=5",
+       "x+2y&=4"
+      ],
+      "n": 2,
+      "x": 1010,
+      "y": 350,
+      "size": 92
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 200,
+      "y": 810,
+      "unit": 90,
+      "xr": [
+       0,
+       7
+      ],
+      "yr": [
+       0,
+       6
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "box",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "color": 0,
+      "fill": 0.35
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "a1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       2,
+       1
+      ],
+      "label": "$a_1$",
+      "color": "cyan",
+      "ld": 45
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       2
+      ],
+      "label": "$a_2$",
+      "color": "yellow",
+      "ld": 45
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "b",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       5,
+       4
+      ],
+      "label": "$b$",
+      "color": 2,
+      "dash": true,
+      "ld": 45
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "eq",
+      "type": "tex",
+      "tex": "x\\,\\binom21+y\\,\\binom12=\\binom54",
+      "x": 1010,
+      "y": 660,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The two columns span a box. Its area is the determinant of A: four minus one, three.",
+   "cap": "Area of the box: $\\det A=2\\cdot 2-1\\cdot 1=$ *3*",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "box",
+      "flat": [
+       0,
+       0,
+       2,
+       1,
+       3,
+       3,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "b",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "box",
+      "dur": 2.5
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "eq"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "\\text{area}&=\\det A=3",
+       "\\text{area}&=x\\cdot\\det A"
+      ],
+      "n": 1,
+      "x": 1010,
+      "y": 620,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now make the first side X times as long. Then the area is X times as big.",
+   "cap": "First side *times $x$*: the area is *times $x$*.",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "a1",
+      "to": [
+       4,
+       2
+      ],
+      "label": "$x\\,a_1$"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "box",
+      "flat": [
+       0,
+       0,
+       4,
+       2,
+       5,
+       4,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "box",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "e",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then slide that side, in the direction of column two. It lands exactly on B. And sliding doesn't change the area.",
+   "cap": "Add $y\\,a_2$: the side *slides* onto $b$. Same area!",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "rail",
+      "type": "line",
+      "pts": [
+       [
+        545,
+        660
+       ],
+       [
+        755,
+        240
+       ]
+      ],
+      "color": "yellow",
+      "dash": true,
+      "width": 4
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "a1",
+      "to": [
+       5,
+       4
+      ],
+      "label": "$b$"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "box",
+      "flat": [
+       0,
+       0,
+       5,
+       4,
+       6,
+       6,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.31,
+     "rm",
+     {
+      "id": [
+       "b"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "box",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the box made of B and column two has area X times the determinant of A. Divide, and you have X.",
+   "cap": "$\\det(b,a_2)=x\\cdot\\det A$. *Divide* to get $x$.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "e",
+       "rail"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "d1",
+      "type": "matrix",
+      "rows": [
+       [
+        5,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "bracket": "|",
+      "x": 1010,
+      "y": 530,
+      "size": 88
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "d2",
+      "type": "tex",
+      "tex": "=x\\cdot 3",
+      "x": 1330,
+      "y": 686,
+      "size": 88
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d2",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In numbers: five times two, minus one times four, is six. Six over three is two. So X is two.",
+   "cap": "$5\\cdot 2-1\\cdot 4=6$, so *$x=\\frac63=2$*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "d1",
+      "diag": true,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "d1",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "color": 2,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "d2",
+      "tex": "=6"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "d2",
+      "tex": "=6,\\;\\;x=\\tfrac{6}{3}"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "d3",
+      "type": "tex",
+      "tex": "x=2",
+      "x": 1330,
+      "y": 850,
+      "size": 100,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the whole rule. For the first unknown, replace column one by B. For the second unknown, replace column two.",
+   "cap": "Unknown number $i$: *replace column $i$ by $b$*.",
+   "head": {
+    "small": "The rule",
+    "big": "Replace one column by b"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "R",
+      "type": "tex",
+      "tex": "x_i=\\frac{\\cssId{t}{\\det A_i}}{\\cssId{u}{\\det A}}",
+      "x": 150,
+      "y": 590,
+      "size": 120
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "R",
+      "part": "t",
+      "dur": 2
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "m1",
+      "type": "matrix",
+      "rows": [
+       [
+        5,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "label": "$A_1=$",
+      "x": 1000,
+      "y": 290,
+      "size": 90
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "m1",
+      "col": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "m2",
+      "type": "matrix",
+      "rows": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "label": "$A_2=$",
+      "x": 1000,
+      "y": 590,
+      "size": 90
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "m2",
+      "col": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We divide by the determinant of A. So it must not be zero. Then there is exactly one solution.",
+   "cap": "*$\\det A\\neq 0$*: exactly one solution.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "R",
+      "part": "u",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "m1",
+       "m2"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "$\\det A\\neq 0$ :  *one solution*",
+      "x": 880,
+      "y": 500,
+      "size": 57
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If it is zero, there's no solution or infinitely many. Then use elimination.",
+   "cap": "$\\det A=0$: *none or infinitely many*. Use elimination.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "$\\det A=0$ :  none or infinitely many",
+      "x": 880,
+      "y": 640,
+      "size": 57
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "c2",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the exam question. First, the determinant of A. Go along row one.",
+   "cap": "First $\\det A$, along *row 1*.",
+   "head": {
+    "small": "Practice test, question 2",
+    "big": "Find only the second unknown"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "A",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        -2,
+        1,
+        -2
+       ],
+       [
+        2,
+        5,
+        -1
+       ]
+      ],
+      "label": "$A=$",
+      "x": 90,
+      "y": 310,
+      "size": 80
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "bb",
+      "type": "matrix",
+      "rows": [
+       [
+        -3
+       ],
+       [
+        6
+       ],
+       [
+        3
+       ]
+      ],
+      "label": "$b=$",
+      "x": 720,
+      "y": 310,
+      "size": 80
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "A",
+      "row": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One times nine, minus two times six, plus one times minus twelve. That's minus fifteen. Not zero, so there's exactly one solution.",
+   "cap": "$1\\cdot 9-2\\cdot 6+1\\cdot(-12)=$ *$-15$* $\\neq 0$",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 0
+      }
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\det A=\\cssId{a}{9}\\cssId{b}{\\,-\\,12}\\cssId{c}{\\,-\\,12}\\cssId{d}{\\,=-15}",
+      "hide": [
+       "b",
+       "c",
+       "d"
+      ],
+      "x": 330,
+      "y": 830,
+      "size": 92
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 1
+      }
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "q",
+      "show": "b"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "A",
+      "dim": {
+       "row": 0,
+       "col": 2
+      }
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "q",
+      "show": "c"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "A",
+      "dim": null
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "q",
+      "show": "d"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We want X two. So B moves into column two. The other columns stay.",
+   "cap": "$x_2$: put $b$ into *column 2*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "A",
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "bb",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "A2",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        -2,
+        1,
+        -2
+       ],
+       [
+        2,
+        5,
+        -1
+       ]
+      ],
+      "label": "$A_2=$",
+      "x": 1120,
+      "y": 310,
+      "size": 80
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "A2",
+      "rows": [
+       [
+        1,
+        -3,
+        1
+       ],
+       [
+        -2,
+        6,
+        -2
+       ],
+       [
+        2,
+        3,
+        -1
+       ]
+      ]
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1450,
+       480
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now look before you calculate. Row two is minus two times row one. The box is flat, so this determinant is zero.",
+   "cap": "$R_2=-2R_1$: the box is *flat*, $\\det A_2=$ *0*",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "A2",
+      "row": 1,
+      "dur": 3
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "A2",
+      "row": 0,
+      "dur": 2.5,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "\\det A_2=0",
+      "x": 330,
+      "y": 830,
+      "size": 92
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "z",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So X two is zero over minus fifteen. That's zero. And we never needed X one or X three.",
+   "cap": "$x_2=\\frac{0}{-15}=$ *0*. Done.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "z",
+      "tex": "x_2=\\frac{0}{-15}=0"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "z",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Careful: the determinant of A always goes at the bottom. And B replaces a column, never a row.",
+   "cap": "*$\\det A$ at the bottom*. $b$ replaces a *column*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't turn it upside down",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "x_i=\\frac{\\det A}{\\det A_i}",
+      "x": 520,
+      "y": 570,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "x_i=\\frac{\\det A_i}{\\det A}",
+      "x": 1300,
+      "y": 570,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "ok",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Use Cramer when you want one unknown, or when there's a letter in the matrix.",
+   "cap": "Cramer: *one unknown* wanted, or a *letter* in the matrix.",
+   "head": {
+    "small": "Remember",
+    "big": "When and how",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "one unknown wanted, or a letter: *Cramer*",
+      "x": 230,
+      "y": 430,
+      "size": 68
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "r1",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For all unknowns, elimination is faster. And always check first that the determinant isn't zero.",
+   "cap": "First check *$\\det A\\neq 0$*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "all unknowns: *elimination*",
+      "x": 230,
+      "y": 570,
+      "size": 68
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "first check: $\\det A\\neq 0$",
+      "x": 230,
+      "y": 710,
+      "size": 68
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "Replacing column i by b gives a box whose area is xᵢ times the area of the original box. So xᵢ is the ratio of the two determinants.",
+  "remember": [
+   "det A ≠ 0 ⇔ exactly one solution for every b.",
+   "xᵢ = det Aᵢ / det A, where Aᵢ is A with column i replaced by b.",
+   "Best for one unknown or a parameter. For everything, elimination is faster."
+  ],
+  "trap": "Using Cramer when det A = 0. Then the system has no solution or infinitely many, and only elimination decides which.",
+  "check": {
+   "q": "Solve 3x + 2y = 7, x + 4y = 9 with Cramer's rule.",
+   "a": "det A = 12 − 2 = 10. x = (7·4 − 2·9)/10 = 10/10 = 1. y = (3·9 − 7·1)/10 = 20/10 = 2. Check: 3 + 4 = 7 and 1 + 8 = 9."
+  }
+ }
+}

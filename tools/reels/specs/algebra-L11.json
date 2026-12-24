@@ -1,0 +1,809 @@
+{
+ "id": "algebra-L11",
+ "course": "algebra",
+ "topic": "L11",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Order and negation of quantifiers",
+ "part": null,
+ "end": {
+  "small": "Algebra L11",
+  "big": "Order and negation of quantifiers",
+  "next": "Next: sets"
+ },
+ "lines": [
+  {
+   "say": "Everyone has a mother. There is one mother that everyone has. Same words, but very different claims.",
+   "cap": "Everyone has a mother. *One mother* that everyone has?",
+   "head": {
+    "small": "The question",
+    "big": "Does the order matter?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "Everyone has a mother.",
+      "x": 960,
+      "y": 430,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "One mother is everyone's mother.",
+      "x": 960,
+      "y": 600,
+      "size": 80,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Draw it. For all x, there exists y: pick a person x first, then find a mother y for that person.",
+   "cap": "*$\\forall x\\,\\exists y$*: first $x$, then a $y$ *for that $x$*.",
+   "head": {
+    "small": "The idea",
+    "big": "Who is chosen first?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m1",
+      "type": "map",
+      "left": [
+       "An",
+       "Ben",
+       "Chi"
+      ],
+      "right": [
+       "Mai",
+       "Lan",
+       "Hoa"
+      ],
+      "labels": [
+       "person $x$",
+       "mother $y$"
+      ],
+      "pairs": [],
+      "x": 150,
+      "y": 420,
+      "w": 640,
+      "h": 400
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "$\\forall x\\,\\exists y$",
+      "x": 470,
+      "y": 310,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "m1",
+      "left": 0
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "m1",
+      "addPair": [
+       0,
+       0
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The next person may get a different mother. So y may depend on x.",
+   "cap": "Another $x$, another $y$: *$y$ may depend on $x$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "m1",
+      "addPair": [
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "m1",
+      "addPair": [
+       2,
+       2
+      ]
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now swap. There exists y, for all x: you fix one mother first, and she must work for everybody.",
+   "cap": "*$\\exists y\\,\\forall x$*: *one $y$* must work for every $x$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "m2",
+      "type": "map",
+      "left": [
+       "An",
+       "Ben",
+       "Chi"
+      ],
+      "right": [
+       "Mai",
+       "Lan",
+       "Hoa"
+      ],
+      "labels": [
+       "person $x$",
+       "mother $y$"
+      ],
+      "pairs": [],
+      "x": 960,
+      "y": 420,
+      "w": 640,
+      "h": 400
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "$\\exists y\\,\\forall x$",
+      "x": 1280,
+      "y": 310,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "m2",
+      "right": 1,
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "m2",
+      "addPair": [
+       0,
+       1
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "m2",
+      "addPair": [
+       1,
+       1
+      ]
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "m2",
+      "addPair": [
+       2,
+       1
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same thing with natural numbers. For all x there exists y with y bigger than x. True?",
+   "cap": "Natural numbers: *$\\forall x\\,\\exists y\\;(y>x)$*",
+   "head": {
+    "small": "With numbers",
+    "big": "Bigger than what?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "\\forall x\\,\\exists y\\;(y>x)",
+      "x": 200,
+      "y": 400,
+      "size": 96
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes. You give me x, and I answer with x plus one. That's always bigger.",
+   "cap": "*T*: take $y=x+1$.",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "T:  take $y=x+1$",
+      "x": 970,
+      "y": 400,
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now swap. One y that is bigger than every x.",
+   "cap": "Swapped: *$\\exists y\\,\\forall x\\;(y>x)$*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\exists y\\,\\forall x\\;(y>x)",
+      "x": 200,
+      "y": 620,
+      "size": 96
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That fails. x runs over all numbers, so it also hits y itself. And y is not bigger than y.",
+   "cap": "*F*: take $x=y$, then $y>y$ is false.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "F:  take $x=y$,  $y>y$ is false",
+      "x": 970,
+      "y": 620,
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1200,
+       620
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next: how do you say not? Every bird can fly. Is the opposite: no bird can fly? No, that says far too much.",
+   "cap": "Negate: *every bird can fly*.",
+   "head": {
+    "small": "Negation",
+    "big": "What breaks the claim?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "Every bird can fly.",
+      "x": 960,
+      "y": 350,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "No bird can fly.",
+      "x": 960,
+      "y": 520,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "cross",
+     {
+      "id": "n2"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One bird that can't fly is enough. So not for all becomes: there exists one that doesn't.",
+   "cap": "With $f(x)$ = “$x$ can fly”: *$\\neg\\forall$ becomes $\\exists\\neg$*. One bird is enough.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "Some bird cannot fly.",
+      "x": 960,
+      "y": 680,
+      "size": 80,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "n4",
+      "type": "tex",
+      "tex": "\\neg\\forall x\\,f(x)\\;\\equiv\\;\\exists x\\,\\neg f(x)",
+      "x": 960,
+      "y": 830,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The other way too. Not, there exists one, means: for all of them, not.",
+   "cap": "And *$\\neg\\exists$ becomes $\\forall\\neg$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "n4"
+      ]
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "n4",
+      "y": 460
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "n5",
+      "type": "tex",
+      "tex": "\\neg\\exists x\\,f(x)\\;\\equiv\\;\\forall x\\,\\neg f(x)",
+      "x": 960,
+      "y": 640,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam style, with integers. Negate: for all x there exists y with y bigger than x squared.",
+   "cap": "Negate *$\\forall x\\,\\exists y\\;(y>x^2)$*.",
+   "head": {
+    "small": "Exam style",
+    "big": "Push the not inside"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "\\neg\\,&\\forall x\\,\\exists y\\;(y>x^2)",
+       "\\equiv\\;&\\exists x\\,\\neg\\exists y\\;(y>x^2)",
+       "\\equiv\\;&\\exists x\\,\\forall y\\;\\neg(y>x^2)",
+       "\\equiv\\;&\\exists x\\,\\forall y\\;(y\\le x^2)"
+      ],
+      "n": 1,
+      "x": 430,
+      "y": 370,
+      "size": 92
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "w",
+      "line": 0,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For all and there exists are called quantifiers. Push the not to the right, past one at a time. It passes for all, which flips to exists.",
+   "cap": "*Quantifiers*: $\\forall$ and $\\exists$. Past $\\forall$: it flips to *$\\exists$*.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "w",
+      "line": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "w",
+      "line": 1,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It passes exists, which flips to for all. Now the not sits in front of the inside.",
+   "cap": "Past $\\exists$: it flips to *$\\forall$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "w",
+      "line": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       660
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Negate the inside. Not bigger means smaller or equal. Finished.",
+   "cap": "$\\neg(y>x^2)$ is *$y\\leq x^2$*.",
+   "gap": 1.0,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "w",
+      "n": 4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "w",
+      "line": 3,
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: changing the order as well. The negation flips each symbol, but x stays first and y stays second.",
+   "cap": "The trap: *flip the symbols*, never the order.",
+   "head": {
+    "small": "Watch out",
+    "big": "Flip, don't reorder",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "\\forall y\\,\\exists x\\;(y\\le x^2)",
+      "x": 960,
+      "y": 430,
+      "size": 104,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.3,
+     "cross",
+     {
+      "id": "t1"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "\\exists x\\,\\forall y\\;(y\\le x^2)",
+      "x": 960,
+      "y": 640,
+      "size": 104,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read quantifiers from left to right: what comes later may depend on what came before.",
+   "cap": "Left to right: *later may depend on earlier*.",
+   "head": {
+    "small": "Remember",
+    "big": "Order and negation",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  read left to right: later *may depend* on earlier",
+      "x": 200,
+      "y": 420,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To negate, flip every quantifier, keep the order, and negate the end.",
+   "cap": "Negate: *flip each*, *keep the order*, *negate the end*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  negate: flip each  $\\forall\\leftrightarrow\\exists$,  keep the order,",
+      "x": 200,
+      "y": 570,
+      "size": 64
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "negate the end",
+      "x": 282,
+      "y": 670,
+      "size": 64
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "In ∀x ∃y the y may be a different one for each x. In ∃y ∀x a single y has to work for every x, which is a much stronger claim.",
+  "remember": [
+   "¬∀x f(x) ≡ ∃x ¬f(x) and ¬∃x f(x) ≡ ∀x ¬f(x).",
+   "Several quantifiers: flip each one from left to right, keep the order, negate the inside.",
+   "Opposites: > and ≤, < and ≥, = and ≠. Also ¬(p → q) is p ∧ ¬q."
+  ],
+  "trap": "The negation of “every bird can fly” is not “no bird can fly”. It is “some bird cannot fly”.",
+  "check": {
+   "q": "Integers. Negate ∃x ∀y (x + y = 5). Which one is true, the statement or its negation?",
+   "a": "Negation: ∀x ∃y (x + y ≠ 5). The negation is true: for any x take y = 6 − x, then x + y = 6 ≠ 5. So the statement is false."
+  }
+ }
+}

@@ -1,0 +1,1261 @@
+{
+ "id": "algebra-L7",
+ "course": "algebra",
+ "topic": "L7",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "DNF and CNF",
+ "part": null,
+ "end": {
+  "small": "Algebra L7",
+  "big": "DNF and CNF",
+  "next": "Next: satisfiable or not"
+ },
+ "lines": [
+  {
+   "say": "Here is a truth table. But the formula that made it is lost.",
+   "cap": "A truth table, but its *formula is lost*.",
+   "head": {
+    "small": "The question",
+    "big": "Can you rebuild the formula?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$f$"
+       ],
+       [
+        "T",
+        "T",
+        "T"
+       ],
+       [
+        "T",
+        "F",
+        "F"
+       ],
+       [
+        "F",
+        "T",
+        "F"
+       ],
+       [
+        "F",
+        "F",
+        "T"
+       ]
+      ],
+      "n": 1,
+      "x": 300,
+      "y": 300,
+      "size": 54,
+      "rowh": 92,
+      "colw": [
+       150,
+       150,
+       170
+      ],
+      "tf": true,
+      "vline": 2
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "f=\\;?",
+      "x": 1150,
+      "y": 570,
+      "size": 150,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can always rebuild one, just from the table. There are even two ways.",
+   "cap": "You can always rebuild one. *Two ways*:",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way one: describe the true rows. Way two: forbid the false rows.",
+   "cap": "Describe the *true rows*, or forbid the *false rows*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "1.  describe the T rows",
+      "x": 960,
+      "y": 470,
+      "size": 66,
+      "color": 3
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "color": 3
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "color": 3
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "2.  forbid the F rows",
+      "x": 960,
+      "y": 620,
+      "size": 66,
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with the first true row. Here p is true and q is true.",
+   "cap": "First T row: $p=\\T$, $q=\\T$.",
+   "head": {
+    "small": "Way 1: DNF",
+    "big": "Describe the true rows",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$f$",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "T",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "T",
+        "",
+        ""
+       ]
+      ],
+      "x": 130,
+      "y": 300,
+      "size": 54,
+      "rowh": 92,
+      "colw": [
+       105,
+       105,
+       125,
+       225,
+       225
+      ],
+      "tf": true,
+      "vline": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       500,
+       440
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write: p and q. An and is picky. It is true only when every part is true.",
+   "cap": "*$p\\land q$*: an *and* is true only if every part is true.",
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "$p\\land q$"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it catches this row, and no other row.",
+   "cap": "It catches *this row only*.",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "color": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The other true row is false, false. Which and is true there? Not p, and not q.",
+   "cap": "T row (F, F): *$\\neg p\\land\\neg q$*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       4
+      ],
+      "val": "$\\neg p\\land\\neg q$"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our f is true in the first row, or in the last row. So join the pieces with or.",
+   "cap": "First row *or* last row: join with *$\\lor$*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "color": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "(p\\land q)\\;{\\color{green}\\lor}\\;(\\neg p\\land\\neg q)",
+      "x": 1385,
+      "y": 470,
+      "size": 70,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That is the DNF, the disjunctive normal form. Disjunction is just the formal word for or.",
+   "cap": "*DNF* (disjunctive normal form): an *or* of ands.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "dl",
+      "type": "text",
+      "text": "DNF:  or of ands",
+      "x": 1385,
+      "y": 360,
+      "size": 64,
+      "color": 3,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "OR"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "d"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way two looks only at the false rows. We want a formula that forbids them.",
+   "cap": "Now only the *false rows*: forbid them.",
+   "head": {
+    "small": "Way 2: CNF",
+    "big": "Forbid the false rows",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "d",
+       "dl"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "d",
+      "fade": 0.35
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "dl",
+      "fade": 0.35
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "u",
+      "type": "table",
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$f$",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "T",
+        "T",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "F",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "T",
+        "",
+        ""
+       ]
+      ],
+      "x": 130,
+      "y": 300,
+      "size": 54,
+      "rowh": 92,
+      "colw": [
+       105,
+       105,
+       125,
+       225,
+       225
+      ],
+      "tf": true,
+      "vline": 2
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "u",
+      "row": 2,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "u",
+      "row": 3,
+      "color": 4,
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For that we need an or. An or is false only when every part is false.",
+   "cap": "An *or* is false only if *every part is false*.",
+   "do": [
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "o",
+      "type": "tex",
+      "tex": "\\F\\lor\\F=\\F",
+      "x": 1385,
+      "y": 690,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take the row true, false. We want both parts to be false here.",
+   "cap": "Row (T, F): make *both parts false* here.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "o"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "u",
+      "row": 2,
+      "color": 4,
+      "dur": 4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       300,
+       520
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "p is true, so flip it: not p. q is already false, so keep q.",
+   "cap": "$p=\\T$: flip, *$\\neg p$*. $q=\\F$: keep, *$q$*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       0
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "$\\neg p\\lor q$"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       1
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the other three rows, not p or q is true. So it kills exactly one row.",
+   "cap": "$\\neg p\\lor q$ kills *exactly this row*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       3
+      ],
+      "color": 4,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same for the row false, true. Keep p, flip q: p or not q.",
+   "cap": "Row (F, T): *$p\\lor\\neg q$*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "u",
+      "row": 3,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       0,
+       4
+      ],
+      "val": "$p\\lor\\neg q$"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.79,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.94,
+     "set",
+     {
+      "id": "u",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "f must avoid the first bad row and the second one. So join with and. That is the CNF, an and of ors.",
+   "cap": "Join with *$\\land$*. *CNF* (conjunctive normal form): an *and* of ors.",
+   "gap": 1.0,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "(\\neg p\\lor q)\\;{\\color{red}\\land}\\;(p\\lor\\neg q)",
+      "x": 1385,
+      "y": 730,
+      "size": 70,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "cl",
+      "type": "text",
+      "text": "CNF:  and of ors",
+      "x": 1385,
+      "y": 620,
+      "size": 64,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "d",
+      "fade": 1
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "dl",
+      "fade": 1
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three variables work the same way. Say f is false in the row true, true, false.",
+   "cap": "Three variables: $f$ is F in row *(T, T, F)*.",
+   "head": {
+    "small": "Exam style",
+    "big": "Three variables, one row"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "table",
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$r$",
+        "$f$"
+       ],
+       [
+        "T",
+        "T",
+        "F",
+        "F"
+       ]
+      ],
+      "x": 250,
+      "y": 330,
+      "size": 64,
+      "rowh": 110,
+      "colw": [
+       150,
+       150,
+       150,
+       150
+      ],
+      "tf": true,
+      "vline": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "CNF: flip the true ones, keep the false one. Not p, or not q, or r.",
+   "cap": "Flip T, keep F: *$\\neg p\\lor\\neg q\\lor r$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "b",
+      "row": 1,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\cssId{a}{\\neg p}\\cssId{b}{\\lor\\neg q}\\cssId{c}{\\lor r}",
+      "x": 1000,
+      "y": 505,
+      "size": 100,
+      "hide": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "show": "a"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "g",
+      "show": "b"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "g",
+      "show": "c"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to forget the flip. p and q and not r describes this row. It doesn't forbid it.",
+   "cap": "The trap: *forgetting the flip*. This describes the row, it doesn't forbid it.",
+   "head": {
+    "small": "Watch out",
+    "big": "False rows need the flip",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "p\\land q\\land\\neg r",
+      "x": 1000,
+      "y": 690,
+      "size": 100,
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: true rows, copy the row with and, then join with or.",
+   "cap": "*T rows*: copy with $\\land$, join with $\\lor$ (DNF).",
+   "head": {
+    "small": "Remember",
+    "big": "Copy or flip?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "k",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "rows",
+        "inside",
+        "between"
+       ],
+       [
+        "DNF",
+        "T",
+        "copy, $\\land$",
+        "$\\lor$"
+       ],
+       [
+        "CNF",
+        "F",
+        "flip, $\\lor$",
+        "$\\land$"
+       ]
+      ],
+      "n": 2,
+      "x": 270,
+      "y": 330,
+      "size": 64,
+      "rowh": 130,
+      "colw": [
+       260,
+       260,
+       500,
+       330
+      ],
+      "tf": true,
+      "vline": 1
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "k",
+      "row": 1,
+      "color": 3,
+      "dur": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "False rows, flip the row with or, then join with and.",
+   "cap": "*F rows*: flip with $\\lor$, join with $\\land$ (CNF).",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "k",
+      "row": 2,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 16,
+ "notes": {
+  "understand": "A DNF describes the rows where f is T: one “and” per T row. A CNF forbids the rows where f is F: one “or” per F row, built to be false on exactly that row.",
+  "remember": [
+   "DNF: T rows, copy the row (p if T, ¬p if F) with ∧, join the rows with ∨.",
+   "CNF: F rows, flip the row (¬p if T, p if F) with ∨, join the rows with ∧.",
+   "Both formulas have the same truth table as f, so they are equivalent."
+  ],
+  "trap": "Using the F rows without flipping. For the F row (T, F) the clause is ¬p ∨ q, not p ∨ ¬q.",
+  "check": {
+   "q": "Find a DNF and a CNF of p ⊕ q (true when exactly one of p, q is true).",
+   "a": "T rows (T,F) and (F,T): DNF (p ∧ ¬q) ∨ (¬p ∧ q). F rows (T,T) and (F,F): CNF (¬p ∨ ¬q) ∧ (p ∨ q)."
+  }
+ }
+}

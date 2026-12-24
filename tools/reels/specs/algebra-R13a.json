@@ -1,0 +1,928 @@
+{
+ "id": "algebra-R13a",
+ "course": "algebra",
+ "topic": "R13",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Equivalence relations",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra R13 · Part 1 of 2",
+  "big": "Equivalence relations",
+  "next": "Next: classes and partitions"
+ },
+ "lines": [
+  {
+   "say": "Two, seven, twelve, four and nine. Which of these numbers are the same kind?",
+   "cap": "$2,\\ 7,\\ 12,\\ 4,\\ 9$: which ones are the *same kind*?",
+   "head": {
+    "small": "The question",
+    "big": "What does \"same kind\" mean?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "A",
+      "type": "graph",
+      "nodes": {
+       "2": [
+        330,
+        690
+       ],
+       "7": [
+        560,
+        420
+       ],
+       "12": [
+        790,
+        690
+       ]
+      },
+      "r": 62,
+      "size": 58
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "B",
+      "type": "graph",
+      "nodes": {
+       "4": [
+        1200,
+        560
+       ],
+       "9": [
+        1500,
+        560
+       ]
+      },
+      "r": 62,
+      "size": 58
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Divide each one by five. Two, seven and twelve all leave remainder two.",
+   "cap": "Divide by 5: $2,\\ 7,\\ 12$ leave *remainder 2*.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "A",
+      "node": "2"
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "A",
+      "node": "7"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "A",
+      "node": "12"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "SA",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 572,
+      "w": 840,
+      "h": 610,
+      "color": 0,
+      "label": "remainder 2",
+      "lx": -270,
+      "ly": -245,
+      "size": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four and nine leave remainder four. So here we have two kinds.",
+   "cap": "$4$ and $9$ leave *remainder 4*. Two kinds.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "B",
+      "node": "4"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "B",
+      "node": "9"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "SB",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1350,
+      "y": 572,
+      "w": 640,
+      "h": 400,
+      "color": 2,
+      "label": "remainder 4",
+      "lx": -165,
+      "ly": -140,
+      "size": 44
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now draw an arrow whenever two numbers are the same kind. What must these arrows do?",
+   "cap": "Arrow $a\\to b$: *same kind*. What must these arrows do?",
+   "head": {
+    "small": "The idea",
+    "big": "Three things that must be true"
+   },
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "A",
+      "addEdge": "2>7",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First: every number is the same kind as itself. So everyone gets a loop. That is reflexive.",
+   "cap": "Everyone is like itself: *reflexive*.",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "A",
+      "addEdge": "2>2",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "A",
+      "addEdge": "7>7",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "A",
+      "addEdge": "12>12",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "B",
+      "addEdge": [
+       "4>4",
+       "9>9"
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second: if two is like seven, then seven is like two. Every arrow comes with one back. That is symmetric.",
+   "cap": "$2\\to 7$ forces $7\\to 2$: *symmetric*.",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "A",
+      "edge": "2>7"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "A",
+      "addEdge": "7>2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "B",
+      "addEdge": "4>9",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "B",
+      "addEdge": "9>4",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third: two is like seven, and seven is like twelve. Then two is like twelve. That is transitive.",
+   "cap": "$2\\to 7\\to 12$ forces $2\\to 12$: *transitive*.",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "A",
+      "edge": "2>7"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "A",
+      "addEdge": [
+       "7>12",
+       "12>7"
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "A",
+      "addEdge": [
+       "2>12",
+       "12>2"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A relation with all three is called an equivalence relation. It is the exact way to say: same kind.",
+   "cap": "All three: *equivalence relation*, the exact way to say same kind.",
+   "gap": 0.95,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "SA",
+      "dur": 3
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "SB",
+      "dur": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam you must prove it. Same remainder? Subtract, and it cancels. So five divides the difference, like seven minus two.",
+   "cap": "The remainder cancels: $5\\mid (a-b)$, read *5 divides $a-b$*.",
+   "head": {
+    "small": "Exam task",
+    "big": "Show it is an equivalence relation"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "def",
+      "type": "tex",
+      "tex": "a\\sim b\\iff 5\\mid (a-b)",
+      "x": 960,
+      "y": 430,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "ex",
+      "type": "tex",
+      "tex": "7-2=5\\cdot 1",
+      "x": 960,
+      "y": 640,
+      "size": 90,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1000,
+       600
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can't test every number. So take letters that can be any number, and write three short proofs.",
+   "cap": "Not every number: *any letters* $a,\\ b,\\ c\\in\\Z$. Three short proofs.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ex"
+      ]
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "def",
+      "x": 960,
+      "y": 330,
+      "s": 0.72
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "Reflexive",
+      "x": 130,
+      "y": 455,
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "Symmetric",
+      "x": 130,
+      "y": 580,
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t3",
+      "type": "text",
+      "text": "Transitive",
+      "x": 130,
+      "y": 705,
+      "size": 56,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reflexive. We need [a] minus [a]. That is zero, and zero is five times zero. So [a] is related to itself.",
+   "cap": "$a-a=0=5\\cdot 0$, so *$a\\sim a$*.",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "a-a=0=5\\cdot 0\\;\\Rightarrow\\; a\\sim a",
+      "x": 560,
+      "y": 455,
+      "size": 66
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Symmetric. Start with what you know: [a] minus b is five times some whole number k.",
+   "cap": "Start from what you *know*: $a-b=5k$.",
+   "do": [
+    [
+     0,
+     "hl",
+     {
+      "id": "t2",
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "a-b=5k",
+      "x": 560,
+      "y": 580,
+      "size": 66
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Turn it around: b minus [a] is five times minus k. Still a multiple of five. So b is related to [a].",
+   "cap": "Turn it around: $b-a=5\\cdot(-k)$, so *$b\\sim a$*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "p2",
+      "tex": "a-b=5k\\;\\Rightarrow\\; b-a=5(-k)\\;\\Rightarrow\\; b\\sim a"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Transitive. Now you know two things: [a] minus b is five k, and b minus c is five m.",
+   "cap": "You know *two* things: $a-b=5k$ and $b-c=5m$.",
+   "do": [
+    [
+     0,
+     "hl",
+     {
+      "id": "t3",
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p3",
+      "type": "tex",
+      "tex": "a-b=5k,\\quad b-c=5m",
+      "x": 560,
+      "y": 705,
+      "size": 66
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Add them, and the b disappears. [a] minus c is five times the sum of k and m. So [a] is related to c.",
+   "cap": "*Add*: the $b$ cancels. $a-c=5(k+m)$, so *$a\\sim c$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "p4",
+      "type": "tex",
+      "tex": "\\text{add: }\\; a-c=5(k+m)\\;\\Rightarrow\\; a\\sim c",
+      "x": 560,
+      "y": 825,
+      "size": 66
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "p3"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another real exam rule: two bit strings are related when they have the same number of ones.",
+   "cap": "Exam rule: $s\\sim t$ when they have the *same number of 1s*.",
+   "head": {
+    "small": "Recognise it",
+    "big": "The rule says \"the same ...\""
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s1",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 330,
+      "y": 330,
+      "cell": 120,
+      "mark": {
+       "1": 3,
+       "2": 3
+      }
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 1160,
+      "y": 330,
+      "cell": 120,
+      "mark": {
+       "0": 3,
+       "2": 3
+      }
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "sim",
+      "type": "tex",
+      "tex": "\\sim",
+      "x": 930,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same count is about equal numbers. So the three proofs are one line each.",
+   "cap": "Write $w(s)$ for the number of 1s: only *equal numbers*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "&w(s)=w(s)",
+       "&w(s)=w(t)\\Rightarrow w(t)=w(s)",
+       "&w(s)=w(t),\\; w(t)=w(u)\\Rightarrow w(s)=w(u)"
+      ],
+      "n": 1,
+      "x": 330,
+      "y": 590,
+      "size": 64
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: proving it with examples. Seven and two work both ways. That says nothing about the other numbers.",
+   "cap": "The trap: an *example* is not a proof.",
+   "head": {
+    "small": "Watch out",
+    "big": "Use letters, not examples",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "7\\sim 2\\text{ and }2\\sim 7\\text{, so symmetric}",
+      "x": 960,
+      "y": 430,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write it with letters. Assume [a] is related to b, and show that b is related to [a].",
+   "cap": "*Assume* $a\\sim b$. *Show* $b\\sim a$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "\\text{Let }a\\sim b.\\;\\text{ Then }\\dots\\text{ so }b\\sim a.",
+      "x": 960,
+      "y": 650,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So remember. Same kind means three proofs: to itself, back again, and the shortcut. Then write: so it is an equivalence relation.",
+   "cap": "*Itself, back again, shortcut*. Then write the conclusion.",
+   "head": {
+    "small": "Remember",
+    "big": "Three proofs, one conclusion",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "a\\sim a",
+      "x": 560,
+      "y": 380,
+      "size": 92
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "itself",
+      "x": 1080,
+      "y": 380,
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "a\\sim b\\Rightarrow b\\sim a",
+      "x": 290,
+      "y": 540,
+      "size": 92
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "back again",
+      "x": 1080,
+      "y": 540,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "a\\sim b,\\; b\\sim c\\Rightarrow a\\sim c",
+      "x": 130,
+      "y": 700,
+      "size": 92
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "shortcut",
+      "x": 1080,
+      "y": 700,
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "An equivalence relation is the exact way to say \"these two are the same kind\". Same kind always works with itself, in both directions, and in chains: that is reflexive, symmetric and transitive.",
+  "remember": [
+   "Reflexive: show a ~ a. Symmetric: assume a ~ b, show b ~ a. Transitive: assume a ~ b and b ~ c, show a ~ c.",
+   "For a ≡ b (mod n) write the difference as n·k. Then flip the sign (symmetric) and add the two equations (transitive).",
+   "A rule \"a and b have the same ...\" is an equivalence relation. Finish with: all three hold, so R is an equivalence relation."
+  ],
+  "trap": "Checking examples instead of proving it for any letters. An example can only show that a property fails, never that it always holds.",
+  "check": {
+   "q": "On X = {1, 2, 3}, let R = {(1,1), (2,2), (3,3), (1,2), (2,1), (2,3), (3,2)}. Is R an equivalence relation?",
+   "a": "No. It is reflexive (all three loops) and symmetric (every pair also appears reversed). But (1,2) and (2,3) are in R and (1,3) is not, so it is **not transitive**."
+  }
+ }
+}

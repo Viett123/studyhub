@@ -1,0 +1,1088 @@
+{
+ "id": "algebra-R5",
+ "course": "algebra",
+ "topic": "R5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Cartesian product and counting",
+ "part": null,
+ "end": {
+  "small": "Algebra R5",
+  "big": "Cartesian product and counting",
+  "next": "Next: sets as bit strings"
+ },
+ "lines": [
+  {
+   "say": "A small menu: two dishes and three drinks. You take one of each. How many different meals are there?",
+   "cap": "Two dishes, three drinks. *How many different meals?*",
+   "head": {
+    "small": "The question",
+    "big": "How many meals?"
+   },
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "d1",
+      "type": "icon",
+      "name": "soup",
+      "x": 430,
+      "y": 400,
+      "size": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "d2",
+      "type": "icon",
+      "name": "salad",
+      "x": 430,
+      "y": 680,
+      "size": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e1",
+      "type": "icon",
+      "name": "coffee",
+      "x": 960,
+      "y": 540,
+      "size": 180,
+      "color": 2
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "e2",
+      "type": "icon",
+      "name": "cup-soda",
+      "x": 1210,
+      "y": 540,
+      "size": 180,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "e3",
+      "type": "icon",
+      "name": "milk",
+      "x": 1460,
+      "y": 540,
+      "size": 180,
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's not guess. Call the dishes one and two, and the drinks [a], b and c.",
+   "cap": "Dishes $X=\\{1,2\\}$, drinks $Y=\\{a,b,c\\}$.",
+   "head": {
+    "small": "The idea",
+    "big": "Put them in a grid"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "X=\\{1,2\\}",
+      "x": 1080,
+      "y": 440,
+      "size": 96,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "Y=\\{a,b,c\\}",
+      "x": 1080,
+      "y": 610,
+      "size": 96,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r0",
+      "type": "text",
+      "text": "$1$",
+      "x": 220,
+      "y": 477,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "$2$",
+      "x": 220,
+      "y": 683,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "h0",
+      "type": "text",
+      "text": "$a$",
+      "x": 406.0,
+      "y": 325,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "$b$",
+      "x": 612.0,
+      "y": 325,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.94,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "$c$",
+      "x": 818.0,
+      "y": 325,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One row for each dish, one column for each drink. Every crossing is one meal. This one is dish one with drink [a].",
+   "cap": "Every *crossing* is one meal: $(1,a)$ is dish 1 with drink $a$.",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "r0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "r1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "h0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "h1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "h2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t0",
+      "type": "tiles",
+      "cells": [
+       "$(1,a)$",
+       "",
+       ""
+      ],
+      "x": 310,
+      "y": 355,
+      "cell": 192,
+      "gap": 14,
+      "size": 64
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t0",
+      "cells": [
+       0
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       420,
+       450
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "We call that an ordered pair. The dish always comes first, the drink second. That's why it gets round brackets.",
+   "cap": "An *ordered pair*: first from $X$, second from $Y$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "x",
+       "y"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "pr",
+      "type": "tex",
+      "tex": "(\\,\\cssId{f}{{\\color{blue}{1}}}\\,,\\,\\cssId{s}{{\\color{orange}{a}}}\\,)",
+      "x": 1400,
+      "y": 520,
+      "size": 170,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "pr",
+      "part": "f",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "pr",
+      "part": "s",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fill the grid. One with [a], b, c. Two with [a], b, c.",
+   "cap": "Fill the grid, *row by row*.",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t0",
+      "i": 1,
+      "val": "$(1,b)$"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "t0",
+      "i": 2,
+      "val": "$(1,c)$"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t1",
+      "type": "tiles",
+      "cells": [
+       "$(2,a)$",
+       "",
+       ""
+      ],
+      "x": 310,
+      "y": 561,
+      "cell": 192,
+      "gap": 14,
+      "size": 64
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t1",
+      "i": 1,
+      "val": "$(2,b)$"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t1",
+      "i": 2,
+      "val": "$(2,c)$"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The set of all these pairs is the Cartesian product, X cross Y.",
+   "cap": "All pairs together: the *Cartesian product* $X\\times Y$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "pr"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t0",
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "xy",
+      "type": "tex",
+      "tex": "X\\times Y",
+      "x": 1400,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why do we multiply to count them? You have two rows. And every row has three pairs.",
+   "cap": "*2 rows*, and every row has *3 pairs*.",
+   "head": {
+    "small": "Counting",
+    "big": "Why we multiply"
+   },
+   "do": [
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t0",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k1",
+      "type": "tex",
+      "tex": "3+3=2\\cdot 3=6",
+      "x": 1400,
+      "y": 600,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the size of X cross Y is the size of X times the size of Y.",
+   "cap": "$|X\\times Y|=|X|\\cdot|Y|$",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "|X\\times Y|=|X|\\cdot|Y|",
+      "x": 1400,
+      "y": 745,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With five and four elements, that's twenty pairs. And if one set is empty, there's nothing to pair with. So no pairs at all.",
+   "cap": "$5\\cdot 4=20$ pairs. And *$X\\times\\emptyset=\\emptyset$*: nothing to pair with.",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "k1",
+      "tex": "5\\cdot 4=20"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "k1",
+      "tex": "X\\times\\emptyset=\\emptyset"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t0",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "h0",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "h1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "h2",
+      "fade": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now turn it round: Y cross X. The drink comes first. You still get six, but they are different pairs.",
+   "cap": "$Y\\times X$: also 6, but *different pairs*.",
+   "head": {
+    "small": "Watch the order",
+    "big": "Turned round is not the same"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "k1",
+       "k2"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "xy",
+      "tex": "Y\\times X"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "t0",
+      "fade": 1
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "t1",
+      "fade": 1
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h0",
+      "fade": 1
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h1",
+      "fade": 1
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "h2",
+      "fade": 1
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t0",
+      "cells": [
+       "$(a,1)$",
+       "$(b,1)$",
+       "$(c,1)$"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t1",
+      "cells": [
+       "$(a,2)$",
+       "$(b,2)$",
+       "$(c,2)$"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ne",
+      "type": "tex",
+      "tex": "(a,1)\\neq(1,a)",
+      "x": 1400,
+      "y": 630,
+      "size": 96,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You know this from points in the plane. One right, two up is here. Two right, one up is somewhere else.",
+   "cap": "Points in the plane: *$(1,2)\\neq(2,1)$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 700,
+      "y": 790,
+      "unit": 150,
+      "xr": [
+       0,
+       4
+      ],
+      "yr": [
+       0,
+       3
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p1",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       1,
+       2
+      ],
+      "label": "$(1,2)$",
+      "size": 60,
+      "r": 16
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "p2",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       2,
+       1
+      ],
+      "label": "$(2,1)$",
+      "size": 60,
+      "r": 16,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam-style one. [A] is zero, one. B is x, y, z. How many elements does [A] cross B cross [A] have?",
+   "cap": "$A=\\{0,1\\}$, $B=\\{x,y,z\\}$. How big is *$A\\times B\\times A$*?",
+   "head": {
+    "small": "Example",
+    "big": "Three sets, three slots"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "A=\\{0,1\\}\\qquad B=\\{x,y,z\\}",
+      "x": 960,
+      "y": 340,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 420,
+      "y": 430,
+      "w": 300,
+      "h": 170,
+      "value": "",
+      "label": "from $A$",
+      "ls": 48,
+      "color": 0,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 810,
+      "y": 430,
+      "w": 300,
+      "h": 170,
+      "value": "",
+      "label": "from $B$",
+      "ls": 48,
+      "color": 2,
+      "size": 72
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1200,
+      "y": 430,
+      "w": 300,
+      "h": 170,
+      "value": "",
+      "label": "from $A$",
+      "ls": 48,
+      "color": 0,
+      "size": 72
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of three slots to fill. Two ways for the first, three for the second, two for the third.",
+   "cap": "Three *slots*: 2 ways, 3 ways, 2 ways.",
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "s1",
+      "value": "2 ways"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s2",
+      "value": "3 ways"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "s3",
+      "value": "2 ways"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two times three times two is twelve. One of the twelve is: zero, x, one.",
+   "cap": "$2\\cdot 3\\cdot 2=12$. One of them: *$(0,x,1)$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "res",
+      "type": "tex",
+      "tex": "2\\cdot 3\\cdot 2=12",
+      "x": 960,
+      "y": 750,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "s1",
+      "value": "$0$"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "s2",
+      "value": "$x$"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "s3",
+      "value": "$1$"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "12"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: curly brackets instead of round ones. In a set, order doesn't count. In a pair, it does.",
+   "cap": "The trap: *$\\{1,2\\}$ is a set*, *$(1,2)$ is a pair*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Round brackets for pairs",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "X\\times Y=\\{\\,\\{1,a\\},\\,\\{1,b\\},\\dots\\}",
+      "x": 960,
+      "y": 380,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.32,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g1",
+      "type": "tex",
+      "tex": "\\{1,2\\}=\\{2,1\\}",
+      "x": 520,
+      "y": 610,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "(1,2)\\neq(2,1)",
+      "x": 1330,
+      "y": 610,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: first from X, second from Y, round brackets. And to count, multiply the sizes.",
+   "cap": "First from $X$, second from $Y$. To count, *multiply*.",
+   "head": {
+    "small": "Remember",
+    "big": "Pairs in a grid",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "(\\,x,\\,y\\,)\\qquad x\\in X,\\ y\\in Y",
+      "x": 960,
+      "y": 440,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "|X\\times Y|=|X|\\cdot|Y|",
+      "x": 960,
+      "y": 670,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "X × Y is the set of all ordered pairs (x, y): the first part comes from X, the second from Y. Picture a grid with a row for every x and a column for every y; each crossing is one pair.",
+  "remember": [
+   "|X × Y| = |X| · |Y| for finite sets: |X| rows with |Y| pairs each.",
+   "Order matters: (a, b) ≠ (b, a) unless a = b. In general X × Y ≠ Y × X, but both have the same size.",
+   "If one of the sets is empty, there are no pairs at all: X × ∅ = ∅."
+  ],
+  "trap": "Writing {1, a} instead of (1, a), or adding the sizes instead of multiplying them.",
+  "check": {
+   "q": "A = {p, q} and B = {5, 7}. List A × B and B × A. Do they share a pair? How many elements does A × A × B have?",
+   "a": "A × B = {(p, 5), (p, 7), (q, 5), (q, 7)}, B × A = {(5, p), (5, q), (7, p), (7, q)}. They share no pair, though both have 4 elements. |A × A × B| = 2 · 2 · 2 = 8."
+  }
+ }
+}

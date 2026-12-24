@@ -1,0 +1,1167 @@
+{
+ "id": "algebra-R10",
+ "course": "algebra",
+ "topic": "R10",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Composition of relations",
+ "part": null,
+ "end": {
+  "small": "Algebra R10",
+  "big": "Composition of relations",
+  "next": "Next: relation matrices"
+ },
+ "lines": [
+  {
+   "say": "You fly from Ho Chi Minh City to Hanoi. From there, a bus takes you to Ha Long.",
+   "cap": "First *fly*, then take the *bus*.",
+   "head": {
+    "small": "The question",
+    "big": "Two steps in a row"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "h",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        340,
+        600
+       ],
+       "b": [
+        960,
+        600
+       ],
+       "c": [
+        1580,
+        600
+       ]
+      },
+      "names": {
+       "a": "HCM",
+       "b": "Hanoi",
+       "c": "Ha Long"
+      },
+      "bend": {
+       "a>c": -0.22
+      },
+      "r": 110,
+      "size": 48
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "h",
+      "addEdge": "a>b"
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "pl",
+      "type": "icon",
+      "name": "plane",
+      "x": 650,
+      "y": 520,
+      "size": 100,
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "h",
+      "addEdge": "b>c"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "bu",
+      "type": "icon",
+      "name": "bus",
+      "x": 1270,
+      "y": 520,
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So you can get from Ho Chi Minh City to Ha Long. Two steps became one connection. That's composition.",
+   "cap": "Two steps, one connection: *composition*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "h",
+      "addEdge": "a>c",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "h",
+      "edge": [
+       "a>b",
+       "b>c"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "h",
+      "edge": "a>c",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the lecture's example. A relation is a set of arrows. The first one, R, goes from people to fruits.",
+   "cap": "$R$: arrows from *people* to *fruits*",
+   "head": {
+    "small": "The idea",
+    "big": "Meet in the middle"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "V": [
+        170,
+        460
+       ],
+       "N": [
+        170,
+        680
+       ],
+       "A": [
+        610,
+        390
+       ],
+       "O": [
+        610,
+        570
+       ],
+       "B": [
+        610,
+        750
+       ],
+       "So": [
+        1050,
+        460
+       ],
+       "Sw": [
+        1050,
+        680
+       ]
+      },
+      "color": {
+       "A": 1,
+       "O": 1,
+       "B": 1,
+       "So": 2,
+       "Sw": 2
+      },
+      "r": 58,
+      "size": 54
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "people",
+      "x": 170,
+      "y": 295,
+      "size": 52,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "fruits",
+      "x": 610,
+      "y": 295,
+      "size": 52,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       600,
+       560
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "V likes the banana. N likes the apple and the orange.",
+   "cap": "$R=\\{(V,B),(N,A),(N,O)\\}$",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "nR",
+      "type": "tex",
+      "tex": "R",
+      "x": 390,
+      "y": 300,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "V>B"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "N>A"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "N>O"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second one, S, goes from fruits to tastes. Apple is sour and sweet, orange is sour, banana is sweet.",
+   "cap": "$S=\\{(A,So),(A,Sw),(O,So),(B,Sw)\\}$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "nS",
+      "type": "tex",
+      "tex": "S",
+      "x": 830,
+      "y": 300,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "tastes",
+      "x": 1050,
+      "y": 295,
+      "size": 52,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "A>So"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "A>Sw"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "O>So"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "B>Sw"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Which person gets which taste? You can only go through a fruit. So follow the arrows, one person at a time.",
+   "cap": "Which person gets which *taste*? Go through a *fruit*.",
+   "head": {
+    "small": "Example",
+    "big": "Follow the arrows"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "g",
+      "node": [
+       "V",
+       "N"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "g",
+      "node": [
+       "So",
+       "Sw"
+      ]
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "g",
+      "node": [
+       "A",
+       "O",
+       "B"
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "V goes to banana, and banana goes to sweet. So V is linked to sweet.",
+   "cap": "$V\\to B\\to Sw$, so *$(V,Sw)$*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "g",
+      "edge": "V>B",
+      "dur": 3.6
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "g",
+      "edge": "B>Sw",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "(V,Sw)",
+      "x": 1500,
+      "y": 440,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "N goes to apple, and apple goes to sour and to sweet. That's two new pairs.",
+   "cap": "$N\\to A\\to So$ and $N\\to A\\to Sw$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "g",
+      "edge": "N>A",
+      "dur": 4
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "g",
+      "edge": [
+       "A>So",
+       "A>Sw"
+      ],
+      "dur": 2.6
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "(N,So)",
+      "x": 1500,
+      "y": 560,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "(N,Sw)",
+      "x": 1500,
+      "y": 680,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "N also goes to orange, and orange is sour. We already have N sour. A set never counts twice, so nothing new.",
+   "cap": "$N\\to O\\to So$: we *already have* $(N,So)$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "g",
+      "edge": "N>O",
+      "dur": 3.5
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "g",
+      "edge": "O>So",
+      "dur": 3
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "r2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So here's the rule. X is linked to z when there's at least one y in the middle that connects them. One is enough.",
+   "cap": "$(x,z)$ is in when *some $y$ in the middle* connects them.",
+   "head": {
+    "small": "The rule",
+    "big": "One middle stop is enough"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "k",
+      "type": "graph",
+      "nodes": {
+       "x": [
+        420,
+        440
+       ],
+       "y": [
+        960,
+        440
+       ],
+       "z": [
+        1500,
+        440
+       ]
+      },
+      "names": {
+       "x": "$x$",
+       "y": "$y$",
+       "z": "$z$"
+      },
+      "color": {
+       "y": 1,
+       "z": 2
+      },
+      "r": 80,
+      "size": 76
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "k",
+      "addEdge": "x>y"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "k",
+      "addEdge": "y>z"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "eR",
+      "type": "tex",
+      "tex": "R",
+      "x": 690,
+      "y": 410,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "eS",
+      "type": "tex",
+      "tex": "S",
+      "x": 1230,
+      "y": 410,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\exists\\, y:\\ (x,y)\\in R\\ \\text{ and }\\ (y,z)\\in S",
+      "x": 960,
+      "y": 700,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the notation. First R, then S is written S circle R. You read it from right to left.",
+   "cap": "First $R$, then $S$: written *$S\\circ R$*.",
+   "head": {
+    "small": "The order",
+    "big": "Read it from right to left"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "o",
+      "type": "tex",
+      "tex": "\\cssId{s}{S}\\circ \\cssId{r}{R}",
+      "x": 960,
+      "y": 450,
+      "size": 190,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "oa",
+      "type": "arrow",
+      "from": [
+       1150,
+       530
+      ],
+      "to": [
+       770,
+       530
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "o",
+      "part": "r"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "o",
+      "part": "s"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why backwards? It's the same as with functions. In g of f of x, the f sits next to x, so f goes first.",
+   "cap": "Like $g(f(x))$: the one *next to $x$* goes first.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "g(\\cssId{f}{f(}\\cssId{x}{x}))",
+      "x": 960,
+      "y": 720,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "f",
+      "part": "f",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "o",
+      "part": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to turn it round. R circle S would start with S. Then you hold a taste, but R needs a person. The chain breaks.",
+   "cap": "$R\\circ S$: $S$ ends at a *taste*, $R$ needs a *person*.",
+   "head": {
+    "small": "Watch out",
+    "big": "The order matters",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "R\\circ S",
+      "x": 960,
+      "y": 350,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c1",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        260,
+        620
+       ],
+       "q": [
+        760,
+        620
+       ]
+      },
+      "names": {
+       "p": "fruit",
+       "q": "taste"
+      },
+      "color": {
+       "p": 1,
+       "q": 2
+      },
+      "edges": [
+       "p>q"
+      ],
+      "r": 95,
+      "size": 48
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "cs",
+      "type": "tex",
+      "tex": "S",
+      "x": 510,
+      "y": 590,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c2",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        1130,
+        620
+       ],
+       "q": [
+        1600,
+        620
+       ]
+      },
+      "names": {
+       "p": "person",
+       "q": "fruit"
+      },
+      "color": {
+       "q": 1
+      },
+      "edges": [
+       "p>q"
+      ],
+      "r": 95,
+      "size": 48
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "cr",
+      "type": "tex",
+      "tex": "R",
+      "x": 1365,
+      "y": 590,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "br",
+      "type": "mark",
+      "kind": "no",
+      "x": 945,
+      "y": 620,
+      "size": 100
+     }
+    ],
+    [
+     0.87,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If R stays on one set, you can use it twice. R circle R is called R squared.",
+   "cap": "$R\\circ R=$ *$R^2$*: two steps of $R$",
+   "head": {
+    "small": "Same set twice",
+    "big": "R squared means two steps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        260,
+        600
+       ],
+       "2": [
+        640,
+        600
+       ],
+       "3": [
+        1020,
+        600
+       ]
+      },
+      "edges": [
+       "1>2",
+       "2>3"
+      ],
+      "bend": {
+       "1>3": -0.24
+      },
+      "r": 76,
+      "size": 76
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "R^2=R\\circ R",
+      "x": 1510,
+      "y": 430,
+      "size": 84,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One goes to two, two goes to three. So in two steps you get from one to three. No other start gets two steps.",
+   "cap": "$R=\\{(1,2),(2,3)\\}$, so $R^2=\\{(1,3)\\}$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "t",
+      "edge": "1>2",
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "edge": "2>3",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "addEdge": "1>3",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "t3",
+      "type": "tex",
+      "tex": "R^2=\\{(1,3)\\}",
+      "x": 1510,
+      "y": 570,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "node": [
+       "2",
+       "3"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One to two isn't in there. R squared means exactly two steps. With direct flights, it's every trip with exactly two flights.",
+   "cap": "$R^2$: *exactly two* steps, never just one.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "edge": "1>2",
+      "dur": 2
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t4",
+      "type": "tex",
+      "tex": "(1,2)\\notin R^2",
+      "x": 1510,
+      "y": 710,
+      "size": 84,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "pp",
+      "type": "icon",
+      "name": "plane",
+      "x": 450,
+      "y": 690,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "pq",
+      "type": "icon",
+      "name": "plane",
+      "x": 830,
+      "y": 690,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So in the exam: take each pair of the first relation, and follow its end into the second.",
+   "cap": "Take each pair of the *first*, follow its end into the *second*.",
+   "head": {
+    "small": "Remember",
+    "big": "Follow, and right to left",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "(x,{\\color{violet}{y}})\\ \\ ({\\color{violet}{y}},z)\\ \\Rightarrow\\ (x,z)",
+      "x": 960,
+      "y": 480,
+      "size": 120,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And S circle R always means: R first, then S.",
+   "cap": "*$S\\circ R$*: $R$ first, then $S$.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "z2",
+      "type": "tex",
+      "tex": "S\\circ R:\\ \\text{ first }R,\\text{ then }S",
+      "x": 960,
+      "y": 690,
+      "size": 100,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "Composition joins two relations into one: x is linked to z when you can go from x to some middle y with R, and on from y to z with S.",
+  "remember": [
+   "S ∘ R means R first, then S (read right to left, like g(f(x))).",
+   "(x, z) ∈ S ∘ R ⇔ there is a y with (x, y) ∈ R and (y, z) ∈ S. One such y is enough.",
+   "R² = R ∘ R: exactly two steps of R."
+  ],
+  "trap": "Starting with the left letter. S ∘ R starts with R. In general S ∘ R ≠ R ∘ S, and R ∘ S may not even be defined.",
+  "check": {
+   "q": "On {1, 2, 3}: R = {(1,2), (2,3), (3,1)} and S = {(1,1), (2,1), (3,2)}. Find S ∘ R and R ∘ S.",
+   "a": "S ∘ R (R first): 1→2→1, 2→3→2, 3→1→1, so {(1,1), (2,2), (3,1)}. R ∘ S (S first): 1→1→2, 2→1→2, 3→2→3, so {(1,2), (2,2), (3,3)}. They are different."
+  }
+ }
+}

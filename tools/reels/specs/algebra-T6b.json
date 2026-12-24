@@ -1,0 +1,1303 @@
+{
+ "id": "algebra-T6b",
+ "course": "algebra",
+ "topic": "T6",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Order and cyclic groups",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra T6 · Part 2 of 2",
+  "big": "Order and cyclic groups",
+  "next": "Next: the exam plan"
+ },
+ "lines": [
+  {
+   "say": "A clock with fifteen numbers. Start at zero and jump by three, again and again. When are you back?",
+   "cap": "Jump by 3 on a clock with 15 numbers. *When are you back?*",
+   "head": {
+    "small": "The question",
+    "big": "How many jumps until you're back?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "r",
+      "type": "ring",
+      "n": 15,
+      "r": 255,
+      "size": 42,
+      "at": 0,
+      "label": "mod 15",
+      "x": 470,
+      "y": 570
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "r",
+      "step": 3
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "r",
+      "step": 3
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three, six, nine, twelve, and then fifteen, which is zero. Five jumps.",
+   "cap": "$3,\\,6,\\,9,\\,12,\\,0$: back after *5 jumps*.",
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "3": 3,
+       "6": 3
+      }
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "under": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "x": 900,
+      "y": 380,
+      "cell": 130
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "r",
+      "step": 3
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "r",
+      "step": 3
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "9": 3
+      }
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "12": 3
+      }
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "r",
+      "step": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "4": 3
+      }
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "t",
+      "i": 0,
+      "val": "3"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "i": 1,
+      "val": "6"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "i": 2,
+      "val": "9"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "i": 3,
+      "val": "12"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "i": 4,
+      "val": "0"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That number has a name: the order of three is five. Order means: how many steps until you're back at the identity, here zero.",
+   "cap": "*Order* of $a$: steps until you're back at the *identity*.",
+   "head": {
+    "small": "The idea",
+    "big": "Order = steps until you're back"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "o",
+      "type": "tex",
+      "tex": "\\operatorname{ord}(3)=5",
+      "x": 900,
+      "y": 680,
+      "size": 100,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "r",
+      "nums": [
+       0
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the places you visited are what three generates. We write three in pointed brackets.",
+   "cap": "Everything $3$ reaches: *$\\langle 3\\rangle=\\{0,3,6,9,12\\}$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "r",
+      "nums": [
+       0,
+       3,
+       6,
+       9,
+       12
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.5,
+     "rm",
+     {
+      "id": [
+       "t"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\langle 3\\rangle=\\{0,3,6,9,12\\}",
+      "x": 900,
+      "y": 480,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now shift those five by one: five new numbers. Shift by two: the last five. Three equal teams fill the clock.",
+   "cap": "Shift them by 1, by 2: *3 teams of 5* fill the clock.",
+   "head": {
+    "small": "Why it's useful",
+    "big": "The order divides the size"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "o",
+       "g"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "r",
+      "nums": [
+       0,
+       3,
+       6,
+       9,
+       12
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "1": 2
+      }
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "4": 2
+      }
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "7": 2
+      }
+     }
+    ],
+    [
+     0.31,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "10": 2
+      }
+     }
+    ],
+    [
+     0.33999999999999997,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "13": 2
+      }
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "2": 1
+      }
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "5": 1
+      }
+     }
+    ],
+    [
+     0.5800000000000001,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "8": 1
+      }
+     }
+    ],
+    [
+     0.61,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "11": 1
+      }
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "14": 1
+      }
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a0",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "3",
+       "6",
+       "9",
+       "12"
+      ],
+      "x": 930,
+      "y": 350,
+      "cell": 110,
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3,
+       "4": 3
+      }
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a1",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "4",
+       "7",
+       "10",
+       "13"
+      ],
+      "x": 930,
+      "y": 480,
+      "cell": 110,
+      "mark": {
+       "0": 2,
+       "1": 2,
+       "2": 2,
+       "3": 2,
+       "4": 2
+      }
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a2",
+      "type": "tiles",
+      "cells": [
+       "2",
+       "5",
+       "8",
+       "11",
+       "14"
+      ],
+      "x": 930,
+      "y": 610,
+      "cell": 110,
+      "mark": {
+       "0": 1,
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's why the order always divides the size of the group. It's called Lagrange's theorem, and it's a quick check.",
+   "cap": "*Lagrange*: the order divides the size. $15=3\\cdot 5$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "5\\mid 15",
+      "x": 1225,
+      "y": 835,
+      "size": 90,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now jump by ten. Ten. Twenty is five. Fifteen is zero. Three jumps: order three. And three divides fifteen, good.",
+   "cap": "$10,\\ 20\\equiv 5,\\ 15\\equiv 0$: *order 3*, and $3\\mid 15$",
+   "head": {
+    "small": "Example",
+    "big": "Order of 10 on the same clock"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r2",
+      "type": "ring",
+      "n": 15,
+      "r": 255,
+      "size": 42,
+      "at": 0,
+      "label": "mod 15",
+      "x": 470,
+      "y": 570
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "r2",
+      "step": 10
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "r2",
+      "mark": {
+       "10": 2
+      }
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "r2",
+      "step": 10
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "r2",
+      "mark": {
+       "5": 2
+      }
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "r2",
+      "step": 10
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "r2",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "\\langle 10\\rangle=\\{0,10,5\\}",
+      "x": 900,
+      "y": 480,
+      "size": 84
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "o2",
+      "type": "tex",
+      "tex": "\\operatorname{ord}(10)=3",
+      "x": 900,
+      "y": 680,
+      "size": 100,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "o3",
+      "type": "tex",
+      "tex": "3\\mid 15",
+      "x": 900,
+      "y": 810,
+      "size": 84
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Jump by one, and you visit every number. A group where one element reaches everything is called cyclic.",
+   "cap": "*Cyclic*: one element reaches the *whole group*.",
+   "head": {
+    "small": "One step further",
+    "big": "Cyclic: one element reaches all"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r3",
+      "type": "ring",
+      "n": 15,
+      "r": 255,
+      "size": 42,
+      "at": 0,
+      "label": "mod 15",
+      "x": 470,
+      "y": 570
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "r3",
+      "step": 15
+     }
+    ],
+    [
+     0.13799999999999998,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "1": 0
+      }
+     }
+    ],
+    [
+     0.156,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "2": 0
+      }
+     }
+    ],
+    [
+     0.174,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.192,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "4": 0
+      }
+     }
+    ],
+    [
+     0.21,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "5": 0
+      }
+     }
+    ],
+    [
+     0.22799999999999998,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "6": 0
+      }
+     }
+    ],
+    [
+     0.246,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "7": 0
+      }
+     }
+    ],
+    [
+     0.264,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "8": 0
+      }
+     }
+    ],
+    [
+     0.282,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "9": 0
+      }
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "10": 0
+      }
+     }
+    ],
+    [
+     0.31799999999999995,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "11": 0
+      }
+     }
+    ],
+    [
+     0.33599999999999997,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "12": 0
+      }
+     }
+    ],
+    [
+     0.354,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "13": 0
+      }
+     }
+    ],
+    [
+     0.372,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "14": 0
+      }
+     }
+    ],
+    [
+     0.38999999999999996,
+     "set",
+     {
+      "id": "r3",
+      "mark": {
+       "0": 0
+      }
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "cy",
+      "type": "tex",
+      "tex": "\\langle 1\\rangle=\\Z_{15}",
+      "x": 940,
+      "y": 500,
+      "size": 110
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "cy2",
+      "type": "text",
+      "text": "*cyclic*",
+      "x": 940,
+      "y": 650,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "From the exercise sheet: is this group cyclic? Mod twelve, with times. The invertible numbers are one, five, seven, eleven.",
+   "cap": "Is *$\\Z_{12}^{\\times}=\\{1,5,7,11\\}$* cyclic?",
+   "head": {
+    "small": "Exercise sheet",
+    "big": "Is it cyclic?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "\\Z_{12}^{\\times}=\\{1,5,7,11\\}",
+      "x": 870,
+      "y": 350,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "z",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With times, a jump means multiplying, and the identity is one. So we ask: which power gives one?",
+   "cap": "With $\\cdot$ the identity is $1$: *which power gives 1?*",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "z",
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p",
+      "type": "tex",
+      "tex": "a^k\\equiv 1",
+      "x": 870,
+      "y": 560,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Five squared is twenty-five, that's one. Seven squared is forty-nine: one again. Eleven squared, one hundred twenty-one: one.",
+   "cap": "Every square is already *$1$*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "5^2&=25=2\\cdot 12+1\\equiv 1",
+       "7^2&=49=4\\cdot 12+1\\equiv 1",
+       "11^2&=121=10\\cdot 12+1\\equiv 1"
+      ],
+      "n": 1,
+      "x": 430,
+      "y": 510,
+      "size": 84
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So their order is two. To reach all four numbers, we'd need an element of order four. There is none. Not cyclic.",
+   "cap": "4 elements, but every order is at most 2: *not cyclic*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "nc",
+      "type": "text",
+      "text": "not cyclic",
+      "x": 1310,
+      "y": 345,
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Compare mod ten. Take powers of three: three, nine, twenty-seven is seven, twenty-one is one.",
+   "cap": "$\\Z_{10}^{\\times}=\\{1,3,7,9\\}$: multiply by 3 each time.",
+   "head": {
+    "small": "Compare",
+    "big": "This one is cyclic"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "u",
+      "type": "tex",
+      "tex": "\\Z_{10}^{\\times}=\\{1,3,7,9\\}",
+      "x": 870,
+      "y": 350,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "w",
+      "type": "steps",
+      "lines": [
+       "3^1&=3",
+       "3^2&=9",
+       "3^3&=27\\equiv 7",
+       "3^4&\\equiv 7\\cdot 3=21\\equiv 1"
+      ],
+      "n": 1,
+      "x": 530,
+      "y": 490,
+      "size": 84
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "w",
+      "n": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "w",
+      "n": 3
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "w",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four steps, four numbers, all of them. So three is a generator, and this group is cyclic.",
+   "cap": "$\\operatorname{ord}(3)=4=$ size, so *cyclic* with generator 3.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: stopping at the wrong place. With plus, you wait for zero. With times, you wait for one.",
+   "cap": "The trap: $+$ waits for *$0$*, $\\cdot$ waits for *$1$*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Which identity?",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 230,
+      "y": 440,
+      "w": 560,
+      "h": 230,
+      "value": "$a+\\dots+a$",
+      "label": "plus",
+      "color": 0,
+      "size": 68,
+      "ls": 52
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 950,
+      "y": 440,
+      "w": 560,
+      "h": 230,
+      "value": "$a\\cdot a\\cdots a$",
+      "label": "times",
+      "color": 2,
+      "size": 68,
+      "ls": 52
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "b1",
+      "value": "$a+\\dots+a\\equiv 0$"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "b2",
+      "value": "$a^k\\equiv 1$"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: count the steps back to the identity. If one order equals the size of the group, it's cyclic.",
+   "cap": "One element with *order = size* means *cyclic*.",
+   "head": {
+    "small": "Remember",
+    "big": "Count the steps",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "*order*  =  steps back to the identity",
+      "x": 870,
+      "y": 430,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "the order divides the size",
+      "x": 870,
+      "y": 570,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "order = size   means   *cyclic*",
+      "x": 870,
+      "y": 710,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "The order of an element is how many steps it needs to come back to the identity. If one element visits the whole group on the way, the group is cyclic and that element is a generator.",
+  "remember": [
+   "**ord(a)** = smallest k > 0 with a∗a∗…∗a (k times) = identity. ⟨a⟩ is the set of places you visit.",
+   "**Lagrange:** the order of every element divides the size of the group.",
+   "**Cyclic** = some element has order equal to the size. (Zₙ, +) is always cyclic: 1 generates it."
+  ],
+  "trap": "Waiting for 0 in a multiplicative group. In (Zₙ×, ·) you are back when the power is 1.",
+  "check": {
+   "q": "List Z₈× and decide whether it is cyclic.",
+   "a": "Z₈× = {1, 3, 5, 7}, size 4. 3² = 9 ≡ 1, 5² = 25 ≡ 1, 7² = 49 ≡ 1, so no element has order 4. Not cyclic."
+  }
+ }
+}

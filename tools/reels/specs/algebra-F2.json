@@ -1,0 +1,1893 @@
+{
+ "id": "algebra-F2",
+ "course": "algebra",
+ "topic": "F2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Rotations, reflections, projections",
+ "part": null,
+ "end": {
+  "small": "Algebra F2",
+  "big": "Rotations, reflections, projections",
+  "next": "Next: logic"
+ },
+ "lines": [
+  {
+   "say": "Turn a picture. Mirror it. Flatten it. Each of these moves is a matrix.",
+   "cap": "*Turn*, *mirror*, *flatten*: each move is a matrix.",
+   "head": {
+    "small": "The question",
+    "big": "How do you remember all these matrices?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 480,
+      "y": 560,
+      "unit": 235,
+      "xr": [
+       -1.25,
+       1
+      ],
+      "yr": [
+       -1.2,
+       0.93
+      ],
+      "ticks": false,
+      "grid": false
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "f",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.2
+       ],
+       [
+        0.25,
+        0.95
+       ],
+       [
+        0.75,
+        0.95
+       ],
+       [
+        0.75,
+        0.72
+       ],
+       [
+        0.42,
+        0.72
+       ],
+       [
+        0.42,
+        0.2
+       ]
+      ],
+      "color": 1,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "color": 2,
+      "width": 12,
+      "label": "$e_1$",
+      "ld": 40,
+      "lx": 74,
+      "ly": -20
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "color": 3,
+      "width": 12,
+      "label": "$e_2$",
+      "ld": 40,
+      "lx": -66,
+      "ly": -38
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.7071,
+       0.7071
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       -0.7071,
+       0.7071
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.0354,
+       0.3182,
+       -0.495,
+       0.8485,
+       -0.1414,
+       1.2021,
+       0.0212,
+       1.0394,
+       -0.2121,
+       0.8061,
+       0.1556,
+       0.4384
+      ]
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       -1
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       -0.2,
+       0.25,
+       -0.95,
+       0.75,
+       -0.95,
+       0.75,
+       -0.72,
+       0.42,
+       -0.72,
+       0.42,
+       -0.2
+      ]
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.0,
+       0.25,
+       0.0,
+       0.75,
+       0.0,
+       0.75,
+       0.0,
+       0.42,
+       0.0,
+       0.42,
+       0.0
+      ]
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "turn",
+      "x": 1300,
+      "y": 400,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "mirror",
+      "x": 1300,
+      "y": 540,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "flatten",
+      "x": 1300,
+      "y": 680,
+      "size": 80,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You don't have to memorise them. One question gives you every single one: where do e one and e two land?",
+   "cap": "One question: *where do $e_1$ and $e_2$ land?*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "h1",
+       "h2",
+       "h3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$e_1$"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       1
+      ],
+      "label": "$e_2$"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.2,
+       0.25,
+       0.95,
+       0.75,
+       0.95,
+       0.75,
+       0.72,
+       0.42,
+       0.72,
+       0.42,
+       0.2
+      ]
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "e1",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e2",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "m",
+      "type": "matrix",
+      "rows": [
+       [
+        "?",
+        "?"
+       ],
+       [
+        "?",
+        "?"
+       ]
+      ],
+      "x": 1130,
+      "y": 420,
+      "size": 110
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       600,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with a rotation by the angle phi. The arrow e one has length one, so its tip moves on a circle.",
+   "cap": "Rotation by $\\varphi$: the tip of $e_1$ moves on a *circle* of radius 1.",
+   "head": {
+    "small": "Rotation",
+    "big": "Follow e1 around the circle"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "m",
+       "f",
+       "e2"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "shape",
+      "x": 480,
+      "y": 560,
+      "r": 235,
+      "dash": true,
+      "color": "dim",
+      "fill": 0
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.8192,
+       0.5736
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "an",
+      "type": "angle",
+      "on": "p",
+      "at": [
+       0,
+       0
+      ],
+      "from": [
+       1,
+       0
+      ],
+      "to": [
+       0.8192,
+       0.5736
+      ],
+      "label": "$\\varphi$",
+      "r": 95
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How far right is it now? Cosine phi. How far up? Sine phi. That's what sine and cosine mean.",
+   "cap": "$T(e_1)=(\\cos\\varphi,\\ \\sin\\varphi)$",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "co",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0.8192,
+       0
+      ],
+      "head": false,
+      "color": "cyan",
+      "width": 9,
+      "label": "$\\cos\\varphi$",
+      "lpos": 0.5,
+      "ld": -44
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "si",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       0.8192,
+       0
+      ],
+      "to": [
+       0.8192,
+       0.5736
+      ],
+      "head": false,
+      "color": "yellow",
+      "width": 9,
+      "label": "$\\sin\\varphi$",
+      "lpos": 0.5,
+      "ld": 0,
+      "lx": 88
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "T(e_1)=(\\cos\\varphi,\\,\\sin\\varphi)",
+      "x": 1330,
+      "y": 400,
+      "size": 78,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And e two is always a quarter turn ahead of e one. A quarter turn sends [a], b to minus b, [a].",
+   "cap": "Quarter turn: $(a,b)\\mapsto(-b,a)$",
+   "gap": 0.7,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "co",
+       "si"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       -0.5736,
+       0.8192
+      ],
+      "color": 3,
+      "width": 12,
+      "label": "$T(e_2)$",
+      "ld": 50
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ra",
+      "type": "angle",
+      "on": "p",
+      "at": [
+       0,
+       0
+      ],
+      "from": [
+       0.8192,
+       0.5736
+      ],
+      "to": [
+       -0.5736,
+       0.8192
+      ],
+      "right": true,
+      "r": 80,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "(a,b)\\mapsto(-b,\\,a)",
+      "x": 1330,
+      "y": 530,
+      "size": 78,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So e two lands at minus sine phi, cosine phi. Two columns, and the rotation matrix is done.",
+   "cap": "$T(e_2)=(-\\sin\\varphi,\\ \\cos\\varphi)$. Write both as *columns*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t2",
+      "tex": "{\\color{green}T(e_2)=(-\\sin\\varphi,\\,\\cos\\varphi)}"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "R",
+      "type": "tex",
+      "tex": "\\begin{pmatrix}{\\color{orange}\\cos\\varphi}&{\\color{green}-\\sin\\varphi}\\\\{\\color{orange}\\sin\\varphi}&{\\color{green}\\cos\\varphi}\\end{pmatrix}",
+      "x": 1300,
+      "y": 705,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The 2020 final asked for a quarter of pi. That's forty-five degrees. Sine and cosine are both root two over two.",
+   "cap": "2020 final: $\\varphi=\\frac{\\pi}{4}$, and $\\cos\\varphi=\\sin\\varphi=\\frac{\\sqrt2}{2}$",
+   "head": {
+    "small": "In the exam",
+    "big": "Rotate by 45 degrees"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 480,
+      "y": 560,
+      "unit": 235,
+      "xr": [
+       -1.25,
+       1
+      ],
+      "yr": [
+       -1.2,
+       0.93
+      ],
+      "ticks": false,
+      "grid": false
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.2
+       ],
+       [
+        0.25,
+        0.95
+       ],
+       [
+        0.75,
+        0.95
+       ],
+       [
+        0.75,
+        0.72
+       ],
+       [
+        0.42,
+        0.72
+       ],
+       [
+        0.42,
+        0.2
+       ]
+      ],
+      "color": 1,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "color": 2,
+      "width": 12,
+      "label": "$e_1$",
+      "ld": 40,
+      "lx": 74,
+      "ly": -20
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "color": 3,
+      "width": 12,
+      "label": "$e_2$",
+      "ld": 40,
+      "lx": -66,
+      "ly": -38
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.7071,
+       0.7071
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       -0.7071,
+       0.7071
+      ],
+      "label": "$T(e_2)$"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.0354,
+       0.3182,
+       -0.495,
+       0.8485,
+       -0.1414,
+       1.2021,
+       0.0212,
+       1.0394,
+       -0.2121,
+       0.8061,
+       0.1556,
+       0.4384
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "cs",
+      "type": "tex",
+      "tex": "\\cos\\tfrac{\\pi}{4}=\\sin\\tfrac{\\pi}{4}=\\tfrac{\\sqrt2}{2}",
+      "x": 1330,
+      "y": 430,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put that into the rotation matrix. It's the same root everywhere, so pull it out front. The only minus is top right.",
+   "cap": "Pull the $\\frac{\\sqrt2}{2}$ *out front*. One minus, top right.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "cs"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "A",
+      "type": "tex",
+      "tex": "A=\\begin{pmatrix}\\frac{\\sqrt2}{2}&-\\frac{\\sqrt2}{2}\\\\[.25em]\\frac{\\sqrt2}{2}&\\frac{\\sqrt2}{2}\\end{pmatrix}",
+      "x": 1330,
+      "y": 430,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "A",
+      "tex": "A=\\frac{\\sqrt2}{2}\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then: apply T twice to three, minus two. Twice forty-five is a quarter turn. So our rule gives minus b, [a]: two, three.",
+   "cap": "$T^2$ is a quarter turn: $(3,-2)\\mapsto(2,3)$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.0,
+       1.0
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       -1.0,
+       0.0
+      ],
+      "label": "$T(e_2)$"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       -0.2,
+       0.25,
+       -0.95,
+       0.25,
+       -0.95,
+       0.75,
+       -0.72,
+       0.75,
+       -0.72,
+       0.42,
+       -0.2,
+       0.42
+      ]
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t3",
+      "type": "tex",
+      "tex": "T^2(3,-2)=\\;?",
+      "x": 1330,
+      "y": 640,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t3",
+      "tex": "T^2(a,b)=(-b,\\,a)"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t3",
+      "tex": "T^2(3,-2)={\\color{cyan}(2,3)}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a mirror on the x axis. E one lies on the mirror, so it stays. E two flips down.",
+   "cap": "Reflection in the $x$-axis: $e_1$ stays, $e_2\\mapsto(0,-1)$",
+   "head": {
+    "small": "Same question",
+    "big": "Mirror and shadow"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "A",
+       "t3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$e_1$"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       1
+      ],
+      "label": "$e_2$"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.2,
+       0.25,
+       0.95,
+       0.75,
+       0.95,
+       0.75,
+       0.72,
+       0.42,
+       0.72,
+       0.42,
+       0.2
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "mi",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       -1.25,
+       0
+      ],
+      "to": [
+       1.25,
+       0
+      ],
+      "head": false,
+      "dash": true,
+      "color": "cyan",
+      "width": 5
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       -1
+      ],
+      "label": "$T(e_2)$"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       -0.2,
+       0.25,
+       -0.95,
+       0.75,
+       -0.95,
+       0.75,
+       -0.72,
+       0.42,
+       -0.72,
+       0.42,
+       -0.2
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        " "
+       ],
+       [
+        0,
+        " "
+       ]
+      ],
+      "x": 1130,
+      "y": 420,
+      "size": 110
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "color": 2,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        -1
+       ]
+      ]
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a projection is the shadow on the x axis. E one stays. E two is flattened to zero.",
+   "cap": "Projection onto the $x$-axis: $e_2\\mapsto(0,0)$",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "mi"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$e_1$"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       1
+      ],
+      "label": "$e_2$"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.2,
+       0.25,
+       0.95,
+       0.75,
+       0.95,
+       0.75,
+       0.72,
+       0.42,
+       0.72,
+       0.42,
+       0.2
+      ]
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        1,
+        " "
+       ],
+       [
+        0,
+        " "
+       ]
+      ]
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.0,
+       0.25,
+       0.0,
+       0.75,
+       0.0,
+       0.75,
+       0.0,
+       0.42,
+       0.0,
+       0.42,
+       0.0
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What if the exam gives two maps in a row? First turn clockwise by ninety degrees. Then mirror in the x axis.",
+   "cap": "First rotate 90° clockwise, *then* reflect in the $x$-axis.",
+   "head": {
+    "small": "In the exam",
+    "big": "Two maps in a row"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 480,
+      "y": 560,
+      "unit": 235,
+      "xr": [
+       -1.25,
+       1
+      ],
+      "yr": [
+       -1.2,
+       0.93
+      ],
+      "ticks": false,
+      "grid": false
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.2
+       ],
+       [
+        0.25,
+        0.95
+       ],
+       [
+        0.75,
+        0.95
+       ],
+       [
+        0.75,
+        0.72
+       ],
+       [
+        0.42,
+        0.72
+       ],
+       [
+        0.42,
+        0.2
+       ]
+      ],
+      "color": 1,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "color": 2,
+      "width": 12,
+      "label": "$e_1$",
+      "ld": 40,
+      "lx": 74,
+      "ly": -20
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "color": 3,
+      "width": 12,
+      "label": "$e_2$",
+      "ld": 40,
+      "lx": -66,
+      "ly": -38
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.0,
+       -1.0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       1.0,
+       0.0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.2,
+       -0.25,
+       0.95,
+       -0.25,
+       0.95,
+       -0.75,
+       0.72,
+       -0.75,
+       0.72,
+       -0.42,
+       0.2,
+       -0.42
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0,
+       1
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       1,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.2,
+       0.25,
+       0.95,
+       0.25,
+       0.95,
+       0.75,
+       0.72,
+       0.75,
+       0.72,
+       0.42,
+       0.2,
+       0.42
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "1.  turn clockwise",
+      "x": 1010,
+      "y": 360,
+      "size": 62
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "2.  mirror",
+      "x": 1010,
+      "y": 460,
+      "size": 62
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Follow e one: down, then up. Follow e two: right, and it stays. So the columns are zero one, and one zero.",
+   "cap": "$e_1\\to(0,-1)\\to(0,1)\\qquad e_2\\to(1,0)\\to(1,0)$",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       1,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       0,
+       1
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.25,
+       0.2,
+       0.25,
+       0.95,
+       0.75,
+       0.95,
+       0.75,
+       0.72,
+       0.42,
+       0.72,
+       0.42,
+       0.2
+      ]
+     }
+    ],
+    [
+     0.17,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0.0,
+       -1.0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.17,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       1.0,
+       0.0
+      ],
+      "label": ""
+     }
+    ],
+    [
+     0.17,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.2,
+       -0.25,
+       0.95,
+       -0.25,
+       0.95,
+       -0.75,
+       0.72,
+       -0.75,
+       0.72,
+       -0.42,
+       0.2,
+       -0.42
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e1",
+      "to": [
+       0,
+       1
+      ],
+      "label": "$T(e_1)$"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e2",
+      "to": [
+       1,
+       0
+      ],
+      "label": "$T(e_2)$"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "f",
+      "flat": [
+       0.2,
+       0.25,
+       0.95,
+       0.25,
+       0.95,
+       0.75,
+       0.72,
+       0.75,
+       0.72,
+       0.42,
+       0.2,
+       0.42
+      ]
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "C",
+      "type": "matrix",
+      "rows": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "x": 1130,
+      "y": 550,
+      "size": 110
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "C",
+      "col": 0,
+      "color": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "C",
+      "col": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "As a product, the first map stands on the right, because it touches the vector first.",
+   "cap": "First map on the *right*: it touches $v$ first.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "pr",
+      "type": "tex",
+      "tex": "\\underbrace{\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}}_{\\text{then mirror}}\\;\\underbrace{\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}}_{\\text{first turn}}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}",
+      "x": 880,
+      "y": 520,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1000,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is writing them in reading order. That gives a different matrix, so a different map.",
+   "cap": "Wrong order, *different map*.",
+   "head": {
+    "small": "Watch out",
+    "big": "First map on the right",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "move",
+     {
+      "id": "pr",
+      "y": 390,
+      "s": 0.78
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "wr",
+      "type": "tex",
+      "tex": "\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}0&-1\\\\-1&0\\end{pmatrix}",
+      "x": 880,
+      "y": 720,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "wr"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So whatever the map is: ask where e one lands, and where e two lands. Those are your columns.",
+   "cap": "Any map: *where do $e_1$ and $e_2$ land?* Those are the columns.",
+   "head": {
+    "small": "Remember",
+    "big": "One question, every matrix",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "column 1: where $e_1$ lands",
+      "x": 230,
+      "y": 430,
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "column 2: where $e_2$ lands",
+      "x": 230,
+      "y": 570,
+      "size": 72
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "two maps: the first one on the *right*",
+      "x": 230,
+      "y": 710,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "Every one of these matrices comes from the same question: where do e₁ and e₂ land? Write the two answers as columns.",
+  "remember": [
+   "Rotation by φ: columns (cos φ, sin φ) and (−sin φ, cos φ). Quarter turn: (a, b) ↦ (−b, a).",
+   "Reflection in the x-axis: columns (1, 0) and (0, −1). Projection onto the x-axis: columns (1, 0) and (0, 0).",
+   "First S, then T has the matrix T·S. Two rotations add their angles."
+  ],
+  "trap": "Multiplying in reading order. The map that acts first stands on the right, next to the vector.",
+  "check": {
+   "q": "Find the matrix of the map that first projects onto the x-axis and then rotates by 90° (counterclockwise).",
+   "a": "e₁ stays (1, 0), then turns to (0, 1). e₂ goes to (0, 0) and stays there. A = [0 0; 1 0]."
+  }
+ }
+}

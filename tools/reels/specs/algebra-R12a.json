@@ -1,0 +1,1286 @@
+{
+ "id": "algebra-R12a",
+ "course": "algebra",
+ "topic": "R12",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Reflexive and symmetric",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra R12 · Part 1 of 2",
+  "big": "Reflexive and symmetric",
+  "next": "Next: antisymmetric and transitive"
+ },
+ "lines": [
+  {
+   "say": "Four websites, and an arrow when one links to another. The practice test asks: is this relation reflexive? Is it symmetric?",
+   "cap": "Practice test: *reflexive? symmetric?*",
+   "head": {
+    "small": "The question",
+    "big": "Which properties does it have?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "w",
+      "type": "graph",
+      "nodes": {
+       "A": [
+        240,
+        390
+       ],
+       "B": [
+        640,
+        390
+       ],
+       "C": [
+        240,
+        720
+       ],
+       "D": [
+        640,
+        720
+       ]
+      },
+      "r": 64,
+      "size": 64
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "w",
+      "addEdge": "A>C"
+     }
+    ],
+    [
+     0.17,
+     "set",
+     {
+      "id": "w",
+      "addEdge": "B>D"
+     }
+    ],
+    [
+     0.24,
+     "set",
+     {
+      "id": "w",
+      "addEdge": "C>A"
+     }
+    ],
+    [
+     0.31,
+     "set",
+     {
+      "id": "w",
+      "addEdge": "D>B"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "reflexive ?",
+      "x": 1250,
+      "y": 480,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "symmetric ?",
+      "x": 1250,
+      "y": 640,
+      "size": 84,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "These are just names for patterns in the arrows. Learn the picture, and you can see the answer.",
+   "cap": "Each property is a *pattern* in the arrows.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "w",
+      "edge": [
+       "A>C",
+       "C>A",
+       "B>D",
+       "D>B"
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reflexive means everyone is related to themselves. Think of same age: you always have the same age as yourself.",
+   "cap": "*Reflexive*: everyone is related to *themselves*.",
+   "head": {
+    "small": "Reflexive",
+    "big": "A loop at every point"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        420,
+        380
+       ],
+       "2": [
+        230,
+        700
+       ],
+       "3": [
+        610,
+        700
+       ]
+      },
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "1>1"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "2>2"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "3>3"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "(x,x)\\in R\\ \\text{ for all }x",
+      "x": 1290,
+      "y": 560,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the picture that's a loop at every point. In the matrix, one to one is row one, column one. So all the loops sit on the diagonal.",
+   "cap": "Matrix: *all 1s on the diagonal*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "m",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        " ",
+        "0",
+        "0"
+       ],
+       [
+        "2",
+        "0",
+        " ",
+        "0"
+       ],
+       [
+        "3",
+        "0",
+        "0",
+        " "
+       ]
+      ],
+      "x": 1010,
+      "y": 340,
+      "size": 62,
+      "rowh": 112,
+      "colw": [
+       130,
+       120,
+       120,
+       120
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "g",
+      "edge": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "g",
+      "edge": "1>1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "g",
+      "edge": "2>2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "g",
+      "edge": "3>3",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "All of them. Take away one loop, say at three, and the relation is not reflexive any more. The word is every.",
+   "cap": "One loop missing: *not reflexive*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "g",
+      "rmEdge": "3>3"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "m",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "m",
+      "mark": [
+       [
+        3,
+        3
+       ]
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "g",
+      "node": "3",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1640,
+      "y": 564,
+      "size": 110
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Symmetric means if x is related to y, then y is also related to x. Like friends on Facebook: if I'm your friend, you're mine.",
+   "cap": "*Symmetric*: if $(x,y)\\in R$, then $(y,x)\\in R$.",
+   "head": {
+    "small": "Symmetric",
+    "big": "Every arrow has a way back"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "graph",
+      "edges": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ],
+      "nodes": {
+       "1": [
+        420,
+        380
+       ],
+       "2": [
+        230,
+        700
+       ],
+       "3": [
+        610,
+        700
+       ]
+      },
+      "r": 62,
+      "size": 64
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "s",
+      "addEdge": "1>2"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "s",
+      "addEdge": "2>1",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "users",
+      "x": 1290,
+      "y": 540,
+      "size": 260,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So every arrow has a return arrow. Here one goes to two, and two goes back to one.",
+   "cap": "$(1,2)$ and $(2,1)$: *both* there",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "k",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "1",
+        " ",
+        "0"
+       ],
+       [
+        "2",
+        " ",
+        "1",
+        "0"
+       ],
+       [
+        "3",
+        "0",
+        "0",
+        "1"
+       ]
+      ],
+      "x": 1010,
+      "y": 340,
+      "size": 62,
+      "rowh": 112,
+      "colw": [
+       130,
+       120,
+       120,
+       120
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "k",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "s",
+      "edge": "1>2",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "k",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s",
+      "edge": "2>1",
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the matrix those two ones are mirror images. Fold it along the diagonal: every place must match its partner. So M equals M transpose.",
+   "cap": "Mirror at the diagonal: *$M=M^T$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "k",
+      "mark": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "k",
+      "mark": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "k",
+      "row": 1,
+      "col": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "k",
+      "row": 2,
+      "col": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "k",
+      "row": 1,
+      "col": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "k",
+      "row": 3,
+      "col": 1,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "k",
+      "row": 2,
+      "col": 3,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "k",
+      "row": 3,
+      "col": 2,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "mt",
+      "type": "tex",
+      "tex": "M=M^T",
+      "x": 1255,
+      "y": 860,
+      "size": 60,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And three? It has no arrow to one or two, so there's nothing to return. That's fine. Symmetric only says: if there's an arrow, there's one back.",
+   "cap": "No arrow, nothing to return: *that's fine*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "node": "3",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "k",
+      "row": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s",
+      "edge": [
+       "1>2",
+       "2>1"
+      ],
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a loop? It's its own way back. So loops never break symmetry.",
+   "cap": "A loop is *its own way back*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "edge": [
+       "1>1",
+       "2>2",
+       "3>3"
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "k",
+      "row": 1,
+      "col": 1,
+      "dur": 3
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "k",
+      "row": 2,
+      "col": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "k",
+      "row": 3,
+      "col": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the websites. Reflexive? No website links to itself. No loops, so the diagonal is zero. Not reflexive.",
+   "cap": "$(A,A)\\notin R$, so *not reflexive*.",
+   "head": {
+    "small": "Exam question",
+    "big": "Now answer it"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "w",
+      "type": "graph",
+      "edges": [
+       "A>C",
+       "B>D",
+       "C>A",
+       "D>B"
+      ],
+      "nodes": {
+       "A": [
+        240,
+        390
+       ],
+       "B": [
+        640,
+        390
+       ],
+       "C": [
+        240,
+        720
+       ],
+       "D": [
+        640,
+        720
+       ]
+      },
+      "r": 64,
+      "size": 64
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e",
+      "type": "table",
+      "rows": [
+       [
+        "$M_R$",
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       [
+        "A",
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "B",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "C",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "D",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      ],
+      "x": 850,
+      "y": 320,
+      "size": 54,
+      "rowh": 94,
+      "colw": [
+       120,
+       96,
+       96,
+       96,
+       96
+      ],
+      "vline": 1
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "w",
+      "node": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "e",
+      "mark": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "reflexive",
+      "x": 1405,
+      "y": 430,
+      "size": 54
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "x1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1785,
+      "y": 412,
+      "size": 70
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Symmetric? [A] links to C, and C links back. B links to D, and D links back. No other arrows. So yes, symmetric.",
+   "cap": "*Every* arrow has its way back: *symmetric*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w",
+      "edge": "A>C",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "e",
+      "row": 1,
+      "col": 3,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "w",
+      "edge": "C>A",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "e",
+      "row": 3,
+      "col": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "w",
+      "edge": "B>D",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "e",
+      "row": 2,
+      "col": 4,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "w",
+      "edge": "D>B",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "e",
+      "row": 4,
+      "col": 2,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "symmetric",
+      "x": 1405,
+      "y": 560,
+      "size": 54
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "x2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1785,
+      "y": 542,
+      "size": 70
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Notice how the answers are written. For no, one counterexample is enough. For yes, you must check every arrow.",
+   "cap": "*No*: one counterexample. *Yes*: check every case.",
+   "head": {
+    "small": "Remember",
+    "big": "Loops and return arrows",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "no:  *one* counterexample, like $(A,A)\\notin R$",
+      "x": 230,
+      "y": 430,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "yes:  check *every* arrow",
+      "x": 230,
+      "y": 570,
+      "size": 68
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reflexive: a loop at every point. Symmetric: every arrow has a way back.",
+   "cap": "Reflexive: *all loops*. Symmetric: *all return arrows*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "z1",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        450,
+        520
+       ]
+      },
+      "names": {
+       "p": "$x$"
+      },
+      "edges": [
+       "p>p"
+      ],
+      "r": 70,
+      "size": 70
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "z2",
+      "type": "text",
+      "text": "*reflexive*: full diagonal",
+      "x": 450,
+      "y": 700,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "z3",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        1090,
+        520
+       ],
+       "q": [
+        1470,
+        520
+       ]
+      },
+      "names": {
+       "p": "$x$",
+       "q": "$y$"
+      },
+      "edges": [
+       "p>q",
+       "q>p"
+      ],
+      "r": 70,
+      "size": 70
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "z4",
+      "type": "text",
+      "text": "*symmetric*: $M=M^T$",
+      "x": 1280,
+      "y": 700,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Reflexive and symmetric are patterns in the arrows. Reflexive: every point has a loop. Symmetric: every arrow has a return arrow.",
+  "remember": [
+   "Reflexive: (x, x) ∈ R for all x. Matrix: all 1s on the main diagonal.",
+   "Symmetric: (x, y) ∈ R ⇒ (y, x) ∈ R. Matrix: M = Mᵀ.",
+   "To say no, give one counterexample. To say yes, argue for every case."
+  ],
+  "trap": "Calling a relation reflexive because some loops are there. One missing loop is enough to make it not reflexive.",
+  "check": {
+   "q": "R = {(1,1), (2,2), (1,3), (3,1)} on {1, 2, 3}. Is R reflexive? Is it symmetric?",
+   "a": "Not reflexive: (3,3) is missing. Symmetric: (1,3) has (3,1), and loops are their own way back."
+  }
+ }
+}

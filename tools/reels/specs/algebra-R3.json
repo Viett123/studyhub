@@ -1,0 +1,1012 @@
+{
+ "id": "algebra-R3",
+ "course": "algebra",
+ "topic": "R3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Union, intersection, difference",
+ "part": null,
+ "end": {
+  "small": "Algebra R3",
+  "big": "Union, intersection, difference",
+  "next": "Next: set laws"
+ },
+ "lines": [
+  {
+   "say": "You search for a job. Python or Java. Python and Java. Python, but not Java. Three searches, three different lists.",
+   "cap": "Three searches, three *different lists*.",
+   "head": {
+    "small": "The question",
+    "big": "Or, and, but not"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "search",
+      "x": 430,
+      "y": 540,
+      "size": 330,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "Python *or* Java",
+      "x": 800,
+      "y": 410,
+      "size": 80
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "Python *and* Java",
+      "x": 800,
+      "y": 560,
+      "size": 80
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "Python, *but not* Java",
+      "x": 800,
+      "y": 710,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sets work just like those filters. Take these two sets, and draw one circle for each.",
+   "cap": "$X=\\{1,2,3,5\\}$ and $Y=\\{1,3,4,6\\}$: one *circle* each.",
+   "head": {
+    "small": "The idea",
+    "big": "One picture, every operation"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "X=\\{1,2,3,5\\}",
+      "x": 1000,
+      "y": 370,
+      "size": 88,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "Y=\\{1,3,4,6\\}",
+      "x": 1000,
+      "y": 520,
+      "size": 88,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "v",
+      "type": "venn",
+      "x": 480,
+      "y": 560,
+      "r": 215,
+      "labels": [
+       "$X$",
+       "$Y$"
+      ],
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Who is in both? One and three. They go in the middle, where the circles overlap.",
+   "cap": "In both: 1 and 3. They go in the *middle*.",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1",
+      "x": 480,
+      "y": 520,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "3",
+      "x": 480,
+      "y": 660,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "v",
+      "fill": "and",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       480,
+       560
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two and five are only in X. Four and six are only in Y.",
+   "cap": "2 and 5 *only in $X$*, 4 and 6 *only in $Y$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "v",
+      "fill": "none"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2",
+      "x": 262,
+      "y": 520,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "n5",
+      "type": "text",
+      "text": "5",
+      "x": 262,
+      "y": 660,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "4",
+      "x": 698,
+      "y": 520,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "n6",
+      "type": "text",
+      "text": "6",
+      "x": 698,
+      "y": 660,
+      "size": 72,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now every operation is just a region to colour. Union means or: in X, or in Y, or in both.",
+   "cap": "*Union* $X\\cup Y$: in $X$ *or* in $Y$ (or both).",
+   "head": {
+    "small": "Union",
+    "big": "Or: colour both circles"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "x",
+       "y"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "o",
+      "type": "tex",
+      "tex": "X\\cup Y",
+      "x": 1000,
+      "y": 370,
+      "size": 110
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "in $X$ *or* in $Y$",
+      "x": 1000,
+      "y": 520,
+      "size": 72
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "v",
+      "fill": "A",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "v",
+      "fill": "or",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we take everybody: one to six. And we write one and three only once.",
+   "cap": "$X\\cup Y=\\{1,2,3,4,5,6\\}$. 1 and 3 are written *once*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\{1,2,3,4,5,6\\}",
+      "x": 1000,
+      "y": 670,
+      "size": 96,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Intersection means and. In X and also in Y. Only the middle: one and three.",
+   "cap": "*Intersection* $X\\cap Y$: in $X$ *and* in $Y$.",
+   "head": {
+    "small": "Intersection",
+    "big": "And: only the overlap"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "o",
+      "tex": "X\\cap Y"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "w",
+      "text": "in $X$ *and* in $Y$"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "v",
+      "fill": "and",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 2
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\{1,3\\}",
+      "x": 1000,
+      "y": 670,
+      "size": 96,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, the difference: in X, but not in Y. Take X, and cut away the part that is also in Y.",
+   "cap": "*Difference* $X\\setminus Y$: in $X$ *but not* in $Y$.",
+   "head": {
+    "small": "Difference",
+    "big": "But not: cut the overlap away"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "o",
+      "tex": "X\\setminus Y"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "w",
+      "text": "in $X$ *and not* in $Y$"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "v",
+      "fill": "A",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "v",
+      "fill": "diff",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two and five are left. And the other way round, Y without X, you get four and six. So order matters.",
+   "cap": "$X\\setminus Y=\\{2,5\\}$, but $Y\\setminus X=\\{4,6\\}$: *order matters*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\{2,5\\}",
+      "x": 1000,
+      "y": 670,
+      "size": 96,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "v",
+      "fill": "rdiff",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "o",
+      "tex": "Y\\setminus X"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w",
+      "text": "in $Y$ *and not* in $X$"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "r",
+      "tex": "\\{4,6\\}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last one: the symmetric difference. In exactly one of the two. That's the exclusive or from logic.",
+   "cap": "*Symmetric difference* $X\\oplus Y$: in *exactly one* of them.",
+   "head": {
+    "small": "Symmetric difference",
+    "big": "Exactly one: both sides, no middle"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "o",
+      "tex": "X\\oplus Y"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w",
+      "text": "in *exactly one* of them"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "v",
+      "fill": "sym",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1200,
+       480
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So take everything, and throw out the middle. Two, four, five, six.",
+   "cap": "Union without the middle: $(X\\cup Y)\\setminus(X\\cap Y)=\\{2,4,5,6\\}$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "v",
+      "fill": "or",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "v",
+      "fill": "sym",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\{2,4,5,6\\}",
+      "x": 1000,
+      "y": 670,
+      "size": 96,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more thing. How big is the union? Four in X plus four in Y makes eight. But we only saw six!",
+   "cap": "$|X|+|Y|=4+4=8$. But the union has only *6* elements!",
+   "head": {
+    "small": "Counting",
+    "big": "Don't count the middle twice"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "o",
+       "w",
+       "r"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "v",
+      "fill": "none"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "v",
+      "fill": "A",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "v",
+      "fill": "B",
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "|X|+|Y|=4+4=8",
+      "x": 930,
+      "y": 370,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "v",
+      "fill": "none"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One and three were counted twice, once in each circle. So subtract the middle once: eight minus two is six.",
+   "cap": "The middle was counted *twice*: subtract it *once*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "v",
+      "fill": "and",
+      "color": 4
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 2,
+      "color": 4
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 2,
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "|X\\cup Y|=|X|+|Y|-{\\color{red}{|X\\cap Y|}}",
+      "x": 930,
+      "y": 520,
+      "size": 70
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "c3",
+      "type": "tex",
+      "tex": "=4+4-{\\color{red}{2}}=6",
+      "x": 1130,
+      "y": 670,
+      "size": 84
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: in daily life, or often means just one of them. In maths, the union keeps the middle.",
+   "cap": "The trap: the union *keeps the middle*. Leaving it out gives $X\\oplus Y$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Or includes both",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c1",
+       "c2",
+       "c3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "v",
+      "fill": "sym",
+      "color": 4
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "X\\cup Y=\\{2,4,5,6\\}",
+      "x": 950,
+      "y": 430,
+      "size": 84
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "v",
+      "fill": "or",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "X\\cup Y=\\{1,2,3,4,5,6\\}",
+      "x": 950,
+      "y": 640,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, in the exam: sort the numbers into the picture first. Middle, left, right.",
+   "cap": "First sort the numbers: *middle*, then *left*, then *right*.",
+   "head": {
+    "small": "Remember",
+    "big": "Sort first, then read off",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "b",
+       "g"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "v",
+      "fill": "none"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "v",
+      "fill": "and",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "v",
+      "fill": "diff",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "v",
+      "fill": "rdiff",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "1.  sort: middle, left, right",
+      "x": 960,
+      "y": 430,
+      "size": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then read off the region. Or, and, but not, exactly one.",
+   "cap": "Then read off: *or*, *and*, *but not*, *exactly one*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "2.  read off the region",
+      "x": 960,
+      "y": 580,
+      "size": 60
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "v",
+      "fill": "or",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "v",
+      "fill": "and",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "v",
+      "fill": "diff",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "v",
+      "fill": "sym",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "Two sets cut the picture into three regions: only X, both, only Y. Each operation just says which regions you keep, and each has a logic twin: ∪ is or, ∩ is and, \\ is and-not, ⊕ is exclusive or.",
+  "remember": [
+   "X ∪ Y: in X or Y or both. X ∩ Y: in both. X \\ Y: in X and not in Y. X ⊕ Y: in exactly one.",
+   "X ⊕ Y = (X \\ Y) ∪ (Y \\ X) = (X ∪ Y) \\ (X ∩ Y).",
+   "|X ∪ Y| = |X| + |Y| − |X ∩ Y|, because the middle is counted twice."
+  ],
+  "trap": "Leaving the common elements out of the union. \"Or\" in maths includes both; only ⊕ throws the middle away.",
+  "check": {
+   "q": "A = {2, 4, 6, 8, 10} and B = {3, 6, 9, 10}. Find A ∪ B, A ∩ B, A \\ B and A ⊕ B, and check the size of the union.",
+   "a": "Middle: {6, 10}. A ∪ B = {2, 3, 4, 6, 8, 9, 10}, A ∩ B = {6, 10}, A \\ B = {2, 4, 8}, A ⊕ B = {2, 3, 4, 8, 9}. Size: 5 + 4 − 2 = 7 ✓."
+  }
+ }
+}

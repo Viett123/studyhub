@@ -1,0 +1,1200 @@
+{
+ "id": "algebra-R7",
+ "course": "algebra",
+ "topic": "R7",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The power set",
+ "part": null,
+ "end": {
+  "small": "Algebra R7",
+  "big": "The power set",
+  "next": "Next: relations"
+ },
+ "lines": [
+  {
+   "say": "Pizza time. Three toppings: basil, fish, egg. Take any of them, all of them, or none. How many different pizzas?",
+   "cap": "Three toppings, take any, all or none. *How many pizzas?*",
+   "head": {
+    "small": "The question",
+    "big": "How many pizzas?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "pizza",
+      "x": 420,
+      "y": 540,
+      "size": 330,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "t1",
+      "type": "icon",
+      "name": "leaf",
+      "x": 930,
+      "y": 520,
+      "size": 180,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "t2",
+      "type": "icon",
+      "name": "fish",
+      "x": 1220,
+      "y": 520,
+      "size": 180,
+      "color": 0
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "t3",
+      "type": "icon",
+      "name": "egg-fried",
+      "x": 1510,
+      "y": 520,
+      "size": 180,
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Call the toppings [a], b and c. Each pizza is a choice of toppings, so it's a subset of this set.",
+   "cap": "Toppings $X=\\{a,b,c\\}$. Each pizza is a *subset* of $X$.",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "$a$",
+      "x": 930,
+      "y": 720,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "$b$",
+      "x": 1220,
+      "y": 720,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "$c$",
+      "x": 1510,
+      "y": 720,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "l1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "l3",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's build all the subsets. Start with nothing allowed. Then there's just one: the empty set.",
+   "cap": "Start with nothing: only *$\\emptyset$*, the plain pizza.",
+   "head": {
+    "small": "The idea",
+    "big": "Every element doubles the list"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "s_e",
+      "type": "box",
+      "x": 160,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\emptyset$",
+      "size": 76,
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "1",
+      "x": 960,
+      "y": 640,
+      "size": 100,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now allow [a]. You can leave the empty set as it is, or put [a] in. Two subsets.",
+   "cap": "Allow $a$: leave it *out*, or put it *in*. Two subsets.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "s_e",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s_a",
+      "type": "box",
+      "x": 160,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{a\\}$",
+      "size": 76,
+      "over": true,
+      "color": 3
+     }
+    ],
+    [
+     0.64,
+     "move",
+     {
+      "id": "s_a",
+      "x": 570,
+      "y": 300
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "n",
+      "tex": "1\\to 2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now allow b. Each of these two can stay as it is, or get a b. So the list doubles: four.",
+   "cap": "Allow $b$: every subset stays, or gets a $b$. *Doubled*: four.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "s_e",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "s_a",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s_b",
+      "type": "box",
+      "x": 160,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{b\\}$",
+      "size": 76,
+      "over": true,
+      "color": 0
+     }
+    ],
+    [
+     0.5900000000000001,
+     "move",
+     {
+      "id": "s_b",
+      "x": 980,
+      "y": 300
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "s_ab",
+      "type": "box",
+      "x": 570,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{a,b\\}$",
+      "size": 76,
+      "over": true,
+      "color": 0
+     }
+    ],
+    [
+     0.66,
+     "move",
+     {
+      "id": "s_ab",
+      "x": 1390,
+      "y": 300
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "n",
+      "tex": "1\\to 2\\to 4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And c: all four stay, and all four get a copy with c. Eight pizzas.",
+   "cap": "Allow $c$: four stay, four copies get a $c$. *Eight*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "s_e",
+      "dur": 1
+     }
+    ],
+    [
+     0.22,
+     "hl",
+     {
+      "id": "s_a",
+      "dur": 1
+     }
+    ],
+    [
+     0.24,
+     "hl",
+     {
+      "id": "s_b",
+      "dur": 1
+     }
+    ],
+    [
+     0.26,
+     "hl",
+     {
+      "id": "s_ab",
+      "dur": 1
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s_c",
+      "type": "box",
+      "x": 160,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{c\\}$",
+      "size": 76,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.54,
+     "move",
+     {
+      "id": "s_c",
+      "x": 160,
+      "y": 500
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s_ac",
+      "type": "box",
+      "x": 570,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{a,c\\}$",
+      "size": 76,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.5900000000000001,
+     "move",
+     {
+      "id": "s_ac",
+      "x": 570,
+      "y": 500
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s_bc",
+      "type": "box",
+      "x": 980,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{b,c\\}$",
+      "size": 76,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.64,
+     "move",
+     {
+      "id": "s_bc",
+      "x": 980,
+      "y": 500
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "s_abc",
+      "type": "box",
+      "x": 1390,
+      "y": 300,
+      "w": 370,
+      "h": 150,
+      "value": "$\\{a,b,c\\}$",
+      "size": 76,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.6900000000000001,
+     "move",
+     {
+      "id": "s_abc",
+      "x": 1390,
+      "y": 500
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "n",
+      "y": 820
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "n",
+      "tex": "1\\to 2\\to 4\\to 8"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The set of all these subsets is the power set of X. Notice who is in it: the empty set, and X itself.",
+   "cap": "The *power set* $P(X)$: all subsets, with $\\emptyset$ and $X$ itself.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "n",
+      "tex": "|P(X)|=8"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s_e",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "s_abc",
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does it always double? For every element there is one question: in or out? It's a switch, a one or a zero.",
+   "cap": "One question per element: *in or out?*",
+   "head": {
+    "small": "Why it's a power of two",
+    "big": "In or out, for each element"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "e0",
+      "type": "text",
+      "text": "$a$",
+      "x": 560,
+      "y": 330,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.39999999999999997,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "$b$",
+      "x": 960,
+      "y": 330,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.44999999999999996,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "$c$",
+      "x": 1360,
+      "y": 330,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "q0",
+      "type": "box",
+      "x": 400,
+      "y": 370,
+      "w": 320,
+      "h": 190,
+      "value": "in / out",
+      "size": 72
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 800,
+      "y": 370,
+      "w": 320,
+      "h": 190,
+      "value": "in / out",
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 1200,
+      "y": 370,
+      "w": 320,
+      "h": 190,
+      "value": "in / out",
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "q0",
+      "value": "1 / 0"
+     }
+    ],
+    [
+     0.89,
+     "set",
+     {
+      "id": "q1",
+      "value": "1 / 0"
+     }
+    ],
+    [
+     0.9299999999999999,
+     "set",
+     {
+      "id": "q2",
+      "value": "1 / 0"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two choices, times two, times two. So eight. With n elements you get two to the n subsets.",
+   "cap": "$2\\cdot 2\\cdot 2=2^3=8$. In general: *$|P(X)|=2^{|X|}$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "set",
+     {
+      "id": "q0",
+      "value": "2"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "q1",
+      "value": "2"
+     }
+    ],
+    [
+     0.24,
+     "set",
+     {
+      "id": "q2",
+      "value": "2"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "2\\cdot 2\\cdot 2=2^3=8",
+      "x": 960,
+      "y": 710,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "m",
+      "tex": "|P(X)|=2^{n}\\quad\\text{for}\\ n\\ \\text{elements}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a question from a real final. How many subsets of one to n contain both one and n?",
+   "cap": "Real final: how many subsets of $\\{1,2,\\dots,n\\}$ contain *both 1 and $n$*?",
+   "head": {
+    "small": "Exam question",
+    "big": "Some switches are locked"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "\\{\\,\\cssId{o}{1},2,\\dots,\\cssId{n}{n}\\,\\}",
+      "x": 960,
+      "y": 370,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s",
+      "part": "o",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "s",
+      "part": "n",
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try it with n equal to five. Five elements, five switches.",
+   "cap": "Try $n=5$: *five switches*.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "s",
+      "tex": "\\{1,2,3,4,5\\}"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 960,
+      "y": 480,
+      "cell": 150,
+      "gap": 20,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "i0",
+      "type": "text",
+      "text": "1",
+      "x": 620,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "i1",
+      "type": "text",
+      "text": "2",
+      "x": 790,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "i2",
+      "type": "text",
+      "text": "3",
+      "x": 960,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "i3",
+      "type": "text",
+      "text": "4",
+      "x": 1130,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "i4",
+      "type": "text",
+      "text": "5",
+      "x": 1300,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One must be in, so that switch is locked on. Five must be in, locked too. There's no choice left there.",
+   "cap": "1 and 5 *must* be in: those two switches are *locked*.",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "i": 0,
+      "val": "1",
+      "mark": {
+       "0": 4
+      }
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "i": 4,
+      "val": "1",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       0,
+       4
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       620,
+       550
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two, three and four are free. Two choices each: two times two times two is eight.",
+   "cap": "2, 3, 4 are free: $2\\cdot 2\\cdot 2=2^3=8$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "mark": {
+       "1": 3,
+       "2": 3,
+       "3": 3
+      }
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       1,
+       2,
+       3
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "2\\cdot 2\\cdot 2=2^{5-2}=8",
+      "x": 960,
+      "y": 820,
+      "size": 92,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In general, two are locked and n minus two are free. So the answer is two to the power n minus two.",
+   "cap": "Two locked, $n-2$ free: *$2^{n-2}$* subsets (for $n\\geq 2$).",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       0,
+       4
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       1,
+       2,
+       3
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "s",
+      "tex": "\\{1,2,\\dots,n\\}"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "i2",
+      "text": "..."
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "i3",
+      "text": "$n-1$"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "i4",
+      "text": "$n$"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "r",
+      "tex": "2^{n-2}\\ \\text{subsets}"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: the elements of a power set are sets. So [a] alone is not in it. The set with [a] is.",
+   "cap": "The trap: elements of $P(X)$ are *sets*. $a\\notin P(X)$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Mind the brackets",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "a\\in P(X)",
+      "x": 560,
+      "y": 520,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.58,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\{a\\}\\in P(X)",
+      "x": 1320,
+      "y": 520,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So when you count subsets, give every element a switch. Count the free switches. The answer is two to that number.",
+   "cap": "Count the *free switches* $k$. The answer is *$2^k$*.",
+   "head": {
+    "small": "Remember",
+    "big": "Two choices per free element",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 960,
+      "y": 340,
+      "cell": 170,
+      "gap": 24,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "f",
+      "dur": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "2^{\\text{free switches}}",
+      "x": 960,
+      "y": 740,
+      "size": 140,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "The power set P(X) is the set of all subsets of X. A subset is made by answering one question for each element, in or out, so every extra element doubles the number of subsets.",
+  "remember": [
+   "|P(X)| = 2ⁿ when X has n elements. ∅ and X always belong to P(X).",
+   "Subsets that must contain (or must avoid) certain elements: only the other elements are free. Containing both 1 and n: 2ⁿ⁻².",
+   "The elements of P(X) are sets: {a} ∈ P({a}), but a ∉ P({a})."
+  ],
+  "trap": "Forgetting ∅ or X itself when listing P(X). Check with 2ⁿ: a list for 3 elements needs 8 entries.",
+  "check": {
+   "q": "How many subsets of {1, 2, …, 7} contain 1 and 2 but not 7? List P({x, y}) too.",
+   "a": "1 and 2 are locked in, 7 is locked out, so 3, 4, 5, 6 are free: 2⁴ = 16. P({x, y}) = {∅, {x}, {y}, {x, y}}."
+  }
+ }
+}

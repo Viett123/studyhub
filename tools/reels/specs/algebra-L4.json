@@ -1,0 +1,1312 @@
+{
+ "id": "algebra-L4",
+ "course": "algebra",
+ "topic": "L4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Building truth tables",
+ "part": null,
+ "end": {
+  "small": "Algebra L4",
+  "big": "Building truth tables",
+  "next": "Next: Boolean functions"
+ },
+ "lines": [
+  {
+   "say": "Two plus three times four. That's fourteen, not twenty, because times goes first. Logic has an order like that too.",
+   "cap": "$2+3\\cdot 4=14$, not 20: *times goes first*.",
+   "head": {
+    "small": "The question",
+    "big": "What do you do first?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "2+3\\cdot 4",
+      "x": 960,
+      "y": 430,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "a",
+      "tex": "2+3\\cdot 4=14"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "a",
+      "tex": "2+(3\\cdot 4)=14"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\neg p\\land (p\\to q)",
+      "x": 960,
+      "y": 690,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here it is. Not comes first. Then and, then or. Then the arrow, which we read as: implies. The double arrow comes last.",
+   "cap": "Order: *$\\neg,\\ \\land,\\ \\lor,\\ \\to,\\ \\leftrightarrow$* (iff: if and only if)",
+   "head": {
+    "small": "The order",
+    "big": "Not first, double arrow last"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b0",
+      "type": "box",
+      "x": 180,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "value": "$\\neg$",
+      "size": 120,
+      "color": 3,
+      "label": "1. not",
+      "ls": 44
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 500,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "value": "$\\land$",
+      "size": 120,
+      "color": 0,
+      "label": "2. and",
+      "ls": 44
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 820,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "value": "$\\lor$",
+      "size": 120,
+      "color": 0,
+      "label": "3. or",
+      "ls": 44
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 1140,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "value": "$\\to$",
+      "size": 120,
+      "color": 1,
+      "label": "4. then",
+      "ls": 44
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "b4",
+      "type": "box",
+      "x": 1460,
+      "y": 430,
+      "w": 260,
+      "h": 230,
+      "value": "$\\leftrightarrow$",
+      "size": 120,
+      "color": 1,
+      "label": "5. iff",
+      "ls": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If there are brackets, they beat everything. The inside of a bracket goes first.",
+   "cap": "*Brackets* beat everything.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "br",
+      "type": "text",
+      "text": "( ... )  always first",
+      "x": 960,
+      "y": 800,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "br"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next: how many rows? One letter has two cases. Each new letter doubles that. So two letters give four rows, three letters give eight.",
+   "cap": "$n$ letters: *$2^n$ rows*",
+   "head": {
+    "small": "The rows",
+    "big": "Every case, none missing"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r",
+      "type": "steps",
+      "lines": [
+       "1\\text{ letter}:&\\quad 2",
+       "2\\text{ letters}:&\\quad 2\\cdot 2=4",
+       "3\\text{ letters}:&\\quad 2\\cdot 2\\cdot 2=8"
+      ],
+      "x": 520,
+      "y": 390,
+      "size": 100,
+      "lh": 0.8
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "r",
+      "n": 2
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "r",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       400
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To miss none, fill by halves. The first column: half true, half false. So four and four.",
+   "cap": "Column 1: *4 T, then 4 F*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$r$"
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 600,
+      "y": 250,
+      "colw": [
+       240,
+       240,
+       240
+      ],
+      "rowh": 68,
+      "size": 50,
+      "vline": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.485,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       0
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       0
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.555,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       0
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       0
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       0
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       7,
+       0
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       8,
+       0
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second column: half of that. Two true, two false, and again.",
+   "cap": "Column 2: *in twos*.",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.33999999999999997,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.43,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       1
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.61,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       1
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.79,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       7,
+       1
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       8,
+       1
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last column: true, false, true, false. Now every case is there exactly once.",
+   "cap": "Column 3: *T, F, T, F, ...*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.16,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.33999999999999997,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       5,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       6,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.45999999999999996,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       7,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       8,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "8"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exercise from your sheet. Not p, and, p implies q. Two letters, so four rows.",
+   "cap": "$\\neg p\\land(p\\to q)$: two letters, *4 rows*.",
+   "head": {
+    "small": "Example",
+    "big": "One column per small step"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "T",
+        "",
+        "",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        "",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        "",
+        "",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 225,
+      "y": 270,
+      "colw": [
+       160,
+       160,
+       240,
+       290,
+       500
+      ],
+      "rowh": 104,
+      "size": 60,
+      "vline": [
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       4
+      ],
+      "val": "$\\neg p\\land(p\\to q)$"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The answer goes in the last column. Before it, we need two small pieces: not p, and p implies q.",
+   "cap": "First the small pieces: *$\\neg p$* and *$p\\to q$*.",
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "t",
+      "col": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "$\\neg p$"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "$p\\to q$"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not p: just flip the p column. False, false, true, true.",
+   "cap": "$\\neg p$: *flip* the $p$ column.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "col": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "p implies q: false only where p is true and q is false. That's row two. All the others are true.",
+   "cap": "$p\\to q$: F only for $p=T$, $q=F$.",
+   "do": [
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now join these two columns with and. We only look at them. True needs both to be true.",
+   "cap": "Join the two columns with *$\\land$*: both must be T.",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "col": 3,
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row one: false and true, so false. Row two: false. Row three: true and true, so true. Row four: true again.",
+   "cap": "Last column: *F, F, T, T*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.33,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.97,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "See? The last column is the same as not p. So this long formula just says: not p.",
+   "cap": "Same column as $\\neg p$: the formula just says *$\\neg p$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "col": 4,
+      "dur": 4
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: reading not p or q as not, of the whole thing. Not only grabs the p next to it, unless there's a bracket.",
+   "cap": "*$\\neg$ grabs only what stands next to it*.",
+   "head": {
+    "small": "Watch out",
+    "big": "How far does “not” reach?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "\\neg p\\lor q",
+      "x": 960,
+      "y": 370,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\neg(p\\lor q)",
+      "x": 520,
+      "y": 640,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "(\\neg p)\\lor q",
+      "x": 1390,
+      "y": 640,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "good"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: count the rows. Fill them by halves. Then one column for every small step, from the inside out.",
+   "cap": "Rows, halves, then *one column per step*.",
+   "head": {
+    "small": "Remember",
+    "big": "Slow columns, safe marks",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  $2^n$ rows",
+      "x": 200,
+      "y": 390,
+      "size": 72
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  fill by halves: 4 and 4, in twos, T F T F",
+      "x": 200,
+      "y": 530,
+      "size": 72
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  one column per small step",
+      "x": 200,
+      "y": 670,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If you're not sure about the order, write brackets first.",
+   "cap": "Not sure? *Write brackets first.*",
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "4.  not sure? add brackets",
+      "x": 200,
+      "y": 810,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 13,
+ "notes": {
+  "understand": "A truth table lists every possible case once and works out the formula piece by piece. Each small piece gets its own column, so you never have to do two steps in your head.",
+  "remember": [
+   "n letters give 2ⁿ rows. First column half T, half F; each next column halves the blocks.",
+   "Order: ¬, then ∧, ∨, →, and ↔ last. Brackets beat everything.",
+   "Work from the inside out, one column per step."
+  ],
+  "trap": "Letting ¬ reach too far: ¬p ∨ q means (¬p) ∨ q, not ¬(p ∨ q).",
+  "check": {
+   "q": "Put brackets into p ∨ q → ¬p ∧ q and find its value for p = F, q = T.",
+   "a": "(p ∨ q) → ((¬p) ∧ q). Left: F ∨ T = T. Right: T ∧ T = T. So T → T = **T**."
+  }
+ }
+}

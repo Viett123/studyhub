@@ -1,0 +1,1584 @@
+{
+ "id": "algebra-D1b",
+ "course": "algebra",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Determinant shortcuts",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Algebra D1 · Part 2 of 2",
+  "big": "Determinant shortcuts",
+  "next": "Next: Cramer's rule"
+ },
+ "lines": [
+  {
+   "say": "An exam question: M is five by five, its determinant is two. Find the determinant of minus two M squared. No calculator.",
+   "cap": "$M$ is $5\\times 5$, $\\det M=2$. Find *$\\det(-2M^2)$*.",
+   "head": {
+    "small": "The question",
+    "big": "You don't even know M!"
+   },
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "h1",
+      "type": "tex",
+      "tex": "M:\\;5\\times 5,\\qquad \\det M=2",
+      "x": 960,
+      "y": 450,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h2",
+      "type": "tex",
+      "tex": "\\det(-2M^2)=\\;?",
+      "x": 960,
+      "y": 640,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "h2",
+      "dur": 2
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You don't need M. You need a few shortcuts, and one picture explains them. Take the rows of a matrix as two sides of a box.",
+   "cap": "One picture: the *rows* are the two sides of a box.",
+   "head": {
+    "small": "The picture",
+    "big": "Rows are sides of a box"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "bg",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       0,
+       8
+      ],
+      "yr": [
+       0,
+       5
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       8,
+       8
+      ],
+      "yr": [
+       5,
+       5
+      ],
+      "ticks": false,
+      "axes": false,
+      "grid": false,
+      "m": [
+       3,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "sq",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "tf": true,
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "F",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.15
+       ],
+       [
+        0.25,
+        0.85
+       ],
+       [
+        0.75,
+        0.85
+       ],
+       [
+        0.75,
+        0.7
+       ],
+       [
+        0.42,
+        0.7
+       ],
+       [
+        0.42,
+        0.57
+       ],
+       [
+        0.65,
+        0.57
+       ],
+       [
+        0.65,
+        0.42
+       ],
+       [
+        0.42,
+        0.42
+       ],
+       [
+        0.42,
+        0.15
+       ]
+      ],
+      "tf": true,
+      "color": 2,
+      "fill": 0.75,
+      "stroke": false
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "x": 1190,
+      "y": 245,
+      "size": 98
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "tf": true,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "tf": true,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "M",
+      "row": 1,
+      "dur": 1.4,
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The determinant is the area. Three times two, minus zero times one. Six.",
+   "cap": "$\\det=3\\cdot 2-0\\cdot 1=$ *6*, the area.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "sq",
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "M",
+      "diag": true,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\det = 6",
+      "x": 1200,
+      "y": 665,
+      "size": 88,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now change the rows. Swap them. It's the same box, but seen in a mirror. So only the sign flips.",
+   "cap": "*Swap* two rows: same box, mirrored. The *sign flips*.",
+   "head": {
+    "small": "Move 1",
+    "big": "Swap two rows"
+   },
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "M",
+      "swap": [
+       0,
+       1
+      ]
+     }
+    ],
+    [
+     0.27,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       1,
+       3,
+       2,
+       0
+      ]
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "F",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det = -6"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, go back and multiply one row by two. One side is twice as long, so the area doubles.",
+   "cap": "One row *times 2*: the area is *times 2*.",
+   "head": {
+    "small": "Move 2",
+    "big": "Multiply one row"
+   },
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det = 6"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "M",
+      "row": 0,
+      "vals": [
+       6,
+       0
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       6,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e1",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det = 2\\cdot 6=12"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the best one. Add a multiple of one row to another. Watch: the top just slides sideways.",
+   "cap": "*Add a multiple* of another row: the top only slides.",
+   "head": {
+    "small": "Move 3",
+    "big": "Add a multiple of a row"
+   },
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "d",
+      "tex": "\\det = 6"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ln",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        580
+       ],
+       [
+        1070,
+        580
+       ]
+      ],
+      "color": "yellow",
+      "width": 4,
+      "dash": true
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "M",
+      "op": [
+       1,
+       "$R_2+R_1$"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       4,
+       2
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       4,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       700,
+       580
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same base, same height. So the area stays the same. This move is free.",
+   "cap": "Same base, same height: *nothing changes*.",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "e1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "ln",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "sq",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "d",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       3,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "M",
+      "row": 1,
+      "vals": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "M",
+      "op": []
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So use the free move to make zeros below the diagonal. Here: rows two and three, minus row one.",
+   "cap": "Use the *free move*: $R_2-R_1$ and $R_3-R_1$.",
+   "head": {
+    "small": "The method",
+    "big": "Make it a triangle"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "T",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        3,
+        1
+       ],
+       [
+        1,
+        1,
+        4
+       ]
+      ],
+      "bracket": "|",
+      "x": 260,
+      "y": 310,
+      "size": 112
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "T",
+      "cells": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "color": 4,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "T",
+      "op": [
+       1,
+       "$R_2-R_1$"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "T",
+      "op": [
+       2,
+       "$R_3-R_1$"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "T",
+      "row": 1,
+      "vals": [
+       0,
+       2,
+       0
+      ]
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "T",
+      "row": 2,
+      "vals": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now it's triangular: only zeros below the diagonal. Then the determinant is the diagonal, multiplied. One times two times three, six.",
+   "cap": "*Triangular*: multiply the diagonal, $1\\cdot 2\\cdot 3=$ *6*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "T",
+      "op": []
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "T",
+      "diag": true,
+      "dur": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "\\det=1\\cdot 2\\cdot 3=6",
+      "x": 930,
+      "y": 570,
+      "size": 100,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why? It's the box again. The other numbers only make it lean. Leaning doesn't change the area.",
+   "cap": "The other numbers only make it *lean*. Area stays.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "T",
+      "diag": true,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "T",
+      "cells": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "color": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What about A times B? First B scales the area, then A scales it again. So the determinants multiply.",
+   "cap": "First $B$ scales, then $A$: *$\\det(AB)=\\det A\\cdot\\det B$*",
+   "head": {
+    "small": "Whole matrices",
+    "big": "Products and flips"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "k1",
+      "type": "tex",
+      "tex": "\\det(AB)=\\det A\\cdot\\det B",
+      "x": 280,
+      "y": 430,
+      "size": 104
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "k1",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the transpose changes nothing. Rows or columns as sides, you get the same area.",
+   "cap": "*$\\det A^T=\\det A$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "\\det(A^T)=\\det A",
+      "x": 280,
+      "y": 620,
+      "size": 104
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "k2",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the one everybody gets wrong. Multiply the whole matrix by two. Both sides double, so the area is four times as big.",
+   "cap": "The *whole matrix* times 2: both sides double, area *times 4*.",
+   "head": {
+    "small": "Watch out",
+    "big": "A number times the whole matrix",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "bg",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       0,
+       8
+      ],
+      "yr": [
+       0,
+       5
+      ],
+      "ticks": false
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 230,
+      "y": 790,
+      "unit": 105,
+      "xr": [
+       8,
+       8
+      ],
+      "yr": [
+       5,
+       5
+      ],
+      "ticks": false,
+      "axes": false,
+      "grid": false,
+      "m": [
+       3,
+       1,
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "sq",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "tf": true,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "F",
+      "type": "poly",
+      "on": "p",
+      "pts": [
+       [
+        0.25,
+        0.15
+       ],
+       [
+        0.25,
+        0.85
+       ],
+       [
+        0.75,
+        0.85
+       ],
+       [
+        0.75,
+        0.7
+       ],
+       [
+        0.42,
+        0.7
+       ],
+       [
+        0.42,
+        0.57
+       ],
+       [
+        0.65,
+        0.57
+       ],
+       [
+        0.65,
+        0.42
+       ],
+       [
+        0.42,
+        0.42
+       ],
+       [
+        0.42,
+        0.15
+       ]
+      ],
+      "tf": true,
+      "color": 2,
+      "fill": 0.75,
+      "stroke": false
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "e1",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       0
+      ],
+      "tf": true,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "e2",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       0,
+       1
+      ],
+      "tf": true,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "x": 1190,
+      "y": 245,
+      "size": 98
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "\\det = 6",
+      "x": 1200,
+      "y": 665,
+      "size": 88,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "M",
+      "rows": [
+       [
+        6,
+        0
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "p",
+      "m": [
+       6,
+       2,
+       0,
+       4
+      ]
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "M",
+      "row": 1,
+      "dur": 1.2,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "d",
+      "tex": "2\\cdot 2\\cdot 6=24"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every row brings its own factor. With n rows, you get c to the power n.",
+   "cap": "One factor $c$ *per row*: $\\det(cA)=c^n\\det A$",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "k3",
+      "type": "tex",
+      "tex": "\\det(cA)=\\cssId{c}{c^{\\,n}}\\cdot\\det A",
+      "x": 960,
+      "y": 520,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "k3",
+      "part": "c",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "$n$ = number of rows",
+      "x": 960,
+      "y": 690,
+      "size": 64,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the exam. M squared is M times M. So its determinant is two times two, four.",
+   "cap": "$\\det(M^2)=\\det M\\cdot\\det M=$ *4*",
+   "head": {
+    "small": "Practice test, question 1",
+    "big": "Now it's two short steps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\det(\\cssId{a}{-2}\\,\\cssId{b}{M^2})",
+      "x": 310,
+      "y": 350,
+      "size": 110
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "q",
+      "part": "b",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "\\det(M^2)&=2\\cdot 2=4",
+       "(-2)^5&=-32",
+       "\\det(-2M^2)&=-32\\cdot 4=-128"
+      ],
+      "n": 1,
+      "x": 310,
+      "y": 520,
+      "size": 96,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The minus two hits all five rows. Minus two to the power five is minus thirty-two.",
+   "cap": "Five rows: $(-2)^5=$ *$-32$*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "q",
+      "part": "a",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Together: minus thirty-two times four, minus one hundred twenty-eight. And we never saw M.",
+   "cap": "$-32\\cdot 4=$ *$-128$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is minus two times four, minus eight. That multiplies only one row, and forgets the other four.",
+   "cap": "$-2\\cdot 4$ counts only *one row*. There are five.",
+   "head": {
+    "small": "Watch out",
+    "big": "All five rows",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "-2\\cdot 4=-8",
+      "x": 470,
+      "y": 620,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "(-2)^5\\cdot 4=-128",
+      "x": 1300,
+      "y": 620,
+      "size": 104,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "ok",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: a swap flips the sign. One row times c, times c. Adding a multiple is free.",
+   "cap": "Swap: *minus*. One row: *times $c$*. Add a multiple: *free*.",
+   "head": {
+    "small": "Remember",
+    "big": "What each move costs",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "swap two rows:  *sign flips*",
+      "x": 280,
+      "y": 380,
+      "size": 68
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "one row $\\cdot\\, c$ :  det $\\cdot\\, c$",
+      "x": 280,
+      "y": 510,
+      "size": 68
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "add a multiple of a row:  *no change*",
+      "x": 280,
+      "y": 640,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a number in front of the matrix? Count the rows, and take that power.",
+   "cap": "$\\det(cA)$: *count the rows*, $c^n$.",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "whole matrix $\\cdot\\, c$ :  det $\\cdot\\, c^n$",
+      "x": 280,
+      "y": 770,
+      "size": 68
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "r4",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "Think of the rows as sides of a box. Swapping mirrors it, stretching one side stretches the area, and sliding the top along changes nothing. All the determinant shortcuts come from that.",
+  "remember": [
+   "Swap: sign flips. One row times c: det times c. Add a multiple of another row: no change. Triangular: multiply the diagonal.",
+   "det(AB) = det A · det B and det Aᵀ = det A.",
+   "det(cA) = cⁿ · det A for an n × n matrix, one c per row."
+  ],
+  "trap": "Writing det(−2M²) = −2 · 4 = −8. The −2 multiplies all 5 rows, so it is (−2)⁵ · 4 = −128.",
+  "check": {
+   "q": "A is 3 × 3 with det A = 5. Find det(2A) and det(−AᵀA).",
+   "a": "det(2A) = 2³ · 5 = 40. det(−AᵀA) = (−1)³ · 5 · 5 = −25."
+  }
+ }
+}

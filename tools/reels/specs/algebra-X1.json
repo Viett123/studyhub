@@ -1,0 +1,1458 @@
+{
+ "id": "algebra-X1",
+ "course": "algebra",
+ "topic": "X1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Why matrices multiply that way",
+ "part": null,
+ "end": {
+  "small": "Algebra X1",
+  "big": "Why matrices multiply that way",
+  "next": "Next: the inverse"
+ },
+ "lines": [
+  {
+   "say": "You want to bake a cake, or some cookies. You can shop in two stores. What does each one cost?",
+   "cap": "A cake or cookies, from two shops: *what does each cost?*",
+   "head": {
+    "small": "The question",
+    "big": "What does the cake cost?"
+   },
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "cake",
+      "type": "icon",
+      "name": "cake",
+      "x": 420,
+      "y": 510,
+      "size": 230,
+      "color": 2,
+      "label": "cake",
+      "ls": 48
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "cook",
+      "type": "icon",
+      "name": "cookie",
+      "x": 800,
+      "y": 510,
+      "size": 230,
+      "color": 2,
+      "label": "cookies",
+      "ls": 48
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "store",
+      "x": 1290,
+      "y": 510,
+      "size": 230,
+      "color": "cyan",
+      "label": "shops 1 and 2",
+      "ls": 48
+     }
+    ],
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, the recipe. A cake needs two eggs and three cups of flour. Cookies need one egg and two cups.",
+   "cap": "First the *recipe*: what goes into each one.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "B",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "cake",
+        "cookies"
+       ],
+       [
+        "eggs",
+        "2",
+        "1"
+       ],
+       [
+        "flour",
+        "3",
+        "2"
+       ]
+      ],
+      "n": 1,
+      "x": 640,
+      "y": 330,
+      "size": 50,
+      "rowh": 106,
+      "colw": [
+       150,
+       150,
+       210
+      ]
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "B",
+      "n": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "B",
+      "n": 3
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "B",
+      "col": 1,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "B",
+      "col": 2,
+      "dur": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then, the prices. In shop one, an egg costs one euro, and a cup of flour costs two. In shop two it's the other way round.",
+   "cap": "Then the *prices*: what one egg and one cup of flour cost.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "A",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "egg",
+        "flour"
+       ],
+       [
+        "shop 1",
+        "1",
+        "2"
+       ],
+       [
+        "shop 2",
+        "2",
+        "1"
+       ]
+      ],
+      "n": 1,
+      "x": 90,
+      "y": 330,
+      "size": 50,
+      "rowh": 106,
+      "colw": [
+       190,
+       130,
+       160
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "A",
+      "n": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "A",
+      "row": 1,
+      "dur": 3
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "A",
+      "n": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "A",
+      "row": 2,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, a cake from shop one. Two eggs at one euro, plus three cups at two euros. That makes eight.",
+   "cap": "Cake, shop 1: $1\\cdot 2+2\\cdot 3=$ *8*",
+   "head": {
+    "small": "The idea",
+    "big": "Row times column"
+   },
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A",
+      "row": 1,
+      "dur": 6
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "B",
+      "col": 1,
+      "dur": 5.5
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "\\cssId{a}{1\\cdot 2}\\cssId{b}{\\;+\\;2\\cdot 3}\\cssId{c}{\\;=\\;8}",
+      "hide": [
+       "b",
+       "c"
+      ],
+      "x": 640,
+      "y": 790,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "c",
+      "show": "b"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "c",
+      "show": "c"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "P",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "cake",
+        "cookies"
+       ],
+       [
+        "shop 1",
+        "8",
+        ""
+       ],
+       [
+        "shop 2",
+        "",
+        ""
+       ]
+      ],
+      "x": 1220,
+      "y": 330,
+      "size": 50,
+      "rowh": 106,
+      "colw": [
+       190,
+       150,
+       210
+      ]
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look what we did. We took a row of prices, and a column of the recipe. Multiply in pairs, then add.",
+   "cap": "A *row* of prices, a *column* of the recipe: multiply in pairs, add.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "A",
+      "row": 1,
+      "dur": 6
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "B",
+      "col": 1,
+      "dur": 5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "c",
+      "part": "a",
+      "dur": 0.9
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c",
+      "part": "b",
+      "dur": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Do that for every row and every column, and you have the full price list.",
+   "cap": "Every row with every column: the full *price list*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "A",
+      "row": 1,
+      "dur": 0.9
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "B",
+      "col": 2,
+      "dur": 0.9
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "P",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "5"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "A",
+      "row": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "B",
+      "col": 1,
+      "dur": 0.8
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "P",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "7"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "B",
+      "col": 2,
+      "dur": 0.9
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "P",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That is the matrix product, A times B. It does B first, the recipe, and then A, the prices. Both steps in one table.",
+   "cap": "The product $AB$: *first $B$*, *then $A$*, in one table.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "eq",
+      "type": "tex",
+      "tex": "A",
+      "x": 330,
+      "y": 760,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "eq2",
+      "type": "tex",
+      "tex": "B",
+      "x": 895,
+      "y": 760,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "eq3",
+      "type": "tex",
+      "tex": "AB",
+      "x": 1495,
+      "y": 760,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "B",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "eq2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "eq",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "eq3",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       895,
+       700
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When can you multiply? The row and the column must have the same length. Otherwise the pairs don't work out.",
+   "cap": "The row and the column need the *same length*.",
+   "head": {
+    "small": "The size check",
+    "big": "Do they fit together?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "rw",
+      "type": "matrix",
+      "rows": [
+       [
+        "$a_1$",
+        "$a_2$",
+        "$a_3$"
+       ]
+      ],
+      "x": 430,
+      "y": 480,
+      "size": 100
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "co",
+      "type": "matrix",
+      "rows": [
+       [
+        "$b_1$"
+       ],
+       [
+        "$b_2$"
+       ],
+       [
+        "$b_3$"
+       ]
+      ],
+      "x": 1090,
+      "y": 340,
+      "size": 100
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "rw",
+      "cell": [
+       0,
+       0
+      ],
+      "dur": 0.8,
+      "color": 2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "co",
+      "cell": [
+       0,
+       0
+      ],
+      "dur": 0.8,
+      "color": 2
+     }
+    ],
+    [
+     0.83,
+     "hl",
+     {
+      "id": "rw",
+      "cell": [
+       0,
+       1
+      ],
+      "dur": 0.8,
+      "color": 3
+     }
+    ],
+    [
+     0.83,
+     "hl",
+     {
+      "id": "co",
+      "cell": [
+       1,
+       0
+      ],
+      "dur": 0.8,
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "rw",
+      "cell": [
+       0,
+       2
+      ],
+      "dur": 0.8,
+      "color": 1
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "co",
+      "cell": [
+       2,
+       0
+      ],
+      "dur": 0.8,
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write the sizes side by side. The inside numbers must match. The outside numbers are the size of the answer.",
+   "cap": "*Inside* numbers match. *Outside* numbers: size of the answer.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "sz",
+      "type": "tex",
+      "tex": "(\\cssId{o1}{\\color{cyan}{m}}\\times \\cssId{i1}{\\color{yellow}{n}})\\;\\cdot\\;(\\cssId{i2}{\\color{yellow}{n}}\\times \\cssId{o2}{\\color{cyan}{p}})\\cssId{r}{\\;\\to\\;\\color{cyan}{m}\\times\\color{cyan}{p}}",
+      "hide": [
+       "r"
+      ],
+      "x": 960,
+      "y": 560,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "sz",
+      "part": "i1",
+      "dur": 1.5,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "sz",
+      "part": "i2",
+      "dur": 1.5,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "sz",
+      "part": "o1",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "sz",
+      "part": "o2",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "sz",
+      "show": "r"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here is the 2022 exam. P is two by three, Q is three by two. The threes match, so P Q is two by two.",
+   "cap": "2022 exam: $(2\\times 3)(3\\times 2)$ gives *$2\\times 2$*.",
+   "head": {
+    "small": "Exam 2022, question 2",
+    "big": "Now with pure numbers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "p",
+      "type": "matrix",
+      "rows": [
+       [
+        -1,
+        2,
+        -3
+       ],
+       [
+        4,
+        -5,
+        6
+       ]
+      ],
+      "label": "$P$",
+      "x": 100,
+      "y": 365,
+      "size": 74
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "q",
+      "type": "matrix",
+      "rows": [
+       [
+        6,
+        -5
+       ],
+       [
+        4,
+        -3
+       ],
+       [
+        2,
+        -1
+       ]
+      ],
+      "label": "$Q$",
+      "x": 690,
+      "y": 310,
+      "size": 74
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r",
+      "type": "matrix",
+      "rows": [
+       [
+        "$\\cdot$",
+        "$\\cdot$"
+       ],
+       [
+        "$\\cdot$",
+        "$\\cdot$"
+       ]
+      ],
+      "label": "$PQ=$",
+      "x": 1170,
+      "y": 365,
+      "size": 74
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Top left entry: row one of P, with column one of Q.",
+   "cap": "Entry (1, 1): *row 1* of $P$, *column 1* of $Q$.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "p",
+      "row": 0,
+      "dur": 9
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "q",
+      "col": 0,
+      "dur": 8
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Minus one times six is minus six. Two times four is eight. Minus three times two is minus six. Together, minus four.",
+   "cap": "$-6+8-6=$ *$-4$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\cssId{a}{-6}\\cssId{b}{\\;+\\;8}\\cssId{c}{\\;-\\;6}\\cssId{d}{\\;=\\;-4}",
+      "hide": [
+       "b",
+       "c",
+       "d"
+      ],
+      "x": 860,
+      "y": 780,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.06,
+     "hl",
+     {
+      "id": "q",
+      "cell": [
+       0,
+       0
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.06,
+     "hl",
+     {
+      "id": "p",
+      "cell": [
+       0,
+       0
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "p",
+      "cell": [
+       0,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "q",
+      "cell": [
+       1,
+       0
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w",
+      "show": "b"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "p",
+      "cell": [
+       0,
+       2
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "q",
+      "cell": [
+       2,
+       0
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "w",
+      "show": "c"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "w",
+      "show": "d"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "r",
+      "cell": [
+       0,
+       0
+      ],
+      "val": "-4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Same row, next column. Five, minus six, plus three. That's two.",
+   "cap": "Row 1, column 2: $5-6+3=$ *2*",
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "p",
+      "row": 0,
+      "dur": 4
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "q",
+      "col": 1,
+      "dur": 3.5
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w",
+      "tex": "5-6+3=2"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "r",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row two works the same way, and gives sixteen and minus eleven.",
+   "cap": "Row 2 the same way: *16* and *$-11$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "p",
+      "row": 1,
+      "dur": 4
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "q",
+      "col": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "w",
+      "tex": "24-20+12=16"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "r",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "16"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "q",
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "w",
+      "tex": "-20+15-6=-11"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "r",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "-11"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the trap. Can you swap them? Q times P is three by two times two by three. That's a three by three matrix!",
+   "cap": "Swapped: $(3\\times 2)(2\\times 3)$ gives a *$3\\times 3$* matrix!",
+   "head": {
+    "small": "Watch out",
+    "big": "Order matters",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "P\\,Q:\\;\\;(2\\times 3)(3\\times 2)\\;\\to\\;2\\times 2",
+      "x": 250,
+      "y": 430,
+      "size": 88
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "Q\\,P:\\;\\;(3\\times 2)(2\\times 3)\\;\\to\\;3\\times 3",
+      "x": 250,
+      "y": 590,
+      "size": 88
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So A B and B [A] are different things, even when both exist. Never swap the order.",
+   "cap": "$AB$ is *not* $BA$ in general. Keep the order.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "AB=BA",
+      "x": 780,
+      "y": 780,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One last tool. The transpose turns rows into columns.",
+   "cap": "The *transpose* $A^T$: rows become columns.",
+   "head": {
+    "small": "The transpose",
+    "big": "Flip it, and the order flips too",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ]
+      ],
+      "label": "$A=$",
+      "x": 200,
+      "y": 390,
+      "size": 84
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "mt",
+      "type": "matrix",
+      "rows": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        6
+       ]
+      ],
+      "label": "$A^T=$",
+      "x": 1010,
+      "y": 330,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "m",
+      "row": 0,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "mt",
+      "col": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Rows and columns trade jobs. So in a product, the two matrices trade places as well.",
+   "cap": "$(AB)^T=B^T A^T$: the matrices *trade places*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "m",
+      "row": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "mt",
+      "col": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "tr",
+      "type": "tex",
+      "tex": "(AB)^T=B^T A^T",
+      "x": 860,
+      "y": 850,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: check that the inside sizes match. Then go row times column.",
+   "cap": "*Inside sizes match?* Then *row times column*.",
+   "head": {
+    "small": "Remember",
+    "big": "Fit first, then multiply",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  sizes: $(m\\times {\\color{yellow}{n}})({\\color{yellow}{n}}\\times p)$",
+      "x": 260,
+      "y": 420,
+      "size": 72
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  each entry: *row* of the left, *column* of the right",
+      "x": 260,
+      "y": 560,
+      "size": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And read A B from the right. First B, then A.",
+   "cap": "Read $AB$ *from the right*: first $B$, then $A$.",
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  $AB$ means: first $B$, then $A$",
+      "x": 260,
+      "y": 700,
+      "size": 72
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "AB is two steps packed into one matrix: first B, then A. Each entry adds up everything that passes through the middle, and that is exactly row of A times column of B.",
+  "remember": [
+   "(m × n)(n × p) gives m × p. The inside numbers must be equal.",
+   "Entry (i, j) of AB = row i of A · column j of B.",
+   "AB ≠ BA in general, and (AB)ᵀ = BᵀAᵀ."
+  ],
+  "trap": "Swapping the order. For example (A + B)² = A² + AB + BA + B², not A² + 2AB + B².",
+  "check": {
+   "q": "A = [1 2; 0 3; −1 1] and B = [2 1; 4 −2]. Which of AB and BA exists? Compute it.",
+   "a": "A is 3 × 2, B is 2 × 2. AB exists and is 3 × 2: rows (1·2 + 2·4, 1·1 − 2·2) = (10, −3), then (12, −6), then (2, −3). BA does not exist, because 2 × 2 times 3 × 2 does not fit."
+  }
+ }
+}

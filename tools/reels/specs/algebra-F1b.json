@@ -1,0 +1,1518 @@
+{
+ "id": "algebra-F1b",
+ "course": "algebra",
+ "topic": "F1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Kernel and image",
+ "part": "Part 2 of 3",
+ "end": {
+  "small": "Algebra F1 · Part 2 of 3",
+  "big": "Kernel and image",
+  "next": "Next: prove that a map is linear"
+ },
+ "lines": [
+  {
+   "say": "Watch what this map does to the plane. The whole grid gets squashed onto one line.",
+   "cap": "$T(x,y)=(2y,2y)$ squashes the plane onto *one line*.",
+   "head": {
+    "small": "The question",
+    "big": "What gets lost, and what is left?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 600,
+      "y": 562,
+      "unit": 66,
+      "xr": [
+       -6,
+       6
+      ],
+      "yr": [
+       -4,
+       4.3
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "poly",
+      "pts": [
+       [
+        -5,
+        -2
+       ],
+       [
+        -5,
+        2
+       ],
+       [
+        -4,
+        2
+       ],
+       [
+        -4,
+        -2
+       ],
+       [
+        -3,
+        -2
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        -1,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        -2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        -2
+       ],
+       [
+        5,
+        -2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        -5,
+        2
+       ],
+       [
+        -5,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        -5,
+        0
+       ],
+       [
+        -5,
+        -1
+       ],
+       [
+        5,
+        -1
+       ],
+       [
+        5,
+        -2
+       ],
+       [
+        -5,
+        -2
+       ]
+      ],
+      "on": "p",
+      "fill": 0,
+      "color": "#4A6FAE"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "T",
+      "type": "tex",
+      "tex": "T(x,y)=(2y,2y)",
+      "x": 1450,
+      "y": 340,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "g",
+      "flat": [
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       2,
+       2,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       -2,
+       -2,
+       -2,
+       -2,
+       -4,
+       -4,
+       -4,
+       -4
+      ]
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "l0",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       -4,
+       -4
+      ],
+      "to": [
+       4,
+       4
+      ],
+      "head": false,
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So two questions. Which points got lost, crushed down to zero? And which points can still be hit?",
+   "cap": "What is *crushed to 0*? What can still be *hit*?",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "crushed to 0?",
+      "x": 1450,
+      "y": 500,
+      "size": 62,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "still hit?",
+      "x": 1450,
+      "y": 620,
+      "size": 62,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Undo it for a moment. Take the points on the x axis. There, y is zero.",
+   "cap": "Back to the start: points with $y=0$.",
+   "head": {
+    "small": "The idea",
+    "big": "Crushed to zero: the kernel"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q1",
+       "q2",
+       "l0"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "g",
+      "flat": [
+       -5,
+       -2,
+       -5,
+       2,
+       -4,
+       2,
+       -4,
+       -2,
+       -3,
+       -2,
+       -3,
+       2,
+       -2,
+       2,
+       -2,
+       -2,
+       -1,
+       -2,
+       -1,
+       2,
+       0,
+       2,
+       0,
+       -2,
+       1,
+       -2,
+       1,
+       2,
+       2,
+       2,
+       2,
+       -2,
+       3,
+       -2,
+       3,
+       2,
+       4,
+       2,
+       4,
+       -2,
+       5,
+       -2,
+       5,
+       2,
+       5,
+       2,
+       -5,
+       2,
+       -5,
+       1,
+       5,
+       1,
+       5,
+       0,
+       -5,
+       0,
+       -5,
+       -1,
+       5,
+       -1,
+       5,
+       -2,
+       -5,
+       -2
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "k0",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       -5,
+       0
+      ],
+      "color": 4,
+      "r": 15
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "k1",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       -3,
+       0
+      ],
+      "color": 4,
+      "r": 15
+     }
+    ],
+    [
+     0.5700000000000001,
+     "add",
+     {
+      "id": "k2",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       -1,
+       0
+      ],
+      "color": 4,
+      "r": 15
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "k3",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       2,
+       0
+      ],
+      "color": 4,
+      "r": 15
+     }
+    ],
+    [
+     0.69,
+     "add",
+     {
+      "id": "k4",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       4,
+       0
+      ],
+      "color": 4,
+      "r": 15
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now apply the map. All of them fall into zero. All the inputs that go to zero: that's the kernel.",
+   "cap": "*Kernel* = all inputs with $T(v)=0$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "g",
+      "flat": [
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       -4,
+       -4,
+       -4,
+       -4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       2,
+       2,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       -2,
+       -2,
+       -2,
+       -2,
+       -4,
+       -4,
+       -4,
+       -4
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "k0",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "k1",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "k2",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "k3",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "k4",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "K",
+      "type": "tex",
+      "tex": "\\ker T:\\;\\text{sent to }0",
+      "x": 1450,
+      "y": 500,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "kl",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       -6,
+       0
+      ],
+      "to": [
+       6,
+       0
+      ],
+      "head": false,
+      "color": 4,
+      "width": 10
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the image is all the outputs you can hit. Here it's only this line. The rest of the plane is never reached.",
+   "cap": "*Image* = all the outputs you can hit",
+   "head": {
+    "small": "The idea",
+    "big": "What you can hit: the image"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "I",
+      "type": "tex",
+      "tex": "\\operatorname{im}T:\\;\\text{outputs we hit}",
+      "x": 1450,
+      "y": 620,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "il",
+      "type": "vec",
+      "on": "p",
+      "from": [
+       -4,
+       -4
+      ],
+      "to": [
+       4,
+       4
+      ],
+      "head": false,
+      "color": 3,
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "n",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       -3,
+       2
+      ],
+      "color": "dim",
+      "r": 13,
+      "label": "never",
+      "size": 42
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Keep the two sides apart. The kernel sits among the inputs. The image sits among the outputs.",
+   "cap": "Kernel: on the *input* side. Image: on the *output* side.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "V",
+      "type": "shape",
+      "x": 480,
+      "y": 560,
+      "rx": 290,
+      "ry": 250,
+      "color": 0,
+      "fill": 0.08
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "W",
+      "type": "shape",
+      "x": 1260,
+      "y": 560,
+      "rx": 290,
+      "ry": 250,
+      "color": 0,
+      "fill": 0.08
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "Vt",
+      "type": "text",
+      "text": "inputs",
+      "x": 480,
+      "y": 290,
+      "size": 52,
+      "align": "center",
+      "over": true,
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "Wt",
+      "type": "text",
+      "text": "outputs",
+      "x": 1260,
+      "y": 290,
+      "size": 52,
+      "align": "center",
+      "over": true,
+      "color": "dim"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       790,
+       560
+      ],
+      "to": [
+       950,
+       560
+      ],
+      "label": "$T$",
+      "width": 8
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "ke",
+      "type": "shape",
+      "x": 480,
+      "y": 620,
+      "rx": 165,
+      "ry": 95,
+      "color": 4,
+      "fill": 0.3
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "ket",
+      "type": "text",
+      "text": "kernel",
+      "x": 480,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "z",
+      "type": "pt",
+      "x": 1260,
+      "y": 690,
+      "at": [
+       0,
+       0
+      ],
+      "r": 14,
+      "label": "0",
+      "size": 48
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       650,
+       640
+      ],
+      "to": [
+       1235,
+       692
+      ],
+      "color": 4,
+      "width": 5
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "im",
+      "type": "shape",
+      "x": 1260,
+      "y": 590,
+      "rx": 205,
+      "ry": 150,
+      "color": 3,
+      "fill": 0.25
+     }
+    ],
+    [
+     0.79,
+     "add",
+     {
+      "id": "imt",
+      "type": "text",
+      "text": "image",
+      "x": 1260,
+      "y": 570,
+      "size": 56,
+      "align": "center",
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now find both by hand. Here's the matrix of our map.",
+   "cap": "$T(x,y)=(2y,2y)$ as a matrix",
+   "head": {
+    "small": "In the exam",
+    "big": "Find both from the matrix"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "M",
+      "type": "matrix",
+      "rows": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "x": 130,
+      "y": 430,
+      "size": 110,
+      "label": "$A=$"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Kernel first. Solve A x equals zero. Both rows say two y equals zero, so y is zero.",
+   "cap": "Kernel: solve $Ax=0$. Here $2y=0$, so $y=0$.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "*kernel*:  $Ax=0$",
+      "x": 820,
+      "y": 350,
+      "size": 66
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "M",
+      "row": 0,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "M",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s2",
+      "type": "tex",
+      "tex": "2y=0\\;\\Rightarrow\\;y=0",
+      "x": 820,
+      "y": 455,
+      "size": 70
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And x? Nothing stops it, x is free. So the kernel is every multiple of one zero.",
+   "cap": "$x$ is free: *$\\ker T=$ Span$\\{(1,0)\\}$*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s2",
+      "tex": "2y=0\\;\\Rightarrow\\;y=0,\\;x\\text{ free}"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s3",
+      "type": "tex",
+      "tex": "\\ker T=\\text{Span}\\{(1,0)\\}",
+      "x": 820,
+      "y": 555,
+      "size": 70,
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the image. Every output is x times column one, plus y times column two. So the image is the span of the columns.",
+   "cap": "Image: $A\\binom{x}{y}=x\\cdot$column 1$\\;+\\;y\\cdot$column 2",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "*image*:  span of the columns",
+      "x": 820,
+      "y": 710,
+      "size": 66
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "color": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 3,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Column one is zero, so it adds nothing. Column two gives two two, the direction one one.",
+   "cap": "*$\\operatorname{im}T=$ Span$\\{(2,2)\\}=$ Span$\\{(1,1)\\}$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "M",
+      "col": 0,
+      "color": 4,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "M",
+      "col": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "\\operatorname{im}T=\\text{Span}\\{(1,1)\\}",
+      "x": 820,
+      "y": 815,
+      "size": 70,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Count dimensions. We started with two. One was crushed, one survived. That always adds up.",
+   "cap": "*$\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T$*",
+   "head": {
+    "small": "Why it works",
+    "big": "Every input direction is counted"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "2={\\color{red}1}+{\\color{green}1}",
+      "x": 880,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d2",
+      "type": "tex",
+      "tex": "\\dim V={\\color{red}\\dim\\ker T}+{\\color{green}\\dim\\operatorname{im}T}",
+      "x": 880,
+      "y": 640,
+      "size": 92,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why? Reduce the matrix and look at its columns. This one is from the practice test. It's already reduced.",
+   "cap": "Practice test: $T(x,y,z)=(2x+y,\\,2y-z)$",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "d2",
+      "y": 320,
+      "s": 0.85
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "N",
+      "type": "matrix",
+      "rows": [
+       [
+        2,
+        1,
+        0
+       ],
+       [
+        0,
+        2,
+        -1
+       ]
+      ],
+      "x": 180,
+      "y": 460,
+      "size": 110
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       500,
+       600
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A column with a pivot gives one direction of the image. A column without one gives a free variable, so one direction of the kernel.",
+   "cap": "Pivot column: *image*. Free column: *kernel*.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "N",
+      "mark": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "2 pivots:  $\\dim\\operatorname{im}T=2$",
+      "x": 900,
+      "y": 560,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "N",
+      "col": 2,
+      "color": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "1 free:  $\\dim\\ker T=1$",
+      "x": 900,
+      "y": 670,
+      "size": 62,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each column is one or the other. So the two numbers add up to all the columns. Here, one plus two is three.",
+   "cap": "Kernel $1$ + image $2$ = *3 columns*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "N",
+      "col": 0,
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "N",
+      "col": 1,
+      "color": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "N",
+      "col": 2,
+      "color": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "d2",
+      "tex": "3={\\color{red}1}+{\\color{green}2}"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Careful: the sum is the dimension of the input space. Here inputs have three entries, and outputs only two. Three is the right total.",
+   "cap": "The total is the dimension of the *inputs*: 3, not 2.",
+   "head": {
+    "small": "Watch out",
+    "big": "Count the inputs",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "T:\\R^3\\to\\R^2",
+      "x": 880,
+      "y": 390,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\dim\\ker T+\\dim\\operatorname{im}T=2",
+      "x": 880,
+      "y": 570,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "\\dim\\ker T+\\dim\\operatorname{im}T=3",
+      "x": 880,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: for the kernel, solve A x equals zero. For the image, keep the pivot columns.",
+   "cap": "Kernel: solve $Ax=0$. Image: *pivot columns* of $A$.",
+   "head": {
+    "small": "Remember",
+    "big": "Kernel in, image out",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "kernel:  solve $Ax=0$",
+      "x": 230,
+      "y": 430,
+      "size": 72
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "image:  pivot columns of $A$",
+      "x": 230,
+      "y": 570,
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then check your answer: the two dimensions must add up to the number of columns.",
+   "cap": "Check: the dimensions add up to the *number of columns*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "check:  $\\dim\\ker T+\\dim\\operatorname{im}T=$ columns",
+      "x": 230,
+      "y": 710,
+      "size": 72
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The kernel is everything the map crushes to 0. The image is everything the map can hit. Each input direction is either crushed or survives, so the two dimensions add up to the dimension of the input space.",
+  "remember": [
+   "Kernel: solve Ax = 0 and write the solutions as a span (one vector per free variable).",
+   "Image: span of the columns; a basis is the pivot columns of the original A.",
+   "dim V = dim ker T + dim im T, where V is the input space (number of columns)."
+  ],
+  "trap": "Using the output dimension as the total. For T : R³ → R² the two dimensions add up to 3.",
+  "check": {
+   "q": "T(x, y) = (x, x). Find kernel and image and check the dimensions.",
+   "a": "Kernel: x = 0, so (0, y): Span{(0, 1)}. Image: all (x, x): Span{(1, 1)}. Check: 1 + 1 = 2 = dim R²."
+  }
+ }
+}

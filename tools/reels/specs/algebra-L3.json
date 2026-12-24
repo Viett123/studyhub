@@ -1,0 +1,1151 @@
+{
+ "id": "algebra-L3",
+ "course": "algebra",
+ "topic": "L3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "If p, then q",
+ "part": null,
+ "end": {
+  "small": "Algebra L3",
+  "big": "If p, then q",
+  "next": "Next: bigger truth tables"
+ },
+ "lines": [
+  {
+   "say": "Your mum makes a promise. If you finish your homework, you can play. When exactly has she broken it?",
+   "cap": "A promise. When exactly is it *broken*?",
+   "head": {
+    "small": "The question",
+    "big": "When is a promise broken?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "book-open-check",
+      "x": 480,
+      "y": 480,
+      "size": 250,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "homework done",
+      "x": 480,
+      "y": 720,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       720,
+       480
+      ],
+      "to": [
+       1090,
+       480
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gamepad-2",
+      "x": 1340,
+      "y": 480,
+      "size": 270,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "gt",
+      "type": "text",
+      "text": "you can play",
+      "x": 1340,
+      "y": 720,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's all an if, then sentence is. We write it p, arrow, q, and read it: p implies q. p is the condition. q is what was promised.",
+   "cap": "*$p\\to q$*: $p$ is the condition, $q$ is the promise.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "p\\;\\to\\;q",
+      "x": 905,
+      "y": 380,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "ht"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "ht",
+      "text": "$p$ = homework done"
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "gt"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "gt",
+      "text": "$q$ = you can play"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's check all four cases. You did the homework, and you play. Promise kept. True.",
+   "cap": "Homework, and you play: *kept*.",
+   "head": {
+    "small": "How it works",
+    "big": "Check every case"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "book-open-check",
+      "x": 370,
+      "y": 420,
+      "size": 210,
+      "color": 3
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gamepad-2",
+      "x": 690,
+      "y": 420,
+      "size": 220,
+      "color": 3
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pt",
+      "type": "tex",
+      "tex": "p",
+      "x": 370,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "qt",
+      "type": "tex",
+      "tex": "q",
+      "x": 690,
+      "y": 660,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$p\\to q$"
+       ],
+       [
+        "T",
+        "T",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        ""
+       ]
+      ],
+      "n": 1,
+      "x": 970,
+      "y": 290,
+      "colw": [
+       170,
+       170,
+       260
+      ],
+      "rowh": 104,
+      "size": 62,
+      "vline": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You did the homework, but you can't play. Now the promise is broken. False.",
+   "cap": "Homework, but no play: *broken*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "g",
+      "color": 4
+     }
+    ],
+    [
+     0.32,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        2
+       ]
+      ],
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the strange one. No homework, and you play anyway. Did your mum break her promise?",
+   "cap": "No homework, but you play. *Broken?*",
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "h",
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "g",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think",
+      "say": "?"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No! She only said what happens if you do the homework. She said nothing about this case. Not broken counts as true.",
+   "cap": "She said *nothing* about this case. Not broken counts as T.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "h",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "pt",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And no homework, no games? Again, not broken. True.",
+   "cap": "No homework, no play: *not broken*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "g",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So look for one row only. True, then false. That's the only way to break it.",
+   "cap": "False only for *$T\\to F$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "\\color{green}{T}\\to\\color{red}{F}",
+      "x": 530,
+      "y": 825,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "k"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a question that looks silly. If two is greater than three, then one equals one. True or false?",
+   "cap": "$(2>3)\\to(1=1)$: T or F?",
+   "head": {
+    "small": "Example",
+    "big": "The condition is false"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "(2>3)\\;&\\to\\;(1=1)",
+       "\\color{red}{F}\\;&\\to\\;\\color{green}{T}",
+       "&\\;\\color{green}{T}"
+      ],
+      "x": 560,
+      "y": 410,
+      "size": 120
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two greater than three is false. So the promise is never tested, and it can't be broken. The answer is true.",
+   "cap": "False condition: *never tested*, so the answer is *T*.",
+   "gap": 1,
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "T"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, people love to turn sentences around. Take this one. If it rains, the street is wet. p, arrow, q.",
+   "cap": "If it rains, the street is *wet*: $p\\to q$",
+   "head": {
+    "small": "Turning it around",
+    "big": "Which version still works?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "a1",
+      "type": "icon",
+      "name": "cloud-rain",
+      "x": 300,
+      "y": 360,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "aa",
+      "type": "arrow",
+      "from": [
+       410,
+       360
+      ],
+      "to": [
+       560,
+       360
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "a2",
+      "type": "icon",
+      "name": "droplets",
+      "x": 670,
+      "y": 360,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "p\\to q",
+      "x": 1060,
+      "y": 390,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Swap the sides: if it's wet, it rained. No! Maybe somebody washed a car. This swap is the converse, and it's a different sentence.",
+   "cap": "*Converse* $q\\to p$: a different sentence.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b1",
+      "type": "icon",
+      "name": "droplets",
+      "x": 300,
+      "y": 570,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ba",
+      "type": "arrow",
+      "from": [
+       410,
+       570
+      ],
+      "to": [
+       560,
+       570
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "b2",
+      "type": "icon",
+      "name": "cloud-rain",
+      "x": 670,
+      "y": 570,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "q\\to p",
+      "x": 1060,
+      "y": 600,
+      "size": 100
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1550,
+      "y": 570,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now swap and negate both. Not wet? Then it didn't rain. That is the contrapositive, and it always has the same value as the original.",
+   "cap": "*Contrapositive* $\\neg q\\to\\neg p$: always the *same value*.",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "droplet-off",
+      "x": 300,
+      "y": 780,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ca",
+      "type": "arrow",
+      "from": [
+       410,
+       780
+      ],
+      "to": [
+       560,
+       780
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "c2",
+      "type": "icon",
+      "name": "sun",
+      "x": 670,
+      "y": 780,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "f3",
+      "type": "tex",
+      "tex": "\\neg q\\to\\neg p",
+      "x": 1060,
+      "y": 810,
+      "size": 100
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "yes",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1550,
+      "y": 770,
+      "size": 80
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "f1",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "f3",
+      "dur": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why? The original breaks when p is true and q is false. Then not q is true, and not p is false. So the contrapositive breaks at the very same moment.",
+   "cap": "Both break in the *same row*: $p=T$, $q=F$.",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "l1",
+      "type": "tex",
+      "tex": "p\\;\\to\\;q",
+      "x": 530,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "l2",
+      "type": "tex",
+      "tex": "\\neg q\\;\\to\\;\\neg p",
+      "x": 1330,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "v1",
+      "type": "tex",
+      "tex": "\\color{green}{T}\\;\\to\\;\\color{red}{F}",
+      "x": 530,
+      "y": 650,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "v2",
+      "type": "tex",
+      "tex": "\\color{green}{T}\\;\\to\\;\\color{red}{F}",
+      "x": 1330,
+      "y": 650,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "v1"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "v2"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if both directions hold, we write a double arrow: p if and only if q. It's true when p and q have the same value.",
+   "cap": "*$p\\leftrightarrow q$*: true when $p$ and $q$ have the *same* value.",
+   "head": {
+    "small": "Both directions",
+    "big": "If and only if"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "p\\leftrightarrow q",
+      "x": 520,
+      "y": 580,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "d"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t2",
+      "type": "table",
+      "tf": true,
+      "rows": [
+       [
+        "$p$",
+        "$q$",
+        "$p\\leftrightarrow q$"
+       ],
+       [
+        "T",
+        "T",
+        ""
+       ],
+       [
+        "T",
+        "F",
+        ""
+       ],
+       [
+        "F",
+        "T",
+        ""
+       ],
+       [
+        "F",
+        "F",
+        ""
+       ]
+      ],
+      "x": 970,
+      "y": 290,
+      "colw": [
+       170,
+       170,
+       260
+      ],
+      "rowh": 104,
+      "size": 62,
+      "vline": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t2",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t2",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "T"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t2",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "F"
+     }
+    ],
+    [
+     0.94,
+     "set",
+     {
+      "id": "t2",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "F"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So in the exam: find where p is true and q is false. Write F there, and T everywhere else.",
+   "cap": "F where *$p=T$, $q=F$*. T everywhere else.",
+   "head": {
+    "small": "Remember",
+    "big": "Hunt the broken promise",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  $p\\to q$ is F only for $T\\to F$",
+      "x": 200,
+      "y": 390,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  every other row is T",
+      "x": 200,
+      "y": 530,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And never swap an arrow, unless you also negate both sides.",
+   "cap": "Swap *and* negate both: *$\\neg q\\to\\neg p$*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  to turn it around: $\\neg q\\to\\neg p$",
+      "x": 200,
+      "y": 670,
+      "size": 68
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "p → q is a promise. It is broken only when the condition p happens and the promised q does not. If p is false, the promise was never tested, so it counts as true.",
+  "remember": [
+   "p → q is F only for p = T, q = F. A false condition always gives T.",
+   "Contrapositive ¬q → ¬p has the same value as p → q. The converse q → p does not.",
+   "p ↔ q is T when p and q have the same value. “p only if q” means p → q."
+  ],
+  "trap": "Swapping the arrow. “If it rains, the street is wet” does not say “if the street is wet, it rained”.",
+  "check": {
+   "q": "“If the program compiles, then it has no syntax errors.” Give the converse and the contrapositive. Which one always has the same value as the original?",
+   "a": "Converse: if it has no syntax errors, then it compiles. Contrapositive: **if it has syntax errors, then it does not compile**. Only the contrapositive matches the original."
+  }
+ }
+}

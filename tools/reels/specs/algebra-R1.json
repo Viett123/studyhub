@@ -1,0 +1,1273 @@
+{
+ "id": "algebra-R1",
+ "course": "algebra",
+ "topic": "R1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Sets, elements, subsets",
+ "part": null,
+ "end": {
+  "small": "Algebra R1",
+  "big": "Sets, elements, subsets",
+  "next": "Next: universe and complement"
+ },
+ "lines": [
+  {
+   "say": "Two is in B. The set with two is in B. True or false?",
+   "cap": "$2\\in B$ and $\\{2\\}\\in B$: *true or false*?",
+   "head": {
+    "small": "The question",
+    "big": "Same thing, or not?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "B0",
+      "type": "tex",
+      "tex": "B=\\{2,3\\}",
+      "x": 860,
+      "y": 370,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q1",
+      "type": "tex",
+      "tex": "2\\in B\\;?",
+      "x": 480,
+      "y": 610,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "q2",
+      "type": "tex",
+      "tex": "\\{2\\}\\in B\\;?",
+      "x": 1240,
+      "y": 610,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "They look almost the same. But one is true and one is false. The curly brackets make the difference.",
+   "cap": "One is true, one is false. The *curly brackets* make the difference.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "q1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "q2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "q2",
+      "tex": "{\\color{orange}{\\{}}2{\\color{orange}{\\}}}\\in B\\;?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a set as a box with things inside. This is box B. It holds a two and a three.",
+   "cap": "A *set* is a box with things inside.",
+   "head": {
+    "small": "The idea",
+    "big": "A set is a box"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "B",
+      "type": "shape",
+      "kind": "rect",
+      "w": 620,
+      "h": 270,
+      "x": 470,
+      "y": 410,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "Bl",
+      "type": "tex",
+      "tex": "B",
+      "x": 105,
+      "y": 440,
+      "size": 90,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 270,
+      "y": 345,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76
+     }
+    ],
+    [
+     0.87,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 540,
+      "y": 345,
+      "w": 130,
+      "h": 130,
+      "value": "3",
+      "size": 76
+     }
+    ],
+    [
+     0.95,
+     "add",
+     {
+      "id": "o0",
+      "type": "tex",
+      "tex": "B=\\{2,3\\}",
+      "x": 960,
+      "y": 440,
+      "size": 104
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The things inside are its elements. Order doesn't matter, and repeats don't count.",
+   "cap": "The things inside are the *elements*. No order, no repeats.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.18,
+     "hl",
+     {
+      "id": "b3",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "o0"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "o1",
+      "type": "tex",
+      "tex": "\\{2,3\\}=\\{3,2\\}",
+      "x": 960,
+      "y": 400,
+      "size": 88
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "b2",
+      "x": 540
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "b3",
+      "x": 270
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "o2",
+      "type": "tex",
+      "tex": "\\{2,2,3\\}=\\{2,3\\}",
+      "x": 960,
+      "y": 560,
+      "size": 88
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The sign that looks like an E means: is an element of. So open the box. Do you see a two? Yes.",
+   "cap": "*$\\in$* asks: open the box, do you see *exactly this*?",
+   "head": {
+    "small": "Element",
+    "big": "Do I see exactly this thing?"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "o1",
+       "o2"
+      ]
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "b2",
+      "x": 270
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "b3",
+      "x": 540
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s1",
+      "type": "tex",
+      "tex": "2\\in B",
+      "x": 980,
+      "y": 390,
+      "size": 100
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1100,
+       360
+      ]
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 2
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1480,
+      "y": 360,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the set with two. The brackets make a new box, a small one, and the two sits in it.",
+   "cap": "$\\{2\\}$ is *a box* with a 2 in it, not the number 2.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "S",
+      "type": "shape",
+      "kind": "rect",
+      "w": 230,
+      "h": 210,
+      "x": 470,
+      "y": 725,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "Sl",
+      "type": "tex",
+      "tex": "\\{2\\}",
+      "x": 230,
+      "y": 755,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 405,
+      "y": 660,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Open B again. Is there a small box in there? No, just loose numbers. So this one is false.",
+   "cap": "Is there a *small box* inside $B$? No. So $\\{2\\}\\notin B$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "s2t",
+      "type": "tex",
+      "tex": "\\{2\\}\\in B",
+      "x": 980,
+      "y": 550,
+      "size": 100
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "B",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "b3",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1480,
+      "y": 520,
+      "size": 78
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But you can compare two boxes. Subset means: everything in the small box is also in the big box.",
+   "cap": "*$\\subseteq$* asks: is *everything* in this box also in that box?",
+   "head": {
+    "small": "Subset",
+    "big": "Tip out the small box"
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "S",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s3t",
+      "type": "tex",
+      "tex": "\\{2\\}\\subseteq B",
+      "x": 980,
+      "y": 710,
+      "size": 100
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "B",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So tip out the small box. Out comes a two. Is two in B? Yes. So this is true.",
+   "cap": "Tip it out: a 2. Is $2\\in B$? Yes. So *$\\{2\\}\\subseteq B$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "t2",
+      "type": "box",
+      "x": 405,
+      "y": 660,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.32,
+     "move",
+     {
+      "id": "t2",
+      "x": 270,
+      "y": 345
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "m3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1480,
+      "y": 680,
+      "size": 84
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another pair: [A] holds one, two, three. Is B a subset of A? The two is there, the three is there. Yes.",
+   "cap": "$B\\subseteq A$: 2 is there, 3 is there.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "A",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 230,
+      "x": 560,
+      "y": 375,
+      "color": 1
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "Al",
+      "type": "tex",
+      "tex": "A",
+      "x": 135,
+      "y": 405,
+      "size": 90,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a1",
+      "type": "box",
+      "x": 270,
+      "y": 310,
+      "w": 130,
+      "h": 130,
+      "value": "1",
+      "size": 76
+     }
+    ],
+    [
+     0.23,
+     "add",
+     {
+      "id": "a2",
+      "type": "box",
+      "x": 495,
+      "y": 310,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76
+     }
+    ],
+    [
+     0.29,
+     "add",
+     {
+      "id": "a3",
+      "type": "box",
+      "x": 720,
+      "y": 310,
+      "w": 130,
+      "h": 130,
+      "value": "3",
+      "size": 76
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "B",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 230,
+      "x": 560,
+      "y": 725,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "Bl",
+      "type": "tex",
+      "tex": "B",
+      "x": 135,
+      "y": 755,
+      "size": 90,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 495,
+      "y": 660,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 720,
+      "y": 660,
+      "w": 130,
+      "h": 130,
+      "value": "3",
+      "size": 76
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "B\\subseteq A",
+      "x": 1100,
+      "y": 430,
+      "size": 104
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "u2",
+      "type": "arrow",
+      "from": [
+       560,
+       652
+      ],
+      "to": [
+       560,
+       448
+      ],
+      "color": 3,
+      "width": 8
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "u3",
+      "type": "arrow",
+      "from": [
+       785,
+       652
+      ],
+      "to": [
+       785,
+       448
+      ],
+      "color": 3,
+      "width": 8
+     }
+    ],
+    [
+     0.95,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1580,
+      "y": 395,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Is A a subset of B? The one is not in B. A single missing element is enough: false.",
+   "cap": "*One* missing element is enough: $1\\notin B$, so $A\\not\\subset B$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "u2",
+       "u3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "A\\subseteq B",
+      "x": 1100,
+      "y": 640,
+      "size": 104
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 3
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "a1",
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d1",
+      "type": "arrow",
+      "from": [
+       335,
+       448
+      ],
+      "to": [
+       335,
+       652
+      ],
+      "color": 4,
+      "width": 8
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "1 !"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1580,
+      "y": 605,
+      "size": 78
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the empty set? That's an empty box. Is it a subset of B?",
+   "cap": "The *empty set* $\\emptyset$ is an empty box. Is $\\emptyset\\subseteq B$?",
+   "head": {
+    "small": "A special case",
+    "big": "The empty box"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "B",
+      "type": "shape",
+      "kind": "rect",
+      "w": 620,
+      "h": 270,
+      "x": 470,
+      "y": 410,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "Bl",
+      "type": "tex",
+      "tex": "B",
+      "x": 105,
+      "y": 440,
+      "size": 90,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 270,
+      "y": 345,
+      "w": 130,
+      "h": 130,
+      "value": "2",
+      "size": 76
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 540,
+      "y": 345,
+      "w": 130,
+      "h": 130,
+      "value": "3",
+      "size": 76
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "S",
+      "type": "shape",
+      "kind": "rect",
+      "w": 230,
+      "h": 210,
+      "x": 470,
+      "y": 725,
+      "color": 2,
+      "dash": true
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "Sl",
+      "type": "tex",
+      "tex": "\\emptyset",
+      "x": 260,
+      "y": 755,
+      "size": 90,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "\\emptyset\\subseteq B",
+      "x": 1040,
+      "y": 430,
+      "size": 110
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Tip it out: nothing falls out. So nothing can be missing from B. The empty set is a subset of every set.",
+   "cap": "Nothing falls out, so nothing is missing: *$\\emptyset$ is a subset of every set*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "S",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "B",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1590,
+      "y": 395,
+      "size": 84
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "tt",
+      "type": "tex",
+      "tex": "\\emptyset\\subseteq X\\ \\text{for every }X",
+      "x": 940,
+      "y": 640,
+      "size": 80
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the exam trap: a small box can itself lie inside a set. This C holds a one, and a box with a one.",
+   "cap": "The trap: $C=\\{1,\\{1\\}\\}$ really holds *a small box*.",
+   "head": {
+    "small": "Watch out",
+    "big": "A box inside a box",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "C",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 330,
+      "x": 540,
+      "y": 550,
+      "color": 0
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "Cl",
+      "type": "tex",
+      "tex": "C",
+      "x": 125,
+      "y": 580,
+      "size": 90,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c1",
+      "type": "box",
+      "x": 260,
+      "y": 485,
+      "w": 130,
+      "h": 130,
+      "value": "1",
+      "size": 76
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "K",
+      "type": "shape",
+      "kind": "rect",
+      "w": 220,
+      "h": 220,
+      "x": 700,
+      "y": 550,
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 635,
+      "y": 485,
+      "w": 130,
+      "h": 130,
+      "value": "1",
+      "size": 76
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So here the set with one is an element: you see that small box. And it's a subset too, because one is in C.",
+   "cap": "Here $\\{1\\}\\in C$ *and* $\\{1\\}\\subseteq C$: both true.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "e1",
+      "type": "tex",
+      "tex": "\\{1\\}\\in C",
+      "x": 1050,
+      "y": 470,
+      "size": 100
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "K",
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "em1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 435,
+      "size": 84
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e2",
+      "type": "tex",
+      "tex": "\\{1\\}\\subseteq C",
+      "x": 1050,
+      "y": 680,
+      "size": 100
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "c1",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "em2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 645,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, element: open the box and look for exactly that thing.",
+   "cap": "*$\\in$*: look for *exactly that thing* in the box.",
+   "head": {
+    "small": "Remember",
+    "big": "Two different questions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "\\in",
+      "x": 260,
+      "y": 440,
+      "size": 150,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1t",
+      "type": "text",
+      "text": "is exactly this thing in the box?",
+      "x": 420,
+      "y": 430,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Subset: tip out the first box and check every thing that falls out.",
+   "cap": "*$\\subseteq$*: tip it out and *check every element*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "\\subseteq",
+      "x": 260,
+      "y": 660,
+      "size": 150,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r2t",
+      "type": "text",
+      "text": "is everything from it in the other box?",
+      "x": 420,
+      "y": 650,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "A set is a box with things inside. x ∈ B asks whether exactly that thing lies in the box. A ⊆ B compares two boxes: is everything from the first also in the second?",
+  "remember": [
+   "x ∈ B: x itself is listed in B. A ⊆ B: every element of A is in B.",
+   "To show A ⊄ B, name **one** element of A that is not in B.",
+   "∅ ⊆ X and X ⊆ X for every set X. Order and repeats do not matter."
+  ],
+  "trap": "Writing {2} ∈ {2, 3}. The box {2} is not in there, only the number 2. Correct: 2 ∈ {2, 3} and {2} ⊆ {2, 3}.",
+  "check": {
+   "q": "D = {4, {5}}. True or false: 5 ∈ D, {5} ∈ D, {5} ⊆ D, {4} ⊆ D, ∅ ⊆ D?",
+   "a": "5 ∈ D is **F** (only the box {5} is in D). {5} ∈ D is **T**. {5} ⊆ D is **F**, because 5 ∉ D. {4} ⊆ D is **T**. ∅ ⊆ D is **T**."
+  }
+ }
+}

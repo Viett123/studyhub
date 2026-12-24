@@ -1,0 +1,1057 @@
+{
+ "id": "algebra-R16a",
+ "course": "algebra",
+ "topic": "R16",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Partial orders",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Algebra R16 · Part 1 of 2",
+  "big": "Partial orders",
+  "next": "Next: Hasse diagrams"
+ },
+ "lines": [
+  {
+   "say": "Getting dressed has an order. First the sock, then the shoe, then the laces.",
+   "cap": "Sock *before* shoe *before* laces.",
+   "head": {
+    "small": "The question",
+    "big": "What comes before what?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "g",
+      "type": "graph",
+      "nodes": {
+       "sock": [
+        460,
+        450
+       ],
+       "shoe": [
+        940,
+        450
+       ],
+       "laces": [
+        1420,
+        450
+       ]
+      },
+      "bend": {
+       "sock>laces": 0.2
+      },
+      "r": 82,
+      "size": 46
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "graph",
+      "nodes": {
+       "shirt": [
+        460,
+        770
+       ]
+      },
+      "r": 82,
+      "size": 46
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "sock>shoe"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "shoe>laces"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the shirt? Before or after the sock, it doesn't matter. So some things have an order, and some don't.",
+   "cap": "Shirt and sock: *no order* between them.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "node": "shirt",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "g",
+      "node": "sock",
+      "dur": 2
+     }
+    ],
+    [
+     0.12,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That is a partial order. Read the arrow as: comes before, or is the same.",
+   "cap": "*Partial order*: the arrow means \"comes before, or is the same\".",
+   "head": {
+    "small": "The idea",
+    "big": "Comes before, or is the same"
+   },
+   "do": [
+    [
+     0.5,
+     "hl",
+     {
+      "id": "g",
+      "edge": "sock>shoe",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "g",
+      "edge": "shoe>laces",
+      "dur": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What must such an arrow do? Everything is the same as itself. So it is reflexive.",
+   "cap": "Everything is the same as itself: *reflexive*.",
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "sock>sock",
+      "color": 3
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "shoe>shoe",
+      "color": 3
+     }
+    ],
+    [
+     0.61,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "laces>laces",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "s",
+      "addEdge": "shirt>shirt",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sock before shoe, and shoe before laces. So sock before laces. It is transitive.",
+   "cap": "Sock, shoe, laces: so sock before laces. *Transitive*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "g",
+      "edge": "sock>shoe"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "g",
+      "edge": "shoe>laces"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "g",
+      "addEdge": "sock>laces",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And here is the new one. Could the shoe also come before the sock? No. Two different things never point at each other.",
+   "cap": "Two *different* things never point at *each other*.",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "bk",
+      "type": "arrow",
+      "from": [
+       868,
+       412
+      ],
+      "to": [
+       532,
+       412
+      ],
+      "via": [
+       [
+        840.0,
+        389.0833333333333
+       ],
+       [
+        812.0,
+        370.33333333333337
+       ],
+       [
+        784.0,
+        355.75
+       ],
+       [
+        756.0,
+        345.33333333333337
+       ],
+       [
+        728.0,
+        339.0833333333333
+       ],
+       [
+        700.0,
+        337.0
+       ],
+       [
+        672.0,
+        339.0833333333333
+       ],
+       [
+        644.0,
+        345.3333333333333
+       ],
+       [
+        616.0,
+        355.75
+       ],
+       [
+        588.0,
+        370.33333333333337
+       ],
+       [
+        560.0,
+        389.0833333333333
+       ]
+      ],
+      "color": 4,
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 700,
+      "y": 337,
+      "size": 90,
+      "over": true
+     }
+    ],
+    [
+     0.95,
+     "rm",
+     {
+      "id": [
+       "bk",
+       "no"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "g",
+      "edge": "sock>shoe",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That is antisymmetric. If there are arrows both ways, it must be one and the same element.",
+   "cap": "*Antisymmetric*: arrows both ways only if $x=y$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "as",
+      "type": "tex",
+      "tex": "x\\,R\\,y\\;\\text{ and }\\;y\\,R\\,x\\;\\Rightarrow\\; x=y",
+      "x": 960,
+      "y": 430,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So compare. Equivalence relation: symmetric. Partial order: antisymmetric. The other two properties stay.",
+   "cap": "Only *one* property changes.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "as",
+      "y": 300,
+      "s": 0.62
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "tb",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "equivalence",
+        "partial order"
+       ],
+       [
+        "reflexive",
+        "yes",
+        "yes"
+       ],
+       [
+        "arrows back",
+        "symmetric",
+        "*antisymmetric*"
+       ],
+       [
+        "transitive",
+        "yes",
+        "yes"
+       ]
+      ],
+      "x": 270,
+      "y": 400,
+      "size": 50,
+      "rowh": 100,
+      "colw": [
+       380,
+       440,
+       520
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "tb",
+      "n": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "tb",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "tb",
+      "row": 2,
+      "dur": 4
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "tb",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the exam's favourite: divides, on the numbers three, four, six and twelve.",
+   "cap": "Exam favourite: $a\\mid b$ on $\\{3,4,6,12\\}$.",
+   "head": {
+    "small": "Example",
+    "big": "Show that \"divides\" is a partial order"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d",
+      "type": "graph",
+      "nodes": {
+       "3": [
+        430,
+        750
+       ],
+       "6": [
+        430,
+        540
+       ],
+       "4": [
+        880,
+        540
+       ],
+       "12": [
+        640,
+        365
+       ]
+      },
+      "r": 50,
+      "size": 52
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "3>6"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "3>12"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "6>12"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "d",
+      "addEdge": "4>12"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reflexive: [a] is one times [a], so every number divides itself.",
+   "cap": "$a=1\\cdot a$, so *$a\\mid a$*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "a=1\\cdot a\\;\\Rightarrow\\; a\\mid a",
+      "x": 1100,
+      "y": 390,
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "d",
+      "addEdge": [
+       "3>3",
+       "6>6",
+       "4>4",
+       "12>12"
+      ],
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Antisymmetric: if [a] divides b, then [a] isn't bigger than b. If b also divides [a], then b isn't bigger. So they are equal.",
+   "cap": "$a\\mid b$ gives $a\\leq b$, $b\\mid a$ gives $b\\leq a$. So *$a=b$*.",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "a\\mid b\\;\\Rightarrow\\; a\\leq b",
+      "x": 1100,
+      "y": 500,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p3",
+      "type": "tex",
+      "tex": "b\\mid a\\;\\Rightarrow\\; b\\leq a",
+      "x": 1100,
+      "y": 585,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "p5",
+      "type": "tex",
+      "tex": "\\text{both: }\\; a=b",
+      "x": 1100,
+      "y": 670,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod",
+      "say": "a=b"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Transitive: b is k times [a], and c is m times b. So c is m times k times [a], and [a] divides c. Like three, six, twelve.",
+   "cap": "$b=ka$, $c=mb$, so $c=(mk)\\,a$: *$a\\mid c$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "p4",
+      "type": "tex",
+      "tex": "b=ka,\\; c=mb",
+      "x": 1100,
+      "y": 780,
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "p4",
+      "tex": "c=(mk)\\,a"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "p4",
+      "tex": "c=(mk)\\,a\\;\\Rightarrow\\; a\\mid c"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3>6"
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "d",
+      "edge": "6>12"
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "d",
+      "edge": "3>12"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So divides is a partial order here. The set together with its order is called a poset.",
+   "cap": "A set with its partial order: a *poset*, like $(\\{3,4,6,12\\},\\ |)$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "p1"
+     }
+    ],
+    [
+     0.18,
+     "hl",
+     {
+      "id": "p5"
+     }
+    ],
+    [
+     0.26,
+     "hl",
+     {
+      "id": "p4"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "d",
+      "node": "12"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at three and four. Neither divides the other. They are incomparable, and that is allowed.",
+   "cap": "$3\\nmid 4$ and $4\\nmid 3$: *incomparable*. That's allowed.",
+   "head": {
+    "small": "The word \"partial\"",
+    "big": "Not everything can be compared"
+   },
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "d",
+      "node": [
+       "3",
+       "4"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "i1",
+      "type": "tex",
+      "tex": "3\\nmid 4,\\quad 4\\nmid 3",
+      "x": 1100,
+      "y": 460,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "i2",
+      "type": "text",
+      "text": "*incomparable*",
+      "x": 1100,
+      "y": 600,
+      "size": 68
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       880,
+       540
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If every two elements can be compared, like less or equal on numbers, we call it a total order.",
+   "cap": "Every two comparable, like $\\leq$ on $\\R$: *total order*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ln",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        465,
+        500
+       ],
+       "2": [
+        795,
+        500
+       ],
+       "3": [
+        1125,
+        500
+       ],
+       "4": [
+        1455,
+        500
+       ]
+      },
+      "edges": [
+       "1>2",
+       "2>3",
+       "3>4"
+      ],
+      "stagger": 0.4,
+      "r": 62,
+      "size": 62
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "tot",
+      "type": "tex",
+      "tex": "x\\leq y\\;\\text{ or }\\; y\\leq x\\quad\\text{always}",
+      "x": 960,
+      "y": 730,
+      "size": 84,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: divides on all integers. Two divides minus two, and minus two divides two. But they aren't equal.",
+   "cap": "On all of $\\Z$: $2\\mid -2$ and $-2\\mid 2$, but $2\\neq -2$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Which set are we on?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "(\\Z,\\ |)",
+      "x": 480,
+      "y": 400,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "z2",
+      "type": "tex",
+      "tex": "2\\mid -2,\\quad -2\\mid 2,\\quad 2\\neq -2",
+      "x": 1230,
+      "y": 400,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "z"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So antisymmetric fails there. On the positive integers, it works.",
+   "cap": "Not antisymmetric. On the *positive integers* it works.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "(\\{1,2,3,\\dots\\},\\ |)",
+      "x": 480,
+      "y": 660,
+      "size": 96,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "partial order",
+      "x": 1230,
+      "y": 655,
+      "size": 68,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So remember. The rule says same? Think equivalence. It says before, divides, or contained in? Think partial order.",
+   "cap": "\"Same\": equivalence. \"Before, divides, contained in\": *partial order*.",
+   "head": {
+    "small": "Remember",
+    "big": "Never both ways",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "\"same ...\":  equivalence relation",
+      "x": 200,
+      "y": 400,
+      "size": 68
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "\"before, divides, contained in\":  *partial order*",
+      "x": 200,
+      "y": 530,
+      "size": 68
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then prove three things: reflexive, antisymmetric, transitive.",
+   "cap": "Prove: *reflexive, antisymmetric, transitive*.",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "prove: reflexive, *antisymmetric*, transitive",
+      "x": 200,
+      "y": 660,
+      "size": 68
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "A partial order says \"comes before, or is the same\". Different elements never point at each other, and some pairs may have no order at all.",
+  "remember": [
+   "Partial order = reflexive + antisymmetric + transitive. Equivalence relation = reflexive + symmetric + transitive.",
+   "The set together with its partial order is called a poset, for example (P(X), ⊆) or divides on the positive integers.",
+   "Total order: a partial order in which every two elements can be compared, like ≤ on ℝ."
+  ],
+  "trap": "Calling (ℤ, |) a partial order. 2 | −2 and −2 | 2 but 2 ≠ −2, so it is not antisymmetric. Use the positive integers.",
+  "check": {
+   "q": "R on {a, b, c} has the matrix with rows (1 1 1), (1 1 0), (0 0 1). Is R a partial order?",
+   "a": "No. (a, b) and (b, a) are both in R with a ≠ b, so R is **not antisymmetric**. (It is reflexive: the diagonal is all 1.)"
+  }
+ }
+}
