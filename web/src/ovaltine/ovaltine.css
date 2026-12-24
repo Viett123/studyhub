@@ -1,6 +1,5 @@
 /* Ovaltine: maths practice. Uses the hub's palette tokens; the malt tone belongs to the mug only. */
-.ov{--malt:#b06a2c;--malt-lo:#8f5220;max-width:960px}
-[data-mode="dark"] .ov{--malt:#d2905a;--malt-lo:#e3a873}
+.ov{max-width:960px}
 .ov-h{font:560 36px/1.1 var(--font-display);font-variation-settings:"opsz" 96;letter-spacing:-.02em;margin:0 0 10px;display:flex;align-items:center;gap:14px}
 .ov-h.big{font-size:52px;font-variation-settings:"opsz" 144,"SOFT" 50}
 .ov-h .mono{min-width:46px;height:46px;font-size:21px;border-radius:12px}
@@ -9,25 +8,6 @@
 .ov-back::before{content:"‹ "}
 .ov-sub{font:640 18px/1.3 var(--font-ui);margin:34px 0 12px}
 
-/* mug */
-.ov-mug{overflow:visible;flex:none}
-.mug-in{fill:var(--sheet)}
-.mug-milk{fill:var(--malt);transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
-.mug-stream{fill:var(--malt);transform-origin:50% -14px;transform:scaleY(0)}
-.pour .mug-stream{animation:ov-pour .9s ease-in-out}.pour .mug-wave{animation:ov-slosh 1.3s ease-out}
-.mug-eyes circle{fill:#fff}.mug-eyes .mug-pupils circle{fill:#23180f}
-.mug-eyes{transform-origin:52px 56px;animation:ov-blink 5.5s infinite}.mug-pupils{transition:transform .2s ease-out}
-.m-hmm .mug-pupils{transform:translate(-2px,2px)}.m-happy .mug-pupils{transform:translateY(-1.5px)}
-.mug-mouth{fill:none;stroke:#23180f;stroke-width:3.2;stroke-linecap:round}
-[data-mode="dark"] .mug-mouth{stroke:#fff}
-.full .mug-steam{animation:ov-steam 3.2s ease-in-out infinite}
-@keyframes ov-pour{0%{transform:scaleY(0)}25%,70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-@keyframes ov-slosh{0%{transform:none}25%{transform:translate(-22px,-3px)}55%{transform:translate(-6px,2px)}100%{transform:none}}
-@keyframes ov-blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
-@keyframes ov-steam{50%{transform:translateY(-4px)}}
-.mug-line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
-.mug-steam{fill:none;stroke:var(--malt);stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .6s .8s}
-.ov-mug.full .mug-steam{opacity:.75}
 
 /* home */
 .ov-hero{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:30px 0 30px}

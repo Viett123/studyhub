@@ -6,6 +6,7 @@ import { useAppState } from '../lib/store';
 import { ROADMAP, isoToday, todayPlan } from '../lib/roadmap';
 import { href } from '../lib/router';
 import { F, MasteryDots, Ring } from '../components/ui';
+import { PathToOvaltine } from '../ovaltine/PathToOvaltine';
 
 export function Today({ courses }: { courses: Course[] }) {
   const s = useAppState();
@@ -46,6 +47,8 @@ export function Today({ courses }: { courses: Course[] }) {
           </motion.a>); })}
       </section>
       {nPast > 0 && <p className="past-link"><a href="#/past">Past subjects ({nPast})</a></p>}
+
+      <PathToOvaltine />
 
       <div className="today-grid">
         <section className="panel plan">

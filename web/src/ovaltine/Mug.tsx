@@ -1,3 +1,4 @@
+import './mug.css';
 import { useEffect, useRef, useState } from 'react';
 
 export type Mood = 'calm' | 'happy' | 'hmm';
