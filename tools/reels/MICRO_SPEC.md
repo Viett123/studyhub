@@ -59,3 +59,17 @@ Words go outside TeX, or in `\text{}` with plain letters. No unicode maths outsi
 - The checker does not see labels of `pt`/`vec`, `mark` over text, or text wider than its `box`: look at the stills.
 ## Shipping a batch
 `python3 tools/reels/micro.py <spec> --final` per film (writes `content/media/reels/<id>.mp4` + `.jpg`), then `python3 tools/reels/register.py algebra` puts them into the lessons.
+
+## Elements for Intro CS
+| type | fields |
+|---|---|
+| `gate` | logic gate **centred** on x,y: `kind`= and or not nand nor xor xnor buf, `w`=190 (height .7 w), `inputs`=2, `color`, `text` (default the name, `""` = none), `vals=["1","0"]` bits at the inputs, `out="1"` bit at the output. set: `vals`, `out`, `color`. Pins: output at (x+w/2+40, y), inputs at x-w/2-40, y ± .19 w (3 inputs: also y). The bits are drawn 22 px outside the pins, so leave them out where a wire is attached |
+| wires | `add("w1","line", pts=[[x,y],[x,y],...], color="dim")`; set `color="yellow"` when the wire carries a 1; `hl` |
+| `flow` | flowchart symbol **centred**: `kind`= start (pill, also "End") io (parallelogram) step (rectangle) if (diamond), `text`, `w`=340, `h`=110 (diamond 170), `size`=40. set: `text`, `color`; `hl` for "we are here". Connect with `arrow` |
+| `wave` | digital signal, x,y = top-left: `bits="0110"` one cell per bit, `cellw`=100, `h`=100, `label` (left of it), `over=[..]`, `under=[..]` per cell, `color`, `n`= cells drawn at first + `set_(id, n=5)` draws on, `grid=False`. hl: `cells=[1,2]`. A clock is `bits="01010101"` |
+| `net(id, [4,5,3], x=, y=, dx=, h=, names={"0.0": r"$x_1$"})` | helper: neural network as a `graph`; nodes are "layer.row", edges "0.0>1.2"; hl/set as for `graph` |
+| `code` | pseudocode or a program, typed on: `lines=["READ n", "IF n > 10 THEN"]`, x,y = first baseline, `size`=48. hl: `line=1` |
+| pixel grid | use `table` with `rowh`=80, `colw=[80]*7`, `mark=[[r,c]], color=`; the sliding filter is a `shape` rect (`w`=3*80, `over=True`) that you `move` |
+| memory | a `table` with an address column, or `tiles` for one word; the program counter is an `arrow` or `shape` that you `move` |
+Curves (loss, sigmoid): `line` with about 25 `pts` in screen pixels.
+`arrow` and `line` take `set_(id, color=...)`; `pulse(arrow_id)` sends a light along it (a packet). An `icon` can `move` along a path in several steps.

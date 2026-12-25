@@ -1,0 +1,1689 @@
+{
+ "id": "ics-N3b",
+ "course": "ics",
+ "topic": "N3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Stride, padding, pooling",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS N3 · Part 2 of 2",
+  "big": "Stride, padding, pooling",
+  "next": "Next: what IoT is"
+ },
+ "lines": [
+  {
+   "say": "A picture is seven pixels wide. The filter is three wide, and it jumps two pixels at a time. How wide is the output?",
+   "cap": "Width 7, filter 3, jumps of 2: *how wide is the output?*",
+   "head": {
+    "small": "The question",
+    "big": "How big is the output?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "px",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 370,
+      "y": 360,
+      "cell": 130,
+      "gap": 10,
+      "under": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "kind": "rect",
+      "w": 428,
+      "h": 146,
+      "x": 575.0,
+      "y": 425,
+      "over": true,
+      "color": "cyan",
+      "fill": 0.16
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "j1",
+      "type": "arrow",
+      "from": [
+       575.0,
+       338
+      ],
+      "to": [
+       855.0,
+       338
+      ],
+      "via": [
+       [
+        575.0,
+        270
+       ],
+       [
+        855.0,
+        270
+       ]
+      ],
+      "width": 7,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\text{output}=\\,?",
+      "x": 860,
+      "y": 740,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every position of the filter gives one output number. So the question is really: how many positions fit?",
+   "cap": "One position = one output number. *How many positions fit?*",
+   "head": {
+    "small": "The idea",
+    "big": "Count the positions"
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "rm",
+     {
+      "id": [
+       "q",
+       "j1"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "ou",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       ""
+      ],
+      "x": 1070,
+      "y": 690,
+      "cell": 110,
+      "gap": 14,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "ot",
+      "type": "text",
+      "text": "output",
+      "x": 700,
+      "y": 765,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It starts on the left: position one. Jump two pixels: position two. Jump again: position three. Now it touches the right end.",
+   "cap": "Start, jump, jump: *3 positions*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "ou",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "j1",
+      "type": "arrow",
+      "from": [
+       575.0,
+       338
+      ],
+      "to": [
+       855.0,
+       338
+      ],
+      "via": [
+       [
+        575.0,
+        270
+       ],
+       [
+        855.0,
+        270
+       ]
+      ],
+      "width": 7,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.38,
+     "move",
+     {
+      "id": "w",
+      "x": 855.0
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "ou",
+      "i": 1,
+      "val": "2"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "j2",
+      "type": "arrow",
+      "from": [
+       855.0,
+       338
+      ],
+      "to": [
+       1135.0,
+       338
+      ],
+      "via": [
+       [
+        855.0,
+        270
+       ],
+       [
+        1135.0,
+        270
+       ]
+      ],
+      "width": 7,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.64,
+     "move",
+     {
+      "id": "w",
+      "x": 1135.0
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "ou",
+      "i": 2,
+      "val": "3"
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the output is three wide. The height works the same way: three by three.",
+   "cap": "Output: *$3\\times 3$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "ou",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "ot",
+      "text": "output: 3 by 3"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.7,
+     "move",
+     {
+      "id": "ot",
+      "x": 640
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now as a formula. W is the picture width, F is the filter width. The filter covers three pixels already. So W minus F, four pixels, are left to travel.",
+   "cap": "The filter covers $F=3$. Left to travel: *$W-F=4$*",
+   "head": {
+    "small": "The formula",
+    "big": "Where it comes from"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ou",
+       "ot",
+       "j1",
+       "j2"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "move",
+     {
+      "id": "w",
+      "x": 575.0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "l1",
+      "type": "line",
+      "pts": [
+       [
+        370,
+        552
+       ],
+       [
+        780,
+        552
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "l1t",
+      "type": "text",
+      "text": "$F=3$",
+      "x": 575,
+      "y": 610,
+      "size": 54,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "l2",
+      "type": "line",
+      "pts": [
+       [
+        792,
+        552
+       ],
+       [
+        1340,
+        552
+       ]
+      ],
+      "color": 2,
+      "width": 10
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "l2t",
+      "type": "text",
+      "text": "$W-F=4$",
+      "x": 1065,
+      "y": 610,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "S is the stride, the size of one jump. Four divided by two makes two jumps. Plus one, because the start position counts too.",
+   "cap": "*Stride* $S$ = size of a jump. Two jumps, *plus 1* for the start.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\frac{\\color{orange}{W-F}}{\\color{yellow}{S}}\\cssId{o}{{}+\\color{cyan}{1}}\\cssId{n}{{}=\\frac{4}{2}+1=3}",
+      "x": 860,
+      "y": 795,
+      "size": 92,
+      "align": "center",
+      "hide": [
+       "o",
+       "n"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "j1",
+      "type": "arrow",
+      "from": [
+       575.0,
+       338
+      ],
+      "to": [
+       855.0,
+       338
+      ],
+      "via": [
+       [
+        575.0,
+        270
+       ],
+       [
+        855.0,
+        270
+       ]
+      ],
+      "width": 7,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "move",
+     {
+      "id": "w",
+      "x": 855.0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "j2",
+      "type": "arrow",
+      "from": [
+       855.0,
+       338
+      ],
+      "to": [
+       1135.0,
+       338
+      ],
+      "via": [
+       [
+        855.0,
+        270
+       ],
+       [
+        1135.0,
+        270
+       ]
+      ],
+      "width": 7,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.49,
+     "move",
+     {
+      "id": "w",
+      "x": 1135.0
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "f",
+      "show": "o"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "f",
+      "show": "n"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "w0",
+      "type": "shape",
+      "kind": "rect",
+      "w": 428,
+      "h": 146,
+      "x": 575.0,
+      "y": 425,
+      "over": true,
+      "color": "cyan",
+      "fill": 0.05,
+      "dash": true
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With eight pixels, five are left, and five over two is two and a half. Half a jump doesn't fit, so round down: still three.",
+   "cap": "Half a jump doesn't fit: *round down*, $\\lfloor 2.5\\rfloor=2$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "px",
+       "w",
+       "w0",
+       "j1",
+       "j2",
+       "l1",
+       "l1t",
+       "l2",
+       "l2t",
+       "f"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p8",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "x": 370,
+      "y": 360,
+      "cell": 130,
+      "gap": 10,
+      "under": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "kind": "rect",
+      "w": 428,
+      "h": 146,
+      "x": 575.0,
+      "y": 425,
+      "over": true,
+      "color": "cyan",
+      "fill": 0.16
+     }
+    ],
+    [
+     0.15,
+     "move",
+     {
+      "id": "w",
+      "x": 855.0
+     }
+    ],
+    [
+     0.25,
+     "move",
+     {
+      "id": "w",
+      "x": 1135.0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\left\\lfloor\\frac{8-3}{2}\\right\\rfloor+1=\\lfloor 2.5\\rfloor+1\\cssId{r}{{}=3}",
+      "x": 860,
+      "y": 740,
+      "size": 88,
+      "align": "center",
+      "hide": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "bad",
+      "type": "shape",
+      "kind": "rect",
+      "w": 428,
+      "h": 146,
+      "x": 1415.0,
+      "y": 425,
+      "over": true,
+      "color": 4,
+      "fill": 0.16
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "f",
+      "show": "r"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the picture shrinks. If you don't want that, put a frame of zeros around it. That's called padding.",
+   "cap": "*Padding*: a frame of zeros around the picture.",
+   "head": {
+    "small": "Padding",
+    "big": "A frame of zeros"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "table",
+      "rows": [
+       [
+        "3",
+        "1",
+        "4",
+        "2"
+       ],
+       [
+        "0",
+        "5",
+        "2",
+        "6"
+       ],
+       [
+        "7",
+        "1",
+        "8",
+        "3"
+       ],
+       [
+        "2",
+        "4",
+        "0",
+        "1"
+       ]
+      ],
+      "x": 340,
+      "y": 368,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       88,
+       88,
+       88,
+       88
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "z",
+      "type": "table",
+      "rows": [
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "0"
+       ],
+       [
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "0"
+       ],
+       [
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "0"
+       ],
+       [
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      ],
+      "x": 252,
+      "y": 280,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       88,
+       88,
+       88,
+       88,
+       88,
+       88
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "stagger": 0.03,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "z",
+      "mark": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "z",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "P pixels on the left and P on the right. That's why the formula gets plus two P. Here, P is one.",
+   "cap": "$P$ on both sides, so *$+2P$*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "z",
+      "col": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.22,
+     "hl",
+     {
+      "id": "z",
+      "col": 5,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\left\\lfloor\\frac{W-F+{\\color{orange}{2P}}}{S}\\right\\rfloor+1",
+      "x": 1290,
+      "y": 500,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "$P=1$: $4+2=6$ wide",
+      "x": 1290,
+      "y": 700,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pooling shrinks on purpose. Max pooling looks at two by two pixels and keeps only the largest. Width and height are halved. And there are no weights to learn.",
+   "cap": "*Max pooling* $2\\times 2$: keep the largest. No weights.",
+   "head": {
+    "small": "Pooling",
+    "big": "Keep the strongest"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "g",
+      "type": "table",
+      "rows": [
+       [
+        "1",
+        "3",
+        "0",
+        "4"
+       ],
+       [
+        "2",
+        "8",
+        "6",
+        "1"
+       ],
+       [
+        "5",
+        "2",
+        "7",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "3",
+        "2"
+       ]
+      ],
+      "x": 330,
+      "y": 330,
+      "size": 64,
+      "rowh": 120,
+      "colw": [
+       120,
+       120,
+       120,
+       120
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       860,
+       570
+      ],
+      "to": [
+       1080,
+       570
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "o",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "x": 1130,
+      "y": 450,
+      "size": 64,
+      "rowh": 120,
+      "colw": [
+       120,
+       120
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "kind": "rect",
+      "w": 240,
+      "h": 240,
+      "x": 450,
+      "y": 450,
+      "color": "cyan",
+      "fill": 0.16,
+      "over": true
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "o",
+      "cell": [
+       0,
+       0
+      ],
+      "val": "8"
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "w",
+      "x": 690
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "o",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "6"
+     }
+    ],
+    [
+     0.53,
+     "move",
+     {
+      "id": "w",
+      "x": 450,
+      "y": 690
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "o",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "5"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "w",
+      "x": 690
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "o",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "7"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "o",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a chain. Start with sixty-four. A three by three filter, stride one, padding one: sixty-four minus three plus two, plus one. Still sixty-four.",
+   "cap": "$64-3+2\\cdot 1+1=$ *64*",
+   "head": {
+    "small": "Exam example",
+    "big": "Follow the size"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s0",
+      "type": "shape",
+      "kind": "rect",
+      "w": 230,
+      "h": 230,
+      "x": 260,
+      "y": 460,
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s0t",
+      "type": "text",
+      "text": "64",
+      "x": 260,
+      "y": 482,
+      "size": 60,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "c1",
+      "type": "arrow",
+      "from": [
+       390,
+       460
+      ],
+      "to": [
+       610,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "$3\\times 3$, $S=1$, $P=1$",
+      "x": 500,
+      "y": 300,
+      "size": 50,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "\\frac{64-3+2}{1}+1=64",
+      "x": 800,
+      "y": 740,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "s1",
+      "type": "shape",
+      "kind": "rect",
+      "w": 230,
+      "h": 230,
+      "x": 740,
+      "y": 460,
+      "color": 0
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "s1t",
+      "type": "text",
+      "text": "64",
+      "x": 740,
+      "y": 482,
+      "size": 60,
+      "align": "center",
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, two by two pooling with stride two. That halves it: thirty-two.",
+   "cap": "$\\frac{64-2}{2}+1=$ *32*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c2",
+      "type": "arrow",
+      "from": [
+       870,
+       460
+      ],
+      "to": [
+       1098,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "pool $2\\times 2$",
+      "x": 985,
+      "y": 300,
+      "size": 50,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "k",
+      "tex": "\\frac{64-2}{2}+1=32"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s2",
+      "type": "shape",
+      "kind": "rect",
+      "w": 115,
+      "h": 115,
+      "x": 1170,
+      "y": 460,
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "s2t",
+      "type": "text",
+      "text": "32",
+      "x": 1170,
+      "y": 482,
+      "size": 60,
+      "align": "center",
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last, a five by five filter, stride one, no padding. Take the thirty-two, not the sixty-four. Minus five, plus one: twenty-eight.",
+   "cap": "$32-5+1=$ *28*, so the output is $28\\times 28$.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c3",
+      "type": "arrow",
+      "from": [
+       1242,
+       460
+      ],
+      "to": [
+       1455,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "$5\\times 5$, $P=0$",
+      "x": 1400,
+      "y": 300,
+      "size": 50,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "k",
+      "tex": "\\frac{32-5}{1}+1=28"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "s3",
+      "type": "shape",
+      "kind": "rect",
+      "w": 101,
+      "h": 101,
+      "x": 1520,
+      "y": 460,
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "s3t",
+      "type": "text",
+      "text": "28",
+      "x": 1520,
+      "y": 482,
+      "size": 60,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to forget the plus one, and write twenty-seven. The jumps are not all: the start position counts too.",
+   "cap": "Don't stop at 27: *the start position counts too*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't lose the plus one",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "32-5=27",
+      "x": 860,
+      "y": 420,
+      "size": 110,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "32-5+1=28",
+      "x": 860,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: the room that's left, divided by the jump, rounded down, plus one for the start.",
+   "cap": "*Room left / jump*, round down, *plus one*.",
+   "head": {
+    "small": "Remember",
+    "big": "Count the positions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\left\\lfloor\\frac{\\color{orange}{W-F+2P}}{\\color{yellow}{S}}\\right\\rfloor+\\color{cyan}{1}",
+      "x": 900,
+      "y": 480,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "room left",
+      "x": 440,
+      "y": 760,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "jump",
+      "x": 900,
+      "y": 760,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "start",
+      "x": 1300,
+      "y": 760,
+      "size": 64,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The output has one number for each position of the filter. So its size is the number of positions that fit: the jumps you can make, plus the start.",
+  "remember": [
+   "Output size = **⌊(W − F + 2P) / S⌋ + 1** (W picture, F filter, P padding, S stride, ⌊ ⌋ round down).",
+   "**Same size** with stride 1: P = (F − 1) / 2, so P = 1 for a 3 × 3 filter and P = 2 for 5 × 5.",
+   "**Max pooling** 2 × 2 with stride 2 halves width and height, and has no weights."
+  ],
+  "trap": "Forgetting the + 1, or using the first size again in a chain. Each step starts from the size that the step before gave you.",
+  "check": {
+   "q": "A 32 × 32 picture goes through a 3 × 3 filter with stride 2 and no padding, then through 2 × 2 max pooling with stride 2. Which size comes out?",
+   "a": "Filter: (32 − 3) / 2 = 14.5, round down to 14, plus 1 = 15, so 15 × 15. Pooling: (15 − 2) / 2 = 6.5, round down to 6, plus 1 = 7. Result: **7 × 7**."
+  }
+ }
+}

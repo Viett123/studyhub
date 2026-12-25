@@ -1,0 +1,1235 @@
+{
+ "id": "ics-D1b",
+ "course": "ics",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Fractions and other bases",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS D1 · Part 2 of 2",
+  "big": "Fractions and other bases",
+  "next": "Next: signed integers"
+ },
+ "lines": [
+  {
+   "say": "How do you write zero point six eight seven five with only zeros and ones? Let's first look at what the places after the point mean.",
+   "cap": "0.6875 with only 0 and 1. *How?*",
+   "head": {
+    "small": "The question",
+    "big": "Bits after the point"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "0.6875",
+      "x": 960,
+      "y": 440,
+      "size": 170,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "0",
+       ".",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 620,
+      "y": 560,
+      "cell": 110,
+      "size": 66.0,
+      "bits": false
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "cells": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In front of the point, one step to the right makes a place half as big: eight, four, two, one. Behind the point, it just goes on.",
+   "cap": "One place to the right is worth *half*: 8, 4, 2, 1, ...",
+   "head": {
+    "small": "Place value",
+    "big": "Every step halves the value"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1",
+       ".",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 440,
+      "y": 340,
+      "cell": 120,
+      "size": 72.0,
+      "bits": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "8",
+      "x": 500,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "4",
+      "x": 630,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.61,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "2",
+      "x": 760,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "1",
+      "x": 890,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "n",
+      "cells": [
+       5,
+       6,
+       7
+      ],
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Half of one is a half. Then a quarter. Then an eighth.",
+   "cap": "After the point: *$\\frac12,\\ \\frac14,\\ \\frac18$*, ...",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "w5",
+      "type": "text",
+      "text": "1/2",
+      "x": 1150,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w6",
+      "type": "text",
+      "text": "1/4",
+      "x": 1280,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "w7",
+      "type": "text",
+      "text": "1/8",
+      "x": 1410,
+      "y": 520,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now add the places with a one. Eight, two and one make eleven. A half and an eighth make zero point six two five.",
+   "cap": "$1011.101=11+0.5+0.125=$ *11.625*",
+   "gap": 1,
+   "do": [
+    [
+     0.26,
+     "set",
+     {
+      "id": "w0",
+      "text": "8",
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "w2",
+      "text": "2",
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "w3",
+      "text": "1",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "w5",
+      "text": "1/2",
+      "color": 2
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "w7",
+      "text": "1/8",
+      "color": 2
+     }
+    ],
+    [
+     0.47,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "11",
+      "x": 760,
+      "y": 700,
+      "size": 100,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "+  0.625",
+      "x": 1130,
+      "y": 700,
+      "size": 100,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the other way. Try it with ten: multiply zero point six eight seven five by ten, and the six jumps out in front.",
+   "cap": "$0.6875\\times 10=$ *6*$.875$",
+   "head": {
+    "small": "The method",
+    "big": "Multiply, take the whole part"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "0.\\color{orange}{6}875\\times 10",
+      "x": 600,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "m2",
+      "type": "tex",
+      "tex": "=\\color{orange}{6}.875",
+      "x": 1280,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "m2",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So multiplying by the base pushes out the first digit after the point. For bits, the base is two.",
+   "cap": "Multiplying by the base *pushes out the first digit*",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "m2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "m",
+      "tex": "0.6875\\times \\color{cyan}{2}"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "m2",
+      "tex": "=\\,?"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Times two gives one point three seven five. The whole part is one, so the first bit is a one.",
+   "cap": "$0.6875\\times 2=1.375$: first bit *1*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "multiply by 2",
+        "bit"
+       ],
+       [
+        "$0.6875\\times 2=\\color{orange}{1}.375$",
+        "1"
+       ],
+       [
+        "$0.375\\times 2=\\color{orange}{0}.75$",
+        "0"
+       ],
+       [
+        "$0.75\\times 2=\\color{orange}{1}.5$",
+        "1"
+       ],
+       [
+        "$0.5\\times 2=\\color{orange}{1}.0$",
+        "1"
+       ]
+      ],
+      "x": 140,
+      "y": 300,
+      "size": 60,
+      "rowh": 104,
+      "colw": [
+       720,
+       200
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       "0",
+       ".",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 1190,
+      "y": 400,
+      "cell": 88,
+      "size": 52.8,
+      "bits": true
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "r",
+      "i": 2,
+      "val": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why a one? Because there's a half inside our number, and two halves make a whole.",
+   "cap": "Bit 1, because *a half fits* into 0.6875",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "bar",
+      "type": "shape",
+      "kind": "rect",
+      "w": 600,
+      "h": 70,
+      "x": 1480.0,
+      "y": 655,
+      "color": "dim"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "fill",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        710
+       ],
+       [
+        1592.5,
+        710
+       ]
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h1",
+      "type": "shape",
+      "kind": "rect",
+      "w": 300.0,
+      "h": 70,
+      "x": 1330.0,
+      "y": 655,
+      "color": 0,
+      "fill": 0.55,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "1/2",
+      "x": 1330.0,
+      "y": 672,
+      "size": 48,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now keep only the rest, zero point three seven five. Times two is zero point seven five. No whole part, so the bit is zero.",
+   "cap": "Keep the rest: $0.375\\times 2=0.75$, bit *0*",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "r",
+      "i": 3,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The rest again: that gives one point five, so a one. And a half times two is exactly one. Nothing is left, so we stop.",
+   "cap": "$0.75\\to$ *1*, $0.5\\to$ *1*, rest 0: stop",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "r",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "r",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "This time you read from top to bottom, because the first digit came out first. Check: a half, an eighth and a sixteenth fill it exactly.",
+   "cap": "Read *top to bottom*: *0.1011*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "dn",
+      "type": "arrow",
+      "from": [
+       1118,
+       410
+      ],
+      "to": [
+       1118,
+       815
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "r",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "h1",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "h3",
+      "type": "shape",
+      "kind": "rect",
+      "w": 75.0,
+      "h": 70,
+      "x": 1517.5,
+      "y": 655,
+      "color": 1,
+      "fill": 0.55,
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "h4",
+      "type": "shape",
+      "kind": "rect",
+      "w": 37.5,
+      "h": 70,
+      "x": 1573.75,
+      "y": 655,
+      "color": 3,
+      "fill": 0.55,
+      "over": true
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Other bases work the same way. Two hundred thirteen in base five? A whole number, so divide by five and keep the remainders.",
+   "cap": "213 in base 5: *divide by 5*, keep the remainders",
+   "head": {
+    "small": "Other bases",
+    "big": "213 in base 5"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "divide by 5",
+        "remainder"
+       ],
+       [
+        "213 ÷ 5 = 42",
+        "3"
+       ],
+       [
+        "42 ÷ 5 = 8",
+        "2"
+       ],
+       [
+        "8 ÷ 5 = 1",
+        "3"
+       ],
+       [
+        "1 ÷ 5 = 0",
+        "1"
+       ]
+      ],
+      "x": 220,
+      "y": 300,
+      "size": 60,
+      "rowh": 104,
+      "colw": [
+       560,
+       340
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That was dividing, so read upwards: one, three, two, three.",
+   "cap": "Read *bottom to top*: $213=1323_5$",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "up",
+      "type": "arrow",
+      "from": [
+       1165,
+       815
+      ],
+      "to": [
+       1165,
+       410
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "d0",
+      "type": "box",
+      "x": 1250,
+      "y": 470,
+      "w": 112,
+      "h": 130,
+      "value": "1",
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "d1",
+      "type": "box",
+      "x": 1380,
+      "y": 470,
+      "w": 112,
+      "h": 130,
+      "value": "3",
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "d2",
+      "type": "box",
+      "x": 1510,
+      "y": 470,
+      "w": 112,
+      "h": 130,
+      "value": "2",
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.91,
+     "add",
+     {
+      "id": "d3",
+      "type": "box",
+      "x": 1640,
+      "y": 470,
+      "w": 112,
+      "h": 130,
+      "value": "3",
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.63,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.76,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.89,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is the direction. Read our four bits upwards, and you get a different number.",
+   "cap": "$0.1101$ is $0.8125$, *not* $0.6875$",
+   "head": {
+    "small": "Watch out",
+    "big": "Up or down?",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ok",
+      "type": "tiles",
+      "cells": [
+       "0",
+       ".",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 480,
+      "y": 330,
+      "cell": 110,
+      "size": 66.0,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "okt",
+      "type": "text",
+      "text": "= 0.6875",
+      "x": 1230,
+      "y": 410,
+      "size": 76,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "no",
+      "type": "tiles",
+      "cells": [
+       "0",
+       ".",
+       "1",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 480,
+      "y": 560,
+      "cell": 110,
+      "size": 66.0,
+      "bits": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "not",
+      "type": "text",
+      "text": "= 0.8125",
+      "x": 1230,
+      "y": 640,
+      "size": 76,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "no"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Whole numbers: divide and read upwards. Fractions: multiply and read downwards.",
+   "cap": "Whole part: *divide, read up*. Fraction: *multiply, read down*",
+   "head": {
+    "small": "Remember",
+    "big": "Two methods, two directions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 230,
+      "y": 320,
+      "w": 700,
+      "h": 330,
+      "value": "whole number: divide by the base",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u",
+      "type": "arrow",
+      "from": [
+       580,
+       790
+      ],
+      "to": [
+       580,
+       675
+      ],
+      "color": 0,
+      "width": 12
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "ut",
+      "type": "text",
+      "text": "read up",
+      "x": 620,
+      "y": 752,
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 990,
+      "y": 320,
+      "w": 700,
+      "h": 330,
+      "value": "fraction: multiply by the base",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "dd",
+      "type": "arrow",
+      "from": [
+       1340,
+       675
+      ],
+      "to": [
+       1340,
+       790
+      ],
+      "color": 2,
+      "width": 12
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "dt",
+      "type": "text",
+      "text": "read down",
+      "x": 1310,
+      "y": 752,
+      "size": 60,
+      "align": "right",
+      "color": 2
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 10,
+ "notes": {
+  "understand": "After the point every place is worth half of the one before: 1/2, 1/4, 1/8, ... Multiplying by the base pushes the first digit after the point out in front, so the whole parts are the digits.",
+  "remember": [
+   "Fraction → base r: multiply by r, write down the whole part, go on with the rest. Read **top to bottom**.",
+   "Whole number → base r: divide by r, write down the remainder. Read **bottom to top**.",
+   "For a number like 26.3125, convert the two parts separately. Some fractions never end (0.1 in binary): stop after the number of digits you are asked for."
+  ],
+  "trap": "Keeping the whole part when you multiply again. After 1.375, go on with 0.375 only.",
+  "check": {
+   "q": "Convert 26.3125 to binary.",
+   "a": "26 ÷ 2 gives the remainders 0, 1, 0, 1, 1, read upwards: 11010. 0.3125 × 2 = **0**.625, 0.625 × 2 = **1**.25, 0.25 × 2 = **0**.5, 0.5 × 2 = **1**.0, read downwards: .0101. Result: **11010.0101**."
+  }
+ }
+}

@@ -1,0 +1,1472 @@
+{
+ "id": "ics-D3b",
+ "course": "ics",
+ "topic": "D3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "IEEE 754: reading it back",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS D3 · Part 2 of 2",
+  "big": "IEEE 754: reading it back",
+  "next": "Next: character codes"
+ },
+ "lines": [
+  {
+   "say": "The exam gives you this: hex four zero A, then five zeros. It's one ordinary number. Which one?",
+   "cap": "*0x40A00000* is one ordinary number. Which one?",
+   "head": {
+    "small": "The question",
+    "big": "What number is this?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "0x40A00000",
+      "x": 960,
+      "y": 590,
+      "size": 190,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When it was stored, two things happened. One hundred twenty-seven was added to the exponent, and the first one was dropped.",
+   "cap": "Writing: *add 127* to the exponent, *drop the first 1*",
+   "head": {
+    "small": "The idea",
+    "big": "Undo what was done"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "writing",
+        "reading back"
+       ],
+       [
+        "add 127",
+        ""
+       ],
+       [
+        "drop the first 1",
+        ""
+       ]
+      ],
+      "x": 310,
+      "y": 340,
+      "size": 68,
+      "rowh": 132,
+      "colw": [
+       640,
+       660
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Reading it back means undoing both: take the one hundred twenty-seven away, and put the one back.",
+   "cap": "Reading back: *take 127 away*, *put the 1 back*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "take 127 away"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "put the 1 back"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one: hex to bits, four for each digit. Four is zero one zero zero. [A] is ten, so eight plus two: one zero one zero.",
+   "cap": "*4* = 0100, *0* = 0000, *A* = 10 = 1010",
+   "head": {
+    "small": "Step 1",
+    "big": "Hex to bits, then cut"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x0",
+      "type": "text",
+      "text": "4",
+      "x": 204,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "x1",
+      "type": "text",
+      "text": "0",
+      "x": 420,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.09,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "A",
+      "x": 636,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "x3",
+      "type": "text",
+      "text": "0",
+      "x": 852,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "x4",
+      "type": "text",
+      "text": "0",
+      "x": 1068,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.15000000000000002,
+     "add",
+     {
+      "id": "x5",
+      "type": "text",
+      "text": "0",
+      "x": 1284,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "x6",
+      "type": "text",
+      "text": "0",
+      "x": 1500,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "x7",
+      "type": "text",
+      "text": "0",
+      "x": 1716,
+      "y": 375,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "g0",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 110,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "x0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g1",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 326,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "g2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "0"
+      ],
+      "x": 542,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "x2",
+      "dur": 2
+     }
+    ],
+    [
+     0.8400000000000001,
+     "add",
+     {
+      "id": "g3",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 758,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "g4",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 974,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "g5",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1190,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "g6",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1406,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "g7",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1622,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "bits": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now forget the groups of four. Cut the row again: one bit, then eight, then twenty-three.",
+   "cap": "Cut: *1 | 8 | 23*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "x0",
+       "x1",
+       "x2",
+       "x3",
+       "x4",
+       "x5",
+       "x6",
+       "x7"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "rm",
+     {
+      "id": [
+       "g0",
+       "g1",
+       "g2",
+       "g3",
+       "g4",
+       "g5",
+       "g6",
+       "g7"
+      ]
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       "0"
+      ],
+      "x": 113,
+      "y": 400,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "e",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 183,
+      "y": 400,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3,
+       "4": 3,
+       "5": 3,
+       "6": 3,
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 617,
+      "y": 400,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 0,
+       "6": 0,
+       "7": 0,
+       "8": 0,
+       "9": 0,
+       "10": 0,
+       "11": 0,
+       "12": 0,
+       "13": 0,
+       "14": 0,
+       "15": 0,
+       "16": 0,
+       "17": 0,
+       "18": 0,
+       "19": 0,
+       "20": 0,
+       "21": 0,
+       "22": 0
+      }
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "ns",
+      "type": "text",
+      "text": "1",
+      "x": 136,
+      "y": 510,
+      "size": 52,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "ne",
+      "type": "text",
+      "text": "8 bits",
+      "x": 388,
+      "y": 510,
+      "size": 52,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "nf",
+      "type": "text",
+      "text": "23 bits",
+      "x": 1212,
+      "y": 510,
+      "size": 52,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "f",
+      "dur": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The first bit is the sign. It's zero, so our number is positive.",
+   "cap": "*Sign* 0: positive",
+   "head": {
+    "small": "Step 2",
+    "big": "Read the three fields"
+   },
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "+",
+      "x": 136,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The next eight are the exponent field: one hundred twenty-eight plus one is one hundred twenty-nine.",
+   "cap": "1000 0001 = $128+1=$ *129*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "e",
+      "cells": [
+       0,
+       7
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "128+1=129",
+      "x": 440,
+      "y": 650,
+      "size": 80,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But one hundred twenty-seven was added on the way in. Take it away, and the real exponent is two.",
+   "cap": "$129-127=$ *2*, the real exponent",
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "129-127=\\cssId{k}{2}",
+      "x": 440,
+      "y": 765,
+      "size": 80,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "r3",
+      "part": "k",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last field, the digits after the point: zero one, then only zeros. And in front goes the hidden one: one point zero one.",
+   "cap": "Digits $.01$, and the *hidden 1* in front: *1.01*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "f",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "f",
+      "cells": [
+       0,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r4",
+      "type": "tex",
+      "tex": "\\cssId{h}{\\color{orange}{1}}\\,.\\,01",
+      "x": 1212,
+      "y": 710,
+      "size": 150,
+      "align": "center",
+      "hide": [
+       "h"
+      ]
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "r4",
+      "show": "h"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "r4",
+      "part": "h",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put it together: one point zero one, times two to the two. That means: move the point two places to the right.",
+   "cap": "$1.01\\times 2^2$: the point moves *2 places right*",
+   "head": {
+    "small": "Step 3",
+    "big": "Put it together"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "d",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 520,
+      "y": 370,
+      "cell": 150,
+      "gap": 40,
+      "size": 92,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "pt",
+      "type": "shape",
+      "kind": "ellipse",
+      "r": 17,
+      "x": 690,
+      "y": 512,
+      "color": "yellow",
+      "fill": 1
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "p",
+      "type": "tex",
+      "tex": "\\times 2^{2}",
+      "x": 1180,
+      "y": 490,
+      "size": 130
+     }
+    ],
+    [
+     0.75,
+     "move",
+     {
+      "id": "pt",
+      "x": 880
+     }
+    ],
+    [
+     0.9,
+     "move",
+     {
+      "id": "pt",
+      "x": 1070
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "p",
+      "tex": "\\times 2^{0}"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now it reads one zero one. A four and a one: our number is five!",
+   "cap": "$101=4+1=$ *5*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "4",
+      "x": 595,
+      "y": 600,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "2",
+      "x": 785,
+      "y": 600,
+      "size": 64,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "1",
+      "x": 975,
+      "y": 600,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "p"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "= 5",
+      "x": 1180,
+      "y": 490,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Forget the hidden one, and you get zero point zero one times four. That's one, not five.",
+   "cap": "Without the hidden 1: $0.01\\times 2^2=1$. *Wrong!*",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't lose the hidden 1",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "{\\color{red}{0}}.01\\times 2^2=1",
+      "x": 900,
+      "y": 440,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.65,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "{\\color{green}{1}}.01\\times 2^2=5",
+      "x": 900,
+      "y": 660,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1430,
+      "y": 620,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A negative one: B F four, then zeros. The sign bit is one, so minus. The exponent field says one hundred twenty-six. Take away one hundred twenty-seven: minus one.",
+   "cap": "0xBF400000: sign *−*, exponent $126-127=$ *−1*",
+   "head": {
+    "small": "One more",
+    "big": "A small negative number"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "0xBF400000",
+      "x": 960,
+      "y": 310,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       "1"
+      ],
+      "x": 113,
+      "y": 350,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0"
+      ],
+      "x": 183,
+      "y": 350,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3,
+       "4": 3,
+       "5": 3,
+       "6": 3,
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 617,
+      "y": 350,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 0,
+       "6": 0,
+       "7": 0,
+       "8": 0,
+       "9": 0,
+       "10": 0,
+       "11": 0,
+       "12": 0,
+       "13": 0,
+       "14": 0,
+       "15": 0,
+       "16": 0,
+       "17": 0,
+       "18": 0,
+       "19": 0,
+       "20": 0,
+       "21": 0,
+       "22": 0
+      }
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "−",
+      "x": 136,
+      "y": 540,
+      "size": 110,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r3",
+      "type": "tex",
+      "tex": "126-127=-1",
+      "x": 470,
+      "y": 540,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Hidden one, point, one. The point goes one place left: a half plus a quarter. So it's minus zero point seven five.",
+   "cap": "$-1.1\\times 2^{-1}=-0.11=$ *−0.75*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "f",
+      "cells": [
+       0
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r4",
+      "type": "tex",
+      "tex": "{\\color{orange}{1}}.1",
+      "x": 1212,
+      "y": 540,
+      "size": 110,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r5",
+      "type": "tex",
+      "tex": "-0.11_2=-\\left(\\tfrac12+\\tfrac14\\right)",
+      "x": 720,
+      "y": 720,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "r6",
+      "type": "text",
+      "text": "= −0.75",
+      "x": 1180,
+      "y": 720,
+      "size": 96,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To read any of them: cut one, eight, twenty-three. Take away one hundred twenty-seven. Put the hidden one back.",
+   "cap": "*Cut 1 | 8 | 23*, take away *127*, put the *hidden 1* back",
+   "head": {
+    "small": "Remember",
+    "big": "Cut, subtract, add the 1",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 160,
+      "y": 400,
+      "w": 500,
+      "h": 200,
+      "value": "cut 1 | 8 | 23",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 710,
+      "y": 400,
+      "w": 500,
+      "h": 200,
+      "value": "exponent − 127",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k3",
+      "type": "box",
+      "x": 1260,
+      "y": 400,
+      "w": 500,
+      "h": 200,
+      "value": "1 in front",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       666,
+       500
+      ],
+      "to": [
+       704,
+       500
+      ],
+      "width": 6
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1216,
+       500
+      ],
+      "to": [
+       1254,
+       500
+      ],
+      "width": 6
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Reading IEEE 754 is the writing recipe backwards: cut the 32 bits into three fields, undo the + 127, put the hidden 1 back in front, then move the point.",
+  "remember": [
+   "Hex to bits: 4 bits per digit. Then cut **1 | 8 | 23**.",
+   "Real exponent e = exponent field − 127.",
+   "Value = ± 1.(significand digits) × 2ᵉ. Positive e moves the point right, negative e left."
+  ],
+  "trap": "Forgetting the hidden 1: 0x40A00000 would give 0.25 × 4 = 1 instead of 1.25 × 4 = 5.",
+  "check": {
+   "q": "Which decimal number is 0xC2280000 in IEEE 754 single precision?",
+   "a": "1100 0010 0010 1000 0000 … → sign **1**, exponent 1000 0100 = 132, so e = 132 − 127 = **5**, digits 0101. 1.0101₂ × 2⁵ = 101010₂ = 32 + 8 + 2 = 42. The number is **−42**."
+  }
+ }
+}

@@ -1,0 +1,1862 @@
+{
+ "id": "ics-N3a",
+ "course": "ics",
+ "topic": "N3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What a convolution does",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS N3 · Part 1 of 2",
+  "big": "What a convolution does",
+  "next": "Next: output sizes"
+ },
+ "lines": [
+  {
+   "say": "To a computer, a picture is just numbers. Here zero is dark, and one is bright. How can it find the edge between them?",
+   "cap": "A picture is *numbers*: 0 dark, 1 bright. Where is the *edge*?",
+   "head": {
+    "small": "The question",
+    "big": "Where is the edge?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "im",
+      "type": "table",
+      "rows": [
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ]
+      ],
+      "x": 130,
+      "y": 290,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       88,
+       88,
+       88,
+       88,
+       88,
+       88
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "it",
+      "type": "text",
+      "text": "picture",
+      "x": 394,
+      "y": 265,
+      "size": 50,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "br",
+      "type": "shape",
+      "kind": "rect",
+      "w": 264,
+      "h": 528,
+      "x": 526,
+      "y": 554,
+      "color": "yellow",
+      "fill": 0.28,
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ed",
+      "type": "line",
+      "pts": [
+       [
+        394,
+        280
+       ],
+       [
+        394,
+        828
+       ]
+      ],
+      "color": 4,
+      "width": 10,
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "eq",
+      "type": "text",
+      "text": "How to find this line?",
+      "x": 1180,
+      "y": 520,
+      "size": 66,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a small window. You look at one little piece of the picture, then slide it along. This window is called a filter.",
+   "cap": "A small window slides over the picture: the *filter*.",
+   "head": {
+    "small": "The idea",
+    "big": "A small window that slides"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ed",
+       "eq"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "kind": "rect",
+      "w": 264,
+      "h": 264,
+      "color": "cyan",
+      "fill": 0.12,
+      "over": true,
+      "x": 262.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.45,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.53,
+     "move",
+     {
+      "id": "w",
+      "x": 438.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.61,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.72,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our filter has nine numbers, its weights. Minus one on the left, plus one on the right. So it compares right with left.",
+   "cap": "Nine *weights*. Left minus, right plus: it *compares right with left*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "fi",
+      "type": "table",
+      "rows": [
+       [
+        "-1",
+        "0",
+        "1"
+       ],
+       [
+        "-1",
+        "0",
+        "1"
+       ],
+       [
+        "-1",
+        "0",
+        "1"
+       ]
+      ],
+      "x": 800,
+      "y": 370,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       88,
+       88,
+       88
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "ft",
+      "type": "text",
+      "text": "filter",
+      "x": 932,
+      "y": 345,
+      "size": 50,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "fi",
+      "row": 0,
+      "col": 0,
+      "dur": 1.2,
+      "color": "red"
+     }
+    ],
+    [
+     0.44,
+     "hl",
+     {
+      "id": "fi",
+      "row": 1,
+      "col": 0,
+      "dur": 1.2,
+      "color": "red"
+     }
+    ],
+    [
+     0.45999999999999996,
+     "hl",
+     {
+      "id": "fi",
+      "row": 2,
+      "col": 0,
+      "dur": 1.2,
+      "color": "red"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "fi",
+      "row": 0,
+      "col": 2,
+      "dur": 1.4,
+      "color": "green"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "fi",
+      "row": 1,
+      "col": 2,
+      "dur": 1.4,
+      "color": "green"
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "fi",
+      "row": 2,
+      "col": 2,
+      "dur": 1.4,
+      "color": "green"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put it on the top left corner. Multiply each pixel by the weight that sits on it, and add everything up.",
+   "cap": "Multiply *pixel $\\times$ weight*, then *add* all nine.",
+   "head": {
+    "small": "Example",
+    "big": "Multiply and add"
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "im",
+      "row": 0,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.385,
+     "hl",
+     {
+      "id": "im",
+      "row": 0,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "im",
+      "row": 0,
+      "col": 2,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.45499999999999996,
+     "hl",
+     {
+      "id": "im",
+      "row": 1,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.49,
+     "hl",
+     {
+      "id": "im",
+      "row": 1,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.525,
+     "hl",
+     {
+      "id": "im",
+      "row": 1,
+      "col": 2,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "im",
+      "row": 2,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.595,
+     "hl",
+     {
+      "id": "im",
+      "row": 2,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.63,
+     "hl",
+     {
+      "id": "im",
+      "row": 2,
+      "col": 2,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "fi",
+      "row": 0,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.385,
+     "hl",
+     {
+      "id": "fi",
+      "row": 0,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "fi",
+      "row": 0,
+      "col": 2,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.45499999999999996,
+     "hl",
+     {
+      "id": "fi",
+      "row": 1,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.49,
+     "hl",
+     {
+      "id": "fi",
+      "row": 1,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.525,
+     "hl",
+     {
+      "id": "fi",
+      "row": 1,
+      "col": 2,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "fi",
+      "row": 2,
+      "col": 0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.595,
+     "hl",
+     {
+      "id": "fi",
+      "row": 2,
+      "col": 1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.63,
+     "hl",
+     {
+      "id": "fi",
+      "row": 2,
+      "col": 2,
+      "dur": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "All nine pixels are zero, so the sum is zero. No edge here. We write that down as the first output.",
+   "cap": "All pixels 0: the sum is *0*. No edge.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "0+0+0=0",
+      "x": 1180,
+      "y": 780,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ou",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 1290,
+      "y": 290,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       88,
+       88,
+       88,
+       88
+      ],
+      "head": false,
+      "vline": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "stagger": 0.03
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "ot",
+      "type": "text",
+      "text": "output",
+      "x": 1466,
+      "y": 265,
+      "size": 50,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       0,
+       0
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now slide one step to the right. The right column is bright. So the first row gives zero, plus zero, plus one.",
+   "cap": "First row: $0\\cdot(-1)+0\\cdot 0+1\\cdot 1=$ *1*",
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "im",
+      "row": 0,
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "im",
+      "row": 1,
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "im",
+      "row": 2,
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "s1",
+      "type": "tex",
+      "tex": "0\\cdot(-1)+0\\cdot 0+1\\cdot 1=1",
+      "x": 1180,
+      "y": 780,
+      "size": 72,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "All three rows are the same. One plus one plus one is three. A big number says: here is an edge.",
+   "cap": "Three rows: $1+1+1=$ *3*. Big number: *edge!*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "s1"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "1+1+1=3",
+      "x": 1180,
+      "y": 780,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Further right, everything is bright. Plus and minus cancel, and we're back at zero. Keep sliding, and the output fills up.",
+   "cap": "All bright: $+$ and $-$ cancel, so *0*. That's a *convolution*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "move",
+     {
+      "id": "w",
+      "x": 438.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       0,
+       2
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.16,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "-3+0+3=0",
+      "x": 1180,
+      "y": 780,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       0,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.63,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.65,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.6799999999999999,
+     "move",
+     {
+      "id": "w",
+      "x": 438.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.69,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.71,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.74,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 598.0
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       2,
+       0
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.77,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 598.0
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "w",
+      "x": 438.0,
+      "y": 598.0
+     }
+    ],
+    [
+     0.81,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.83,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 598.0
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.86,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.87,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       3,
+       0
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.89,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.9199999999999999,
+     "move",
+     {
+      "id": "w",
+      "x": 438.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.9299999999999999,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "3"
+     }
+    ],
+    [
+     0.95,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.96,
+     "set",
+     {
+      "id": "ou",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the key idea. At every position, we used the same nine weights. That's called weight sharing.",
+   "cap": "The *same nine weights* at every position: *weight sharing*",
+   "head": {
+    "small": "The key idea",
+    "big": "Weight sharing"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.26,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.32,
+     "move",
+     {
+      "id": "w",
+      "x": 526.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.38,
+     "move",
+     {
+      "id": "w",
+      "x": 262.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.44,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 510.0
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "fi",
+      "dur": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why is that smart? An edge looks the same in every corner. Learn it once, and you can find it anywhere.",
+   "cap": "An edge looks the same everywhere: *learn once, find anywhere*.",
+   "do": [
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w2",
+      "type": "shape",
+      "kind": "rect",
+      "w": 264,
+      "h": 264,
+      "color": 3,
+      "fill": 0.12,
+      "over": true,
+      "x": 438.0,
+      "y": 686.0
+     }
+    ],
+    [
+     0.35,
+     "move",
+     {
+      "id": "w",
+      "x": 350.0,
+      "y": 422.0
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "fi",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And it saves weights. Give each of the sixteen outputs its own line to all thirty-six pixels: that's five hundred seventy-six weights. The filter needs nine.",
+   "cap": "All connected: $36\\cdot 16=576$ weights. One filter: *9*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w2"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "ou",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "im",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "{\\color{red}{576}}",
+      "x": 1130,
+      "y": 790,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "\\to\\ {\\color{green}{9}}",
+      "x": 1330,
+      "y": 790,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "fi",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Nobody types in these weights. Training finds them. And one layer has many filters: for edges, for corners, for colours.",
+   "cap": "*Training* finds the weights. A layer has *many filters*.",
+   "head": {
+    "small": "In a network",
+    "big": "Many filters, stacked"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pic",
+      "type": "icon",
+      "name": "image",
+      "x": 290,
+      "y": 520,
+      "size": 280,
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p0",
+      "type": "arrow",
+      "from": [
+       450,
+       520
+      ],
+      "to": [
+       628,
+       370
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "b0",
+      "type": "box",
+      "x": 640.0,
+      "y": 315,
+      "w": 280,
+      "h": 110,
+      "value": "edges",
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "p1",
+      "type": "arrow",
+      "from": [
+       450,
+       520
+      ],
+      "to": [
+       628,
+       520
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 640.0,
+      "y": 465,
+      "w": 280,
+      "h": 110,
+      "value": "corners",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.81,
+     "add",
+     {
+      "id": "p2",
+      "type": "arrow",
+      "from": [
+       450,
+       520
+      ],
+      "to": [
+       628,
+       670
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.83,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 640.0,
+      "y": 615,
+      "w": 280,
+      "h": 110,
+      "value": "colours",
+      "size": 56,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every filter makes its own output sheet. Stack them, and the result has width, height and depth. These are the three D activations.",
+   "cap": "Outputs stacked: width $\\times$ height $\\times$ depth, the *3-D activations*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "q0",
+      "type": "arrow",
+      "from": [
+       930,
+       670
+      ],
+      "to": [
+       1160,
+       570
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "sh0",
+      "type": "shape",
+      "kind": "rect",
+      "w": 280,
+      "h": 280,
+      "x": 1440,
+      "y": 460,
+      "color": 3,
+      "fill": 0.9,
+      "over": true
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "q1",
+      "type": "arrow",
+      "from": [
+       930,
+       520
+      ],
+      "to": [
+       1160,
+       520
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "sh1",
+      "type": "shape",
+      "kind": "rect",
+      "w": 280,
+      "h": 280,
+      "x": 1385,
+      "y": 505,
+      "color": 2,
+      "fill": 0.9,
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "q2",
+      "type": "arrow",
+      "from": [
+       930,
+       370
+      ],
+      "to": [
+       1160,
+       470
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "sh2",
+      "type": "shape",
+      "kind": "rect",
+      "w": 280,
+      "h": 280,
+      "x": 1330,
+      "y": 550,
+      "color": 0,
+      "fill": 0.9,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "width",
+      "x": 1330,
+      "y": 750,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "d2",
+      "type": "text",
+      "text": "height",
+      "x": 1625,
+      "y": 660,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "d3",
+      "type": "text",
+      "text": "depth",
+      "x": 1670,
+      "y": 325,
+      "size": 48,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Careful in the exam: weight sharing doesn't mean that two layers share weights. It's one filter, reused at every position.",
+   "cap": "Not two layers: *one filter, every position*.",
+   "head": {
+    "small": "Watch out",
+    "big": "What is shared?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "text",
+      "text": "two layers share weights",
+      "x": 900,
+      "y": 430,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "good",
+      "type": "text",
+      "text": "one filter, every position",
+      "x": 900,
+      "y": 650,
+      "size": 80,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "mk",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 625,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a convolution means: slide a small filter, multiply, add, and write down one number per position.",
+   "cap": "*Slide, multiply, add*: one number per position.",
+   "head": {
+    "small": "Remember",
+    "big": "Slide, multiply, add",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "k0",
+      "type": "box",
+      "x": 115.0,
+      "y": 440,
+      "w": 330,
+      "h": 150,
+      "value": "slide",
+      "size": 52,
+      "color": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 545.0,
+      "y": 440,
+      "w": 330,
+      "h": 150,
+      "value": "multiply",
+      "size": 52,
+      "color": 1
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "j1",
+      "type": "arrow",
+      "from": [
+       453,
+       515
+      ],
+      "to": [
+       537,
+       515
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 975.0,
+      "y": 440,
+      "w": 330,
+      "h": 150,
+      "value": "add",
+      "size": 52,
+      "color": 2
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "j2",
+      "type": "arrow",
+      "from": [
+       883,
+       515
+      ],
+      "to": [
+       967,
+       515
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "k3",
+      "type": "box",
+      "x": 1405.0,
+      "y": 440,
+      "w": 330,
+      "h": 150,
+      "value": "one number",
+      "size": 52,
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "j3",
+      "type": "arrow",
+      "from": [
+       1313,
+       515
+      ],
+      "to": [
+       1397,
+       515
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "A convolution slides a small filter over the picture. At each position it multiplies pixels by weights and adds them up. A big result means: the pattern of this filter is here.",
+  "remember": [
+   "**Weight sharing**: one filter uses the same weights at every position. So it needs far fewer weights, and finds its pattern anywhere in the picture.",
+   "**3-D activations**: each filter gives one output sheet. Stacked: width × height × depth (depth = number of filters).",
+   "The weights in the filter are **learned** in training, not written by hand."
+  ],
+  "trap": "Saying that weight sharing means two layers use the same weights. It is one filter that is reused at all positions of the image.",
+  "check": {
+   "q": "The filter has three rows (−1, 0, 1). It lies on three picture rows (1, 1, 0). What is the output number, and what does its sign tell you?",
+   "a": "Each row: 1 · (−1) + 1 · 0 + 0 · 1 = −1. Three rows: **−3**. It is big but negative, so there is an edge the other way round: bright on the left, dark on the right."
+  }
+ }
+}

@@ -1,0 +1,1738 @@
+{
+ "id": "ics-D1a",
+ "course": "ics",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Decimal, binary, hex",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS D1 · Part 1 of 2",
+  "big": "Decimal, binary, hex",
+  "next": "Next: fractions"
+ },
+ "lines": [
+  {
+   "say": "One hundred fifty-six. A long row of bits. And nine C. Three spellings, but the same number. How do you get from one to the next?",
+   "cap": "*156*, *1001 1100*, *9C*: one number, three spellings",
+   "head": {
+    "small": "The question",
+    "big": "One number, three spellings"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "156",
+      "x": 350,
+      "y": 560,
+      "size": 150,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "1001 1100",
+      "x": 950,
+      "y": 560,
+      "size": 150,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "9C",
+      "x": 1570,
+      "y": 560,
+      "size": 150,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       500,
+       640
+      ],
+      "to": [
+       780,
+       640
+      ],
+      "width": 8
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1160,
+       640
+      ],
+      "to": [
+       1470,
+       640
+      ],
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In decimal, each place is worth ten times the place on its right: one, ten, one hundred.",
+   "cap": "Decimal: each place is worth *10 times* more",
+   "head": {
+    "small": "Place value",
+    "big": "What is a digit worth?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "5",
+       "6"
+      ],
+      "x": 795,
+      "y": 290,
+      "cell": 100,
+      "size": 60.0,
+      "bits": false
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "1",
+      "x": 1065,
+      "y": 440,
+      "size": 48,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "10",
+      "x": 955,
+      "y": 440,
+      "size": 48,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "100",
+      "x": 845,
+      "y": 440,
+      "size": 48,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In binary, each place is worth two times the place on its right. One, two, four, eight, and so on up to one hundred twenty-eight.",
+   "cap": "Binary: each place is worth *2 times* more",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "q",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 520,
+      "y": 560,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "v7",
+      "type": "text",
+      "text": "1",
+      "x": 1340,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.515,
+     "add",
+     {
+      "id": "v6",
+      "type": "text",
+      "text": "2",
+      "x": 1230,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.5800000000000001,
+     "add",
+     {
+      "id": "v5",
+      "type": "text",
+      "text": "4",
+      "x": 1120,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.645,
+     "add",
+     {
+      "id": "v4",
+      "type": "text",
+      "text": "8",
+      "x": 1010,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.71,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "16",
+      "x": 900,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.775,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "32",
+      "x": 790,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8400000000000001,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "64",
+      "x": 680,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.905,
+     "add",
+     {
+      "id": "v0",
+      "type": "text",
+      "text": "128",
+      "x": 570,
+      "y": 715,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To read it, add up the places that have a one: one hundred twenty-eight, sixteen, eight, and four. That's one hundred fifty-six.",
+   "cap": "$128+16+8+4=$ *156*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "v0",
+      "text": "128",
+      "color": 2
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "v3",
+      "text": "16",
+      "color": 2
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "v4",
+      "text": "8",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "v5",
+      "text": "4",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "q",
+      "cells": [
+       0
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.56,
+     "hl",
+     {
+      "id": "q",
+      "cells": [
+       3
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "q",
+      "cells": [
+       4
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "q",
+      "cells": [
+       5
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "p",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the other way. First a little trick with ten. Divide one hundred fifty-six by ten: fifteen, remainder six.",
+   "cap": "$156\\div 10=15$, remainder *6*",
+   "head": {
+    "small": "The other way",
+    "big": "Divide, keep the remainder"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "5",
+       "6"
+      ],
+      "x": 1250,
+      "y": 420,
+      "cell": 120,
+      "size": 72.0,
+      "bits": false
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "divide by 10",
+        "remainder"
+       ],
+       [
+        "156 ÷ 10 = 15",
+        "6"
+       ],
+       [
+        "15 ÷ 10 = 1",
+        "5"
+       ],
+       [
+        "1 ÷ 10 = 0",
+        "1"
+       ]
+      ],
+      "x": 200,
+      "y": 330,
+      "size": 60,
+      "rowh": 110,
+      "colw": [
+       560,
+       340
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look: the remainder is the last digit! Divide again, and out comes the five. Once more, the one.",
+   "cap": "Each remainder is *the last digit*",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "p",
+      "cells": [
+       2
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "p",
+      "mark": {
+       "2": 2
+      }
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "p",
+      "mark": {
+       "1": 2
+      }
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "p",
+      "mark": {
+       "0": 2
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So dividing by the base cuts off the last digit. That's why the digits come out backwards: last one first.",
+   "cap": "Dividing by the base *cuts off the last digit*, so they come out *backwards*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "up",
+      "type": "arrow",
+      "from": [
+       1160,
+       750
+      ],
+      "to": [
+       1160,
+       460
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For binary digits, divide by two instead. One hundred fifty-six by two is seventy-eight, remainder zero. That's the last bit.",
+   "cap": "$156\\div 2=78$, remainder *0*: the last bit",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "divide by 2",
+        "remainder"
+       ],
+       [
+        "156 ÷ 2 = 78",
+        "0"
+       ],
+       [
+        "78 ÷ 2 = 39",
+        "0"
+       ],
+       [
+        "39 ÷ 2 = 19",
+        "1"
+       ],
+       [
+        "19 ÷ 2 = 9",
+        "1"
+       ],
+       [
+        "9 ÷ 2 = 4",
+        "1"
+       ],
+       [
+        "4 ÷ 2 = 2",
+        "0"
+       ],
+       [
+        "2 ÷ 2 = 1",
+        "0"
+       ],
+       [
+        "1 ÷ 2 = 0",
+        "1"
+       ]
+      ],
+      "x": 180,
+      "y": 236,
+      "size": 46,
+      "rowh": 66,
+      "colw": [
+       430,
+       260
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 960,
+      "y": 440,
+      "cell": 84,
+      "size": 50.4,
+      "bits": true
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "q",
+      "i": 7,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Keep halving: seventy-eight, thirty-nine, nineteen, nine, four, two, one. Stop when you reach zero.",
+   "cap": "Keep dividing until you reach *0*",
+   "do": [
+    [
+     0.16,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.27,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 6
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "t",
+      "n": 7
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "n": 8
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "t",
+      "n": 9
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "t",
+      "row": 8,
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then read the remainders from the bottom to the top: one zero zero one, one one zero zero.",
+   "cap": "Read *from bottom to top*: 1001 1100",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "up",
+      "type": "arrow",
+      "from": [
+       905,
+       815
+      ],
+      "to": [
+       905,
+       320
+      ],
+      "color": 2,
+      "width": 9
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "q",
+      "i": 7,
+      "val": " "
+     }
+    ],
+    [
+     0.46,
+     "hl",
+     {
+      "id": "t",
+      "row": 8,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "q",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.525,
+     "hl",
+     {
+      "id": "t",
+      "row": 7,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.525,
+     "set",
+     {
+      "id": "q",
+      "i": 1,
+      "val": "0"
+     }
+    ],
+    [
+     0.5900000000000001,
+     "hl",
+     {
+      "id": "t",
+      "row": 6,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.5900000000000001,
+     "set",
+     {
+      "id": "q",
+      "i": 2,
+      "val": "0"
+     }
+    ],
+    [
+     0.655,
+     "hl",
+     {
+      "id": "t",
+      "row": 5,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.655,
+     "set",
+     {
+      "id": "q",
+      "i": 3,
+      "val": "1"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "q",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.785,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.785,
+     "set",
+     {
+      "id": "q",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.8500000000000001,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.8500000000000001,
+     "set",
+     {
+      "id": "q",
+      "i": 6,
+      "val": "0"
+     }
+    ],
+    [
+     0.915,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 0.7
+     }
+    ],
+    [
+     0.915,
+     "set",
+     {
+      "id": "q",
+      "i": 7,
+      "val": "0"
+     }
+    ],
+    [
+     0.98,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now hex. It has sixteen digits: zero to nine, then A to F for ten to fifteen. And four bits make sixteen patterns too.",
+   "cap": "16 hex digits, and 4 bits make $2^4=16$ patterns",
+   "head": {
+    "small": "Hex",
+    "big": "Four bits, one digit"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "0 – 9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "0 – 9",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ]
+      ],
+      "x": 330,
+      "y": 300,
+      "size": 60,
+      "rowh": 110,
+      "colw": [
+       300,
+       160,
+       160,
+       160,
+       160,
+       160,
+       160
+      ]
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "four",
+      "type": "tiles",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 560,
+      "y": 610,
+      "cell": 110,
+      "size": 66.0,
+      "bits": false
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "eq",
+      "type": "text",
+      "text": "=  1 hex digit",
+      "x": 1070,
+      "y": 685,
+      "size": 72,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So cut the bits into fours. Eight plus four is twelve, that's C. Eight plus one is nine. Together: nine C.",
+   "cap": "$1001\\,|\\,1100$ = *9C*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q1",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 510,
+      "y": 330,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 940,
+      "y": 330,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.25,
+     "move",
+     {
+      "id": "q1",
+      "x": 440
+     }
+    ],
+    [
+     0.25,
+     "move",
+     {
+      "id": "q2",
+      "x": 1050
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u00",
+      "type": "text",
+      "text": "8",
+      "x": 490,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u01",
+      "type": "text",
+      "text": "4",
+      "x": 600,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u02",
+      "type": "text",
+      "text": "2",
+      "x": 710,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u03",
+      "type": "text",
+      "text": "1",
+      "x": 820,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u10",
+      "type": "text",
+      "text": "8",
+      "x": 1100,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u11",
+      "type": "text",
+      "text": "4",
+      "x": 1210,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u12",
+      "type": "text",
+      "text": "2",
+      "x": 1320,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u13",
+      "type": "text",
+      "text": "1",
+      "x": 1430,
+      "y": 485,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "q2",
+      "cells": [
+       0,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "C",
+      "x": 1265,
+      "y": 690,
+      "size": 170,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "q1",
+      "cells": [
+       0,
+       3
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "9",
+      "x": 655,
+      "y": 690,
+      "size": 170,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Octal has eight digits, so it takes groups of three. The left group has only two bits: put a zero in front. Two, three, four.",
+   "cap": "Octal: groups of *3*, pad with 0 on the left: *234*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "o1",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0"
+      ],
+      "x": 460,
+      "y": 350,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "o2",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 790,
+      "y": 350,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "o3",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 1230,
+      "y": 350,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "o1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "o0",
+      "type": "tiles",
+      "cells": [
+       "0"
+      ],
+      "x": 350,
+      "y": 350,
+      "cell": 100,
+      "size": 60.0,
+      "bits": true,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "2",
+      "x": 510,
+      "y": 640,
+      "size": 150,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "d2",
+      "type": "text",
+      "text": "3",
+      "x": 950,
+      "y": 640,
+      "size": 150,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "d3",
+      "type": "text",
+      "text": "4",
+      "x": 1390,
+      "y": 640,
+      "size": 150,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Always start cutting at the right. Start at the left, and you get four seven zero: a wrong number.",
+   "cap": "Cut *from the right*, never from the left",
+   "head": {
+    "small": "Watch out",
+    "big": "Which end do you start?",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0"
+      ],
+      "x": 460,
+      "y": 310,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 690,
+      "y": 310,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 1020,
+      "y": 310,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       1310,
+       440
+      ],
+      "to": [
+       480,
+       440
+      ],
+      "color": 3,
+      "width": 8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1430,
+      "y": 355,
+      "size": 80
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 460,
+      "y": 580,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 790,
+      "y": 580,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0"
+      ],
+      "x": 1120,
+      "y": 580,
+      "cell": 90,
+      "size": 54.0,
+      "bits": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "al",
+      "type": "arrow",
+      "from": [
+       480,
+       710
+      ],
+      "to": [
+       1310,
+       710
+      ],
+      "color": 4,
+      "width": 8
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1430,
+      "y": 625,
+      "size": 80
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: to a new base, divide and read the remainders upwards. From binary to hex, cut fours from the right.",
+   "cap": "*Divide, read upwards*. Binary to hex: *fours from the right*",
+   "head": {
+    "small": "Remember",
+    "big": "Divide, or group",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 240,
+      "y": 310,
+      "w": 1440,
+      "h": 170,
+      "value": "new base: divide, read remainders upwards",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 240,
+      "y": 540,
+      "w": 1440,
+      "h": 170,
+      "value": "binary to hex: groups of 4 from the right",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "A digit is worth more the further left it stands: 10 times per place in decimal, 2 times in binary, 16 times in hex. Dividing by the base cuts off the last digit, and the remainder is that digit.",
+  "remember": [
+   "Decimal → base r: divide by r until 0, read the remainders **from bottom to top**.",
+   "Binary → decimal: add the place values (128, 64, 32, 16, 8, 4, 2, 1) that have a 1.",
+   "Binary → hex: groups of **4** bits. Binary → octal: groups of **3** bits. Start at the right, pad with zeros on the left."
+  ],
+  "trap": "Reading the remainders from top to bottom, or cutting the groups from the left.",
+  "check": {
+   "q": "Convert 201 to binary, hexadecimal and octal.",
+   "a": "201 ÷ 2 again and again gives the remainders 1, 0, 0, 1, 0, 0, 1, 1. Read upwards: **1100 1001**. Fours: 1100 | 1001 = **C9**. Threes: 011 | 001 | 001 = **311**. Check: 12 · 16 + 9 = 201."
+  }
+ }
+}

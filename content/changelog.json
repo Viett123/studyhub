@@ -428,5 +428,19 @@
    "If you type the unit yourself, or answer in the wrong unit (seconds instead of ns), you get a hint instead of a miss",
    "With a pen, what you type now always goes into the box you tapped, also when Ovaltine had already selected another box"
   ]
+ },
+ {
+  "n": 29,
+  "v": "1.25.0",
+  "date": "2026-12-25",
+  "title": "Intro CS in 2-minute videos",
+  "parts": [
+   "Intro CS"
+  ],
+  "items": [
+   "33 short videos for the whole Intro CS course: one idea each, with an everyday scene first, then the why, an exam-style example and the usual trap",
+   "They sit at the top of their lesson and in the new Videos tab. Under each one: Understand, Remember for the exam, Common trap, and a self-check with a hidden answer",
+   "Short on time? Start with the lessons marked ★: number systems, IEEE 754, von Neumann, logic, adders, machine learning, perceptrons, IoT and UART"
+  ]
  }
 ]

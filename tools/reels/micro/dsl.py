@@ -22,10 +22,16 @@ def zoom(x=None, y=None, s=1): return ['zoom', {k: v for k, v in dict(x=x, y=y, 
 def pulse(id, **k): return ['pulse', {'id': id, **k}]
 def card(*lines, **k): return ['card', {'type': 'note', 'lines': list(lines), **k}]
 def pip(mood=None, say=None, look=None, **k): return ['bot', {**({'mood': mood} if mood else {}), **({'say': say} if say else {}), **({'look': look} if look else {}), **k}]
+def net(id, layers, x=300, y=240, dx=360, h=560, names=None, **k):
+    """A layered neural network as a graph. Nodes are "0.0", "0.1" (layer.row), edges "0.0>1.2". net("n", [2, 3, 1]). names={"0.0": r"$x_1$"}."""
+    N = {f'{i}.{j}': [x + i * dx, y + h * (j + .5) / n] for i, n in enumerate(layers) for j in range(n)}
+    E = [f'{i}.{a}>{i + 1}.{b}' for i in range(len(layers) - 1) for a in range(layers[i]) for b in range(layers[i + 1])]
+    return add(id, 'graph', nodes=N, edges=E, names={**{n: '' for n in N}, **(names or {})}, **{'stagger': .03, **k})
 class Video:
-    def __init__(s, id, topic, title, part=None, next=None, course='algebra', **k):
+    def __init__(s, id, topic, title, part=None, next=None, course=None, **k):
+        course = course or id.split('-')[0]; label = {'algebra': 'Algebra', 'ics': 'Intro CS', 'calc': 'Calculus', 'prog': 'Programming', 'law': 'Law', 'ca': 'Comp. Arch.'}.get(course, course)
         s.d = {'id': id, 'course': course, 'topic': topic, 'kit': 'math', 'voice': 'am_adam', 'title': title, 'part': part,
-               'end': {'small': f'Algebra {topic}' + (f' · {part}' if part else ''), 'big': title, 'next': next or ''}, 'lines': [], **k}
+               'end': {'small': f'{label} {topic}' + (f' · {part}' if part else ''), 'big': title, 'next': next or ''}, 'lines': [], **k}
     def line(s, say, cap=None, *events, head=None, gap=None):
         l = {'say': say}
         if cap: l['cap'] = cap

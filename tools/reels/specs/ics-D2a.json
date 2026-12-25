@@ -1,0 +1,1914 @@
+{
+ "id": "ics-D2a",
+ "course": "ics",
+ "topic": "D2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Negative numbers in binary",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS D2 · Part 1 of 2",
+  "big": "Negative numbers in binary",
+  "next": "Next: adding and overflow"
+ },
+ "lines": [
+  {
+   "say": "A computer stores only zeros and ones, no minus sign. So how does it store minus thirty-seven?",
+   "cap": "Only 0 and 1, no minus sign. How do you store *−37*?",
+   "head": {
+    "small": "The question",
+    "big": "Where does the minus go?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "−",
+      "x": 850,
+      "y": 430,
+      "size": 180,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "37",
+      "x": 1010,
+      "y": 430,
+      "size": 180,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 525,
+      "y": 560,
+      "cell": 100,
+      "size": 60
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Plus thirty-seven is easy: thirty-two, plus four, plus one. Zeros fill the rest.",
+   "cap": "$37=32+4+1$, so in 8 bits: *0010 0101*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 560,
+      "y": 430,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+37"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u0",
+      "type": "text",
+      "text": "128",
+      "x": 610,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u1",
+      "type": "text",
+      "text": "64",
+      "x": 720,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "32",
+      "x": 830,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u3",
+      "type": "text",
+      "text": "16",
+      "x": 940,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u4",
+      "type": "text",
+      "text": "8",
+      "x": 1050,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u5",
+      "type": "text",
+      "text": "4",
+      "x": 1160,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u6",
+      "type": "text",
+      "text": "2",
+      "x": 1270,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "u7",
+      "type": "text",
+      "text": "1",
+      "x": 1380,
+      "y": 600,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "p",
+      "i": 2,
+      "val": "1"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "p",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "p",
+      "i": 7,
+      "val": "1"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "u2",
+      "text": "32",
+      "color": 2
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "u5",
+      "text": "4",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "u7",
+      "text": "1",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "p",
+      "cells": [
+       0,
+       1,
+       3,
+       4,
+       6
+      ],
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First idea: let the leftmost bit be the sign. Zero means plus, one means minus. That's signed magnitude.",
+   "cap": "*Signed magnitude*: leftmost bit = sign (0 is +, 1 is −)",
+   "head": {
+    "small": "First try",
+    "big": "Spend one bit on the sign"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 300,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+37"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "p",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.24,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 480,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "−37"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "sz",
+      "type": "line",
+      "pts": [
+       [
+        672,
+        610
+       ],
+       [
+        1428,
+        610
+       ]
+      ],
+      "color": 0,
+      "width": 6
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "szt",
+      "type": "text",
+      "text": "the size, 37, stays the same",
+      "x": 1045,
+      "y": 680,
+      "size": 52,
+      "align": "center",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Easy to read, but there are two problems. First: there's a plus zero and a minus zero.",
+   "cap": "Problem 1: *two zeros*, $+0$ and $-0$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "z1",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 560,
+      "y": 330,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+0",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 560,
+      "y": 530,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "−0",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second: adding goes wrong. Thirty-seven plus minus thirty-seven must be zero. This gives minus seventy-four!",
+   "cap": "Problem 2: *adding goes wrong*. $37+(-37)$ gives $-74$",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 270,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+37"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 395,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "−37",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        520
+       ],
+       [
+        1440,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0"
+      ],
+      "x": 560,
+      "y": 545,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "sum",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "rv",
+      "type": "text",
+      "text": "= −74",
+      "x": 1465,
+      "y": 617,
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.93,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1560,
+      "y": 720,
+      "size": 70
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So start from what we want: a pattern that gives zero when you add thirty-seven to it.",
+   "cap": "What we want: $37+(-37)=$ *0*",
+   "head": {
+    "small": "The idea",
+    "big": "What should −37 do?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "37  +",
+      "x": 640,
+      "y": 590,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "wb",
+      "type": "box",
+      "x": 850,
+      "y": 440,
+      "w": 220,
+      "h": 210,
+      "value": "?",
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "=  0",
+      "x": 1260,
+      "y": 590,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "wb",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a kilometre counter with three wheels, showing nine nine nine. One more, and it rolls over to zero.",
+   "cap": "A counter: 999, one more kilometre, and it *rolls over* to 000",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gauge",
+      "x": 420,
+      "y": 535,
+      "size": 220,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "w0",
+      "type": "box",
+      "x": 690,
+      "y": 430,
+      "w": 170,
+      "h": 210,
+      "value": "9",
+      "size": 130
+     }
+    ],
+    [
+     0.23,
+     "add",
+     {
+      "id": "w1",
+      "type": "box",
+      "x": 880,
+      "y": 430,
+      "w": 170,
+      "h": 210,
+      "value": "9",
+      "size": 130
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "w2",
+      "type": "box",
+      "x": 1070,
+      "y": 430,
+      "w": 170,
+      "h": 210,
+      "value": "9",
+      "size": 130
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "one",
+      "type": "text",
+      "text": "+1",
+      "x": 1310,
+      "y": 565,
+      "size": 100,
+      "color": 3
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "w2",
+      "value": "0"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "w1",
+      "value": "0"
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "w0",
+      "value": "0"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So nine nine nine is one step before zero. It acts like minus one.",
+   "cap": "999 is one step before 0, so it acts like *−1*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "one"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "w0",
+      "value": "9"
+     }
+    ],
+    [
+     0.11,
+     "set",
+     {
+      "id": "w1",
+      "value": "9"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "w2",
+      "value": "9"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "= −1",
+      "x": 1310,
+      "y": 575,
+      "size": 120,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eight bits do the same. All ones, plus one, rolls over to all zeros. The extra carry falls off the left.",
+   "cap": "$1111\\,1111+1=$ *0000 0000*: the 9th bit falls off",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 560,
+      "y": 300,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "all ones"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "o",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 425,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+1"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        550
+       ],
+       [
+        1440,
+        550
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 560,
+      "y": 575,
+      "cell": 100,
+      "size": 60,
+      "bits": true
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 450,
+      "y": 575,
+      "w": 100,
+      "h": 100,
+      "value": "1",
+      "size": 60,
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "c",
+      "x": 330,
+      "y": 720
+     }
+    ],
+    [
+     0.95,
+     "cross",
+     {
+      "id": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now flip every bit of thirty-seven: zero becomes one, one becomes zero. That's the one's complement.",
+   "cap": "Flip every bit: the *one's complement*",
+   "head": {
+    "small": "Why it works",
+    "big": "Flip, then add 1"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 270,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+37"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "i",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 395,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "flipped"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "i",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Add the two rows. Each column has a zero and a one, so the sum is all ones.",
+   "cap": "One 1 in every column, so the sum is *all ones*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        520
+       ],
+       [
+        1440,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "p",
+      "cells": [
+       2,
+       5,
+       7
+      ],
+      "dur": 2.2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "i",
+      "cells": [
+       0,
+       1,
+       3,
+       4,
+       6
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 560,
+      "y": 545,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "sum"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And all ones is one step before zero. So add one more, and it rolls over.",
+   "cap": "All ones $+\\,1$ rolls over to *zero*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "r",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 560,
+      "y": 700,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "then +1"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "r2",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1510,
+      "y": 750,
+      "size": 70
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So thirty-seven, plus its flip, plus one, is zero. Then flip plus one is minus thirty-seven!",
+   "cap": "$37+(\\text{flip}+1)=0$, so *flip + 1 = −37*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "37+\\cssId{m}{\\color{orange}{\\text{flip}+1}}=0",
+      "x": 960,
+      "y": 440,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e",
+      "part": "m",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "e2",
+      "type": "tex",
+      "tex": "\\color{orange}{\\text{flip}+1}=-37",
+      "x": 960,
+      "y": 680,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, start with plus thirty-seven in all eight bits.",
+   "cap": "First write *+37 in all 8 bits*: 0010 0101",
+   "head": {
+    "small": "Exam question",
+    "big": "Write −37 in 8 bits"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "+37  =  0010 0101",
+      "x": 960,
+      "y": 330,
+      "size": 84,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "p",
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "form",
+        "−37 in 8 bits",
+        "zero is"
+       ],
+       [
+        "signed magnitude",
+        "1010 0101",
+        "+0 and −0"
+       ],
+       [
+        "one's complement",
+        "1101 1010",
+        "+0 and −0"
+       ],
+       [
+        "two's complement",
+        "1101 1011",
+        "only one"
+       ]
+      ],
+      "x": 250,
+      "y": 410,
+      "size": 56,
+      "rowh": 104,
+      "colw": [
+       540,
+       480,
+       360
+      ],
+      "n": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Signed magnitude: change only the sign bit to one.",
+   "cap": "*Signed magnitude*: only the first bit changes",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One's complement: flip all eight bits, and stop there.",
+   "cap": "*One's complement*: flip all 8 bits",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two's complement: take that, and add one.",
+   "cap": "*Two's complement*: flip, then $+1$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        3,
+        1
+       ]
+      ],
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Computers use the last one. Flip zero, add one, and you roll back to zero: only one zero. And plain adding works.",
+   "cap": "Why two's complement? *One zero*, and *plain adding works*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        3,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eight bits make two hundred fifty-six patterns. Half start with a one: the negative numbers.",
+   "cap": "$2^8=256$ patterns. Half of them, *128*, are negative",
+   "head": {
+    "small": "The range",
+    "big": "How far can 8 bits count?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "o",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·"
+      ],
+      "x": 1000,
+      "y": 400,
+      "cell": 84,
+      "size": 56,
+      "mark": {
+       "0": 0
+      }
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·",
+       "·"
+      ],
+      "x": 140,
+      "y": 400,
+      "cell": 84,
+      "size": 56,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "n",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "nt",
+      "type": "text",
+      "text": "−128  to  −1",
+      "x": 511,
+      "y": 590,
+      "size": 80,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The other half starts with a zero. Zero itself takes one place, so the top is one hundred twenty-seven.",
+   "cap": "Zero takes a place, so the top is *127*, not 128",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "o",
+      "dur": 2.2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ot",
+      "type": "text",
+      "text": "0  to  127",
+      "x": 1371,
+      "y": 590,
+      "size": 80,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "ot",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With n bits, half the patterns is two to the n minus one. That gives the range.",
+   "cap": "$n$ bits: from *$-2^{n-1}$* to *$2^{n-1}-1$*",
+   "gap": 1,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "nr",
+      "type": "tex",
+      "tex": "-2^{\\,n-1}\\ \\ \\text{to}\\ \\ 2^{\\,n-1}-1",
+      "x": 941,
+      "y": 780,
+      "size": 104,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "nr",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One trap: don't flip plus thirty-seven. A positive number stays as it is.",
+   "cap": "Positive numbers are *never flipped*",
+   "head": {
+    "small": "Watch out",
+    "big": "Only the minus needs a flip",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "+37  =  1101 1011",
+      "x": 960,
+      "y": 430,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "+37  =  0010 0101",
+      "x": 960,
+      "y": 650,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 615,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To make a number negative, flip every bit and add one.",
+   "cap": "Negative: *flip every bit, add 1*",
+   "head": {
+    "small": "Remember",
+    "big": "Flip, then add 1",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 320,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "+37"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "i",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 560,
+      "y": 560,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "−37"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "i",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "i",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "i",
+      "mark": {
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "−37 is the pattern that gives zero when you add it to +37. A number plus its flipped bits is all ones, and one more rolls over to all zeros. So flip + 1 is the negative number.",
+  "remember": [
+   "Signed magnitude: set the sign bit to 1. One's complement: flip all bits. Two's complement: flip all bits, then + 1.",
+   "Two's complement is used because it has **one zero** and plain addition works. The other two forms have +0 and −0.",
+   "Range of n bits in two's complement: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits: −128 to 127."
+  ],
+  "trap": "Flipping before the number has all 8 bits. 37 = 100101 has only 6 bits: write 0010 0101 first, then flip. And positive numbers are not flipped at all.",
+  "check": {
+   "q": "Write −44 in 8-bit signed magnitude, one's complement and two's complement.",
+   "a": "+44 = 32 + 8 + 4 = 0010 1100. Signed magnitude: **1010 1100**. One's complement: **1101 0011**. Two's complement: 1101 0011 + 1 = **1101 0100**. Check: the leftmost bit counts −128, so −128 + 64 + 16 + 4 = −44."
+  }
+ }
+}

@@ -1,0 +1,2167 @@
+{
+ "id": "ics-L3a",
+ "course": "ics",
+ "topic": "L3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Half adder and full adder",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS L3 · Part 1 of 2",
+  "big": "Half adder and full adder",
+  "next": "Next: decoder and multiplexer"
+ },
+ "lines": [
+  {
+   "say": "A chip can add numbers. But all it has is gates: tiny parts, bits in, one bit out. So how do gates add?",
+   "cap": "A chip only has *gates*: bits in, one bit out. How can they add?",
+   "head": {
+    "small": "The question",
+    "big": "How can gates add?"
+   },
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "chip",
+      "type": "icon",
+      "name": "cpu",
+      "x": 520,
+      "y": 540,
+      "size": 380,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "g1",
+      "type": "gate",
+      "kind": "and",
+      "x": 1150,
+      "y": 420,
+      "w": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g2",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1150,
+      "y": 680,
+      "w": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with the smallest sum: one bit plus one bit. Zero plus zero is zero. Zero plus one is one.",
+   "cap": "One bit plus one bit: $0+0=0$, $0+1=1$.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "0+0=0",
+      "x": 700,
+      "y": 390,
+      "size": 110
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "0+1=1",
+      "x": 700,
+      "y": 560,
+      "size": 110
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One plus one is two, and two in binary is one zero. So we write zero, and carry one.",
+   "cap": "$1+1=2=10_2$: write 0, *carry 1*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t3",
+      "type": "tex",
+      "tex": "1+1={\\color{orange}{1}}0",
+      "x": 700,
+      "y": 730,
+      "size": 110
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "tc",
+      "type": "text",
+      "text": "carry",
+      "x": 1290,
+      "y": 720,
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t3",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we need two outputs: a sum and a carry. Look at the sum. It's one only when the bits are different. That's XOR.",
+   "cap": "*Sum*: 1 only when the bits are *different*. That's *XOR* ($\\oplus$).",
+   "head": {
+    "small": "Half adder",
+    "big": "Two outputs, two gates"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 110,
+      "y": 300,
+      "rowh": 96,
+      "colw": [
+       95,
+       95,
+       150,
+       170
+      ],
+      "size": 52,
+      "vline": 2,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "Sum",
+        "Carry"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      ]
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "X",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1250,
+      "y": 390,
+      "w": 240,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The carry is one only when both bits are one. That's AND.",
+   "cap": "*Carry*: 1 only when *both* are 1. That's *AND*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        3
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "A",
+      "type": "gate",
+      "kind": "and",
+      "x": 1250,
+      "y": 690,
+      "w": 240,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So send both bits into the XOR for the sum, and into the AND for the carry. This is a half adder.",
+   "cap": "*Half adder*: $\\text{Sum}=x\\oplus y$, $\\text{Carry}=xy$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 690,
+      "y": 362,
+      "size": 76
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "iy",
+      "type": "tex",
+      "tex": "y",
+      "x": 690,
+      "y": 454,
+      "size": 76
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        760,
+        344
+       ],
+       [
+        1151.6,
+        344.4
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        760,
+        436
+       ],
+       [
+        1151.6,
+        435.6
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s",
+      "type": "line",
+      "pts": [
+       [
+        1370,
+        390
+       ],
+       [
+        1500,
+        390
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "os",
+      "type": "text",
+      "text": "Sum",
+      "x": 1520,
+      "y": 410,
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "dx",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 900,
+      "y": 344,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x2",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        344
+       ],
+       [
+        900,
+        644
+       ],
+       [
+        1130,
+        644
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "dy",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 1000,
+      "y": 436,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "y2",
+      "type": "line",
+      "pts": [
+       [
+        1000,
+        436
+       ],
+       [
+        1000,
+        736
+       ],
+       [
+        1130,
+        736
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        1370,
+        690
+       ],
+       [
+        1500,
+        690
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "oc",
+      "type": "text",
+      "text": "Carry",
+      "x": 1520,
+      "y": 710,
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Follow one plus one. The XOR sees two equal bits: zero. The AND sees two ones: one. Together: one zero.",
+   "cap": "$1+1$: Sum $=0$, Carry $=1$. Together $10_2=2$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "x1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "x2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "y1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "y2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "ix",
+      "tex": "1"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "iy",
+      "tex": "1"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "X",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "os",
+      "text": "Sum 0"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "A",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "c",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "oc",
+      "text": "Carry 1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why only half? In a longer sum, each column also gets a carry from the column before. That's three bits to add.",
+   "cap": "Longer numbers: each column also gets a *carry in*. *Three* bits.",
+   "head": {
+    "small": "Full adder",
+    "big": "Three bits to add",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m00",
+      "type": "text",
+      "text": "1",
+      "x": 960,
+      "y": 520,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m01",
+      "type": "text",
+      "text": "1",
+      "x": 1120,
+      "y": 520,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m10",
+      "type": "text",
+      "text": "1",
+      "x": 960,
+      "y": 670,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m11",
+      "type": "text",
+      "text": "1",
+      "x": 1120,
+      "y": 670,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "+",
+      "x": 790,
+      "y": 670,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ln",
+      "type": "line",
+      "pts": [
+       [
+        680,
+        720
+       ],
+       [
+        1240,
+        720
+       ]
+      ],
+      "color": "ink",
+      "width": 7
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "ca",
+      "type": "arrow",
+      "from": [
+       1120,
+       425
+      ],
+      "to": [
+       1000,
+       370
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "cb",
+      "type": "text",
+      "text": "1",
+      "x": 945,
+      "y": 400,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "cc",
+      "type": "text",
+      "text": "carry in",
+      "x": 640,
+      "y": 395,
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m00",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m10",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "cb",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So use two half adders. The first one adds x and y. The second one adds the carry in, called z.",
+   "cap": "Two half adders: first $x+y$, then *$+z$* (the carry in).",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 488,
+      "y": 580,
+      "w": 452,
+      "h": 540,
+      "color": 0,
+      "dash": true,
+      "fill": 0.06,
+      "over": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "half adder 1",
+      "x": 560,
+      "y": 595,
+      "size": 44,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "X1",
+      "type": "gate",
+      "kind": "xor",
+      "x": 550,
+      "y": 400,
+      "w": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "A1",
+      "type": "gate",
+      "kind": "and",
+      "x": 550,
+      "y": 760,
+      "w": 190,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 110,
+      "y": 382,
+      "size": 64
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "iy",
+      "type": "tex",
+      "tex": "y",
+      "x": 110,
+      "y": 454,
+      "size": 64
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        215,
+        364
+       ],
+       [
+        472.1,
+        363.9
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x2",
+      "type": "line",
+      "pts": [
+       [
+        310,
+        364
+       ],
+       [
+        310,
+        724
+       ],
+       [
+        455,
+        724
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        215,
+        436
+       ],
+       [
+        472.1,
+        436.1
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "y2",
+      "type": "line",
+      "pts": [
+       [
+        380,
+        436
+       ],
+       [
+        380,
+        796
+       ],
+       [
+        455,
+        796
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 310,
+      "y": 364,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 380,
+      "y": 436,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "b2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 980,
+      "y": 496,
+      "w": 460,
+      "h": 400,
+      "color": 1,
+      "dash": true,
+      "fill": 0.06,
+      "over": true
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "half adder 2",
+      "x": 1070,
+      "y": 502,
+      "size": 44,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "X2",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1060,
+      "y": 364,
+      "w": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "A2",
+      "type": "gate",
+      "kind": "and",
+      "x": 1060,
+      "y": 600,
+      "w": 190,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "s1",
+      "type": "line",
+      "pts": [
+       [
+        645,
+        400
+       ],
+       [
+        982.1,
+        400.1
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "s2",
+      "type": "line",
+      "pts": [
+       [
+        790,
+        400
+       ],
+       [
+        790,
+        564
+       ],
+       [
+        965,
+        564
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "d3",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 790,
+      "y": 400,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "iz",
+      "type": "tex",
+      "tex": "z",
+      "x": 110,
+      "y": 288,
+      "size": 64
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "z1",
+      "type": "line",
+      "pts": [
+       [
+        215,
+        270
+       ],
+       [
+        860,
+        270
+       ],
+       [
+        860,
+        328
+       ],
+       [
+        982.1,
+        327.9
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "z2",
+      "type": "line",
+      "pts": [
+       [
+        860,
+        328
+       ],
+       [
+        860,
+        636
+       ],
+       [
+        965,
+        636
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "d4",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 860,
+      "y": 328,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "S",
+      "type": "line",
+      "pts": [
+       [
+        1155,
+        364
+       ],
+       [
+        1590,
+        364
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "os",
+      "type": "text",
+      "text": "Sum",
+      "x": 1610,
+      "y": 384,
+      "size": 56,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Either one can make a carry, but never both. So an OR joins the two carries. That's the full adder.",
+   "cap": "The *OR* joins the two carries. This is a *full adder*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "A1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "A2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "O",
+      "type": "gate",
+      "kind": "or",
+      "x": 1430,
+      "y": 700,
+      "w": 190,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "c2",
+      "type": "line",
+      "pts": [
+       [
+        1155,
+        600
+       ],
+       [
+        1240,
+        600
+       ],
+       [
+        1240,
+        664
+       ],
+       [
+        1352.1,
+        663.9
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "c1",
+      "type": "line",
+      "pts": [
+       [
+        645,
+        760
+       ],
+       [
+        1240,
+        760
+       ],
+       [
+        1240,
+        736
+       ],
+       [
+        1352.1,
+        736.1
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "C",
+      "type": "line",
+      "pts": [
+       [
+        1525,
+        700
+       ],
+       [
+        1590,
+        700
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "oc",
+      "type": "text",
+      "text": "Carry",
+      "x": 1610,
+      "y": 720,
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now send in one plus one plus one. First half adder: sum zero, carry one.",
+   "cap": "$1+1+1$. First: $1+1$ gives sum 0, *carry 1*.",
+   "head": {
+    "small": "Example",
+    "big": "1 + 1 + 1 through the circuit",
+    "color": 3
+   },
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "ix",
+      "tex": "1"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "iy",
+      "tex": "1"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "iz",
+      "tex": "1"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "x1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "x2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "y1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "y2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "z1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "z2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "X1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "A1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "c1",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second half adder: zero plus one. That's sum one, carry zero.",
+   "cap": "Second: $0+1$ gives *sum 1*, carry 0.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "X2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "S",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "os",
+      "text": "Sum 1"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "A2",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The OR sees a one. So the carry is one and the sum is one: one one, that's three. Correct.",
+   "cap": "Carry 1, Sum 1: *$11_2=3$*. Correct.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "O",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "C",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "oc",
+      "text": "Carry 1"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "oc",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "os",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, read the formulas off the gates. The sum goes through both XORs. The carry is an OR of the two ANDs.",
+   "cap": "Sum: two XORs. Carry: *OR* of the two *ANDs*.",
+   "head": {
+    "small": "In the exam",
+    "big": "Write the expressions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "half adder",
+      "x": 130,
+      "y": 370,
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h1",
+      "type": "tex",
+      "tex": "\\text{Sum}=x\\oplus y\\qquad\\text{Carry}=xy",
+      "x": 560,
+      "y": 370,
+      "size": 80
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "u",
+      "type": "text",
+      "text": "full adder",
+      "x": 130,
+      "y": 560,
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "u1",
+      "type": "tex",
+      "tex": "\\text{Sum}=x\\oplus y\\oplus z",
+      "x": 560,
+      "y": 560,
+      "size": 80
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "u2",
+      "type": "tex",
+      "tex": "\\text{Carry}=xy+z\\,(x\\oplus y)",
+      "x": 560,
+      "y": 720,
+      "size": 80
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "u2",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to write the carry as x y z. But two ones are already enough for a carry.",
+   "cap": "Not $xyz$: *two* ones already make a carry.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "xyz",
+      "x": 1530,
+      "y": 720,
+      "size": 90,
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For long numbers, chain full adders. Each carry out goes into the next carry in. That's a ripple-carry adder.",
+   "cap": "*Ripple-carry adder*: each carry goes into the next full adder.",
+   "head": {
+    "small": "Long numbers",
+    "big": "A chain of full adders",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "f0",
+      "type": "box",
+      "x": 1390,
+      "y": 430,
+      "w": 210,
+      "h": 190,
+      "value": "full adder",
+      "size": 52,
+      "color": 2
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "f1",
+      "type": "box",
+      "x": 1040,
+      "y": 430,
+      "w": 210,
+      "h": 190,
+      "value": "full adder",
+      "size": 52,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "f2",
+      "type": "box",
+      "x": 690,
+      "y": 430,
+      "w": 210,
+      "h": 190,
+      "value": "full adder",
+      "size": 52,
+      "color": 2
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "f3",
+      "type": "box",
+      "x": 340,
+      "y": 430,
+      "w": 210,
+      "h": 190,
+      "value": "full adder",
+      "size": 52,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "i0",
+      "type": "text",
+      "text": "1 + 1",
+      "x": 1495,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "i1",
+      "type": "text",
+      "text": "1 + 0",
+      "x": 1145,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.24000000000000002,
+     "add",
+     {
+      "id": "i2",
+      "type": "text",
+      "text": "1 + 0",
+      "x": 795,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.31000000000000005,
+     "add",
+     {
+      "id": "i3",
+      "type": "text",
+      "text": "1 + 0",
+      "x": 445,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k0",
+      "type": "arrow",
+      "from": [
+       1382,
+       525
+      ],
+      "to": [
+       1258,
+       525
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.47000000000000003,
+     "add",
+     {
+      "id": "k1",
+      "type": "arrow",
+      "from": [
+       1032,
+       525
+      ],
+      "to": [
+       908,
+       525
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "k2",
+      "type": "arrow",
+      "from": [
+       682,
+       525
+      ],
+      "to": [
+       558,
+       525
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.6100000000000001,
+     "add",
+     {
+      "id": "k3",
+      "type": "arrow",
+      "from": [
+       332,
+       525
+      ],
+      "to": [
+       208,
+       525
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's simple, but slow. The last adder has to wait until the carry has come through all the others.",
+   "cap": "Simple but *slow*: the last one waits for *all* the carries.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r0",
+      "type": "text",
+      "text": "0",
+      "x": 1495,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "f0",
+      "dur": 1
+     }
+    ],
+    [
+     0.16,
+     "set",
+     {
+      "id": "k0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "0",
+      "x": 1145,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "f1",
+      "dur": 1
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "k1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "0",
+      "x": 795,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "f2",
+      "dur": 1
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "k2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7000000000000001,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "0",
+      "x": 445,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.7200000000000001,
+     "hl",
+     {
+      "id": "f3",
+      "dur": 1
+     }
+    ],
+    [
+     0.7600000000000001,
+     "set",
+     {
+      "id": "k3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "co",
+      "type": "text",
+      "text": "1",
+      "x": 165,
+      "y": 550,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think",
+      "say": "..."
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember: the sum is XOR, the carry is AND. And a full adder is two half adders plus an OR.",
+   "cap": "Sum = *XOR*, carry = *AND*. Full adder = *2 half adders + OR*.",
+   "head": {
+    "small": "Remember",
+    "big": "XOR for the sum, AND for the carry",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "X",
+      "type": "gate",
+      "kind": "xor",
+      "x": 560,
+      "y": 400,
+      "w": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "Sum",
+      "x": 790,
+      "y": 420,
+      "size": 72,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "A",
+      "type": "gate",
+      "kind": "and",
+      "x": 1190,
+      "y": 400,
+      "w": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "Carry",
+      "x": 1420,
+      "y": 420,
+      "size": 72,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "*full adder* = half adder + half adder + OR",
+      "x": 960,
+      "y": 690,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "Adding two bits needs a sum (1 when the bits differ, so XOR) and a carry (1 when both are 1, so AND). A full adder also adds the carry from the column before.",
+  "remember": [
+   "Half adder: **Sum = x ⊕ y, Carry = xy**.",
+   "Full adder: **Sum = x ⊕ y ⊕ z, Carry = xy + z(x ⊕ y)**, built from two half adders and an OR.",
+   "Ripple-carry adder: full adders in a chain. Slow, because each one waits for the carry of the one before."
+  ],
+  "trap": "Writing the full adder's carry as xyz. Two ones already give a carry: 1 + 1 + 0 = 10₂.",
+  "check": {
+   "q": "A full adder gets x = 1, y = 0 and carry-in z = 1. Go through both half adders and the OR. What are Sum and Carry?",
+   "a": "Half adder 1: 1 ⊕ 0 = 1, carry 0. Half adder 2: 1 ⊕ 1 = 0, carry 1. OR: 0 + 1 = 1. So **Sum = 0, Carry = 1**, which is 10₂ = 2 = 1 + 0 + 1."
+  }
+ }
+}

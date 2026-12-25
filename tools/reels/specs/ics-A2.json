@@ -1,0 +1,2092 @@
+{
+ "id": "ics-A2",
+ "course": "ics",
+ "topic": "A2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Pseudocode and flowcharts",
+ "part": null,
+ "end": {
+  "small": "Intro CS A2",
+  "big": "Pseudocode and flowcharts",
+  "next": "Next: computer organisation"
+ },
+ "lines": [
+  {
+   "say": "Two loops with the same action and the same question: is x less than y? With x seven and y four, one prints nothing. The other prints seven. Why?",
+   "cap": "Same action, same question, *different result*. Why?",
+   "head": {
+    "small": "The question",
+    "big": "Same loop, two results"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "c1",
+      "type": "code",
+      "lines": [
+       "WHILE x < y",
+       "  Print x",
+       "  Add 1 to x"
+      ],
+      "x": 200,
+      "y": 360,
+      "size": 56
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c2",
+      "type": "code",
+      "lines": [
+       "DO",
+       "  Print x",
+       "  Add 1 to x",
+       "WHILE x < y"
+      ],
+      "x": 1040,
+      "y": 360,
+      "size": 56
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "v",
+      "type": "tex",
+      "tex": "x=7,\\quad y=4",
+      "x": 830,
+      "y": 850,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "nothing",
+      "x": 400,
+      "y": 730,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "prints 7",
+      "x": 1250,
+      "y": 730,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Draw it, and you'll see it. A flowchart is a map of the steps. A rounded box is start or end. A slanted box: something goes in or out.",
+   "cap": "A *flowchart* is a map of the steps. Each shape has a meaning.",
+   "head": {
+    "small": "The symbols",
+    "big": "A map of the steps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s0",
+      "type": "flow",
+      "kind": "start",
+      "text": "Start",
+      "x": 260,
+      "y": 400,
+      "w": 330,
+      "h": 130,
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "start or end",
+      "x": 260,
+      "y": 570,
+      "size": 54,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "s1",
+      "type": "flow",
+      "kind": "io",
+      "text": "Print x",
+      "x": 710,
+      "y": 400,
+      "w": 330,
+      "h": 130,
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "input, output",
+      "x": 710,
+      "y": 570,
+      "size": 54,
+      "align": "center",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A rectangle: the computer works something out. And a diamond asks a question. It's the only shape with two ways out: yes and no.",
+   "cap": "Only the *diamond* has two ways out: *yes* and *no*.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "s2",
+      "type": "flow",
+      "kind": "step",
+      "text": "x = x + 1",
+      "x": 1160,
+      "y": 400,
+      "w": 330,
+      "h": 130,
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "process",
+      "x": 1160,
+      "y": 570,
+      "size": 54,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "s3",
+      "type": "flow",
+      "kind": "if",
+      "text": "x < y?",
+      "x": 1610,
+      "y": 400,
+      "w": 330,
+      "h": 200,
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "decision",
+      "x": 1610,
+      "y": 570,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pseudocode says the same in words, half code and half English. Every shape becomes one line.",
+   "cap": "*Pseudocode*: the same steps in words, one line per shape.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "p0",
+      "type": "box",
+      "x": 75.0,
+      "y": 625,
+      "w": 370,
+      "h": 100,
+      "value": "Begin",
+      "size": 50,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 525.0,
+      "y": 625,
+      "w": 370,
+      "h": 100,
+      "value": "Print x",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 975.0,
+      "y": 625,
+      "w": 370,
+      "h": 100,
+      "value": "Add 1 to x",
+      "size": 50,
+      "color": 1
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 1425.0,
+      "y": 625,
+      "w": 370,
+      "h": 100,
+      "value": "IF x < y",
+      "size": 50,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The steps connect in four ways. Sequence: one after another. Decision: yes or no picks the path. Repetition: an arrow goes back. Case: one of several paths.",
+   "cap": "*Sequence*, *decision*, *repetition*, *case*",
+   "head": {
+    "small": "Four structures",
+    "big": "How steps connect"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "sequence",
+      "x": 270,
+      "y": 320,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "g0",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        270,
+        420
+       ],
+       "b": [
+        270,
+        580
+       ],
+       "c": [
+        270,
+        740
+       ]
+      },
+      "edges": [
+       "a>b",
+       "b>c"
+      ],
+      "names": {
+       "a": "",
+       "b": "",
+       "c": ""
+      },
+      "color": {
+       "a": 0
+      },
+      "r": 30,
+      "stagger": 0.06
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "decision",
+      "x": 700,
+      "y": 320,
+      "size": 58,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "g1",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        700,
+        420
+       ],
+       "b": [
+        590,
+        580
+       ],
+       "c": [
+        810,
+        580
+       ],
+       "d": [
+        700,
+        740
+       ]
+      },
+      "edges": [
+       "a>b",
+       "a>c",
+       "b>d",
+       "c>d"
+      ],
+      "names": {
+       "a": "",
+       "b": "",
+       "c": "",
+       "d": ""
+      },
+      "color": {
+       "a": 2
+      },
+      "r": 30,
+      "stagger": 0.06
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "repetition",
+      "x": 1130,
+      "y": 320,
+      "size": 58,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g2",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        1130,
+        420
+       ],
+       "b": [
+        1130,
+        640
+       ],
+       "c": [
+        1290,
+        580
+       ]
+      },
+      "edges": [
+       "a>b",
+       "b>a",
+       "a>c"
+      ],
+      "names": {
+       "a": "",
+       "b": "",
+       "c": ""
+      },
+      "color": {
+       "a": "cyan"
+      },
+      "r": 30,
+      "stagger": 0.06
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "t3",
+      "type": "text",
+      "text": "case",
+      "x": 1590,
+      "y": 320,
+      "size": 58,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "g3",
+      "type": "graph",
+      "nodes": {
+       "a": [
+        1590,
+        420
+       ],
+       "b": [
+        1440,
+        640
+       ],
+       "c": [
+        1540,
+        640
+       ],
+       "d": [
+        1640,
+        640
+       ],
+       "e": [
+        1740,
+        640
+       ]
+      },
+      "edges": [
+       "a>b",
+       "a>c",
+       "a>d",
+       "a>e"
+      ],
+      "names": {
+       "a": "",
+       "b": "",
+       "c": "",
+       "d": "",
+       "e": ""
+      },
+      "color": {
+       "a": 3
+      },
+      "r": 30,
+      "stagger": 0.06
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now our first loop. It's called a pre-test loop, because the question comes first.",
+   "cap": "*Pre-test* loop: the question comes *first*.",
+   "head": {
+    "small": "Pre-test loop",
+    "big": "Ask first, then act"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "st",
+      "type": "flow",
+      "kind": "start",
+      "text": "Start",
+      "x": 220,
+      "y": 420,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.045,
+     "add",
+     {
+      "id": "q",
+      "type": "flow",
+      "kind": "if",
+      "text": "x < y?",
+      "x": 590,
+      "y": 420,
+      "w": 330,
+      "h": 190,
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "pr",
+      "type": "flow",
+      "kind": "io",
+      "text": "Print x",
+      "x": 1020,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.09500000000000001,
+     "add",
+     {
+      "id": "ad",
+      "type": "flow",
+      "kind": "step",
+      "text": "x = x + 1",
+      "x": 1450,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "e0",
+      "type": "arrow",
+      "from": [
+       328,
+       420
+      ],
+      "to": [
+       417,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.145,
+     "add",
+     {
+      "id": "e1",
+      "type": "arrow",
+      "from": [
+       763,
+       420
+      ],
+      "to": [
+       867,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "e2",
+      "type": "arrow",
+      "from": [
+       1173,
+       420
+      ],
+      "to": [
+       1297,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.195,
+     "add",
+     {
+      "id": "e3",
+      "type": "arrow",
+      "from": [
+       1450,
+       357
+      ],
+      "to": [
+       590,
+       317
+      ],
+      "via": [
+       [
+        1450,
+        270
+       ],
+       [
+        590,
+        270
+       ]
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "e4",
+      "type": "arrow",
+      "from": [
+       590,
+       523
+      ],
+      "to": [
+       590,
+       632
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.245,
+     "add",
+     {
+      "id": "en",
+      "type": "flow",
+      "kind": "start",
+      "text": "End",
+      "x": 590,
+      "y": 690,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "no",
+      "x": 645,
+      "y": 585,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.29500000000000004,
+     "add",
+     {
+      "id": "ye",
+      "type": "text",
+      "text": "yes",
+      "x": 805,
+      "y": 398,
+      "size": 48,
+      "align": "center",
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.32000000000000006,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "x=7",
+      "x": 815,
+      "y": 700,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.34500000000000003,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "y=4",
+      "x": 1105,
+      "y": 700,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.37000000000000005,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "printed:",
+      "x": 860,
+      "y": 810,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.395,
+     "add",
+     {
+      "id": "ou",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       ""
+      ],
+      "x": 990,
+      "y": 752,
+      "cell": 84,
+      "gap": 12
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Is seven less than four? No. So take the no arrow, straight to the end. The body never ran: zero times.",
+   "cap": "$7<4$? No. The body runs *0 times*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "x",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "e4",
+      "color": 4
+     }
+    ],
+    [
+     0.35,
+     "pulse",
+     {
+      "id": "e4"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "en",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "pr",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "ad",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second one is a post-test loop. It acts first. It prints seven and adds one, so x is eight.",
+   "cap": "*Post-test* loop: act first. Prints 7, then $x=8$.",
+   "head": {
+    "small": "Post-test loop",
+    "big": "Act first, then ask"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "st",
+      "type": "flow",
+      "kind": "start",
+      "text": "Start",
+      "x": 220,
+      "y": 420,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "pr",
+      "type": "flow",
+      "kind": "io",
+      "text": "Print x",
+      "x": 570,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "ad",
+      "type": "flow",
+      "kind": "step",
+      "text": "x = x + 1",
+      "x": 980,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q",
+      "type": "flow",
+      "kind": "if",
+      "text": "x < y?",
+      "x": 1430,
+      "y": 420,
+      "w": 330,
+      "h": 190,
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e0",
+      "type": "arrow",
+      "from": [
+       328,
+       420
+      ],
+      "to": [
+       417,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "e1",
+      "type": "arrow",
+      "from": [
+       723,
+       420
+      ],
+      "to": [
+       827,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.13999999999999999,
+     "add",
+     {
+      "id": "e2",
+      "type": "arrow",
+      "from": [
+       1133,
+       420
+      ],
+      "to": [
+       1257,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "e3",
+      "type": "arrow",
+      "from": [
+       1430,
+       317
+      ],
+      "to": [
+       570,
+       357
+      ],
+      "via": [
+       [
+        1430,
+        270
+       ],
+       [
+        570,
+        270
+       ]
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "e4",
+      "type": "arrow",
+      "from": [
+       1430,
+       523
+      ],
+      "to": [
+       1430,
+       632
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.19999999999999998,
+     "add",
+     {
+      "id": "en",
+      "type": "flow",
+      "kind": "start",
+      "text": "End",
+      "x": 1430,
+      "y": 690,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "no",
+      "x": 1485,
+      "y": 585,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "ye",
+      "type": "text",
+      "text": "yes",
+      "x": 1495,
+      "y": 316,
+      "size": 48,
+      "align": "center",
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "x=7",
+      "x": 495,
+      "y": 700,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "y=4",
+      "x": 785,
+      "y": 700,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "printed:",
+      "x": 540,
+      "y": 810,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "ou",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       ""
+      ],
+      "x": 670,
+      "y": 752,
+      "cell": 84,
+      "gap": 12
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "e0"
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "pr",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "ou",
+      "i": 0,
+      "val": "7"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "x",
+      "tex": "x=8"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only now it asks. Is eight less than four? No. So it stops, after one time.",
+   "cap": "$8<4$? No. The body ran *1 time*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "q",
+      "dur": 2
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "e4",
+      "color": 4
+     }
+    ],
+    [
+     0.58,
+     "pulse",
+     {
+      "id": "e4"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "en",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "ou",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the whole difference. Pre-test can run zero times. Post-test runs at least once, like a password screen: it must ask you once before it can check.",
+   "cap": "Pre-test: *0 or more*. Post-test: *at least 1*.",
+   "head": {
+    "small": "The difference",
+    "big": "Where the question sits"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a1",
+      "type": "box",
+      "x": 180.0,
+      "y": 330,
+      "w": 480,
+      "h": 130,
+      "value": "pre-test",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "0, 1, 2, ... times",
+      "x": 1060,
+      "y": 415,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 180.0,
+      "y": 560,
+      "w": 480,
+      "h": 130,
+      "value": "post-test",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "1, 2, 3, ... times",
+      "x": 1060,
+      "y": 645,
+      "size": 72,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "lk",
+      "type": "icon",
+      "name": "lock",
+      "x": 1530,
+      "y": 620,
+      "size": 140,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now you trace one: pre-test, x two, y five. It prints two, then three, then four. Then x is five. Five less than five? No, stop.",
+   "cap": "$x=2,\\ y=5$: prints *2, 3, 4*. Then $5<5$ is false.",
+   "head": {
+    "small": "Exam example",
+    "big": "Trace it step by step"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.0,
+     "add",
+     {
+      "id": "st",
+      "type": "flow",
+      "kind": "start",
+      "text": "Start",
+      "x": 220,
+      "y": 420,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.012,
+     "add",
+     {
+      "id": "q",
+      "type": "flow",
+      "kind": "if",
+      "text": "x < y?",
+      "x": 590,
+      "y": 420,
+      "w": 330,
+      "h": 190,
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.024,
+     "add",
+     {
+      "id": "pr",
+      "type": "flow",
+      "kind": "io",
+      "text": "Print x",
+      "x": 1020,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.036000000000000004,
+     "add",
+     {
+      "id": "ad",
+      "type": "flow",
+      "kind": "step",
+      "text": "x = x + 1",
+      "x": 1450,
+      "y": 420,
+      "w": 290,
+      "h": 110,
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.048,
+     "add",
+     {
+      "id": "e0",
+      "type": "arrow",
+      "from": [
+       328,
+       420
+      ],
+      "to": [
+       417,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "e1",
+      "type": "arrow",
+      "from": [
+       763,
+       420
+      ],
+      "to": [
+       867,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.07200000000000001,
+     "add",
+     {
+      "id": "e2",
+      "type": "arrow",
+      "from": [
+       1173,
+       420
+      ],
+      "to": [
+       1297,
+       420
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.084,
+     "add",
+     {
+      "id": "e3",
+      "type": "arrow",
+      "from": [
+       1450,
+       357
+      ],
+      "to": [
+       590,
+       317
+      ],
+      "via": [
+       [
+        1450,
+        270
+       ],
+       [
+        590,
+        270
+       ]
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.096,
+     "add",
+     {
+      "id": "e4",
+      "type": "arrow",
+      "from": [
+       590,
+       523
+      ],
+      "to": [
+       590,
+       632
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.108,
+     "add",
+     {
+      "id": "en",
+      "type": "flow",
+      "kind": "start",
+      "text": "End",
+      "x": 590,
+      "y": 690,
+      "w": 200,
+      "h": 110,
+      "size": 46
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "no",
+      "x": 645,
+      "y": 585,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.132,
+     "add",
+     {
+      "id": "ye",
+      "type": "text",
+      "text": "yes",
+      "x": 805,
+      "y": 398,
+      "size": 48,
+      "align": "center",
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.14400000000000002,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "x=2",
+      "x": 815,
+      "y": 700,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.156,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "y=5",
+      "x": 1105,
+      "y": 700,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.168,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "printed:",
+      "x": 860,
+      "y": 810,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "ou",
+      "type": "tiles",
+      "cells": [
+       "",
+       "",
+       ""
+      ],
+      "x": 990,
+      "y": 752,
+      "cell": 84,
+      "gap": 12
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "q",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.32999999999999996,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "pr",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "ou",
+      "i": 0,
+      "val": "2"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.41,
+     "set",
+     {
+      "id": "x",
+      "tex": "x=3"
+     }
+    ],
+    [
+     0.42,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ],
+    [
+     0.44999999999999996,
+     "hl",
+     {
+      "id": "q",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.48,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.49999999999999994,
+     "hl",
+     {
+      "id": "pr",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.51,
+     "set",
+     {
+      "id": "ou",
+      "i": 1,
+      "val": "3"
+     }
+    ],
+    [
+     0.5499999999999999,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.5599999999999999,
+     "set",
+     {
+      "id": "x",
+      "tex": "x=4"
+     }
+    ],
+    [
+     0.57,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "q",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.63,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "pr",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.6599999999999999,
+     "set",
+     {
+      "id": "ou",
+      "i": 2,
+      "val": "4"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "ad",
+      "dur": 0.5
+     }
+    ],
+    [
+     0.71,
+     "set",
+     {
+      "id": "x",
+      "tex": "x=5"
+     }
+    ],
+    [
+     0.72,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.93,
+     "set",
+     {
+      "id": "e4",
+      "color": 4
+     }
+    ],
+    [
+     0.95,
+     "pulse",
+     {
+      "id": "e4"
+     }
+    ],
+    [
+     0.96,
+     "hl",
+     {
+      "id": "en",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: leave out the step that adds one. Then x stays two, the answer is always yes, and the loop never ends. An infinite loop.",
+   "cap": "If $x$ never changes, the answer stays yes: an *infinite loop*.",
+   "head": {
+    "small": "Watch out",
+    "big": "The loop that never ends",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "e4",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "x",
+      "tex": "x=2"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "ou",
+      "cells": [
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    [
+     0.2,
+     "cross",
+     {
+      "id": "ad"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "x",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "ou",
+      "i": 0,
+      "val": "2"
+     }
+    ],
+    [
+     0.65,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ],
+    [
+     0.7,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "ou",
+      "i": 1,
+      "val": "2"
+     }
+    ],
+    [
+     0.78,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ],
+    [
+     0.83,
+     "pulse",
+     {
+      "id": "e1"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "ou",
+      "i": 2,
+      "val": "2"
+     }
+    ],
+    [
+     0.9,
+     "pulse",
+     {
+      "id": "e3"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So follow the arrows with your finger, write down x after every step, and look where the diamond sits.",
+   "cap": "Follow the arrows, *write down x*, look *where the diamond sits*.",
+   "head": {
+    "small": "Remember",
+    "big": "Trace it by hand",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1. follow the arrows",
+      "x": 330,
+      "y": 390,
+      "size": 76,
+      "align": "left"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2. write down x after every step",
+      "x": 330,
+      "y": 550,
+      "size": 76,
+      "align": "left",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3. where is the diamond?",
+      "x": 330,
+      "y": 710,
+      "size": 76,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.93,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "A flowchart draws an algorithm, pseudocode writes it in words. A loop is an arrow that goes back, and the diamond decides when it stops. If the diamond comes first, the body may never run.",
+  "remember": [
+   "Symbols: **rounded** = start or end, **parallelogram** = input or output, **rectangle** = process, **diamond** = decision (two exits).",
+   "Structures: **sequence, decision, repetition, case**.",
+   "**Pre-test** (while): 0 or more runs. **Post-test** (do-while): at least 1 run."
+  ],
+  "trap": "Answering 0 runs for both loops when the condition is false at the start. The post-test loop still runs once. Also check that something inside the loop changes the condition, or it never ends.",
+  "check": {
+   "q": "x = 6, y = 6. The body is “print x, add 1 to x”, the condition is x < y. What do the pre-test and the post-test loop print? And which symbol do you use for “print x”?",
+   "a": "Pre-test: 6 < 6 is false, so it prints **nothing** (0 runs). Post-test: it prints **6**, then x = 7 and 7 < 6 is false (1 run). “Print x” is output, so a **parallelogram**."
+  }
+ }
+}

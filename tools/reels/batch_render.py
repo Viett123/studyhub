@@ -1,16 +1,17 @@
 # renders every finished film (narration cached, spec newer than the film), N at a time, in plan order
 import json, os, re, subprocess, sys, time, hashlib
 from pathlib import Path
-sys.path.insert(0,'/home/claude/alg/tools/reels'); import micro
-H=Path('/home/claude/alg'); S=H/'tools/reels/specs'; D=H/'content/media/reels'; C=micro.TTS/'lines'; N=int(sys.argv[1]) if len(sys.argv)>1 else 1
-plan=[l.split('|')[0].split('(')[0].strip() for l in (H/'tools/reels/micro/PLAN.md').read_text().splitlines() if l.startswith('algebra-')]
-ids=sorted([p.stem for p in S.glob('algebra-*.json')], key=lambda i:(next((k for k,p in enumerate(plan) if i==p or i[:-1]==p),999),i))
-only=set(sys.argv[2:]); ids=[i for i in ids if not only or i in only]
+T=Path(__file__).resolve().parent; sys.path.insert(0,str(T)); import micro
+course=sys.argv[1]; H=T.parents[1]                        # python3 batch_render.py ics [N at a time] [ids...]
+S=H/'tools/reels/specs'; D=H/'content/media/reels'; C=micro.TTS/'lines'; N=int(sys.argv[2]) if len(sys.argv)>2 else 1
+plan=[l.split('|')[0].split('(')[0].strip() for l in ''.join(p.read_text() for p in sorted((T/'micro').glob('PLAN*.md'))).splitlines() if l.startswith(course+'-')]
+ids=sorted([p.stem for p in S.glob(course+'-*.json')], key=lambda i:(next((k for k,p in enumerate(plan) if i==p or i[:-1]==p),999),i))
+only=set(sys.argv[3:]); ids=[i for i in ids if not only or i in only]
 def ready(i):
     f=S/f'{i}.json'; sp=json.loads(f.read_text()); m=D/f'{i}.mp4'
     if m.exists() and m.stat().st_mtime>f.stat().st_mtime: return None
-    return all((C/(hashlib.sha1(f"{sp.get('voice','am_adam')}|{sp.get('speed',0.93)}|{micro.speak(l['say'])}".encode()).hexdigest()[:16]+'.wav')).exists() for l in sp['lines'])
-run={}; stop=Path('/home/claude/reels/render.stop'); stop.unlink(missing_ok=True); done=0; bad={}
+    return all((C/(hashlib.sha1(f"{sp.get('voice','am_adam')}|{sp.get('speed',0.93)}|{micro.speak(l['say'],course)}".encode()).hexdigest()[:16]+'.wav')).exists() for l in sp['lines'])
+run={}; stop=(micro.HOME/'render.stop'); stop.unlink(missing_ok=True); done=0; bad={}
 while True:
     for i,(p,t) in list(run.items()):
         if p.poll() is not None:

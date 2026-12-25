@@ -1,0 +1,1427 @@
+{
+ "id": "ics-T2",
+ "course": "ics",
+ "topic": "T2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Sensors, actuators, smart objects",
+ "part": null,
+ "end": {
+  "small": "Intro CS T2",
+  "big": "Sensors, actuators, smart objects",
+  "next": "Next: IoT architectures"
+ },
+ "lines": [
+  {
+   "say": "You go away for two weeks. Who waters your plant? Let's build a pot that can do it alone.",
+   "cap": "Who waters your plant while you're away? *The pot itself.*",
+   "head": {
+    "small": "The question",
+    "big": "Can a pot water itself?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "pot",
+      "type": "poly",
+      "pts": [
+       [
+        130,
+        590
+       ],
+       [
+        410,
+        590
+       ],
+       [
+        375,
+        830
+       ],
+       [
+        165,
+        830
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "rim",
+      "type": "line",
+      "pts": [
+       [
+        105,
+        584
+       ],
+       [
+        435,
+        584
+       ]
+      ],
+      "color": 2,
+      "width": 16
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pl",
+      "type": "icon",
+      "name": "sprout",
+      "x": 270,
+      "y": 470,
+      "size": 210,
+      "color": 3
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "lg",
+      "type": "icon",
+      "name": "luggage",
+      "x": 820,
+      "y": 580,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "tw",
+      "type": "text",
+      "text": "2 weeks",
+      "x": 1010,
+      "y": 610,
+      "size": 96
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "pl",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "pot",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, the pot must notice that the soil is dry. That's the job of a sensor. It measures something, and turns it into a signal.",
+   "cap": "A *sensor* measures something and turns it into a *signal*.",
+   "head": {
+    "small": "Two kinds of parts",
+    "big": "One feels, one acts"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "lg",
+       "tw"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "se",
+      "type": "icon",
+      "name": "gauge",
+      "x": 700,
+      "y": 390,
+      "size": 140,
+      "color": "cyan",
+      "label": "sensor",
+      "ls": 42
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       430,
+       640
+      ],
+      "to": [
+       615,
+       450
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "rd",
+      "type": "box",
+      "x": 850,
+      "y": 345,
+      "w": 190,
+      "h": 90,
+      "value": "20%",
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then something must move the water. That's an actuator. It gets a signal, and turns it into action: a small pump starts.",
+   "cap": "An *actuator* gets a signal and turns it into *action*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "pu",
+      "type": "icon",
+      "name": "fan",
+      "x": 700,
+      "y": 700,
+      "size": 140,
+      "color": 2,
+      "label": "actuator: pump",
+      "ls": 42
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "on",
+      "type": "box",
+      "x": 880,
+      "y": 655,
+      "w": 190,
+      "h": 90,
+      "value": "ON",
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "a0",
+      "type": "arrow",
+      "from": [
+       870,
+       700
+      ],
+      "to": [
+       785,
+       700
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       615,
+       700
+      ],
+      "to": [
+       430,
+       700
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "dr",
+      "type": "icon",
+      "name": "droplets",
+      "x": 520,
+      "y": 620,
+      "size": 90,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.92,
+     "move",
+     {
+      "id": "dr",
+      "x": 385,
+      "y": 530
+     }
+    ],
+    [
+     0.97,
+     "set",
+     {
+      "id": "pl",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at the direction. Sensor: from the world to a signal. Actuator: from a signal back to the world.",
+   "cap": "Sensor: *world $\\to$ signal*. Actuator: *signal $\\to$ world*.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "rd",
+       "on",
+       "a0",
+       "dr"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "world",
+      "x": 990,
+      "y": 410,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "d2",
+      "type": "arrow",
+      "from": [
+       1120,
+       385
+      ],
+      "to": [
+       1290,
+       385
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "d3",
+      "type": "text",
+      "text": "signal",
+      "x": 1420,
+      "y": 410,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "signal",
+      "x": 990,
+      "y": 720,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "e2",
+      "type": "arrow",
+      "from": [
+       1120,
+       695
+      ],
+      "to": [
+       1290,
+       695
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "world",
+      "x": 1420,
+      "y": 720,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But who decides that twenty percent is too dry? That needs a small processor: the processing unit.",
+   "cap": "Who decides? The *processing unit*.",
+   "head": {
+    "small": "The smart object",
+    "big": "Five parts, each for a reason"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "d1",
+       "d2",
+       "d3",
+       "e1",
+       "e2",
+       "e3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "pl",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "cp",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1050,
+      "y": 545,
+      "size": 150,
+      "color": 0,
+      "label": "processor",
+      "ls": 42
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "b1",
+      "type": "arrow",
+      "from": [
+       785,
+       420
+      ],
+      "to": [
+       960,
+       510
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "b2",
+      "type": "arrow",
+      "from": [
+       960,
+       600
+      ],
+      "to": [
+       785,
+       680
+      ],
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It must remember its program, and the limit: water below thirty percent. So it needs memory.",
+   "cap": "It must remember the limit, *30%*. So it needs *memory*.",
+   "do": [
+    [
+     0.45,
+     "add",
+     {
+      "id": "lim",
+      "type": "text",
+      "text": "limit 30%",
+      "x": 1150,
+      "y": 330,
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "me",
+      "type": "icon",
+      "name": "memory-stick",
+      "x": 1050,
+      "y": 315,
+      "size": 120,
+      "color": 1,
+      "label": "memory",
+      "ls": 42
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "me",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You'd like a message on your phone. So it needs a communication unit. And nothing runs without a power source.",
+   "cap": "Plus a *communication unit* and a *power source*.",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1700,
+      "y": 480,
+      "size": 140,
+      "color": "dim",
+      "label": "you",
+      "ls": 42
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "wi",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1390,
+      "y": 545,
+      "size": 130,
+      "color": 4,
+      "label": "communication",
+      "ls": 42
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b3",
+      "type": "arrow",
+      "from": [
+       1140,
+       545
+      ],
+      "to": [
+       1300,
+       545
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b4",
+      "type": "arrow",
+      "from": [
+       1480,
+       520
+      ],
+      "to": [
+       1620,
+       490
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ba",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 1050,
+      "y": 765,
+      "size": 110,
+      "color": 3,
+      "label": "power",
+      "ls": 42
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Count them. Sensor or actuator, processor, memory, communication, power. These five parts make a smart object.",
+   "cap": "*Smart object* = sensor/actuator + processor + memory + communication + power",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "se",
+      "dur": 1
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "pu",
+      "dur": 1
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "cp",
+      "dur": 1
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "me",
+      "dur": 1
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "wi",
+      "dur": 1
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "ba",
+      "dur": 1
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now watch it work. The soil has twenty percent. That's below thirty. So the pump starts, and your phone gets a message.",
+   "cap": "20% is below 30%, so the pump starts and you get a message.",
+   "gap": 1.1,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "rd",
+      "type": "box",
+      "x": 610,
+      "y": 215,
+      "w": 170,
+      "h": 84,
+      "value": "20%",
+      "size": 54,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.32,
+     "move",
+     {
+      "id": "rd",
+      "x": 965,
+      "y": 503
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "rd",
+      "value": "< 30"
+     }
+    ],
+    [
+     0.55,
+     "rm",
+     {
+      "id": [
+       "rd"
+      ]
+     }
+    ],
+    [
+     0.56,
+     "pulse",
+     {
+      "id": "b2"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "pu",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.65,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "dr",
+      "type": "icon",
+      "name": "droplets",
+      "x": 520,
+      "y": 620,
+      "size": 90,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.74,
+     "move",
+     {
+      "id": "dr",
+      "x": 385,
+      "y": 530
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "pl",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "pulse",
+     {
+      "id": "b3"
+     }
+    ],
+    [
+     0.88,
+     "pulse",
+     {
+      "id": "b4"
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "ph",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam you may have to pick a sensor. Ask: what does it have to measure? Dry soil means humidity, so a soil moisture sensor.",
+   "cap": "Pick a sensor by asking: *what does it measure?*",
+   "head": {
+    "small": "Exam question",
+    "big": "Which sensor fits?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "you want to know",
+        "it measures",
+        "sensor"
+       ],
+       [
+        "Is the soil dry?",
+        "humidity",
+        "soil moisture"
+       ],
+       [
+        "How strong is the wind?",
+        "flow",
+        "anemometer"
+       ],
+       [
+        "Alcohol in the breath?",
+        "chemical",
+        "breathalyser"
+       ],
+       [
+        "Is the phone turning?",
+        "rotation",
+        "gyroscope"
+       ]
+      ],
+      "x": 170,
+      "y": 280,
+      "size": 52,
+      "rowh": 96,
+      "colw": [
+       620,
+       380,
+       440
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Wind is a flow: an anemometer. Alcohol in the breath is chemical: a breathalyser. A turning phone: a gyroscope.",
+   "cap": "Wind: *anemometer*. Breath: *breathalyser*. Rotation: *gyroscope*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the trap. Someone sits still in a room. A motion sensor sees only movement, so it says: nobody here. You need radar. It detects presence.",
+   "cap": "Sitting still: a *motion* sensor misses you, *radar* detects presence.",
+   "head": {
+    "small": "Watch out",
+    "big": "Motion is not presence",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "man",
+      "type": "icon",
+      "name": "armchair",
+      "x": 960,
+      "y": 420,
+      "size": 240,
+      "color": "dim"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "man2",
+      "type": "icon",
+      "name": "user-round",
+      "x": 960,
+      "y": 400,
+      "size": 110,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "m1",
+      "type": "icon",
+      "name": "activity",
+      "x": 420,
+      "y": 420,
+      "size": 170,
+      "color": 4,
+      "label": "motion sensor",
+      "ls": 46
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 420,
+      "y": 660,
+      "size": 100
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "m2",
+      "type": "icon",
+      "name": "radar",
+      "x": 1500,
+      "y": 420,
+      "size": 170,
+      "color": 3,
+      "label": "radar",
+      "ls": 46
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "wv",
+      "type": "arrow",
+      "from": [
+       1390,
+       420
+      ],
+      "to": [
+       1120,
+       420
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "pulse",
+     {
+      "id": "wv"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 640,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Many smart objects together need more. The IoT core has four parts: sensors and actuators, microcontrollers, the Internet connection, and a service platform that manages it all.",
+   "cap": "*IoT core*: four parts",
+   "head": {
+    "small": "The bigger picture",
+    "big": "The IoT core"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "k0",
+      "type": "icon",
+      "name": "gauge",
+      "x": 330,
+      "y": 460,
+      "size": 190,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k1",
+      "type": "icon",
+      "name": "cpu",
+      "x": 730,
+      "y": 460,
+      "size": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k2",
+      "type": "icon",
+      "name": "globe",
+      "x": 1130,
+      "y": 460,
+      "size": 190,
+      "color": 2
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "k3",
+      "type": "icon",
+      "name": "server-cog",
+      "x": 1530,
+      "y": 460,
+      "size": 190,
+      "color": 1
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "kt0",
+      "type": "text",
+      "text": "sensors and actuators",
+      "x": 330,
+      "y": 650,
+      "size": 50,
+      "align": "center",
+      "w": 380
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "kt1",
+      "type": "text",
+      "text": "micro- controllers",
+      "x": 730,
+      "y": 650,
+      "size": 50,
+      "align": "center",
+      "w": 380
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "kt2",
+      "type": "text",
+      "text": "Internet connection",
+      "x": 1130,
+      "y": 650,
+      "size": 50,
+      "align": "center",
+      "w": 380
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "kt3",
+      "type": "text",
+      "text": "service platform",
+      "x": 1530,
+      "y": 650,
+      "size": 50,
+      "align": "center",
+      "w": 380
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "k3",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For full marks, write: a sensor measures and gives a signal. An actuator gets a signal and acts. Add one example each.",
+   "cap": "*Sensor*: measures, gives a signal. *Actuator*: gets a signal, acts.",
+   "head": {
+    "small": "Remember",
+    "big": "Write the direction and an example",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "gauge",
+      "x": 260,
+      "y": 400,
+      "size": 150,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "sensor: world $\\to$ signal",
+      "x": 400,
+      "y": 425,
+      "size": 72
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "fan",
+      "x": 260,
+      "y": 640,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "at",
+      "type": "text",
+      "text": "actuator: signal $\\to$ world",
+      "x": 400,
+      "y": 665,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "sx",
+      "type": "text",
+      "text": "soil moisture",
+      "x": 1300,
+      "y": 425,
+      "size": 56,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "ax",
+      "type": "text",
+      "text": "pump",
+      "x": 1300,
+      "y": 665,
+      "size": 56,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a smart object can sense or act, think, remember, talk, and has its own power.",
+   "cap": "*Smart object*: sense or act, think, remember, talk, power",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s",
+       "st",
+       "a",
+       "at",
+       "sx",
+       "ax"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "z0",
+      "type": "icon",
+      "name": "gauge",
+      "x": 280,
+      "y": 440,
+      "size": 170,
+      "color": "cyan",
+      "label": "sense or act",
+      "ls": 50
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "z1",
+      "type": "icon",
+      "name": "cpu",
+      "x": 620,
+      "y": 440,
+      "size": 170,
+      "color": 0,
+      "label": "think",
+      "ls": 50
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "z2",
+      "type": "icon",
+      "name": "memory-stick",
+      "x": 960,
+      "y": 440,
+      "size": 170,
+      "color": 1,
+      "label": "remember",
+      "ls": 50
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "z3",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1300,
+      "y": 440,
+      "size": 170,
+      "color": 4,
+      "label": "talk",
+      "ls": 50
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "z4",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 1640,
+      "y": 440,
+      "size": 170,
+      "color": 3,
+      "label": "power",
+      "ls": 50
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "A sensor turns something in the world into a signal, an actuator turns a signal into something in the world. A smart object joins them with a small computer that decides, remembers and communicates.",
+  "remember": [
+   "Five parts of a smart object: **sensor(s) and/or actuator(s), processing unit, memory, communication unit, power source**.",
+   "IoT core: sensors and actuators, microcontrollers, Internet connectivity, service platform.",
+   "Choose a sensor by what it measures: humidity, flow, chemical, occupancy, motion, rotation, light, temperature ..."
+  ],
+  "trap": "Using a motion sensor (PIR) for a person who sits still. Presence is **occupancy**: radar. Also: a relay or a valve is an actuator, not a sensor.",
+  "check": {
+   "q": "An automatic door opens when somebody walks up to it. Name one sensor and one actuator in it, and say for each what goes in and what comes out. Which other four parts does a smart object need?",
+   "a": "Sensor: a **motion sensor** (movement in, signal out). Actuator: a **motor** (signal in, movement of the door out). It also needs a **processing unit, memory, a communication unit and a power source**."
+  }
+ }
+}

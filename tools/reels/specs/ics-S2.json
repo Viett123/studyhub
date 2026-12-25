@@ -1,0 +1,1930 @@
+{
+ "id": "ics-S2",
+ "course": "ics",
+ "topic": "S2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The seven levels of a computer",
+ "part": null,
+ "end": {
+  "small": "Intro CS S2",
+  "big": "The seven levels of a computer",
+  "next": "Next: the von Neumann model"
+ },
+ "lines": [
+  {
+   "say": "You click Save. In the end, that's just current running through tiny circuits. How does a click get down there?",
+   "cap": "You click *Save*. How does the click reach the *circuits*?",
+   "head": {
+    "small": "The question",
+    "big": "From a click to the circuits"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "app",
+      "type": "icon",
+      "name": "app-window",
+      "x": 960,
+      "y": 390,
+      "size": 270,
+      "color": 0
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "mp",
+      "type": "icon",
+      "name": "mouse-pointer-click",
+      "x": 1010,
+      "y": 430,
+      "size": 110,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "cb",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 960,
+      "y": 750,
+      "size": 200,
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       960,
+       545
+      ],
+      "to": [
+       960,
+       635
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In seven steps, like floors in a building. Each floor gives orders to the floor below, and doesn't care how they're carried out.",
+   "cap": "Seven *levels*. Each gives orders to the level *below*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "e6",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 283,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e5",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 369,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 1
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "e4",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 455,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 1
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "e3",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 541,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 3
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "e2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 627,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 2
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "e1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 713,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "e0",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 799,
+      "w": 570,
+      "h": 76,
+      "rad": 12,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "click",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 960,
+      "y": 283,
+      "color": "yellow",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 369
+     }
+    ],
+    [
+     0.5700000000000001,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 455
+     }
+    ],
+    [
+     0.64,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 541
+     }
+    ],
+    [
+     0.71,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 627
+     }
+    ],
+    [
+     0.78,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 713
+     }
+    ],
+    [
+     0.8500000000000001,
+     "move",
+     {
+      "id": "click",
+      "x": 960,
+      "y": 799
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Top floor, level six: the user. That's you, with your app and its buttons.",
+   "cap": "*Level 6, User*: you, the app, the Save button.",
+   "head": {
+    "small": "The way down",
+    "big": "One click, seven levels"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "L6",
+      "type": "box",
+      "x": 210,
+      "y": 245,
+      "w": 570,
+      "h": 76,
+      "value": "User",
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "N6",
+      "type": "text",
+      "text": "6",
+      "x": 155,
+      "y": 301,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "click",
+      "type": "icon",
+      "name": "mouse-pointer-click",
+      "x": 845,
+      "y": 283,
+      "size": 74,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "app-window",
+      "x": 1280,
+      "y": 500,
+      "size": 300,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "pb",
+      "type": "text",
+      "text": "Save",
+      "x": 1280,
+      "y": 560,
+      "size": 60,
+      "align": "center",
+      "over": true,
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The button needs a program behind it. That's level five, the high-level language, like C or Java.",
+   "cap": "*Level 5, High-level language*: the program, in C or Java.",
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "p",
+       "pb"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "L5",
+      "type": "box",
+      "x": 210,
+      "y": 331,
+      "w": 570,
+      "h": 76,
+      "value": "High-level language",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "N5",
+      "type": "text",
+      "text": "5",
+      "x": 155,
+      "y": 387,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 369
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "p",
+      "type": "code",
+      "lines": [
+       "if (saveClicked)",
+       "    save(document);"
+      ],
+      "x": 960,
+      "y": 480,
+      "size": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But the processor doesn't speak C. So the program is translated into short, simple commands. That's level four, assembly language.",
+   "cap": "*Level 4, Assembly language*: short commands for the processor.",
+   "do": [
+    [
+     0.3,
+     "rm",
+     {
+      "id": [
+       "p"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "p",
+      "type": "code",
+      "lines": [
+       "LOAD  R1, 40",
+       "ADD   R1, 1",
+       "STORE R1, 41"
+      ],
+      "x": 1040,
+      "y": 440,
+      "size": 66
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "L4",
+      "type": "box",
+      "x": 210,
+      "y": 417,
+      "w": 570,
+      "h": 76,
+      "value": "Assembly language",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "N4",
+      "type": "text",
+      "text": "4",
+      "x": 155,
+      "y": 473,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.77,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 455
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But many programs want the disk and the memory. Somebody has to share them out and protect them. Level three, system software: the operating system.",
+   "cap": "*Level 3, System software*: the *operating system* shares and protects.",
+   "do": [
+    [
+     0.03,
+     "rm",
+     {
+      "id": [
+       "p"
+      ]
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "p1",
+      "type": "icon",
+      "name": "hard-drive",
+      "x": 1140,
+      "y": 600,
+      "size": 190,
+      "color": "ink"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "p2",
+      "type": "icon",
+      "name": "memory-stick",
+      "x": 1430,
+      "y": 600,
+      "size": 190,
+      "color": "ink"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p3",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 1285,
+      "y": 360,
+      "size": 200,
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "L3",
+      "type": "box",
+      "x": 210,
+      "y": 503,
+      "w": 570,
+      "h": 76,
+      "value": "System software",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "N3",
+      "type": "text",
+      "text": "3",
+      "x": 155,
+      "y": 559,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.74,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 541
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the commands reach the processor, as zeros and ones. Level two, the machine level: all the instructions this processor understands.",
+   "cap": "*Level 2, Machine (ISA)*: the instructions this processor understands.",
+   "do": [
+    [
+     0.03,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2",
+       "p3"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "bits": true,
+      "x": 1070,
+      "y": 380,
+      "cell": 105
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "pp",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0"
+      ],
+      "bits": true,
+      "x": 1070,
+      "y": 520,
+      "cell": 105
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "L2",
+      "type": "box",
+      "x": 210,
+      "y": 589,
+      "w": 570,
+      "h": 76,
+      "value": "Machine (ISA)",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "N2",
+      "type": "text",
+      "text": "2",
+      "x": 155,
+      "y": 645,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 627
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Who carries them out? Level one, control. The control unit decodes each instruction and sends signals to the right parts.",
+   "cap": "*Level 1, Control*: decodes instructions, sends signals.",
+   "do": [
+    [
+     0.03,
+     "rm",
+     {
+      "id": [
+       "p",
+       "pp"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "L1",
+      "type": "box",
+      "x": 210,
+      "y": 675,
+      "w": 570,
+      "h": 76,
+      "value": "Control",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "N1",
+      "type": "text",
+      "text": "1",
+      "x": 155,
+      "y": 731,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.22,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 713
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p",
+      "type": "box",
+      "x": 1110,
+      "y": 300,
+      "w": 360,
+      "h": 130,
+      "value": "control unit",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "s0",
+      "type": "arrow",
+      "from": [
+       1290,
+       440
+      ],
+      "to": [
+       1050,
+       600
+      ],
+      "color": "yellow",
+      "width": 9
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "s1",
+      "type": "arrow",
+      "from": [
+       1290,
+       440
+      ],
+      "to": [
+       1290,
+       600
+      ],
+      "color": "yellow",
+      "width": 9
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "s2",
+      "type": "arrow",
+      "from": [
+       1290,
+       440
+      ],
+      "to": [
+       1530,
+       600
+      ],
+      "color": "yellow",
+      "width": 9
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "q0",
+      "type": "box",
+      "x": 950,
+      "y": 615,
+      "w": 200,
+      "h": 110,
+      "value": "ALU",
+      "size": 42,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 1190,
+      "y": 615,
+      "w": 200,
+      "h": 110,
+      "value": "registers",
+      "size": 42,
+      "color": 0
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 1430,
+      "y": 615,
+      "w": 200,
+      "h": 110,
+      "value": "memory",
+      "size": 42,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the signals run through gates and wires. That's level zero, digital logic. Here the work really happens.",
+   "cap": "*Level 0, Digital logic*: gates and wires do the *real work*.",
+   "gap": 1,
+   "do": [
+    [
+     0.03,
+     "rm",
+     {
+      "id": [
+       "p",
+       "s0",
+       "s1",
+       "s2",
+       "q0",
+       "q1",
+       "q2"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g1",
+      "type": "gate",
+      "kind": "and",
+      "x": 1140,
+      "y": 400,
+      "w": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g2",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1140,
+      "y": 640,
+      "w": 200,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g3",
+      "type": "gate",
+      "kind": "or",
+      "x": 1460,
+      "y": 520,
+      "w": 200,
+      "color": 3
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "line",
+      "pts": [
+       [
+        1243,
+        400
+       ],
+       [
+        1310,
+        400
+       ],
+       [
+        1310,
+        482
+       ],
+       [
+        1375,
+        482
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        1243,
+        640
+       ],
+       [
+        1310,
+        640
+       ],
+       [
+        1310,
+        558
+       ],
+       [
+        1375,
+        558
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "L0",
+      "type": "box",
+      "x": 210,
+      "y": 761,
+      "w": 570,
+      "h": 76,
+      "value": "Digital logic",
+      "size": 46,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "N0",
+      "type": "text",
+      "text": "0",
+      "x": 155,
+      "y": 817,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.47,
+     "move",
+     {
+      "id": "click",
+      "x": 845,
+      "y": 799
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "a",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "g3",
+      "out": "1"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the exam word. Each level is a virtual machine. It acts like a machine with its own instructions.",
+   "cap": "Each level is a *virtual machine* with its own instructions.",
+   "head": {
+    "small": "Virtual machine",
+    "big": "Use the level below, hide it",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "g1",
+       "g2",
+       "g3",
+       "a",
+       "b",
+       "click"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "vm",
+      "type": "text",
+      "text": "virtual machine",
+      "x": 1280,
+      "y": 330,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "L5",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "v1",
+      "type": "code",
+      "lines": [
+       "save(document);"
+      ],
+      "x": 990,
+      "y": 480,
+      "size": 62
+     }
+    ]
+   ]
+  },
+  {
+   "say": "On level five, you just write: save. You don't see the gates. The level uses everything below, and hides it.",
+   "cap": "It *uses* the levels below and *hides* their details.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "v1",
+      "dur": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "L0",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "L1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "L2",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "L3",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "L4",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "N0",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "N1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "N2",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "N3",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "N4",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "uses what is below",
+      "x": 1280,
+      "y": 620,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "hides the details",
+      "x": 1280,
+      "y": 720,
+      "size": 64,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only level zero is real hardware doing the work.",
+   "cap": "Only *level 0* is real hardware at work.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "L0",
+      "fade": 1
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "N0",
+      "fade": 1
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "L0",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One detail about level one. You can build it in two ways. Hardwired means fixed circuits: fast, but hard to change.",
+   "cap": "*Hardwired* control: fixed circuits. Fast, hard to change.",
+   "head": {
+    "small": "Level 1",
+    "big": "Two ways to build control",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "h",
+      "type": "box",
+      "x": 200,
+      "y": 300,
+      "w": 640,
+      "h": 130,
+      "value": "hardwired",
+      "size": 72,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "hi",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 520,
+      "y": 550,
+      "size": 170,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "fast",
+      "x": 520,
+      "y": 730,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "hard to change",
+      "x": 520,
+      "y": 820,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Microprogrammed means a small stored program does the job: easy to change, but slower.",
+   "cap": "*Microprogrammed*: a small stored program. Flexible, slower.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 960,
+      "y": 300,
+      "w": 640,
+      "h": 130,
+      "value": "microprogrammed",
+      "size": 66,
+      "color": 1
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "mi",
+      "type": "icon",
+      "name": "file-code",
+      "x": 1280,
+      "y": 550,
+      "size": 170,
+      "color": 1
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "easy to change",
+      "x": 1280,
+      "y": 730,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "slower",
+      "x": 1280,
+      "y": 820,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam question: at which level? The operating system is system software: level three. Java, level five. Gates, level zero.",
+   "cap": "OS: *3*. Java: *5*. Gates: *0*.",
+   "head": {
+    "small": "In the exam",
+    "big": "At which level?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L0",
+      "type": "box",
+      "x": 210,
+      "y": 761,
+      "w": 570,
+      "h": 76,
+      "value": "Digital logic",
+      "size": 46,
+      "color": 4
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N0",
+      "type": "text",
+      "text": "0",
+      "x": 155,
+      "y": 817,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L1",
+      "type": "box",
+      "x": 210,
+      "y": 675,
+      "w": 570,
+      "h": 76,
+      "value": "Control",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N1",
+      "type": "text",
+      "text": "1",
+      "x": 155,
+      "y": 731,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L2",
+      "type": "box",
+      "x": 210,
+      "y": 589,
+      "w": 570,
+      "h": 76,
+      "value": "Machine (ISA)",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N2",
+      "type": "text",
+      "text": "2",
+      "x": 155,
+      "y": 645,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L3",
+      "type": "box",
+      "x": 210,
+      "y": 503,
+      "w": 570,
+      "h": 76,
+      "value": "System software",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N3",
+      "type": "text",
+      "text": "3",
+      "x": 155,
+      "y": 559,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L4",
+      "type": "box",
+      "x": 210,
+      "y": 417,
+      "w": 570,
+      "h": 76,
+      "value": "Assembly language",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N4",
+      "type": "text",
+      "text": "4",
+      "x": 155,
+      "y": 473,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L5",
+      "type": "box",
+      "x": 210,
+      "y": 331,
+      "w": 570,
+      "h": 76,
+      "value": "High-level language",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N5",
+      "type": "text",
+      "text": "5",
+      "x": 155,
+      "y": 387,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L6",
+      "type": "box",
+      "x": 210,
+      "y": 245,
+      "w": 570,
+      "h": 76,
+      "value": "User",
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "N6",
+      "type": "text",
+      "text": "6",
+      "x": 155,
+      "y": 301,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "x1",
+      "type": "text",
+      "text": "operating system: 3",
+      "x": 930,
+      "y": 360,
+      "size": 64
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "L3",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "Java: 5",
+      "x": 930,
+      "y": 480,
+      "size": 64
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "L5",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "x3",
+      "type": "text",
+      "text": "gates and wires: 0",
+      "x": 930,
+      "y": 600,
+      "size": 64
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "L0",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to put the operating system near the top. The app and the languages are all above it.",
+   "cap": "The trap: the *OS* is level 3, *below* the languages.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "x1",
+      "dur": 1.5,
+      "color": 4
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "L3",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "L6",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "L5",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "L4",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For the order, from the top: Users Hate All Slow Machines, Complain Daily.",
+   "cap": "*U*sers *H*ate *A*ll *S*low *M*achines, *C*omplain *D*aily",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "x1",
+       "x2",
+       "x3"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "Users",
+      "x": 930,
+      "y": 301,
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "Hate",
+      "x": 930,
+      "y": 387,
+      "size": 56,
+      "color": 1
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "All",
+      "x": 930,
+      "y": 473,
+      "size": 56,
+      "color": 1
+     }
+    ],
+    [
+     0.59,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "Slow",
+      "x": 930,
+      "y": 559,
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.6699999999999999,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "Machines,",
+      "x": 930,
+      "y": 645,
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "k5",
+      "type": "text",
+      "text": "Complain",
+      "x": 930,
+      "y": 731,
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.83,
+     "add",
+     {
+      "id": "k6",
+      "type": "text",
+      "text": "Daily",
+      "x": 930,
+      "y": 817,
+      "size": 56,
+      "color": 4
+     }
+    ],
+    [
+     0.36,
+     "hl",
+     {
+      "id": "L6",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.44,
+     "hl",
+     {
+      "id": "L5",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "L4",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "L3",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.6799999999999999,
+     "hl",
+     {
+      "id": "L2",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.76,
+     "hl",
+     {
+      "id": "L1",
+      "dur": 0.6
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "L0",
+      "dur": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the idea behind it: each level uses the one below, and hides how it works.",
+   "cap": "Each level *uses* the one below and *hides* how it works.",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "L4",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "L3",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "A computer is a stack of seven levels. You give an order at the top, each level passes it on to the one below in simpler steps, and at the bottom the gates do the real work.",
+  "remember": [
+   "6 User, 5 High-level language, 4 Assembly language, 3 System software (OS), 2 Machine (ISA, instruction set architecture), 1 Control, 0 Digital logic.",
+   "**Virtual machine**: each level acts like a machine with its own instructions, uses the levels below and hides their details.",
+   "Control unit: **hardwired** = fast, hard to change. **Microprogrammed** = flexible, slower."
+  ],
+  "trap": "Putting the operating system at the top or above assembly. System software is level 3, below the languages.",
+  "check": {
+   "q": "At which level do these live: a C++ program, a NAND gate, the control unit, the set of machine instructions of a processor? What does level 4 hide from level 5?",
+   "a": "C++ program: **5**. NAND gate: **0**. Control unit: **1**. Machine instructions (ISA): **2**. Level 4 hides the details below: someone who writes C++ doesn't need to know the assembly commands, the machine code or the gates."
+  }
+ }
+}

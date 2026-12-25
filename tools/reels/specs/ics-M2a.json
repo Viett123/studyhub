@@ -1,0 +1,1732 @@
+{
+ "id": "ics-M2a",
+ "course": "ics",
+ "topic": "M2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Three ways a machine learns",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS M2 · Part 1 of 2",
+  "big": "Three ways a machine learns",
+  "next": "Next: the seven steps"
+ },
+ "lines": [
+  {
+   "say": "Write a rule for a computer: what is an apple? Something red and round?",
+   "cap": "A rule for a computer: *what is an apple?*",
+   "head": {
+    "small": "The question",
+    "big": "How do you describe an apple?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a1",
+      "type": "icon",
+      "name": "apple",
+      "x": 560,
+      "y": 390,
+      "size": 250,
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r",
+      "type": "code",
+      "lines": [
+       "IF red AND round THEN apple"
+      ],
+      "x": 420,
+      "y": 760,
+      "size": 64
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 560,
+      "y": 600,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then a green apple comes along, and your rule says no. You could go on adding rules forever.",
+   "cap": "A *green* apple breaks the rule. You'd add rules forever.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "a2",
+      "type": "icon",
+      "name": "apple",
+      "x": 1240,
+      "y": 390,
+      "size": 250,
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1240,
+      "y": 600,
+      "size": 78
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "r",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So turn it around. Give the computer many examples, and let it build the rule itself. That built rule is called a model.",
+   "cap": "Give *examples* instead. The computer builds the rule itself: a *model*.",
+   "head": {
+    "small": "The idea",
+    "big": "Learn from examples"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "f0",
+      "type": "icon",
+      "name": "apple",
+      "x": 230,
+      "y": 420,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "banana",
+      "x": 440,
+      "y": 420,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "banana",
+      "x": 230,
+      "y": 650,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "f3",
+      "type": "icon",
+      "name": "apple",
+      "x": 440,
+      "y": 650,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g1",
+      "type": "arrow",
+      "from": [
+       580,
+       535
+      ],
+      "to": [
+       760,
+       535
+      ],
+      "color": "cyan",
+      "width": 7
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "tr",
+      "type": "box",
+      "x": 780.0,
+      "y": 460,
+      "w": 360,
+      "h": 150,
+      "value": "training",
+      "size": 60
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "g2",
+      "type": "arrow",
+      "from": [
+       1160,
+       535
+      ],
+      "to": [
+       1320,
+       535
+      ],
+      "color": "cyan",
+      "width": 7
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "mo",
+      "type": "box",
+      "x": 1340.0,
+      "y": 460,
+      "w": 320,
+      "h": 150,
+      "value": "model",
+      "size": 64,
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's machine learning: algorithms that improve automatically through experience, without being explicitly programmed.",
+   "cap": "*Machine learning*: algorithms that improve automatically through experience, without being explicitly programmed.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "g1"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "tr",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "pulse",
+     {
+      "id": "g2"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "mo",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are three types. To tell them apart, ask one question: what does the machine get to learn from?",
+   "cap": "Three types. Ask: *what does the machine get to learn from?*",
+   "head": {
+    "small": "Three types",
+    "big": "What do you give the machine?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t1",
+      "type": "box",
+      "x": 150.0,
+      "y": 480,
+      "w": 460,
+      "h": 150,
+      "value": "supervised",
+      "size": 58,
+      "color": 0
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "t2",
+      "type": "box",
+      "x": 730.0,
+      "y": 480,
+      "w": 460,
+      "h": 150,
+      "value": "unsupervised",
+      "size": 58,
+      "color": 1
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "t3",
+      "type": "box",
+      "x": 1310.0,
+      "y": 480,
+      "w": 460,
+      "h": 150,
+      "value": "reinforcement",
+      "size": 58,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "t3",
+      "dur": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type one: fruit with labels. Every picture comes with the right answer.",
+   "cap": "Every example has a *label*: the right answer.",
+   "head": {
+    "small": "Type 1: supervised",
+    "big": "Examples with answers",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "f0",
+      "type": "icon",
+      "name": "apple",
+      "x": 330,
+      "y": 350,
+      "size": 170,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "banana",
+      "x": 750,
+      "y": 350,
+      "size": 170,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "banana",
+      "x": 1170,
+      "y": 350,
+      "size": 170,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "f3",
+      "type": "icon",
+      "name": "apple",
+      "x": 1590,
+      "y": 350,
+      "size": 170,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "l0",
+      "type": "box",
+      "x": 210.0,
+      "y": 465,
+      "w": 240,
+      "h": 90,
+      "value": "apple",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "l1",
+      "type": "box",
+      "x": 630.0,
+      "y": 465,
+      "w": 240,
+      "h": 90,
+      "value": "banana",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "l2",
+      "type": "box",
+      "x": 1050.0,
+      "y": 465,
+      "w": 240,
+      "h": 90,
+      "value": "banana",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "l3",
+      "type": "box",
+      "x": 1470.0,
+      "y": 465,
+      "w": 240,
+      "h": 90,
+      "value": "apple",
+      "size": 50,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The machine guesses, compares with the label, and corrects itself. Like practising with an answer key. That's supervised learning.",
+   "cap": "Guess, compare with the label, correct: *supervised learning*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "arrow",
+      "from": [
+       330,
+       562
+      ],
+      "to": [
+       330,
+       665
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "mo",
+      "type": "box",
+      "x": 180.0,
+      "y": 680,
+      "w": 300,
+      "h": 120,
+      "value": "model",
+      "size": 56,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "arrow",
+      "from": [
+       495,
+       740
+      ],
+      "to": [
+       640,
+       740
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "gu",
+      "type": "box",
+      "x": 655.0,
+      "y": 690,
+      "w": 290,
+      "h": 100,
+      "value": "banana?",
+      "size": 52
+     }
+    ],
+    [
+     0.27,
+     "hl",
+     {
+      "id": "l0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1040,
+      "y": 740,
+      "size": 66
+     }
+    ],
+    [
+     0.42,
+     "rm",
+     {
+      "id": [
+       "no"
+      ]
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "gu",
+      "value": "apple"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1040,
+      "y": 740,
+      "size": 72
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If the answer is a category, like apple or banana, it's called classification.",
+   "cap": "Answer is a *category*: *classification*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "g",
+       "mo",
+       "h",
+       "gu",
+       "ok"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "l0",
+      "dur": 1
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "l1",
+      "dur": 1
+     }
+    ],
+    [
+     0.45999999999999996,
+     "hl",
+     {
+      "id": "l2",
+      "dur": 1
+     }
+    ],
+    [
+     0.54,
+     "hl",
+     {
+      "id": "l3",
+      "dur": 1
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "category = *classification*",
+      "x": 960,
+      "y": 755,
+      "size": 72,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If the answer is a number, like the weight in grams, it's called regression.",
+   "cap": "Answer is a *number*: *regression*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "l0",
+      "value": "150 g"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "l1",
+      "value": "120 g"
+     }
+    ],
+    [
+     0.45999999999999996,
+     "set",
+     {
+      "id": "l2",
+      "value": "110 g"
+     }
+    ],
+    [
+     0.54,
+     "set",
+     {
+      "id": "l3",
+      "value": "180 g"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "c",
+      "text": "number = *regression*"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type two: take all the labels away. Now nobody tells the machine what is right.",
+   "cap": "Now *no labels*. Nobody says what is right.",
+   "head": {
+    "small": "Type 2: unsupervised",
+    "big": "Examples without answers",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "rm",
+     {
+      "id": [
+       "l0"
+      ]
+     }
+    ],
+    [
+     0.27,
+     "rm",
+     {
+      "id": [
+       "l1"
+      ]
+     }
+    ],
+    [
+     0.34,
+     "rm",
+     {
+      "id": [
+       "l2"
+      ]
+     }
+    ],
+    [
+     0.41000000000000003,
+     "rm",
+     {
+      "id": [
+       "l3"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But it can still see that some things look alike, and put them in groups. That's clustering.",
+   "cap": "Group what looks alike: *clustering*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "o1",
+      "type": "shape",
+      "rx": 350,
+      "ry": 200,
+      "x": 560,
+      "y": 500,
+      "color": 1
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "o2",
+      "type": "shape",
+      "rx": 350,
+      "ry": 200,
+      "x": 1330,
+      "y": 500,
+      "color": 1
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "f0",
+      "x": 440,
+      "y": 500
+     }
+    ],
+    [
+     0.38,
+     "move",
+     {
+      "id": "f3",
+      "x": 680,
+      "y": 500
+     }
+    ],
+    [
+     0.46,
+     "move",
+     {
+      "id": "f1",
+      "x": 1210,
+      "y": 500
+     }
+    ],
+    [
+     0.54,
+     "move",
+     {
+      "id": "f2",
+      "x": 1450,
+      "y": 500
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "group 1",
+      "x": 560,
+      "y": 775,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "group 2",
+      "x": 1330,
+      "y": 775,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Or it finds things that go together. People who buy bread also buy butter. That's association.",
+   "cap": "Find what goes together: *association*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ca",
+      "type": "icon",
+      "name": "shopping-cart",
+      "x": 300,
+      "y": 520,
+      "size": 230,
+      "color": 1
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "br",
+      "type": "box",
+      "x": 610.0,
+      "y": 450,
+      "w": 340,
+      "h": 140,
+      "value": "bread",
+      "size": 64
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ln",
+      "type": "line",
+      "pts": [
+       [
+        965,
+        520
+       ],
+       [
+        1195,
+        520
+       ]
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "bu",
+      "type": "box",
+      "x": 1210.0,
+      "y": 450,
+      "w": 340,
+      "h": 140,
+      "value": "butter",
+      "size": 64
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "br",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "bu",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Type three: no examples at all. Your cat tries something. After that comes a treat, or no treat.",
+   "cap": "No examples. It *tries*, then gets a *treat* or nothing.",
+   "head": {
+    "small": "Type 3: reinforcement",
+    "big": "Learning from rewards",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "cat",
+      "type": "icon",
+      "name": "cat",
+      "x": 420,
+      "y": 520,
+      "size": 240,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ho",
+      "type": "icon",
+      "name": "house",
+      "x": 1360,
+      "y": 520,
+      "size": 240,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ac",
+      "type": "arrow",
+      "from": [
+       560,
+       440
+      ],
+      "to": [
+       1220,
+       440
+      ],
+      "color": "cyan",
+      "width": 7
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "fish",
+      "x": 1175,
+      "y": 620,
+      "size": 90,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "move",
+     {
+      "id": "tr",
+      "x": 590,
+      "y": 620
+     }
+    ],
+    [
+     0.95,
+     "hl",
+     {
+      "id": "cat",
+      "dur": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The cat is the agent, your house is the environment. Sitting is its state. Walking is an action. The treat is the reward.",
+   "cap": "*Agent*, *environment*, *state*, *action*, *reward*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "agent",
+      "x": 420,
+      "y": 740,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "environment",
+      "x": 1360,
+      "y": 740,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "state: sitting",
+      "x": 420,
+      "y": 350,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "action: walk",
+      "x": 890,
+      "y": 405,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.66,
+     "pulse",
+     {
+      "id": "ac"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "n5",
+      "type": "text",
+      "text": "reward",
+      "x": 890,
+      "y": 725,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "tr",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "After many tries, it knows what to do in each state to get more treats. That know-how is its policy.",
+   "cap": "*Policy*: how the agent chooses an action in each state.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "pulse",
+     {
+      "id": "ac"
+     }
+    ],
+    [
+     0.15,
+     "move",
+     {
+      "id": "tr",
+      "x": 1175
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "tr",
+      "x": 590
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "ac"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "cat",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now classify some tasks. Tomorrow's temperature, learned from past days: answers are given, and it's a number. Supervised, regression.",
+   "cap": "Temperature: answers given, a number. *Supervised, regression*.",
+   "head": {
+    "small": "Exam question",
+    "big": "Which type is it?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "task",
+        "answers given?",
+        "type"
+       ],
+       [
+        "tomorrow's temperature",
+        "",
+        ""
+       ],
+       [
+        "group shoppers",
+        "",
+        ""
+       ],
+       [
+        "robot scores for walking",
+        "",
+        ""
+       ]
+      ],
+      "x": 130,
+      "y": 290,
+      "size": 50,
+      "rowh": 115,
+      "colw": [
+       640,
+       420,
+       600
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "yes, a number"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "*supervised, regression*"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Shoppers in groups, with no labels: unsupervised, clustering. A robot that scores points for walking: reinforcement.",
+   "cap": "No labels: *unsupervised*. Points for acting: *reinforcement*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "no"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "*unsupervised, clustering*"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "only rewards"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "*reinforcement*"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Careful: clustering makes groups too, but it isn't classification. Classification learns names that you gave it. Clustering has no names.",
+   "cap": "*Classification* learns your labels. *Clustering* has none.",
+   "head": {
+    "small": "Watch out",
+    "big": "Grouping is not classifying",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "clustering",
+      "x": 1240,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "p3",
+      "type": "icon",
+      "name": "apple",
+      "x": 1130,
+      "y": 470,
+      "size": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "p4",
+      "type": "icon",
+      "name": "apple",
+      "x": 1350,
+      "y": 470,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "classification",
+      "x": 520,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "p1",
+      "type": "icon",
+      "name": "apple",
+      "x": 410,
+      "y": 470,
+      "size": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "icon",
+      "name": "apple",
+      "x": 630,
+      "y": 470,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 310.0,
+      "y": 600,
+      "w": 200,
+      "h": 90,
+      "value": "apple",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 530.0,
+      "y": 600,
+      "w": 200,
+      "h": 90,
+      "value": "apple",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "q3",
+      "type": "box",
+      "x": 1030.0,
+      "y": 600,
+      "w": 420,
+      "h": 90,
+      "value": "group 1",
+      "size": 50,
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So ask what it learns from. Right answers: supervised. No answers: unsupervised. Rewards after acting: reinforcement.",
+   "cap": "Right answers, no answers, or rewards: *that decides the type*.",
+   "head": {
+    "small": "Remember",
+    "big": "What does it learn from?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a0",
+      "type": "text",
+      "text": "right answers",
+      "x": 200,
+      "y": 390,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "b0",
+      "type": "arrow",
+      "from": [
+       900,
+       367
+      ],
+      "to": [
+       1030,
+       367
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c0",
+      "type": "text",
+      "text": "supervised",
+      "x": 1080,
+      "y": 390,
+      "size": 72,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "no answers",
+      "x": 200,
+      "y": 550,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.5599999999999999,
+     "add",
+     {
+      "id": "b1",
+      "type": "arrow",
+      "from": [
+       900,
+       527
+      ],
+      "to": [
+       1030,
+       527
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "unsupervised",
+      "x": 1080,
+      "y": 550,
+      "size": 72,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "rewards after acting",
+      "x": 200,
+      "y": 710,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.7999999999999999,
+     "add",
+     {
+      "id": "b2",
+      "type": "arrow",
+      "from": [
+       900,
+       687
+      ],
+      "to": [
+       1030,
+       687
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "reinforcement",
+      "x": 1080,
+      "y": 710,
+      "size": 72,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "Machine learning means the computer builds a model from training data instead of following rules you wrote. The three types differ in what the machine gets: examples with right answers, examples without answers, or rewards after it acts.",
+  "remember": [
+   "**Supervised**: labelled data. Category = **classification**, number = **regression**.",
+   "**Unsupervised**: unlabelled data. **Clustering** groups similar items, **association** finds what goes together.",
+   "**Reinforcement**: an **agent** in an **environment** has a **state**, takes an **action**, gets a **reward** or penalty, and improves its **policy**."
+  ],
+  "trap": "Calling clustering a kind of classification. Classification needs labels in the training data; clustering finds groups by itself and cannot name them. Also: logistic regression predicts a probability and is used for classification, despite its name.",
+  "check": {
+   "q": "Name the type and the task: (a) predict a house price from 1,000 past sales, (b) decide if a photo shows a ripe or a raw tomato, using labelled photos, (c) find groups of similar songs without labels, (d) a program learns a game by winning or losing points.",
+   "a": "(a) **Supervised, regression**: known answers, a number. (b) **Supervised, classification**: known answers, a category. (c) **Unsupervised, clustering**: no labels, groups. (d) **Reinforcement**: it learns from rewards and penalties."
+  }
+ }
+}

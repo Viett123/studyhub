@@ -1,0 +1,1506 @@
+{
+ "id": "ics-D3a",
+ "course": "ics",
+ "topic": "D3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "IEEE 754: writing a number",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS D3 · Part 1 of 2",
+  "big": "IEEE 754: writing a number",
+  "next": "Next: reading it back"
+ },
+ "lines": [
+  {
+   "say": "Thirty-two boxes, each for a zero or a one. None of them is for the point. So how do you store twelve point two five?",
+   "cap": "32 bits, and no box for the *point*. How do you store 12.25?",
+   "head": {
+    "small": "The question",
+    "big": "Where does the point go?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "12\\color{orange}{.}25",
+      "x": 960,
+      "y": 460,
+      "size": 190,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       " "
+      ],
+      "x": 113,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "e",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 183,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 617,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's a trick for long numbers. Five million is five times ten to the six: the digits, and how far the point moved.",
+   "cap": "$5\\,000\\,000=5.0\\times 10^6$: the *digits*, and *how far the point moved*",
+   "head": {
+    "small": "The idea",
+    "big": "Digits, and where the point goes"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "5\\,000\\,000",
+      "x": 480,
+      "y": 440,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "=\\ \\cssId{s}{\\color{orange}{+}}\\cssId{d}{\\color{blue}{5.0}}\\times 10^{\\cssId{e}{\\color{green}{6}}}",
+      "x": 1230,
+      "y": 440,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "b",
+      "part": "d",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "b",
+      "part": "e",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "IEEE seven fifty-four does the same in binary. One box for the sign, eight for the exponent, and twenty-three for the digits, the significand.",
+   "cap": "*IEEE 754*, single precision: $1+8+23=32$ bits",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s",
+       "e",
+       "f"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       " "
+      ],
+      "x": 113,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "e",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 183,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3,
+       "4": 3,
+       "5": 3,
+       "6": 3,
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "f",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 617,
+      "y": 640,
+      "cell": 46,
+      "gap": 6,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 0,
+       "6": 0,
+       "7": 0,
+       "8": 0,
+       "9": 0,
+       "10": 0,
+       "11": 0,
+       "12": 0,
+       "13": 0,
+       "14": 0,
+       "15": 0,
+       "16": 0,
+       "17": 0,
+       "18": 0,
+       "19": 0,
+       "20": 0,
+       "21": 0,
+       "22": 0
+      }
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ns",
+      "type": "text",
+      "text": "sign",
+      "x": 105,
+      "y": 745,
+      "size": 44,
+      "color": 2
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "ne",
+      "type": "text",
+      "text": "exponent: 8",
+      "x": 388,
+      "y": 745,
+      "size": 44,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "nf",
+      "type": "text",
+      "text": "significand: 23",
+      "x": 1212,
+      "y": 745,
+      "size": 44,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "b",
+      "part": "s",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "b",
+      "part": "e",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "b",
+      "part": "d",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one: write twelve point two five in binary. Twelve is eight plus four. The quarter is the second place after the point.",
+   "cap": "$12.25=8+4+\\frac14=$ *1100.01*",
+   "head": {
+    "small": "Step 1",
+    "big": "Binary, then slide the point"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h",
+      "type": "tiles",
+      "cells": [
+       "1"
+      ],
+      "x": 430,
+      "y": 290,
+      "cell": 110,
+      "size": 66,
+      "bits": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "d",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 570,
+      "y": 290,
+      "cell": 110,
+      "gap": 30,
+      "size": 66,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "pt",
+      "type": "shape",
+      "kind": "ellipse",
+      "r": 13,
+      "x": 975,
+      "y": 395,
+      "color": "yellow",
+      "fill": 1
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "8",
+      "x": 485,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "4",
+      "x": 625,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "2",
+      "x": 765,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "1",
+      "x": 905,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w4",
+      "type": "text",
+      "text": "1/2",
+      "x": 1045,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w5",
+      "type": "text",
+      "text": "1/4",
+      "x": 1185,
+      "y": 465,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "w0",
+      "text": "8",
+      "color": 2
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "w1",
+      "text": "4",
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "w5",
+      "text": "1/4",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now slide the point left until just one digit is in front. That's three places, so we write: times two to the three.",
+   "cap": "$1100.01=$ *$1.10001\\times 2^3$*: 3 places to the left",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w0",
+       "w1",
+       "w2",
+       "w3",
+       "w4",
+       "w5"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "p",
+      "type": "tex",
+      "tex": "\\times 2^{0}",
+      "x": 1290,
+      "y": 375,
+      "size": 96
+     }
+    ],
+    [
+     0.28,
+     "move",
+     {
+      "id": "pt",
+      "x": 835
+     }
+    ],
+    [
+     0.31000000000000005,
+     "set",
+     {
+      "id": "p",
+      "tex": "\\times 2^{1}"
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "pt",
+      "x": 695
+     }
+    ],
+    [
+     0.44999999999999996,
+     "set",
+     {
+      "id": "p",
+      "tex": "\\times 2^{2}"
+     }
+    ],
+    [
+     0.56,
+     "move",
+     {
+      "id": "pt",
+      "x": 555
+     }
+    ],
+    [
+     0.5900000000000001,
+     "set",
+     {
+      "id": "p",
+      "tex": "\\times 2^{3}"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "p",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two: fill the boxes. Twelve point two five is positive, so the sign bit is zero.",
+   "cap": "*Sign*: 0 for plus, 1 for minus",
+   "head": {
+    "small": "Step 2",
+    "big": "Fill the three fields"
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "s",
+      "i": 0,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The exponent is three. But tiny numbers need negative exponents, and a box can't hold a minus sign.",
+   "cap": "The *exponent* can also be negative. Where does the minus go?",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "p",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "0.5=1.0\\times 2^{\\color{orange}{-1}}",
+      "x": 960,
+      "y": 560,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So before storing, we always add one hundred twenty-seven. That's the bias. Minus one becomes one hundred twenty-six: no minus left.",
+   "cap": "Add the *bias* 127, and nothing is negative: $-1+127=126$",
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "tex": "-1+\\color{green}{127}=126"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our three becomes one hundred thirty. That's one hundred twenty-eight plus two, so these eight bits.",
+   "cap": "$3+127=130=128+2=$ *1000 0010*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "tex": "3+\\color{green}{127}=130"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "e",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the digits. Look at the front: after sliding, the first digit is always a one. It isn't zero, and binary has nothing else.",
+   "cap": "After sliding, the first digit is *always 1*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "t"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "h",
+      "dur": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "h",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we don't store it. This is the hidden one. Everybody knows it's there, and it saves a box.",
+   "cap": "The *hidden 1* is not stored: one bit of precision for free",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "h",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "hidden 1",
+      "x": 485,
+      "y": 475,
+      "size": 52,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Store only what comes after the point: one, zero, zero, zero, one. Then fill up with zeros.",
+   "cap": "*Significand*: only the digits *after the point*, then zeros",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "d",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       905,
+       420
+      ],
+      "to": [
+       745,
+       625
+      ],
+      "color": 0,
+      "width": 7
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "f",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "f",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last step: hex. Cut the bits into groups of four. Every group is one hex digit. That gives four one four four, and four zeros.",
+   "cap": "Groups of 4: *0x41440000*",
+   "head": {
+    "small": "Step 3",
+    "big": "Write it as hex"
+   },
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g0",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 110,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 2,
+       "1": 3,
+       "2": 3,
+       "3": 3
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g1",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      "x": 326,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g2",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 542,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 3,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g3",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 758,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g4",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 974,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g5",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1190,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g6",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1406,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g7",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 1622,
+      "y": 400,
+      "cell": 44,
+      "gap": 4,
+      "size": 34,
+      "mark": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x0",
+      "type": "text",
+      "text": "4",
+      "x": 204,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5700000000000001,
+     "add",
+     {
+      "id": "x1",
+      "type": "text",
+      "text": "1",
+      "x": 420,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "x2",
+      "type": "text",
+      "text": "4",
+      "x": 636,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.71,
+     "add",
+     {
+      "id": "x3",
+      "type": "text",
+      "text": "4",
+      "x": 852,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9199999999999999,
+     "add",
+     {
+      "id": "x4",
+      "type": "text",
+      "text": "0",
+      "x": 1068,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.94,
+     "add",
+     {
+      "id": "x5",
+      "type": "text",
+      "text": "0",
+      "x": 1284,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.96,
+     "add",
+     {
+      "id": "x6",
+      "type": "text",
+      "text": "0",
+      "x": 1500,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.98,
+     "add",
+     {
+      "id": "x7",
+      "type": "text",
+      "text": "0",
+      "x": 1716,
+      "y": 600,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to store the first one too. The hidden one stays out: start right after the point.",
+   "cap": "Don't store the *hidden 1*",
+   "head": {
+    "small": "Watch out",
+    "big": "The first 1 stays hidden",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "{\\color{orange}{1}}.10001\\times 2^3",
+      "x": 960,
+      "y": 370,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "wr",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "…"
+      ],
+      "x": 500,
+      "y": 460,
+      "cell": 100,
+      "size": 60,
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "wr"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "ok",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "…"
+      ],
+      "x": 500,
+      "y": 640,
+      "cell": 100,
+      "size": 60,
+      "bits": true
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1340,
+      "y": 690,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: binary, slide the point, then write the sign, the exponent plus one hundred twenty-seven, and the digits after the point.",
+   "cap": "*sign*, *exponent + 127*, *digits after the point*",
+   "head": {
+    "small": "Remember",
+    "big": "Three fields, one hidden 1",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "n",
+      "type": "tex",
+      "tex": "\\pm\\,1.{\\color{blue}{xxx}}\\times 2^{\\color{green}{e}}",
+      "x": 960,
+      "y": 400,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 200,
+      "y": 530,
+      "w": 220,
+      "h": 150,
+      "value": "sign",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 450,
+      "y": 530,
+      "w": 420,
+      "h": 150,
+      "value": "$e+127$",
+      "size": 72,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 900,
+      "y": 530,
+      "w": 820,
+      "h": 150,
+      "value": "digits after the point",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "IEEE 754 is scientific notation in binary. Write the number as 1.xxx × 2ᵉ and store three things: the sign, how far the point moved (e + 127), and the digits after the point.",
+  "remember": [
+   "Single precision: 1 sign bit, 8 exponent bits (bias 127), 23 significand bits. Double: 1, 11 (bias 1023), 52.",
+   "The bias makes every stored exponent non-negative: store e + 127.",
+   "The leading 1 is always there, so it is **not stored** (hidden or implied 1)."
+  ],
+  "trap": "Storing the leading 1 in the significand, or forgetting to add 127 to the exponent.",
+  "check": {
+   "q": "Encode −20.5 in IEEE 754 single precision. Give the three fields and the hex.",
+   "a": "20.5 = 10100.1₂ = 1.01001 × 2⁴. Sign **1**. Exponent 4 + 127 = 131 = **1000 0011**. Significand **01001** and then 18 zeros. Bits: 1100 0001 1010 0100 0000 … = **0xC1A40000**."
+  }
+ }
+}

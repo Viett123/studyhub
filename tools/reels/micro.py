@@ -15,10 +15,14 @@ HOME, TTS, VENDOR = make.HOME, make.TTS, make.VENDOR
 VERBISH = r'(?:is|has|times|plus|minus|and|or|inverse|transpose|equals|squared|cubed|union|intersect\w*|cross|goes|becomes|does|to|must|can|can\'t|isn\'t|dot|sub|into|applied|star|gives|would|will|maps|sends|turns|moves|contains|implies|only|itself|alone|on|in|times|complement)'
 SAY = [(r'B[ée]zout', 'bay zoo'), (r'\bHasse\b', 'hossuh'), (r'\b[Cc]oprime', 'co-prime'), (r'\bgcd\b', 'G C D'), (r'\b[Xx][Oo][Rr]\b', 'ex or'), (r'\bRSA\b', 'R S eh'), (r'\bSAT\b', 'sat'), (r'\bCNF\b', 'C N F'), (r'\bDNF\b', 'D N F'), (r'\bφ\b', 'phi')]
 
-def speak(t):
+SAY2 = [(r'\bIEEE\b', 'I triple E'), (r'\bUARTs?\b', 'you art'), (r'\bIoT\b', 'I O T'), (r'\bASCII\b', 'askey'), (r'\bEBCDIC\b', 'eb-si-dick'), (r'\bReLU\b', 'ray-loo'), (r'\bNAND(s?)\b', r'nand\1'), (r'\bNOR(s?)\b', r'nor\1'), (r'\bANDs\b', 'ands'), (r'\bNOTs\b', 'nots'), (r'\bORs\b', 'ors'), (r'\bXORs\b', 'ex ors'), (r'\bALU\b', 'eh L you'), (r'\bSPI\b', 'S P I'), (r'\bXNOR\b', 'ex nor'), (r'\b[Mm]ux(es)?\b|\bMUX\b', 'mucks'), (r'\bRAM\b', 'ram'), (r'\bWi-?Fi\b', 'why-fye'), (r'\boneM2M\b', 'one M to M'), (r'\bM2M\b', 'M to M'), (r'\bI²C\b|\bI2C\b', 'I two C')]
+def speak(t, course='algebra'):
     """Spelling for the voice. A lone 'A' is read 'uh', so letter names become 'eh'. Write [a] to force a letter."""
     t = re.sub(r'\[([aA])\]', 'eh', t); t = re.sub(r'\[([A-Za-z])\]', r'\1', t)
     for a, b in SAY: t = re.sub(a, b, t)
+    if course != 'algebra':                                                                         # elsewhere a leading "A" is the article
+        for a, b in SAY2: t = re.sub(a, b, t)
+        return re.sub(r'(?<=[a-z0-9,] )A\b', 'eh', t)
     t = re.sub(r"\bA\b(?=(?:'s)?(?:[,.;:?!]|\s+" + VERBISH + r"\b|\s+[A-Z]\b|$))", 'eh', t)      # "A times B", "A, B", "A."
     t = re.sub(r'(?<=[a-z0-9,] )A\b', 'eh', t)                                                      # any capital A inside a sentence
     return t
@@ -26,7 +30,7 @@ def speak(t):
 def voice(spec, film):
     import numpy as np, soundfile as sf
     v, sp, cache = spec.get('voice', 'am_adam'), spec.get('speed', 0.93), TTS / 'lines'; cache.mkdir(exist_ok=True)
-    F = [cache / (hashlib.sha1(f"{v}|{sp}|{speak(l['say'])}".encode()).hexdigest()[:16] + '.wav') for l in spec['lines']]
+    F = [cache / (hashlib.sha1(f"{v}|{sp}|{speak(l['say'], spec.get('course', 'algebra'))}".encode()).hexdigest()[:16] + '.wav') for l in spec['lines']]
     if not all(f.exists() for f in F):
         with open(HOME / '.tts.lock', 'w') as lk:           # one narration at a time: the model wants both cores
             fcntl.flock(lk, fcntl.LOCK_EX)
@@ -34,7 +38,7 @@ def voice(spec, film):
             k = Kokoro(str(TTS / 'kokoro-v1.0.onnx'), str(TTS / 'voices-v1.0.bin'))
             for l, f in zip(spec['lines'], F):
                 if f.exists(): continue
-                s, sr = k.create(speak(l['say']), voice=v, speed=sp, lang='en-us'); i = np.where(np.abs(s) > 0.01)[0]
+                s, sr = k.create(speak(l['say'], spec.get('course', 'algebra')), voice=v, speed=sp, lang='en-us'); i = np.where(np.abs(s) > 0.01)[0]
                 sf.write(f, s[max(0, i[0] - int(.03 * sr)):i[-1] + int(.08 * sr)], sr)
     clips = [sf.read(f)[0] for f in F]; t, tl = 0.3, []
     for l, s in zip(spec['lines'], clips): tl.append([round(t, 3), round(t + len(s) / 24000, 3)]); t += len(s) / 24000 + l.get('gap', spec.get('gap', 0.65))
@@ -57,7 +61,7 @@ def main():
     if '--read' in a:
         from kokoro_onnx import Kokoro
         k = Kokoro(str(TTS / 'kokoro-v1.0.onnx'), str(TTS / 'voices-v1.0.bin'))
-        for i, l in enumerate(spec['lines']): print(i, speak(l['say']), '|', k.tokenizer.phonemize(speak(l['say']), 'en-us'))
+        for i, l in enumerate(spec['lines']): print(i, speak(l['say'], spec.get('course', 'algebra')), '|', k.tokenizer.phonemize(speak(l['say'], spec.get('course', 'algebra')), 'en-us'))
         return
     if '--voice' in a or '--final' in a: voice(spec, film)
     tl = ['--tl', film / 'timeline.json'] if '--voice' in a or '--final' in a else []

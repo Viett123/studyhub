@@ -10,7 +10,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; course = sys.argv[1]
 topics = [t['id'] for t in json.loads((R / f'content/{course}.json').read_text('utf-8'))['topics']]
-plan = [l.split('|')[0].split('(')[0].split(',')[0].strip() for l in (R / 'tools/reels/micro/PLAN.md').read_text('utf-8').splitlines() if l.startswith(course + '-')]
+plan = [l.split('|')[0].split('(')[0].split(',')[0].strip() for l in '\n'.join(p.read_text('utf-8') for p in sorted((R / 'tools/reels/micro').glob('PLAN*.md'))).splitlines() if l.startswith(course + '-')]
 ids = sorted({p.stem for p in (R / 'tools/reels/specs').glob(course + '-*.json')}, key=lambda i: (plan.index(i) if i in plan else 999, i))
 out, missing = {}, []
 def topic_of(v):

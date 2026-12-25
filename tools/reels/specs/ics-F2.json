@@ -1,0 +1,1664 @@
+{
+ "id": "ics-F2",
+ "course": "ics",
+ "topic": "F2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Four generations of computers",
+ "part": null,
+ "end": {
+  "small": "Intro CS F2",
+  "big": "Four generations of computers",
+  "next": "Next: algorithms"
+ },
+ "lines": [
+  {
+   "say": "Your phone's chip holds billions of tiny switches. One of the first computers had about seventeen thousand, and it filled a room. What changed?",
+   "cap": "17 000 switches filled a *room*. Now billions fit on *one chip*.",
+   "head": {
+    "small": "The question",
+    "big": "From a room to a pocket"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1390,
+      "y": 440,
+      "size": 230,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "billions",
+      "x": 1390,
+      "y": 660,
+      "size": 90,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "rm1",
+      "type": "icon",
+      "name": "server",
+      "x": 430,
+      "y": 440,
+      "size": 300,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "rm2",
+      "type": "icon",
+      "name": "server",
+      "x": 745,
+      "y": 440,
+      "size": 300,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "rt",
+      "type": "text",
+      "text": "17 000",
+      "x": 587,
+      "y": 690,
+      "size": 90,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Inside, a computer is made of switches that turn each other on and off. Every generation is a better way to build that one switch.",
+   "cap": "A computer is made of *switches*. New generation = *better switch*",
+   "head": {
+    "small": "The idea",
+    "big": "Always the same part: a switch"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s0",
+      "type": "icon",
+      "name": "toggle-left",
+      "x": 460,
+      "y": 470,
+      "size": 220,
+      "color": "dim"
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "toggle-left",
+      "x": 790,
+      "y": 470,
+      "size": 220,
+      "color": "dim"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "toggle-left",
+      "x": 1120,
+      "y": 470,
+      "size": 220,
+      "color": "dim"
+     }
+    ],
+    [
+     0.23000000000000004,
+     "add",
+     {
+      "id": "s3",
+      "type": "icon",
+      "name": "toggle-left",
+      "x": 1450,
+      "y": 470,
+      "size": 220,
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "s0",
+      "name": "toggle-right"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "s1",
+      "name": "toggle-right"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "s2",
+      "name": "toggle-right"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "s3",
+      "name": "toggle-right"
+     }
+    ],
+    [
+     0.31,
+     "set",
+     {
+      "id": "s0",
+      "color": 3
+     }
+    ],
+    [
+     0.37,
+     "set",
+     {
+      "id": "s1",
+      "color": 3
+     }
+    ],
+    [
+     0.43,
+     "set",
+     {
+      "id": "s2",
+      "color": 3
+     }
+    ],
+    [
+     0.49,
+     "set",
+     {
+      "id": "s3",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1
+     }
+    ],
+    [
+     0.77,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1
+     }
+    ],
+    [
+     0.87,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "w0",
+      "type": "arrow",
+      "from": [
+       575,
+       470
+      ],
+      "to": [
+       675,
+       470
+      ],
+      "width": 6,
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w1",
+      "type": "arrow",
+      "from": [
+       905,
+       470
+      ],
+      "to": [
+       1005,
+       470
+      ],
+      "width": 6,
+      "color": "dim"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "w2",
+      "type": "arrow",
+      "from": [
+       1235,
+       470
+      ],
+      "to": [
+       1335,
+       470
+      ],
+      "width": 6,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First generation: the vacuum tube, a glass bulb with a hot wire. It switches, but it's big, it gets hot, and it burns out.",
+   "cap": "1st: *vacuum tube*. Big, hot, burns out",
+   "head": {
+    "small": "Four generations",
+    "big": "Each one fixes the last"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ta",
+      "type": "shape",
+      "kind": "ellipse",
+      "rx": 62,
+      "ry": 88,
+      "x": 300,
+      "y": 367,
+      "color": "ink",
+      "fill": 0.06
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "tb",
+      "type": "line",
+      "pts": [
+       [
+        272,
+        485
+       ],
+       [
+        272,
+        395
+       ],
+       [
+        286,
+        345
+       ],
+       [
+        300,
+        390
+       ],
+       [
+        314,
+        345
+       ],
+       [
+        328,
+        395
+       ],
+       [
+        328,
+        485
+       ]
+      ],
+      "color": 2,
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "vacuum tube",
+      "x": 300,
+      "y": 565,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "y0",
+      "type": "text",
+      "text": "1951–1959",
+      "x": 300,
+      "y": 635,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "ta",
+      "dur": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b0",
+      "type": "text",
+      "text": "hot, burns out",
+      "x": 300,
+      "y": 725,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second: the transistor. It does the same job in a small solid block. Smaller, faster, cheaper, and it doesn't burn out all the time.",
+   "cap": "2nd: *transistor*. Smaller, faster, cheaper, more durable",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "a0",
+      "type": "arrow",
+      "from": [
+       435,
+       390
+      ],
+      "to": [
+       585,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ra",
+      "type": "shape",
+      "kind": "rect",
+      "w": 110,
+      "h": 76,
+      "x": 720,
+      "y": 365,
+      "color": 1,
+      "fill": 0.5
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "rl0",
+      "type": "line",
+      "pts": [
+       [
+        688,
+        407
+       ],
+       [
+        688,
+        470
+       ]
+      ],
+      "color": "ink",
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "rl1",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        407
+       ],
+       [
+        720,
+        470
+       ]
+      ],
+      "color": "ink",
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "rl2",
+      "type": "line",
+      "pts": [
+       [
+        752,
+        407
+       ],
+       [
+        752,
+        470
+       ]
+      ],
+      "color": "ink",
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "transistor",
+      "x": 720,
+      "y": 565,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "1959–1965",
+      "x": 720,
+      "y": 635,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "ra",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But then you want thousands, and each one has to be wired up. So the third generation puts many transistors on one chip: the integrated circuit.",
+   "cap": "3rd: *integrated circuit*. Many transistors on one chip",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "too many wires",
+      "x": 720,
+      "y": 725,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       855,
+       390
+      ],
+      "to": [
+       1005,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "microchip",
+      "x": 1140,
+      "y": 385,
+      "size": 180,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "integrated circuit",
+      "x": 1140,
+      "y": 565,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "1965–1971",
+      "x": 1140,
+      "y": 635,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Fourth: V L S I, very large scale integration. So many transistors fit on one chip that it holds a whole processor: the microprocessor.",
+   "cap": "4th: *VLSI*. A whole processor on one chip",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "still many chips",
+      "x": 1140,
+      "y": 725,
+      "size": 48,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1275,
+       390
+      ],
+      "to": [
+       1425,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "vl",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1560,
+      "y": 385,
+      "size": 180,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "VLSI",
+      "x": 1560,
+      "y": 565,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "y3",
+      "type": "text",
+      "text": "1971–",
+      "x": 1560,
+      "y": 635,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "CPU on one chip",
+      "x": 1560,
+      "y": 725,
+      "size": 48,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it's one story. Tubes get too hot. Transistors need too many wires. A chip solves that, and then one chip holds it all.",
+   "cap": "*Tube, transistor, integrated circuit, VLSI*",
+   "gap": 1,
+   "do": [
+    [
+     0.22,
+     "hl",
+     {
+      "id": "b0",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.24,
+     "hl",
+     {
+      "id": "n0",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "b1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "n2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "b3",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How fast does this go? Moore's law says: the number of transistors on a chip doubles about every eighteen months.",
+   "cap": "*Moore's law*: transistors per chip *double every 18 months*",
+   "head": {
+    "small": "Moore's law",
+    "big": "Doubling, again and again"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "cpu",
+      "x": 480,
+      "y": 500,
+      "size": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       630,
+       500
+      ],
+      "to": [
+       980,
+       500
+      ],
+      "width": 9,
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "at",
+      "type": "text",
+      "text": "18 months",
+      "x": 800,
+      "y": 460,
+      "size": 56,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "c2",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1120,
+      "y": 500,
+      "size": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c3",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1370,
+      "y": 500,
+      "size": 200,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam question: a chip has fifty million transistors. How many after nine years? First ask: how many doublings is that?",
+   "cap": "50 million now. In *9 years*? Count the *doublings* first.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "50 million",
+      "x": 430,
+      "y": 360,
+      "size": 88,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "qa",
+      "type": "arrow",
+      "from": [
+       690,
+       330
+      ],
+      "to": [
+       1130,
+       330
+      ],
+      "width": 9
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "qt",
+      "type": "text",
+      "text": "9 years",
+      "x": 910,
+      "y": 300,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "?",
+      "x": 1290,
+      "y": 370,
+      "size": 120,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Nine years are one hundred eight months. Divide by eighteen: six doublings.",
+   "cap": "$9\\times 12=108$ months, $108\\div 18=$ *6 doublings*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "st",
+      "type": "steps",
+      "lines": [
+       "9\\times 12 &= 108\\ \\text{months}",
+       "108\\div 18 &= 6\\ \\text{doublings}"
+      ],
+      "x": 560,
+      "y": 560,
+      "size": 88
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "st",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "st",
+      "line": 1,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now double six times. One hundred, two hundred, four hundred, eight hundred, one thousand six hundred, three thousand two hundred million.",
+   "cap": "$50\\to100\\to200\\to400\\to800\\to1600\\to$ *3200 million*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "v0",
+      "type": "box",
+      "x": 250,
+      "y": 764,
+      "w": 140,
+      "h": 8,
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "v1",
+      "type": "box",
+      "x": 450,
+      "y": 758,
+      "w": 140,
+      "h": 12,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "v2",
+      "type": "box",
+      "x": 650,
+      "y": 745,
+      "w": 140,
+      "h": 25,
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "v3",
+      "type": "box",
+      "x": 850,
+      "y": 720,
+      "w": 140,
+      "h": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v4",
+      "type": "box",
+      "x": 1050,
+      "y": 670,
+      "w": 140,
+      "h": 100,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "v5",
+      "type": "box",
+      "x": 1250,
+      "y": 570,
+      "w": 140,
+      "h": 200,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "v6",
+      "type": "box",
+      "x": 1450,
+      "y": 370,
+      "w": 140,
+      "h": 400,
+      "color": 3
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "l0",
+      "type": "text",
+      "text": "50",
+      "x": 320,
+      "y": 742,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "100",
+      "x": 520,
+      "y": 736,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "200",
+      "x": 720,
+      "y": 723,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "400",
+      "x": 920,
+      "y": 698,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "l4",
+      "type": "text",
+      "text": "800",
+      "x": 1120,
+      "y": 648,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "l5",
+      "type": "text",
+      "text": "1600",
+      "x": 1320,
+      "y": 548,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.8200000000000001,
+     "add",
+     {
+      "id": "l6",
+      "type": "text",
+      "text": "3200",
+      "x": 1520,
+      "y": 348,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "now",
+      "x": 320,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "1",
+      "x": 520,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "2",
+      "x": 720,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "3",
+      "x": 920,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "4",
+      "x": 1120,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "k5",
+      "type": "text",
+      "text": "5",
+      "x": 1320,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k6",
+      "type": "text",
+      "text": "6",
+      "x": 1520,
+      "y": 835,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Short way: fifty million times two to the six. Two to the six is sixty-four, so three point two billion.",
+   "cap": "$50\\ \\text{million}\\times 2^6=50\\ \\text{million}\\times 64=$ *3.2 billion*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "50\\times 2^{6}=50\\times 64=3200",
+      "x": 760,
+      "y": 420,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "v6",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to multiply by six. But you double six times in a row: times two, and again times two, and so on. That's times sixty-four.",
+   "cap": "Not $\\times 6$, but $\\times 2^6=\\times 64$",
+   "head": {
+    "small": "Watch out",
+    "big": "Six doublings is not times six",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "50\\times 6=300",
+      "x": 860,
+      "y": 430,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.28,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "50\\times 2\\times2\\times2\\times2\\times2\\times2",
+      "x": 860,
+      "y": 640,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "g",
+      "tex": "50\\times 64=\\color{green}{3200}"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1430,
+      "y": 605,
+      "size": 80
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And there is a brake, Rock's law: the cost of a chip factory doubles every four years.",
+   "cap": "*Rock's law*: a chip factory costs *double every 4 years*",
+   "head": {
+    "small": "One more law",
+    "big": "The price of the factory"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "factory",
+      "x": 480,
+      "y": 490,
+      "size": 230,
+      "color": 2
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       650,
+       490
+      ],
+      "to": [
+       980,
+       490
+      ],
+      "width": 9
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "at",
+      "type": "text",
+      "text": "4 years",
+      "x": 810,
+      "y": 450,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "cost",
+      "x": 480,
+      "y": 690,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "factory",
+      "x": 1190,
+      "y": 490,
+      "size": 230,
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "d2",
+      "type": "text",
+      "text": "cost × 2",
+      "x": 1190,
+      "y": 690,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Tube, transistor, integrated circuit, V L S I. And for Moore: count the doublings, then multiply by two to that number.",
+   "cap": "Moore: *start $\\times\\,2^{\\text{doublings}}$*",
+   "head": {
+    "small": "Remember",
+    "big": "Four switches, one law",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r0",
+      "type": "box",
+      "x": 150,
+      "y": 310,
+      "w": 380,
+      "h": 160,
+      "value": "tube",
+      "size": 50,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 560,
+      "y": 310,
+      "w": 380,
+      "h": 160,
+      "value": "transistor",
+      "size": 50,
+      "color": 1
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 970,
+      "y": 310,
+      "w": 380,
+      "h": 160,
+      "value": "integrated circuit",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "r3",
+      "type": "box",
+      "x": 1380,
+      "y": 310,
+      "w": 380,
+      "h": 160,
+      "value": "VLSI",
+      "size": 50,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "\\text{start}\\times 2^{\\,\\text{doublings}}",
+      "x": 900,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "Every computer is built from switches. Each generation found a better way to make them: glass tubes, single transistors, many transistors on a chip, and then a whole processor on one chip.",
+  "remember": [
+   "1st vacuum tubes, 2nd transistors, 3rd integrated circuits, 4th VLSI and microprocessors. The slides differ a little on the years, so name the **technology** first.",
+   "Moore's law: transistors per chip double about every 18 months. New number = start × 2^(months ÷ 18).",
+   "Rock's law: the cost of a chip factory doubles every 4 years."
+  ],
+  "trap": "Multiplying by the number of doublings. Six doublings are × 2⁶ = × 64, not × 6.",
+  "check": {
+   "q": "A chip has 100 million transistors. How many after 6 years (Moore, 18 months)? And what does a 5 billion dollar chip factory cost after 8 years (Rock)?",
+   "a": "6 years = 72 months, 72 ÷ 18 = 4 doublings: 100 million × 2⁴ = **1.6 billion**. 8 years = 2 doublings of 4 years: 5 × 2² = **20 billion dollars**."
+  }
+ }
+}

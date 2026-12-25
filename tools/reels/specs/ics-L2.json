@@ -1,0 +1,2581 @@
+{
+ "id": "ics-L2",
+ "course": "ics",
+ "topic": "L2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Gates, and why NAND can do it all",
+ "part": null,
+ "end": {
+  "small": "Intro CS L2",
+  "big": "Gates, and why NAND can do it all",
+  "next": "Next: adders"
+ },
+ "lines": [
+  {
+   "say": "Imagine you may use only one kind of gate for your whole computer. Which one would you take? NAND really works.",
+   "cap": "Only *one kind* of gate for a whole computer. Which one?",
+   "head": {
+    "small": "The question",
+    "big": "One gate for everything?"
+   },
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "g0",
+      "type": "gate",
+      "kind": "and",
+      "x": 420,
+      "y": 400,
+      "w": 250,
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g1",
+      "type": "gate",
+      "kind": "or",
+      "x": 930,
+      "y": 400,
+      "w": 250,
+      "color": 1
+     }
+    ],
+    [
+     0.15000000000000002,
+     "add",
+     {
+      "id": "g2",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1440,
+      "y": 400,
+      "w": 250,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "g3",
+      "type": "gate",
+      "kind": "not",
+      "x": 420,
+      "y": 690,
+      "w": 250,
+      "color": 4
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "g4",
+      "type": "gate",
+      "kind": "nand",
+      "x": 930,
+      "y": 690,
+      "w": 250,
+      "color": 2
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "g0",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "g1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "g2",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "g3",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "g4",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, what's a gate? A tiny electronic part. Bits go in, and one bit comes out.",
+   "cap": "*Gate*: a tiny electronic part. Bits in, *one bit* out.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "g",
+      "type": "gate",
+      "kind": "and",
+      "x": 960,
+      "y": 540,
+      "w": 420,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "g",
+      "vals": [
+       "1",
+       "1"
+      ]
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "g",
+      "out": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "AND gives one only if both inputs are one. OR gives one if at least one input is one.",
+   "cap": "*AND*: both are 1. *OR*: at least one is 1.",
+   "head": {
+    "small": "The gates",
+    "big": "What each gate does"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 390,
+      "y": 400,
+      "rowh": 92,
+      "colw": [
+       120,
+       120,
+       240,
+       240,
+       240
+      ],
+      "size": 52,
+      "vline": 2,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "AND",
+        "OR",
+        "XOR"
+       ],
+       [
+        "0",
+        "0",
+        "",
+        "",
+        ""
+       ],
+       [
+        "0",
+        "1",
+        "",
+        "",
+        ""
+       ],
+       [
+        "1",
+        "0",
+        "",
+        "",
+        ""
+       ],
+       [
+        "1",
+        "1",
+        "",
+        "",
+        ""
+       ]
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g0",
+      "type": "gate",
+      "kind": "and",
+      "x": 750,
+      "y": 315,
+      "w": 160,
+      "color": 0,
+      "text": ""
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.23,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.26,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.29000000000000004,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        2
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "g1",
+      "type": "gate",
+      "kind": "or",
+      "x": 990,
+      "y": 315,
+      "w": 160,
+      "color": 1,
+      "text": ""
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.71,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "XOR gives one only if the inputs are different. And NOT has just one input, and flips it.",
+   "cap": "*XOR*: the inputs are *different*. *NOT*: flips its one input.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "g2",
+      "type": "gate",
+      "kind": "xor",
+      "x": 1230,
+      "y": 315,
+      "w": 160,
+      "color": 3,
+      "text": ""
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.23,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.26,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.29000000000000004,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       4
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "g3",
+      "type": "gate",
+      "kind": "not",
+      "x": 1580,
+      "y": 500,
+      "w": 170,
+      "color": 4,
+      "vals": [
+       "1"
+      ],
+      "out": "0"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "g3",
+      "vals": [
+       "0"
+      ],
+      "out": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now NAND. It's an AND with a NOT behind it. The little circle at the tip means NOT.",
+   "cap": "*NAND* = AND, then NOT. The *small circle* means NOT.",
+   "head": {
+    "small": "NAND",
+    "big": "The opposite of AND",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "gate",
+      "kind": "and",
+      "x": 420,
+      "y": 540,
+      "w": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "n",
+      "type": "gate",
+      "kind": "not",
+      "x": 790,
+      "y": 540,
+      "w": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "w",
+      "type": "line",
+      "pts": [
+       [
+        552,
+        540
+       ],
+       [
+        703,
+        540
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "=",
+      "x": 1010,
+      "y": 570,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1370,
+      "y": 540,
+      "w": 330,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ring",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 1524,
+      "y": 540,
+      "color": "cyan",
+      "fill": 0,
+      "over": true
+     }
+    ],
+    [
+     0.76,
+     "hl",
+     {
+      "id": "ring",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it does the opposite of AND. It gives zero only when both inputs are one. In all other rows it gives one.",
+   "cap": "NAND is *0 only for 1, 1*. Otherwise 1.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 230,
+      "y": 290,
+      "rowh": 106,
+      "colw": [
+       130,
+       130,
+       220,
+       240
+      ],
+      "size": 58,
+      "vline": 2,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "AND",
+        "NAND"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        ""
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        ""
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        ""
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        ""
+       ]
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1360,
+      "y": 520,
+      "w": 320,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       3
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "na",
+      "vals": [
+       "1",
+       "1"
+      ],
+      "out": "0"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.81,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.87,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "na",
+      "vals": [
+       "0",
+       "1"
+      ],
+      "out": "1"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's build a NOT first. We have one bit, but a NAND wants two. So feed the same bit into both inputs.",
+   "cap": "*NOT* from NAND: the *same bit* into both inputs.",
+   "head": {
+    "small": "Build NOT",
+    "big": "One NAND",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 960,
+      "y": 530,
+      "w": 360,
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 320,
+      "y": 556,
+      "size": 88
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        420,
+        530
+       ],
+       [
+        620,
+        530
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "d",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 620,
+      "y": 530,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        620,
+        530
+       ],
+       [
+        620,
+        462
+       ],
+       [
+        780,
+        462
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x2",
+      "type": "line",
+      "pts": [
+       [
+        620,
+        530
+       ],
+       [
+        620,
+        598
+       ],
+       [
+        780,
+        598
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "o",
+      "type": "line",
+      "pts": [
+       [
+        1144,
+        530
+       ],
+       [
+        1420,
+        530
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "ov",
+      "type": "tex",
+      "tex": "\\overline{x}",
+      "x": 1450,
+      "y": 556,
+      "size": 88,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If x is one, both inputs are one, so zero comes out. If x is zero, one comes out. That's a NOT.",
+   "cap": "$x=1$ gives 0. $x=0$ gives 1. That's *NOT*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "ix",
+      "tex": "1"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "x0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "x1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "x2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "ov",
+      "tex": "0"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "ix",
+      "tex": "0"
+     }
+    ],
+    [
+     0.57,
+     "set",
+     {
+      "id": "x0",
+      "color": "dim"
+     }
+    ],
+    [
+     0.57,
+     "set",
+     {
+      "id": "x1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.57,
+     "set",
+     {
+      "id": "x2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "o",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "ov",
+      "tex": "1"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, AND. A NAND gives the opposite of AND. So flip it back: put our NOT behind it.",
+   "cap": "*AND* from NAND: a NAND, then our *NOT* behind it.",
+   "head": {
+    "small": "Build AND",
+    "big": "Two NANDs",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "n1",
+      "type": "gate",
+      "kind": "nand",
+      "x": 620,
+      "y": 530,
+      "w": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 150,
+      "y": 507,
+      "size": 88
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "iy",
+      "type": "tex",
+      "tex": "y",
+      "x": 150,
+      "y": 605,
+      "size": 88
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "x",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        481
+       ],
+       [
+        490,
+        481
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "y",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        579
+       ],
+       [
+        490,
+        579
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "m0",
+      "type": "line",
+      "pts": [
+       [
+        753,
+        530
+       ],
+       [
+        880,
+        530
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "d",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 880,
+      "y": 530,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "m1",
+      "type": "line",
+      "pts": [
+       [
+        880,
+        530
+       ],
+       [
+        880,
+        481
+       ],
+       [
+        1010,
+        481
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "m2",
+      "type": "line",
+      "pts": [
+       [
+        880,
+        530
+       ],
+       [
+        880,
+        579
+       ],
+       [
+        1010,
+        579
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "n2",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1140,
+      "y": 530,
+      "w": 260,
+      "color": 3
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "nl",
+      "type": "text",
+      "text": "NOT",
+      "x": 1125,
+      "y": 700,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "o",
+      "type": "line",
+      "pts": [
+       [
+        1273,
+        530
+       ],
+       [
+        1500,
+        530
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "ov",
+      "type": "tex",
+      "tex": "xy",
+      "x": 1530,
+      "y": 556,
+      "size": 88,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try one and one. The first NAND gives zero, the second flips it to one. Correct: AND, from two NANDs.",
+   "cap": "$1,1$: first NAND 0, then flipped to *1*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "ix",
+      "tex": "1"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "iy",
+      "tex": "1"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "x",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "y",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "mb",
+      "type": "text",
+      "text": "0",
+      "x": 820,
+      "y": 500,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "hl",
+     {
+      "id": "n2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "o",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "ov",
+      "tex": "1"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "OR is the tricky one. Here DeMorgan helps: a NAND gives one when x is zero, or y is zero. So NOT x or NOT y.",
+   "cap": "DeMorgan: $\\overline{xy}=\\overline{x}+\\overline{y}$. There's an *OR* inside a NAND.",
+   "head": {
+    "small": "Build OR",
+    "big": "Three NANDs",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "goal",
+      "type": "gate",
+      "kind": "or",
+      "x": 960,
+      "y": 530,
+      "w": 360,
+      "color": 1
+     }
+    ],
+    [
+     0.27,
+     "rm",
+     {
+      "id": [
+       "goal"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 520,
+      "y": 530,
+      "w": 320,
+      "color": 2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 200,
+      "y": 495,
+      "size": 88
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "iy",
+      "type": "tex",
+      "tex": "y",
+      "x": 200,
+      "y": 617,
+      "size": 88
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\overline{x\\,y}\\;=\\;\\overline{x}+\\overline{y}",
+      "x": 1270,
+      "y": 565,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But we want x or y, without the NOTs. So flip both bits before they go in.",
+   "cap": "We want $x+y$, so *flip both inputs* first.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n3",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1180,
+      "y": 540,
+      "w": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "o",
+      "type": "line",
+      "pts": [
+       [
+        1313,
+        540
+       ],
+       [
+        1500,
+        540
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ov",
+      "type": "tex",
+      "tex": "x+y",
+      "x": 1530,
+      "y": 566,
+      "size": 88,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n1",
+      "type": "gate",
+      "kind": "nand",
+      "x": 620,
+      "y": 370,
+      "w": 220,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ix",
+      "type": "tex",
+      "tex": "x",
+      "x": 140,
+      "y": 396,
+      "size": 88
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        370
+       ],
+       [
+        390,
+        370
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 390,
+      "y": 370,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        390,
+        370
+       ],
+       [
+        390,
+        328
+       ],
+       [
+        510,
+        328
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x2",
+      "type": "line",
+      "pts": [
+       [
+        390,
+        370
+       ],
+       [
+        390,
+        412
+       ],
+       [
+        510,
+        412
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a",
+      "type": "line",
+      "pts": [
+       [
+        733,
+        370
+       ],
+       [
+        900,
+        370
+       ],
+       [
+        900,
+        491
+       ],
+       [
+        1050,
+        491
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n2",
+      "type": "gate",
+      "kind": "nand",
+      "x": 620,
+      "y": 710,
+      "w": 220,
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "iy",
+      "type": "tex",
+      "tex": "y",
+      "x": 140,
+      "y": 736,
+      "size": 88
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        710
+       ],
+       [
+        390,
+        710
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 390,
+      "y": 710,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        390,
+        710
+       ],
+       [
+        390,
+        668
+       ],
+       [
+        510,
+        668
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "y2",
+      "type": "line",
+      "pts": [
+       [
+        390,
+        710
+       ],
+       [
+        390,
+        752
+       ],
+       [
+        510,
+        752
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        733,
+        710
+       ],
+       [
+        900,
+        710
+       ],
+       [
+        900,
+        589
+       ],
+       [
+        1050,
+        589
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try x one, y zero. The first two give zero and one. The last NAND sees a zero, so it gives one. That's OR.",
+   "cap": "$x=1,\\ y=0$: flipped to 0 and 1, and the last NAND gives *1*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "ix",
+      "tex": "1"
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "iy",
+      "tex": "0"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "x0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "x1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "x2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 1
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "ma",
+      "type": "text",
+      "text": "0",
+      "x": 830,
+      "y": 340,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "n2",
+      "dur": 1
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "b",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "mb",
+      "type": "text",
+      "text": "1",
+      "x": 830,
+      "y": 790,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "n3",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "o",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "ov",
+      "tex": "1"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why is that enough? Every Boolean function can be written with NOT, AND and OR. And we've just built all three.",
+   "cap": "Every function = *NOT, AND, OR*. All three come from NAND.",
+   "head": {
+    "small": "Universal",
+    "big": "Why these three are enough",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b0",
+      "type": "box",
+      "x": 150,
+      "y": 280,
+      "w": 300,
+      "h": 150,
+      "value": "NOT",
+      "size": 76,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "1 NAND",
+      "x": 490,
+      "y": 375,
+      "size": 62
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 150,
+      "y": 470,
+      "w": 300,
+      "h": 150,
+      "value": "AND",
+      "size": 76,
+      "color": 0
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "2 NANDs",
+      "x": 490,
+      "y": 565,
+      "size": 62
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 150,
+      "y": 660,
+      "w": 300,
+      "h": 150,
+      "value": "OR",
+      "size": 76,
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "3 NANDs",
+      "x": 490,
+      "y": 755,
+      "size": 62
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "w0",
+      "type": "line",
+      "pts": [
+       [
+        800,
+        355
+       ],
+       [
+        960,
+        355
+       ],
+       [
+        960,
+        545
+       ],
+       [
+        1090,
+        545
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        800,
+        545
+       ],
+       [
+        960,
+        545
+       ],
+       [
+        960,
+        545
+       ],
+       [
+        1090,
+        545
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.6799999999999999,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        800,
+        735
+       ],
+       [
+        960,
+        735
+       ],
+       [
+        960,
+        545
+       ],
+       [
+        1090,
+        545
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "all",
+      "type": "box",
+      "x": 1100,
+      "y": 440,
+      "w": 460,
+      "h": 210,
+      "value": "any Boolean function",
+      "size": 70,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's what universal means. NOR can do it too, and both are cheap to make.",
+   "cap": "*Universal*: one kind of gate builds any function. True for *NAND* and *NOR*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "all",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "no",
+      "type": "gate",
+      "kind": "nor",
+      "x": 1480,
+      "y": 320,
+      "w": 190,
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1180,
+      "y": 320,
+      "w": 190,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Watch out: one NAND alone isn't an AND. You need the second one, to flip it back.",
+   "cap": "One NAND alone is *not* an AND. It takes *two*.",
+   "head": {
+    "small": "Watch out",
+    "big": "AND takes two",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "gate",
+      "kind": "nand",
+      "x": 430,
+      "y": 480,
+      "w": 250,
+      "color": 4,
+      "vals": [
+       "1",
+       "1"
+      ],
+      "out": "0"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "not an AND",
+      "x": 430,
+      "y": 690,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p1",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1010,
+      "y": 480,
+      "w": 220,
+      "color": 2,
+      "vals": [
+       "1",
+       "1"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p0",
+      "type": "line",
+      "pts": [
+       [
+        1123,
+        480
+       ],
+       [
+        1210,
+        480
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "pd",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 1210,
+      "y": 480,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "pa",
+      "type": "line",
+      "pts": [
+       [
+        1210,
+        480
+       ],
+       [
+        1210,
+        438
+       ],
+       [
+        1290,
+        438
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "pb",
+      "type": "line",
+      "pts": [
+       [
+        1210,
+        480
+       ],
+       [
+        1210,
+        522
+       ],
+       [
+        1290,
+        522
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p2",
+      "type": "gate",
+      "kind": "nand",
+      "x": 1400,
+      "y": 480,
+      "w": 220,
+      "color": 3,
+      "out": "1"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "AND",
+      "x": 1205,
+      "y": 690,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, write: NAND is universal, because NOT, AND and OR can all be built from it. Then draw the three.",
+   "cap": "NAND is universal *because NOT, AND and OR can be built from it*.",
+   "head": {
+    "small": "In the exam",
+    "big": "Say why, then draw",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "na",
+      "type": "gate",
+      "kind": "nand",
+      "x": 420,
+      "y": 530,
+      "w": 330,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       640,
+       530
+      ],
+      "to": [
+       840,
+       530
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g0",
+      "type": "gate",
+      "kind": "not",
+      "x": 1130,
+      "y": 335,
+      "w": 210,
+      "color": 3
+     }
+    ],
+    [
+     0.53,
+     "add",
+     {
+      "id": "g1",
+      "type": "gate",
+      "kind": "and",
+      "x": 1130,
+      "y": 530,
+      "w": 210,
+      "color": 0
+     }
+    ],
+    [
+     0.61,
+     "add",
+     {
+      "id": "g2",
+      "type": "gate",
+      "kind": "or",
+      "x": 1130,
+      "y": 725,
+      "w": 210,
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "1 NAND",
+      "x": 1330,
+      "y": 355,
+      "size": 64
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "2 NANDs",
+      "x": 1330,
+      "y": 550,
+      "size": 64
+     }
+    ],
+    [
+     0.9099999999999999,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "3 NANDs",
+      "x": 1330,
+      "y": 745,
+      "size": 64
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 13,
+ "notes": {
+  "understand": "Every Boolean function can be written with NOT, AND and OR. All three can be built from NAND gates alone, so NAND alone is enough for any circuit.",
+  "remember": [
+   "NAND is the opposite of AND: it is **0 only when both inputs are 1**. XOR is 1 when the inputs **differ**.",
+   "NOT x = NAND(x, x). x AND y = NAND, then NOT (**2 NANDs**). x OR y = NOT x and NOT y into a NAND (**3 NANDs**).",
+   "**Universal**: any Boolean function can be built from this one kind of gate. True for NAND and for NOR."
+  ],
+  "trap": "Taking one NAND for an AND. A single NAND gives the opposite, so you need a second one as a NOT behind it.",
+  "check": {
+   "q": "Do the same with NOR (1 only when both inputs are 0): build NOT x, x OR y and x AND y from NOR gates only.",
+   "a": "NOT x = **NOR(x, x)**. x OR y = a NOR, then a NOT: **NOR(NOR(x, y), NOR(x, y))**. x AND y: flip both inputs first: **NOR(NOR(x, x), NOR(y, y))**. Check 1 AND 1: NOR(0, 0) = 1."
+  }
+ }
+}

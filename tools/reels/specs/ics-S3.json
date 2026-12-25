@@ -1,0 +1,2134 @@
+{
+ "id": "ics-S3",
+ "course": "ics",
+ "topic": "S3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The von Neumann model",
+ "part": null,
+ "end": {
+  "small": "Intro CS S3",
+  "big": "The von Neumann model",
+  "next": "Next: bits and bytes"
+ },
+ "lines": [
+  {
+   "say": "Your laptop plays music, then it runs a game. Nobody rewires it in between. Why does that work?",
+   "cap": "Music, then a game. *Nobody rewires* the laptop. Why not?",
+   "head": {
+    "small": "The question",
+    "big": "New program, same machine"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "lap",
+      "type": "icon",
+      "name": "laptop",
+      "x": 960,
+      "y": 560,
+      "size": 560,
+      "color": "dim"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "mu",
+      "type": "icon",
+      "name": "music",
+      "x": 960,
+      "y": 500,
+      "size": 190,
+      "color": 1,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "mu"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "ga",
+      "type": "icon",
+      "name": "gamepad-2",
+      "x": 960,
+      "y": 500,
+      "size": 210,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "On ENIAC, an early computer, every new program meant moving plugs and wires. That took days.",
+   "cap": "On *ENIAC*, a new program meant moving *plugs and wires*: days of work.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t0",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 420,
+      "y": 366,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 690,
+      "y": 366,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 960,
+      "y": 366,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t3",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 1230,
+      "y": 366,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t4",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 1500,
+      "y": 366,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b0",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 420,
+      "y": 734,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 690,
+      "y": 734,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 960,
+      "y": 734,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b3",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 1230,
+      "y": 734,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b4",
+      "type": "shape",
+      "kind": "circle",
+      "r": 34,
+      "x": 1500,
+      "y": 734,
+      "color": "dim",
+      "fill": 0.2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c0",
+      "type": "line",
+      "pts": [
+       [
+        420,
+        400
+       ],
+       [
+        690,
+        700
+       ]
+      ],
+      "color": 2,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "c1",
+      "type": "line",
+      "pts": [
+       [
+        690,
+        400
+       ],
+       [
+        1230,
+        700
+       ]
+      ],
+      "color": 0,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "c2",
+      "type": "line",
+      "pts": [
+       [
+        1230,
+        400
+       ],
+       [
+        960,
+        700
+       ]
+      ],
+      "color": 1,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "c3",
+      "type": "line",
+      "pts": [
+       [
+        1500,
+        400
+       ],
+       [
+        1500,
+        700
+       ]
+      ],
+      "color": 3,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "rm",
+     {
+      "id": [
+       "c0",
+       "c1"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c4",
+      "type": "line",
+      "pts": [
+       [
+        420,
+        400
+       ],
+       [
+        1230,
+        700
+       ]
+      ],
+      "color": 2,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c5",
+      "type": "line",
+      "pts": [
+       [
+        690,
+        400
+       ],
+       [
+        420,
+        700
+       ]
+      ],
+      "color": 0,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.76,
+     "rm",
+     {
+      "id": [
+       "c2"
+      ]
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c6",
+      "type": "line",
+      "pts": [
+       [
+        1230,
+        400
+       ],
+       [
+        690,
+        700
+       ]
+      ],
+      "color": 1,
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "days"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The fix: write the program down as instructions, and keep them in memory, right next to the data.",
+   "cap": "The fix: keep the *program in memory*, next to the *data*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "pr",
+      "type": "box",
+      "x": 110,
+      "y": 480,
+      "w": 420,
+      "h": 150,
+      "value": "program",
+      "color": 1,
+      "size": 72
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "da",
+      "type": "box",
+      "x": 1390,
+      "y": 480,
+      "w": 420,
+      "h": 150,
+      "value": "data",
+      "color": 2,
+      "size": 72
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "me",
+      "type": "shape",
+      "kind": "rect",
+      "x": 960,
+      "y": 560,
+      "w": 620,
+      "h": 560,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "mel",
+      "type": "text",
+      "text": "memory",
+      "x": 960,
+      "y": 345,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "move",
+     {
+      "id": "pr",
+      "x": 750,
+      "y": 385
+     }
+    ],
+    [
+     0.75,
+     "move",
+     {
+      "id": "da",
+      "x": 750,
+      "y": 605
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's a stored-program computer, or von Neumann machine. New program? Just load other instructions.",
+   "cap": "*Stored program* = *von Neumann machine*. New program: load other instructions.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "me",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "pr",
+      "value": "program 2",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "pr",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It has three parts. Main memory is a column of numbered boxes. Three hold instructions here, and two hold data.",
+   "cap": "*Main memory*: numbered boxes. Some hold instructions, some hold data.",
+   "head": {
+    "small": "The parts",
+    "big": "Three systems, one path"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "cpu",
+      "type": "shape",
+      "kind": "rect",
+      "x": 425,
+      "y": 556,
+      "w": 670,
+      "h": 588,
+      "color": 0
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "cl",
+      "type": "text",
+      "text": "CPU",
+      "x": 120,
+      "y": 326,
+      "size": 56,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "io",
+      "type": "box",
+      "x": 850,
+      "y": 690,
+      "w": 250,
+      "h": 140,
+      "value": "",
+      "label": "input/output",
+      "color": "dim"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "wio",
+      "type": "line",
+      "pts": [
+       [
+        760,
+        760
+       ],
+       [
+        850,
+        760
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "mem",
+      "type": "table",
+      "x": 1150,
+      "y": 262,
+      "rowh": 84,
+      "colw": [
+       130,
+       330
+      ],
+      "size": 44,
+      "vline": 1,
+      "n": 1,
+      "rows": [
+       [
+        "box",
+        "main memory"
+       ],
+       [
+        "10",
+        "ADD 13, 14"
+       ],
+       [
+        "11",
+        "STORE 15"
+       ],
+       [
+        "12",
+        "STOP"
+       ],
+       [
+        "13",
+        "6"
+       ],
+       [
+        "14",
+        "3"
+       ],
+       [
+        "15",
+        ""
+       ]
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "mem",
+      "n": 7
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "mem",
+      "mark": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "color": 1
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "lp",
+      "type": "text",
+      "text": "program",
+      "x": 1632,
+      "y": 486.0,
+      "size": 44,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "mem",
+      "mark": [
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "ld",
+      "type": "text",
+      "text": "data",
+      "x": 1632,
+      "y": 738.0,
+      "size": 44,
+      "align": "left",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The CPU does the work. Its control unit gives the orders, its ALU calculates, and its registers hold a few values.",
+   "cap": "*CPU*: control unit (orders), *ALU* (calculates), *registers* (hold a few values).",
+   "do": [
+    [
+     0.04,
+     "hl",
+     {
+      "id": "cpu",
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "cu",
+      "type": "box",
+      "x": 120,
+      "y": 395,
+      "w": 610,
+      "h": 100,
+      "value": "",
+      "label": "control unit",
+      "size": 50,
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "alu",
+      "type": "box",
+      "x": 120,
+      "y": 725,
+      "w": 610,
+      "h": 100,
+      "value": "",
+      "label": "ALU: arithmetic logic unit",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 440,
+      "y": 560,
+      "w": 130,
+      "h": 95,
+      "value": "",
+      "label": "registers",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 600,
+      "y": 560,
+      "w": 130,
+      "h": 95,
+      "value": "",
+      "size": 54,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Input and output is the link to you: keyboard, screen, disk.",
+   "cap": "*Input/output*: keyboard, screen, disk.",
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "io",
+      "dur": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "k1",
+      "type": "icon",
+      "name": "keyboard",
+      "x": 912,
+      "y": 760,
+      "size": 92,
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "k2",
+      "type": "icon",
+      "name": "monitor",
+      "x": 1038,
+      "y": 760,
+      "size": 92,
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And between CPU and memory there is one single path. Keep an eye on it.",
+   "cap": "Between CPU and memory: *one single path*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "path",
+      "type": "line",
+      "pts": [
+       [
+        762,
+        472
+       ],
+       [
+        1148,
+        472
+       ]
+      ],
+      "color": "yellow",
+      "width": 22
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "one path",
+      "x": 955,
+      "y": 440,
+      "size": 52,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "path",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       955,
+       472
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Where does the CPU start? One register, the program counter, holds the address, the box number, of the next instruction: ten.",
+   "cap": "The *program counter* holds the *address* of the next instruction.",
+   "head": {
+    "small": "The cycle",
+    "big": "Fetch, decode, execute"
+   },
+   "do": [
+    [
+     0.28,
+     "add",
+     {
+      "id": "pc",
+      "type": "box",
+      "x": 120,
+      "y": 560,
+      "w": 290,
+      "h": 95,
+      "value": "",
+      "label": "program counter",
+      "size": 56,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "pc",
+      "value": "10"
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "mem",
+      "row": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one, fetch. The instruction in box ten travels to the control unit. The counter moves on to eleven.",
+   "cap": "*1 Fetch* the instruction from box 10. The counter moves on to 11.",
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "1 fetch",
+      "x": 955,
+      "y": 326,
+      "size": 60,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "mem",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 1320.0,
+      "y": 353.0,
+      "w": 250,
+      "h": 70,
+      "value": "ADD 13, 14",
+      "size": 42,
+      "over": true,
+      "color": 1
+     }
+    ],
+    [
+     0.36,
+     "move",
+     {
+      "id": "p1",
+      "x": 830.0,
+      "y": 437
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "tr",
+      "type": "text",
+      "text": "trips: 1",
+      "x": 955,
+      "y": 570,
+      "size": 56,
+      "align": "center",
+      "color": "ink"
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "p1",
+      "x": 300,
+      "y": 410
+     }
+    ],
+    [
+     0.66,
+     "rm",
+     {
+      "id": [
+       "p1"
+      ]
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "cu",
+      "value": "ADD 13, 14"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "pc",
+      "value": "11"
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two, decode. The control unit works out what it means: add the values from box thirteen and box fourteen.",
+   "cap": "*2 Decode*: add the values from box 13 and box 14.",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "st",
+      "text": "2 decode"
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "cu",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "mem",
+      "row": 4,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "mem",
+      "row": 5,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three, fetch the operands, the values it needs. The six comes over. Then the three.",
+   "cap": "*3 Fetch the operands* (the values it needs) into registers.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "st",
+      "text": "3 operands"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 1390.0,
+      "y": 605.0,
+      "w": 110,
+      "h": 70,
+      "value": "6",
+      "size": 42,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "p2",
+      "x": 900.0,
+      "y": 437
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "tr",
+      "text": "trips: 2"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "p2",
+      "x": 450,
+      "y": 572
+     }
+    ],
+    [
+     0.7,
+     "rm",
+     {
+      "id": [
+       "p2"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "r1",
+      "value": "6"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 1390.0,
+      "y": 689.0,
+      "w": 110,
+      "h": 70,
+      "value": "3",
+      "size": 42,
+      "over": true,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "p3",
+      "x": 900.0,
+      "y": 437
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "tr",
+      "text": "trips: 3"
+     }
+    ],
+    [
+     0.89,
+     "move",
+     {
+      "id": "p3",
+      "x": 610,
+      "y": 572
+     }
+    ],
+    [
+     0.97,
+     "rm",
+     {
+      "id": [
+       "p3"
+      ]
+     }
+    ],
+    [
+     0.97,
+     "set",
+     {
+      "id": "r2",
+      "value": "3"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step four, execute. The ALU adds them. Nine goes into a register.",
+   "cap": "*4 Execute*: the ALU calculates $6+3=9$.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "st",
+      "text": "4 execute"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "alu",
+      "value": "6 + 3 = 9"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "alu",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "r1",
+      "value": "9"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "r2",
+      "value": ""
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then it starts again. The counter says eleven, so fetch that one: store in box fifteen.",
+   "cap": "Again: the counter says 11, so fetch *STORE 15*.",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "alu",
+      "value": ""
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "st",
+      "text": "1 fetch"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "pc",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "p4",
+      "type": "box",
+      "x": 1320.0,
+      "y": 437.0,
+      "w": 250,
+      "h": 70,
+      "value": "STORE 15",
+      "size": 42,
+      "over": true,
+      "color": 1
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "p4",
+      "x": 830.0,
+      "y": 437
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "tr",
+      "text": "trips: 4"
+     }
+    ],
+    [
+     0.68,
+     "move",
+     {
+      "id": "p4",
+      "x": 300,
+      "y": 410
+     }
+    ],
+    [
+     0.8,
+     "rm",
+     {
+      "id": [
+       "p4"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "cu",
+      "value": "STORE 15"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "pc",
+      "value": "12"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the nine goes back to memory. One instruction after another: that's sequential.",
+   "cap": "9 goes back to memory. *Sequential*: one instruction after another.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "set",
+     {
+      "id": "st",
+      "text": "4 execute"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p5",
+      "type": "box",
+      "x": 450,
+      "y": 572,
+      "w": 110,
+      "h": 70,
+      "value": "9",
+      "size": 42,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.14,
+     "move",
+     {
+      "id": "p5",
+      "x": 900.0,
+      "y": 437
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "tr",
+      "text": "trips: 5"
+     }
+    ],
+    [
+     0.28,
+     "move",
+     {
+      "id": "p5",
+      "x": 1390,
+      "y": 773.0
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "p5"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "mem",
+      "cell": [
+       6,
+       1
+      ],
+      "val": "9"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "mem",
+      "row": 1,
+      "dur": 0.9
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "mem",
+      "row": 2,
+      "dur": 0.9
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "mem",
+      "row": 3,
+      "dur": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now count. One little addition, and five trips over the same path.",
+   "cap": "One small addition: *5 trips* over the same path.",
+   "head": {
+    "small": "The bottleneck",
+    "big": "One narrow door",
+    "color": 4
+   },
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "tr",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "path",
+      "color": 4
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "st"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "tr",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "5 !"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Picture a fast cook whose storeroom has one narrow door. The cook mostly waits for things to come through.",
+   "cap": "A fast cook, a storeroom, *one narrow door*. The cook mostly waits.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "ck",
+      "type": "icon",
+      "name": "chef-hat",
+      "x": 300,
+      "y": 480,
+      "size": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "ckl",
+      "type": "text",
+      "align": "center",
+      "text": "fast cook",
+      "x": 300,
+      "y": 720,
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "sr",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1340,
+      "y": 510,
+      "w": 560,
+      "h": 430,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "srl",
+      "type": "text",
+      "align": "center",
+      "text": "storeroom",
+      "x": 1340,
+      "y": 800,
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f0",
+      "type": "icon",
+      "name": "carrot",
+      "x": 1250,
+      "y": 420,
+      "size": 130,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "egg",
+      "x": 1430,
+      "y": 420,
+      "size": 130,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "fish",
+      "x": 1250,
+      "y": 600,
+      "size": 130,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f3",
+      "type": "icon",
+      "name": "milk",
+      "x": 1430,
+      "y": 600,
+      "size": 130,
+      "over": true
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        860,
+        260
+       ],
+       [
+        860,
+        440
+       ]
+      ],
+      "color": "ink",
+      "width": 18
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        860,
+        600
+       ],
+       [
+        860,
+        760
+       ]
+      ],
+      "color": "ink",
+      "width": 18
+     }
+    ],
+    [
+     0.47,
+     "add",
+     {
+      "id": "dl",
+      "type": "text",
+      "align": "center",
+      "text": "narrow door",
+      "x": 860,
+      "y": 830,
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "f0",
+      "x": 860,
+      "y": 520
+     }
+    ],
+    [
+     0.74,
+     "move",
+     {
+      "id": "f0",
+      "x": 560,
+      "y": 520
+     }
+    ],
+    [
+     0.84,
+     "move",
+     {
+      "id": "f2",
+      "x": 860,
+      "y": 520
+     }
+    ],
+    [
+     0.95,
+     "move",
+     {
+      "id": "f2",
+      "x": 560,
+      "y": 670
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the von Neumann bottleneck. The one path between CPU and memory limits the speed.",
+   "cap": "*Von Neumann bottleneck*: the one CPU-memory path limits the speed.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w1",
+      "dur": 2
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "dl",
+      "text": "one path"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "ckl",
+      "text": "CPU"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "srl",
+      "text": "memory"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       860,
+       520
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A faster cook doesn't help. A small shelf next to the cook does. In a computer, that's the cache.",
+   "cap": "A faster cook doesn't help. A small shelf nearby does: the *cache*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "ck",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "sh",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 590,
+      "w": 200,
+      "h": 330,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "shl",
+      "type": "text",
+      "align": "center",
+      "text": "cache",
+      "x": 560,
+      "y": 400,
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "sh",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One trap. The program counter doesn't hold the instruction. It holds the address of the next one.",
+   "cap": "The *program counter* holds the *address*, not the instruction.",
+   "head": {
+    "small": "In the exam",
+    "big": "Address, not instruction",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 260,
+      "y": 460,
+      "w": 560,
+      "h": 190,
+      "value": "ADD 13, 14",
+      "label": "program counter",
+      "size": 80,
+      "color": 4,
+      "ls": 46
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "x1"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 1040,
+      "y": 460,
+      "w": 560,
+      "h": 190,
+      "value": "10",
+      "label": "program counter",
+      "size": 100,
+      "color": 3,
+      "ls": 46
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "x2m",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1320,
+      "y": 740,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If they ask for the characteristics, write four things. Three systems: CPU, main memory, input and output.",
+   "cap": "Characteristics: *three systems*: CPU, main memory, I/O.",
+   "head": {
+    "small": "In the exam",
+    "big": "Four things to write",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1",
+      "x": 230,
+      "y": 340,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "three systems: CPU, main memory, I/O",
+      "x": 320,
+      "y": 336,
+      "size": 64,
+      "align": "left"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Program and data in the same memory. Instructions run one after another.",
+   "cap": "*Same memory* for program and data. *Sequential* instructions.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2",
+      "x": 230,
+      "y": 485,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "program and data in the same memory",
+      "x": 320,
+      "y": 481,
+      "size": 64,
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "3",
+      "x": 230,
+      "y": 630,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5900000000000001,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "one instruction after another: sequential",
+      "x": 320,
+      "y": 626,
+      "size": 64,
+      "align": "left"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And one path between CPU and memory: that's the bottleneck.",
+   "cap": "*One path* between CPU and memory: the *bottleneck*.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "4",
+      "x": 230,
+      "y": 775,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.09,
+     "add",
+     {
+      "id": "l4",
+      "type": "text",
+      "text": "one path to memory: the bottleneck",
+      "x": 320,
+      "y": 771,
+      "size": 64,
+      "align": "left"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "l4",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "A von Neumann computer keeps its program in the same memory as its data. The CPU takes the instructions out one by one, and everything has to cross the one path between CPU and memory.",
+  "remember": [
+   "Four characteristics: **three systems** (CPU, main memory, I/O), **program and data in the same memory**, **sequential** instructions, **one path** between CPU and memory (the bottleneck).",
+   "The cycle: **fetch** the instruction (program counter), **decode** it, **fetch the operands** into registers, **execute** it in the ALU and store the result.",
+   "A **cache**, a small fast memory next to the CPU, eases the bottleneck. A faster CPU does not."
+  ],
+  "trap": "Saying the program counter holds the instruction. It holds the **address** of the next instruction, for example 10, not ADD 13, 14.",
+  "check": {
+   "q": "Box 20 holds SUB 22, 23 (box 22 minus box 23), box 22 holds 8, box 23 holds 5, and the program counter is 20. Go through the four steps. How often is the path between CPU and memory used, if the result stays in a register?",
+   "a": "1) Fetch SUB 22, 23 from box 20; the counter becomes 21. 2) Decode: subtract box 23 from box 22. 3) Fetch the operands 8 and 5 into registers. 4) The ALU calculates 8 − 5 = **3** and puts it in a register. The path is used **3 times**: one instruction and two operands."
+  }
+ }
+}

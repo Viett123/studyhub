@@ -1,0 +1,1590 @@
+{
+ "id": "ics-A1",
+ "course": "ics",
+ "topic": "A1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What counts as an algorithm",
+ "part": null,
+ "end": {
+  "small": "Intro CS A1",
+  "big": "What counts as an algorithm",
+  "next": "Next: pseudocode and flowcharts"
+ },
+ "lines": [
+  {
+   "say": "You give a kitchen robot a recipe. Boil water. Add the pasta. Cook until good. And the robot never finishes. Why?",
+   "cap": "The robot gets a recipe, and *never finishes*. Why?",
+   "head": {
+    "small": "The question",
+    "big": "A recipe for a robot"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "pot",
+      "type": "icon",
+      "name": "cooking-pot",
+      "x": 1330,
+      "y": 510,
+      "size": 330,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "1. boil water",
+      "x": 200,
+      "y": 400,
+      "size": 76,
+      "align": "left"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "2. add the pasta",
+      "x": 200,
+      "y": 540,
+      "size": 76,
+      "align": "left"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "3. cook until good",
+      "x": 200,
+      "y": 680,
+      "size": 76,
+      "align": "left"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "pot",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You know when pasta is good. A machine doesn't. For a machine, good is not a step.",
+   "cap": "\"Until good\" means *nothing* to a machine.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "s3",
+      "text": "3. cook until *good*"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "m",
+      "type": "mark",
+      "kind": "no",
+      "x": 950,
+      "y": 655,
+      "size": 84
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "??"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An algorithm is a set of steps that defines how a task is performed. But a list of steps only counts if it passes three tests.",
+   "cap": "*Algorithm*: a set of steps that defines how a task is performed.",
+   "head": {
+    "small": "The definition",
+    "big": "Three tests for a list of steps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "a1",
+      "type": "box",
+      "x": 330,
+      "y": 560,
+      "w": 240,
+      "h": 120,
+      "value": "step",
+      "size": 52
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "w1",
+      "type": "arrow",
+      "from": [
+       585,
+       620
+      ],
+      "to": [
+       715,
+       620
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "a2",
+      "type": "box",
+      "x": 730,
+      "y": 560,
+      "w": 240,
+      "h": 120,
+      "value": "step",
+      "size": 52
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w2",
+      "type": "arrow",
+      "from": [
+       985,
+       620
+      ],
+      "to": [
+       1115,
+       620
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a3",
+      "type": "box",
+      "x": 1130,
+      "y": 560,
+      "w": 240,
+      "h": 120,
+      "value": "step",
+      "size": 52
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "w3",
+      "type": "arrow",
+      "from": [
+       1385,
+       620
+      ],
+      "to": [
+       1500,
+       620
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "ok",
+      "type": "icon",
+      "name": "flag",
+      "x": 1570,
+      "y": 610,
+      "size": 110,
+      "color": 3
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "T0",
+      "type": "box",
+      "x": 150,
+      "y": 245,
+      "w": 500,
+      "h": 100,
+      "value": "1  one meaning",
+      "size": 52,
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "T1",
+      "type": "box",
+      "x": 690,
+      "y": 245,
+      "w": 500,
+      "h": 100,
+      "value": "2  doable",
+      "size": 52,
+      "color": "dim"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "T2",
+      "type": "box",
+      "x": 1230,
+      "y": 245,
+      "w": 500,
+      "h": 100,
+      "value": "3  it ends",
+      "size": 52,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Test one: well-ordered and unambiguous. You always know which step comes next, and every step has only one meaning.",
+   "cap": "1. *Well-ordered and unambiguous*",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "T0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "pulse",
+     {
+      "id": "w1"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.52,
+     "pulse",
+     {
+      "id": "w2"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "a3",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Cook until good fails here, because good means something else to everybody. Better: cook for nine minutes.",
+   "cap": "\"Until good\" is *ambiguous*. Better: *9 minutes*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "T0",
+       "T1",
+       "T2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "cook until good",
+      "x": 900,
+      "y": 500,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "u1",
+      "type": "icon",
+      "name": "user-round",
+      "x": 480,
+      "y": 640,
+      "size": 100,
+      "color": 0
+     }
+    ],
+    [
+     0.37,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "7 min?",
+      "x": 480,
+      "y": 770,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "u2",
+      "type": "icon",
+      "name": "user-round",
+      "x": 900,
+      "y": 640,
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "10 min?",
+      "x": 900,
+      "y": 770,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.49,
+     "add",
+     {
+      "id": "u3",
+      "type": "icon",
+      "name": "user-round",
+      "x": 1320,
+      "y": 640,
+      "size": 100,
+      "color": 1
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "15 min?",
+      "x": 1320,
+      "y": 770,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "rm",
+     {
+      "id": [
+       "u1",
+       "u2",
+       "u3",
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "cross",
+     {
+      "id": "g"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "cook for *9 minutes*",
+      "x": 900,
+      "y": 690,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.95,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1390,
+      "y": 660,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Test two: effectively computable. That means every step can really be carried out. Find the largest prime number can't: the primes never end.",
+   "cap": "2. *Effectively computable*: every step can really be done.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "T0",
+       "T1",
+       "T2"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "T0",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "T1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "g",
+      "type": "text",
+      "text": "find the largest prime",
+      "x": 900,
+      "y": 500,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "2",
+       "3",
+       "5",
+       "7",
+       "11",
+       "13",
+       "17",
+       "19",
+       "23",
+       "..."
+      ],
+      "x": 330,
+      "y": 600,
+      "cell": 106,
+      "gap": 10
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "e",
+      "type": "arrow",
+      "from": [
+       1500,
+       653
+      ],
+      "to": [
+       1700,
+       653
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.8,
+     "pulse",
+     {
+      "id": "e"
+     }
+    ],
+    [
+     0.92,
+     "cross",
+     {
+      "id": "g"
+     }
+    ],
+    [
+     0.94,
+     "bot",
+     {
+      "mood": "worried",
+      "say": "..."
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Test three: it terminates. It stops after a finite number of steps. Now read a shampoo bottle: wet hair, lather, rinse, repeat.",
+   "cap": "3. *It terminates*: it stops after finitely many steps.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "T0",
+       "T1",
+       "T2"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "T1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "T2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 270,
+      "y": 500,
+      "w": 300,
+      "h": 120,
+      "value": "wet hair",
+      "size": 52
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 690,
+      "y": 500,
+      "w": 300,
+      "h": 120,
+      "value": "lather",
+      "size": 52
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "k1",
+      "type": "arrow",
+      "from": [
+       580,
+       560
+      ],
+      "to": [
+       680,
+       560
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 1110,
+      "y": 500,
+      "w": 300,
+      "h": 120,
+      "value": "rinse",
+      "size": 52
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "k2",
+      "type": "arrow",
+      "from": [
+       1000,
+       560
+      ],
+      "to": [
+       1100,
+       560
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "lo",
+      "type": "arrow",
+      "from": [
+       1260,
+       630
+      ],
+      "to": [
+       420,
+       630
+      ],
+      "via": [
+       [
+        1260,
+        740
+       ],
+       [
+        420,
+        740
+       ]
+      ],
+      "color": "yellow",
+      "width": 8,
+      "label": "repeat"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Repeat how often? A person stops by common sense. A robot washes forever. Better: repeat two times.",
+   "cap": "Repeat *how often*? A robot would never stop.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "cn",
+      "type": "text",
+      "text": "round 1",
+      "x": 1580,
+      "y": 580,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "cn",
+      "text": "round 2"
+     }
+    ],
+    [
+     0.22999999999999998,
+     "set",
+     {
+      "id": "cn",
+      "text": "round 3"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "cn",
+      "text": "round 4"
+     }
+    ],
+    [
+     0.41,
+     "set",
+     {
+      "id": "cn",
+      "text": "round 50"
+     }
+    ],
+    [
+     0.49999999999999994,
+     "set",
+     {
+      "id": "cn",
+      "text": "round 999"
+     }
+    ],
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "lo"
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "id": "lo"
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "lo"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.75,
+     "rm",
+     {
+      "id": [
+       "lo",
+       "cn"
+      ]
+     }
+    ],
+    [
+     0.77,
+     "add",
+     {
+      "id": "l2",
+      "type": "arrow",
+      "from": [
+       1260,
+       630
+      ],
+      "to": [
+       420,
+       630
+      ],
+      "via": [
+       [
+        1260,
+        740
+       ],
+       [
+        420,
+        740
+       ]
+      ],
+      "color": 3,
+      "width": 8,
+      "label": "repeat 2 times"
+     }
+    ],
+    [
+     0.93,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1580,
+      "y": 560,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now our recipe passes. Boil water, add the pasta, cook nine minutes, take it out. Clear, doable, and it ends.",
+   "cap": "*One meaning, doable, it ends*: now it is an algorithm.",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "T0",
+       "T1",
+       "T2"
+      ]
+     }
+    ],
+    [
+     0.01,
+     "set",
+     {
+      "id": "T2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pot",
+      "type": "icon",
+      "name": "cooking-pot",
+      "x": 1300,
+      "y": 610,
+      "size": 270,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s0",
+      "type": "text",
+      "text": "1. boil water",
+      "x": 200,
+      "y": 470,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "2. add the pasta",
+      "x": 200,
+      "y": 575,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "3. cook 9 minutes",
+      "x": 200,
+      "y": 680,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "4. take it out",
+      "x": 200,
+      "y": 785,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "T0",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "T1",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "T2",
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four more words. The algorithm is the idea. Programming means writing it down for a computer. The result is a program.",
+   "cap": "*Algorithm* = idea. *Program* = the idea written down.",
+   "head": {
+    "small": "The words around it",
+    "big": "Idea, text, machine"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "i",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 420,
+      "y": 430,
+      "size": 210,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "it",
+      "type": "text",
+      "text": "algorithm",
+      "x": 420,
+      "y": 620,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "pr",
+      "type": "arrow",
+      "from": [
+       570,
+       430
+      ],
+      "to": [
+       880,
+       430
+      ],
+      "color": 0,
+      "width": 8,
+      "label": "programming"
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "pr"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "file-code",
+      "x": 1040,
+      "y": 430,
+      "size": 210,
+      "color": 0
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "ft",
+      "type": "text",
+      "text": "program",
+      "x": 1040,
+      "y": 620,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Algorithms and programs together are software. The machine that runs them, the equipment, is hardware.",
+   "cap": "*Software* = programs and algorithms. *Hardware* = equipment.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "sw",
+      "type": "shape",
+      "kind": "rect",
+      "w": 960,
+      "h": 450,
+      "x": 730,
+      "y": 470,
+      "color": "cyan",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "sl",
+      "type": "text",
+      "text": "software",
+      "x": 730,
+      "y": 770,
+      "size": 64,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "hw",
+      "type": "icon",
+      "name": "pc-case",
+      "x": 1530,
+      "y": 430,
+      "size": 210,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "rn",
+      "type": "arrow",
+      "from": [
+       1220,
+       430
+      ],
+      "to": [
+       1400,
+       430
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.65,
+     "pulse",
+     {
+      "id": "rn"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "hardware",
+      "x": 1530,
+      "y": 620,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam question. Pick a number. If it is good, stop. Otherwise, start again. Is this an algorithm?",
+   "cap": "Is this an *algorithm*?",
+   "head": {
+    "small": "Exam question",
+    "big": "Run the three tests"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "c",
+      "type": "code",
+      "lines": [
+       "1. pick a number",
+       "2. if it is good: stop",
+       "3. otherwise: go to 1"
+      ],
+      "x": 150,
+      "y": 370,
+      "size": 62
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Good is ambiguous, so test one fails. Then nobody can really check it, so test two fails. And it may run forever: test three fails.",
+   "cap": "Ambiguous, can't be checked, may *run forever*.",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "hl",
+     {
+      "id": "c",
+      "line": 1,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r0",
+      "type": "text",
+      "text": "one meaning",
+      "x": 1090,
+      "y": 370,
+      "size": 64,
+      "align": "left"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "doable",
+      "x": 1090,
+      "y": 520,
+      "size": 64,
+      "align": "left"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "it ends",
+      "x": 1090,
+      "y": 670,
+      "size": 64,
+      "align": "left"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "x0",
+      "type": "mark",
+      "kind": "no",
+      "x": 1600,
+      "y": 350,
+      "size": 80
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "x1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1600,
+      "y": 500,
+      "size": 80
+     }
+    ],
+    [
+     0.93,
+     "add",
+     {
+      "id": "x2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1600,
+      "y": 650,
+      "size": 80
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "c",
+      "line": 2,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.95,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "Not an algorithm",
+      "x": 560,
+      "y": 760,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't say yes just because the steps have numbers. One failed test is enough for a no.",
+   "cap": "Numbered steps are *not enough*. One failed test means no.",
+   "head": {
+    "small": "Watch out",
+    "big": "Numbers don't make an algorithm",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1. 2. 3. $\\to$ algorithm",
+      "x": 900,
+      "y": 480,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "cross",
+     {
+      "id": "n1"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "1 failed test $\\to$ *no*",
+      "x": 900,
+      "y": 700,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For full marks: name the three tests, say which one fails and why. Then repair the step.",
+   "cap": "Name the *three tests*, say which *fails and why*, then *repair* it.",
+   "head": {
+    "small": "Remember",
+    "big": "Clear, doable, finished",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "z0",
+      "type": "box",
+      "x": 210,
+      "y": 330,
+      "w": 430,
+      "h": 130,
+      "value": "one meaning",
+      "size": 52,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "z1",
+      "type": "box",
+      "x": 680,
+      "y": 330,
+      "w": 430,
+      "h": 130,
+      "value": "doable",
+      "size": 52,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "z2",
+      "type": "box",
+      "x": 1150,
+      "y": 330,
+      "w": 430,
+      "h": 130,
+      "value": "it ends",
+      "size": 52,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "good?",
+      "x": 560,
+      "y": 660,
+      "size": 88,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "q1"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q2",
+      "type": "arrow",
+      "from": [
+       720,
+       630
+      ],
+      "to": [
+       920,
+       630
+      ],
+      "color": 3,
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "9 minutes",
+      "x": 1160,
+      "y": 660,
+      "size": 88,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An algorithm is clear, it can be done, and it ends.",
+   "cap": "An algorithm is *clear*, *doable*, and it *ends*.",
+   "do": [
+    [
+     0.25,
+     "hl",
+     {
+      "id": "z0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "z1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "z2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "An algorithm is a list of steps that even a machine without common sense can follow to the end. The three tests check exactly this: one meaning, doable, it stops.",
+  "remember": [
+   "Three conditions: **well-ordered and unambiguous**, **effectively computable**, **terminates**.",
+   "Program = a representation of an algorithm. Programming = developing a program. Software = programs and algorithms. Hardware = equipment.",
+   "Computer science is the study of algorithms."
+  ],
+  "trap": "Calling every numbered list an algorithm. \"Wet hair, lather, rinse, repeat\" never terminates, so it is not one.",
+  "check": {
+   "q": "\"1. Set x to 10. 2. Subtract 3 from x. 3. If x is not 0, go to step 2. 4. Print x.\" Is this an algorithm? Check all three conditions.",
+   "a": "**No.** The steps are clear and doable, but it does not terminate: x is 7, 4, 1, −2, ... and never exactly 0. Repair: \"if x > 0, go to step 2\". Then it stops at −2."
+  }
+ }
+}

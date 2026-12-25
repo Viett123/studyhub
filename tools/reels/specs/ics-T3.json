@@ -1,0 +1,1749 @@
+{
+ "id": "ics-T3",
+ "course": "ics",
+ "topic": "T3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "IoT architectures and fog computing",
+ "part": null,
+ "end": {
+  "small": "Intro CS T3",
+  "big": "IoT architectures and fog computing",
+  "next": "Next: how things connect"
+ },
+ "lines": [
+  {
+   "say": "A sensor in a factory measures ninety degrees. A machine is overheating. Who has to know, and how fast?",
+   "cap": "A sensor reads *90 °C*. Who has to know, and how fast?",
+   "head": {
+    "small": "The question",
+    "big": "From a sensor to a decision"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "fa",
+      "type": "icon",
+      "name": "factory",
+      "x": 420,
+      "y": 520,
+      "size": 300,
+      "color": 1,
+      "label": "factory",
+      "ls": 46
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "th",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 700,
+      "y": 520,
+      "size": 170,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "90 °C",
+      "x": 960,
+      "y": 550,
+      "size": 110,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "us",
+      "type": "icon",
+      "name": "users",
+      "x": 1380,
+      "y": 520,
+      "size": 230,
+      "color": 0,
+      "label": "?",
+      "ls": 60
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Between the sensor and the people lie many jobs. An architecture is the plan: who does which job, in which order.",
+   "cap": "An *architecture* is the plan: who does which job, in which order.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "v"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       800,
+       520
+      ],
+      "to": [
+       1230,
+       520
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.15,
+     "pulse",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.35,
+     "pulse",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The basic plan has three layers. Perception: sensors gather data. Network: it carries the data. Application: it does something useful for the user.",
+   "cap": "Three layers: *perception*, *network*, *application*",
+   "head": {
+    "small": "The simple plan",
+    "big": "Three layers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 250,
+      "y": 700,
+      "w": 640,
+      "h": 130,
+      "value": "Perception",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "q1",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 1080,
+      "y": 765,
+      "size": 110,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "gather data",
+      "x": 1170,
+      "y": 785,
+      "size": 52
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 250,
+      "y": 500,
+      "w": 640,
+      "h": 130,
+      "value": "Network",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "q2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1080,
+      "y": 565,
+      "size": 110,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "carry data",
+      "x": 1170,
+      "y": 585,
+      "size": 52
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 250,
+      "y": 300,
+      "w": 640,
+      "h": 130,
+      "value": "Application",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "q3",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1080,
+      "y": 365,
+      "size": 110,
+      "color": 3
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "help the user",
+      "x": 1170,
+      "y": 385,
+      "size": 52
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Good start, but too rough. Every company built its own closed system, and they couldn't work together. These are called silos.",
+   "cap": "Every company built its own closed system: *silos*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s0",
+      "type": "shape",
+      "kind": "rect",
+      "w": 330,
+      "h": 400,
+      "x": 380,
+      "y": 550,
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "s1",
+      "type": "shape",
+      "kind": "rect",
+      "w": 330,
+      "h": 400,
+      "x": 900,
+      "y": 550,
+      "color": 0
+     }
+    ],
+    [
+     0.45999999999999996,
+     "add",
+     {
+      "id": "s2",
+      "type": "shape",
+      "kind": "rect",
+      "w": 330,
+      "h": 400,
+      "x": 1420,
+      "y": 550,
+      "color": 3
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "t0",
+      "type": "icon",
+      "name": "factory",
+      "x": 380,
+      "y": 480,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "t1",
+      "type": "icon",
+      "name": "house",
+      "x": 900,
+      "y": 480,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t2",
+      "type": "icon",
+      "name": "car",
+      "x": 1420,
+      "y": 480,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "u0",
+      "type": "text",
+      "text": "company A",
+      "x": 380,
+      "y": 670,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "u1",
+      "type": "text",
+      "text": "company B",
+      "x": 900,
+      "y": 670,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "company C",
+      "x": 1420,
+      "y": 670,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "x1",
+      "type": "mark",
+      "kind": "no",
+      "x": 640,
+      "y": 550,
+      "size": 84
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "x2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1160,
+      "y": 550,
+      "size": 84
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the IoT World Forum split the work into seven layers. Let's send our ninety degrees up, floor by floor.",
+   "cap": "The *IoT World Forum* model: *seven* layers, one job each.",
+   "head": {
+    "small": "The full plan",
+    "big": "Seven floors, one reading"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e1",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 832.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "e2",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 741.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e3",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 650.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e4",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 559.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "e5",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 468.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e6",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 377.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.6000000000000001,
+     "add",
+     {
+      "id": "e7",
+      "type": "shape",
+      "kind": "rect",
+      "w": 700,
+      "h": 84,
+      "x": 550.0,
+      "y": 286.0,
+      "color": "dim",
+      "dash": true,
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "pk",
+      "type": "box",
+      "x": 930,
+      "y": 792,
+      "w": 160,
+      "h": 80,
+      "value": "90 °C",
+      "size": 46,
+      "color": "yellow",
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One, the physical device: the thing itself measures. Two, connectivity: the reading has to travel, safely and on time.",
+   "cap": "1 *Physical devices* measure. 2 *Connectivity* transports.",
+   "do": [
+    [
+     0.03,
+     "rm",
+     {
+      "id": [
+       "e1"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "f1",
+      "type": "box",
+      "x": 200,
+      "y": 790,
+      "w": 700,
+      "h": 84,
+      "value": "1  Physical devices",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 1360,
+      "y": 540,
+      "size": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "rm",
+     {
+      "id": [
+       "e2",
+       "g"
+      ]
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "f2",
+      "type": "box",
+      "x": 200,
+      "y": 699,
+      "w": 700,
+      "h": 84,
+      "value": "2  Connectivity",
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 701
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1360,
+      "y": 540,
+      "size": 260,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three, edge or fog computing. The sensor repeats itself every second. So a small computer nearby throws away the copies, and raises the alarm at once.",
+   "cap": "3 *Edge (fog)*: filter the data nearby, raise the *alarm* at once.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "g2",
+       "e3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f3",
+      "type": "box",
+      "x": 200,
+      "y": 608,
+      "w": 700,
+      "h": 84,
+      "value": "3  Edge (fog) computing",
+      "size": 46,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 610
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "ti",
+      "type": "tiles",
+      "cells": [
+       "90",
+       "90",
+       "90",
+       "90"
+      ],
+      "x": 1360,
+      "y": 330,
+      "cell": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "gw",
+      "type": "icon",
+      "name": "router",
+      "x": 1360,
+      "y": 590,
+      "size": 180,
+      "color": "yellow",
+      "label": "nearby",
+      "ls": 44
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "ti",
+      "cells": [
+       "90",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "bl",
+      "type": "icon",
+      "name": "bell-ring",
+      "x": 1590,
+      "y": 590,
+      "size": 130,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "bl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow",
+      "say": "!"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four, accumulation: what's left is stored, so we can look things up later.",
+   "cap": "4 *Accumulation*: store it, so we can look it up later.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ti",
+       "gw",
+       "bl",
+       "e4"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f4",
+      "type": "box",
+      "x": 200,
+      "y": 517,
+      "w": 700,
+      "h": 84,
+      "value": "4  Data accumulation",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.1,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 519
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "g4",
+      "type": "icon",
+      "name": "database",
+      "x": 1360,
+      "y": 540,
+      "size": 260,
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Five, abstraction. Another sensor stores Fahrenheit. Bring everything into one format, or you can't compare.",
+   "cap": "5 *Abstraction*: bring different data into *one format*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "g4",
+       "e5"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f5",
+      "type": "box",
+      "x": 200,
+      "y": 426,
+      "w": 700,
+      "h": 84,
+      "value": "5  Data abstraction",
+      "size": 46,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 428
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "z1",
+      "type": "text",
+      "text": "90 °C",
+      "x": 1265,
+      "y": 460,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "z2",
+      "type": "text",
+      "text": "194 °F",
+      "x": 1555,
+      "y": 460,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "z3",
+      "type": "arrow",
+      "from": [
+       1410,
+       500
+      ],
+      "to": [
+       1410,
+       610
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "z4",
+      "type": "text",
+      "text": "90 °C  =  90 °C",
+      "x": 1410,
+      "y": 700,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Six, application: a program shows it on a screen. Seven, collaboration: people decide together and plan the repair.",
+   "cap": "6 *Application* shows it. 7 *Collaboration*: people act on it.",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "z1",
+       "z2",
+       "z3",
+       "z4",
+       "e6"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f6",
+      "type": "box",
+      "x": 200,
+      "y": 335,
+      "w": 700,
+      "h": 84,
+      "value": "6  Application",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 337
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g6",
+      "type": "icon",
+      "name": "monitor-check",
+      "x": 1360,
+      "y": 540,
+      "size": 260,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "rm",
+     {
+      "id": [
+       "g6",
+       "e7"
+      ]
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "f7",
+      "type": "box",
+      "x": 200,
+      "y": 244,
+      "w": 700,
+      "h": 84,
+      "value": "7  Collaboration",
+      "size": 46,
+      "color": 4
+     }
+    ],
+    [
+     0.56,
+     "move",
+     {
+      "id": "pk",
+      "x": 930,
+      "y": 246
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g7",
+      "type": "icon",
+      "name": "users",
+      "x": 1240,
+      "y": 540,
+      "size": 220,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "g8",
+      "type": "icon",
+      "name": "wrench",
+      "x": 1510,
+      "y": 540,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now look at fog again, because the exam loves it. Why not send everything to the cloud?",
+   "cap": "Why not send *everything* to the cloud?",
+   "head": {
+    "small": "Fog computing",
+    "big": "Work near the thing"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "factory",
+      "x": 300,
+      "y": 600,
+      "size": 220,
+      "color": 1,
+      "label": "machine",
+      "ls": 44
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cloud",
+      "x": 1430,
+      "y": 400,
+      "size": 300,
+      "color": "cyan",
+      "label": "cloud, far away",
+      "ls": 44
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r1",
+      "type": "arrow",
+      "from": [
+       430,
+       560
+      ],
+      "to": [
+       1250,
+       400
+      ],
+      "color": 4,
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.9,
+     "pulse",
+     {
+      "id": "r1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The way is long, and millions of sensors would flood it. Fog means: process the data as close to the thing as possible.",
+   "cap": "*Fog*: process the data *as close to the thing as possible*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "pulse",
+     {
+      "id": "r1"
+     }
+    ],
+    [
+     0.2,
+     "pulse",
+     {
+      "id": "r1"
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "r1"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "fg",
+      "type": "icon",
+      "name": "cloud-fog",
+      "x": 740,
+      "y": 600,
+      "size": 220,
+      "color": "yellow",
+      "label": "fog, nearby",
+      "ls": 44
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r2",
+      "type": "arrow",
+      "from": [
+       430,
+       600
+      ],
+      "to": [
+       610,
+       600
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.65,
+     "pulse",
+     {
+      "id": "r2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It does three things. It filters, it compresses, and it gives early alarms. Only the useful rest goes up to the cloud.",
+   "cap": "Fog *filters*, *compresses*, gives *early alarms*.",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "1 filter",
+      "x": 960,
+      "y": 600,
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "2 compress",
+      "x": 960,
+      "y": 690,
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "3 early alarm",
+      "x": 960,
+      "y": 780,
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.52,
+     "pulse",
+     {
+      "id": "r2"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r3",
+      "type": "arrow",
+      "from": [
+       830,
+       520
+      ],
+      "to": [
+       1250,
+       420
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.78,
+     "pulse",
+     {
+      "id": "r3"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more name: oneM2M, a standard from ETSI. It puts one common services layer between any device and any application.",
+   "cap": "*oneM2M* (ETSI): one *common services layer* for all devices",
+   "head": {
+    "small": "Another standard",
+    "big": "oneM2M"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "o3",
+      "type": "box",
+      "x": 360,
+      "y": 290,
+      "w": 1100,
+      "h": 130,
+      "value": "applications",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "o2",
+      "type": "box",
+      "x": 360,
+      "y": 480,
+      "w": 1100,
+      "h": 130,
+      "value": "common services layer",
+      "size": 60,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "o1",
+      "type": "box",
+      "x": 360,
+      "y": 670,
+      "w": 1100,
+      "h": 130,
+      "value": "devices and network",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "o2",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to swap four and five. First the data is stored, then it gets one format. So think: pile up, then tidy up.",
+   "cap": "4 before 5: *pile up*, then *tidy up*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Four or five?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t4",
+      "type": "box",
+      "x": 300,
+      "y": 360,
+      "w": 760,
+      "h": 130,
+      "value": "4  Accumulation",
+      "size": 60,
+      "color": 1
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t5",
+      "type": "box",
+      "x": 300,
+      "y": 600,
+      "w": 760,
+      "h": 130,
+      "value": "5  Abstraction",
+      "size": 60,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "i4",
+      "type": "icon",
+      "name": "database",
+      "x": 1210,
+      "y": 425,
+      "size": 120,
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "i5",
+      "type": "icon",
+      "name": "list-checks",
+      "x": 1210,
+      "y": 665,
+      "size": 120,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "u4",
+      "type": "text",
+      "text": "pile up",
+      "x": 1310,
+      "y": 445,
+      "size": 64
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "u5",
+      "type": "text",
+      "text": "tidy up",
+      "x": 1310,
+      "y": 685,
+      "size": 64
+     }
+    ],
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To list all seven, tell the story: measure, send, filter nearby, store, tidy, show, decide.",
+   "cap": "*measure, send, filter, store, tidy, show, decide*",
+   "head": {
+    "small": "Remember",
+    "big": "Seven jobs, one story",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "f1",
+      "type": "box",
+      "x": 200,
+      "y": 790,
+      "w": 700,
+      "h": 84,
+      "value": "1  Physical devices",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "f2",
+      "type": "box",
+      "x": 200,
+      "y": 699,
+      "w": 700,
+      "h": 84,
+      "value": "2  Connectivity",
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "f3",
+      "type": "box",
+      "x": 200,
+      "y": 608,
+      "w": 700,
+      "h": 84,
+      "value": "3  Edge (fog) computing",
+      "size": 46,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "f4",
+      "type": "box",
+      "x": 200,
+      "y": 517,
+      "w": 700,
+      "h": 84,
+      "value": "4  Data accumulation",
+      "size": 46,
+      "color": 1
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "f5",
+      "type": "box",
+      "x": 200,
+      "y": 426,
+      "w": 700,
+      "h": 84,
+      "value": "5  Data abstraction",
+      "size": 46,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "f6",
+      "type": "box",
+      "x": 200,
+      "y": 335,
+      "w": 700,
+      "h": 84,
+      "value": "6  Application",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.09000000000000001,
+     "add",
+     {
+      "id": "f7",
+      "type": "box",
+      "x": 200,
+      "y": 244,
+      "w": 700,
+      "h": 84,
+      "value": "7  Collaboration",
+      "size": 46,
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "measure",
+      "x": 960,
+      "y": 850,
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.47,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "send",
+      "x": 960,
+      "y": 759,
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "filter nearby",
+      "x": 960,
+      "y": 668,
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "h4",
+      "type": "text",
+      "text": "store",
+      "x": 960,
+      "y": 577,
+      "size": 56,
+      "color": 1
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "h5",
+      "type": "text",
+      "text": "tidy",
+      "x": 960,
+      "y": 486,
+      "size": 56,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "h6",
+      "type": "text",
+      "text": "show",
+      "x": 960,
+      "y": 395,
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "h7",
+      "type": "text",
+      "text": "decide",
+      "x": 960,
+      "y": 304,
+      "size": 56,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And fog is layer three: work close to the thing, before the data is stored.",
+   "cap": "*Fog = layer 3*: close to the thing, before storage.",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "f3",
+      "dur": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "f4",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "An architecture says which job is done where on the way from a sensor to a decision. The 7-layer model splits this way into small jobs, and fog computing does the first processing close to the device instead of in the distant cloud.",
+  "remember": [
+   "3 layers: **perception, network, application**. It ignored compatibility, security and reuse, so vendors built isolated silos.",
+   "7 layers, bottom to top: Physical devices and controllers, Connectivity, Edge (fog) computing, Data accumulation, Data abstraction, Application, Collaboration and processes.",
+   "**Fog**: process data as early and as close to the edge as possible: filter and clean, reformat and compress, first alerts and validation."
+  ],
+  "trap": "Swapping layers 4 and 5. Accumulation (store) comes before abstraction (one common format).",
+  "check": {
+   "q": "A smart home hub gets 50 motion messages per minute. It ignores repeats and switches the light on by itself. Every evening it sends a summary to the cloud, where it is saved. Which layers are the two bold jobs: **ignoring repeats** and **saving in the cloud**? Why is the first one done in the hub?",
+   "a": "Ignoring repeats is **layer 3, edge (fog) computing**. Saving is **layer 4, data accumulation**. The hub is close to the sensors, so the light reacts at once and far less data travels to the cloud."
+  }
+ }
+}

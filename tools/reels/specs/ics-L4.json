@@ -1,0 +1,2012 @@
+{
+ "id": "ics-L4",
+ "course": "ics",
+ "topic": "L4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Circuits that remember",
+ "part": null,
+ "end": {
+  "small": "Intro CS L4",
+  "big": "Circuits that remember",
+  "next": "Next: what AI is"
+ },
+ "lines": [
+  {
+   "say": "An adder forgets. Change the inputs, and the old answer is gone. So how can a circuit remember a bit?",
+   "cap": "An adder *forgets* the old answer. How can a circuit *remember*?",
+   "head": {
+    "small": "The question",
+    "big": "How do you store one bit?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 320,
+      "y": 310,
+      "w": 170,
+      "h": 150,
+      "value": "1",
+      "size": 90,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 320,
+      "y": 600,
+      "w": 170,
+      "h": 150,
+      "value": "0",
+      "size": 90,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ad",
+      "type": "box",
+      "x": 780,
+      "y": 420,
+      "w": 360,
+      "h": 220,
+      "value": "adder",
+      "size": 84,
+      "color": 1
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        490,
+        385
+       ],
+       [
+        630,
+        385
+       ],
+       [
+        630,
+        490
+       ],
+       [
+        780,
+        490
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        490,
+        675
+       ],
+       [
+        630,
+        675
+       ],
+       [
+        630,
+        570
+       ],
+       [
+        780,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        1140,
+        530
+       ],
+       [
+        1330,
+        530
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "o",
+      "type": "box",
+      "x": 1330,
+      "y": 455,
+      "w": 170,
+      "h": 150,
+      "value": "1",
+      "size": 90,
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "a",
+      "value": "0"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "o",
+      "value": "0"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An adder is combinational: its output depends only on the inputs right now. A circuit that remembers is sequential. It has a state.",
+   "cap": "*Combinational*: only the inputs now. *Sequential*: inputs *and state*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 560,
+      "y": 300,
+      "w": 560,
+      "h": 170,
+      "value": "combinational",
+      "size": 70,
+      "color": 1
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "ci",
+      "type": "arrow",
+      "from": [
+       330,
+       385
+      ],
+      "to": [
+       550,
+       385
+      ],
+      "color": "ink",
+      "width": 9
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "co",
+      "type": "arrow",
+      "from": [
+       1130,
+       385
+      ],
+      "to": [
+       1350,
+       385
+      ],
+      "color": "ink",
+      "width": 9
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "cx",
+      "type": "text",
+      "text": "inputs",
+      "x": 290,
+      "y": 403,
+      "size": 56,
+      "align": "right"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "cy",
+      "type": "text",
+      "text": "output",
+      "x": 1380,
+      "y": 403,
+      "size": 56
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "s",
+      "type": "box",
+      "x": 560,
+      "y": 590,
+      "w": 560,
+      "h": 170,
+      "value": "sequential",
+      "size": 70,
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "si",
+      "type": "arrow",
+      "from": [
+       330,
+       645
+      ],
+      "to": [
+       550,
+       645
+      ],
+      "color": "ink",
+      "width": 9
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "so",
+      "type": "arrow",
+      "from": [
+       1130,
+       645
+      ],
+      "to": [
+       1350,
+       645
+      ],
+      "color": "ink",
+      "width": 9
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "sx",
+      "type": "text",
+      "text": "inputs",
+      "x": 290,
+      "y": 663,
+      "size": 56,
+      "align": "right"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "sy",
+      "type": "text",
+      "text": "output",
+      "x": 1380,
+      "y": 663,
+      "size": 56
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "loop",
+      "type": "arrow",
+      "from": [
+       1125,
+       720
+      ],
+      "to": [
+       555,
+       720
+      ],
+      "via": [
+       [
+        1220,
+        720
+       ],
+       [
+        1220,
+        830
+       ],
+       [
+        450,
+        830
+       ],
+       [
+        450,
+        720
+       ]
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "state",
+      "x": 1250,
+      "y": 810,
+      "size": 60,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trick is feedback. The output runs back into the input. So this OR gate hears its own answer.",
+   "cap": "*Feedback*: the output goes back into the input.",
+   "head": {
+    "small": "Feedback",
+    "big": "A loop that holds a bit",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "or",
+      "type": "gate",
+      "kind": "or",
+      "x": 960,
+      "y": 480,
+      "w": 340,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "line",
+      "pts": [
+       [
+        500,
+        415
+       ],
+       [
+        821,
+        415
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "sv",
+      "type": "tex",
+      "tex": "0",
+      "x": 420,
+      "y": 441,
+      "size": 88
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q",
+      "type": "line",
+      "pts": [
+       [
+        1133,
+        480
+       ],
+       [
+        1440,
+        480
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "qv",
+      "type": "tex",
+      "tex": "Q=0",
+      "x": 1470,
+      "y": 506,
+      "size": 88
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "d",
+      "type": "shape",
+      "kind": "circle",
+      "r": 12,
+      "x": 1290,
+      "y": 480,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "fb",
+      "type": "line",
+      "pts": [
+       [
+        1290,
+        480
+       ],
+       [
+        1290,
+        760
+       ],
+       [
+        600,
+        760
+       ],
+       [
+        600,
+        545
+       ],
+       [
+        821,
+        545
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "fb",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "or",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Send in a short one. The output becomes one, runs around the loop, and holds itself at one. The input is gone, the bit stays.",
+   "cap": "A short 1 comes in. $Q$ becomes 1 and *holds itself*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "sv",
+      "tex": "1"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "s",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.26,
+     "set",
+     {
+      "id": "q",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "qv",
+      "tex": "Q=1"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "fb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "sv",
+      "tex": "0"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "s",
+      "color": "dim"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "qv",
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But this loop can never go back to zero. So we need a flip-flop: a one-bit memory with two buttons.",
+   "cap": "A *flip-flop* is a one-bit memory you can also *reset*.",
+   "head": {
+    "small": "Flip-flops",
+    "big": "Set, reset, keep",
+    "color": 1
+   },
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "fb",
+      "dur": 1.5,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ff",
+      "type": "box",
+      "x": 360,
+      "y": 380,
+      "w": 300,
+      "h": 320,
+      "value": "SR",
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ws",
+      "type": "line",
+      "pts": [
+       [
+        250,
+        450
+       ],
+       [
+        360,
+        450
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "wr",
+      "type": "line",
+      "pts": [
+       [
+        250,
+        630
+       ],
+       [
+        360,
+        630
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ls",
+      "type": "tex",
+      "tex": "S",
+      "x": 160,
+      "y": 476,
+      "size": 88
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "lr",
+      "type": "tex",
+      "tex": "R",
+      "x": 160,
+      "y": 656,
+      "size": 88
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "wq",
+      "type": "line",
+      "pts": [
+       [
+        660,
+        540
+       ],
+       [
+        770,
+        540
+       ]
+      ],
+      "color": "dim",
+      "width": 10
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "lq",
+      "type": "tex",
+      "tex": "Q",
+      "x": 795,
+      "y": 566,
+      "size": 88
+     }
+    ]
+   ]
+  },
+  {
+   "say": "S sets the output to one. R resets it to zero. Press nothing, and it keeps its bit. That's the SR flip-flop.",
+   "cap": "*SR flip-flop*: S sets, R resets, 00 keeps.",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 960,
+      "y": 280,
+      "rowh": 104,
+      "colw": [
+       110,
+       110,
+       440
+      ],
+      "size": 54,
+      "vline": 2,
+      "rows": [
+       [
+        "$S$",
+        "$R$",
+        "$Q$ after the tick"
+       ],
+       [
+        "0",
+        "0",
+        ""
+       ],
+       [
+        "0",
+        "1",
+        ""
+       ],
+       [
+        "1",
+        "0",
+        ""
+       ],
+       [
+        "1",
+        "1",
+        ""
+       ]
+      ]
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "ls",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "ws",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.16,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "1 (set)"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "wq",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "lr",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "ws",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "wr",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "0 (reset)"
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "wq",
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "wr",
+      "color": "dim"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "no change"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But S and R together? Set and reset at once makes no sense. The result is undefined. That's the forbidden case.",
+   "cap": "$S=R=1$: *undefined*. This input is forbidden.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "ws",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "wr",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "undefined"
+     }
+    ],
+    [
+     0.63,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        2
+       ]
+      ],
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The JK flip-flop repairs exactly that. Here, one and one means toggle: the output flips to its opposite.",
+   "cap": "*JK flip-flop*: 11 means *toggle*, $Q$ becomes $\\overline{Q}$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "ff",
+      "value": "JK"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "ls",
+      "tex": "J"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "lr",
+      "tex": "K"
+     }
+    ],
+    [
+     0.08,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       0
+      ],
+      "val": "$J$"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "$K$"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "val": "toggle"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "wq",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When does it change? Only when the clock ticks. The clock goes up and down all the time. Edge-triggered means: react only at the jump.",
+   "cap": "*Edge-triggered*: it reacts only at the *jump* of the clock.",
+   "head": {
+    "small": "The clock",
+    "big": "When may it change?",
+    "color": 0
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "clk",
+      "type": "wave",
+      "bits": "00110011001100",
+      "x": 300,
+      "y": 430,
+      "cellw": 95,
+      "h": 200,
+      "label": "clock",
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "clk",
+      "n": 14
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e0",
+      "type": "line",
+      "pts": [
+       [
+        490,
+        380
+       ],
+       [
+        490,
+        680
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.8300000000000001,
+     "add",
+     {
+      "id": "e1",
+      "type": "line",
+      "pts": [
+       [
+        870,
+        380
+       ],
+       [
+        870,
+        680
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.8600000000000001,
+     "add",
+     {
+      "id": "e2",
+      "type": "line",
+      "pts": [
+       [
+        1250,
+        380
+       ],
+       [
+        1250,
+        680
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "et",
+      "type": "text",
+      "text": "rising edges",
+      "x": 870,
+      "y": 770,
+      "size": 60,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the one you need most: the D flip-flop. It's like a camera. At each rising edge it takes a photo of D, and Q shows that photo.",
+   "cap": "*D flip-flop*: at each rising edge, $Q$ takes a *photo* of $D$.",
+   "head": {
+    "small": "D flip-flop",
+    "big": "A camera for one bit",
+    "color": 2
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 300,
+      "y": 440,
+      "w": 200,
+      "h": 190,
+      "value": "1",
+      "label": "D",
+      "size": 110,
+      "color": 0,
+      "ls": 56
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "cam",
+      "type": "icon",
+      "name": "camera",
+      "x": 930,
+      "y": 535,
+      "size": 330,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "cam",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       520,
+       535
+      ],
+      "to": [
+       730,
+       535
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "cam",
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1125,
+       535
+      ],
+      "to": [
+       1340,
+       535
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "q",
+      "type": "box",
+      "x": 1360,
+      "y": 440,
+      "w": 200,
+      "h": 190,
+      "value": "1",
+      "label": "Q",
+      "size": 110,
+      "color": 3,
+      "ls": 56
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An example. Q starts at one. At the first edge, D is zero. So Q becomes zero, and stays there until the next photo.",
+   "cap": "Edge 1: $D=0$, so *$Q=0$* until the next edge.",
+   "head": {
+    "small": "Example",
+    "big": "Q after each tick",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "clk",
+      "type": "wave",
+      "bits": "00110011001100",
+      "x": 300,
+      "y": 280,
+      "cellw": 95,
+      "h": 110,
+      "label": "clock"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "d",
+      "type": "wave",
+      "bits": "10011000111000",
+      "x": 300,
+      "y": 475,
+      "cellw": 95,
+      "h": 110,
+      "label": "D",
+      "color": 0
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q",
+      "type": "wave",
+      "bits": "11000000001111",
+      "x": 300,
+      "y": 670,
+      "cellw": 95,
+      "h": 110,
+      "label": "Q",
+      "color": 3,
+      "n": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e0",
+      "type": "line",
+      "pts": [
+       [
+        490,
+        260
+       ],
+       [
+        490,
+        800
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.32999999999999996,
+     "add",
+     {
+      "id": "e1",
+      "type": "line",
+      "pts": [
+       [
+        870,
+        260
+       ],
+       [
+        870,
+        800
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "e2",
+      "type": "line",
+      "pts": [
+       [
+        1250,
+        260
+       ],
+       [
+        1250,
+        800
+       ]
+      ],
+      "color": "cyan",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "d",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "q",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "q",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In between, D jumps to one and back. There's no edge here, so no photo. Q ignores it.",
+   "cap": "No edge, no photo: *$Q$ ignores* this jump.",
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "d",
+      "cells": [
+       3,
+       4
+      ],
+      "dur": 3
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       680,
+       520
+      ]
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "q",
+      "n": 6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second edge: D is zero, Q stays zero. Third edge: D is one, so Q becomes one.",
+   "cap": "Edge 2: $D=0$, $Q=0$. Edge 3: $D=1$, *$Q=1$*.",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "d",
+      "cells": [
+       5,
+       6
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "q",
+      "n": 10
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "d",
+      "cells": [
+       9,
+       10
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "q",
+      "n": 14
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to let Q follow D all the time. Only look where the clock goes up.",
+   "cap": "The trap: $Q$ does *not* follow $D$ all the time.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "d",
+      "cells": [
+       3,
+       4
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "clk",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "clk",
+      "cells": [
+       5,
+       6
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "clk",
+      "cells": [
+       9,
+       10
+      ],
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four of these side by side, on one clock, store four bits. That's a register.",
+   "cap": "4 D flip-flops on one clock = a *4-bit register*.",
+   "head": {
+    "small": "Memory",
+    "big": "One flip-flop per bit",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r0",
+      "type": "box",
+      "x": 320,
+      "y": 390,
+      "w": 220,
+      "h": 210,
+      "value": "1",
+      "label": "D",
+      "size": 110,
+      "color": 2,
+      "ls": 46
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "r1",
+      "type": "box",
+      "x": 620,
+      "y": 390,
+      "w": 220,
+      "h": 210,
+      "value": "0",
+      "label": "D",
+      "size": 110,
+      "color": 2,
+      "ls": 46
+     }
+    ],
+    [
+     0.21000000000000002,
+     "add",
+     {
+      "id": "r2",
+      "type": "box",
+      "x": 920,
+      "y": 390,
+      "w": 220,
+      "h": 210,
+      "value": "1",
+      "label": "D",
+      "size": 110,
+      "color": 2,
+      "ls": 46
+     }
+    ],
+    [
+     0.29,
+     "add",
+     {
+      "id": "r3",
+      "type": "box",
+      "x": 1220,
+      "y": 390,
+      "w": 220,
+      "h": 210,
+      "value": "1",
+      "label": "D",
+      "size": 110,
+      "color": 2,
+      "ls": 46
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ck",
+      "type": "line",
+      "pts": [
+       [
+        260,
+        740
+       ],
+       [
+        1440,
+        740
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k0",
+      "type": "line",
+      "pts": [
+       [
+        430,
+        740
+       ],
+       [
+        430,
+        602
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k1",
+      "type": "line",
+      "pts": [
+       [
+        730,
+        740
+       ],
+       [
+        730,
+        602
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k2",
+      "type": "line",
+      "pts": [
+       [
+        1030,
+        740
+       ],
+       [
+        1030,
+        602
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k3",
+      "type": "line",
+      "pts": [
+       [
+        1330,
+        740
+       ],
+       [
+        1330,
+        602
+       ]
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "cl",
+      "type": "text",
+      "text": "clock",
+      "x": 1465,
+      "y": 757,
+      "size": 56,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam: combinational means only the current inputs, no memory, like an adder. Sequential means inputs and stored state, changing with the clock, like a flip-flop.",
+   "cap": "Full answer: *inputs only* or *inputs + state + clock*, with an example.",
+   "head": {
+    "small": "In the exam",
+    "big": "Explain the difference",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 170,
+      "y": 300,
+      "rowh": 118,
+      "colw": [
+       340,
+       540,
+       560
+      ],
+      "size": 54,
+      "vline": 1,
+      "rows": [
+       [
+        "",
+        "combinational",
+        "sequential"
+       ],
+       [
+        "output from",
+        "",
+        ""
+       ],
+       [
+        "memory",
+        "",
+        ""
+       ],
+       [
+        "example",
+        "",
+        ""
+       ]
+      ]
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "inputs now"
+     }
+    ],
+    [
+     0.33,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "none"
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       1
+      ],
+      "val": "adder, MUX"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "inputs + state"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "yes, on the clock"
+     }
+    ],
+    [
+     0.93,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "flip-flop, counter"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And for Q after each tick: copy D at the edge, and nothing else.",
+   "cap": "$Q$ after the tick = *$D$ at the edge*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "Q(t+1)=D",
+      "x": 960,
+      "y": 580,
+      "size": 170,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "A sequential circuit remembers because its output is fed back into its input. A flip-flop holds one bit and changes it only when the clock ticks.",
+  "remember": [
+   "**Combinational**: output depends only on the current inputs (adder, MUX). **Sequential**: inputs and stored state, changes on the clock (flip-flop, register, counter).",
+   "SR: 10 sets, 01 resets, 00 keeps, **11 is undefined**. JK is the same, but **11 toggles**.",
+   "D flip-flop: **Q(t+1) = D**. Q copies D at the clock edge and holds it until the next one. n of them make an n-bit register."
+  ],
+  "trap": "Letting Q follow D between two edges. Q can only change at the clock edge.",
+  "check": {
+   "q": "A JK flip-flop starts with Q = 0. The clock ticks with (J, K) = (1, 1), (0, 0), (1, 1), (1, 0). What is Q after each tick?",
+   "a": "Toggle: 1. No change: 1. Toggle: 0. Set: 1. So **1, 1, 0, 1**."
+  }
+ }
+}

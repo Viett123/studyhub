@@ -1,20 +1,21 @@
 # keeps the narration cache warm: voices every line of every finished script, again whenever scripts change
 import sys, json, hashlib, time, fcntl, os
-sys.path.insert(0,'/home/claude/alg/tools/reels'); import micro
 from pathlib import Path
+T=Path(__file__).resolve().parent; sys.path.insert(0,str(T)); import micro
+course=sys.argv[1]                                       # python3 batch_voice.py ics
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 os.nice(10)
-S=Path('/home/claude/alg/tools/reels/specs'); C=micro.TTS/'lines'; stop=Path('/home/claude/reels/warm.stop'); stop.unlink(missing_ok=True)
+S=T/'specs'; C=micro.TTS/'lines'; stop=micro.HOME/'warm.stop'; stop.unlink(missing_ok=True)
 k=Kokoro(str(micro.TTS/'kokoro-v1.0.onnx'),str(micro.TTS/'voices-v1.0.bin')); n=0
 while not stop.exists():
     todo=[]
-    for f in sorted(S.glob('algebra-*.json'), key=lambda p:p.stat().st_mtime):
+    for f in sorted(S.glob(f'{course}-*.json'), key=lambda p:p.stat().st_mtime):
         if time.time()-f.stat().st_mtime<120: continue      # still being written
         try: sp=json.loads(f.read_text())
         except Exception: continue
         for l in sp['lines']:
-            t=micro.speak(l['say']); p=C/(hashlib.sha1(f"{sp.get('voice','am_adam')}|{sp.get('speed',0.93)}|{t}".encode()).hexdigest()[:16]+'.wav')
+            t=micro.speak(l['say'],course); p=C/(hashlib.sha1(f"{sp.get('voice','am_adam')}|{sp.get('speed',0.93)}|{t}".encode()).hexdigest()[:16]+'.wav')
             if not p.exists(): todo.append((t,p,sp.get('voice','am_adam'),sp.get('speed',0.93)))
     print(time.strftime('%H:%M:%S'),'left',len(todo),'made',n,flush=True)
     if not todo: time.sleep(10); continue

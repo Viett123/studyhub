@@ -1,0 +1,1783 @@
+{
+ "id": "ics-M1",
+ "course": "ics",
+ "topic": "M1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What AI is, and why now",
+ "part": null,
+ "end": {
+  "small": "Intro CS M1",
+  "big": "What AI is, and why now",
+  "next": "Next: machine learning"
+ },
+ "lines": [
+  {
+   "say": "No human can beat this program at chess. Now ask it for a cup of tea. It can't even start. So is it intelligent?",
+   "cap": "Unbeatable at chess, helpless with tea. *Is that intelligent?*",
+   "head": {
+    "small": "The question",
+    "big": "Smart, or just good at chess?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ch",
+      "type": "icon",
+      "name": "chess-king",
+      "x": 560,
+      "y": 460,
+      "size": 280,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 560,
+      "y": 720,
+      "size": 100
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "te",
+      "type": "icon",
+      "name": "coffee",
+      "x": 1200,
+      "y": 460,
+      "size": 280,
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1200,
+      "y": 720,
+      "size": 90
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, the definition. Artificial intelligence is the simulation of human intelligence processes by machines.",
+   "cap": "*AI*: the simulation of human intelligence processes by machines.",
+   "head": {
+    "small": "The idea",
+    "big": "Machines that act intelligent"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "hu",
+      "type": "icon",
+      "name": "brain",
+      "x": 380,
+      "y": 400,
+      "size": 230,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "hut",
+      "type": "text",
+      "text": "human",
+      "x": 380,
+      "y": 590,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       560,
+       400
+      ],
+      "to": [
+       1160,
+       400
+      ],
+      "color": "cyan",
+      "width": 7
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "at",
+      "type": "text",
+      "text": "simulate",
+      "x": 860,
+      "y": 365,
+      "size": 64,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "ma",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1340,
+      "y": 400,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "mat",
+      "type": "text",
+      "text": "machine",
+      "x": 1340,
+      "y": 590,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Simulation means it acts as if it could think. It sees, learns and decides. Inside, it can work very differently from a brain.",
+   "cap": "*Simulation*: it acts as if it could think.",
+   "do": [
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k0",
+      "type": "box",
+      "x": 320.0,
+      "y": 690,
+      "w": 280,
+      "h": 110,
+      "value": "see",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 720.0,
+      "y": 690,
+      "w": 280,
+      "h": 110,
+      "value": "learn",
+      "size": 54,
+      "color": 1
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 1120.0,
+      "y": 690,
+      "w": 280,
+      "h": 110,
+      "value": "decide",
+      "size": 54,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "ma",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "hu",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The name is old. John McCarthy coined it in nineteen fifty-five: the science and engineering of making intelligent machines.",
+   "cap": "John *McCarthy*, *1955*: “the science and engineering of making intelligent machines”",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "tl",
+      "type": "line",
+      "pts": [
+       [
+        200,
+        560
+       ],
+       [
+        1650,
+        560
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "r": 18,
+      "x": 340,
+      "y": 560,
+      "color": "cyan",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "1955",
+      "x": 340,
+      "y": 490,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "y1t",
+      "type": "text",
+      "text": "McCarthy: the name AI",
+      "x": 420,
+      "y": 660,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "r": 18,
+      "x": 1500,
+      "y": 560,
+      "color": 2,
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "today",
+      "x": 1500,
+      "y": 490,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So why is AI everywhere only now? Because it needs three things at once.",
+   "cap": "An old idea. Why only *now*? It needs *three things at once*.",
+   "head": {
+    "small": "Why now?",
+    "big": "Three things came together"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "lb",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1380,
+      "y": 500,
+      "size": 300,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "f0",
+      "type": "icon",
+      "name": "workflow",
+      "x": 330,
+      "y": 330,
+      "size": 130,
+      "color": "dim"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "database",
+      "x": 330,
+      "y": 530,
+      "size": 130,
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "cpu",
+      "x": 330,
+      "y": 730,
+      "size": 130,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Algorithms: methods that can learn. Data: huge amounts of examples to learn from. And hardware: computers fast enough for all of it.",
+   "cap": "*Algorithms* + *data* + *hardware*",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "f0",
+      "color": 1
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "algorithms",
+      "x": 460,
+      "y": 350,
+      "size": 66,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "w0",
+      "type": "arrow",
+      "from": [
+       860,
+       330
+      ],
+      "to": [
+       1190,
+       430
+      ],
+      "color": 1,
+      "width": 7
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "f1",
+      "color": 0
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "data",
+      "x": 460,
+      "y": 550,
+      "size": 66,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "w1",
+      "type": "arrow",
+      "from": [
+       860,
+       530
+      ],
+      "to": [
+       1190,
+       500
+      ],
+      "color": 0,
+      "width": 7
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "f2",
+      "color": 2
+     }
+    ],
+    [
+     0.7000000000000001,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "hardware",
+      "x": 460,
+      "y": 750,
+      "size": 66,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "w2",
+      "type": "arrow",
+      "from": [
+       860,
+       730
+      ],
+      "to": [
+       1190,
+       570
+      ],
+      "color": 2,
+      "width": 7
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "lb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take one away, and the light goes out. Methods without data have nothing to learn. Data without fast hardware takes forever.",
+   "cap": "Without one of them, *it stalls*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "f1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "n1",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "w1",
+      "fade": 0.1
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "lb",
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "n0",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "f1",
+      "fade": 1
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "n1",
+      "fade": 1
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "w1",
+      "fade": 1
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "f2",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "n2",
+      "fade": 0.2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "w2",
+      "fade": 0.1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "f2",
+      "fade": 1
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "n2",
+      "fade": 1
+     }
+    ],
+    [
+     0.95,
+     "set",
+     {
+      "id": "w2",
+      "fade": 1
+     }
+    ],
+    [
+     0.97,
+     "set",
+     {
+      "id": "lb",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now back to the chess program. Compare it with a human, task by task. At chess it's far better. At everything else, it's at zero.",
+   "cap": "Compare with a *human*, task by task.",
+   "head": {
+    "small": "Three kinds",
+    "big": "How many tasks can it do?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bl",
+      "type": "line",
+      "pts": [
+       [
+        170,
+        775
+       ],
+       [
+        1340,
+        775
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "chess",
+      "x": 270,
+      "y": 845,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "tea",
+      "x": 510,
+      "y": 845,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "translate",
+      "x": 750,
+      "y": 845,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.21,
+     "add",
+     {
+      "id": "t3",
+      "type": "text",
+      "text": "drive",
+      "x": 990,
+      "y": 845,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "t4",
+      "type": "text",
+      "text": "write",
+      "x": 1230,
+      "y": 845,
+      "size": 48,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "hl",
+      "type": "line",
+      "pts": [
+       [
+        170,
+        585
+       ],
+       [
+        1340,
+        585
+       ]
+      ],
+      "color": "yellow",
+      "width": 6,
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "hlt",
+      "type": "text",
+      "text": "human",
+      "x": 1440,
+      "y": 601,
+      "size": 54,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b0",
+      "type": "poly",
+      "pts": [
+       [
+        195,
+        769
+       ],
+       [
+        345,
+        769
+       ],
+       [
+        345,
+        775
+       ],
+       [
+        195,
+        775
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.5
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "b0",
+      "flat": [
+       195,
+       445,
+       345,
+       445,
+       345,
+       775,
+       195,
+       775
+      ]
+     }
+    ],
+    [
+     0.8300000000000001,
+     "add",
+     {
+      "id": "b1",
+      "type": "poly",
+      "pts": [
+       [
+        435,
+        769
+       ],
+       [
+        585,
+        769
+       ],
+       [
+        585,
+        775
+       ],
+       [
+        435,
+        775
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.5
+     }
+    ],
+    [
+     0.8600000000000001,
+     "add",
+     {
+      "id": "b2",
+      "type": "poly",
+      "pts": [
+       [
+        675,
+        769
+       ],
+       [
+        825,
+        769
+       ],
+       [
+        825,
+        775
+       ],
+       [
+        675,
+        775
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.5
+     }
+    ],
+    [
+     0.89,
+     "add",
+     {
+      "id": "b3",
+      "type": "poly",
+      "pts": [
+       [
+        915,
+        769
+       ],
+       [
+        1065,
+        769
+       ],
+       [
+        1065,
+        775
+       ],
+       [
+        915,
+        775
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.5
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "b4",
+      "type": "poly",
+      "pts": [
+       [
+        1155,
+        769
+       ],
+       [
+        1305,
+        769
+       ],
+       [
+        1305,
+        775
+       ],
+       [
+        1155,
+        775
+       ]
+      ],
+      "color": "cyan",
+      "fill": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's artificial narrow intelligence: one task, done well. Translators, smart speakers, self-driving cars. Every AI that exists today is narrow.",
+   "cap": "*ANI*, narrow: one task, done well. *All AI today.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "k",
+      "type": "text",
+      "text": "ANI",
+      "x": 1590,
+      "y": 330,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "k",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "b0",
+      "flat": [
+       195,
+       769,
+       345,
+       769,
+       345,
+       775,
+       195,
+       775
+      ]
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "b2",
+      "flat": [
+       675,
+       515,
+       825,
+       515,
+       825,
+       775,
+       675,
+       775
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "b2",
+      "flat": [
+       675,
+       769,
+       825,
+       769,
+       825,
+       775,
+       675,
+       775
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "b3",
+      "flat": [
+       915,
+       605,
+       1065,
+       605,
+       1065,
+       775,
+       915,
+       775
+      ]
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ks",
+      "type": "text",
+      "text": "exists",
+      "x": 1590,
+      "y": 420,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second kind could do anything a human can. Chess, tea, and any new job. That's artificial general intelligence. It doesn't exist yet.",
+   "cap": "*AGI*, general: anything a human can do. *Not yet.*",
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "ks"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "b0",
+      "flat": [
+       195,
+       585,
+       345,
+       585,
+       345,
+       775,
+       195,
+       775
+      ]
+     }
+    ],
+    [
+     0.16999999999999998,
+     "set",
+     {
+      "id": "b1",
+      "flat": [
+       435,
+       585,
+       585,
+       585,
+       585,
+       775,
+       435,
+       775
+      ]
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "b2",
+      "flat": [
+       675,
+       585,
+       825,
+       585,
+       825,
+       775,
+       675,
+       775
+      ]
+     }
+    ],
+    [
+     0.27,
+     "set",
+     {
+      "id": "b3",
+      "flat": [
+       915,
+       585,
+       1065,
+       585,
+       1065,
+       775,
+       915,
+       775
+      ]
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "b4",
+      "flat": [
+       1155,
+       585,
+       1305,
+       585,
+       1305,
+       775,
+       1155,
+       775
+      ]
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "k",
+      "text": "AGI"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "ks",
+      "type": "text",
+      "text": "not yet",
+      "x": 1590,
+      "y": 420,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The third would be far above the brightest human minds. Artificial superhuman intelligence. That's only an idea.",
+   "cap": "*ASI*, superhuman: far above the best human minds. *Only an idea.*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "ks"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "b0",
+      "flat": [
+       195,
+       305,
+       345,
+       305,
+       345,
+       775,
+       195,
+       775
+      ]
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "b1",
+      "flat": [
+       435,
+       305,
+       585,
+       305,
+       585,
+       775,
+       435,
+       775
+      ]
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "b2",
+      "flat": [
+       675,
+       305,
+       825,
+       305,
+       825,
+       775,
+       675,
+       775
+      ]
+     }
+    ],
+    [
+     0.30000000000000004,
+     "set",
+     {
+      "id": "b3",
+      "flat": [
+       915,
+       305,
+       1065,
+       305,
+       1065,
+       775,
+       915,
+       775
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "b4",
+      "flat": [
+       1155,
+       305,
+       1305,
+       305,
+       1305,
+       775,
+       1155,
+       775
+      ]
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "k",
+      "text": "ASI"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "ks",
+      "type": "text",
+      "text": "only an idea",
+      "x": 1590,
+      "y": 420,
+      "size": 56,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What can narrow AI do? Learning: it gets better over time. Perception: it understands pictures and speech. Cognition: it uses knowledge to answer questions.",
+   "cap": "*Learning*, *perception*, *cognition*",
+   "head": {
+    "small": "Narrow AI",
+    "big": "Three abilities"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "i0",
+      "type": "icon",
+      "name": "trending-up",
+      "x": 380,
+      "y": 420,
+      "size": 220,
+      "color": 1
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "u0",
+      "type": "text",
+      "text": "learning",
+      "x": 380,
+      "y": 630,
+      "size": 72,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "v0",
+      "type": "text",
+      "text": "gets better",
+      "x": 380,
+      "y": 710,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "eye",
+      "x": 920,
+      "y": 420,
+      "size": 220,
+      "color": 3
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "u1",
+      "type": "text",
+      "text": "perception",
+      "x": 920,
+      "y": 630,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "images, speech",
+      "x": 920,
+      "y": 710,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "brain",
+      "x": 1460,
+      "y": 420,
+      "size": 220,
+      "color": 2
+     }
+    ],
+    [
+     0.7000000000000001,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "cognition",
+      "x": 1460,
+      "y": 630,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "uses knowledge",
+      "x": 1460,
+      "y": 710,
+      "size": 52,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam example: an app finds your friends' faces in photos. One task, so it's narrow. And its ability is perception: it understands images.",
+   "cap": "One task: *ANI*. It understands images: *perception*.",
+   "head": {
+    "small": "Exam example",
+    "big": "Which kind is it?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "sf",
+      "type": "icon",
+      "name": "scan-face",
+      "x": 380,
+      "y": 510,
+      "size": 300,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e1",
+      "type": "arrow",
+      "from": [
+       580,
+       460
+      ],
+      "to": [
+       820,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 840.0,
+      "y": 330,
+      "w": 580,
+      "h": 130,
+      "value": "narrow: ANI",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "e2",
+      "type": "arrow",
+      "from": [
+       580,
+       560
+      ],
+      "to": [
+       820,
+       640
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 840.0,
+      "y": 580,
+      "w": 580,
+      "h": 130,
+      "value": "perception",
+      "size": 64,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap: a chatbot talks about everything, so it looks general. But it can't do everything a human can. So it's still narrow.",
+   "cap": "A chatbot *looks* general. It is still *narrow*.",
+   "head": {
+    "small": "Watch out",
+    "big": "It talks about everything",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "cb",
+      "type": "icon",
+      "name": "message-circle",
+      "x": 380,
+      "y": 520,
+      "size": 280,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "w1",
+      "type": "box",
+      "x": 840.0,
+      "y": 340,
+      "w": 580,
+      "h": 130,
+      "value": "general: AGI",
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "w1"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "w2",
+      "type": "box",
+      "x": 840.0,
+      "y": 590,
+      "w": 580,
+      "h": 130,
+      "value": "narrow: ANI",
+      "size": 64,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So AI simulates human intelligence. Algorithms, data and hardware made it possible. And today, it's always narrow.",
+   "cap": "Simulates intelligence. Three ingredients. Today: *always narrow*.",
+   "head": {
+    "small": "Remember",
+    "big": "Three things to write",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "simulates human intelligence",
+      "x": 200,
+      "y": 390,
+      "size": 72,
+      "align": "left",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "algorithms + data + hardware",
+      "x": 200,
+      "y": 550,
+      "size": 72,
+      "align": "left",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "today: only ANI",
+      "x": 200,
+      "y": 710,
+      "size": 72,
+      "align": "left",
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "AI means that machines simulate human intelligence. The idea is from the 1950s, but it needed algorithms, a lot of data and fast hardware together. Everything we have today is narrow AI: good at specific tasks.",
+  "remember": [
+   "Definition: **the simulation of human intelligence processes by machines**. Term coined by **John McCarthy, 1955**.",
+   "**ANI** narrow (specific tasks, exists), **AGI** general (anything a human can do, does not exist yet), **ASI** superhuman (far above the best minds, hypothetical).",
+   "Narrow AI can do: **learning** (improves over time), **perception** (images, speech), **cognition** (uses knowledge, answers questions)."
+  ],
+  "trap": "Calling a chatbot AGI because it can talk about any topic. It still can't do everything a human can. Also: if asked “why now?”, don't only write “computers got faster”. Name data and algorithms too.",
+  "check": {
+   "q": "A phone turns your speech into text. (a) ANI, AGI or ASI? (b) Learning, perception or cognition? (c) Name the three factors that made it possible.",
+   "a": "(a) **ANI**: one specific task. (b) **Perception**: it understands speech. (c) **Data** (many recordings), **hardware** (fast processors) and **algorithms** (deep learning)."
+  }
+ }
+}

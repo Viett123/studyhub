@@ -1,0 +1,1279 @@
+{
+ "id": "ics-S1",
+ "course": "ics",
+ "topic": "S1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Organisation vs architecture",
+ "part": null,
+ "end": {
+  "small": "Intro CS S1",
+  "big": "Organisation vs architecture",
+  "next": "Next: the level hierarchy"
+ },
+ "lines": [
+  {
+   "say": "A likely exam question: what's the difference between computer organisation and computer architecture? They sound alike. A car makes it easy.",
+   "cap": "*Architecture* or *organisation*? A car makes it easy.",
+   "head": {
+    "small": "The question",
+    "big": "Two words that sound alike"
+   },
+   "do": [
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "architecture",
+      "x": 430,
+      "y": 470,
+      "size": 96,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "o",
+      "type": "text",
+      "text": "organisation",
+      "x": 1490,
+      "y": 470,
+      "size": 96,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "o",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.68,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "car",
+      "type": "icon",
+      "name": "car",
+      "x": 960,
+      "y": 600,
+      "size": 330,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A driver uses the steering wheel and the pedals. That's all you need to know to drive.",
+   "cap": "What the driver *sees and uses*: wheel, pedals",
+   "head": {
+    "small": "The idea",
+    "big": "Outside and inside"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L",
+      "type": "shape",
+      "kind": "rect",
+      "w": 800,
+      "h": 490,
+      "x": 520,
+      "y": 497,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "Lh",
+      "type": "text",
+      "text": "what the driver uses",
+      "x": 520,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "kind": "ellipse",
+      "r": 108,
+      "x": 340,
+      "y": 525,
+      "color": "ink",
+      "fill": 0.04
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "w1",
+      "type": "shape",
+      "kind": "ellipse",
+      "r": 30,
+      "x": 340,
+      "y": 525,
+      "color": "ink",
+      "fill": 0.25,
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        235,
+        525
+       ],
+       [
+        310,
+        525
+       ]
+      ],
+      "color": "ink",
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        370,
+        525
+       ],
+       [
+        445,
+        525
+       ]
+      ],
+      "color": "ink",
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "w4",
+      "type": "line",
+      "pts": [
+       [
+        340,
+        555
+       ],
+       [
+        340,
+        630
+       ]
+      ],
+      "color": "ink",
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "wl",
+      "type": "text",
+      "text": "steering wheel",
+      "x": 340,
+      "y": 699,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 590,
+      "y": 440,
+      "w": 70,
+      "h": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 710,
+      "y": 440,
+      "w": 70,
+      "h": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "pedals",
+      "x": 685,
+      "y": 699,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Under the hood sits the engine. It does the real work, and the driver never touches it.",
+   "cap": "Under the hood: *how it really works*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "R",
+      "type": "shape",
+      "kind": "rect",
+      "w": 800,
+      "h": 490,
+      "x": 1400,
+      "y": 497,
+      "color": 2
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "Rh",
+      "type": "text",
+      "text": "under the hood",
+      "x": 1400,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "cog",
+      "x": 1400,
+      "y": 530,
+      "size": 240
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "el",
+      "type": "text",
+      "text": "petrol engine",
+      "x": 1400,
+      "y": 712,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "R",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now swap the petrol engine for an electric one. The wheel and the pedals stay, so you drive exactly as before.",
+   "cap": "New engine inside, *same wheel and pedals* outside",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "rm",
+     {
+      "id": [
+       "e",
+       "el"
+      ]
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "e2",
+      "type": "icon",
+      "name": "zap",
+      "x": 1400,
+      "y": 530,
+      "size": 240,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "el2",
+      "type": "text",
+      "text": "electric engine",
+      "x": 1400,
+      "y": 712,
+      "size": 50,
+      "align": "center"
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "p1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "p2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In a computer, the driver is the programmer. Everything the programmer sees is the architecture.",
+   "cap": "*Architecture*: what the *programmer* sees",
+   "head": {
+    "small": "In a computer",
+    "big": "The driver is the programmer"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "L",
+       "R"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "Lh",
+      "type": "text",
+      "text": "what the programmer sees",
+      "x": 520,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "Rh",
+      "type": "text",
+      "text": "?",
+      "x": 1400,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "Lh",
+      "text": "Architecture",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "L",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, the instruction set: all the commands this machine understands. Then how many bits a number has, and how memory is addressed.",
+   "cap": "*Instruction set*, number of bits for data, addressing",
+   "do": [
+    [
+     0.06,
+     "add",
+     {
+      "id": "i1",
+      "type": "box",
+      "x": 190,
+      "y": 385,
+      "w": 660,
+      "h": 100,
+      "value": "instruction set",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "i2",
+      "type": "box",
+      "x": 190,
+      "y": 505,
+      "w": 660,
+      "h": 100,
+      "value": "bits for data",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "i3",
+      "type": "box",
+      "x": 190,
+      "y": 625,
+      "w": 660,
+      "h": 100,
+      "value": "addressing",
+      "size": 54,
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How the hardware does it is the organisation: control signals, and the kind of memory chips. The programmer doesn't see any of that.",
+   "cap": "*Organisation*: how the *hardware* does it, invisible to the programmer",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "R",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "Rh",
+      "text": "Organisation",
+      "color": 2
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "j1",
+      "type": "box",
+      "x": 1070,
+      "y": 385,
+      "w": 660,
+      "h": 100,
+      "value": "control signals",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "j2",
+      "type": "box",
+      "x": 1070,
+      "y": 505,
+      "w": 660,
+      "h": 100,
+      "value": "kind of memory",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take one command: multiply. That the command exists is architecture. One chip has a special circuit for it, another just adds again and again. That's organisation.",
+   "cap": "The command *exists*: architecture. *How* it is done: organisation",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "L",
+       "R",
+       "Lh",
+       "Rh"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "4 × 3",
+      "x": 520,
+      "y": 590,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "Lh",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1230,
+      "y": 510,
+      "size": 190,
+      "color": 2,
+      "label": "circuit",
+      "ls": 48
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "3+3+3+3",
+      "x": 1590,
+      "y": 530,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "adding",
+      "x": 1590,
+      "y": 650,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "Rh",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a program could do that adding too. Whatever hardware can do, software can do, and the other way round.",
+   "cap": "What hardware can do, *software* can do, and vice versa",
+   "head": {
+    "small": "A principle",
+    "big": "Hardware and software can swap"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "S",
+      "type": "box",
+      "x": 200,
+      "y": 350,
+      "w": 560,
+      "h": 250,
+      "value": "software: a loop that adds",
+      "size": 62,
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "H",
+      "type": "box",
+      "x": 1160,
+      "y": 350,
+      "w": 560,
+      "h": 250,
+      "value": "hardware: a circuit",
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "x1",
+      "type": "arrow",
+      "from": [
+       785,
+       430
+      ],
+      "to": [
+       1135,
+       430
+      ],
+      "width": 9
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "x2",
+      "type": "arrow",
+      "from": [
+       1135,
+       520
+      ],
+      "to": [
+       785,
+       520
+      ],
+      "width": 9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the equivalence of hardware and software. You choose: hardware is faster, software is cheaper to change.",
+   "cap": "*Equivalence of hardware and software*: choose by speed, cost, flexibility",
+   "gap": 0.9,
+   "do": [
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "faster",
+      "x": 1440,
+      "y": 700,
+      "size": 68,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "easier to change",
+      "x": 480,
+      "y": 700,
+      "size": 68,
+      "align": "center",
+      "color": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One small calculation belongs here. A clock ticks inside the computer, and the frequency says how many ticks fit in one second.",
+   "cap": "*Frequency*: clock ticks per second (Hz)",
+   "head": {
+    "small": "Calculation",
+    "big": "How long is one tick?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "k",
+      "type": "wave",
+      "bits": "0101010101",
+      "cellw": 130,
+      "h": 120,
+      "x": 310,
+      "y": 330,
+      "label": "clock",
+      "n": 1,
+      "grid": false
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "k",
+      "n": 2
+     }
+    ],
+    [
+     0.34,
+     "set",
+     {
+      "id": "k",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "k",
+      "n": 4
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "k",
+      "n": 5
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "k",
+      "n": 6
+     }
+    ],
+    [
+     0.5800000000000001,
+     "set",
+     {
+      "id": "k",
+      "n": 7
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "k",
+      "n": 8
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "k",
+      "n": 9
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "k",
+      "n": 10
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "k",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four gigahertz is four billion ticks per second. So one tick takes one second, divided by four billion.",
+   "cap": "Cycle time = 1 / frequency",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "br",
+      "type": "line",
+      "pts": [
+       [
+        440,
+        480
+       ],
+       [
+        440,
+        500
+       ],
+       [
+        700,
+        500
+       ],
+       [
+        700,
+        480
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "brt",
+      "type": "text",
+      "text": "1 cycle",
+      "x": 570,
+      "y": 560,
+      "size": 50,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "T=\\frac{1}{f}=\\frac{1}{4\\times 10^{9}}\\ \\text{s}",
+      "x": 900,
+      "y": 720,
+      "size": 92,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One divided by four is zero point two five. And a billionth of a second is a nanosecond. So: zero point two five nanoseconds.",
+   "cap": "$\\frac{1}{4\\times10^9}$ s $=0.25\\times10^{-9}$ s $=$ *0.25 ns*",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "s",
+      "tex": "T=0.25\\times 10^{-9}\\ \\text{s}"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "s",
+      "tex": "T=0.25\\times 10^{-9}\\ \\text{s}=\\color{green}{0.25\\ \\text{ns}}"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Careful with giga. For speeds it's ten to the nine. For memory, it's two to the thirty, a bit more.",
+   "cap": "*Giga*: $10^9$ for speed, $2^{30}$ for memory",
+   "head": {
+    "small": "Watch out",
+    "big": "Two kinds of giga",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "speeds, disks",
+        "memory"
+       ],
+       [
+        "Kilo",
+        "$10^3$",
+        "$2^{10}$"
+       ],
+       [
+        "Mega",
+        "$10^6$",
+        "$2^{20}$"
+       ],
+       [
+        "Giga",
+        "$10^9$",
+        "$2^{30}$"
+       ]
+      ],
+      "x": 360,
+      "y": 300,
+      "size": 68,
+      "rowh": 116,
+      "colw": [
+       360,
+       420,
+       420
+      ]
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, architecture is what the programmer sees. Organisation is how it works inside. Give one example of each, and you have the full answer.",
+   "cap": "Architecture: *what you see*. Organisation: *how it works inside*",
+   "head": {
+    "small": "Remember",
+    "big": "Seen, or hidden inside",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L",
+      "type": "shape",
+      "kind": "rect",
+      "w": 800,
+      "h": 490,
+      "x": 520,
+      "y": 497,
+      "color": 0
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "R",
+      "type": "shape",
+      "kind": "rect",
+      "w": 800,
+      "h": 490,
+      "x": 1400,
+      "y": 497,
+      "color": 2
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "Lh",
+      "type": "text",
+      "text": "Architecture",
+      "x": 520,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "what you see",
+      "x": 520,
+      "y": 500,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "Rh",
+      "type": "text",
+      "text": "Organisation",
+      "x": 1400,
+      "y": 335,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "how it works inside",
+      "x": 1400,
+      "y": 500,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "i1",
+      "type": "box",
+      "x": 190,
+      "y": 580,
+      "w": 660,
+      "h": 100,
+      "value": "e.g. instruction set",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "j1",
+      "type": "box",
+      "x": 1070,
+      "y": 580,
+      "w": 660,
+      "h": 100,
+      "value": "e.g. control signals",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "Architecture is the machine as the programmer sees it (like wheel and pedals). Organisation is how the hardware makes that work (like the engine). Two computers can share one architecture and have a different organisation.",
+  "remember": [
+   "Architecture: instruction set, number of bits for data, addressing. Organisation: control signals, memory technology.",
+   "Equivalence of hardware and software: anything one can do, the other can do too. The choice depends on speed, cost and flexibility.",
+   "Cycle time = 1 / frequency. 1 GHz → 1 ns, 4 GHz → 0.25 ns."
+  ],
+  "trap": "Swapping the two words. Ask: does the programmer have to know it? Yes = architecture, no = organisation.",
+  "check": {
+   "q": "Architecture or organisation: (a) the machine has a divide instruction, (b) the main memory uses a new kind of chip? And how long is one cycle of a 1.6 GHz processor?",
+   "a": "(a) **Architecture**: the programmer can use it. (b) **Organisation**: the programmer does not see it. Cycle time = 1 / (1.6 × 10⁹) s = 0.625 × 10⁻⁹ s = **0.625 ns**."
+  }
+ }
+}

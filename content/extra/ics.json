@@ -225,6 +225,44 @@
       "2 pts: carry in ≠ carry out, so overflow"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "D2a",
+     "src": "content/media/reels/ics-D2a.mp4",
+     "title": "Negative numbers in binary",
+     "part": "Part 1 of 2",
+     "sec": 138,
+     "understand": "−37 is the pattern that gives zero when you add it to +37. A number plus its flipped bits is all ones, and one more rolls over to all zeros. So flip + 1 is the negative number.",
+     "remember": [
+      "Signed magnitude: set the sign bit to 1. One's complement: flip all bits. Two's complement: flip all bits, then + 1.",
+      "Two's complement is used because it has **one zero** and plain addition works. The other two forms have +0 and −0.",
+      "Range of n bits in two's complement: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits: −128 to 127."
+     ],
+     "trap": "Flipping before the number has all 8 bits. 37 = 100101 has only 6 bits: write 0010 0101 first, then flip. And positive numbers are not flipped at all.",
+     "check": [
+      "Write −44 in 8-bit signed magnitude, one's complement and two's complement.",
+      "+44 = 32 + 8 + 4 = 0010 1100. Signed magnitude: **1010 1100**. One's complement: **1101 0011**. Two's complement: 1101 0011 + 1 = **1101 0100**. Check: the leftmost bit counts −128, so −128 + 64 + 16 + 4 = −44."
+     ]
+    },
+    {
+     "id": "D2b",
+     "src": "content/media/reels/ics-D2b.mp4",
+     "title": "Overflow",
+     "part": "Part 2 of 2",
+     "sec": 122,
+     "understand": "Overflow means the true result does not fit in the number of bits. In 8-bit two's complement everything outside −128 … 127 wraps around to the other end, so the sign comes out wrong.",
+     "remember": [
+      "Add normally and drop the carry that leaves the leftmost bit.",
+      "Overflow exactly when carry **into** the sign bit ≠ carry **out** of it.",
+      "Quick check: + and + giving −, or − and − giving +. A plus and a minus never overflow."
+     ],
+     "trap": "Calling every carry out of the leftmost bit an overflow. 23 + (−9) has a carry out and is still correct, because a carry also went in.",
+     "check": [
+      "Compute (−100) + (−40) in 8-bit two's complement. Is there overflow? Give the carry in and the carry out.",
+      "−100 = 1001 1100, −40 = 1101 1000. Sum: 1 0111 0100, drop the 9th bit: 0111 0100 = **116**. Carry in = 0, carry out = 1: different, so **overflow**. Two negatives gave a positive, and −140 is below −128."
+     ]
+    }
    ]
   },
   "F1": {
@@ -356,6 +394,25 @@
       "1 pt: foundational = logic, problem solving, creativity",
       "1 pt: contrast with learning one tool (vocational)",
       "1 pt: Ada Lovelace, 1843"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "F1",
+     "src": "content/media/reels/ics-F1.mp4",
+     "title": "Six computing disciplines",
+     "sec": 138,
+     "understand": "Six disciplines share the work along one line, from hardware to organisation. Each one starts where the one before stops: circuit, device, algorithm, large software, running technology, use for the organisation.",
+     "remember": [
+      "**EE** circuits and signals. **CE** builds computers and devices, hardware plus software. **CS** algorithms, new ways to solve problems.",
+      "**SE** large software that is reliable, efficient, affordable and meets the requirements. **IT** meets an organisation's technology needs. **IS** joins IT and business processes to reach business goals.",
+      "**IT = technology first. IS = information and business first.**"
+     ],
+     "trap": "Choosing by a single word in the question, for example CE because a plane contains hardware. Choose by the main worry, and give the reason.",
+     "check": [
+      "A supermarket chain. Which discipline fits best, and why? (a) Designing the chip in the self-checkout machine. (b) Repairing the shop's Wi-Fi and tills. (c) Using sales data to decide what each shop should order.",
+      "(a) **CE**: builds computer-based devices. (b) **IT**: keeps the technology running. (c) **IS**: uses information to reach a business goal."
      ]
     }
    ]
@@ -536,6 +593,25 @@
       "1 pt: 6 doublings",
       "1 pt: 32 billion",
       "1 pt: $16 billion with 3 doublings"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "F2",
+     "src": "content/media/reels/ics-F2.mp4",
+     "title": "Four generations of computers",
+     "sec": 124,
+     "understand": "Every computer is built from switches. Each generation found a better way to make them: glass tubes, single transistors, many transistors on a chip, and then a whole processor on one chip.",
+     "remember": [
+      "1st vacuum tubes, 2nd transistors, 3rd integrated circuits, 4th VLSI and microprocessors. The slides differ a little on the years, so name the **technology** first.",
+      "Moore's law: transistors per chip double about every 18 months. New number = start × 2^(months ÷ 18).",
+      "Rock's law: the cost of a chip factory doubles every 4 years."
+     ],
+     "trap": "Multiplying by the number of doublings. Six doublings are × 2⁶ = × 64, not × 6.",
+     "check": [
+      "A chip has 100 million transistors. How many after 6 years (Moore, 18 months)? And what does a 5 billion dollar chip factory cost after 8 years (Rock)?",
+      "6 years = 72 months, 72 ÷ 18 = 4 doublings: 100 million × 2⁴ = **1.6 billion**. 8 years = 2 doublings of 4 years: 5 × 2² = **20 billion dollars**."
      ]
     }
    ]
@@ -727,6 +803,25 @@
       "1 pt: basic operation with example",
       "1 pt: conditional with example",
       "1 pt: repeat with example"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "A1",
+     "src": "content/media/reels/ics-A1.mp4",
+     "title": "What counts as an algorithm",
+     "sec": 116,
+     "understand": "An algorithm is a list of steps that even a machine without common sense can follow to the end. The three tests check exactly this: one meaning, doable, it stops.",
+     "remember": [
+      "Three conditions: **well-ordered and unambiguous**, **effectively computable**, **terminates**.",
+      "Program = a representation of an algorithm. Programming = developing a program. Software = programs and algorithms. Hardware = equipment.",
+      "Computer science is the study of algorithms."
+     ],
+     "trap": "Calling every numbered list an algorithm. \"Wet hair, lather, rinse, repeat\" never terminates, so it is not one.",
+     "check": [
+      "\"1. Set x to 10. 2. Subtract 3 from x. 3. If x is not 0, go to step 2. 4. Print x.\" Is this an algorithm? Check all three conditions.",
+      "**No.** The steps are clear and doable, but it does not terminate: x is 7, 4, 1, −2, ... and never exactly 0. Repair: \"if x > 0, go to step 2\". Then it stops at −2."
      ]
     }
    ]
@@ -946,6 +1041,25 @@
       "1 pt: sequence and repetition named"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "A2",
+     "src": "content/media/reels/ics-A2.mp4",
+     "title": "Pseudocode and flowcharts",
+     "sec": 104,
+     "understand": "A flowchart draws an algorithm, pseudocode writes it in words. A loop is an arrow that goes back, and the diamond decides when it stops. If the diamond comes first, the body may never run.",
+     "remember": [
+      "Symbols: **rounded** = start or end, **parallelogram** = input or output, **rectangle** = process, **diamond** = decision (two exits).",
+      "Structures: **sequence, decision, repetition, case**.",
+      "**Pre-test** (while): 0 or more runs. **Post-test** (do-while): at least 1 run."
+     ],
+     "trap": "Answering 0 runs for both loops when the condition is false at the start. The post-test loop still runs once. Also check that something inside the loop changes the condition, or it never ends.",
+     "check": [
+      "x = 6, y = 6. The body is “print x, add 1 to x”, the condition is x < y. What do the pre-test and the post-test loop print? And which symbol do you use for “print x”?",
+      "Pre-test: 6 < 6 is false, so it prints **nothing** (0 runs). Post-test: it prints **6**, then x = 7 and 7 < 6 is false (1 run). “Print x” is output, so a **parallelogram**."
+     ]
+    }
    ]
   },
   "S1": {
@@ -1135,6 +1249,25 @@
       "1 pt: about 232.8 GB and the powers-of-10 for disks rule"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "S1",
+     "src": "content/media/reels/ics-S1.mp4",
+     "title": "Organisation vs architecture",
+     "sec": 120,
+     "understand": "Architecture is the machine as the programmer sees it (like wheel and pedals). Organisation is how the hardware makes that work (like the engine). Two computers can share one architecture and have a different organisation.",
+     "remember": [
+      "Architecture: instruction set, number of bits for data, addressing. Organisation: control signals, memory technology.",
+      "Equivalence of hardware and software: anything one can do, the other can do too. The choice depends on speed, cost and flexibility.",
+      "Cycle time = 1 / frequency. 1 GHz → 1 ns, 4 GHz → 0.25 ns."
+     ],
+     "trap": "Swapping the two words. Ask: does the programmer have to know it? Yes = architecture, no = organisation.",
+     "check": [
+      "Architecture or organisation: (a) the machine has a divide instruction, (b) the main memory uses a new kind of chip? And how long is one cycle of a 1.6 GHz processor?",
+      "(a) **Architecture**: the programmer can use it. (b) **Organisation**: the programmer does not see it. Cycle time = 1 / (1.6 × 10⁹) s = 0.625 × 10⁻⁹ s = **0.625 ns**."
+     ]
+    }
    ]
   },
   "S2": {
@@ -1275,6 +1408,25 @@
       "1 pt: hardwired description",
       "1 pt: advantage of microprogrammed (flexible)",
       "1 pt: advantage of hardwired (fast)"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "S2",
+     "src": "content/media/reels/ics-S2.mp4",
+     "title": "The seven levels of a computer",
+     "sec": 128,
+     "understand": "A computer is a stack of seven levels. You give an order at the top, each level passes it on to the one below in simpler steps, and at the bottom the gates do the real work.",
+     "remember": [
+      "6 User, 5 High-level language, 4 Assembly language, 3 System software (OS), 2 Machine (ISA, instruction set architecture), 1 Control, 0 Digital logic.",
+      "**Virtual machine**: each level acts like a machine with its own instructions, uses the levels below and hides their details.",
+      "Control unit: **hardwired** = fast, hard to change. **Microprogrammed** = flexible, slower."
+     ],
+     "trap": "Putting the operating system at the top or above assembly. System software is level 3, below the languages.",
+     "check": [
+      "At which level do these live: a C++ program, a NAND gate, the control unit, the set of machine instructions of a processor? What does level 4 hide from level 5?",
+      "C++ program: **5**. NAND gate: **0**. Control unit: **1**. Machine instructions (ISA): **2**. Level 4 hides the details below: someone who writes C++ doesn't need to know the assembly commands, the machine code or the gates."
      ]
     }
    ]
@@ -1431,6 +1583,25 @@
       "1 pt: the CPU waits",
       "1 pt: a valid remedy (cache)",
       "1 pt: multicore: several cores/multitasking/threads"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "S3",
+     "src": "content/media/reels/ics-S3.mp4",
+     "title": "The von Neumann model",
+     "sec": 148,
+     "understand": "A von Neumann computer keeps its program in the same memory as its data. The CPU takes the instructions out one by one, and everything has to cross the one path between CPU and memory.",
+     "remember": [
+      "Four characteristics: **three systems** (CPU, main memory, I/O), **program and data in the same memory**, **sequential** instructions, **one path** between CPU and memory (the bottleneck).",
+      "The cycle: **fetch** the instruction (program counter), **decode** it, **fetch the operands** into registers, **execute** it in the ALU and store the result.",
+      "A **cache**, a small fast memory next to the CPU, eases the bottleneck. A faster CPU does not."
+     ],
+     "trap": "Saying the program counter holds the instruction. It holds the **address** of the next instruction, for example 10, not ADD 13, 14.",
+     "check": [
+      "Box 20 holds SUB 22, 23 (box 22 minus box 23), box 22 holds 8, box 23 holds 5, and the program counter is 20. Go through the four steps. How often is the path between CPU and memory used, if the result stays in a register?",
+      "1) Fetch SUB 22, 23 from box 20; the counter becomes 21. 2) Decode: subtract box 23 from box 22. 3) Fetch the operands 8 and 5 into registers. 4) The ALU calculates 8 − 5 = **3** and puts it in a register. The path is used **3 times**: one instruction and two operands."
      ]
     }
    ]
@@ -1624,6 +1795,44 @@
       "1 pt: 0.1011",
       "1 pt: grouping in fours",
       "1 pt: D6.A"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "D1a",
+     "src": "content/media/reels/ics-D1a.mp4",
+     "title": "Decimal, binary, hex",
+     "part": "Part 1 of 2",
+     "sec": 114,
+     "understand": "A digit is worth more the further left it stands: 10 times per place in decimal, 2 times in binary, 16 times in hex. Dividing by the base cuts off the last digit, and the remainder is that digit.",
+     "remember": [
+      "Decimal → base r: divide by r until 0, read the remainders **from bottom to top**.",
+      "Binary → decimal: add the place values (128, 64, 32, 16, 8, 4, 2, 1) that have a 1.",
+      "Binary → hex: groups of **4** bits. Binary → octal: groups of **3** bits. Start at the right, pad with zeros on the left."
+     ],
+     "trap": "Reading the remainders from top to bottom, or cutting the groups from the left.",
+     "check": [
+      "Convert 201 to binary, hexadecimal and octal.",
+      "201 ÷ 2 again and again gives the remainders 1, 0, 0, 1, 0, 0, 1, 1. Read upwards: **1100 1001**. Fours: 1100 | 1001 = **C9**. Threes: 011 | 001 | 001 = **311**. Check: 12 · 16 + 9 = 201."
+     ]
+    },
+    {
+     "id": "D1b",
+     "src": "content/media/reels/ics-D1b.mp4",
+     "title": "Fractions and other bases",
+     "part": "Part 2 of 2",
+     "sec": 105,
+     "understand": "After the point every place is worth half of the one before: 1/2, 1/4, 1/8, ... Multiplying by the base pushes the first digit after the point out in front, so the whole parts are the digits.",
+     "remember": [
+      "Fraction → base r: multiply by r, write down the whole part, go on with the rest. Read **top to bottom**.",
+      "Whole number → base r: divide by r, write down the remainder. Read **bottom to top**.",
+      "For a number like 26.3125, convert the two parts separately. Some fractions never end (0.1 in binary): stop after the number of digits you are asked for."
+     ],
+     "trap": "Keeping the whole part when you multiply again. After 1.375, go on with 0.375 only.",
+     "check": [
+      "Convert 26.3125 to binary.",
+      "26 ÷ 2 gives the remainders 0, 1, 0, 1, 1, read upwards: 11010. 0.3125 × 2 = **0**.625, 0.625 × 2 = **1**.25, 0.25 × 2 = **0**.5, 0.5 × 2 = **1**.0, read downwards: .0101. Result: **11010.0101**."
      ]
     }
    ]
@@ -1834,6 +2043,44 @@
       "1 pt: bias lets negative exponents be stored"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "D3a",
+     "src": "content/media/reels/ics-D3a.mp4",
+     "title": "IEEE 754: writing a number",
+     "part": "Part 1 of 2",
+     "sec": 117,
+     "understand": "IEEE 754 is scientific notation in binary. Write the number as 1.xxx × 2ᵉ and store three things: the sign, how far the point moved (e + 127), and the digits after the point.",
+     "remember": [
+      "Single precision: 1 sign bit, 8 exponent bits (bias 127), 23 significand bits. Double: 1, 11 (bias 1023), 52.",
+      "The bias makes every stored exponent non-negative: store e + 127.",
+      "The leading 1 is always there, so it is **not stored** (hidden or implied 1)."
+     ],
+     "trap": "Storing the leading 1 in the significand, or forgetting to add 127 to the exponent.",
+     "check": [
+      "Encode −20.5 in IEEE 754 single precision. Give the three fields and the hex.",
+      "20.5 = 10100.1₂ = 1.01001 × 2⁴. Sign **1**. Exponent 4 + 127 = 131 = **1000 0011**. Significand **01001** and then 18 zeros. Bits: 1100 0001 1010 0100 0000 … = **0xC1A40000**."
+     ]
+    },
+    {
+     "id": "D3b",
+     "src": "content/media/reels/ics-D3b.mp4",
+     "title": "IEEE 754: reading it back",
+     "part": "Part 2 of 2",
+     "sec": 107,
+     "understand": "Reading IEEE 754 is the writing recipe backwards: cut the 32 bits into three fields, undo the + 127, put the hidden 1 back in front, then move the point.",
+     "remember": [
+      "Hex to bits: 4 bits per digit. Then cut **1 | 8 | 23**.",
+      "Real exponent e = exponent field − 127.",
+      "Value = ± 1.(significand digits) × 2ᵉ. Positive e moves the point right, negative e left."
+     ],
+     "trap": "Forgetting the hidden 1: 0x40A00000 would give 0.25 × 4 = 1 instead of 1.25 × 4 = 5.",
+     "check": [
+      "Which decimal number is 0xC2280000 in IEEE 754 single precision?",
+      "1100 0010 0010 1000 0000 … → sign **1**, exponent 1000 0100 = 132, so e = 132 − 127 = **5**, digits 0101. 1.0101₂ × 2⁵ = 101010₂ = 32 + 8 + 2 = 42. The number is **−42**."
+     ]
+    }
    ]
   },
   "D4": {
@@ -1979,6 +2226,25 @@
       "1 pt: even parity bit 0 and odd parity bit 1",
       "2 pts: five 1s, error detected, with reason",
       "1 pt: a valid limitation"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "D4",
+     "src": "content/media/reels/ics-D4.mp4",
+     "title": "Character codes and parity",
+     "sec": 113,
+     "understand": "A character code is an agreed list: every character has a number, and the number is sent as bits. A parity bit makes the number of 1s even (or odd), so the receiver can see that one bit was flipped.",
+     "remember": [
+      "In the order of the slides: BCD (4 bits per digit), EBCDIC (8 bits, IBM), ASCII (7 bits), Unicode (16 bits on the slides, every language). Real Unicode is larger today.",
+      "ASCII: A = 65, a = 97, so a small letter is the capital + 32.",
+      "Even parity: the bit makes the total number of 1s even. Odd parity: always the opposite bit."
+     ],
+     "trap": "Believing parity finds every error. It detects one flipped bit (any odd number), misses two, and cannot say which bit is wrong. And BCD is not binary: 25 in BCD is 0010 0101.",
+     "check": [
+      "Find the even and the odd parity bit for 1010111. Then: a receiver with even parity gets 11000101 (parity bit included). Is an error detected?",
+      "1010111 has five 1s: even parity bit **1**, odd parity bit **0**. 11000101 has four 1s, which is even: **no error detected** (two flipped bits would still be possible)."
      ]
     }
    ]
@@ -2137,6 +2403,44 @@
       "2 pts: (xy)' = x' + y' with the swap explained"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "L1a",
+     "src": "content/media/reels/ics-L1a.mp4",
+     "title": "Boolean algebra and DeMorgan",
+     "part": "Part 1 of 2",
+     "sec": 123,
+     "understand": "AND is two switches in a row, OR is two switches side by side, NOT flips the value. DeMorgan answers when the lamp is off: in a row one open switch is enough, side by side both must be open.",
+     "remember": [
+      "Order without brackets: **NOT, then AND, then OR**.",
+      "DeMorgan: **(xy)' = x' + y'** and **(x + y)' = x'y'**. Break the bar, change the sign.",
+      "Useful laws: 1 + y = 1, x + x' = 1, xx' = 0, **x + xy = x** (absorption)."
+     ],
+     "trap": "Writing (xy)' = x'y'. With x = 0, y = 1 the left side is 1 and the right side is 0. The sign must change: x' + y'.",
+     "check": [
+      "Find the complement of G = (x + y')z and simplify it as far as DeMorgan lets you.",
+      "The last operation is the AND, so break there: G' = (x + y')' + z'. Then (x + y')' = x' · y'' = x'y. So **G' = x'y + z'**. Check with x = 1, y = 1, z = 1: G = 1 and G' = 0 + 0 = 0."
+     ]
+    },
+    {
+     "id": "L1b",
+     "src": "content/media/reels/ics-L1b.mp4",
+     "title": "From truth table to formula",
+     "part": "Part 2 of 2",
+     "sec": 117,
+     "understand": "Each row with F = 1 gets its own AND term, a guard that is 1 in exactly that row. F is 1 when one of the guards says yes, so the terms are joined with OR.",
+     "remember": [
+      "**SOP**: rows with F = 1. A 1 keeps the letter plain, a 0 gives it a bar. AND inside a term, OR between the terms.",
+      "**Canonical** means: every variable appears in every term, one term per row. Don't simplify if the question asks for this form.",
+      "**POS**: rows with F = 0, bars the other way round (on the ones), OR inside a bracket, AND between the brackets."
+     ],
+     "trap": "Writing xy'z' for row 011. That term is 1 for 100. Row 011 needs x'yz: the bar goes on the 0.",
+     "check": [
+      "F(x, y, z) is 1 exactly on the rows 000, 100 and 110. Write F in canonical SOP form. Which POS bracket belongs to row 001?",
+      "F = **x'y'z' + xy'z' + xyz'**. Row 001 has F = 0; its bracket must be 0 there, so x and y stay plain and z gets the bar: **(x + y + z')**."
+     ]
+    }
    ]
   },
   "L2": {
@@ -2280,6 +2584,25 @@
       "1 pt: AND and OR",
       "1 pt: XOR = 1 when inputs differ",
       "1 pt: valid use (adder or parity)"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "L2",
+     "src": "content/media/reels/ics-L2.mp4",
+     "title": "Gates, and why NAND can do it all",
+     "sec": 113,
+     "understand": "Every Boolean function can be written with NOT, AND and OR. All three can be built from NAND gates alone, so NAND alone is enough for any circuit.",
+     "remember": [
+      "NAND is the opposite of AND: it is **0 only when both inputs are 1**. XOR is 1 when the inputs **differ**.",
+      "NOT x = NAND(x, x). x AND y = NAND, then NOT (**2 NANDs**). x OR y = NOT x and NOT y into a NAND (**3 NANDs**).",
+      "**Universal**: any Boolean function can be built from this one kind of gate. True for NAND and for NOR."
+     ],
+     "trap": "Taking one NAND for an AND. A single NAND gives the opposite, so you need a second one as a NOT behind it.",
+     "check": [
+      "Do the same with NOR (1 only when both inputs are 0): build NOT x, x OR y and x AND y from NOR gates only.",
+      "NOT x = **NOR(x, x)**. x OR y = a NOR, then a NOT: **NOR(NOR(x, y), NOR(x, y))**. x AND y: flip both inputs first: **NOR(NOR(x, x), NOR(y, y))**. Check 1 AND 1: NOR(0, 0) = 1."
      ]
     }
    ]
@@ -2493,6 +2816,44 @@
       "2 pts: 3 select lines with log₂ working"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "L3a",
+     "src": "content/media/reels/ics-L3a.mp4",
+     "title": "Half adder and full adder",
+     "part": "Part 1 of 2",
+     "sec": 118,
+     "understand": "Adding two bits needs a sum (1 when the bits differ, so XOR) and a carry (1 when both are 1, so AND). A full adder also adds the carry from the column before.",
+     "remember": [
+      "Half adder: **Sum = x ⊕ y, Carry = xy**.",
+      "Full adder: **Sum = x ⊕ y ⊕ z, Carry = xy + z(x ⊕ y)**, built from two half adders and an OR.",
+      "Ripple-carry adder: full adders in a chain. Slow, because each one waits for the carry of the one before."
+     ],
+     "trap": "Writing the full adder's carry as xyz. Two ones already give a carry: 1 + 1 + 0 = 10₂.",
+     "check": [
+      "A full adder gets x = 1, y = 0 and carry-in z = 1. Go through both half adders and the OR. What are Sum and Carry?",
+      "Half adder 1: 1 ⊕ 0 = 1, carry 0. Half adder 2: 1 ⊕ 1 = 0, carry 1. OR: 0 + 1 = 1. So **Sum = 0, Carry = 1**, which is 10₂ = 2 = 1 + 0 + 1."
+     ]
+    },
+    {
+     "id": "L3b",
+     "src": "content/media/reels/ics-L3b.mp4",
+     "title": "Decoder and multiplexer",
+     "part": "Part 2 of 2",
+     "sec": 115,
+     "understand": "A decoder takes a number in bits and switches on exactly the output line with that number. A multiplexer takes many data inputs and uses the number on its select lines to let exactly one of them through.",
+     "remember": [
+      "Decoder: **n inputs, 2ⁿ outputs**, exactly one is 1. Used to pick a memory location from an address.",
+      "MUX: **n data inputs, log₂ n select lines, one output**. It passes on the chosen input, whether that is 0 or 1.",
+      "Read the bits as a number, first bit = high bit, and count from 0: 110 is line 6, 101 is input I₅."
+     ],
+     "trap": "Saying a MUX output is 1 because an input was chosen. The output copies the chosen input, so it can also be 0.",
+     "check": [
+      "A decoder has 4 inputs and gets 1001. How many outputs does it have, and which one is 1? How many select lines does a 16-to-1 MUX need?",
+      "2⁴ = **16 outputs**. 1001₂ = 8 + 1 = 9, so **output 9** is 1. The MUX needs log₂ 16 = **4 select lines**."
+     ]
+    }
    ]
   },
   "L4": {
@@ -2644,6 +3005,25 @@
       "3 pts: Q sequence 1, 1, 0, 1, 0 (1 pt per two to three correct values)",
       "1 pt: SR 11 undefined",
       "1 pt: JK 11 toggles"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "L4",
+     "src": "content/media/reels/ics-L4.mp4",
+     "title": "Circuits that remember",
+     "sec": 127,
+     "understand": "A sequential circuit remembers because its output is fed back into its input. A flip-flop holds one bit and changes it only when the clock ticks.",
+     "remember": [
+      "**Combinational**: output depends only on the current inputs (adder, MUX). **Sequential**: inputs and stored state, changes on the clock (flip-flop, register, counter).",
+      "SR: 10 sets, 01 resets, 00 keeps, **11 is undefined**. JK is the same, but **11 toggles**.",
+      "D flip-flop: **Q(t+1) = D**. Q copies D at the clock edge and holds it until the next one. n of them make an n-bit register."
+     ],
+     "trap": "Letting Q follow D between two edges. Q can only change at the clock edge.",
+     "check": [
+      "A JK flip-flop starts with Q = 0. The clock ticks with (J, K) = (1, 1), (0, 0), (1, 1), (1, 0). What is Q after each tick?",
+      "Toggle: 1. No change: 1. Toggle: 0. Set: 1. So **1, 1, 0, 1**."
      ]
     }
    ]
@@ -2806,6 +3186,25 @@
       "1 pt: only ANI exists",
       "1 pt: two examples of ANI",
       "1 pt: learning, perception, cognition"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "M1",
+     "src": "content/media/reels/ics-M1.mp4",
+     "title": "What AI is, and why now",
+     "sec": 129,
+     "understand": "AI means that machines simulate human intelligence. The idea is from the 1950s, but it needed algorithms, a lot of data and fast hardware together. Everything we have today is narrow AI: good at specific tasks.",
+     "remember": [
+      "Definition: **the simulation of human intelligence processes by machines**. Term coined by **John McCarthy, 1955**.",
+      "**ANI** narrow (specific tasks, exists), **AGI** general (anything a human can do, does not exist yet), **ASI** superhuman (far above the best minds, hypothetical).",
+      "Narrow AI can do: **learning** (improves over time), **perception** (images, speech), **cognition** (uses knowledge, answers questions)."
+     ],
+     "trap": "Calling a chatbot AGI because it can talk about any topic. It still can't do everything a human can. Also: if asked “why now?”, don't only write “computers got faster”. Name data and algorithms too.",
+     "check": [
+      "A phone turns your speech into text. (a) ANI, AGI or ASI? (b) Learning, perception or cognition? (c) Name the three factors that made it possible.",
+      "(a) **ANI**: one specific task. (b) **Perception**: it understands speech. (c) **Data** (many recordings), **hardware** (fast processors) and **algorithms** (deep learning)."
      ]
     }
    ]
@@ -3029,6 +3428,44 @@
       "1 pt: (iii) clustering"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "M2a",
+     "src": "content/media/reels/ics-M2a.mp4",
+     "title": "Three ways a machine learns",
+     "part": "Part 1 of 2",
+     "sec": 130,
+     "understand": "Machine learning means the computer builds a model from training data instead of following rules you wrote. The three types differ in what the machine gets: examples with right answers, examples without answers, or rewards after it acts.",
+     "remember": [
+      "**Supervised**: labelled data. Category = **classification**, number = **regression**.",
+      "**Unsupervised**: unlabelled data. **Clustering** groups similar items, **association** finds what goes together.",
+      "**Reinforcement**: an **agent** in an **environment** has a **state**, takes an **action**, gets a **reward** or penalty, and improves its **policy**."
+     ],
+     "trap": "Calling clustering a kind of classification. Classification needs labels in the training data; clustering finds groups by itself and cannot name them. Also: logistic regression predicts a probability and is used for classification, despite its name.",
+     "check": [
+      "Name the type and the task: (a) predict a house price from 1,000 past sales, (b) decide if a photo shows a ripe or a raw tomato, using labelled photos, (c) find groups of similar songs without labels, (d) a program learns a game by winning or losing points.",
+      "(a) **Supervised, regression**: known answers, a number. (b) **Supervised, classification**: known answers, a category. (c) **Unsupervised, clustering**: no labels, groups. (d) **Reinforcement**: it learns from rewards and penalties."
+     ]
+    },
+    {
+     "id": "M2b",
+     "src": "content/media/reels/ics-M2b.mp4",
+     "title": "The seven steps of ML",
+     "part": "Part 2 of 2",
+     "sec": 108,
+     "understand": "The seven steps are one story: you can't train without clean examples and a model, you can't improve without a score, and you only use the model when the score is good.",
+     "remember": [
+      "Order: **gathering data, preparing the data, choosing a model, training, evaluation, hyperparameter tuning, prediction**.",
+      "**Training data** is what the model learns from. **Test data** is kept aside and only used to check it.",
+      "**Hyperparameters** are settings you choose (number of rounds, learning rate). The weights are learned by the model."
+     ],
+     "trap": "Evaluating on the training data. A high score there can just mean the model learned the examples by heart. Also: evaluation comes before tuning, and choosing a model comes before training.",
+     "check": [
+      "You build a spam filter. Which of the seven steps is each? (a) You delete e-mails that are saved twice. (b) You count how many unseen e-mails it sorts correctly. (c) You double the number of training rounds and train again. (d) It sorts an e-mail that arrived today.",
+      "(a) **Preparing the data** (step 2). (b) **Evaluation** (step 5). (c) **Hyperparameter tuning** (step 6). (d) **Prediction** (step 7)."
+     ]
+    }
    ]
   },
   "N1": {
@@ -3196,6 +3633,25 @@
       "2 pts: 62 weights with working",
       "1 pt: 12 biases",
       "1 pt: 74 parameters"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "N1",
+     "src": "content/media/reels/ics-N1.mp4",
+     "title": "The perceptron",
+     "sec": 150,
+     "understand": "A perceptron is one small decision: multiply each input by its weight, add everything up, add the bias, and send the sum z through an activation function. A neural network is many of these connected in layers.",
+     "remember": [
+      "ŷ = f(w₁x₁ + w₂x₂ + … + b). **ReLU**: max(0, z). **Step**: 1 if z ≥ 0, else 0. **Sigmoid**: 1 / (1 + e⁻ᶻ), always between 0 and 1.",
+      "**Weights** = product of each pair of neighbouring layers, all added up. **Biases** = one per perceptron (hidden + output).",
+      "**Learnable parameters** = weights + biases."
+     ],
+     "trap": "Counting a bias for the input nodes. They only pass numbers in, so the 4-5-3 network has 8 biases (not 12) and 43 parameters (not 47). Also: don't forget the bias when you compute z.",
+     "check": [
+      "(a) Inputs (3, 1), weights (0.2, −0.5), bias 0.3, ReLU: what is the output? (b) A network has 2 inputs, 6 hidden perceptrons and 2 outputs. How many learnable parameters?",
+      "(a) z = 3 · 0.2 + 1 · (−0.5) + 0.3 = 0.6 − 0.5 + 0.3 = 0.4. It is positive, so ReLU gives **0.4**. (b) Weights: 2 · 6 + 6 · 2 = 24. Biases: 6 + 2 = 8. Together **32**."
      ]
     }
    ]
@@ -3379,6 +3835,25 @@
       "1 pt: learning rate",
       "1 pt: backpropagation with the chain rule",
       "1 pt: subtract because the gradient points uphill"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "N2",
+     "src": "content/media/reels/ics-N2.mp4",
+     "title": "How a network learns",
+     "sec": 126,
+     "understand": "The loss says how wrong the network is. The gradient is the slope of the loss for one weight. Training takes many small steps downhill, so the loss gets smaller.",
+     "remember": [
+      "Update rule: **w ← w − η · ∂L/∂w** (η = learning rate = step size).",
+      "For ŷ = wx and L = (y − ŷ)²: **∂L/∂w = −2x(y − ŷ)**. If the question uses L = ½(y − ŷ)², the 2 disappears: −x(y − ŷ).",
+      "**Forward pass**: prediction and loss. **Backpropagation**: the gradients, from the loss backward. Then every weight is updated."
+     ],
+     "trap": "Adding the gradient instead of subtracting it. Quick check: if the prediction was too big (and x > 0), w must go down.",
+     "check": [
+      "ŷ = wx, L = (y − ŷ)², w = 2, x = 2, y = 5, η = 0.1. Do one update. Is the new prediction better?",
+      "ŷ = 4, so y − ŷ = 1. Gradient: −2 · 2 · 1 = −4. New w = 2 − 0.1 · (−4) = **2.4**. New ŷ = 4.8, closer to 5: **better**."
      ]
     }
    ]
@@ -3569,6 +4044,44 @@
       "1 pt: reduces overfitting"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "N3a",
+     "src": "content/media/reels/ics-N3a.mp4",
+     "title": "What a convolution does",
+     "part": "Part 1 of 2",
+     "sec": 116,
+     "understand": "A convolution slides a small filter over the picture. At each position it multiplies pixels by weights and adds them up. A big result means: the pattern of this filter is here.",
+     "remember": [
+      "**Weight sharing**: one filter uses the same weights at every position. So it needs far fewer weights, and finds its pattern anywhere in the picture.",
+      "**3-D activations**: each filter gives one output sheet. Stacked: width × height × depth (depth = number of filters).",
+      "The weights in the filter are **learned** in training, not written by hand."
+     ],
+     "trap": "Saying that weight sharing means two layers use the same weights. It is one filter that is reused at all positions of the image.",
+     "check": [
+      "The filter has three rows (−1, 0, 1). It lies on three picture rows (1, 1, 0). What is the output number, and what does its sign tell you?",
+      "Each row: 1 · (−1) + 1 · 0 + 0 · 1 = −1. Three rows: **−3**. It is big but negative, so there is an edge the other way round: bright on the left, dark on the right."
+     ]
+    },
+    {
+     "id": "N3b",
+     "src": "content/media/reels/ics-N3b.mp4",
+     "title": "Stride, padding, pooling",
+     "part": "Part 2 of 2",
+     "sec": 120,
+     "understand": "The output has one number for each position of the filter. So its size is the number of positions that fit: the jumps you can make, plus the start.",
+     "remember": [
+      "Output size = **⌊(W − F + 2P) / S⌋ + 1** (W picture, F filter, P padding, S stride, ⌊ ⌋ round down).",
+      "**Same size** with stride 1: P = (F − 1) / 2, so P = 1 for a 3 × 3 filter and P = 2 for 5 × 5.",
+      "**Max pooling** 2 × 2 with stride 2 halves width and height, and has no weights."
+     ],
+     "trap": "Forgetting the + 1, or using the first size again in a chain. Each step starts from the size that the step before gave you.",
+     "check": [
+      "A 32 × 32 picture goes through a 3 × 3 filter with stride 2 and no padding, then through 2 × 2 max pooling with stride 2. Which size comes out?",
+      "Filter: (32 − 3) / 2 = 14.5, round down to 14, plus 1 = 15, so 15 × 15. Pooling: (15 − 2) / 2 = 6.5, round down to 6, plus 1 = 7. Result: **7 × 7**."
+     ]
+    }
    ]
   },
   "T1": {
@@ -3746,6 +4259,25 @@
      "marks": [
       "3 pts: three correct differences (1 pt each)",
       "2 pts: WSN description and the IoT = WSN + extras relation"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "T1",
+     "src": "content/media/reels/ics-T1.mp4",
+     "title": "What the Internet of Things is",
+     "sec": 137,
+     "understand": "IoT means ordinary physical objects get senses, a small computer and a network link. So they can report what happens, and something useful is done with that information.",
+     "remember": [
+      "Definition: a network of smart physical objects with sensors/actuators, a computation unit, memory, a power source and network connectivity, which **collect and exchange data, analyse it and respond**.",
+      "Kevin Ashton, **1999**. IoT = WSN + Internet + apps + cloud + data analytics.",
+      "IoT: IP-based, Internet required, open API, scales in the cloud. M2M: point-to-point, often proprietary, no Internet needed, limited scale."
+     ],
+     "trap": "Defining IoT as \"devices on Wi-Fi\". Name the parts (sensor, computer, memory, power, network) and the four verbs (collect, exchange, analyse, respond).",
+     "check": [
+      "A lift sends its fault codes over its own cable to a control panel in the same building. A fitness watch sends your pulse to the cloud, and your doctor's app can read it. Which one is IoT, which one is M2M? Give two reasons each.",
+      "The lift is **M2M**: a direct point-to-point link between two parties, and no Internet is needed. The watch is **IoT**: it uses the Internet and the cloud, and its data is shared with another app."
      ]
     }
    ]
@@ -3950,6 +4482,25 @@
       "1 pt: power source + role"
      ]
     }
+   ],
+   "videos": [
+    {
+     "id": "T2",
+     "src": "content/media/reels/ics-T2.mp4",
+     "title": "Sensors, actuators, smart objects",
+     "sec": 117,
+     "understand": "A sensor turns something in the world into a signal, an actuator turns a signal into something in the world. A smart object joins them with a small computer that decides, remembers and communicates.",
+     "remember": [
+      "Five parts of a smart object: **sensor(s) and/or actuator(s), processing unit, memory, communication unit, power source**.",
+      "IoT core: sensors and actuators, microcontrollers, Internet connectivity, service platform.",
+      "Choose a sensor by what it measures: humidity, flow, chemical, occupancy, motion, rotation, light, temperature ..."
+     ],
+     "trap": "Using a motion sensor (PIR) for a person who sits still. Presence is **occupancy**: radar. Also: a relay or a valve is an actuator, not a sensor.",
+     "check": [
+      "An automatic door opens when somebody walks up to it. Name one sensor and one actuator in it, and say for each what goes in and what comes out. Which other four parts does a smart object need?",
+      "Sensor: a **motion sensor** (movement in, signal out). Actuator: a **motor** (signal in, movement of the door out). It also needs a **processing unit, memory, a communication unit and a power source**."
+     ]
+    }
    ]
   },
   "T3": {
@@ -4120,6 +4671,25 @@
       "3 pts: seven layers in order (2 pts for 5-6, 1 pt for 3-4)",
       "2 pts: Layer 3 role",
       "1 pt: a valid example"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "T3",
+     "src": "content/media/reels/ics-T3.mp4",
+     "title": "IoT architectures and fog computing",
+     "sec": 131,
+     "understand": "An architecture says which job is done where on the way from a sensor to a decision. The 7-layer model splits this way into small jobs, and fog computing does the first processing close to the device instead of in the distant cloud.",
+     "remember": [
+      "3 layers: **perception, network, application**. It ignored compatibility, security and reuse, so vendors built isolated silos.",
+      "7 layers, bottom to top: Physical devices and controllers, Connectivity, Edge (fog) computing, Data accumulation, Data abstraction, Application, Collaboration and processes.",
+      "**Fog**: process data as early and as close to the edge as possible: filter and clean, reformat and compress, first alerts and validation."
+     ],
+     "trap": "Swapping layers 4 and 5. Accumulation (store) comes before abstraction (one common format).",
+     "check": [
+      "A smart home hub gets 50 motion messages per minute. It ignores repeats and switches the light on by itself. Every evening it sends a summary to the cloud, where it is saved. Which layers are the two bold jobs: **ignoring repeats** and **saving in the cloud**? Why is the first one done in the hub?",
+      "Ignoring repeats is **layer 3, edge (fog) computing**. Saving is **layer 4, data accumulation**. The hub is close to the sensors, so the light reacts at once and far less data travels to the cloud."
      ]
     }
    ]
@@ -4298,6 +4868,25 @@
       "1 pt: unlicensed with example",
       "1 pt: the contrast (protection vs no guarantee)",
       "2 pts: 1280 vs 127 bytes and fragment/compress"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "T4",
+     "src": "content/media/reels/ics-T4.mp4",
+     "title": "How things connect",
+     "sec": 140,
+     "understand": "No technology is the best one. The place, the amount of data and the battery decide. Lower frequency and lower data rate give more range and need less power.",
+     "remember": [
+      "Range: short = tens of metres (Bluetooth), medium = tens to hundreds of metres (Wi-Fi, Zigbee), long = over 1.6 km (LoRaWAN, Sigfox, NB-IoT, 4G).",
+      "Licensed = paid and protected (cellular, NB-IoT). Unlicensed ISM = free, no protection (2.4 GHz, 5 GHz, 868/915 MHz).",
+      "Star, mesh, peer-to-peer. **FFD** can do all network functions, **RFD** talks only to its coordinator."
+     ],
+     "trap": "Choosing Wi-Fi because it is well known. It reaches about 100 m, and asleep it draws 30 µA against 0.1 µA for LoRaWAN.",
+     "check": [
+      "20 light switches in one house run on small batteries and send a few bytes to the lamps, which have mains power. The walls are thick, so messages must be passed on. Which technology and which topology do you choose, and why not LoRaWAN or Wi-Fi?",
+      "**Zigbee** (or Thread) in a **mesh**: medium range is enough, the lamps (FFDs, mains power) pass messages on, and 250 kbps is plenty. LoRaWAN is made for kilometres and is no mesh. Wi-Fi draws too much current for small batteries."
      ]
     }
    ]
@@ -4522,6 +5111,44 @@
       "3 pts: three correct differences",
       "1 pt: START and STOP",
       "1 pt: ACK"
+     ]
+    }
+   ],
+   "videos": [
+    {
+     "id": "T5a",
+     "src": "content/media/reels/ics-T5a.mp4",
+     "title": "UART: talking without a clock",
+     "part": "Part 1 of 2",
+     "sec": 138,
+     "understand": "UART sends bits one after another without a clock wire. Both sides use the same speed (baud rate), and the drop of the start bit tells the receiver when to begin counting bit times. It uses two wires, one per direction: TX sends, RX receives.",
+     "remember": [
+      "Frame: idle high → **start bit 0** → data bits, **lowest bit first** → parity (optional) → **stop bit 1**.",
+      "**Asynchronous** = no shared clock (UART, RS-232, USB). **Synchronous** = shared clock line (I²C, SPI).",
+      "8N1 = 10 bits per byte, 8E1 = 11 bits per byte. Time = bytes × bits per frame / baud rate."
+     ],
+     "trap": "Dividing the baud rate by 8. 9600 / 8 = 1200 is wrong; with 8N1 every byte needs 10 bits, so 9600 / 10 = 960 bytes per second.",
+     "check": [
+      "The letter T has code 84 = 01010100. Write its 8E1 frame bit by bit. How long do 480 such letters take at 19200 baud?",
+      "Start **0**, data lowest bit first **00101010**, parity **1** (three 1s, so one more makes four), stop **1**. That is 11 bits per letter: 480 × 11 = 5280 bits, and 5280 / 19200 = **0.275 s**."
+     ]
+    },
+    {
+     "id": "T5b",
+     "src": "content/media/reels/ics-T5b.mp4",
+     "title": "I2C: many devices, two wires",
+     "part": "Part 2 of 2",
+     "sec": 132,
+     "understand": "I²C lets one master talk to many devices over the same two wires. The clock keeps everybody in step, and the address says who is meant.",
+     "remember": [
+      "**SDA** = data, **SCL** = clock, synchronous. START: SDA falls while SCL is high. STOP: SDA rises while SCL is high.",
+      "7-bit address + read/write bit, then ACK/NACK in the **9th clock period**. The **receiver** of each byte answers.",
+      "NACK after the address: no slave has it, the master sends STOP. Standard mode is 100 kbps."
+     ],
+     "trap": "Saying the slave always sends the ACK. When the master reads data, the slave sends and the **master** answers.",
+     "check": [
+      "A master wants to **write** one byte to the slave with address 10. Which 8 bits does it send first? Who sends the ACK after these 8 bits, and who after the data byte?",
+      "10 in seven bits is 0001010, plus 0 for write: **0001010 0**. Both times the **slave** sends the ACK, because it receives both bytes."
      ]
     }
    ]

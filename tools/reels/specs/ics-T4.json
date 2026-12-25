@@ -1,0 +1,1880 @@
+{
+ "id": "ics-T4",
+ "course": "ics",
+ "topic": "T4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "How things connect",
+ "part": null,
+ "end": {
+  "small": "Intro CS T4",
+  "big": "How things connect",
+  "next": "Next: serial communication"
+ },
+ "lines": [
+  {
+   "say": "A water meter hangs in a cellar, three kilometres from the waterworks. There's no socket. It sends one small number a day. How should it connect?",
+   "cap": "A water meter, 3 km away, no socket, one number a day.",
+   "head": {
+    "small": "The question",
+    "big": "A meter in the cellar"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ho",
+      "type": "icon",
+      "name": "house",
+      "x": 380,
+      "y": 440,
+      "size": 280,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "me",
+      "type": "icon",
+      "name": "gauge",
+      "x": 380,
+      "y": 700,
+      "size": 150,
+      "color": "cyan",
+      "label": "water meter",
+      "ls": 44
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "ww",
+      "type": "icon",
+      "name": "factory",
+      "x": 1450,
+      "y": 440,
+      "size": 280,
+      "color": 1,
+      "label": "waterworks",
+      "ls": 44
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "d",
+      "type": "arrow",
+      "from": [
+       560,
+       480
+      ],
+      "to": [
+       1270,
+       480
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "dt",
+      "type": "text",
+      "text": "3 km",
+      "x": 915,
+      "y": 440,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "so",
+      "type": "icon",
+      "name": "plug",
+      "x": 800,
+      "y": 680,
+      "size": 120,
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "nx",
+      "type": "mark",
+      "kind": "no",
+      "x": 800,
+      "y": 680,
+      "size": 110,
+      "over": true
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1 number a day",
+      "x": 1160,
+      "y": 700,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are many radio technologies. Don't guess. Ask four questions, in this order: range, band, power, topology.",
+   "cap": "Four questions: *range, band, power, topology*.",
+   "head": {
+    "small": "The method",
+    "big": "Four questions, one answer"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "q0",
+      "type": "box",
+      "x": 95,
+      "y": 260,
+      "w": 390,
+      "h": 110,
+      "value": "1  range",
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 95,
+      "y": 415,
+      "w": 390,
+      "h": 110,
+      "value": "2  band",
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 95,
+      "y": 570,
+      "w": 390,
+      "h": 110,
+      "value": "3  power",
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "q3",
+      "type": "box",
+      "x": 95,
+      "y": 725,
+      "w": 390,
+      "h": 110,
+      "value": "4  topology",
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r1",
+      "type": "icon",
+      "name": "bluetooth",
+      "x": 800,
+      "y": 420,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "r2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1130,
+      "y": 420,
+      "size": 130,
+      "color": 3
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r3",
+      "type": "icon",
+      "name": "radio-tower",
+      "x": 1460,
+      "y": 420,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "r4",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 960,
+      "y": 660,
+      "size": 130,
+      "color": 1
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "r5",
+      "type": "icon",
+      "name": "satellite-dish",
+      "x": 1300,
+      "y": 660,
+      "size": 130,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One: how far? Short range is tens of metres, like Bluetooth. Medium is up to hundreds of metres, like Wi-Fi or Zigbee. Long is more than one point six kilometres.",
+   "cap": "*Short*: tens of m. *Medium*: hundreds of m. *Long*: over 1.6 km.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "q0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 570,
+      "y": 520,
+      "w": 230,
+      "h": 110,
+      "value": "short",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "Bluetooth",
+      "x": 685,
+      "y": 480,
+      "size": 46,
+      "align": "center"
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "tens of m",
+      "x": 685,
+      "y": 690,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 815,
+      "y": 520,
+      "w": 330,
+      "h": 110,
+      "value": "medium",
+      "size": 50,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "Wi-Fi, Zigbee",
+      "x": 980,
+      "y": 480,
+      "size": 46,
+      "align": "center"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "hundreds of m",
+      "x": 980,
+      "y": 690,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 1160,
+      "y": 520,
+      "w": 600,
+      "h": 110,
+      "value": "long",
+      "size": 50,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "m3",
+      "type": "text",
+      "text": "over 1.6 km",
+      "x": 1460,
+      "y": 690,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our meter needs three kilometres. So only long range is left: Lora wan, Sig fox, or the mobile network.",
+   "cap": "3 km: only *long range* is left.",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "mk",
+      "type": "text",
+      "text": "3 km",
+      "x": 1330,
+      "y": 350,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "ma",
+      "type": "arrow",
+      "from": [
+       1330,
+       375
+      ],
+      "to": [
+       1330,
+       505
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "b1"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "b2"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "LoRaWAN, Sigfox, 4G",
+      "x": 1575,
+      "y": 480,
+      "size": 40,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "q0",
+      "value": "range: *long*",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why do they reach so far? They send slowly, on a low frequency. Far or fast: on a small battery, you can't have both.",
+   "cap": "*Far or fast*: on a small battery, never both.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "speed",
+        "range"
+       ],
+       [
+        "Wi-Fi",
+        "72 Mbps",
+        "100 m"
+       ],
+       [
+        "LoRa",
+        "50 kbps",
+        "10 km"
+       ],
+       [
+        "Sigfox",
+        "100 bps",
+        "25 km"
+       ]
+      ],
+      "x": 620,
+      "y": 310,
+      "size": 54,
+      "rowh": 105,
+      "colw": [
+       300,
+       380,
+       340
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 1
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: which band? A licensed band costs money, but it's protected from interference. Mobile networks use it. An unlicensed band is free, but without protection. Wi-Fi and Lora use it.",
+   "cap": "*Licensed*: paid, protected. *Unlicensed*: free, no protection.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "q1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "l1",
+      "type": "icon",
+      "name": "lock",
+      "x": 860,
+      "y": 370,
+      "size": 150,
+      "color": 1
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "licensed",
+      "x": 860,
+      "y": 530,
+      "size": 64,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "paid, protected",
+      "x": 860,
+      "y": 620,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "l4",
+      "type": "text",
+      "text": "4G, NB-IoT",
+      "x": 860,
+      "y": 700,
+      "size": 52,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "u1",
+      "type": "icon",
+      "name": "lock-open",
+      "x": 1430,
+      "y": 370,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "u2",
+      "type": "text",
+      "text": "unlicensed",
+      "x": 1430,
+      "y": 530,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "u3",
+      "type": "text",
+      "text": "free, not protected",
+      "x": 1430,
+      "y": 620,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "u4",
+      "type": "text",
+      "text": "Wi-Fi, LoRa: 2.4 GHz, 868 MHz",
+      "x": 1430,
+      "y": 700,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One lost number is no disaster. The meter just sends again. So the free band is fine.",
+   "cap": "One number a day: the *free* band is fine.",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "l1",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "l2",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "l3",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "l4",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "u2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "q1",
+      "value": "band: *free*",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: power. No socket means a battery, for years. So the meter sleeps almost all the time. What counts is the current while it sleeps.",
+   "cap": "Battery for years: look at the current *while it sleeps*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "q2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "ba",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 900,
+      "y": 540,
+      "size": 220,
+      "color": 3,
+      "label": "for years",
+      "ls": 48
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "mo",
+      "type": "icon",
+      "name": "moon",
+      "x": 1380,
+      "y": 540,
+      "size": 190,
+      "color": 1,
+      "label": "asleep",
+      "ls": 48
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "ba",
+      "name": "battery-medium"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "mo",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Asleep, Lora wan takes a tenth of a microamp. Wi-Fi takes thirty. That's three hundred times more.",
+   "cap": "Asleep: LoRaWAN 0.1 $\\mu$A, Wi-Fi 30 $\\mu$A: *300 times* more",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ba",
+       "mo"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "LoRaWAN  0.1 $\\mu$A",
+      "x": 580,
+      "y": 370,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "g1",
+      "type": "line",
+      "pts": [
+       [
+        583,
+        420
+       ],
+       [
+        586.5,
+        420
+       ]
+      ],
+      "color": 3,
+      "width": 50
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "Wi-Fi  30 $\\mu$A",
+      "x": 580,
+      "y": 600,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g2",
+      "type": "line",
+      "pts": [
+       [
+        583,
+        650
+       ],
+       [
+        1633,
+        650
+       ]
+      ],
+      "color": 4,
+      "width": 50
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p3",
+      "type": "text",
+      "text": "300 x",
+      "x": 1500,
+      "y": 590,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "q2",
+      "value": "power: *battery*",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four: the topology, the shape of the network. In a star, everybody talks to one centre. In a mesh, nodes pass messages on for their neighbours. Peer to peer: two talk directly.",
+   "cap": "*Star*: one centre. *Mesh*: pass it on. *Peer-to-peer*: direct.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "q3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s",
+      "type": "graph",
+      "nodes": {
+       "c": [
+        760,
+        470
+       ],
+       "1": [
+        640,
+        370
+       ],
+       "2": [
+        880,
+        370
+       ],
+       "3": [
+        640,
+        570
+       ],
+       "4": [
+        880,
+        570
+       ]
+      },
+      "edges": [
+       "c-1",
+       "c-2",
+       "c-3",
+       "c-4"
+      ],
+      "names": {
+       "c": "",
+       "1": "",
+       "2": "",
+       "3": "",
+       "4": ""
+      },
+      "r": 26
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "star",
+      "x": 760,
+      "y": 690,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "node": "c",
+      "color": 2
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "k",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        1060,
+        370
+       ],
+       "2": [
+        1280,
+        370
+       ],
+       "3": [
+        1010,
+        510
+       ],
+       "4": [
+        1180,
+        470
+       ],
+       "5": [
+        1330,
+        540
+       ],
+       "6": [
+        1120,
+        590
+       ]
+      },
+      "edges": [
+       "1-2",
+       "1-3",
+       "1-4",
+       "2-4",
+       "2-5",
+       "4-5",
+       "3-6",
+       "4-6",
+       "5-6"
+      ],
+      "names": {
+       "1": "",
+       "2": "",
+       "3": "",
+       "4": "",
+       "5": "",
+       "6": ""
+      },
+      "r": 26
+     }
+    ],
+    [
+     0.49,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "mesh",
+      "x": 1170,
+      "y": 690,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "k",
+      "edge": "1-3",
+      "dur": 1
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "k",
+      "edge": "3-6",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "k",
+      "edge": "5-6",
+      "dur": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p",
+      "type": "graph",
+      "nodes": {
+       "1": [
+        1500,
+        470
+       ],
+       "2": [
+        1720,
+        470
+       ]
+      },
+      "edges": [
+       "1-2"
+      ],
+      "names": {
+       "1": "",
+       "2": ""
+      },
+      "r": 26
+     }
+    ],
+    [
+     0.81,
+     "add",
+     {
+      "id": "pp",
+      "type": "text",
+      "text": "peer to peer",
+      "x": 1610,
+      "y": 690,
+      "size": 52,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Passing on needs a strong node, a full function device, FFD. A small one is a reduced function device, RFD. It talks only to its coordinator.",
+   "cap": "*FFD*: does everything, can pass on. *RFD*: talks only to its coordinator.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "k",
+      "node": "4",
+      "dur": 1
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "k",
+      "node": "4",
+      "color": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "f1",
+      "type": "text",
+      "text": "FFD",
+      "x": 1170,
+      "y": 800,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "s",
+      "node": "1",
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "s",
+      "node": "2",
+      "color": 0
+     }
+    ],
+    [
+     0.54,
+     "set",
+     {
+      "id": "s",
+      "node": "3",
+      "color": 0
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "s",
+      "node": "4",
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "f2",
+      "type": "text",
+      "text": "RFD",
+      "x": 760,
+      "y": 800,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "s",
+      "edge": "c-1",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our meter only wants to talk to one station and sleep again. So: a star.",
+   "cap": "One station in the middle: a *star*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "k",
+      "fade": 0.25
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "p",
+      "fade": 0.25
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "q3",
+      "value": "topology: *star*",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Read the list: long range, free band, battery, star. That's Lora wan. It's slow, but one number a day is enough.",
+   "cap": "Long range, free band, battery, star: *LoRaWAN*",
+   "head": {
+    "small": "The answer",
+    "big": "The list decides",
+    "color": 3
+   },
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "q0",
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "q0",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.22,
+     "hl",
+     {
+      "id": "q1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "q2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.37,
+     "hl",
+     {
+      "id": "q3",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "radio-tower",
+      "x": 1130,
+      "y": 440,
+      "size": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "LoRaWAN",
+      "x": 1130,
+      "y": 690,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "slow, but far on a battery",
+      "x": 1100,
+      "y": 800,
+      "size": 56,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Small nodes like this are called constrained: little power, little memory, tiny packets. An I P version six packet must be compressed and cut into pieces first.",
+   "cap": "*Constrained* nodes: IPv6 is compressed and cut (6LoWPAN).",
+   "head": {
+    "small": "Small nodes",
+    "big": "What constrained means"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "cn",
+      "type": "icon",
+      "name": "cpu",
+      "x": 260,
+      "y": 400,
+      "size": 150,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "little power, little memory, tiny packets",
+      "x": 960,
+      "y": 425,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "v6",
+      "type": "box",
+      "x": 360,
+      "y": 560,
+      "w": 1200,
+      "h": 100,
+      "value": "IPv6 packet: 1280 bytes",
+      "size": 52,
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "rm",
+     {
+      "id": [
+       "v6"
+      ]
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "v0",
+      "type": "box",
+      "x": 360,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.835,
+     "add",
+     {
+      "id": "v1",
+      "type": "box",
+      "x": 565,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "v2",
+      "type": "box",
+      "x": 770,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.865,
+     "add",
+     {
+      "id": "v3",
+      "type": "box",
+      "x": 975,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.8799999999999999,
+     "add",
+     {
+      "id": "v4",
+      "type": "box",
+      "x": 1180,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.8949999999999999,
+     "add",
+     {
+      "id": "v5",
+      "type": "box",
+      "x": 1385,
+      "y": 560,
+      "w": 119,
+      "h": 100,
+      "value": "",
+      "color": 1
+     }
+    ],
+    [
+     0.93,
+     "add",
+     {
+      "id": "v7",
+      "type": "text",
+      "text": "at most 127 bytes each",
+      "x": 960,
+      "y": 745,
+      "size": 52,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't answer Wi-Fi just because everybody knows it. It fits a camera at home: much data, a short way, and a socket.",
+   "cap": "Wi-Fi fits a *camera at home*, not our meter.",
+   "head": {
+    "small": "Watch out",
+    "big": "The popular answer",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x1",
+      "type": "icon",
+      "name": "gauge",
+      "x": 480,
+      "y": 420,
+      "size": 200,
+      "color": "cyan",
+      "label": "meter, 3 km away",
+      "ls": 46
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "x2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 480,
+      "y": 690,
+      "size": 120,
+      "color": "dim"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "x3",
+      "type": "mark",
+      "kind": "no",
+      "x": 640,
+      "y": 690,
+      "size": 100
+     }
+    ],
+    [
+     0.25,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "y1",
+      "type": "icon",
+      "name": "cctv",
+      "x": 1240,
+      "y": 420,
+      "size": 200,
+      "color": 0,
+      "label": "camera at home",
+      "ls": 46
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "y2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1240,
+      "y": 690,
+      "size": 120,
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "y3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1400,
+      "y": 690,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For full marks, name the technology and give one reason per question: range, band, power, topology.",
+   "cap": "Name it, then one reason each: *range, band, power, topology*.",
+   "head": {
+    "small": "Remember",
+    "big": "A choice needs reasons",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "*LoRaWAN*, because ...",
+      "x": 500,
+      "y": 340,
+      "size": 84,
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "z0",
+      "type": "text",
+      "text": "it reaches 3 km",
+      "x": 500,
+      "y": 470,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "z1",
+      "type": "text",
+      "text": "a free band is good enough",
+      "x": 500,
+      "y": 575,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "z2",
+      "type": "text",
+      "text": "it sleeps on 0.1 $\\mu$A",
+      "x": 500,
+      "y": 680,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "z3",
+      "type": "text",
+      "text": "one station, a star",
+      "x": 500,
+      "y": 785,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "zt0",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 450,
+      "size": 56
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "zt1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 555,
+      "size": 56
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "zt2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 660,
+      "size": 56
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "zt3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 765,
+      "size": 56
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "No technology is the best one. The place, the amount of data and the battery decide. Lower frequency and lower data rate give more range and need less power.",
+  "remember": [
+   "Range: short = tens of metres (Bluetooth), medium = tens to hundreds of metres (Wi-Fi, Zigbee), long = over 1.6 km (LoRaWAN, Sigfox, NB-IoT, 4G).",
+   "Licensed = paid and protected (cellular, NB-IoT). Unlicensed ISM = free, no protection (2.4 GHz, 5 GHz, 868/915 MHz).",
+   "Star, mesh, peer-to-peer. **FFD** can do all network functions, **RFD** talks only to its coordinator."
+  ],
+  "trap": "Choosing Wi-Fi because it is well known. It reaches about 100 m, and asleep it draws 30 µA against 0.1 µA for LoRaWAN.",
+  "check": {
+   "q": "20 light switches in one house run on small batteries and send a few bytes to the lamps, which have mains power. The walls are thick, so messages must be passed on. Which technology and which topology do you choose, and why not LoRaWAN or Wi-Fi?",
+   "a": "**Zigbee** (or Thread) in a **mesh**: medium range is enough, the lamps (FFDs, mains power) pass messages on, and 250 kbps is plenty. LoRaWAN is made for kilometres and is no mesh. Wi-Fi draws too much current for small batteries."
+  }
+ }
+}

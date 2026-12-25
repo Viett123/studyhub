@@ -1,0 +1,3115 @@
+{
+ "id": "ics-L1a",
+ "course": "ics",
+ "topic": "L1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Boolean algebra and DeMorgan",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS L1 · Part 1 of 2",
+  "big": "Boolean algebra and DeMorgan",
+  "next": "Next: from table to formula"
+ },
+ "lines": [
+  {
+   "say": "A lamp and two switches, one behind the other. When is the lamp off? Answer that, and you know DeMorgan's law.",
+   "cap": "Two switches in a row. *When is the lamp off?*",
+   "head": {
+    "small": "The question",
+    "big": "When is the lamp off?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "bat",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 200,
+      "y": 520,
+      "size": 150,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wb",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        610
+       ],
+       [
+        1180,
+        770
+       ],
+       [
+        200,
+        770
+       ],
+       [
+        200,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lamp",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1180,
+      "y": 500,
+      "size": 220,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        520
+       ],
+       [
+        400,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        520
+       ],
+       [
+        750,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        520
+       ],
+       [
+        1090,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 400,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 550,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 750,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 900,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "nx",
+      "type": "tex",
+      "tex": "x",
+      "x": 475,
+      "y": 415,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ny",
+      "type": "tex",
+      "tex": "y",
+      "x": 825,
+      "y": 415,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        400,
+        520
+       ],
+       [
+        528,
+        438
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        750,
+        520
+       ],
+       [
+        878,
+        438
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "lamp",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Call the switches x and y. One means closed, zero means open. The lamp needs x and y: that's AND, written like a product.",
+   "cap": "1 = closed, 0 = open. Lamp on: x *and* y. *AND* is written $x\\cdot y$ or $xy$.",
+   "head": {
+    "small": "Three operations",
+    "big": "AND, OR, NOT"
+   },
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "nx",
+      "dur": 1
+     }
+    ],
+    [
+     0.17,
+     "hl",
+     {
+      "id": "ny",
+      "dur": 1
+     }
+    ],
+    [
+     0.3,
+     "rm",
+     {
+      "id": [
+       "x0"
+      ]
+     }
+    ],
+    [
+     0.31,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        400,
+        520
+       ],
+       [
+        550,
+        520
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.52,
+     "rm",
+     {
+      "id": [
+       "y0"
+      ]
+     }
+    ],
+    [
+     0.53,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        750,
+        520
+       ],
+       [
+        900,
+        520
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "x\\cdot y",
+      "x": 1560,
+      "y": 550,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Side by side, one closed switch is enough. That's OR, written with a plus.",
+   "cap": "Side by side, *one* closed switch is enough: *OR*, $x+y$.",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "bat",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 200,
+      "y": 520,
+      "size": 150,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wb",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        610
+       ],
+       [
+        1180,
+        770
+       ],
+       [
+        200,
+        770
+       ],
+       [
+        200,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lamp",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1180,
+      "y": 500,
+      "size": 220,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        520
+       ],
+       [
+        400,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        400,
+        410
+       ],
+       [
+        400,
+        650
+       ],
+       [
+        575,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        725,
+        410
+       ],
+       [
+        900,
+        410
+       ],
+       [
+        900,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w4",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        520
+       ],
+       [
+        1090,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "nx",
+      "type": "tex",
+      "tex": "x",
+      "x": 650,
+      "y": 320,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ny",
+      "type": "tex",
+      "tex": "y",
+      "x": 650,
+      "y": 560,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        703,
+        328
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        703,
+        568
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "y0"
+      ]
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "x+y",
+      "x": 1560,
+      "y": 550,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And NOT flips a value: one becomes zero, zero becomes one. You write a bar, or a little prime.",
+   "cap": "*NOT* flips the value. Written $\\overline{x}$ or $x'$.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n1",
+      "type": "box",
+      "x": 330,
+      "y": 300,
+      "w": 170,
+      "h": 150,
+      "value": "1",
+      "size": 90,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       540,
+       375
+      ],
+      "to": [
+       760,
+       375
+      ],
+      "color": "cyan",
+      "label": "NOT"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "n2",
+      "type": "box",
+      "x": 800,
+      "y": 300,
+      "w": 170,
+      "h": 150,
+      "value": "0",
+      "size": 90,
+      "color": "dim"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "n3",
+      "type": "box",
+      "x": 330,
+      "y": 600,
+      "w": 170,
+      "h": 150,
+      "value": "0",
+      "size": 90,
+      "color": "dim"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       540,
+       675
+      ],
+      "to": [
+       760,
+       675
+      ],
+      "color": "cyan",
+      "label": "NOT"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "n4",
+      "type": "box",
+      "x": 800,
+      "y": 600,
+      "w": 170,
+      "h": 150,
+      "value": "1",
+      "size": 90,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\overline{x}",
+      "x": 1300,
+      "y": 580,
+      "size": 170,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "=x'",
+      "x": 1500,
+      "y": 580,
+      "size": 130,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Without brackets, do NOT first, then AND, then OR. Just like times before plus.",
+   "cap": "Order: *NOT*, then *AND*, then *OR*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "x+\\overline{y}\\,z",
+      "x": 960,
+      "y": 420,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 330,
+      "y": 600,
+      "w": 340,
+      "h": 130,
+      "value": "1. NOT",
+      "size": 68,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 790,
+      "y": 600,
+      "w": 340,
+      "h": 130,
+      "value": "2. AND",
+      "size": 68,
+      "color": 1
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1250,
+      "y": 600,
+      "w": 340,
+      "h": 130,
+      "value": "3. OR",
+      "size": 68,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "e",
+      "tex": "x+(\\overline{y}\\cdot z)"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a law. One plus y is one. One branch is always closed, so the lamp is on, whatever y does.",
+   "cap": "*$1+y=1$*: one branch is always closed.",
+   "head": {
+    "small": "Simplify",
+    "big": "A law is a fact about lamps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "bat",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 200,
+      "y": 520,
+      "size": 150,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wb",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        610
+       ],
+       [
+        1180,
+        770
+       ],
+       [
+        200,
+        770
+       ],
+       [
+        200,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lamp",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1180,
+      "y": 500,
+      "size": 220,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        520
+       ],
+       [
+        400,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        400,
+        410
+       ],
+       [
+        400,
+        650
+       ],
+       [
+        575,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        725,
+        410
+       ],
+       [
+        900,
+        410
+       ],
+       [
+        900,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w4",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        520
+       ],
+       [
+        1090,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "nx",
+      "type": "tex",
+      "tex": "x",
+      "x": 650,
+      "y": 320,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ny",
+      "type": "tex",
+      "tex": "y",
+      "x": 650,
+      "y": 560,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        725,
+        410
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        703,
+        568
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.04,
+     "set",
+     {
+      "id": "nx",
+      "tex": "1"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "1+y=1",
+      "x": 1560,
+      "y": 550,
+      "size": 100,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "rm",
+     {
+      "id": [
+       "y0"
+      ]
+     }
+    ],
+    [
+     0.73,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.88,
+     "rm",
+     {
+      "id": [
+       "y1"
+      ]
+     }
+    ],
+    [
+     0.89,
+     "add",
+     {
+      "id": "y2",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        703,
+        568
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Use it on x plus x y. Take out the x: the bracket is one plus y, and that's one. Only x is left.",
+   "cap": "Take out $x$, the bracket is 1: *$x+xy=x$*.",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "st",
+      "type": "steps",
+      "lines": [
+       "x+xy &= x\\cdot 1+x\\cdot y",
+       "&= x\\,(1+y)",
+       "&= x\\cdot 1",
+       "&= x"
+      ],
+      "n": 1,
+      "x": 560,
+      "y": 360,
+      "size": 96
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "st",
+      "n": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "st",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "st",
+      "n": 4
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "st",
+      "line": 3
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the two switches in a row. When is the lamp off? When x is open, or y is open. One is enough.",
+   "cap": "In a row: off when $x$ is open *or* $y$ is open.",
+   "head": {
+    "small": "DeMorgan",
+    "big": "When is the lamp off?",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "bat",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 200,
+      "y": 520,
+      "size": 150,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wb",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        610
+       ],
+       [
+        1180,
+        770
+       ],
+       [
+        200,
+        770
+       ],
+       [
+        200,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lamp",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1180,
+      "y": 500,
+      "size": 220,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        520
+       ],
+       [
+        400,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        520
+       ],
+       [
+        750,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        520
+       ],
+       [
+        1090,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 400,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 550,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 750,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 900,
+      "y": 520,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "nx",
+      "type": "tex",
+      "tex": "x",
+      "x": 475,
+      "y": 415,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ny",
+      "type": "tex",
+      "tex": "y",
+      "x": 825,
+      "y": 415,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        400,
+        520
+       ],
+       [
+        550,
+        520
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        750,
+        520
+       ],
+       [
+        900,
+        520
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.52,
+     "rm",
+     {
+      "id": [
+       "x1"
+      ]
+     }
+    ],
+    [
+     0.53,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        400,
+        520
+       ],
+       [
+        528,
+        438
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "lamp",
+      "color": "dim"
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "wb",
+      "color": "dim"
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "w1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "w2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "w3",
+      "color": "dim"
+     }
+    ],
+    [
+     0.66,
+     "rm",
+     {
+      "id": [
+       "x0"
+      ]
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "x2",
+      "type": "line",
+      "pts": [
+       [
+        400,
+        520
+       ],
+       [
+        550,
+        520
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.67,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.74,
+     "rm",
+     {
+      "id": [
+       "y1"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        750,
+        520
+       ],
+       [
+        878,
+        438
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "lamp",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "wb",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "w1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "w2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "w3",
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So NOT, x and y, is the same as: NOT x, or NOT y. That's DeMorgan's law.",
+   "cap": "*DeMorgan*: $\\overline{xy}=\\overline{x}+\\overline{y}$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "\\overline{x\\,y}",
+      "x": 1560,
+      "y": 420,
+      "size": 110,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "=\\ \\overline{x}+\\overline{y}",
+      "x": 1560,
+      "y": 590,
+      "size": 100,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "f2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Side by side it's the other way round. The lamp is off only when both are open: NOT x and NOT y.",
+   "cap": "Side by side: off only when *both* are open: $\\overline{x+y}=\\overline{x}\\cdot\\overline{y}$",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "bat",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 200,
+      "y": 520,
+      "size": 150,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wb",
+      "type": "line",
+      "pts": [
+       [
+        1180,
+        610
+       ],
+       [
+        1180,
+        770
+       ],
+       [
+        200,
+        770
+       ],
+       [
+        200,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lamp",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1180,
+      "y": 500,
+      "size": 220,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        520
+       ],
+       [
+        400,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        400,
+        410
+       ],
+       [
+        400,
+        650
+       ],
+       [
+        575,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        725,
+        410
+       ],
+       [
+        900,
+        410
+       ],
+       [
+        900,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w4",
+      "type": "line",
+      "pts": [
+       [
+        900,
+        520
+       ],
+       [
+        1090,
+        520
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dxr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 410,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyl",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 575,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "dyr",
+      "type": "shape",
+      "kind": "circle",
+      "r": 11,
+      "x": 725,
+      "y": 650,
+      "color": "ink",
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "nx",
+      "type": "tex",
+      "tex": "x",
+      "x": 650,
+      "y": 320,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ny",
+      "type": "tex",
+      "tex": "y",
+      "x": 650,
+      "y": 560,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "x1",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        725,
+        410
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y1",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        725,
+        650
+       ]
+      ],
+      "color": "yellow",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "lamp",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "wb",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.06,
+     "set",
+     {
+      "id": "w4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "x1"
+      ]
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "x0",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        410
+       ],
+       [
+        703,
+        328
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.62,
+     "rm",
+     {
+      "id": [
+       "y1"
+      ]
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "y0",
+      "type": "line",
+      "pts": [
+       [
+        575,
+        650
+       ],
+       [
+        703,
+        568
+       ]
+      ],
+      "color": "ink",
+      "width": 13,
+      "over": true
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "lamp",
+      "color": "dim"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "wb",
+      "color": "dim"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "w1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "w2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "w3",
+      "color": "dim"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "w4",
+      "color": "dim"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "\\overline{x+y}",
+      "x": 1560,
+      "y": 420,
+      "size": 110,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "=\\ \\overline{x}\\cdot\\overline{y}",
+      "x": 1560,
+      "y": 590,
+      "size": 100,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the rule is: break the bar, change the sign. AND becomes OR, OR becomes AND.",
+   "cap": "*Break the bar, change the sign.*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g1",
+      "type": "tex",
+      "tex": "\\overline{x{\\color{cyan}{\\,\\cdot\\,}}y}",
+      "x": 600,
+      "y": 440,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "\\overline{x{\\color{cyan}{\\,+\\,}}y}",
+      "x": 600,
+      "y": 720,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "h1",
+      "type": "tex",
+      "tex": "=\\ \\overline{x}{\\color{cyan}{\\,+\\,}}\\overline{y}",
+      "x": 1120,
+      "y": 440,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "h1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "h2",
+      "type": "tex",
+      "tex": "=\\ \\overline{x}{\\color{cyan}{\\,\\cdot\\,}}\\overline{y}",
+      "x": 1120,
+      "y": 720,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "h2",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is to break the bar and keep the sign. Test it with x zero and y one.",
+   "cap": "The trap: breaking the bar but *keeping the sign*.",
+   "head": {
+    "small": "Watch out",
+    "big": "The sign must change",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 330,
+      "y": 300,
+      "rowh": 104,
+      "colw": [
+       130,
+       130,
+       260,
+       320,
+       320
+      ],
+      "size": 58,
+      "vline": 2,
+      "n": 5,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "$\\overline{xy}$",
+        "$\\overline{x}+\\overline{y}$",
+        "$\\overline{x}\\cdot\\overline{y}$"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "",
+        "",
+        ""
+       ],
+       [
+        "1",
+        "0",
+        "",
+        "",
+        ""
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        0,
+        4
+       ]
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "x and y is zero, so NOT makes it one. NOT x or NOT y: one. But NOT x and NOT y gives zero. Wrong.",
+   "cap": "$x=0,\\ y=1$: $\\overline{xy}=1$ but $\\overline{x}\\cdot\\overline{y}=0$.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "0"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        4
+       ]
+      ],
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       3
+      ],
+      "val": "1"
+     }
+    ],
+    [
+     0.94,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       4
+      ],
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam question: find the complement of F. So put a bar over everything.",
+   "cap": "Find $\\overline{F}$ for $F=xy+\\overline{z}$: a *bar over everything*.",
+   "head": {
+    "small": "Example",
+    "big": "Complement a function",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "q",
+      "type": "steps",
+      "lines": [
+       "F &= xy+\\overline{z}",
+       "\\overline{F} &= \\overline{xy+\\overline{z}}",
+       "&= \\overline{xy}\\cdot\\overline{\\overline{z}}",
+       "&= (\\overline{x}+\\overline{y})\\cdot z"
+      ],
+      "n": 1,
+      "x": 560,
+      "y": 350,
+      "size": 96
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "q",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Which operation comes last? The plus. So break the bar there, and the plus becomes AND.",
+   "cap": "Break it at the *last operation*: OR becomes AND",
+   "do": [
+    [
+     0.15,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "q",
+      "line": 1
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "q",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two bars over z cancel. And the bar over x y breaks too: NOT x or NOT y.",
+   "cap": "$\\overline{\\overline{z}}=z$ and $\\overline{xy}=\\overline{x}+\\overline{y}$",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "q",
+      "line": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "q",
+      "n": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Keep the brackets, because this OR has to happen before the AND.",
+   "cap": "*Keep the brackets*: the OR must come first.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "q",
+      "line": 3,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       780
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check one row: x and y one, z zero. F is one, and our answer is zero. Good.",
+   "cap": "Check $x=y=1,\\ z=0$: $F=1$, $\\overline{F}=0$. Opposite, good.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "c0",
+      "type": "text",
+      "text": "$x=y=1,\\ z=0$",
+      "x": 1500,
+      "y": 340,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "F=1",
+      "x": 1500,
+      "y": 470,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "\\overline{F}=0",
+      "x": 1500,
+      "y": 610,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember: start at the operation that comes last. Break the bar, change the sign.",
+   "cap": "Last operation first: *break the bar, change the sign*.",
+   "head": {
+    "small": "Remember",
+    "big": "Break the bar, change the sign",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "z1",
+      "type": "tex",
+      "tex": "\\overline{x\\cdot y}=\\overline{x}+\\overline{y}",
+      "x": 960,
+      "y": 440,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "z2",
+      "type": "tex",
+      "tex": "\\overline{x+y}=\\overline{x}\\cdot\\overline{y}",
+      "x": 960,
+      "y": 680,
+      "size": 130,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "AND is two switches in a row, OR is two switches side by side, NOT flips the value. DeMorgan answers when the lamp is off: in a row one open switch is enough, side by side both must be open.",
+  "remember": [
+   "Order without brackets: **NOT, then AND, then OR**.",
+   "DeMorgan: **(xy)' = x' + y'** and **(x + y)' = x'y'**. Break the bar, change the sign.",
+   "Useful laws: 1 + y = 1, x + x' = 1, xx' = 0, **x + xy = x** (absorption)."
+  ],
+  "trap": "Writing (xy)' = x'y'. With x = 0, y = 1 the left side is 1 and the right side is 0. The sign must change: x' + y'.",
+  "check": {
+   "q": "Find the complement of G = (x + y')z and simplify it as far as DeMorgan lets you.",
+   "a": "The last operation is the AND, so break there: G' = (x + y')' + z'. Then (x + y')' = x' · y'' = x'y. So **G' = x'y + z'**. Check with x = 1, y = 1, z = 1: G = 1 and G' = 0 + 0 = 0."
+  }
+ }
+}

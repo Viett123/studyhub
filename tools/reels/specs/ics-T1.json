@@ -1,0 +1,2077 @@
+{
+ "id": "ics-T1",
+ "course": "ics",
+ "topic": "T1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What the Internet of Things is",
+ "part": null,
+ "end": {
+  "small": "Intro CS T1",
+  "big": "What the Internet of Things is",
+  "next": "Next: sensors, actuators, smart objects"
+ },
+ "lines": [
+  {
+   "say": "Every morning a truck drives to every bin in the city. But many of them are nearly empty.",
+   "cap": "The truck visits *every bin*, full or not.",
+   "head": {
+    "small": "The question",
+    "big": "Why can't the bin just tell us?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "poly",
+      "pts": [
+       [
+        305.0,
+        540
+       ],
+       [
+        535.0,
+        540
+       ],
+       [
+        512.0,
+        800
+       ],
+       [
+        328.0,
+        800
+       ]
+      ],
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "pl",
+      "type": "poly",
+      "pts": [
+       [
+        325.7,
+        774.0
+       ],
+       [
+        514.3,
+        774.0
+       ],
+       [
+        512.0,
+        800
+       ],
+       [
+        328.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "pc",
+      "type": "line",
+      "pts": [
+       [
+        282.0,
+        526
+       ],
+       [
+        558.0,
+        526
+       ]
+      ],
+      "color": "dim",
+      "width": 12
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "poly",
+      "pts": [
+       [
+        745.0,
+        540
+       ],
+       [
+        975.0,
+        540
+       ],
+       [
+        952.0,
+        800
+       ],
+       [
+        768.0,
+        800
+       ]
+      ],
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "ql",
+      "type": "poly",
+      "pts": [
+       [
+        747.3,
+        566.0
+       ],
+       [
+        972.7,
+        566.0
+       ],
+       [
+        952.0,
+        800
+       ],
+       [
+        768.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "qc",
+      "type": "line",
+      "pts": [
+       [
+        722.0,
+        526
+       ],
+       [
+        998.0,
+        526
+       ]
+      ],
+      "color": "dim",
+      "width": 12
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "r",
+      "type": "poly",
+      "pts": [
+       [
+        1185.0,
+        540
+       ],
+       [
+        1415.0,
+        540
+       ],
+       [
+        1392.0,
+        800
+       ],
+       [
+        1208.0,
+        800
+       ]
+      ],
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "rl",
+      "type": "poly",
+      "pts": [
+       [
+        1203.4,
+        748.0
+       ],
+       [
+        1396.6,
+        748.0
+       ],
+       [
+        1392.0,
+        800
+       ],
+       [
+        1208.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "rc",
+      "type": "line",
+      "pts": [
+       [
+        1162.0,
+        526
+       ],
+       [
+        1438.0,
+        526
+       ]
+      ],
+      "color": "dim",
+      "width": 12
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "truck",
+      "x": 230,
+      "y": 370,
+      "size": 190,
+      "color": 0
+     }
+    ],
+    [
+     0.15,
+     "move",
+     {
+      "id": "tr",
+      "x": 420
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "tr",
+      "x": 860
+     }
+    ],
+    [
+     0.65,
+     "move",
+     {
+      "id": "tr",
+      "x": 1300
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why can't a full bin just say so? Because it can't feel anything, and it can't talk.",
+   "cap": "A normal bin *can't sense* and *can't talk*.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "say",
+      "type": "text",
+      "text": "full!",
+      "x": 860,
+      "y": 490,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "cross",
+     {
+      "id": "say"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So let's build a smart bin. A sensor in the lid measures how full it is. Now it can feel.",
+   "cap": "A *sensor* in the lid measures how full it is.",
+   "head": {
+    "small": "The idea",
+    "big": "Give the object senses and a voice"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "poly",
+      "pts": [
+       [
+        240.0,
+        420
+       ],
+       [
+        600.0,
+        420
+       ],
+       [
+        564.0,
+        820
+       ],
+       [
+        276.0,
+        820
+       ]
+      ],
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.060000000000000005,
+     "add",
+     {
+      "id": "bl",
+      "type": "poly",
+      "pts": [
+       [
+        258.0,
+        620.0
+       ],
+       [
+        582.0,
+        620.0
+       ],
+       [
+        564.0,
+        820
+       ],
+       [
+        276.0,
+        820
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.060000000000000005,
+     "add",
+     {
+      "id": "bc",
+      "type": "line",
+      "pts": [
+       [
+        204.0,
+        406
+       ],
+       [
+        636.0,
+        406
+       ]
+      ],
+      "color": "dim",
+      "width": 12
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "radar",
+      "x": 420,
+      "y": 325,
+      "size": 110,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ry",
+      "type": "arrow",
+      "from": [
+       420,
+       425
+      ],
+      "to": [
+       420,
+       600
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "pulse",
+     {
+      "id": "ry"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "radar",
+      "x": 860,
+      "y": 400,
+      "size": 140,
+      "color": "cyan",
+      "label": "sensor",
+      "ls": 44
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It also gets a small computer, some memory, a battery, and a radio for the network. Now it can talk.",
+   "cap": "Plus a *computer*, *memory*, *power* and a *network* link.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.18,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "cpu",
+      "x": 1160,
+      "y": 400,
+      "size": 140,
+      "color": 0,
+      "label": "computer",
+      "ls": 44
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "i3",
+      "type": "icon",
+      "name": "memory-stick",
+      "x": 1460,
+      "y": 400,
+      "size": 140,
+      "color": 1,
+      "label": "memory",
+      "ls": 44
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "i4",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 1010,
+      "y": 680,
+      "size": 140,
+      "color": 3,
+      "label": "power",
+      "ls": 44
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "i5",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1310,
+      "y": 680,
+      "size": 140,
+      "color": 2,
+      "label": "network",
+      "ls": 44
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Do that with bins, cars, houses and machines, and connect them all. That's the Internet of Things.",
+   "cap": "Many smart things, connected: the *Internet of Things*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cloud",
+      "x": 900,
+      "y": 540,
+      "size": 260,
+      "color": "cyan",
+      "label": "Internet",
+      "ls": 48
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t1",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 330,
+      "y": 380,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t2",
+      "type": "icon",
+      "name": "car",
+      "x": 1470,
+      "y": 380,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "t3",
+      "type": "icon",
+      "name": "house",
+      "x": 330,
+      "y": 740,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "t4",
+      "type": "icon",
+      "name": "factory",
+      "x": 1470,
+      "y": 700,
+      "size": 150,
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "l1",
+      "type": "arrow",
+      "from": [
+       430,
+       410
+      ],
+      "to": [
+       740,
+       500
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "l2",
+      "type": "arrow",
+      "from": [
+       1370,
+       410
+      ],
+      "to": [
+       1060,
+       500
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.51,
+     "add",
+     {
+      "id": "l3",
+      "type": "arrow",
+      "from": [
+       430,
+       710
+      ],
+      "to": [
+       740,
+       610
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "l4",
+      "type": "arrow",
+      "from": [
+       1370,
+       675
+      ],
+      "to": [
+       1060,
+       610
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.7,
+     "pulse",
+     {
+      "id": "l1"
+     }
+    ],
+    [
+     0.75,
+     "pulse",
+     {
+      "id": "l2"
+     }
+    ],
+    [
+     0.8,
+     "pulse",
+     {
+      "id": "l3"
+     }
+    ],
+    [
+     0.85,
+     "pulse",
+     {
+      "id": "l4"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Kevin Ashton coined the name in nineteen ninety-nine. Computers were brains without senses, he said. They only knew what people typed.",
+   "cap": "*Kevin Ashton, 1999*: computers were \"brains without senses\".",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ka",
+      "type": "text",
+      "text": "Kevin Ashton, *1999*",
+      "x": 960,
+      "y": 330,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "br",
+      "type": "icon",
+      "name": "brain",
+      "x": 1240,
+      "y": 580,
+      "size": 280,
+      "color": 1
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "kb",
+      "type": "icon",
+      "name": "keyboard",
+      "x": 560,
+      "y": 580,
+      "size": 220,
+      "color": "dim",
+      "label": "typed by people",
+      "ls": 44
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k1",
+      "type": "arrow",
+      "from": [
+       720,
+       580
+      ],
+      "to": [
+       1060,
+       580
+      ],
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With sensors, they can find things out by themselves.",
+   "cap": "With *sensors*, they find things out themselves.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "kb",
+       "k1"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e1",
+      "type": "icon",
+      "name": "eye",
+      "x": 420,
+      "y": 480,
+      "size": 130,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "e2",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 620,
+      "y": 580,
+      "size": 130,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "e3",
+      "type": "icon",
+      "name": "mic",
+      "x": 420,
+      "y": 690,
+      "size": 130,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k2",
+      "type": "arrow",
+      "from": [
+       730,
+       580
+      ],
+      "to": [
+       1060,
+       580
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "k2"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "br",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What do these things do? Four verbs. One, collect: our bin measures ninety percent full.",
+   "cap": "*Collect*: the bin measures 90 % full.",
+   "head": {
+    "small": "The definition",
+    "big": "Four verbs, one bin"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "b",
+      "type": "poly",
+      "pts": [
+       [
+        130.0,
+        490
+       ],
+       [
+        390.0,
+        490
+       ],
+       [
+        364.0,
+        770
+       ],
+       [
+        156.0,
+        770
+       ]
+      ],
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "bl",
+      "type": "poly",
+      "pts": [
+       [
+        132.6,
+        518.0
+       ],
+       [
+        387.4,
+        518.0
+       ],
+       [
+        364.0,
+        770
+       ],
+       [
+        156.0,
+        770
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "bc",
+      "type": "line",
+      "pts": [
+       [
+        104.0,
+        476
+       ],
+       [
+        416.0,
+        476
+       ]
+      ],
+      "color": "dim",
+      "width": 12
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "1 *collect*",
+      "x": 260,
+      "y": 310,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "pk",
+      "type": "box",
+      "x": 175,
+      "y": 350,
+      "w": 170,
+      "h": 84,
+      "value": "90%",
+      "size": 50,
+      "color": "yellow",
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two, exchange: it sends that number over the Internet to the cloud, and so do all the others.",
+   "cap": "*Exchange*: it sends the number over the Internet.",
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "cl",
+      "type": "icon",
+      "name": "cloud",
+      "x": 980,
+      "y": 570,
+      "size": 340,
+      "color": "cyan",
+      "width": 1.2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "2 *exchange*",
+      "x": 620,
+      "y": 310,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       430,
+       575
+      ],
+      "to": [
+       790,
+       575
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "pk",
+      "x": 895,
+      "y": 550
+     }
+    ],
+    [
+     0.35,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three, analyse: a program compares all the bins and picks the full ones.",
+   "cap": "*Analyse*: which bins are full?",
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "3 *analyse*",
+      "x": 980,
+      "y": 310,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "rm",
+     {
+      "id": [
+       "pk"
+      ]
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "ti",
+      "type": "tiles",
+      "cells": [
+       "10",
+       "90",
+       "20"
+      ],
+      "x": 857,
+      "y": 548,
+      "cell": 78,
+      "gap": 6,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "ti",
+      "mark": {
+       "1": 3
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four, respond: the truck gets a new route, straight to the full bin.",
+   "cap": "*Respond*: the truck drives only to the *full* bins.",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "v4",
+      "type": "text",
+      "text": "4 *respond*",
+      "x": 1500,
+      "y": 310,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "truck",
+      "x": 1500,
+      "y": 575,
+      "size": 220,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1170,
+       575
+      ],
+      "to": [
+       1370,
+       575
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "tr",
+      "x": 1300,
+      "y": 800,
+      "s": 0.7
+     }
+    ],
+    [
+     0.68,
+     "move",
+     {
+      "id": "tr",
+      "x": 540,
+      "y": 800,
+      "s": 0.7
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "bl",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The exam likes to compare IoT with M two M, machine to machine. Like a cash machine that talks to its bank over a private line.",
+   "cap": "*M2M*: machine to machine, like a cash machine and its bank.",
+   "head": {
+    "small": "Compare",
+    "big": "IoT or M2M?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "at",
+      "type": "icon",
+      "name": "banknote",
+      "x": 480,
+      "y": 500,
+      "size": 230,
+      "color": 3,
+      "label": "cash machine",
+      "ls": 46
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "bk",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1340,
+      "y": 500,
+      "size": 230,
+      "color": 1,
+      "label": "bank",
+      "ls": 46
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "pl",
+      "type": "arrow",
+      "from": [
+       640,
+       500
+      ],
+      "to": [
+       1180,
+       500
+      ],
+      "color": "yellow",
+      "label": "private line"
+     }
+    ],
+    [
+     0.9,
+     "pulse",
+     {
+      "id": "pl"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "M two M is one direct connection, often with its own protocol. It needs no Internet. IoT does, and speaks the Internet's language, IP.",
+   "cap": "M2M: *point to point*, no Internet needed. IoT: *Internet and IP*.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "M2M",
+        "IoT"
+       ],
+       [
+        "connection",
+        "point to point",
+        "IP network"
+       ],
+       [
+        "protocol",
+        "often its own",
+        "IP-based"
+       ],
+       [
+        "Internet",
+        "not needed",
+        "required"
+       ],
+       [
+        "data",
+        "only the two",
+        "other apps too"
+       ],
+       [
+        "growing",
+        "limited",
+        "easy, in the cloud"
+       ]
+      ],
+      "x": 250,
+      "y": 250,
+      "size": 50,
+      "rowh": 88,
+      "colw": [
+       330,
+       480,
+       540
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.33,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "M two M data stays between the two. IoT data can be shared with other apps, and the cloud makes it easy to add devices.",
+   "cap": "IoT *shares data* with other apps and *grows easily*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "n": 6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a wireless sensor network? Only sensors that report to a central node. Add Internet, apps, cloud and data analysis, and you get IoT.",
+   "cap": "*IoT* = sensor network + Internet + apps + cloud + analytics",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "wn",
+      "type": "text",
+      "text": "wireless sensor network",
+      "x": 560,
+      "y": 790,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n0",
+      "type": "icon",
+      "name": "router",
+      "x": 560,
+      "y": 480,
+      "size": 160,
+      "color": 2,
+      "label": "central node",
+      "ls": 42
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "n1",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 230,
+      "y": 340,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "n2",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 230,
+      "y": 640,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "n3",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 890,
+      "y": 340,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n4",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 890,
+      "y": 640,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "m0",
+      "type": "arrow",
+      "from": [
+       290,
+       370
+      ],
+      "to": [
+       450,
+       440
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.32999999999999996,
+     "add",
+     {
+      "id": "m1",
+      "type": "arrow",
+      "from": [
+       290,
+       610
+      ],
+      "to": [
+       450,
+       530
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "m2",
+      "type": "arrow",
+      "from": [
+       830,
+       370
+      ],
+      "to": [
+       670,
+       440
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.39,
+     "add",
+     {
+      "id": "m3",
+      "type": "arrow",
+      "from": [
+       830,
+       610
+      ],
+      "to": [
+       670,
+       530
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g0",
+      "type": "text",
+      "text": "+ Internet",
+      "x": 1130,
+      "y": 370,
+      "size": 66,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "g1",
+      "type": "text",
+      "text": "+ apps",
+      "x": 1130,
+      "y": 465,
+      "size": 66,
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "g2",
+      "type": "text",
+      "text": "+ cloud",
+      "x": 1130,
+      "y": 560,
+      "size": 66,
+      "color": 1
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "g3",
+      "type": "text",
+      "text": "+ data analysis",
+      "x": 1130,
+      "y": 655,
+      "size": 66,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "eq",
+      "type": "text",
+      "text": "= *IoT*",
+      "x": 1130,
+      "y": 770,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The good side: automation, lower costs, and problems found early. The hard side: millions of devices, small batteries, privacy, security, and no common standard.",
+   "cap": "*Benefits* and *challenges*: name a few of each.",
+   "head": {
+    "small": "Both sides",
+    "big": "What we win, what is hard"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "thumbs-up",
+      "x": 430,
+      "y": 340,
+      "size": 130,
+      "color": 3
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b0",
+      "type": "text",
+      "text": "automation",
+      "x": 430,
+      "y": 510,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "lower costs",
+      "x": 430,
+      "y": 610,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "faults found early",
+      "x": 430,
+      "y": 710,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "triangle-alert",
+      "x": 1190,
+      "y": 340,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "d0",
+      "type": "text",
+      "text": "millions of devices",
+      "x": 1190,
+      "y": 480,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "small batteries",
+      "x": 1190,
+      "y": 560,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "d2",
+      "type": "text",
+      "text": "privacy",
+      "x": 1190,
+      "y": 640,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "d3",
+      "type": "text",
+      "text": "security",
+      "x": 1190,
+      "y": 720,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "d4",
+      "type": "text",
+      "text": "no common standard",
+      "x": 1190,
+      "y": 800,
+      "size": 56,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't write: IoT is devices on wifi. Wifi is only one way to connect. The point is that objects sense and respond.",
+   "cap": "Not \"devices on Wi-Fi\": the objects must *sense and respond*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Too short an answer",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "wifi",
+      "x": 560,
+      "y": 470,
+      "size": 180,
+      "color": "dim"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "wt",
+      "type": "text",
+      "text": "devices on Wi-Fi",
+      "x": 740,
+      "y": 495,
+      "size": 88
+     }
+    ],
+    [
+     0.3,
+     "cross",
+     {
+      "id": "wt"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "ok",
+      "type": "text",
+      "text": "objects that *sense* and *respond*",
+      "x": 960,
+      "y": 720,
+      "size": 80,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A full answer names the things: physical objects with sensors, computing, memory, power and a network.",
+   "cap": "*What*: physical objects with sensors, computing, memory, power, network",
+   "head": {
+    "small": "Remember",
+    "big": "The full-mark definition",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "x0",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 260,
+      "y": 370,
+      "size": 170,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "x1",
+      "type": "icon",
+      "name": "radar",
+      "x": 560,
+      "y": 370,
+      "size": 120,
+      "color": "cyan",
+      "label": "sensors",
+      "ls": 40
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "x2",
+      "type": "icon",
+      "name": "cpu",
+      "x": 810,
+      "y": 370,
+      "size": 120,
+      "color": 0,
+      "label": "computing",
+      "ls": 40
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "x3",
+      "type": "icon",
+      "name": "memory-stick",
+      "x": 1060,
+      "y": 370,
+      "size": 120,
+      "color": 1,
+      "label": "memory",
+      "ls": 40
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x4",
+      "type": "icon",
+      "name": "battery-full",
+      "x": 1310,
+      "y": 370,
+      "size": 120,
+      "color": 3,
+      "label": "power",
+      "ls": 40
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "x5",
+      "type": "icon",
+      "name": "wifi",
+      "x": 1560,
+      "y": 370,
+      "size": 120,
+      "color": 2,
+      "label": "network",
+      "ls": 40
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And it says what they do: collect data, exchange it, analyse it, and respond.",
+   "cap": "*What they do*: collect, exchange, analyse, respond",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "y0",
+      "type": "box",
+      "x": 130,
+      "y": 610,
+      "w": 350,
+      "h": 120,
+      "value": "collect",
+      "size": 54,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "y1",
+      "type": "box",
+      "x": 510,
+      "y": 610,
+      "w": 350,
+      "h": 120,
+      "value": "exchange",
+      "size": 54,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "y2",
+      "type": "box",
+      "x": 890,
+      "y": 610,
+      "w": 350,
+      "h": 120,
+      "value": "analyse",
+      "size": 54,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "y3",
+      "type": "box",
+      "x": 1270,
+      "y": 610,
+      "w": 350,
+      "h": 120,
+      "value": "respond",
+      "size": 54,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 10,
+ "notes": {
+  "understand": "IoT means ordinary physical objects get senses, a small computer and a network link. So they can report what happens, and something useful is done with that information.",
+  "remember": [
+   "Definition: a network of smart physical objects with sensors/actuators, a computation unit, memory, a power source and network connectivity, which **collect and exchange data, analyse it and respond**.",
+   "Kevin Ashton, **1999**. IoT = WSN + Internet + apps + cloud + data analytics.",
+   "IoT: IP-based, Internet required, open API, scales in the cloud. M2M: point-to-point, often proprietary, no Internet needed, limited scale."
+  ],
+  "trap": "Defining IoT as \"devices on Wi-Fi\". Name the parts (sensor, computer, memory, power, network) and the four verbs (collect, exchange, analyse, respond).",
+  "check": {
+   "q": "A lift sends its fault codes over its own cable to a control panel in the same building. A fitness watch sends your pulse to the cloud, and your doctor's app can read it. Which one is IoT, which one is M2M? Give two reasons each.",
+   "a": "The lift is **M2M**: a direct point-to-point link between two parties, and no Internet is needed. The watch is **IoT**: it uses the Internet and the cloud, and its data is shared with another app."
+  }
+ }
+}

@@ -1,0 +1,1566 @@
+{
+ "id": "ics-D4",
+ "course": "ics",
+ "topic": "D4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Character codes and parity",
+ "part": null,
+ "end": {
+  "small": "Intro CS D4",
+  "big": "Character codes and parity",
+  "next": "Next: Boolean algebra"
+ },
+ "lines": [
+  {
+   "say": "You send a friend the letter K. But the wire only carries zeros and ones. How does a K fit through?",
+   "cap": "The wire carries only 0 and 1. How does a *K* fit through?",
+   "head": {
+    "small": "The question",
+    "big": "A letter through a wire"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "pc",
+      "type": "icon",
+      "name": "laptop",
+      "x": 230,
+      "y": 530,
+      "size": 230,
+      "label": "you",
+      "ls": 46
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1690,
+      "y": 530,
+      "size": 200,
+      "label": "friend",
+      "ls": 46
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "wire",
+      "type": "line",
+      "pts": [
+       [
+        370,
+        610
+       ],
+       [
+        1580,
+        610
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "in",
+      "type": "text",
+      "text": "K",
+      "x": 230,
+      "y": 370,
+      "size": 130,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "wire",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q",
+      "type": "tiles",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "x": 640,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Everybody agrees on one list, where each character has a number. Such a list is a character code.",
+   "cap": "A *character code*: an agreed list, one number per character",
+   "head": {
+    "small": "The idea",
+    "big": "Letters are agreed numbers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "A",
+        "B",
+        "C",
+        "D",
+        "…",
+        "K"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 330,
+      "y": 300,
+      "size": 76,
+      "rowh": 130,
+      "colw": [
+       210,
+       210,
+       210,
+       210,
+       210,
+       210
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       0
+      ],
+      "val": "65"
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "val": "66"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       2
+      ],
+      "val": "67"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       3
+      ],
+      "val": "68"
+     }
+    ],
+    [
+     0.64,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       4
+      ],
+      "val": "…"
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the code called ASCII, capital A is sixty-five. K comes ten letters later, so it's seventy-five.",
+   "cap": "*ASCII*: A = 65, so K $=65+10=$ *75*",
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t",
+      "col": 0,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "col": 5,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       5
+      ],
+      "val": "75"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now it's just a number, in seven bits: sixty-four, eight, two, one. ASCII always uses seven bits.",
+   "cap": "$75=64+8+2+1=$ *100 1011*, 7 bits",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 635,
+      "y": 620,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w0",
+      "type": "text",
+      "text": "64",
+      "x": 678,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "32",
+      "x": 772,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w2",
+      "type": "text",
+      "text": "16",
+      "x": 866,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w3",
+      "type": "text",
+      "text": "8",
+      "x": 960,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w4",
+      "type": "text",
+      "text": "4",
+      "x": 1054,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w5",
+      "type": "text",
+      "text": "2",
+      "x": 1148,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "w6",
+      "type": "text",
+      "text": "1",
+      "x": 1242,
+      "y": 755,
+      "size": 44,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "b",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "w0",
+      "text": "64",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "b",
+      "i": 3,
+      "val": "1"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "w3",
+      "text": "8",
+      "color": 2
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "b",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "w5",
+      "text": "2",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "b",
+      "i": 6,
+      "val": "1"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "w6",
+      "text": "1",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are four codes to know. The oldest, B C D, stores only decimal digits: four bits for each.",
+   "cap": "*BCD*: $739\\to$ 0111 0011 1001",
+   "head": {
+    "small": "Four codes",
+    "big": "From digits to every language"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "code",
+        "bits",
+        "good for"
+       ],
+       [
+        "BCD",
+        "4 per digit",
+        "digits only"
+       ],
+       [
+        "EBCDIC",
+        "8",
+        "IBM mainframes"
+       ],
+       [
+        "ASCII",
+        "7",
+        "everybody else"
+       ],
+       [
+        "Unicode",
+        "16",
+        "every language"
+       ]
+      ],
+      "x": 260,
+      "y": 250,
+      "size": 60,
+      "rowh": 104,
+      "colw": [
+       400,
+       460,
+       520
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But people write letters too. So I B M made EBCDIC, with eight bits. Most other computers used ASCII, with seven.",
+   "cap": "*EBCDIC* (IBM, 1964): 8 bits. *ASCII*: 7 bits",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 1,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seven bits make only one hundred twenty-eight characters. Too few for all languages! So Unicode came: sixteen bits, and it starts with the ASCII list.",
+   "cap": "$2^7=128$ is too few. *Unicode*: 16 bits (slides), starts with ASCII",
+   "gap": 0.9,
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 1,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to our K. It travels along the wire. Then a bit of noise hits it, and one zero becomes a one.",
+   "cap": "Noise flips *one bit* on the way",
+   "head": {
+    "small": "Parity",
+    "big": "One extra bit on guard"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pc",
+      "type": "icon",
+      "name": "laptop",
+      "x": 230,
+      "y": 530,
+      "size": 230,
+      "label": "you",
+      "ls": 46
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1690,
+      "y": 530,
+      "size": 200,
+      "label": "friend",
+      "ls": 46
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wire",
+      "type": "line",
+      "pts": [
+       [
+        370,
+        610
+       ],
+       [
+        1580,
+        610
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "in",
+      "type": "text",
+      "text": "K",
+      "x": 230,
+      "y": 370,
+      "size": 130,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 400,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "b",
+      "x": 640
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "z",
+      "type": "icon",
+      "name": "zap",
+      "x": 1059,
+      "y": 350,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "b",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your friend looks it up in the list and reads O. That's a normal letter, so nobody notices the mistake!",
+   "cap": "$1001111=79=$ *O*. Nobody notices!",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "z"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "b",
+      "x": 890
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "out",
+      "type": "text",
+      "text": "O",
+      "x": 1690,
+      "y": 370,
+      "size": 130,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So we send one extra bit along, the parity bit. Even parity means: the total number of ones must be even.",
+   "cap": "*Even parity*: data + parity bit have an *even* number of 1s",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "b",
+       "out"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 400,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "?"
+      ],
+      "x": 1066,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true,
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "pt",
+      "type": "text",
+      "text": "parity bit",
+      "x": 1109,
+      "y": 440,
+      "size": 48,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       0,
+       3,
+       5,
+       6
+      ],
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our K has four ones. Four is already even, so the parity bit is zero.",
+   "cap": "Four 1s: already even, parity bit *0*",
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       0,
+       3,
+       5,
+       6
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "1s:  4",
+      "x": 720,
+      "y": 745,
+      "size": 84,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "p",
+      "i": 0,
+      "val": "0"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Send it again. A bit flips. Now your friend counts five ones. Five is odd, so something must be wrong!",
+   "cap": "The friend counts *5* ones: odd, so *error detected*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "pt"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "b",
+      "x": 640
+     }
+    ],
+    [
+     0.08,
+     "move",
+     {
+      "id": "p",
+      "x": 1306
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "z",
+      "type": "icon",
+      "name": "zap",
+      "x": 1059,
+      "y": 350,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "b",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "z"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "b",
+      "x": 800
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "p",
+      "x": 1466
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       0,
+       3,
+       4,
+       5,
+       6
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "c",
+      "text": "1s:  5",
+      "color": 4
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "no",
+      "type": "mark",
+      "kind": "no",
+      "x": 1690,
+      "y": 340,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Odd parity works the same way, only the total must be odd. So for K, the parity bit would be one.",
+   "cap": "*Odd parity*: total must be odd. K: 4 + *1* = 5",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "no"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "b",
+      "i": 4,
+      "val": "0"
+     }
+    ],
+    [
+     0.02,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "4": null
+      }
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "c",
+      "text": "1s:  4"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "p",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "c",
+      "text": "1s:  4 + 1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But parity has limits. If two bits flip, the count is even again, and the error slips through.",
+   "cap": "*Two* flipped bits: even again, *not detected*",
+   "head": {
+    "small": "Watch out",
+    "big": "What parity can't do",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pc",
+      "type": "icon",
+      "name": "laptop",
+      "x": 230,
+      "y": 530,
+      "size": 230,
+      "label": "you",
+      "ls": 46
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1690,
+      "y": 530,
+      "size": 200,
+      "label": "friend",
+      "ls": 46
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wire",
+      "type": "line",
+      "pts": [
+       [
+        370,
+        610
+       ],
+       [
+        1580,
+        610
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "in",
+      "type": "text",
+      "text": "K",
+      "x": 230,
+      "y": 370,
+      "size": 130,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "x": 600,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0"
+      ],
+      "x": 1266,
+      "y": 470,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true,
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "b",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "4": 4
+      }
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "b",
+      "i": 1,
+      "val": "1"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "1": 4
+      }
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "1s:  6",
+      "x": 920,
+      "y": 745,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "out",
+      "type": "text",
+      "text": "o",
+      "x": 1690,
+      "y": 370,
+      "size": 130,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And it never tells you which bit was wrong. It only says: something is wrong, send it again.",
+   "cap": "It says *that* a bit is wrong, never *which one*",
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "b",
+      "i": 1,
+      "val": "0"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "b",
+      "mark": {
+       "1": null
+      }
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "out",
+      "text": "?",
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "back",
+      "type": "arrow",
+      "from": [
+       1560,
+       680
+      ],
+      "to": [
+       390,
+       680
+      ],
+      "color": 2,
+      "width": 8,
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To find the parity bit, count the ones, and add a zero or a one to make the total even. It catches one flipped bit, not two.",
+   "cap": "*Count the 1s*, make the total even. Catches *one* flip, not two",
+   "head": {
+    "small": "Remember",
+    "big": "Count the ones",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "b",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "0"
+      ],
+      "x": 480,
+      "y": 380,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "b",
+      "cells": [
+       0,
+       1,
+       3
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "1s:  3",
+      "x": 861,
+      "y": 620,
+      "size": 100,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "1"
+      ],
+      "x": 1156,
+      "y": 380,
+      "cell": 86,
+      "gap": 8,
+      "size": 52,
+      "bits": true,
+      "mark": {
+       "0": 3
+      }
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "c",
+      "text": "1s:  3 + 1 = 4"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "A character code is an agreed list: every character has a number, and the number is sent as bits. A parity bit makes the number of 1s even (or odd), so the receiver can see that one bit was flipped.",
+  "remember": [
+   "In the order of the slides: BCD (4 bits per digit), EBCDIC (8 bits, IBM), ASCII (7 bits), Unicode (16 bits on the slides, every language). Real Unicode is larger today.",
+   "ASCII: A = 65, a = 97, so a small letter is the capital + 32.",
+   "Even parity: the bit makes the total number of 1s even. Odd parity: always the opposite bit."
+  ],
+  "trap": "Believing parity finds every error. It detects one flipped bit (any odd number), misses two, and cannot say which bit is wrong. And BCD is not binary: 25 in BCD is 0010 0101.",
+  "check": {
+   "q": "Find the even and the odd parity bit for 1010111. Then: a receiver with even parity gets 11000101 (parity bit included). Is an error detected?",
+   "a": "1010111 has five 1s: even parity bit **1**, odd parity bit **0**. 11000101 has four 1s, which is even: **no error detected** (two flipped bits would still be possible)."
+  }
+ }
+}

@@ -1,0 +1,1784 @@
+{
+ "id": "ics-N1",
+ "course": "ics",
+ "topic": "N1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The perceptron",
+ "part": null,
+ "end": {
+  "small": "Intro CS N1",
+  "big": "The perceptron",
+  "next": "Next: training a network"
+ },
+ "lines": [
+  {
+   "say": "Cinema tonight? One friend is coming. But two hours of homework are waiting.",
+   "cap": "Cinema tonight? *1 friend* is coming, *2 hours* of homework are left.",
+   "head": {
+    "small": "The question",
+    "big": "Cinema or homework?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "film",
+      "type": "icon",
+      "name": "clapperboard",
+      "x": 1330,
+      "y": 460,
+      "size": 300,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "users",
+      "x": 190,
+      "y": 335,
+      "size": 120,
+      "color": 3,
+      "label": "friends"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 300,
+      "y": 280,
+      "w": 130,
+      "h": 120,
+      "value": "1",
+      "size": 76,
+      "color": 3
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "book-open",
+      "x": 190,
+      "y": 575,
+      "size": 120,
+      "color": 4,
+      "label": "homework"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 300,
+      "y": 520,
+      "w": 130,
+      "h": 120,
+      "value": "2",
+      "size": 76,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The friend pulls you out, the homework holds you back. A perceptron weighs things up just like that.",
+   "cap": "One says go, one says stay. A *perceptron* weighs them up.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "p1",
+      "type": "arrow",
+      "from": [
+       450,
+       340
+      ],
+      "to": [
+       1130,
+       430
+      ],
+      "color": 3,
+      "width": 10
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "p2",
+      "type": "arrow",
+      "from": [
+       1130,
+       500
+      ],
+      "to": [
+       450,
+       580
+      ],
+      "color": 4,
+      "width": 10
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "film",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Each input gets a weight. It says how much that input counts, and in which direction.",
+   "cap": "Each *input* $x$ gets a *weight* $w$: how much it counts, and which way.",
+   "head": {
+    "small": "The idea",
+    "big": "A weight for every input"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "move",
+     {
+      "id": "film",
+      "x": 1560,
+      "y": 460,
+      "s": 0.65
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "go",
+      "type": "arrow",
+      "from": [
+       1070,
+       460
+      ],
+      "to": [
+       1430,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "gq",
+      "type": "text",
+      "text": "?",
+      "x": 1250,
+      "y": 430,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "S",
+      "type": "shape",
+      "r": 92,
+      "x": 960,
+      "y": 460,
+      "color": 1
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "St",
+      "type": "tex",
+      "tex": "\\Sigma",
+      "x": 960,
+      "y": 492,
+      "size": 96,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       450,
+       340
+      ],
+      "to": [
+       860,
+       428
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       450,
+       580
+      ],
+      "to": [
+       860,
+       492
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w1",
+      "type": "tex",
+      "tex": "w_1",
+      "x": 655,
+      "y": 352,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "w_2",
+      "x": 655,
+      "y": 632,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "w1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Say a friend counts plus zero point four. An hour of homework counts minus zero point three.",
+   "cap": "A friend counts *$+0.4$*, an hour of homework *$-0.3$*.",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "w1",
+      "tex": "\\times\\,0.4"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "a1",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "w2",
+      "tex": "\\times(-0.3)"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "a2",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now multiply. One friend times zero point four gives zero point four.",
+   "cap": "1 friend: $1\\cdot 0.4=$ *0.4*",
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "x1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "w1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "sum",
+      "type": "tex",
+      "tex": "\\cssId{z}{z=}\\,\\cssId{a}{0.4}\\cssId{b}{{}-0.6}\\cssId{c}{{}+0.1}\\cssId{d}{{}=-0.1}",
+      "x": 800,
+      "y": 850,
+      "size": 100,
+      "align": "center",
+      "hide": [
+       "z",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two hours times minus zero point three gives minus zero point six.",
+   "cap": "2 hours: $2\\cdot(-0.3)=$ *$-0.6$*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "x2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "sum",
+      "show": "b"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then comes one extra number, the bias. It's how far you lean towards yes before any input counts.",
+   "cap": "The *bias* $b=0.1$: how far you lean to yes *before any input*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 885,
+      "y": 640,
+      "w": 150,
+      "h": 90,
+      "value": "+0.1",
+      "size": 54,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bt",
+      "type": "text",
+      "text": "bias",
+      "x": 1060,
+      "y": 702,
+      "size": 52,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ab",
+      "type": "arrow",
+      "from": [
+       960,
+       632
+      ],
+      "to": [
+       960,
+       562
+      ],
+      "color": "yellow",
+      "width": 7
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "ab"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "sum",
+      "show": "c"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       960,
+       680
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Add it all up, and you get minus zero point one. This sum is called z.",
+   "cap": "Add everything: *$z=-0.1$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "S",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "sum",
+      "show": "d"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "sum",
+      "show": "z"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an activation function turns the sum into the output. A common one is ReLU.",
+   "cap": "The *activation function* turns $z$ into the output. Ours: *ReLU*.",
+   "head": {
+    "small": "The last step",
+    "big": "What to do with the sum?"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "film",
+       "go",
+       "gq"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a3",
+      "type": "arrow",
+      "from": [
+       1062,
+       460
+      ],
+      "to": [
+       1190,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "-0.1",
+      "x": 1124,
+      "y": 432,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "F",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1330,
+      "y": 460,
+      "w": 260,
+      "h": 210,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        1330,
+        380
+       ],
+       [
+        1330,
+        545
+       ]
+      ],
+      "color": "dim",
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ax2",
+      "type": "line",
+      "pts": [
+       [
+        1220,
+        500
+       ],
+       [
+        1440,
+        500
+       ]
+      ],
+      "color": "dim",
+      "width": 3,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a4",
+      "type": "arrow",
+      "from": [
+       1470,
+       460
+      ],
+      "to": [
+       1575,
+       460
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "y",
+      "type": "box",
+      "x": 1590,
+      "y": 400,
+      "w": 170,
+      "h": 120,
+      "value": "?",
+      "size": 76
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "Ft",
+      "type": "text",
+      "text": "ReLU",
+      "x": 1330,
+      "y": 330,
+      "size": 56,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Below zero means silence, so zero comes out. Above zero, the sum goes through unchanged.",
+   "cap": "ReLU: below 0 gives *0*, above 0 goes *through unchanged*.",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "r1",
+      "type": "line",
+      "pts": [
+       [
+        1222,
+        500
+       ],
+       [
+        1330,
+        500
+       ]
+      ],
+      "color": "cyan",
+      "width": 11,
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r2",
+      "type": "line",
+      "pts": [
+       [
+        1330,
+        500
+       ],
+       [
+        1434,
+        396
+       ]
+      ],
+      "color": "cyan",
+      "width": 11,
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Minus zero point one is below zero, so the output is zero. You stay at home.",
+   "cap": "$z=-0.1<0$, so the output is *0*: you stay at home.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "z",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.15,
+     "pulse",
+     {
+      "id": "a3"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "dot",
+      "type": "shape",
+      "r": 15,
+      "x": 1300,
+      "y": 500,
+      "color": 2,
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "pulse",
+     {
+      "id": "a4"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "y",
+      "value": "0"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "out",
+      "type": "icon",
+      "name": "house",
+      "x": 1675,
+      "y": 310,
+      "size": 120,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With two friends, the sum is plus zero point three. That goes through, so the output is zero point three.",
+   "cap": "Two friends: $z=0.8-0.6+0.1=0.3$, so the output is *0.3*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "x1",
+      "value": "2"
+     }
+    ],
+    [
+     0.15,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "sum",
+      "tex": "z=0.8-0.6+0.1=0.3",
+      "show": [
+       "z",
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "z",
+      "tex": "0.3"
+     }
+    ],
+    [
+     0.55,
+     "move",
+     {
+      "id": "dot",
+      "x": 1420,
+      "y": 410
+     }
+    ],
+    [
+     0.7,
+     "pulse",
+     {
+      "id": "a4"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "y",
+      "value": "0.3"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "out",
+      "name": "clapperboard",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "As a formula: the output, y hat, is f of the weighted sum plus the bias. And f is the activation function.",
+   "cap": "*$\\hat y=f(w_1x_1+w_2x_2+b)$*, where $f$ is the activation function.",
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "sum",
+      "tex": "\\hat y={\\color{cyan}{f}}({\\color{orange}{w_1}}x_1+{\\color{orange}{w_2}}x_2+{\\color{yellow}{b}})"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "S",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "F",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One perceptron makes one small decision. For harder tasks we connect many, in layers.",
+   "cap": "Harder task? Connect *many perceptrons* in *layers*.",
+   "head": {
+    "small": "The network",
+    "big": "Many perceptrons in layers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "one",
+      "type": "graph",
+      "nodes": {
+       "p": [
+        540,
+        580.0
+       ]
+      },
+      "edges": [],
+      "names": {
+       "p": "$\\Sigma$"
+      },
+      "color": {
+       "p": 1
+      }
+     }
+    ],
+    [
+     0.6,
+     "rm",
+     {
+      "id": [
+       "one"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "graph",
+      "nodes": {
+       "0.0": [
+        170,
+        366.25
+       ],
+       "0.1": [
+        170,
+        508.75
+       ],
+       "0.2": [
+        170,
+        651.25
+       ],
+       "0.3": [
+        170,
+        793.75
+       ],
+       "1.0": [
+        540,
+        352.0
+       ],
+       "1.1": [
+        540,
+        466.0
+       ],
+       "1.2": [
+        540,
+        580.0
+       ],
+       "1.3": [
+        540,
+        694.0
+       ],
+       "1.4": [
+        540,
+        808.0
+       ],
+       "2.0": [
+        910,
+        390.0
+       ],
+       "2.1": [
+        910,
+        580.0
+       ],
+       "2.2": [
+        910,
+        770.0
+       ]
+      },
+      "edges": [],
+      "names": {
+       "0.0": "$x_1$",
+       "0.1": "$x_2$",
+       "0.2": "$x_3$",
+       "0.3": "$x_4$",
+       "1.0": "$\\Sigma$",
+       "1.1": "$\\Sigma$",
+       "1.2": "$\\Sigma$",
+       "1.3": "$\\Sigma$",
+       "1.4": "$\\Sigma$",
+       "2.0": "$\\Sigma$",
+       "2.1": "$\\Sigma$",
+       "2.2": "$\\Sigma$"
+      },
+      "color": {
+       "0.0": "dim",
+       "0.1": "dim",
+       "0.2": "dim",
+       "0.3": "dim",
+       "1.0": 1,
+       "1.1": 1,
+       "1.2": 1,
+       "1.3": 1,
+       "1.4": 1,
+       "2.0": 3,
+       "2.1": 3,
+       "2.2": 3
+      },
+      "size": 40
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Every input goes to all five perceptrons in the hidden layer. Those feed all three in the output layer.",
+   "cap": "*Input* layer 4, *hidden* layer 5, *output* layer 3.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "input",
+      "x": 170,
+      "y": 285,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "n",
+      "addEdge": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.3-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.3-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.3-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3",
+       "0.3-1.3",
+       "0.0-1.4",
+       "0.1-1.4",
+       "0.2-1.4",
+       "0.3-1.4"
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "hidden",
+      "x": 540,
+      "y": 285,
+      "size": 46,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "n",
+      "addEdge": [
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.4-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1",
+       "1.4-2.1",
+       "1.0-2.2",
+       "1.1-2.2",
+       "1.2-2.2",
+       "1.3-2.2",
+       "1.4-2.2"
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "output",
+      "x": 910,
+      "y": 285,
+      "size": 46,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A typical question: how many learnable parameters? That's every weight and every bias, the numbers that training changes.",
+   "cap": "*Learnable parameters* = all weights + all biases.",
+   "head": {
+    "small": "Exam question",
+    "big": "Count the parameters"
+   },
+   "do": [
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "weights + biases = ?",
+      "x": 1420,
+      "y": 390,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take one hidden perceptron. Four inputs reach it, so it has four weights. Every line is one weight.",
+   "cap": "One perceptron, 4 inputs: *4 weights*. Every line is a weight.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "n",
+      "node": "1.2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.3-1.2"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "q",
+      "text": "1 line = 1 weight"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are five like it. So the first gap has four times five, twenty weights.",
+   "cap": "First gap: $4\\cdot 5=$ *20 weights*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.3-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.3-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.3-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3",
+       "0.3-1.3",
+       "0.0-1.4",
+       "0.1-1.4",
+       "0.2-1.4",
+       "0.3-1.4"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       [
+        "4\\times 5 &= 20",
+        "weights"
+       ],
+       [
+        "5\\times 3 &= 15",
+        "weights"
+       ],
+       [
+        "5+3 &= 8",
+        "biases"
+       ],
+       [
+        "20+15+8 &= \\color{cyan}{43}"
+       ]
+      ],
+      "x": 1040,
+      "y": 400,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second gap, same idea. Five times three is fifteen.",
+   "cap": "Second gap: $5\\cdot 3=$ *15 weights*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.3-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.3-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.3-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3",
+       "0.3-1.3",
+       "0.0-1.4",
+       "0.1-1.4",
+       "0.2-1.4",
+       "0.3-1.4"
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.4-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1",
+       "1.4-2.1",
+       "1.0-2.2",
+       "1.1-2.2",
+       "1.2-2.2",
+       "1.3-2.2",
+       "1.4-2.2"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And each perceptron has its own bias. Five plus three: eight biases.",
+   "cap": "One *bias* per perceptron: $5+3=$ *8*",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.4-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1",
+       "1.4-2.1",
+       "1.0-2.2",
+       "1.1-2.2",
+       "1.2-2.2",
+       "1.3-2.2",
+       "1.4-2.2"
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "n",
+      "node": "1.0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.24000000000000002,
+     "set",
+     {
+      "id": "n",
+      "node": "1.1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "n",
+      "node": "1.2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "n",
+      "node": "1.3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "n",
+      "node": "1.4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "n",
+      "node": "2.0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "n",
+      "node": "2.1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.48000000000000004,
+     "set",
+     {
+      "id": "n",
+      "node": "2.2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "c",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Twenty plus fifteen plus eight is forty-three learnable parameters.",
+   "cap": "$20+15+8=$ *43 learnable parameters*",
+   "gap": 1,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "c",
+      "n": 4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "c",
+      "line": 3,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: giving the inputs a bias too. Then you'd get forty-seven.",
+   "cap": "The trap: $4+5+3=12$ biases, so $47$.",
+   "head": {
+    "small": "Watch out",
+    "big": "Inputs have no bias",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "n",
+      "node": "0.0",
+      "color": 4
+     }
+    ],
+    [
+     0.34,
+     "set",
+     {
+      "id": "n",
+      "node": "0.1",
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "n",
+      "node": "0.2",
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "n",
+      "node": "0.3",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "35+12=47",
+      "x": 1420,
+      "y": 450,
+      "size": 96,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.95,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But inputs only hand numbers in. They add nothing up, so no bias. Forty-three is right.",
+   "cap": "Inputs only *pass numbers in*. No sum, no bias.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "n",
+      "node": "0.0",
+      "color": "dim"
+     }
+    ],
+    [
+     0.14,
+     "set",
+     {
+      "id": "n",
+      "node": "0.1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "n",
+      "node": "0.2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "n",
+      "node": "0.3",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "35+8=43",
+      "x": 1420,
+      "y": 650,
+      "size": 96,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So one perceptron does this: multiply, add up, add the bias, activate.",
+   "cap": "One perceptron: multiply, add up, *$+\\,b$*, activate.",
+   "head": {
+    "small": "Remember",
+    "big": "Two things to write down",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "k1",
+      "type": "tex",
+      "tex": "\\hat y={\\color{cyan}{f}}(\\,{\\color{orange}{w_1}}x_1+{\\color{orange}{w_2}}x_2+\\dots+{\\color{yellow}{b}}\\,)",
+      "x": 960,
+      "y": 420,
+      "size": 104,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And to count: multiply neighbouring layers for the weights, then add one bias per perceptron.",
+   "cap": "Count: *neighbours multiplied*, plus *one bias per perceptron*.",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "{\\color{orange}{4\\cdot 5+5\\cdot 3}}\\;+\\;{\\color{yellow}{(5+3)}}=43",
+      "x": 960,
+      "y": 680,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 11,
+ "notes": {
+  "understand": "A perceptron is one small decision: multiply each input by its weight, add everything up, add the bias, and send the sum z through an activation function. A neural network is many of these connected in layers.",
+  "remember": [
+   "ŷ = f(w₁x₁ + w₂x₂ + … + b). **ReLU**: max(0, z). **Step**: 1 if z ≥ 0, else 0. **Sigmoid**: 1 / (1 + e⁻ᶻ), always between 0 and 1.",
+   "**Weights** = product of each pair of neighbouring layers, all added up. **Biases** = one per perceptron (hidden + output).",
+   "**Learnable parameters** = weights + biases."
+  ],
+  "trap": "Counting a bias for the input nodes. They only pass numbers in, so the 4-5-3 network has 8 biases (not 12) and 43 parameters (not 47). Also: don't forget the bias when you compute z.",
+  "check": {
+   "q": "(a) Inputs (3, 1), weights (0.2, −0.5), bias 0.3, ReLU: what is the output? (b) A network has 2 inputs, 6 hidden perceptrons and 2 outputs. How many learnable parameters?",
+   "a": "(a) z = 3 · 0.2 + 1 · (−0.5) + 0.3 = 0.6 − 0.5 + 0.3 = 0.4. It is positive, so ReLU gives **0.4**. (b) Weights: 2 · 6 + 6 · 2 = 24. Biases: 6 + 2 = 8. Together **32**."
+  }
+ }
+}

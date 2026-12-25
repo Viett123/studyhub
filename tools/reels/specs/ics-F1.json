@@ -1,0 +1,1716 @@
+{
+ "id": "ics-F1",
+ "course": "ics",
+ "topic": "F1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Six computing disciplines",
+ "part": null,
+ "end": {
+  "small": "Intro CS F1",
+  "big": "Six computing disciplines",
+  "next": "Next: history"
+ },
+ "lines": [
+  {
+   "say": "A patient's heart beats. A screen shows it, and an alarm rings when something is wrong. Which kind of engineer built that?",
+   "cap": "Heartbeat, screen, alarm. *Who* built all this?",
+   "head": {
+    "small": "The question",
+    "big": "Who builds a hospital's computers?"
+   },
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 430,
+      "y": 530,
+      "size": 300,
+      "color": 4
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       610,
+       530
+      ],
+      "to": [
+       780,
+       530
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "monitor",
+      "x": 960,
+      "y": 540,
+      "size": 300,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1140,
+       530
+      ],
+      "to": [
+       1310,
+       530
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "bell-ring",
+      "x": 1470,
+      "y": 530,
+      "size": 240,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not one kind, but six. Let's follow the heartbeat through the hospital, from the wire to the boss's office. Every stop is one discipline.",
+   "cap": "*Six disciplines*: follow the heartbeat from the wire to the office.",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "tr",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        660
+       ],
+       [
+        1530,
+        660
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d0",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 190,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 458,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 726,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d3",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 994,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d4",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 1262,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d5",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 1530,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "hb",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 190,
+      "y": 659,
+      "size": 84,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 190,
+      "y": 430,
+      "size": 190,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1530,
+      "y": 430,
+      "size": 190,
+      "color": 3
+     }
+    ],
+    [
+     0.5700000000000001,
+     "move",
+     {
+      "id": "hb",
+      "x": 458,
+      "y": 659
+     }
+    ],
+    [
+     0.64,
+     "move",
+     {
+      "id": "hb",
+      "x": 726,
+      "y": 659
+     }
+    ],
+    [
+     0.71,
+     "move",
+     {
+      "id": "hb",
+      "x": 994,
+      "y": 659
+     }
+    ],
+    [
+     0.78,
+     "move",
+     {
+      "id": "hb",
+      "x": 1262,
+      "y": 659
+     }
+    ],
+    [
+     0.8500000000000001,
+     "move",
+     {
+      "id": "hb",
+      "x": 1530,
+      "y": 659
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, a heartbeat is a tiny voltage. Somebody must build the circuit that picks it up. That's electrical engineering, E E: circuits and signals.",
+   "cap": "*EE*, Electrical Engineering: *circuits and signals*.",
+   "head": {
+    "small": "Six stops",
+    "big": "One heartbeat, six jobs"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "hb",
+       "l",
+       "r"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "hb",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 190,
+      "y": 659,
+      "size": 84,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Electrical Engineering",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "EE",
+      "x": 190,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "d0",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "circuits and signals",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That circuit goes into a small computer by the bed. Computer engineering, C E, builds such devices: hardware and software together.",
+   "cap": "*CE*, Computer Engineering: builds devices, *hardware and software* together.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "hb",
+      "x": 458,
+      "y": 659
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "monitor",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Computer Engineering",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "CE",
+      "x": 458,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "d1",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "devices: hardware + software",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the device has the data. But is this heartbeat dangerous? It needs an algorithm that finds out. That's computer science, C S: finding good ways to solve problems.",
+   "cap": "*CS*, Computer Science: *algorithms*, from theory to programming.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "hb",
+      "x": 726,
+      "y": 659
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "scan-search",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 1
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Computer Science",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 1
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "CS",
+      "x": 726,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "d2",
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "algorithms: how to solve it",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One algorithm isn't a whole system. Thousands of patient records need a big program that must not fail. That's software engineering, S E.",
+   "cap": "*SE*, Software Engineering: *large* software, *reliable* and affordable.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "hb",
+      "x": 994,
+      "y": 659
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "layers",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Software Engineering",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "SE",
+      "x": 994,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "d3",
+      "color": 1
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "large, reliable software",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The software needs computers and a network that work every day. Information technology, I T, sets them up and keeps them running.",
+   "cap": "*IT*, Information Technology: sets up the *technology*, keeps it running.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "hb",
+      "x": 1262,
+      "y": 659
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "router",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Information Technology",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "IT",
+      "x": 1262,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "d4",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "technology that keeps running",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And what's it all for? The hospital wants shorter waiting times. Information systems, I S, uses the information to reach goals like that.",
+   "cap": "*IS*, Information Systems: uses *information* to reach *business goals*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "hb",
+      "x": 1530,
+      "y": 659
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ic",
+      "type": "icon",
+      "name": "target",
+      "x": 430,
+      "y": 415,
+      "size": 250,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "Information Systems",
+      "x": 640,
+      "y": 400,
+      "size": 80,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "k5",
+      "type": "text",
+      "text": "IS",
+      "x": 1530,
+      "y": 765,
+      "size": 68,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "d5",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "wh",
+      "type": "text",
+      "text": "information for business goals",
+      "x": 640,
+      "y": 505,
+      "size": 64
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "See the line? On the left is the hardware, on the right the organisation. The further right, the less it's about wires, and the more about people.",
+   "cap": "From *hardware* (left) to *organisation* (right).",
+   "head": {
+    "small": "The line",
+    "big": "From wires to people",
+    "color": 3
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ic",
+       "nm",
+       "wh",
+       "hb"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "i0",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 190,
+      "y": 520,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "monitor",
+      "x": 458,
+      "y": 520,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "scan-search",
+      "x": 726,
+      "y": 520,
+      "size": 150,
+      "color": 1
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "i3",
+      "type": "icon",
+      "name": "layers",
+      "x": 994,
+      "y": 520,
+      "size": 150,
+      "color": 1
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "i4",
+      "type": "icon",
+      "name": "router",
+      "x": 1262,
+      "y": 520,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.23,
+     "add",
+     {
+      "id": "i5",
+      "type": "icon",
+      "name": "target",
+      "x": 1530,
+      "y": 520,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "hw",
+      "type": "text",
+      "text": "hardware",
+      "x": 115,
+      "y": 340,
+      "size": 68,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "og",
+      "type": "text",
+      "text": "organisation",
+      "x": 1620,
+      "y": 340,
+      "size": 68,
+      "align": "right",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ax",
+      "type": "arrow",
+      "from": [
+       500,
+       320
+      ],
+      "to": [
+       1090,
+       320
+      ],
+      "color": "cyan",
+      "width": 10
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The pair that gets mixed up is I T and I S. In I T, the technology comes first. In I S, the information and the business come first.",
+   "cap": "*IT*: technology first. *IS*: information and business first.",
+   "head": {
+    "small": "Watch out",
+    "big": "IT or IS?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t",
+      "type": "box",
+      "x": 150,
+      "y": 280,
+      "w": 720,
+      "h": 170,
+      "value": "Information *Technology*",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "box",
+      "x": 950,
+      "y": 280,
+      "w": 720,
+      "h": 170,
+      "value": "*Information* Systems",
+      "size": 54,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "t1",
+      "type": "icon",
+      "name": "router",
+      "x": 510,
+      "y": 570,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "target",
+      "x": 1310,
+      "y": 570,
+      "size": 170,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Setting up the hospital's network? That's I T. Planning how patient data gets from the front desk to the doctor? That's I S.",
+   "cap": "Set up the network: *IT*. Plan how the data flows: *IS*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "set up the network",
+      "x": 510,
+      "y": 750,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "plan the flow of data",
+      "x": 1290,
+      "y": 750,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "C S and S E also look alike. C S asks: how can we solve this at all? S E asks: how do we build it big, safe, and on budget?",
+   "cap": "*CS*: how can we solve it? *SE*: how do we build it *big and reliable*?",
+   "head": {
+    "small": "Watch out",
+    "big": "CS or SE?",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 150,
+      "y": 280,
+      "w": 720,
+      "h": 170,
+      "value": "Computer *Science*",
+      "size": 60,
+      "color": 1
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 950,
+      "y": 280,
+      "w": 720,
+      "h": 170,
+      "value": "Software *Engineering*",
+      "size": 60,
+      "color": 1
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "scan-search",
+      "x": 510,
+      "y": 570,
+      "size": 170,
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "solve it",
+      "x": 510,
+      "y": 750,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "e1",
+      "type": "icon",
+      "name": "layers",
+      "x": 1310,
+      "y": 570,
+      "size": 170,
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "build it big and safe",
+      "x": 1290,
+      "y": 750,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam question: flight software for aircraft. Which discipline is that? Ask yourself: what's the main worry here?",
+   "cap": "*Flight software*: which discipline? Find the *main worry*.",
+   "head": {
+    "small": "In the exam",
+    "big": "Which discipline?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "pl",
+      "type": "icon",
+      "name": "plane",
+      "x": 470,
+      "y": 520,
+      "size": 330,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "main worry?",
+      "x": 800,
+      "y": 430,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's a large program, and it must never fail. So the answer is software engineering.",
+   "cap": "Large and *safety-critical*: *Software Engineering*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "large, must never fail",
+      "x": 800,
+      "y": 560,
+      "size": 76
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "an",
+      "type": "text",
+      "text": "Software Engineering",
+      "x": 800,
+      "y": 700,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "an",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is to pick computer engineering, just because a plane has hardware. The question is about the software.",
+   "cap": "Not *CE* just because there's hardware in a plane.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ce",
+      "type": "text",
+      "text": "Computer Engineering",
+      "x": 800,
+      "y": 420,
+      "size": 76,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "ce"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write the discipline and the reason. And remember the line: E E, C E, C S, S E, I T, I S.",
+   "cap": "Discipline *+ reason*. The line: EE, CE, CS, SE, IT, IS.",
+   "head": {
+    "small": "Remember",
+    "big": "From hardware to organisation",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "tr",
+      "type": "line",
+      "pts": [
+       [
+        190,
+        660
+       ],
+       [
+        1530,
+        660
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d0",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 190,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 458,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 726,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d3",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 994,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d4",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 1262,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "d5",
+      "type": "shape",
+      "kind": "circle",
+      "r": 20,
+      "x": 1530,
+      "y": 660,
+      "color": "dim",
+      "fill": 0.3,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "i0",
+      "type": "icon",
+      "name": "circuit-board",
+      "x": 190,
+      "y": 470,
+      "size": 160,
+      "color": 2
+     }
+    ],
+    [
+     0.575,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "monitor",
+      "x": 458,
+      "y": 470,
+      "size": 160,
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "scan-search",
+      "x": 726,
+      "y": 470,
+      "size": 160,
+      "color": 1
+     }
+    ],
+    [
+     0.725,
+     "add",
+     {
+      "id": "i3",
+      "type": "icon",
+      "name": "layers",
+      "x": 994,
+      "y": 470,
+      "size": 160,
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "i4",
+      "type": "icon",
+      "name": "router",
+      "x": 1262,
+      "y": 470,
+      "size": 160,
+      "color": 0
+     }
+    ],
+    [
+     0.875,
+     "add",
+     {
+      "id": "i5",
+      "type": "icon",
+      "name": "target",
+      "x": 1530,
+      "y": 470,
+      "size": 160,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "EE",
+      "x": 190,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.575,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "CE",
+      "x": 458,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "CS",
+      "x": 726,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.725,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "SE",
+      "x": 994,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "IT",
+      "x": 1262,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.875,
+     "add",
+     {
+      "id": "k5",
+      "type": "text",
+      "text": "IS",
+      "x": 1530,
+      "y": 765,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.93,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Six disciplines share the work along one line, from hardware to organisation. Each one starts where the one before stops: circuit, device, algorithm, large software, running technology, use for the organisation.",
+  "remember": [
+   "**EE** circuits and signals. **CE** builds computers and devices, hardware plus software. **CS** algorithms, new ways to solve problems.",
+   "**SE** large software that is reliable, efficient, affordable and meets the requirements. **IT** meets an organisation's technology needs. **IS** joins IT and business processes to reach business goals.",
+   "**IT = technology first. IS = information and business first.**"
+  ],
+  "trap": "Choosing by a single word in the question, for example CE because a plane contains hardware. Choose by the main worry, and give the reason.",
+  "check": {
+   "q": "A supermarket chain. Which discipline fits best, and why? (a) Designing the chip in the self-checkout machine. (b) Repairing the shop's Wi-Fi and tills. (c) Using sales data to decide what each shop should order.",
+   "a": "(a) **CE**: builds computer-based devices. (b) **IT**: keeps the technology running. (c) **IS**: uses information to reach a business goal."
+  }
+ }
+}

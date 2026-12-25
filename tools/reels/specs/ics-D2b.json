@@ -1,0 +1,1426 @@
+{
+ "id": "ics-D2b",
+ "course": "ics",
+ "topic": "D2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Overflow",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS D2 · Part 2 of 2",
+  "big": "Overflow",
+  "next": "Next: IEEE 754"
+ },
+ "lines": [
+  {
+   "say": "Ninety plus sixty. An eight-bit computer can answer: minus one hundred six. What went wrong?",
+   "cap": "$90+60=$ *−106*? What went wrong?",
+   "head": {
+    "small": "The question",
+    "big": "A sum that turns negative"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "90 + 60  =",
+      "x": 720,
+      "y": 580,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "−106",
+      "x": 1330,
+      "y": 580,
+      "size": 150,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eight bits in two's complement hold minus one hundred twenty-eight up to one hundred twenty-seven. Picture a road between them.",
+   "cap": "8 bits hold only *−128 to 127*",
+   "head": {
+    "small": "The idea",
+    "big": "The answer has to fit"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "rd",
+      "type": "line",
+      "pts": [
+       [
+        260,
+        560
+       ],
+       [
+        1560,
+        560
+       ]
+      ],
+      "color": 0,
+      "width": 14
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "lo",
+      "type": "text",
+      "text": "−128",
+      "x": 260,
+      "y": 650,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "hi",
+      "type": "text",
+      "text": "127",
+      "x": 1560,
+      "y": 650,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "0",
+      "x": 913,
+      "y": 650,
+      "size": 60,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "rd",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Stand at ninety and walk sixty steps to the right. But at one hundred twenty-seven, the road ends.",
+   "cap": "Start at 90, go 60 steps. The road ends at *127*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "me",
+      "type": "box",
+      "x": 1292,
+      "y": 460,
+      "w": 160,
+      "h": 84,
+      "value": "90",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "me",
+      "x": 1480
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "me",
+      "value": "…"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "me",
+      "value": "127"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "hi",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The next step puts you at the other end, at minus one hundred twenty-eight. So you land on minus one hundred six.",
+   "cap": "One step too far: back to −128. You land on *−106*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "jp",
+      "type": "arrow",
+      "from": [
+       1560,
+       440
+      ],
+      "to": [
+       260,
+       440
+      ],
+      "via": [
+       [
+        1560,
+        330
+       ],
+       [
+        260,
+        330
+       ]
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "me",
+      "x": 180
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "me",
+      "value": "−128"
+     }
+    ],
+    [
+     0.72,
+     "move",
+     {
+      "id": "me",
+      "x": 292
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "me",
+      "value": "−106"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "me",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's overflow. The true answer, one hundred fifty, doesn't fit into the bits we have.",
+   "cap": "*Overflow*: the true result, 150, does not fit",
+   "gap": 1,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "tr",
+      "type": "box",
+      "x": 1608,
+      "y": 520,
+      "w": 140,
+      "h": 84,
+      "value": "150",
+      "size": 56,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "tr",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now find it in the bits. Write ninety and sixty, and add from the right, with carries, as you do on paper.",
+   "cap": "Add from the right, *carry* to the left",
+   "head": {
+    "small": "In the bits",
+    "big": "Watch the leftmost column"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0"
+      ],
+      "x": 560,
+      "y": 395,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "90"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "q",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      "x": 560,
+      "y": 510,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "60"
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        630
+       ],
+       [
+        1440,
+        630
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 560,
+      "y": 652,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "sum"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "r",
+      "i": 7,
+      "val": "0"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "r",
+      "i": 6,
+      "val": "1"
+     }
+    ],
+    [
+     0.5900000000000001,
+     "set",
+     {
+      "id": "r",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "r",
+      "i": 4,
+      "val": "0"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "1",
+      "x": 940,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.73,
+     "set",
+     {
+      "id": "r",
+      "i": 3,
+      "val": "1"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "1",
+      "x": 830,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "r",
+      "i": 2,
+      "val": "0"
+     }
+    ],
+    [
+     0.8200000000000001,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "1",
+      "x": 720,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8700000000000001,
+     "set",
+     {
+      "id": "r",
+      "i": 1,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the sign column. A carry of one comes in. Zero, plus zero, plus one, is one.",
+   "cap": "Sign column: *carry in = 1*, so $0+0+1=1$",
+   "do": [
+    [
+     0.08,
+     "hl",
+     {
+      "id": "p",
+      "cells": [
+       0
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "q",
+      "cells": [
+       0
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "cin",
+      "type": "box",
+      "x": 560,
+      "y": 290,
+      "w": 100,
+      "h": 84,
+      "value": "1",
+      "size": 54,
+      "color": 2,
+      "label": "in",
+      "ls": 44
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "r",
+      "i": 0,
+      "val": "1"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "r",
+      "mark": {
+       "0": 4
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That one makes the result negative. The leftmost bit counts minus one hundred twenty-eight, so we read minus one hundred six.",
+   "cap": "$-128+16+4+2=$ *−106*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "r",
+      "cells": [
+       0
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "r",
+      "cells": [
+       3,
+       5,
+       6
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "= −106",
+      "x": 1465,
+      "y": 724,
+      "size": 64,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And what goes out on the left? Zero plus zero plus one is only one, so nothing. A one went in, a zero came out.",
+   "cap": "*Carry in 1, carry out 0*: different",
+   "gap": 1,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "cout",
+      "type": "box",
+      "x": 450,
+      "y": 290,
+      "w": 100,
+      "h": 84,
+      "value": "0",
+      "size": 54,
+      "color": 2,
+      "label": "out",
+      "ls": 44
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "cin",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.87,
+     "hl",
+     {
+      "id": "cout",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the rule. In the sign column, carry in and carry out are different: overflow. Equal: the result is right.",
+   "cap": "*in $\\neq$ out*: overflow. *in = out*: the result is right.",
+   "head": {
+    "small": "The rule",
+    "big": "Compare carry in and carry out"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e1",
+      "type": "tex",
+      "tex": "\\text{in}\\neq\\text{out}",
+      "x": 560,
+      "y": 470,
+      "size": 120,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e1t",
+      "type": "text",
+      "text": "overflow",
+      "x": 1240,
+      "y": 465,
+      "size": 90,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "e2",
+      "type": "tex",
+      "tex": "\\text{in}=\\text{out}",
+      "x": 560,
+      "y": 690,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "e2t",
+      "type": "text",
+      "text": "correct",
+      "x": 1240,
+      "y": 685,
+      "size": 90,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does it work? Two positives have sign bits zero. If a carry comes in, the sign flips to one: a wrong minus.",
+   "cap": "$+$ and $+$ can't give $-$: *overflow*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "sign bits",
+        "in",
+        "out",
+        "result"
+       ],
+       [
+        "0 + 0",
+        "1",
+        "0",
+        "plus and plus gives minus"
+       ],
+       [
+        "1 + 1",
+        "0",
+        "1",
+        "minus and minus gives plus"
+       ],
+       [
+        "0 + 1",
+        "0 or 1",
+        "the same",
+        "always fits"
+       ]
+      ],
+      "x": 190,
+      "y": 290,
+      "size": 52,
+      "rowh": 114,
+      "colw": [
+       290,
+       230,
+       270,
+       750
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 3,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two negatives: one plus one always sends a carry out. If none came in, the sign becomes zero: a wrong plus.",
+   "cap": "$-$ and $-$ can't give $+$: *overflow*",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "col": 1,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A plus and a minus: the answer lies between them, so it always fits. What comes in also goes out.",
+   "cap": "$+$ and $-$: *never* overflow",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "col": 3,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check that with twenty-three plus minus nine. Add from the right again.",
+   "cap": "$23+(-9)$: add as usual",
+   "head": {
+    "small": "Example 2",
+    "big": "23 + (−9)"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "p",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 560,
+      "y": 395,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "23"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "q",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 560,
+      "y": 510,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "−9"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        550,
+        630
+       ],
+       [
+        1440,
+        630
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "r",
+      "type": "tiles",
+      "cells": [
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " ",
+       " "
+      ],
+      "x": 560,
+      "y": 652,
+      "cell": 100,
+      "size": 60,
+      "bits": true,
+      "label": "sum"
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "r",
+      "i": 7,
+      "val": "0"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "c6",
+      "type": "text",
+      "text": "1",
+      "x": 1270,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.585,
+     "set",
+     {
+      "id": "r",
+      "i": 6,
+      "val": "1"
+     }
+    ],
+    [
+     0.605,
+     "add",
+     {
+      "id": "c5",
+      "type": "text",
+      "text": "1",
+      "x": 1160,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "r",
+      "i": 5,
+      "val": "1"
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "c4",
+      "type": "text",
+      "text": "1",
+      "x": 1050,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.7150000000000001,
+     "set",
+     {
+      "id": "r",
+      "i": 4,
+      "val": "1"
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "r",
+      "i": 3,
+      "val": "0"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "1",
+      "x": 830,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.845,
+     "set",
+     {
+      "id": "r",
+      "i": 2,
+      "val": "0"
+     }
+    ],
+    [
+     0.865,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "1",
+      "x": 720,
+      "y": 360,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.91,
+     "set",
+     {
+      "id": "r",
+      "i": 1,
+      "val": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the sign column a one comes in, and a one goes out. Equal, so no overflow. The result is fourteen.",
+   "cap": "*in 1, out 1*: equal, no overflow. Result *14*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "cin",
+      "type": "box",
+      "x": 560,
+      "y": 290,
+      "w": 100,
+      "h": 84,
+      "value": "1",
+      "size": 54,
+      "color": 3,
+      "label": "in",
+      "ls": 44
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "r",
+      "i": 0,
+      "val": "0"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "cout",
+      "type": "box",
+      "x": 450,
+      "y": 290,
+      "w": 100,
+      "h": 84,
+      "value": "1",
+      "size": 54,
+      "color": 3,
+      "label": "out",
+      "ls": 44
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "= 14",
+      "x": 1465,
+      "y": 724,
+      "size": 64,
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the trap. The carry that goes out has no ninth place, so drop it. A carry out alone is not overflow!",
+   "cap": "A carry out alone is *not* overflow: just drop it",
+   "head": {
+    "small": "Watch out",
+    "big": "The lost ninth bit is fine",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "cout",
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "move",
+     {
+      "id": "cout",
+      "x": 300,
+      "y": 290
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "cout"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "r",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So for any sum, compare the two carries at the sign bit. Different means overflow.",
+   "cap": "Compare *carry in* and *carry out* of the sign bit",
+   "head": {
+    "small": "Remember",
+    "big": "Different carries: overflow",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e1",
+      "type": "tex",
+      "tex": "\\text{in}\\neq\\text{out}\\ \\Rightarrow\\ \\text{overflow}",
+      "x": 960,
+      "y": 430,
+      "size": 120,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "e1",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The signs tell you too: same signs going in, the other sign coming out.",
+   "cap": "Quick check: *same signs in, other sign out* = overflow",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "(+) + (+)  =  (−)",
+      "x": 530,
+      "y": 660,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "(−) + (−)  =  (+)",
+      "x": 1260,
+      "y": 660,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Overflow means the true result does not fit in the number of bits. In 8-bit two's complement everything outside −128 … 127 wraps around to the other end, so the sign comes out wrong.",
+  "remember": [
+   "Add normally and drop the carry that leaves the leftmost bit.",
+   "Overflow exactly when carry **into** the sign bit ≠ carry **out** of it.",
+   "Quick check: + and + giving −, or − and − giving +. A plus and a minus never overflow."
+  ],
+  "trap": "Calling every carry out of the leftmost bit an overflow. 23 + (−9) has a carry out and is still correct, because a carry also went in.",
+  "check": {
+   "q": "Compute (−100) + (−40) in 8-bit two's complement. Is there overflow? Give the carry in and the carry out.",
+   "a": "−100 = 1001 1100, −40 = 1101 1000. Sum: 1 0111 0100, drop the 9th bit: 0111 0100 = **116**. Carry in = 0, carry out = 1: different, so **overflow**. Two negatives gave a positive, and −140 is below −128."
+  }
+ }
+}

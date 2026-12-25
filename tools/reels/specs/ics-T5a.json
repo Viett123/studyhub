@@ -1,0 +1,1696 @@
+{
+ "id": "ics-T5a",
+ "course": "ics",
+ "topic": "T5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "UART: talking without a clock",
+ "part": "Part 1 of 2",
+ "end": {
+  "small": "Intro CS T5 · Part 1 of 2",
+  "big": "UART: talking without a clock",
+  "next": "Next: I2C, many devices on two wires"
+ },
+ "lines": [
+  {
+   "say": "A sensor board sends your laptop one letter over one wire. High means one, low means zero.",
+   "cap": "One wire: *high* means 1, *low* means 0.",
+   "head": {
+    "small": "The question",
+    "big": "Where does the letter begin?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "bd",
+      "type": "icon",
+      "name": "microchip",
+      "x": 250,
+      "y": 430,
+      "size": 230,
+      "label": "sensor board",
+      "ls": 42,
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lp",
+      "type": "icon",
+      "name": "laptop",
+      "x": 1670,
+      "y": 430,
+      "size": 230,
+      "label": "laptop",
+      "ls": 42,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "arrow",
+      "from": [
+       420,
+       430
+      ],
+      "to": [
+       1500,
+       430
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.45,
+     "pulse",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.6,
+     "rm",
+     {
+      "id": [
+       "w"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "w0",
+      "type": "wave",
+      "bits": "10",
+      "x": 460,
+      "y": 355,
+      "cellw": 500,
+      "h": 150,
+      "grid": false,
+      "over": [
+       "1",
+       ""
+      ],
+      "under": [
+       "",
+       "0"
+      ],
+      "size": 64
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now it stays high for a while. Is that a single one? Four ones? Or is nobody talking?",
+   "cap": "The wire stays high. One 1? Four 1s? *Or silence?*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w0"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "w1",
+      "type": "wave",
+      "bits": "11",
+      "x": 460,
+      "y": 355,
+      "cellw": 500,
+      "h": 150,
+      "grid": false
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1 ?",
+      "x": 560,
+      "y": 740,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "1 1 1 1 ?",
+      "x": 960,
+      "y": 740,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "silence ?",
+      "x": 1400,
+      "y": 740,
+      "size": 84,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can't tell, because you don't know how long one bit lasts. One fix is a clock on a second wire: one tick, one bit.",
+   "cap": "One fix: a second wire with a *clock*. One tick, one bit.",
+   "head": {
+    "small": "The idea",
+    "big": "How do both sides keep in step?"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a1",
+       "a2",
+       "a3"
+      ]
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ck",
+      "type": "wave",
+      "bits": "01010101",
+      "x": 460,
+      "y": 640,
+      "cellw": 125,
+      "h": 120,
+      "color": 2,
+      "grid": false,
+      "label": "clock"
+     }
+    ],
+    [
+     0.44,
+     "rm",
+     {
+      "id": [
+       "w1"
+      ]
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "w2",
+      "type": "wave",
+      "bits": "1111",
+      "x": 460,
+      "y": 355,
+      "cellw": 250,
+      "h": 150,
+      "over": [
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      "size": 60,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "w2",
+      "cells": [
+       0
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "w2",
+      "cells": [
+       1
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "w2",
+      "cells": [
+       2
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.96,
+     "hl",
+     {
+      "id": "w2",
+      "cells": [
+       3
+      ],
+      "dur": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's synchronous: both share one clock. UART saves that second wire. No shared clock means asynchronous.",
+   "cap": "Shared clock: *synchronous*. No clock wire: *asynchronous*, like UART.",
+   "gap": 1.1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "ck",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.55,
+     "cross",
+     {
+      "id": "ck"
+     }
+    ],
+    [
+     0.9,
+     "rm",
+     {
+      "id": [
+       "ck"
+      ]
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "nm",
+      "type": "text",
+      "text": "*U*niversal *A*synchronous *R*eceiver *T*ransmitter",
+      "x": 960,
+      "y": 740,
+      "size": 58,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So each side uses its own watch, and they agree on one speed before they start: the baud rate.",
+   "cap": "Each side has its *own watch*, set to the same speed: the *baud rate*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "nm",
+       "w2"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t1",
+      "type": "icon",
+      "name": "timer",
+      "x": 250,
+      "y": 675,
+      "size": 120,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t2",
+      "type": "icon",
+      "name": "timer",
+      "x": 1670,
+      "y": 675,
+      "size": 120,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "sp",
+      "type": "text",
+      "text": "*9600* baud",
+      "x": 960,
+      "y": 440,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s1",
+      "type": "arrow",
+      "from": [
+       640,
+       480
+      ],
+      "to": [
+       345,
+       640
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s2",
+      "type": "arrow",
+      "from": [
+       1280,
+       480
+      ],
+      "to": [
+       1575,
+       640
+      ],
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       960,
+       440
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here that means nine thousand six hundred bits each second. So one bit lasts about a hundred and four microseconds.",
+   "cap": "One bit lasts $\\frac{1}{9600}$ s $\\approx$ *104 $\\mu$s*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.5,
+     "add",
+     {
+      "id": "bt",
+      "type": "tex",
+      "tex": "\\tfrac{1}{9600}\\,\\text{s}\\approx 104\\,\\mu\\text{s}",
+      "x": 960,
+      "y": 715,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The laptop must also know when to start counting. So while nobody talks, the wire rests high.",
+   "cap": "Nobody talks: the wire rests *high* (idle).",
+   "head": {
+    "small": "The frame",
+    "big": "Wrap the letter so it can be found"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "bd",
+      "type": "icon",
+      "name": "microchip",
+      "x": 250,
+      "y": 310,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "lp",
+      "type": "icon",
+      "name": "laptop",
+      "x": 1670,
+      "y": 310,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "w",
+      "type": "arrow",
+      "from": [
+       360,
+       310
+      ],
+      "to": [
+       1560,
+       310
+      ],
+      "color": "dim",
+      "width": 6
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "fr",
+      "type": "wave",
+      "bits": "101111001011",
+      "n": 1,
+      "x": 180,
+      "y": 545,
+      "cellw": 120,
+      "h": 150,
+      "over": [
+       "idle",
+       "start",
+       "",
+       "",
+       "",
+       "data",
+       "bits",
+       "",
+       "",
+       "",
+       "stop",
+       "idle"
+      ],
+      "under": [
+       "",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       ""
+      ],
+      "size": 44,
+      "dur": 1
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then the board pulls it low for one bit: the start bit. That drop says: start your watch now.",
+   "cap": "*Start bit*: the wire drops to 0. Start your watch!",
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "fr",
+      "n": 2
+     }
+    ],
+    [
+     0.14,
+     "pulse",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b1",
+      "type": "line",
+      "pts": [
+       [
+        308,
+        457
+       ],
+       [
+        412,
+        457
+       ]
+      ],
+      "color": 2,
+      "width": 10
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "tm",
+      "type": "icon",
+      "name": "timer",
+      "x": 360,
+      "y": 820,
+      "size": 96,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the letter, a capital O. Its code is seventy-nine. Here it is in eight bits.",
+   "cap": "The letter O is 79, in bits: *0100 1111*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "bd",
+       "lp",
+       "w"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ch",
+      "type": "text",
+      "text": "*O* = 79 =",
+      "x": 750,
+      "y": 350,
+      "size": 80,
+      "align": "right"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "by",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      "x": 790,
+      "y": 275,
+      "cell": 96,
+      "bits": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "UART sends the lowest bit first, the one on the right. So read the byte from right to left.",
+   "cap": "*Lowest bit first*: read the byte from *right to left*.",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "by",
+      "cells": [
+       7
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       1630,
+       415
+      ],
+      "to": [
+       790,
+       415
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.75,
+     "pulse",
+     {
+      "id": "ar"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One, one, one, one. Then zero, zero, one, zero.",
+   "cap": "On the wire: *1 1 1 1 0 0 1 0*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "set",
+     {
+      "id": "fr",
+      "n": 6
+     }
+    ],
+    [
+     0,
+     "hl",
+     {
+      "id": "by",
+      "cells": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "fr",
+      "n": 10
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "by",
+      "cells": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "b2",
+      "type": "line",
+      "pts": [
+       [
+        428,
+        457
+       ],
+       [
+        1372,
+        457
+       ]
+      ],
+      "color": 0,
+      "width": 10
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at the four ones: a flat line again. But now the watch ticks four times, so the laptop knows: four ones.",
+   "cap": "A flat line again, but *four ticks* of the watch: four 1s.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.45,
+     "move",
+     {
+      "id": "tm",
+      "x": 480
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "tm",
+      "x": 600
+     }
+    ],
+    [
+     0.59,
+     "move",
+     {
+      "id": "tm",
+      "x": 720
+     }
+    ],
+    [
+     0.66,
+     "move",
+     {
+      "id": "tm",
+      "x": 840
+     }
+    ],
+    [
+     0.47,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       2
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.54,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       3
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.61,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       4
+      ],
+      "dur": 0.5
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       5
+      ],
+      "dur": 0.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last, the stop bit: high for one bit. So the next start bit is a clear drop again.",
+   "cap": "*Stop bit*: back to 1, so the next start is a *clear drop* again.",
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "tm",
+      "x": 1440
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "fr",
+      "n": 12
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b3",
+      "type": "line",
+      "pts": [
+       [
+        1388,
+        457
+       ],
+       [
+        1492,
+        457
+       ]
+      ],
+      "color": 3,
+      "width": 10
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "fr",
+      "cells": [
+       10
+      ],
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "This format is eight N one: eight data bits, no parity, one stop bit.",
+   "cap": "*8N1*: 8 data bits, *N*o parity, 1 stop bit.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "ar",
+       "tm"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "rm",
+     {
+      "id": [
+       "ch",
+       "by"
+      ]
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "f8",
+      "type": "text",
+      "text": "8 N 1",
+      "x": 960,
+      "y": 370,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "b3",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You can add a parity bit. Even parity makes the number of ones even. O has five, so the parity bit is one.",
+   "cap": "*Even parity* (8E1): O has five 1s, so the parity bit is *1*.",
+   "head": {
+    "small": "One extra bit",
+    "big": "Parity catches a flipped bit"
+   },
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "fr",
+       "b3"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "fp",
+      "type": "wave",
+      "bits": "1011110010111",
+      "x": 180,
+      "y": 545,
+      "cellw": 120,
+      "h": 150,
+      "over": [
+       "idle",
+       "start",
+       "",
+       "",
+       "",
+       "data",
+       "bits",
+       "",
+       "",
+       "",
+       "parity",
+       "stop",
+       "idle"
+      ],
+      "under": [
+       "",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       ""
+      ],
+      "size": 40,
+      "dur": 0.4
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "b4",
+      "type": "line",
+      "pts": [
+       [
+        1388,
+        457
+       ],
+       [
+        1492,
+        457
+       ]
+      ],
+      "color": 1,
+      "width": 10
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "b3",
+      "type": "line",
+      "pts": [
+       [
+        1508,
+        457
+       ],
+       [
+        1612,
+        457
+       ]
+      ],
+      "color": 3,
+      "width": 10
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "f8",
+      "text": "8 *E* 1"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "fp",
+      "cells": [
+       2,
+       3,
+       4,
+       5,
+       8
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "fp",
+      "cells": [
+       10
+      ],
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If one bit flips on the way, the count turns odd, and the laptop sees the error.",
+   "cap": "One bit flips: the count turns *odd*, so the laptop sees an error.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "rm",
+     {
+      "id": [
+       "fp"
+      ]
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "fq",
+      "type": "wave",
+      "bits": "1011111010111",
+      "x": 180,
+      "y": 545,
+      "cellw": 120,
+      "h": 150,
+      "over": [
+       "idle",
+       "start",
+       "",
+       "",
+       "",
+       "data",
+       "bits",
+       "",
+       "",
+       "",
+       "parity",
+       "stop",
+       "idle"
+      ],
+      "under": [
+       "",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       ""
+      ],
+      "size": 40,
+      "dur": 0.1
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "fl",
+      "type": "shape",
+      "kind": "rect",
+      "w": 120,
+      "h": 240,
+      "x": 960,
+      "y": 643,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "nn",
+      "type": "text",
+      "text": "6 ones",
+      "x": 480,
+      "y": 830,
+      "size": 68,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "na",
+      "type": "arrow",
+      "from": [
+       650,
+       808
+      ],
+      "to": [
+       830,
+       808
+      ],
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "7 ones",
+      "x": 1000,
+      "y": 830,
+      "size": 68,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "nx",
+      "type": "mark",
+      "kind": "no",
+      "x": 1200,
+      "y": 808,
+      "size": 64
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The exam asks: nine thousand six hundred baud, eight N one. How many bytes per second?",
+   "cap": "*9600 baud, 8N1*: how many bytes per second?",
+   "head": {
+    "small": "Exam question",
+    "big": "How fast is it really?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "9600 baud, 8N1",
+      "x": 960,
+      "y": 330,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "? bytes per second",
+      "x": 960,
+      "y": 560,
+      "size": 92,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Count the whole frame: one start bit, eight data bits, one stop bit. Ten bits for one byte.",
+   "cap": "One byte travels as $1+8+1=$ *10 bits*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      "x": 455,
+      "y": 410,
+      "cell": 92,
+      "gap": 10
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "s",
+      "mark": {
+       "0": 2
+      }
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s",
+      "mark": {
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 0,
+       "6": 0,
+       "7": 0,
+       "8": 0
+      }
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "s",
+      "mark": {
+       "9": 3
+      }
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "1+8+1=10\\ \\text{bits}",
+      "x": 960,
+      "y": 615,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So divide by ten: nine hundred sixty bytes per second.",
+   "cap": "$9600 / 10 =$ *960 bytes per second*",
+   "gap": 1.1,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "\\frac{9600}{10}=960\\ \\text{bytes/s}",
+      "x": 960,
+      "y": 790,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't divide by eight. The start and stop bits take time too. With parity, divide by eleven.",
+   "cap": "Not 8! Start and stop take time too. With parity: *11 bits*.",
+   "head": {
+    "small": "Watch out",
+    "big": "Ten bits, not eight",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "q",
+       "s",
+       "c1",
+       "c2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "\\frac{9600}{8}=1200",
+      "x": 960,
+      "y": 400,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "cross",
+     {
+      "id": "t"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "\\text{8N1:}\\quad 9600/10",
+      "x": 960,
+      "y": 610,
+      "size": 88,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "\\text{8E1:}\\quad 9600/11",
+      "x": 960,
+      "y": 760,
+      "size": 88,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So draw it like this: start low, data from the lowest bit, parity if there is one, stop high.",
+   "cap": "Start *low*, data *lowest bit first*, parity if used, stop *high*.",
+   "head": {
+    "small": "Remember",
+    "big": "How to draw the frame",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "fz",
+      "type": "wave",
+      "bits": "1011110010111",
+      "n": 1,
+      "x": 180,
+      "y": 420,
+      "cellw": 120,
+      "h": 150,
+      "over": [
+       "idle",
+       "start",
+       "",
+       "",
+       "",
+       "data",
+       "bits",
+       "",
+       "",
+       "",
+       "parity",
+       "stop",
+       "idle"
+      ],
+      "under": [
+       "",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       ""
+      ],
+      "size": 40,
+      "dur": 0.3
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "fz",
+      "n": 2
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "fz",
+      "n": 10
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "fz",
+      "n": 11
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "fz",
+      "n": 13
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No shared clock. Just an agreed speed, and one drop that says: start counting.",
+   "cap": "No shared clock: *an agreed speed* and *one drop* to start.",
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "agreed speed",
+      "x": 560,
+      "y": 780,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "+  one drop",
+      "x": 1180,
+      "y": 780,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "fz",
+      "cells": [
+       1
+      ],
+      "dur": 2.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 12,
+ "notes": {
+  "understand": "UART sends bits one after another without a clock wire. Both sides use the same speed (baud rate), and the drop of the start bit tells the receiver when to begin counting bit times. It uses two wires, one per direction: TX sends, RX receives.",
+  "remember": [
+   "Frame: idle high → **start bit 0** → data bits, **lowest bit first** → parity (optional) → **stop bit 1**.",
+   "**Asynchronous** = no shared clock (UART, RS-232, USB). **Synchronous** = shared clock line (I²C, SPI).",
+   "8N1 = 10 bits per byte, 8E1 = 11 bits per byte. Time = bytes × bits per frame / baud rate."
+  ],
+  "trap": "Dividing the baud rate by 8. 9600 / 8 = 1200 is wrong; with 8N1 every byte needs 10 bits, so 9600 / 10 = 960 bytes per second.",
+  "check": {
+   "q": "The letter T has code 84 = 01010100. Write its 8E1 frame bit by bit. How long do 480 such letters take at 19200 baud?",
+   "a": "Start **0**, data lowest bit first **00101010**, parity **1** (three 1s, so one more makes four), stop **1**. That is 11 bits per letter: 480 × 11 = 5280 bits, and 5280 / 19200 = **0.275 s**."
+  }
+ }
+}

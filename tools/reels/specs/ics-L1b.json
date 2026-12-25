@@ -1,0 +1,1549 @@
+{
+ "id": "ics-L1b",
+ "course": "ics",
+ "topic": "L1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "From truth table to formula",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS L1 · Part 2 of 2",
+  "big": "From truth table to formula",
+  "next": "Next: gates"
+ },
+ "lines": [
+  {
+   "say": "This table says when a door opens. One means open. You need a formula for it, so you can build the circuit.",
+   "cap": "$F=1$: the door opens. Which *formula* does this?",
+   "head": {
+    "small": "The question",
+    "big": "From table to formula"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 110,
+      "y": 250,
+      "rowh": 66,
+      "colw": [
+       100,
+       100,
+       100,
+       130
+      ],
+      "size": 46,
+      "vline": 3,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "$z$",
+        "$F$"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "dc",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 1200,
+      "y": 480,
+      "size": 330,
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "dc"
+      ]
+     }
+    ],
+    [
+     0.37,
+     "add",
+     {
+      "id": "do",
+      "type": "icon",
+      "name": "door-open",
+      "x": 1200,
+      "y": 480,
+      "size": 330,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "F=\\;?",
+      "x": 1200,
+      "y": 780,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look only at the rows with a one. There are three: zero one one, one zero one, and one one one.",
+   "cap": "Only the rows with *$F=1$*: 011, 101, 111.",
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        8,
+        3
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "row": 6,
+      "dur": 1.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "row": 8,
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now put a guard on each of these rows. A guard says yes to that one row, and no to every other.",
+   "cap": "One *guard* per row: yes to *its* row, no to all others.",
+   "head": {
+    "small": "The idea",
+    "big": "One guard for one row",
+    "color": 2
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "do",
+       "f"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "g0",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 640,
+      "y": 547.0,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "g1",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 640,
+      "y": 679.0,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 640,
+      "y": 811.0,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "g0",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "011: yes",
+      "x": 1100,
+      "y": 460,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "all others: no",
+      "x": 1100,
+      "y": 620,
+      "size": 84,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A guard is an AND, because AND is picky: it gives one only if every part is one.",
+   "cap": "The guard is an *AND*: it is 1 only if *every* input is 1.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "y1",
+       "y2",
+       "g0",
+       "g1",
+       "g2"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "and",
+      "type": "gate",
+      "kind": "and",
+      "x": 1230,
+      "y": 480,
+      "w": 300,
+      "inputs": 3,
+      "color": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "wy",
+      "type": "line",
+      "pts": [
+       [
+        856,
+        480
+       ],
+       [
+        1078,
+        480
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "wz",
+      "type": "line",
+      "pts": [
+       [
+        856,
+        640
+       ],
+       [
+        990,
+        640
+       ],
+       [
+        990,
+        537
+       ],
+       [
+        1078,
+        537
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "wo",
+      "type": "line",
+      "pts": [
+       [
+        1382,
+        480
+       ],
+       [
+        1510,
+        480
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "dc",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 1610,
+      "y": 480,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "and",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take row zero one one. y and z are one, so they go in just as they are.",
+   "cap": "Row *011*: $y$ and $z$ are 1, so they go in *as they are*.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 3
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "vy",
+      "type": "tex",
+      "tex": "y=1",
+      "x": 670,
+      "y": 500,
+      "size": 72
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "vz",
+      "type": "tex",
+      "tex": "z=1",
+      "x": 670,
+      "y": 660,
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "wy",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "wz",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But x is zero. A plain x would spoil the AND. So put in NOT x: that turns the zero into a one.",
+   "cap": "$x$ is 0 and would spoil the AND. So use *$\\overline{x}$*, which is 1.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "vx",
+      "type": "tex",
+      "tex": "x=0",
+      "x": 670,
+      "y": 340,
+      "size": 72
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "wx",
+      "type": "line",
+      "pts": [
+       [
+        856,
+        320
+       ],
+       [
+        1040,
+        320
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.58,
+     "rm",
+     {
+      "id": [
+       "wx"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "wx",
+      "type": "line",
+      "pts": [
+       [
+        856,
+        320
+       ],
+       [
+        898,
+        320
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "not",
+      "type": "gate",
+      "kind": "not",
+      "x": 950,
+      "y": 320,
+      "w": 100,
+      "text": "",
+      "color": 1
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "wx2",
+      "type": "line",
+      "pts": [
+       [
+        1002,
+        320
+       ],
+       [
+        1040,
+        320
+       ],
+       [
+        1040,
+        423
+       ],
+       [
+        1078,
+        423
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "wx2",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the guard for this row is NOT x, y, z. One, one, one: yes, the door opens.",
+   "cap": "Guard for 011: *$\\overline{x}\\,y\\,z$* $=1\\cdot 1\\cdot 1=1$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "term",
+      "type": "tex",
+      "tex": "\\overline{x}\\,y\\,z",
+      "x": 1230,
+      "y": 790,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "wo",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "rm",
+     {
+      "id": [
+       "dc"
+      ]
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "do",
+      "type": "icon",
+      "name": "door-open",
+      "x": 1610,
+      "y": 480,
+      "size": 190,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try another row, one zero one. NOT x is zero now, so the AND gives zero. This guard says no.",
+   "cap": "Row 101: $\\overline{x}\\,y\\,z=0\\cdot 0\\cdot 1=0$. This guard says *no*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "row": 6,
+      "dur": 3
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "vx",
+      "tex": "x=1"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "vy",
+      "tex": "y=0"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "vz",
+      "tex": "z=1"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "wx",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "wx2",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "wy",
+      "color": "dim"
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "wz",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.27,
+     "set",
+     {
+      "id": "wo",
+      "color": "dim"
+     }
+    ],
+    [
+     0.75,
+     "rm",
+     {
+      "id": [
+       "do"
+      ]
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "dc",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 1610,
+      "y": 480,
+      "size": 190,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the rule: a one keeps the letter plain, a zero puts a bar on it. That gives NOT x, y, z.",
+   "cap": "*1: plain letter. 0: letter with a bar.*",
+   "head": {
+    "small": "The method",
+    "big": "Table to formula"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "t"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "1\\ \\to\\ x",
+      "x": 1180,
+      "y": 340,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r0",
+      "type": "tex",
+      "tex": "0\\ \\to\\ \\overline{x}",
+      "x": 1180,
+      "y": 460,
+      "size": 92,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "m0",
+      "type": "tex",
+      "tex": "\\overline{x}\\,y\\,z",
+      "x": 620,
+      "y": 565.0,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Row one zero one: x, NOT y, z. And row one one one: x, y, z.",
+   "cap": "101 gives *$x\\,\\overline{y}\\,z$*, 111 gives *$x\\,y\\,z$*.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 6,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "m1",
+      "type": "tex",
+      "tex": "x\\,\\overline{y}\\,z",
+      "x": 620,
+      "y": 697.0,
+      "size": 76
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "row": 8,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "m2",
+      "type": "tex",
+      "tex": "x\\,y\\,z",
+      "x": 620,
+      "y": 829.0,
+      "size": 76
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The door opens if the first guard says yes, or the second, or the third. So join them with OR.",
+   "cap": "Guard 1 *or* guard 2 *or* guard 3: join the terms with *OR*.",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "a",
+      "type": "line",
+      "pts": [
+       [
+        790,
+        547.0
+       ],
+       [
+        930,
+        547.0
+       ],
+       [
+        930,
+        622.0
+       ],
+       [
+        990,
+        622.0
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        790,
+        679.0
+       ],
+       [
+        990,
+        679.0
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        790,
+        811.0
+       ],
+       [
+        930,
+        811.0
+       ],
+       [
+        930,
+        736.0
+       ],
+       [
+        990,
+        736.0
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r1",
+       "r0"
+      ]
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "or",
+      "type": "gate",
+      "kind": "or",
+      "x": 1180,
+      "y": 679.0,
+      "w": 300,
+      "inputs": 3,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "o",
+      "type": "line",
+      "pts": [
+       [
+        1370,
+        679.0
+       ],
+       [
+        1440,
+        679.0
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.87,
+     "add",
+     {
+      "id": "F",
+      "type": "tex",
+      "tex": "F",
+      "x": 1460,
+      "y": 707.0,
+      "size": 84,
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the sum of products: the ANDs are products, the OR is the sum. Every variable in every term: that's the canonical form.",
+   "cap": "*Canonical sum of products* (SOP): every variable in every term.",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "Ff",
+      "type": "tex",
+      "tex": "F=\\overline{x}yz+x\\overline{y}z+xyz",
+      "x": 1180,
+      "y": 400,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "m0",
+      "dur": 1
+     }
+    ],
+    [
+     0.34,
+     "hl",
+     {
+      "id": "m1",
+      "dur": 1
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "m2",
+      "dur": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "or",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "Ff",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trap is turning it around: x, NOT y, NOT z for row zero one one. That guard says yes to one zero zero instead.",
+   "cap": "The trap: bars on the *ones*. $x\\,\\overline{y}\\,\\overline{z}$ is the guard for 100.",
+   "head": {
+    "small": "Watch out",
+    "big": "The bar goes on the zeros",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "tl",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "1",
+       "1"
+      ],
+      "bits": true,
+      "x": 240,
+      "y": 440,
+      "cell": 150,
+      "under": [
+       "$x$",
+       "$y$",
+       "$z$"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "x\\,\\overline{y}\\,\\overline{z}",
+      "x": 1150,
+      "y": 420,
+      "size": 130,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "w1",
+      "type": "text",
+      "text": "says yes to 100",
+      "x": 1150,
+      "y": 540,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\overline{x}\\,y\\,z",
+      "x": 1150,
+      "y": 740,
+      "size": 130,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "okm",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1430,
+      "y": 700,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There's also the product of sums. It uses the rows with a zero. Each bracket is an OR that's zero only in its own row.",
+   "cap": "*Product of sums* (POS): use the rows with *$F=0$*.",
+   "head": {
+    "small": "The other way",
+    "big": "Product of sums",
+    "color": 1
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "x": 110,
+      "y": 250,
+      "rowh": 66,
+      "colw": [
+       100,
+       100,
+       100,
+       130
+      ],
+      "size": 46,
+      "vline": 3,
+      "rows": [
+       [
+        "$x$",
+        "$y$",
+        "$z$",
+        "$F$"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        7,
+        3
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "o",
+      "type": "gate",
+      "kind": "or",
+      "x": 1180,
+      "y": 420,
+      "w": 300,
+      "inputs": 3,
+      "color": 2,
+      "vals": [
+       "0",
+       "0",
+       "0"
+      ],
+      "out": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take row zero one zero. An OR is zero only if every part is zero. So x and z stay plain, and y gets the bar.",
+   "cap": "Row 010: *$(x+\\overline{y}+z)$* $=0+0+0=0$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 4
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "o",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "b1",
+      "type": "tex",
+      "tex": "(x+\\overline{y}+z)",
+      "x": 1180,
+      "y": 660,
+      "size": 110,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So here the bar goes on the ones, and the brackets are joined with AND.",
+   "cap": "POS: bar on the *ones*, join the brackets with *AND*.",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "b1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "F=(x+\\overline{y}+z)\\cdot(\\ldots)\\cdots",
+      "x": 1180,
+      "y": 810,
+      "size": 76,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Remember: take the rows with a one, write one AND per row with bars on the zeros, then OR them all.",
+   "cap": "Rows with 1, *one AND per row*, bars on the zeros, then *OR*.",
+   "head": {
+    "small": "Remember",
+    "big": "Table to formula in three steps",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 130,
+      "y": 440,
+      "w": 460,
+      "h": 170,
+      "value": "rows with $F=1$",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       605,
+       525
+      ],
+      "to": [
+       715,
+       525
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 730,
+      "y": 440,
+      "w": 460,
+      "h": 170,
+      "value": "one AND each",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       1205,
+       525
+      ],
+      "to": [
+       1315,
+       525
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "k3",
+      "type": "box",
+      "x": 1330,
+      "y": 440,
+      "w": 460,
+      "h": 170,
+      "value": "OR them all",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "bar on the zeros",
+      "x": 960,
+      "y": 690,
+      "size": 56,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "Each row with F = 1 gets its own AND term, a guard that is 1 in exactly that row. F is 1 when one of the guards says yes, so the terms are joined with OR.",
+  "remember": [
+   "**SOP**: rows with F = 1. A 1 keeps the letter plain, a 0 gives it a bar. AND inside a term, OR between the terms.",
+   "**Canonical** means: every variable appears in every term, one term per row. Don't simplify if the question asks for this form.",
+   "**POS**: rows with F = 0, bars the other way round (on the ones), OR inside a bracket, AND between the brackets."
+  ],
+  "trap": "Writing xy'z' for row 011. That term is 1 for 100. Row 011 needs x'yz: the bar goes on the 0.",
+  "check": {
+   "q": "F(x, y, z) is 1 exactly on the rows 000, 100 and 110. Write F in canonical SOP form. Which POS bracket belongs to row 001?",
+   "a": "F = **x'y'z' + xy'z' + xyz'**. Row 001 has F = 0; its bracket must be 0 there, so x and y stay plain and z gets the bar: **(x + y + z')**."
+  }
+ }
+}

@@ -1,0 +1,1970 @@
+{
+ "id": "ics-T5b",
+ "course": "ics",
+ "topic": "T5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "I2C: many devices, two wires",
+ "part": "Part 2 of 2",
+ "end": {
+  "small": "Intro CS T5 · Part 2 of 2",
+  "big": "I2C: many devices, two wires",
+  "next": "Next: the practice exam"
+ },
+ "lines": [
+  {
+   "say": "Three sensors want to talk to one board. With UART, each of them needs its own pair of wires.",
+   "cap": "With UART, *every* sensor needs its own two wires.",
+   "head": {
+    "small": "The question",
+    "big": "Do we need all these wires?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "microchip",
+      "x": 330,
+      "y": 540,
+      "size": 240,
+      "color": 2,
+      "label": "board",
+      "ls": 46
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s0",
+      "type": "icon",
+      "name": "sun",
+      "x": 1420,
+      "y": 320,
+      "size": 130
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 1420,
+      "y": 530,
+      "size": 130
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "droplet",
+      "x": 1420,
+      "y": 740,
+      "size": 130
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "u00",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        480
+       ],
+       [
+        1320,
+        310
+       ]
+      ],
+      "color": 0,
+      "width": 6
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "u01",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        502
+       ],
+       [
+        1320,
+        332
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "u10",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        540
+       ],
+       [
+        1320,
+        520
+       ]
+      ],
+      "color": 0,
+      "width": 6
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "u11",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        562
+       ],
+       [
+        1320,
+        542
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.79,
+     "add",
+     {
+      "id": "u20",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        600
+       ],
+       [
+        1320,
+        730
+       ]
+      ],
+      "color": 0,
+      "width": 6
+     }
+    ],
+    [
+     0.79,
+     "add",
+     {
+      "id": "u21",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        622
+       ],
+       [
+        1320,
+        752
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "I two C uses two wires for all of them together. So how does the board know who is talking?",
+   "cap": "*I$^2$C*: two wires for *everyone*. But who is talking?",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "microchip",
+      "x": 240,
+      "y": 420,
+      "size": 200,
+      "color": 2,
+      "label": "board",
+      "ls": 46
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "sda",
+      "type": "line",
+      "pts": [
+       [
+        380,
+        370
+       ],
+       [
+        1660,
+        370
+       ]
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "scl",
+      "type": "line",
+      "pts": [
+       [
+        380,
+        460
+       ],
+       [
+        1660,
+        460
+       ]
+      ],
+      "color": 1,
+      "width": 9
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "da0",
+      "type": "line",
+      "pts": [
+       [
+        732,
+        370
+       ],
+       [
+        732,
+        570
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "da1",
+      "type": "line",
+      "pts": [
+       [
+        1102,
+        370
+       ],
+       [
+        1102,
+        570
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "da2",
+      "type": "line",
+      "pts": [
+       [
+        1472,
+        370
+       ],
+       [
+        1472,
+        570
+       ]
+      ],
+      "color": "cyan",
+      "width": 6
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "dc0",
+      "type": "line",
+      "pts": [
+       [
+        788,
+        460
+       ],
+       [
+        788,
+        570
+       ]
+      ],
+      "color": 1,
+      "width": 6
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "dc1",
+      "type": "line",
+      "pts": [
+       [
+        1158,
+        460
+       ],
+       [
+        1158,
+        570
+       ]
+      ],
+      "color": 1,
+      "width": 6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "dc2",
+      "type": "line",
+      "pts": [
+       [
+        1528,
+        460
+       ],
+       [
+        1528,
+        570
+       ]
+      ],
+      "color": 1,
+      "width": 6
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s0",
+      "type": "icon",
+      "name": "sun",
+      "x": 760,
+      "y": 650,
+      "size": 130
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 1130,
+      "y": 650,
+      "size": 130
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "droplet",
+      "x": 1500,
+      "y": 650,
+      "size": 130
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One wire carries the data: SDA. The other carries a clock: SCL. Both sides share it, so I two C is synchronous.",
+   "cap": "*SDA* = data, *SCL* = clock. A shared clock: *synchronous*.",
+   "head": {
+    "small": "The idea",
+    "big": "Shared wires, and names"
+   },
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "SDA data",
+      "x": 400,
+      "y": 345,
+      "size": 52,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "sda",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "SCL clock",
+      "x": 400,
+      "y": 525,
+      "size": 52,
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "scl",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The board is the master. It makes the clock and starts every talk. The sensors are slaves. They answer only when they are called.",
+   "cap": "The *master* starts every talk. *Slaves* answer when called.",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "mt",
+      "type": "text",
+      "text": "*master*",
+      "x": 240,
+      "y": 640,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "*slaves*",
+      "x": 1130,
+      "y": 800,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6799999999999999,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Everyone hears everything, like in a classroom. So the teacher calls a name. Here the names are numbers: addresses.",
+   "cap": "Everyone hears everything, so each slave has an *address*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1130,
+       650
+      ]
+     }
+    ],
+    [
+     0.35,
+     "rm",
+     {
+      "id": [
+       "st"
+      ]
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "8",
+      "x": 760,
+      "y": 815,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "9",
+      "x": 1130,
+      "y": 815,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8200000000000001,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "10",
+      "x": 1500,
+      "y": 815,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's read sensor nine. First the master calls: attention! That's the start condition. The data line falls while the clock is high.",
+   "cap": "*START*: SDA falls while SCL is high.",
+   "head": {
+    "small": "One message",
+    "big": "The master reads sensor 9"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "microchip",
+      "x": 230,
+      "y": 300,
+      "size": 130,
+      "color": 2,
+      "label": "master",
+      "ls": 40
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "sda",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        265
+       ],
+       [
+        1640,
+        265
+       ]
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "scl",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        335
+       ],
+       [
+        1640,
+        335
+       ]
+      ],
+      "color": 1,
+      "width": 8
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "da0",
+      "type": "line",
+      "pts": [
+       [
+        685,
+        265
+       ],
+       [
+        685,
+        400
+       ]
+      ],
+      "color": "cyan",
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "dc0",
+      "type": "line",
+      "pts": [
+       [
+        735,
+        335
+       ],
+       [
+        735,
+        400
+       ]
+      ],
+      "color": 1,
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "s0",
+      "type": "icon",
+      "name": "sun",
+      "x": 710,
+      "y": 460,
+      "size": 110,
+      "color": "ink"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "8",
+      "x": 790,
+      "y": 480,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "da1",
+      "type": "line",
+      "pts": [
+       [
+        1055,
+        265
+       ],
+       [
+        1055,
+        400
+       ]
+      ],
+      "color": "cyan",
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "dc1",
+      "type": "line",
+      "pts": [
+       [
+        1105,
+        335
+       ],
+       [
+        1105,
+        400
+       ]
+      ],
+      "color": 1,
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "thermometer",
+      "x": 1080,
+      "y": 460,
+      "size": 110,
+      "color": "ink"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "9",
+      "x": 1160,
+      "y": 480,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "da2",
+      "type": "line",
+      "pts": [
+       [
+        1425,
+        265
+       ],
+       [
+        1425,
+        400
+       ]
+      ],
+      "color": "cyan",
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "dc2",
+      "type": "line",
+      "pts": [
+       [
+        1475,
+        335
+       ],
+       [
+        1475,
+        400
+       ]
+      ],
+      "color": 1,
+      "width": 5
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "droplet",
+      "x": 1450,
+      "y": 460,
+      "size": 110,
+      "color": "ink"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "10",
+      "x": 1530,
+      "y": 480,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "n1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "wd",
+      "type": "wave",
+      "bits": "11000000000000001111",
+      "n": 4,
+      "x": 420,
+      "y": 580,
+      "cellw": 60,
+      "h": 90,
+      "label": "SDA",
+      "grid": false,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "wc",
+      "type": "wave",
+      "bits": "11110110011001100110",
+      "n": 4,
+      "x": 420,
+      "y": 740,
+      "cellw": 60,
+      "h": 90,
+      "label": "SCL",
+      "grid": false,
+      "color": 1
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "wd",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 2.2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "wc",
+      "cells": [
+       1,
+       2
+      ],
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does that stand out? Because normal bits change only while the clock is low. So nobody can mix it up with data.",
+   "cap": "Normal bits change only while SCL is *low*. So START stands out.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "wd",
+      "n": 20
+     }
+    ],
+    [
+     0.15,
+     "set",
+     {
+      "id": "wc",
+      "n": 20
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "wd",
+      "cells": [
+       15,
+       16
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "wc",
+      "cells": [
+       15,
+       16
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Next, the address: nine, in seven bits. And one more bit for the direction. One means read, zero means write.",
+   "cap": "*7 address bits* + 1 bit: read (1) or write (0)",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "wd",
+       "wc"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "by",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "",
+       ""
+      ],
+      "x": 400,
+      "y": 620,
+      "cell": 110,
+      "gap": 12
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "by",
+      "mark": {
+       "0": "yellow",
+       "1": "yellow",
+       "2": "yellow",
+       "3": "yellow",
+       "4": "yellow",
+       "5": "yellow",
+       "6": "yellow"
+      }
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "address 9",
+      "x": 821.0,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "by",
+      "i": 7,
+      "val": "1"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "by",
+      "mark": {
+       "7": 0
+      }
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "read",
+      "x": 1309,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": 0
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then, in the ninth clock period, sensor nine pulls the data line low. That's an ack, an acknowledge: I'm here!",
+   "cap": "Bit 9: *ACK*. Sensor 9 answers: \"I'm here!\"",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "by",
+      "cells": [
+       8
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "s1",
+      "color": 3
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "da1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "by",
+      "i": 8,
+      "val": "0"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "by",
+      "mark": {
+       "8": 3
+      }
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "l3",
+      "type": "text",
+      "text": "ACK",
+      "x": 1431,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What if the master calls number twelve? Nobody pulls, so the line stays high: a nack. The master ends with a stop.",
+   "cap": "Nobody has address 12: *NACK*. The master sends STOP.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "l1",
+       "l3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "s1",
+      "color": "ink"
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "by",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       ""
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "by",
+      "mark": {
+       "8": null
+      }
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "l1b",
+      "type": "text",
+      "text": "address 12",
+      "x": 821.0,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "by",
+      "i": 8,
+      "val": "1"
+     }
+    ],
+    [
+     0.53,
+     "set",
+     {
+      "id": "by",
+      "mark": {
+       "8": 4
+      }
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "l3b",
+      "type": "text",
+      "text": "NACK",
+      "x": 1438,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to nine. It's there, so it sends its data, one byte. Now who answers? Always the one who receives. Here, that's the master.",
+   "cap": "After every byte the *receiver* answers. Here: the *master*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "by",
+       "l1b",
+       "l2",
+       "l3b"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "s1",
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "dt",
+      "type": "tiles",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       ""
+      ],
+      "x": 400,
+      "y": 620,
+      "cell": 110,
+      "gap": 12
+     }
+    ],
+    [
+     0.23,
+     "set",
+     {
+      "id": "dt",
+      "mark": {
+       "0": 3,
+       "1": 3,
+       "2": 3,
+       "3": 3,
+       "4": 3,
+       "5": 3,
+       "6": 3,
+       "7": 3
+      }
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "data from sensor 9:  22 °C",
+      "x": 882,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "dt",
+      "cells": [
+       8
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "dt",
+      "mark": {
+       "8": 2
+      }
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "master",
+      "x": 1446,
+      "y": 792,
+      "size": 44,
+      "align": "center",
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At the end comes the stop condition: the data line rises while the clock is high. Now the wires are free again.",
+   "cap": "*STOP*: SDA rises while SCL is high. The bus is free.",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "dt",
+       "k1",
+       "k2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "s1",
+      "color": "ink"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "wd",
+      "type": "wave",
+      "bits": "1111001111",
+      "x": 500,
+      "y": 580,
+      "cellw": 100,
+      "h": 90,
+      "label": "SDA",
+      "grid": false,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "wc",
+      "type": "wave",
+      "bits": "0110011111",
+      "x": 500,
+      "y": 740,
+      "cellw": 100,
+      "h": 90,
+      "label": "SCL",
+      "grid": false,
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "wd",
+      "cells": [
+       5,
+       6
+      ],
+      "dur": 2.2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "wc",
+      "cells": [
+       5,
+       6
+      ],
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Compare. UART has no clock, and it joins only two devices. I two C has a clock, and reaches many devices by address.",
+   "cap": "UART: no clock, two devices. I$^2$C: clock, many devices.",
+   "head": {
+    "small": "Compare",
+    "big": "UART, I2C, SPI"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "UART",
+        "I$^2$C",
+        "SPI"
+       ],
+       [
+        "clock wire",
+        "no",
+        "yes",
+        "yes"
+       ],
+       [
+        "type",
+        "asynchronous",
+        "synchronous",
+        "synchronous"
+       ],
+       [
+        "devices",
+        "2",
+        "many",
+        "many"
+       ],
+       [
+        "chosen by",
+        "-",
+        "address",
+        "own select wire"
+       ]
+      ],
+      "x": 170,
+      "y": 280,
+      "size": 50,
+      "rowh": 92,
+      "colw": [
+       320,
+       380,
+       370,
+       430
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "SPI also has a clock, but no addresses. Every slave gets its own select wire, so it needs more wires.",
+   "cap": "*SPI*: a clock, but one *select wire* per slave.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "col": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "col": 3,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't swap start and stop. The clock is high both times. Start falls, like pressing a button down. Stop rises, like letting go.",
+   "cap": "*START falls* (press), *STOP rises* (let go).",
+   "head": {
+    "small": "Watch out",
+    "big": "Down starts, up stops",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "wave",
+      "bits": "10",
+      "x": 330,
+      "y": 440,
+      "cellw": 200,
+      "h": 130,
+      "label": "SDA",
+      "grid": false,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a2",
+      "type": "wave",
+      "bits": "11",
+      "x": 330,
+      "y": 660,
+      "cellw": 200,
+      "h": 130,
+      "label": "SCL",
+      "grid": false,
+      "color": 1
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b1",
+      "type": "wave",
+      "bits": "01",
+      "x": 1130,
+      "y": 440,
+      "cellw": 200,
+      "h": 130,
+      "label": "SDA",
+      "grid": false,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b2",
+      "type": "wave",
+      "bits": "11",
+      "x": 1130,
+      "y": 660,
+      "cellw": 200,
+      "h": 130,
+      "label": "SCL",
+      "grid": false,
+      "color": 1
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "START",
+      "x": 530,
+      "y": 370,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "STOP",
+      "x": 1330,
+      "y": 370,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "a2",
+      "dur": 1
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "b2",
+      "dur": 1
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "arrow-down",
+      "x": 820,
+      "y": 505,
+      "size": 120,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "arrow-up",
+      "x": 1600,
+      "y": 505,
+      "size": 120,
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For full marks: SDA carries data, SCL the clock. The master calls an address, and after each byte the receiver sends ack or nack.",
+   "cap": "SDA data, SCL clock. *Address*, then *ACK or NACK* from the receiver.",
+   "head": {
+    "small": "Remember",
+    "big": "One message, START to STOP",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "c0",
+      "type": "flow",
+      "kind": "start",
+      "text": "START",
+      "x": 250,
+      "y": 430,
+      "w": 240,
+      "h": 120,
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c1",
+      "type": "flow",
+      "kind": "step",
+      "text": "address + R/W",
+      "x": 610,
+      "y": 430,
+      "w": 360,
+      "h": 120,
+      "size": 42,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c2",
+      "type": "flow",
+      "kind": "step",
+      "text": "ACK",
+      "x": 930,
+      "y": 430,
+      "w": 160,
+      "h": 120,
+      "size": 46
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c3",
+      "type": "flow",
+      "kind": "step",
+      "text": "data",
+      "x": 1150,
+      "y": 430,
+      "w": 160,
+      "h": 120,
+      "size": 46,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c4",
+      "type": "flow",
+      "kind": "step",
+      "text": "ACK / NACK",
+      "x": 1410,
+      "y": 430,
+      "w": 240,
+      "h": 120,
+      "size": 40
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c5",
+      "type": "flow",
+      "kind": "start",
+      "text": "STOP",
+      "x": 1680,
+      "y": 430,
+      "w": 200,
+      "h": 120,
+      "size": 46,
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a nack right after the address means: nobody lives here.",
+   "cap": "*NACK after the address* = no slave has this address.",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "c2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "address 12 ?   NACK",
+      "x": 900,
+      "y": 680,
+      "size": 88,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "I²C lets one master talk to many devices over the same two wires. The clock keeps everybody in step, and the address says who is meant.",
+  "remember": [
+   "**SDA** = data, **SCL** = clock, synchronous. START: SDA falls while SCL is high. STOP: SDA rises while SCL is high.",
+   "7-bit address + read/write bit, then ACK/NACK in the **9th clock period**. The **receiver** of each byte answers.",
+   "NACK after the address: no slave has it, the master sends STOP. Standard mode is 100 kbps."
+  ],
+  "trap": "Saying the slave always sends the ACK. When the master reads data, the slave sends and the **master** answers.",
+  "check": {
+   "q": "A master wants to **write** one byte to the slave with address 10. Which 8 bits does it send first? Who sends the ACK after these 8 bits, and who after the data byte?",
+   "a": "10 in seven bits is 0001010, plus 0 for write: **0001010 0**. Both times the **slave** sends the ACK, because it receives both bytes."
+  }
+ }
+}

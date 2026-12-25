@@ -1,0 +1,1573 @@
+{
+ "id": "ics-N2",
+ "course": "ics",
+ "topic": "N2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "How a network learns",
+ "part": null,
+ "end": {
+  "small": "Intro CS N2",
+  "big": "How a network learns",
+  "next": "Next: convolution"
+ },
+ "lines": [
+  {
+   "say": "Three kilos of mangoes cost three point three euros. You guess one point two euros per kilo. How could a machine correct that guess?",
+   "cap": "3 kg cost 3.3 euros. Your guess: *1.2 per kilo*. How to correct it?",
+   "head": {
+    "small": "The question",
+    "big": "What's the price per kilo?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "x",
+      "type": "box",
+      "x": 210.0,
+      "y": 330,
+      "w": 240,
+      "h": 120,
+      "value": "3",
+      "size": 70,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "xt",
+      "type": "text",
+      "text": "$x$: kilos",
+      "x": 330,
+      "y": 305,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "y",
+      "type": "box",
+      "x": 1210.0,
+      "y": 640,
+      "w": 240,
+      "h": 120,
+      "value": "3.3",
+      "size": 70,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "yt",
+      "type": "text",
+      "text": "$y$: true price",
+      "x": 1330,
+      "y": 815,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "shape",
+      "r": 95,
+      "x": 830,
+      "y": 390,
+      "color": 2
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "wt",
+      "type": "tex",
+      "tex": "\\times 1.2",
+      "x": 830,
+      "y": 415,
+      "size": 64,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "This is the smallest network there is. One weight, w. Its prediction is called y hat: w times x.",
+   "cap": "The smallest network: one *weight*. Prediction *$\\hat y=w\\cdot x$*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "arrow",
+      "from": [
+       465,
+       390
+      ],
+      "to": [
+       722,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a2",
+      "type": "arrow",
+      "from": [
+       938,
+       390
+      ],
+      "to": [
+       1195,
+       390
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h",
+      "type": "box",
+      "x": 1210.0,
+      "y": 330,
+      "w": 240,
+      "h": 120,
+      "value": "?",
+      "size": 70,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "ht",
+      "type": "text",
+      "text": "$\\hat y$: prediction",
+      "x": 1330,
+      "y": 305,
+      "size": 54,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First, predict. One point two times three is three point six. But the true price is three point three.",
+   "cap": "Predict: $\\hat y=1.2\\cdot 3=$ *3.6*. True: $y=3.3$.",
+   "head": {
+    "small": "The mistake",
+    "big": "Predict, and see how wrong"
+   },
+   "do": [
+    [
+     0.1,
+     "pulse",
+     {
+      "id": "a1"
+     }
+    ],
+    [
+     0.3,
+     "pulse",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "h",
+      "value": "3.6"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "y",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How wrong is that? The loss says it: y minus y hat, squared. The square makes too high and too low both count.",
+   "cap": "The *loss* measures how wrong: $L=(y-\\hat y)^2=0.09$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "h",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "y",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "L",
+      "type": "tex",
+      "tex": "L=(y-\\hat y)^2\\cssId{b}{{}=(-0.3)^2}\\cssId{c}{{}=0.09}",
+      "x": 600,
+      "y": 730,
+      "size": 74,
+      "align": "center",
+      "hide": [
+       "b",
+       "c"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "L",
+      "show": "b"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "L",
+      "show": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now draw the loss for every possible w. You get a valley. The best w is at the bottom, and we stand up here.",
+   "cap": "The loss for every $w$ is a *valley*. We stand at $w=1.2$.",
+   "head": {
+    "small": "The idea",
+    "big": "Walk downhill"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ax",
+      "type": "arrow",
+      "from": [
+       130,
+       780
+      ],
+      "to": [
+       1010,
+       780
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "axw",
+      "type": "tex",
+      "tex": "w",
+      "x": 1040,
+      "y": 794,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "axl",
+      "type": "text",
+      "text": "loss",
+      "x": 200,
+      "y": 360,
+      "size": 50,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "cv",
+      "type": "line",
+      "pts": [
+       [
+        159.99999999999966,
+        400.0703999999993
+       ],
+       [
+        186.6666666666664,
+        449.03910399999955
+       ],
+       [
+        213.33333333333292,
+        494.6306559999993
+       ],
+       [
+        239.99999999999972,
+        536.8450559999995
+       ],
+       [
+        266.66666666666623,
+        575.6823039999994
+       ],
+       [
+        293.33333333333303,
+        611.1423999999996
+       ],
+       [
+        319.9999999999998,
+        643.2253439999997
+       ],
+       [
+        346.6666666666663,
+        671.9311359999996
+       ],
+       [
+        373.3333333333328,
+        697.2597759999995
+       ],
+       [
+        399.9999999999999,
+        719.2112639999999
+       ],
+       [
+        426.6666666666664,
+        737.7855999999998
+       ],
+       [
+        453.33333333333286,
+        752.9827839999998
+       ],
+       [
+        479.99999999999994,
+        764.802816
+       ],
+       [
+        506.66666666666646,
+        773.245696
+       ],
+       [
+        533.3333333333329,
+        778.311424
+       ],
+       [
+        559.9999999999994,
+        780.0
+       ],
+       [
+        586.6666666666665,
+        778.311424
+       ],
+       [
+        613.333333333333,
+        773.2456960000001
+       ],
+       [
+        639.9999999999995,
+        764.8028160000002
+       ],
+       [
+        666.6666666666661,
+        752.9827840000004
+       ],
+       [
+        693.333333333333,
+        737.7856000000002
+       ],
+       [
+        719.9999999999995,
+        719.2112640000003
+       ],
+       [
+        746.6666666666661,
+        697.2597760000006
+       ],
+       [
+        773.3333333333331,
+        671.9311360000002
+       ],
+       [
+        799.9999999999997,
+        643.2253440000004
+       ],
+       [
+        826.6666666666662,
+        611.1424000000006
+       ],
+       [
+        853.3333333333333,
+        575.6823040000002
+       ],
+       [
+        879.9999999999998,
+        536.8450560000003
+       ],
+       [
+        906.6666666666663,
+        494.6306560000007
+       ],
+       [
+        933.3333333333328,
+        449.0391040000011
+       ],
+       [
+        959.9999999999998,
+        400.0704000000004
+       ]
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "1.1",
+      "x": 560.0,
+      "y": 846,
+      "size": 54,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ball",
+      "type": "shape",
+      "r": 22,
+      "color": 2,
+      "fill": 1,
+      "over": true,
+      "x": 809.9999999999997,
+      "y": 609.5900000000004
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "1.2",
+      "x": 809.9999999999997,
+      "y": 846,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "Lw",
+      "type": "tex",
+      "tex": "L=(3.3-3w)^2",
+      "x": 1420,
+      "y": 400,
+      "size": 84,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Imagine thick fog in that valley. You can't see the bottom. But your feet feel the slope, so you step downhill.",
+   "cap": "In fog you can't see the bottom. But you *feel the slope*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "Lw"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "fog",
+      "type": "icon",
+      "name": "cloud-fog",
+      "x": 1420,
+      "y": 440,
+      "size": 300,
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "ball",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "tan",
+      "type": "line",
+      "pts": [
+       [
+        714.9999999999997,
+        744.3550000000004
+       ],
+       [
+        904.9999999999997,
+        518.8250000000004
+       ]
+      ],
+      "color": "yellow",
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "go",
+      "type": "arrow",
+      "from": [
+       749.9999999999997,
+       541.5900000000004
+      ],
+      "to": [
+       639.9999999999997,
+       656.5900000000004
+      ],
+      "color": "yellow",
+      "width": 9,
+      "over": true
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That slope is called the gradient. The new w is the old w, minus eta times the gradient. Minus, because you go down.",
+   "cap": "The *gradient* is the slope. We go *down*, so *minus*.",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "fog"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "tan",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "R",
+      "type": "tex",
+      "tex": "w\\leftarrow w\\cssId{m}{{}-{}}{\\color{yellow}{\\eta}}\\cdot{\\color{orange}{\\frac{\\partial L}{\\partial w}}}",
+      "x": 1400,
+      "y": 410,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "R",
+      "part": "m",
+      "dur": 2,
+      "color": "red"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "go",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eta is the learning rate. It says how big your step is.",
+   "cap": "*$\\eta$* is the *learning rate*: the size of the step.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "$\\eta$ = step size",
+      "x": 1400,
+      "y": 560,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now one full update, with eta zero point zero one. The slope is the derivative of the loss: minus two x, times y minus y hat.",
+   "cap": "With $\\eta=0.01$. The derivative of $(y-wx)^2$ is *$-2x(y-\\hat y)$*.",
+   "head": {
+    "small": "Exam example",
+    "big": "One full update"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "e"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "R",
+      "y": 340,
+      "s": 0.8
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "st",
+      "type": "steps",
+      "lines": [
+       "\\tfrac{\\partial L}{\\partial w} &= -2x\\,(y-\\hat y)",
+       "&= -2\\cdot 3\\cdot(-0.3)",
+       "&= 1.8",
+       "w &= 1.2-0.01\\cdot 1.8",
+       "&= \\color{cyan}{1.182}"
+      ],
+      "x": 1090,
+      "y": 480,
+      "size": 62
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put the numbers in. Minus two, times three, times minus zero point three. That's plus one point eight.",
+   "cap": "$-2\\cdot 3\\cdot(-0.3)=$ *$+1.8$*",
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "st",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "st",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "tan",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the update. One point two minus zero point zero one times one point eight. The new w is one point one eight two.",
+   "cap": "$w=1.2-0.01\\cdot 1.8=$ *1.182*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "st",
+      "n": 4
+     }
+    ],
+    [
+     0.6,
+     "rm",
+     {
+      "id": [
+       "tan",
+       "go"
+      ]
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "st",
+      "n": 5
+     }
+    ],
+    [
+     0.75,
+     "move",
+     {
+      "id": "ball",
+      "x": 764.9999999999997,
+      "y": 658.2091160000003
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "ball",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Check it. The prediction is now three point five four six. Closer to three point three. Repeat it, and w reaches one point one.",
+   "cap": "New $\\hat y=1.182\\cdot 3=3.546$: *closer* to 3.3. Repeat!",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       700
+      ]
+     }
+    ],
+    [
+     0.6200000000000001,
+     "move",
+     {
+      "id": "ball",
+      "x": 682.9999999999998,
+      "y": 722.0752817600002
+     }
+    ],
+    [
+     0.6900000000000001,
+     "move",
+     {
+      "id": "ball",
+      "x": 633.8,
+      "y": 745.0671014336
+     }
+    ],
+    [
+     0.76,
+     "move",
+     {
+      "id": "ball",
+      "x": 604.2799999999999,
+      "y": 753.3441565160961
+     }
+    ],
+    [
+     0.8300000000000001,
+     "move",
+     {
+      "id": "ball",
+      "x": 586.5680000000001,
+      "y": 756.3238963457945
+     }
+    ],
+    [
+     0.9000000000000001,
+     "move",
+     {
+      "id": "ball",
+      "x": 575.9408,
+      "y": 757.3966026844861
+     }
+    ],
+    [
+     0.95,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If eta is too small, you creep, and training takes forever. If it's too big, you jump across the valley and land even higher.",
+   "cap": "*$\\eta$ too small*: very slow. *$\\eta$ too big*: you jump over the bottom.",
+   "head": {
+    "small": "Step size",
+    "big": "Too small, too big"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "st",
+       "R"
+      ]
+     }
+    ],
+    [
+     0,
+     "move",
+     {
+      "id": "ball",
+      "x": 809.9999999999997,
+      "y": 609.5900000000004
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "$\\eta$ too small: slow",
+      "x": 1420,
+      "y": 420,
+      "size": 62,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.16,
+     "move",
+     {
+      "id": "ball",
+      "x": 799.9999999999997,
+      "y": 621.2253440000004
+     }
+    ],
+    [
+     0.22,
+     "move",
+     {
+      "id": "ball",
+      "x": 789.9999999999997,
+      "y": 632.3857760000004
+     }
+    ],
+    [
+     0.28,
+     "move",
+     {
+      "id": "ball",
+      "x": 779.9999999999997,
+      "y": 643.0712960000004
+     }
+    ],
+    [
+     0.33999999999999997,
+     "move",
+     {
+      "id": "ball",
+      "x": 769.9999999999997,
+      "y": 653.2819040000004
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "ball",
+      "x": 809.9999999999997,
+      "y": 609.5900000000004
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "$\\eta$ too big: jumps over",
+      "x": 1420,
+      "y": 560,
+      "size": 62,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "move",
+     {
+      "id": "ball",
+      "x": 270.0,
+      "y": 558.2995040000001
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "ball",
+      "x": 896.5000000000001,
+      "y": 489.12322843999976
+     }
+    ],
+    [
+     0.9,
+     "move",
+     {
+      "id": "ball",
+      "x": 169.99999999999994,
+      "y": 396.8294239999999
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Real networks have many weights. Forward, they compute the prediction and the loss. Then backpropagation goes backward and finds the gradient for every weight.",
+   "cap": "*Forward*: prediction and loss. *Backpropagation*: every gradient, backward.",
+   "head": {
+    "small": "Real networks",
+    "big": "The same, for many weights"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "n",
+      "type": "graph",
+      "nodes": {
+       "0.0": [
+        220,
+        333.3333333333333
+       ],
+       "0.1": [
+        220,
+        480.0
+       ],
+       "0.2": [
+        220,
+        626.6666666666667
+       ],
+       "1.0": [
+        620,
+        315.0
+       ],
+       "1.1": [
+        620,
+        425.0
+       ],
+       "1.2": [
+        620,
+        535.0
+       ],
+       "1.3": [
+        620,
+        645.0
+       ],
+       "2.0": [
+        1020,
+        370.0
+       ],
+       "2.1": [
+        1020,
+        590.0
+       ]
+      },
+      "edges": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3",
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1"
+      ],
+      "names": {
+       "0.0": "",
+       "0.1": "",
+       "0.2": "",
+       "1.0": "",
+       "1.1": "",
+       "1.2": "",
+       "1.3": "",
+       "2.0": "",
+       "2.1": ""
+      },
+      "color": {
+       "0.0": "dim",
+       "0.1": "dim",
+       "0.2": "dim",
+       "1.0": 1,
+       "1.1": 1,
+       "1.2": 1,
+       "1.3": 1,
+       "2.0": 3,
+       "2.1": 3
+      },
+      "stagger": 0.01
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "lo",
+      "type": "box",
+      "x": 1350.0,
+      "y": 420,
+      "w": 260,
+      "h": 120,
+      "value": "loss",
+      "size": 70,
+      "color": 4
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "al",
+      "type": "arrow",
+      "from": [
+       1080,
+       480
+      ],
+      "to": [
+       1335,
+       480
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "fw",
+      "type": "text",
+      "text": "forward →",
+      "x": 620,
+      "y": 780,
+      "size": 60,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.24,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3"
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1"
+      ],
+      "color": "cyan"
+     }
+    ],
+    [
+     0.42,
+     "pulse",
+     {
+      "id": "al"
+     }
+    ],
+    [
+     0.46,
+     "hl",
+     {
+      "id": "lo",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "fw",
+      "text": "← backpropagation",
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "al",
+      "color": 2
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "1.0-2.0",
+       "1.1-2.0",
+       "1.2-2.0",
+       "1.3-2.0",
+       "1.0-2.1",
+       "1.1-2.1",
+       "1.2-2.1",
+       "1.3-2.1"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "n",
+      "edgeColor": [
+       "0.0-1.0",
+       "0.1-1.0",
+       "0.2-1.0",
+       "0.0-1.1",
+       "0.1-1.1",
+       "0.2-1.1",
+       "0.0-1.2",
+       "0.1-1.2",
+       "0.2-1.2",
+       "0.0-1.3",
+       "0.1-1.3",
+       "0.2-1.3"
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake is a plus sign in the update. The gradient points uphill, to a bigger loss. So subtract it.",
+   "cap": "The gradient points *uphill*. So *subtract* it.",
+   "head": {
+    "small": "Watch out",
+    "big": "The minus sign",
+    "color": 4
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "w\\leftarrow w+\\eta\\cdot\\frac{\\partial L}{\\partial w}",
+      "x": 960,
+      "y": 420,
+      "size": 104,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.35,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "good",
+      "type": "tex",
+      "tex": "w\\leftarrow w-\\eta\\cdot\\frac{\\partial L}{\\partial w}",
+      "x": 960,
+      "y": 700,
+      "size": 104,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So learning is a loop. Predict, measure the loss, find the slope, take a small step down.",
+   "cap": "*Predict, loss, gradient, step down.* Again and again.",
+   "head": {
+    "small": "Remember",
+    "big": "Four steps, repeated",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "k0",
+      "type": "box",
+      "x": 120.0,
+      "y": 420,
+      "w": 320,
+      "h": 140,
+      "value": "predict",
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 550.0,
+      "y": 420,
+      "w": 320,
+      "h": 140,
+      "value": "loss",
+      "size": 56,
+      "color": 4
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "j1",
+      "type": "arrow",
+      "from": [
+       448,
+       490
+      ],
+      "to": [
+       542,
+       490
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 980.0,
+      "y": 420,
+      "w": 320,
+      "h": 140,
+      "value": "gradient",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "j2",
+      "type": "arrow",
+      "from": [
+       878,
+       490
+      ],
+      "to": [
+       972,
+       490
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "k3",
+      "type": "box",
+      "x": 1410.0,
+      "y": 420,
+      "w": 320,
+      "h": 140,
+      "value": "step down",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "j3",
+      "type": "arrow",
+      "from": [
+       1308,
+       490
+      ],
+      "to": [
+       1402,
+       490
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "back",
+      "type": "arrow",
+      "from": [
+       1570,
+       575
+      ],
+      "to": [
+       280,
+       575
+      ],
+      "via": [
+       [
+        1570,
+        690
+       ],
+       [
+        280,
+        690
+       ]
+      ],
+      "color": "cyan",
+      "width": 8
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "The loss says how wrong the network is. The gradient is the slope of the loss for one weight. Training takes many small steps downhill, so the loss gets smaller.",
+  "remember": [
+   "Update rule: **w ← w − η · ∂L/∂w** (η = learning rate = step size).",
+   "For ŷ = wx and L = (y − ŷ)²: **∂L/∂w = −2x(y − ŷ)**. If the question uses L = ½(y − ŷ)², the 2 disappears: −x(y − ŷ).",
+   "**Forward pass**: prediction and loss. **Backpropagation**: the gradients, from the loss backward. Then every weight is updated."
+  ],
+  "trap": "Adding the gradient instead of subtracting it. Quick check: if the prediction was too big (and x > 0), w must go down.",
+  "check": {
+   "q": "ŷ = wx, L = (y − ŷ)², w = 2, x = 2, y = 5, η = 0.1. Do one update. Is the new prediction better?",
+   "a": "ŷ = 4, so y − ŷ = 1. Gradient: −2 · 2 · 1 = −4. New w = 2 − 0.1 · (−4) = **2.4**. New ŷ = 4.8, closer to 5: **better**."
+  }
+ }
+}
