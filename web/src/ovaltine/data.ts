@@ -4,8 +4,8 @@ import { schedule, today, DAY, shuffle } from '../lib/learn';
 import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
-export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string }
-export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[] }
+export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[] }
+export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number }[] }
 export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' } } as const;
 export type CourseId = keyof typeof COURSES;
 export const isCourse = (x?: string): x is CourseId => x === 'algebra' || x === 'calc';
@@ -31,7 +31,7 @@ export function record(course: CourseId, q: Q, o: Outcome, exam?: string) {
     s.ov ||= {}; const n = schedule(s.ov[key(q)], o === 'clean' ? 'good' : o === 'helped' ? 'hard' : 'again');
     // never plan the next review for after the exam
     if (exam && o !== 'missed') { const [y, m, d] = exam.split('-').map(Number), last = new Date(y, m - 1, d).getTime() - DAY; if (last > today() && n.due > last) n.due = last; }
-    s.ov[key(q)] = n; s.log.push({ at: Date.now(), course, kind: 'ov', ok: o === 'clean' ? 1 : o === 'helped' ? .5 : 0 });
+    n.o = o; s.ov[key(q)] = n; s.log.push({ at: Date.now(), course, kind: 'ov', ok: o === 'clean' ? 1 : o === 'helped' ? .5 : 0 });
   });
 }
 export const answeredToday = (s: AppState, course?: CourseId) => { const t = today(); let n = 0; for (let i = s.log.length - 1; i >= 0 && s.log[i].at >= t; i--) if (s.log[i].kind === 'ov' && (!course || s.log[i].course === course)) n++; return n; };
@@ -42,15 +42,6 @@ export const undispute = (id: string) => update(s => { s.ovFlags = (s.ovFlags ||
 
 // ---------- what to practise ----------
 const fill = (list: Q[], sec: number, out: Q[] = []) => { let t = out.reduce((a, q) => a + q.t, 0); const has = new Set(out.map(key)); for (const q of list) { if (t >= sec) break; if (has.has(key(q))) continue; has.add(key(q)); out.push(q); t += q.t; } return out; };
-/** Reviews first (weakest first, at most 70% of the time), then new questions taken in turn from every chapter. */
-export function mix(d: Deck, minutes: number): Q[] {
-  const s = getState(), sec = minutes * 60;
-  const dues = d.q.filter(q => !q.d && due(stateOf(s, q))).sort((a, b) => { const x = stateOf(s, a)!, y = stateOf(s, b)!; return x.box - y.box || x.due - y.due; });
-  const out = fill(dues, sec * .7), rows = d.chapters.map((c, i) => c.exam ? [] : d.q.filter(q => q.c === i && !q.d && !stateOf(s, q))), fresh: Q[] = [];
-  for (let i = 0; rows.some(r => i < r.length); i++) for (const r of shuffle(rows)) if (r[i]) fresh.push(r[i]);
-  fill(fresh, sec, out); fill(dues, sec, out); if (!out.length) fill(shuffle(d.q.filter(q => !d.chapters[q.c].exam)), sec, out);
-  return shuffle(out);
-}
 /** One chapter: due and new questions in the deck's order; everything again once it is all done. */
 export function chapter(d: Deck, c: number): Q[] { const s = getState(), all = d.q.filter(q => q.c === c); const open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return open.length ? open : all; }
 
@@ -66,7 +57,7 @@ export function weakTopics(d: Deck, s: AppState): Weak[] {
   return [...m.values()].filter(w => w.seen > 1 && w.miss > 1 && w.miss / w.tries >= .25).sort((a, b) => b.miss / b.tries - a.miss / a.tries || b.miss - a.miss).slice(0, 5);
 }
 /** One topic: open questions first, about ten minutes' worth. Past-paper questions stay unseen. */
-export function topic(d: Deck, k: number): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && q.k?.includes(k)), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return fill(shuffle(open.length ? open : all), 600); }
+export function topic(d: Deck, k: number, tile = false): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && (tile ? q.g : q.k)?.includes(k)), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return fill(shuffle(open.length ? open : all), 600); }
 /** Another question on the same idea: the same exercise with other numbers, then the same main topic, then its neighbour in the deck. */
 export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {
   const s = getState(), no = new Set(skip), stem = (x: string) => x.replace(/[a-z]$/, ''), at = d.q.indexOf(q); let best: Q | undefined, top = -1e9;

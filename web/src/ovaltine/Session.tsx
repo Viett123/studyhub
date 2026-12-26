@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { go, href } from '../lib/router';
-import { chapter, COURSES, mistakes, mix, similar, topic, type CourseId, type Deck, type Outcome, type Q } from './data.ts';
+import { chapter, COURSES, mistakes, similar, topic, type CourseId, type Deck, type Outcome, type Q } from './data.ts';
 import { Mug, type Mood } from './Mug';
 import { Beads, Row } from './Sprint';
 import { Card, Question } from './Question';
@@ -9,10 +9,10 @@ interface Saved { path: string; ids: string[]; i: number; got: Outcome[] }
 const KEY = 'ov-session';
 const read = (path: string): Saved | null => { try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return s?.path === path && s.i < s.ids.length ? s : null; } catch { return null; } };
 
-/** A run of questions: a timed mix, one chapter, or a single question. Survives a refresh. */
+/** A run of questions: one chapter, one topic, or a single question. Survives a refresh. */
 export function Session({ deck, course, mode, arg, exam }: { deck: Deck; course: CourseId; mode: string; arg: string; exam?: string }) {
   const path = [course, mode, arg].join('/'), by = useMemo(() => new Map(deck.q.map(q => [q.id, q])), [deck]);
-  const start = (): Saved => { const l = mode === 'mix' ? mix(deck, +arg || 10) : mode === 'ch' ? chapter(deck, +arg) : mode === 'topic' ? topic(deck, +arg) : mode === 'fix' ? mistakes(deck).slice(0, 15) : deck.q.filter(q => q.id === arg); return { path, ids: l.map(q => q.id), i: 0, got: [] }; };
+  const start = (): Saved => { const l = mode === 'ch' ? chapter(deck, +arg) : mode === 'topic' ? topic(deck, +arg) : mode === 'tp' ? topic(deck, +arg, true) : mode === 'fix' ? mistakes(deck).slice(0, 15) : deck.q.filter(q => q.id === arg); return { path, ids: l.map(q => q.id), i: 0, got: [] }; };
   const [s, set] = useState<Saved>(() => read(path) || start());
   useEffect(() => { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch { } }, [s]);
   const q = by.get(s.ids[s.i]), back = `/ovaltine/${course}`;

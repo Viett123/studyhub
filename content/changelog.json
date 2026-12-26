@@ -442,5 +442,23 @@
    "They sit at the top of their lesson and in the new Videos tab. Under each one: Understand, Remember for the exam, Common trap, and a self-check with a hidden answer",
    "Short on time? Start with the lessons marked ★: number systems, IEEE 754, von Neumann, logic, adders, machine learning, perceptrons, IoT and UART"
   ]
+ },
+ {
+  "n": 30,
+  "v": "1.26.0",
+  "date": "2026-12-26",
+  "title": "Arena: every question in one run",
+  "parts": [
+   "Ovaltine",
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "Open Ovaltine, press Play and go. Arena mixes all chapters: first one question on every topic, then the rest, weak topics first. It remembers where you stopped",
+   "Reviews come back in short chains of up to 3, after every 10 new questions, and say why they're back. Missed ones go first, partly right ones less often, right ones after a few days, often as a new question on the same idea",
+   "Every 25 questions there's a boss round: 3 longer questions, one try, no hints. Miss a topic twice in a row and its 2-minute video is offered",
+   "New topic map: one tile per topic, green once you've got two different questions right on your own. Click a tile to practise it",
+   "New buttons in Arena: I don't know, Skip for now, and Focus to pick chapters. Arena replaces Mixed practice"
+  ]
  }
 ]

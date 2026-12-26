@@ -12,3 +12,6 @@ To update a deck (Node 22.18 or newer):
     python3 -I read_deck.py vgu-calculus.apkg /tmp/calc && node build.mjs calc /tmp/calc
 
 Progress is stored per question id, so rebuilding keeps it.
+
+Then run `node topics.mjs` (always after a build). It gives every question its topics, which Arena and the topic map need. `--list` prints them.
+Arena's rules are at the top of `web/src/ovaltine/arena.ts` (`RULES`).

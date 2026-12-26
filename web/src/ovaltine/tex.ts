@@ -8,6 +8,7 @@ const un = (s: string) => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replac
 export function tex(src: string, display = false): string {
   const key = (display ? 'D' : 'I') + src; const hit = cache.get(key); if (hit) return hit;
   let s = un(src).replace(/\\bbox\[[^\]]*\]\s*/g, '\\htmlClass{ov-key}').replace(/\\color\{(\w+)\}/g, (m, c) => COLOURS[c] ? `\\color{${COLOURS[c]}}` : m);
+  if (/\\begin\{([bpvBV]?matrix|array)\}(?:(?!\\end\{)[\s\S])*\\[dt]?frac/.test(s)) s = '\\def\\arraystretch{1.55}' + s; // rows with fractions need air
   let out: string;
   try { out = katex.renderToString(s, { displayMode: display, throwOnError: true, strict: false, trust: true, output: 'html' }); }
   catch (e) { if ((globalThis as any).__texErrors) (globalThis as any).__texErrors.push([src, String(e)]); out = katex.renderToString(s, { displayMode: display, throwOnError: false, strict: false, trust: true, output: 'html' }); }

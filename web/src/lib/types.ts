@@ -25,7 +25,7 @@ export interface Course {
 }
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
 
-export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; }
+export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; o?: 'clean' | 'helped' | 'missed' }
 export interface TopicState { opened?: number; seen?: Record<string, 1>; ex?: Record<string, number>; exAt?: number; matchBest?: number; }
 export interface AppState {
   v: 1;
@@ -39,6 +39,7 @@ export interface AppState {
   focus?: { at: number; min: number; course?: string; label?: string }[];
   notes?: Record<string, { text: string; done?: boolean }[]>;
   ov?: Record<string, CardState>;          // Ovaltine: key question id
+  arena?: Record<string, import('../ovaltine/arena').ArenaSave>; // Ovaltine Arena: where the run stands, key course
   ovBest?: Record<string, number>;         // Ovaltine: best sprint, key course
   ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
   watched?: Record<string, number>; // videos watched to the end: key course:video id
