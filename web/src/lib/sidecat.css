@@ -1,0 +1,18 @@
+/* The sidebar cat. Only transforms move, and nothing runs while it sits. */
+.cat{position:fixed;left:0;top:0;z-index:44;width:52px;height:44px;margin:-40px 0 0 -26px;pointer-events:none;will-change:transform;contain:layout style;--fur:#e09a55;--fur2:#c67c39;--cream:#fbe8d0;--dot:#2c2320}
+.cat svg{display:block;width:100%;height:100%;overflow:visible;transition:scale .15s}
+.cat .turn{transform-origin:50% 50%}
+.cat g[data-p]{display:none}.cat[data-pose=run] g[data-p=run],.cat[data-pose=sit] g[data-p=sit],.cat[data-pose=nap] g[data-p=nap]{display:inline}
+.cat .f{fill:var(--fur)}.cat .f2{fill:var(--fur2)}.cat .c{fill:var(--cream)}.cat .d{fill:var(--dot)}.cat .p{fill:#e58a86}
+.cat .l{fill:none;stroke:var(--fur);stroke-width:5;stroke-linecap:round}.cat .l.b{stroke:var(--fur2)}.cat .s{fill:none;stroke:var(--fur2);stroke-width:2.4;stroke-linecap:round}.cat .m{fill:none;stroke:var(--dot);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cat .leg{transform-box:fill-box;transform-origin:50% 0}
+.cat[data-pose=run] .leg{animation:cat-leg .3s ease-in-out infinite alternate}.cat[data-pose=run] .leg.o{animation-direction:alternate-reverse}
+.cat[data-pose=run] .bob{animation:cat-bob .15s ease-in-out infinite alternate}.cat[data-pose=run] .tail{transform-origin:12px 28px;animation:cat-tail .3s ease-in-out infinite alternate}
+.cat .blink{transform-box:fill-box;transform-origin:50% 50%;animation:cat-blink 3.6s 3}
+.cat .wag{transform-origin:42px 46px;animation:cat-wag 1.6s ease-in-out 3 alternate}
+.cat .z{font:700 11px var(--font-ui,sans-serif);fill:var(--muted,#789);opacity:0;animation:cat-z 2.4s ease-out 4}
+.cat .heart{opacity:0;fill:#e5686b}.cat.hop .heart{animation:cat-heart .9s ease-out}.cat.hop svg{animation:cat-hop .42s cubic-bezier(.3,.7,.4,1)}
+.cat.in svg{animation:cat-in .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cat-leg{from{transform:rotate(34deg)}to{transform:rotate(-34deg)}}@keyframes cat-bob{to{transform:translateY(-1.6px)}}@keyframes cat-tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes cat-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes cat-wag{to{transform:rotate(-14deg)}}@keyframes cat-z{0%{opacity:0;transform:translate(0,4px)}35%{opacity:1}100%{opacity:0;transform:translate(7px,-13px)}}
+@keyframes cat-heart{0%{opacity:0;transform:translateY(4px)}25%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}@keyframes cat-hop{40%{transform:translateY(-13px)}}@keyframes cat-in{from{transform:scale(.2);opacity:0}}

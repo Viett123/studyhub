@@ -1,3 +1,4 @@
+import { Backup } from '../components/Backup';
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
 import type { Course } from '../lib/types';
@@ -85,6 +86,7 @@ export function ProgressPage({ courses }: { courses: Course[] }) {
   return (
     <div className="page">
       <header className="hero small"><h1>Progress report</h1><p className="lead">Mastery per lesson, 0 to 5. Exam target: 4 everywhere, 5 on high-weight lessons.</p></header>
+      <Backup />
       {courses.slice().sort((a, b) => Number(isPast(s, a)) - Number(isPast(s, b)) || a.exam.localeCompare(b.exam)).map(c => { const st = courseStats(s, c); const counts = [0, 0, 0, 0, 0, 0]; c.topics.forEach(t => counts[mastery(s, c.id, t, cardsFor(c.id, t))]++);
         const mk = s.mocks.filter(x => x.course === c.id); return (
         <section key={c.id} className="panel prog">

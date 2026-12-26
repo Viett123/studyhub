@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type MouseEvent as Click } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from './lib/types';
 import { courseIndex, loadCourse, loadState, useAppState, isLoaded } from './lib/store';
@@ -25,6 +25,12 @@ function setTheme(k: string) {
   D.setAttribute('data-mode', (k === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : DARK.has(k)) ? 'dark' : 'light');
   try { localStorage.setItem('guide-theme', JSON.stringify(k)); } catch { }
 }
+
+/** A click anywhere in the sidebar brings out the cat (mouse or pen only, and not if the system asks for less motion). */
+const callCat = (e: Click<HTMLElement>) => {
+  if (!e.detail || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const side = e.currentTarget, x = e.clientX, y = e.clientY; import('./lib/sidecat').then(m => m.call(side, x, y)).catch(() => { });
+};
 
 export default function App() {
   const route = useRoute();
@@ -77,7 +83,7 @@ export default function App() {
 
   return (
     <div className={'app' + (side ? ' side-open' : '') + (collapsed ? ' side-collapsed' : '')}>
-      <aside className="side" aria-label="Courses" aria-hidden={collapsed && !side ? undefined : undefined}>
+      <aside className="side" aria-label="Courses" onClick={callCat}>
         {side && <button className="side-close" onClick={() => setSide(false)} aria-label="Close sidebar">✕</button>}
         <a className="brand" href="#/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden><rect width="32" height="32" rx="8" className="b-bg" /><path d="M9 11h14M9 16h10M9 21h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="b-ln" /></svg><span>Study Hub</span></a>
         <nav className="snav">

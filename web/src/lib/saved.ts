@@ -10,7 +10,7 @@
  */
 const KEY = 'hub2-saved';
 const MAX = 3000;
-type Entry = [sig: string, value: unknown, at: number];
+export type Entry = [sig: string, value: unknown, at: number];
 
 let mem: Record<string, Entry> | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -71,6 +71,10 @@ export function writeSaved(id: string, sig: string, value: unknown) {
   m[id] = [sig, value, Date.now()];
   later();
 }
+
+/** For the progress file. */
+export const allSaved = (): Record<string, Entry> => load();
+export function replaceSaved(m: Record<string, Entry>) { if (timer) clearTimeout(timer); mem = { ...m }; flush(); }
 
 export function clearSaved(prefix: string) {
   const m = load(); let n = 0;

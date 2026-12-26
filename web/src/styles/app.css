@@ -792,3 +792,10 @@ p:has(.fx .mfrac),li:has(.fx .mfrac),.ex-q:has(.mfrac),.mcq-q:has(.mfrac){line-h
 .m .fx .katex,.mono .fx .katex{font-size:1.05em}
 .lx table .fx{white-space:normal}.fx{overflow-wrap:normal}
 .mv-n{min-width:0}
+
+/* save or move your progress */
+.bk>p{margin:0 0 14px;max-width:68ch}.bk-do{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bk-err{margin:14px 0 0!important;padding:10px 14px;border-radius:10px;background:var(--F-wash);color:var(--F)}
+.bk-new{margin-top:16px;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}.bk-new p{margin:0 0 10px}.bk-new p:last-child{margin:12px 0 0}
+.bk-new table{border-collapse:collapse;margin:0 0 16px;font-size:15px}.bk-new th,.bk-new td{padding:5px 22px 5px 0;text-align:left;font-weight:400}.bk-new thead th{color:var(--muted);font-size:13.5px}.bk-new td{font-variant-numeric:tabular-nums;font-weight:600}
+.bk-undo{margin:14px 0 0!important}

@@ -33,6 +33,12 @@ export function update(fn: (s: AppState) => void) {
   if (next.mistakes.length > 500) next.mistakes = next.mistakes.slice(-400);
   state = next; emit(); save();
 }
+/** Swaps in a whole progress file and waits until it is stored. */
+export async function replaceState(next: AppState) {
+  clearTimeout(saveTimer); state = { ...EMPTY, ...next }; emit(); const body = JSON.stringify(state);
+  try { localStorage.setItem('hub2-state', body); } catch { }
+  if (hasServer) await fetch('api/state', { method: 'PUT', headers: { 'content-type': 'application/json' }, body }).catch(() => { });
+}
 export function getState() { return state; }
 export function useAppState() { return useSyncExternalStore(cb => { subs.add(cb); return () => subs.delete(cb); }, () => state); }
 export function isLoaded() { return loaded; }

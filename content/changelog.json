@@ -460,5 +460,20 @@
    "New topic map: one tile per topic, green once you've got two different questions right on your own. Click a tile to practise it",
    "New buttons in Arena: I don't know, Skip for now, and Focus to pick chapters. Arena replaces Mixed practice"
   ]
+ },
+ {
+  "n": 31,
+  "date": "2026-12-26",
+  "title": "Save or move your progress, and a sidebar cat",
+  "parts": [
+   "Progress page",
+   "Sidebar"
+  ],
+  "items": [
+   "Progress page: Download progress saves everything in one file, Load progress puts it on your phone or another computer",
+   "When you load a file you can combine it with what's already there or use only the file, and undo it for a day",
+   "Click an empty spot or a link in the sidebar on a computer and a small cat comes to chase your mouse"
+  ],
+  "v": "1.27.0"
  }
 ]
