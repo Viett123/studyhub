@@ -1740,5 +1740,3697 @@
     }
    ]
   }
- }
+ },
+ "formats": [
+  {
+   "id": "dot",
+   "n": "Dot product, length, unit vector",
+   "t": [
+    "V1"
+   ],
+   "x": "Practice test Q1a",
+   "see": "Find u·v. Find the length ‖u‖. Find a unit vector in the direction of u.",
+   "rec": [
+    "u = (u₁, …, uₙ) and v = (v₁, …, vₙ) are vectors with the same number of entries.",
+    "‖u‖ is the length of u. A unit vector is a vector of length 1."
+   ],
+   "q": "u = (1, 2, 2) and v = (3, 0, −1)",
+   "s": [
+    [
+     "Dot product",
+     "Multiply matching entries and add: u·v = u₁v₁ + … + uₙvₙ = ___",
+     "u·v = 1·3 + 2·0 + 2·(−1) = 1"
+    ],
+    [
+     "Length",
+     "‖u‖ = √(u₁² + … + uₙ²) = ___",
+     "‖u‖ = √(1 + 4 + 4) = √9 = 3"
+    ],
+    [
+     "Unit vector",
+     "Divide every entry of u by its length: ___",
+     "(1/3, 2/3, 2/3)"
+    ]
+   ],
+   "note": "The dot product is a number, not a vector. The distance between points A and B is the length of B − A.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "orth",
+   "n": "Perpendicular vectors, also with a parameter",
+   "t": [
+    "V1"
+   ],
+   "x": "Midterm 2023 Q8a, Q14a",
+   "see": "Are u and v orthogonal? For which λ are they perpendicular?",
+   "rec": [
+    "Perpendicular and orthogonal mean the same: a 90° angle. We write u ⊥ v.",
+    "Test: u ⊥ v exactly when u·v = 0."
+   ],
+   "q": "For which λ is (λ, 2, −1) perpendicular to (1, −3, 4)?",
+   "s": [
+    [
+     "Rule",
+     "u ⊥ v exactly when u·v = 0.",
+     "We need (λ, 2, −1)·(1, −3, 4) = 0."
+    ],
+    [
+     "Write it out",
+     "Multiply matching entries and add: ___ = 0",
+     "λ·1 + 2·(−3) + (−1)·4 = 0"
+    ],
+    [
+     "Solve",
+     "Solve for the parameter: ___",
+     "λ − 10 = 0, so λ = 10"
+    ],
+    [
+     "Therefore",
+     "The vectors are perpendicular for λ = ___.",
+     "The vectors are perpendicular for λ = 10."
+    ]
+   ],
+   "chk": "Put the value back: 10 − 6 − 4 = 0.",
+   "note": "Without a parameter, compute u·v and compare with 0. Any other number means \"not perpendicular\".",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "angle",
+   "n": "Angle between two vectors",
+   "t": [
+    "V1"
+   ],
+   "see": "Find the angle between u and v. Find the angle ∠ABC.",
+   "rec": [
+    "θ is the angle between u and v.",
+    "cos θ = (u·v)/(‖u‖·‖v‖)"
+   ],
+   "q": "u = (1, 1, 0) and v = (0, 1, 1)",
+   "s": [
+    [
+     "Dot product",
+     "u·v = ___",
+     "u·v = 0 + 1 + 0 = 1"
+    ],
+    [
+     "Lengths",
+     "‖u‖ = ___ and ‖v‖ = ___",
+     "‖u‖ = √2 and ‖v‖ = √2"
+    ],
+    [
+     "Cosine",
+     "cos θ = (u·v)/(‖u‖·‖v‖) = ___",
+     "cos θ = \\(\\frac{1}{\\sqrt2\\cdot\\sqrt2}\\) = 1/2"
+    ],
+    [
+     "Therefore",
+     "θ = ___",
+     "θ = 60°"
+    ]
+   ],
+   "note": "For the angle ∠ABC the corner is B. Use the two vectors that start at B: A − B and C − B.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "area",
+   "n": "Area of a parallelogram or a triangle",
+   "t": [
+    "V1",
+    "D1"
+   ],
+   "x": "Final 2020 Q2b, Midterm 2023 Q7a",
+   "see": "Find the area of the parallelogram with edges u and v. Find the area of the triangle ABC.",
+   "rec": [
+    "In ℝ² with edges u = (u₁, u₂) and v = (v₁, v₂): area = |u₁v₂ − u₂v₁|.",
+    "In ℝ³: area = ‖u × v‖, where u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)."
+   ],
+   "q": "The parallelogram with edges u = (2, 3) and v = (4, 1)",
+   "s": [
+    [
+     "Edges",
+     "u = ___ and v = ___. For a triangle ABC take B − A and C − A.",
+     "u = (2, 3) and v = (4, 1)"
+    ],
+    [
+     "Determinant",
+     "u₁v₂ − u₂v₁ = ___",
+     "2·1 − 3·4 = −10"
+    ],
+    [
+     "Therefore",
+     "The area is |___|. For a triangle take half of it.",
+     "The area is |−10| = 10. The triangle with these edges has area 5."
+    ]
+   ],
+   "note": "An area is never negative, so do not forget the | |. If the edges change to 2u and −2u + v, multiply the old area by |2·1 − 0·(−2)| = 2. The volume spanned by three vectors in ℝ³ is the | | of their 3 × 3 determinant.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "linq",
+   "n": "Is this equation linear?",
+   "t": [
+    "S1"
+   ],
+   "see": "Which of these are linear equations?",
+   "rec": [
+    "Linear means: every variable stands alone, multiplied by a number, and the results are added."
+   ],
+   "q": "(a) 3x − √2·y = 5   (b) x + 4√y = 1   (c) xy + z = 2",
+   "s": [
+    [
+     "Look at the variables",
+     "No powers, no roots, no 1/x, no products of variables, no sin x.",
+     "(a) x and y stand alone. (b) has √y. (c) has x times y."
+    ],
+    [
+     "Ignore the numbers",
+     "The numbers in front may be anything, also √2 or π.",
+     "In (a) the number √2 is fine."
+    ],
+    [
+     "Therefore",
+     "It is linear, or it is not linear because of ___.",
+     "(a) is linear. (b) is not linear because of √y. (c) is not linear because of xy."
+    ]
+   ],
+   "p": "Linear algebra"
+  },
+  {
+   "id": "model",
+   "n": "Turn a word problem into a system",
+   "t": [
+    "S1"
+   ],
+   "see": "A story with amounts and totals. \"How many of each?\"",
+   "rec": [
+    "The unknowns are the things the question asks for."
+   ],
+   "q": "A coffee costs 2 and a cake costs 3. You buy 7 items and pay 17. How many of each?",
+   "s": [
+    [
+     "Unknowns",
+     "Let x = ___ and y = ___.",
+     "Let x = number of coffees and y = number of cakes."
+    ],
+    [
+     "Equations",
+     "Write one equation for each total: ___",
+     "x + y = 7 (items) and 2x + 3y = 17 (money)"
+    ],
+    [
+     "Solve",
+     "Solve the system: ___",
+     "From the second minus 2 times the first: y = 3. Then x = 4."
+    ],
+    [
+     "Therefore",
+     "Answer in words: ___",
+     "You buy 4 coffees and 3 cakes."
+    ]
+   ],
+   "chk": "Put the numbers back into the story: 4·2 + 3·3 = 17.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "system",
+   "n": "Solve a linear system (Gauss)",
+   "t": [
+    "S1",
+    "S2"
+   ],
+   "x": "Final 2020 Q4c, Practice test Q2",
+   "see": "Solve the system. Use Gaussian elimination.",
+   "rec": [
+    "\\([A \\mid b]\\) is the augmented matrix: the numbers in front of the variables, then the right-hand side b as the last column.",
+    "A pivot is the first number in a row that is not 0.",
+    "Allowed: swap two rows, multiply a row by a number c ≠ 0, add a multiple of one row to another. R₂ ← R₂ − 2R₁ means \"the new row 2 is row 2 minus 2 times row 1\"."
+   ],
+   "q": "x + y + z = 6,  x + 2y + 3z = 14,  2x + y + z = 7",
+   "s": [
+    [
+     "Augmented matrix",
+     "\\([A \\mid b]\\) = ___",
+     "[[1, 1, 1 | 6], [1, 2, 3 | 14], [2, 1, 1 | 7]]"
+    ],
+    [
+     "Eliminate",
+     "Make zeros below every pivot. Write each row operation: ___",
+     [
+      "R₂ ← R₂ − R₁ and R₃ ← R₃ − 2R₁ give [[1, 1, 1 | 6], [0, 1, 2 | 8], [0, −1, −1 | −5]]",
+      "R₃ ← R₃ + R₂ gives [[1, 1, 1 | 6], [0, 1, 2 | 8], [0, 0, 1 | 3]]"
+     ]
+    ],
+    [
+     "Decide",
+     "A row (0 … 0 | c) with c ≠ 0 means no solution. A pivot in every variable column means exactly one. Otherwise there are infinitely many.",
+     "Pivots in all three variable columns, so there is exactly one solution."
+    ],
+    [
+     "Back-substitute",
+     "Start with the last row and go up: ___",
+     "z = 3. Then y + 2·3 = 8, so y = 2. Then x + 2 + 3 = 6, so x = 1."
+    ],
+    [
+     "Therefore",
+     "The solution is ___.",
+     "The solution is (x, y, z) = (1, 2, 3)."
+    ]
+   ],
+   "chk": "Put the numbers into every original equation: 1 + 2 + 3 = 6, 1 + 4 + 9 = 14, 2 + 2 + 3 = 7.",
+   "note": "A row operation changes the right-hand side too.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "general",
+   "n": "Infinitely many solutions: write the general solution",
+   "t": [
+    "S2",
+    "S3",
+    "W3"
+   ],
+   "see": "Give the general solution. Write the solution in vector form.",
+   "rec": [
+    "A free variable is a variable whose column has no pivot. It can be any number.",
+    "t ∈ ℝ means t can be any real number."
+   ],
+   "q": "x₁ + 2x₂ − x₃ = 3,  2x₁ + 4x₂ − x₃ = 7",
+   "s": [
+    [
+     "Reduce",
+     "Reduce \\([A \\mid b]\\) until the pivots have zeros above and below: ___",
+     [
+      "R₂ ← R₂ − 2R₁ gives [[1, 2, −1 | 3], [0, 0, 1 | 1]]",
+      "R₁ ← R₁ + R₂ gives [[1, 2, 0 | 4], [0, 0, 1 | 1]]"
+     ]
+    ],
+    [
+     "Free variables",
+     "The columns without a pivot are ___. Set them to t (then s, …).",
+     "Column 2 has no pivot, so x₂ = t."
+    ],
+    [
+     "Pivot variables",
+     "Write each pivot variable with the free ones: ___",
+     "x₁ = 4 − 2t and x₃ = 1"
+    ],
+    [
+     "Therefore",
+     "x = (numbers) + \\(t\\) · (numbers in front of \\(t\\)), t ∈ ℝ",
+     "x = (4, 0, 1) + t·(−2, 1, 0), t ∈ ℝ"
+    ]
+   ],
+   "chk": "Try t = 0 and t = 1 in the original equations.",
+   "note": "Write \"t ∈ ℝ\" at the end. Without it the answer is incomplete.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "param",
+   "n": "How many solutions, depending on a parameter",
+   "t": [
+    "S2",
+    "D2",
+    "X2"
+   ],
+   "x": "Practice test Q2b",
+   "see": "For which h and k does the system have no, one or infinitely many solutions? For which λ is the solution unique?",
+   "rec": [
+    "A parameter (λ, h, k) is a number you do not know yet. Keep it as a letter."
+   ],
+   "q": "x + 3y = 2,  4x + hy = k",
+   "s": [
+    [
+     "Reduce",
+     "Reduce \\([A \\mid b]\\) and keep the letters: ___",
+     "R₂ ← R₂ − 4R₁ gives [[1, 3 | 2], [0, h − 12 | k − 8]]"
+    ],
+    [
+     "Exactly one",
+     "The last pivot is not 0: ___ ≠ 0",
+     "h − 12 ≠ 0, so h ≠ 12 (k can be anything)"
+    ],
+    [
+     "No solution",
+     "The last row is (0 … 0 | c) with c ≠ 0: ___",
+     "h = 12 and k ≠ 8"
+    ],
+    [
+     "Infinitely many",
+     "The last row is all zeros: ___",
+     "h = 12 and k = 8"
+    ]
+   ],
+   "note": "If the question only asks \"when is the solution unique?\" and A is square, solve det A ≠ 0.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "nullspace",
+   "n": "Solve Ax = 0: basis and dimension of the null space",
+   "t": [
+    "S3",
+    "W3"
+   ],
+   "x": "Final 2022 Q3, Final 2020 Q3c, Practice test Q3",
+   "see": "Solve the homogeneous system. Find a basis and the dimension of Nul(A), or of the solution set W.",
+   "rec": [
+    "Nul(A) is the null space: all vectors x with Ax = 0.",
+    "A basis is a smallest set of vectors that builds all the others. The dimension is how many vectors a basis has."
+   ],
+   "q": "A = [[1, 2, 0, −1], [2, 4, 1, 1]]",
+   "s": [
+    [
+     "Reduce",
+     "Reduce A to echelon form: ___",
+     "R₂ ← R₂ − 2R₁ gives [[1, 2, 0, −1], [0, 0, 1, 3]]"
+    ],
+    [
+     "Free variables",
+     "Pivot columns: ___. The other variables are free: ___.",
+     "Pivots in columns 1 and 3. Free: x₂ = s and x₄ = t."
+    ],
+    [
+     "Pivot variables",
+     "Read them from the rows: ___",
+     "x₁ = −2s + t and x₃ = −3t"
+    ],
+    [
+     "Split",
+     "One vector for each free variable: x = s·___ + t·___",
+     "x = s·(−2, 1, 0, 0) + t·(1, 0, −3, 1)"
+    ],
+    [
+     "Therefore",
+     "A basis is {___} and the dimension is the number of free variables: ___.",
+     "A basis is {(−2, 1, 0, 0), (1, 0, −3, 1)} and dim Nul(A) = 2."
+    ]
+   ],
+   "chk": "Multiply A by each basis vector. You must get 0.",
+   "note": "dim Nul(A) = n − (number of pivots), where n is the number of columns, not rows.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "matops",
+   "n": "Add, multiply and transpose matrices",
+   "t": [
+    "X1"
+   ],
+   "x": "Final 2022 Q2a, Final 2020 Q2a, Practice test Q1b",
+   "see": "Find AB. Find 2A − Cᵀ. Is this product defined?",
+   "rec": [
+    "A is m × n means m rows and n columns.",
+    "Cᵀ is the transpose: row 1 of C becomes column 1, and so on."
+   ],
+   "q": "A = [[1, 2], [0, −1], [3, 1]] and C = [[2, 0, 1], [1, −1, 2]]. Find 2A − Cᵀ and AC.",
+   "s": [
+    [
+     "Sizes",
+     "A is ___ and C is ___. A sum needs equal sizes. A product needs (m × n)·(n × p) and gives m × p.",
+     "A is 3 × 2 and C is 2 × 3. Cᵀ is 3 × 2, so the sum works. AC is 3 × 3."
+    ],
+    [
+     "Transpose",
+     "Rows become columns: Cᵀ = ___",
+     "Cᵀ = [[2, 1], [0, −1], [1, 2]]"
+    ],
+    [
+     "Sum",
+     "Entry by entry: ___",
+     "2A − Cᵀ = [[2, 4], [0, −2], [6, 2]] − [[2, 1], [0, −1], [1, 2]] = [[0, 3], [0, −1], [5, 0]]"
+    ],
+    [
+     "Product",
+     "Entry (i, j) = row i of the first · column j of the second: ___",
+     [
+      "Entry (1, 1): 1·2 + 2·1 = 4",
+      "AC = [[4, −2, 5], [−1, 1, −2], [7, −1, 5]]"
+     ]
+    ]
+   ],
+   "note": "AB and BA are different in general. So (A + B)² = A² + AB + BA + B², and (AB)ᵀ = BᵀAᵀ.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "unknown",
+   "n": "Find unknown entries of a matrix",
+   "t": [
+    "X1"
+   ],
+   "x": "Midterm 2023 Q4",
+   "see": "Find a, b, c such that the matrix is symmetric. Find x such that the two matrices are equal.",
+   "rec": [
+    "A matrix is symmetric when Aᵀ = A: the entry in row i, column j equals the entry in row j, column i."
+   ],
+   "q": "For which a, b is [[1, a + b, 2], [5, 0, a − b], [2, 1, 4]] symmetric?",
+   "s": [
+    [
+     "Rule",
+     "Symmetric means that mirrored entries are equal.",
+     "We compare the entries across the diagonal."
+    ],
+    [
+     "Equations",
+     "One equation for each mirrored pair: ___",
+     "a + b = 5,  2 = 2,  a − b = 1"
+    ],
+    [
+     "Solve",
+     "Solve the small system: ___",
+     "Adding the equations: 2a = 6, so a = 3 and b = 2."
+    ],
+    [
+     "Therefore",
+     "The matrix is symmetric for ___.",
+     "The matrix is symmetric for a = 3 and b = 2."
+    ]
+   ],
+   "p": "Linear algebra"
+  },
+  {
+   "id": "matpow",
+   "n": "Formula for a matrix power Aᵏ",
+   "t": [
+    "X1"
+   ],
+   "see": "Find a formula for Aᵏ. Use A to find the 10th Fibonacci number.",
+   "rec": [
+    "Aᵏ = A·A·…·A (k times)."
+   ],
+   "q": "A = [[1, 1], [0, 1]]",
+   "s": [
+    [
+     "Small powers",
+     "A² = ___ and A³ = ___",
+     "A² = [[1, 2], [0, 1]] and A³ = [[1, 3], [0, 1]]"
+    ],
+    [
+     "Guess",
+     "The pattern is Aᵏ = ___",
+     "Aᵏ = [[1, k], [0, 1]]"
+    ],
+    [
+     "Prove it",
+     "Show that the guess for k gives the guess for k + 1: Aᵏ⁺¹ = Aᵏ·A = ___",
+     "[[1, k], [0, 1]]·[[1, 1], [0, 1]] = [[1, 1 + k], [0, 1]]"
+    ],
+    [
+     "Therefore",
+     "The formula holds for every k ≥ 1 by induction.",
+     "Aᵏ = [[1, k], [0, 1]] for every k ≥ 1."
+    ]
+   ],
+   "note": "For one large power, square again and again: A², A⁴, A⁸. Then A¹⁰ = A⁸·A².",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "inv2",
+   "n": "Inverse of a 2 × 2 matrix",
+   "t": [
+    "X2"
+   ],
+   "see": "Find A⁻¹ for a 2 × 2 matrix.",
+   "rec": [
+    "A⁻¹ is the inverse: A·A⁻¹ = I, where \\(I\\) is the identity matrix (1 on the diagonal, 0 elsewhere).",
+    "For A = [[a, b], [c, d]]: det A = ad − bc."
+   ],
+   "q": "A = [[1, 2], [3, 4]]",
+   "s": [
+    [
+     "Determinant",
+     "det A = ad − bc = ___. If it is 0, stop: there is no inverse.",
+     "det A = 1·4 − 2·3 = −2 ≠ 0"
+    ],
+    [
+     "Swap and change signs",
+     "Swap a and d, put a minus on b and c: [[d, −b], [−c, a]] = ___",
+     "[[4, −2], [−3, 1]]"
+    ],
+    [
+     "Therefore",
+     "Divide every entry by det A: A⁻¹ = ___",
+     "A⁻¹ = [[−2, 1], [3/2, −1/2]]"
+    ]
+   ],
+   "chk": "Multiply: A·A⁻¹ must be [[1, 0], [0, 1]].",
+   "note": "Swap the diagonal, change the signs of the other two. Not the other way round.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "inv3",
+   "n": "Inverse of a 3 × 3 matrix",
+   "t": [
+    "X2",
+    "D1"
+   ],
+   "x": "Final 2020 Q4b",
+   "see": "Find A⁻¹ for a 3 × 3 matrix.",
+   "rec": [
+    "\\(I\\) is the identity matrix. We turn \\([A \\mid I]\\) into \\([I \\mid A^{-1}]\\) with row operations."
+   ],
+   "q": "A = [[1, 1, 0], [1, 2, 1], [0, 1, 2]]",
+   "s": [
+    [
+     "Set up",
+     "\\([A \\mid I]\\) = ___",
+     "[[1, 1, 0 | 1, 0, 0], [1, 2, 1 | 0, 1, 0], [0, 1, 2 | 0, 0, 1]]"
+    ],
+    [
+     "Zeros below",
+     "Go down. Write each operation: ___",
+     [
+      "R₂ ← R₂ − R₁, then R₃ ← R₃ − R₂:",
+      "[[1, 1, 0 | 1, 0, 0], [0, 1, 1 | −1, 1, 0], [0, 0, 1 | 1, −1, 1]]"
+     ]
+    ],
+    [
+     "Zeros above",
+     "Make the pivots 1, then go up: ___",
+     [
+      "R₂ ← R₂ − R₃, then R₁ ← R₁ − R₂:",
+      "[[1, 0, 0 | 3, −2, 1], [0, 1, 0 | −2, 2, −1], [0, 0, 1 | 1, −1, 1]]"
+     ]
+    ],
+    [
+     "Therefore",
+     "The right half is A⁻¹ = ___",
+     "A⁻¹ = [[3, −2, 1], [−2, 2, −1], [1, −1, 1]]"
+    ]
+   ],
+   "chk": "Multiply A·A⁻¹. You must get \\(I\\).",
+   "note": "If a row of zeros appears on the left, A has no inverse.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "invertible",
+   "n": "Prove A is invertible, or find λ so that it is",
+   "t": [
+    "X2",
+    "D1",
+    "D2"
+   ],
+   "x": "Final 2020 Q4a, Final 2022 Q1b, Midterm 2023 Q7b, Q9a",
+   "see": "Is A invertible? Prove that A is invertible. For which λ is A invertible?",
+   "rec": [
+    "Invertible means that A⁻¹ exists. Test: A is invertible exactly when det A ≠ 0."
+   ],
+   "q": "For which λ is A = [[1, 2, 0], [2, λ, 1], [0, 1, 1]] invertible?",
+   "s": [
+    [
+     "Rule",
+     "A is invertible exactly when det A ≠ 0.",
+     "A is invertible exactly when det A ≠ 0."
+    ],
+    [
+     "Determinant",
+     "det A = ___",
+     "det A = 1·(λ·1 − 1·1) − 2·(2·1 − 1·0) = λ − 5"
+    ],
+    [
+     "Compare with 0",
+     "With numbers: det A = ___ ≠ 0. With a parameter: solve det A = 0.",
+     "λ − 5 = 0 gives λ = 5"
+    ],
+    [
+     "Therefore",
+     "A is invertible, because ___.",
+     "A is invertible for every λ ≠ 5."
+    ]
+   ],
+   "note": "Write the sentence with det A ≠ 0. The number alone is not a proof.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "solveinv",
+   "n": "Solve Ax = b when A⁻¹ is known",
+   "t": [
+    "X2"
+   ],
+   "x": "Midterm 2023 Q5a, Q11b, Q16a, Final 2020 Q4c",
+   "see": "The inverse of A is given. Solve Ax = b, or Ax + c = d.",
+   "rec": [
+    "x and b are column vectors. Multiplying by A⁻¹ removes A."
+   ],
+   "q": "A⁻¹ = [[1, 2], [3, 1]]. Solve Ax + (1, 0) = (3, 1).",
+   "s": [
+    [
+     "Get Ax alone",
+     "Ax = ___",
+     "Ax = (3, 1) − (1, 0) = (2, 1)"
+    ],
+    [
+     "Multiply from the left",
+     "x = A⁻¹·___",
+     "x = [[1, 2], [3, 1]]·(2, 1)"
+    ],
+    [
+     "Therefore",
+     "x = ___",
+     "x = (1·2 + 2·1, 3·2 + 1·1) = (4, 7)"
+    ]
+   ],
+   "note": "You do not need A itself. A⁻¹ always stands on the left of b.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "det",
+   "n": "Determinant of a 3 × 3 or 4 × 4 matrix",
+   "t": [
+    "D1"
+   ],
+   "x": "Final 2022 Q4a, Midterm 2023 Q6a",
+   "see": "Compute det A. Use cofactor expansion.",
+   "rec": [
+    "For 2 × 2: det [[a, b], [c, d]] = ad − bc.",
+    "Signs for 3 × 3: + − + in row 1, − + − in row 2, + − + in row 3."
+   ],
+   "q": "A = [[3, 0, 1], [2, 1, 4], [1, 0, 2]]",
+   "s": [
+    [
+     "Choose",
+     "Take the row or column with the most zeros: ___",
+     "Column 2 has two zeros. Only the 1 in row 2 is left."
+    ],
+    [
+     "Expand",
+     "For each entry: sign · entry · determinant of what is left without its row and column. det A = ___",
+     "det A = +1·det [[3, 1], [1, 2]]"
+    ],
+    [
+     "Small determinants",
+     "Use ad − bc: ___",
+     "3·2 − 1·1 = 5"
+    ],
+    [
+     "Therefore",
+     "det A = ___",
+     "det A = 5"
+    ]
+   ],
+   "note": "For 4 × 4, first make zeros: adding a multiple of a row to another row does not change det. Swapping two rows changes the sign. If all entries below the diagonal are 0, det is the product of the diagonal.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "detrules",
+   "n": "Determinant rules without the matrix",
+   "t": [
+    "D1"
+   ],
+   "x": "Practice test Q1d, Midterm 2023 Q5b, Q11a, Q17a",
+   "see": "A is n × n with det A = … Find det(2A), det(Aᵀ), det(A⁻¹).",
+   "rec": [
+    "n is the size of A, and c is a number.",
+    "det(Aᵀ) = det A,  det(AB) = det A·det B,  det(A⁻¹) = 1/det A,  det(cA) = cⁿ·det A"
+   ],
+   "q": "A is 3 × 3 with det A = 2. Find det(3A⁻¹) and det(−2AᵀA).",
+   "s": [
+    [
+     "Given",
+     "n = ___ and det A = ___",
+     "n = 3 and det A = 2"
+    ],
+    [
+     "Take the number out",
+     "det(c·M) = cⁿ·det M: ___",
+     "det(3A⁻¹) = 3³·det(A⁻¹) and det(−2AᵀA) = (−2)³·det(AᵀA)"
+    ],
+    [
+     "Split",
+     "Use the rules for products, for the transpose and for the inverse: ___",
+     "det(A⁻¹) = 1/2 and det(AᵀA) = 2·2 = 4"
+    ],
+    [
+     "Therefore",
+     "___",
+     "det(3A⁻¹) = 27/2 and det(−2AᵀA) = −8·4 = −32"
+    ]
+   ],
+   "note": "The common mistake is det(cA) = c·det A. The number c comes out once for every row, so the power n is needed.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "detn",
+   "n": "Determinant of an n × n pattern",
+   "t": [
+    "D1"
+   ],
+   "x": "Final 2022 Q4b (bonus)",
+   "see": "The n × n matrix has the same pattern. Find its determinant.",
+   "rec": [
+    "Dₙ is the determinant of the n × n version."
+   ],
+   "q": "2 on the diagonal, −1 directly above and below it, 0 elsewhere",
+   "s": [
+    [
+     "Small cases",
+     "D₁ = ___ and D₂ = ___",
+     "D₁ = 2 and D₂ = 2·2 − (−1)·(−1) = 3"
+    ],
+    [
+     "Expand once",
+     "Expand along the first row to get Dₙ from the smaller ones: Dₙ = ___",
+     "Dₙ = 2·Dₙ₋₁ − Dₙ₋₂"
+    ],
+    [
+     "Guess",
+     "Compute D₃ and look for the pattern: ___",
+     "D₃ = 2·3 − 2 = 4, so the guess is Dₙ = n + 1"
+    ],
+    [
+     "Prove it",
+     "Put the guess into the rule: ___",
+     "2·n − (n − 1) = n + 1"
+    ],
+    [
+     "Therefore",
+     "Dₙ = ___ for every n, by induction.",
+     "Dₙ = n + 1 for every n, by induction."
+    ]
+   ],
+   "note": "In the proof, use the guess for the smaller sizes: Dₙ₋₁ = n and Dₙ₋₂ = n − 1.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "cramer",
+   "n": "Cramer's rule, or find only one unknown",
+   "t": [
+    "D2"
+   ],
+   "x": "Practice test Q2c, Midterm 2023 Q6b, Q9b",
+   "see": "Use Cramer's rule. Find only y (or x₂) in Ax = b.",
+   "rec": [
+    "Aᵢ is the matrix A with column i replaced by b.",
+    "xᵢ is unknown number i, and xᵢ = det Aᵢ/det A."
+   ],
+   "q": "A = [[1, 1, 0], [2, 1, 1], [0, 1, 2]] and b = (3, 4, 2). Find y in A·(x, y, z) = b.",
+   "s": [
+    [
+     "Determinant of A",
+     "det A = ___ ≠ 0, so the rule works.",
+     "det A = 1·(2 − 1) − 1·(4 − 0) = −3 ≠ 0"
+    ],
+    [
+     "Replace the column",
+     "The unknown is number ___, so replace that column by b: Aᵢ = ___",
+     "y is unknown number 2: A₂ = [[1, 3, 0], [2, 4, 1], [0, 2, 2]]"
+    ],
+    [
+     "Its determinant",
+     "det Aᵢ = ___",
+     "det A₂ = 1·(8 − 2) − 3·(4 − 0) = −6"
+    ],
+    [
+     "Therefore",
+     "xᵢ = det Aᵢ/det A = ___",
+     "y = −6/(−3) = 2"
+    ]
+   ],
+   "note": "Replace a column, not a row. If the question asks for one unknown only, this is faster than solving everything.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "subspace",
+   "n": "Prove that W is a subspace",
+   "t": [
+    "W1",
+    "S3"
+   ],
+   "x": "Final 2020 Q3b",
+   "see": "Prove that W is a subspace of V. Show that the solution set is a subspace of ℝ⁴.",
+   "rec": [
+    "V is the big vector space, such as ℝ³. W is the set of vectors in V that satisfy a condition.",
+    "u ∈ W means u is in W, so u satisfies the condition."
+   ],
+   "q": "W = {(x, y, z) ∈ ℝ³ : x + 2y − z = 0}",
+   "s": [
+    [
+     "Zero vector",
+     "The vector 0 satisfies the condition, because ___. So 0 ∈ W.",
+     "0 + 2·0 − 0 = 0. So (0, 0, 0) ∈ W."
+    ],
+    [
+     "Addition",
+     "Let u, v ∈ W. Then ___ (condition for \\(u\\)) and ___ (condition for \\(v\\)). For u + v we get ___. So u + v ∈ W.",
+     [
+      "Let u = (x₁, y₁, z₁) and v = (x₂, y₂, z₂) be in W. Then x₁ + 2y₁ − z₁ = 0 and x₂ + 2y₂ − z₂ = 0.",
+      "For u + v: (x₁ + x₂) + 2(y₁ + y₂) − (z₁ + z₂) = (x₁ + 2y₁ − z₁) + (x₂ + 2y₂ − z₂) = 0 + 0 = 0. So u + v ∈ W."
+     ]
+    ],
+    [
+     "Scalar multiplication",
+     "Let u ∈ W and c ∈ ℝ. For \\(cu\\) we get ___. So cu ∈ W.",
+     "cx₁ + 2cy₁ − cz₁ = c(x₁ + 2y₁ − z₁) = c·0 = 0. So cu ∈ W."
+    ],
+    [
+     "Therefore",
+     "W is a subspace of V.",
+     "W is a subspace of ℝ³."
+    ]
+   ],
+   "note": "Use letters, not number examples. For the solutions of Ax = 0 write: \\(A\\,0 = 0\\);  A(u + v) = Au + Av = 0 + 0 = 0;  A(cu) = c·Au = c·0 = 0.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "notsub",
+   "n": "Prove that W is not a subspace",
+   "t": [
+    "W1"
+   ],
+   "see": "Is W a subspace? (and the answer is no)",
+   "rec": [
+    "One broken rule with real numbers is enough."
+   ],
+   "q": "(a) W = {(x, y) : x + y = 1}   (b) W = {(x, y) : xy = 0}",
+   "s": [
+    [
+     "Test the zero vector",
+     "Put 0 into the condition: ___. If it fails, you are done.",
+     "(a) 0 + 0 = 0 ≠ 1, so 0 ∉ W.  (b) 0·0 = 0, so 0 ∈ W. Go on."
+    ],
+    [
+     "Break addition or scaling",
+     "Give u, v ∈ W with u + v ∉ W, or a number c with cu ∉ W: ___",
+     "(b) (1, 0) and (0, 1) are in W. Their sum is (1, 1), and 1·1 ≠ 0."
+    ],
+    [
+     "Therefore",
+     "W is not a subspace, because ___.",
+     "(a) is not a subspace, because 0 ∉ W. (b) is not a subspace, because (1, 0) + (0, 1) ∉ W."
+    ]
+   ],
+   "note": "0 ∈ W does not prove \"yes\". Conditions with ≥, products or squares often contain 0 and still fail.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "spanform",
+   "n": "Show a subspace by writing it as a span",
+   "t": [
+    "W1",
+    "W2"
+   ],
+   "see": "W = {(…, …, …) : a, b ∈ ℝ}, given with free letters. Show that it is a subspace, or find a spanning set.",
+   "rec": [
+    "Span{v₁, v₂} is the set of all sums a·v₁ + b·v₂ with numbers a, b. A span is always a subspace."
+   ],
+   "q": "W = {(a − b, 2a, b) : a, b ∈ ℝ}",
+   "s": [
+    [
+     "Split by letter",
+     "Collect everything with a, then everything with b: ___",
+     "(a − b, 2a, b) = a·(1, 2, 0) + b·(−1, 0, 1)"
+    ],
+    [
+     "Name the span",
+     "W = Span{___}",
+     "W = Span{(1, 2, 0), (−1, 0, 1)}"
+    ],
+    [
+     "Therefore",
+     "Every span is a subspace, so W is a subspace of ___.",
+     "Every span is a subspace, so W is a subspace of ℝ³."
+    ]
+   ],
+   "p": "Linear algebra"
+  },
+  {
+   "id": "inspan",
+   "n": "Is w in the span? Write w as a combination",
+   "t": [
+    "W1",
+    "W2"
+   ],
+   "see": "Is w in Span{v₁, v₂}? Write w as a linear combination of v₁ and v₂.",
+   "rec": [
+    "A linear combination is c₁v₁ + c₂v₂ with numbers c₁, c₂."
+   ],
+   "q": "w = (3, 1, 4), v₁ = (1, 0, 2), v₂ = (1, 1, 0)",
+   "s": [
+    [
+     "Set up",
+     "w is in the span exactly when c₁v₁ + c₂v₂ = w has a solution.",
+     "c₁·(1, 0, 2) + c₂·(1, 1, 0) = (3, 1, 4)"
+    ],
+    [
+     "Matrix",
+     "Vectors as columns, w on the right: \\([v_1\\ v_2 \\mid w]\\) = ___",
+     "[[1, 1 | 3], [0, 1 | 1], [2, 0 | 4]]"
+    ],
+    [
+     "Reduce",
+     "___",
+     [
+      "R₃ ← R₃ − 2R₁, then R₃ ← R₃ + 2R₂:",
+      "[[1, 1 | 3], [0, 1 | 1], [0, 0 | 0]]"
+     ]
+    ],
+    [
+     "Therefore",
+     "No row (0 0 | c) with c ≠ 0: yes, and w = ___. If there is one: no.",
+     "Yes: c₂ = 1 and c₁ = 2, so w = 2v₁ + v₂."
+    ]
+   ],
+   "chk": "2·(1, 0, 2) + (1, 1, 0) = (3, 1, 4)",
+   "note": "For polynomials do the same with the coefficients: compare the numbers in front of 1, x and x².",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "indep",
+   "n": "Linearly independent or dependent",
+   "t": [
+    "W2"
+   ],
+   "x": "Practice test Q1c, Midterm 2023 Q1a",
+   "see": "Are these vectors linearly independent or dependent?",
+   "rec": [
+    "Independent means: c₁u + c₂v + c₃w = 0 works only when all the numbers c₁, c₂, c₃ are 0.",
+    "Dependent means that one vector can be built from the others."
+   ],
+   "q": "u = (1, 2, 1), v = (0, 1, 1), w = (1, 3, 2)",
+   "s": [
+    [
+     "Set up",
+     "Suppose c₁u + c₂v + c₃w = 0.",
+     "Suppose c₁u + c₂v + c₃w = 0."
+    ],
+    [
+     "Matrix",
+     "Vectors as columns, then reduce: ___",
+     [
+      "[[1, 0, 1], [2, 1, 3], [1, 1, 2]]",
+      "R₂ ← R₂ − 2R₁, R₃ ← R₃ − R₁, then R₃ ← R₃ − R₂:",
+      "[[1, 0, 1], [0, 1, 1], [0, 0, 0]]"
+     ]
+    ],
+    [
+     "Look at the pivots",
+     "A pivot in every column: independent. A column without a pivot: dependent.",
+     "Column 3 has no pivot."
+    ],
+    [
+     "Therefore",
+     "The vectors are ___, because ___.",
+     "The vectors are dependent, because w = u + v."
+    ]
+   ],
+   "note": "Shortcut for n vectors in ℝⁿ: det ≠ 0 means independent. More vectors than entries are always dependent.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "isbasis",
+   "n": "Do the vectors span ℝⁿ? Are they a basis?",
+   "t": [
+    "W2",
+    "W3"
+   ],
+   "x": "Final 2020 Q1c",
+   "see": "Is this a basis of ℝ³? Can these vectors span ℝ³?",
+   "rec": [
+    "A basis of ℝⁿ is a set of vectors that is independent and spans ℝⁿ. It always has exactly n vectors."
+   ],
+   "q": "Are (1, 0, 1), (0, 1, 1), (1, 1, 0) a basis of ℝ³?",
+   "s": [
+    [
+     "Count",
+     "ℝⁿ needs exactly n = ___ vectors. Here there are ___.",
+     "ℝ³ needs 3 vectors. Here there are 3."
+    ],
+    [
+     "Determinant",
+     "Vectors as columns: det = ___",
+     "det [[1, 0, 1], [0, 1, 1], [1, 1, 0]] = 1·(0 − 1) − 0 + 1·(0 − 1) = −2"
+    ],
+    [
+     "Conclude",
+     "det ≠ 0 means independent, and n independent vectors in ℝⁿ also span ℝⁿ.",
+     "−2 ≠ 0, so they are independent and span ℝ³."
+    ],
+    [
+     "Therefore",
+     "They are a basis, or they are not, because ___.",
+     "They are a basis of ℝ³."
+    ]
+   ],
+   "note": "Fewer than n vectors can never span ℝⁿ. More than n vectors can span it, but they are not a basis.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "basisspan",
+   "n": "Basis and dimension of a span or column space",
+   "t": [
+    "W3"
+   ],
+   "see": "Find a basis of Span{v₁, v₂, v₃}. Find a basis of Col(A).",
+   "rec": [
+    "Col(A) is the column space: the span of the columns of A.",
+    "The rank is the number of pivots."
+   ],
+   "q": "Span{v₁, v₂, v₃} with v₁ = (1, 0, 1), v₂ = (2, 0, 2), v₃ = (0, 1, 1)",
+   "s": [
+    [
+     "Matrix",
+     "Vectors as columns: ___",
+     "[[1, 2, 0], [0, 0, 1], [1, 2, 1]]"
+    ],
+    [
+     "Reduce",
+     "___",
+     [
+      "R₃ ← R₃ − R₁, then R₃ ← R₃ − R₂:",
+      "[[1, 2, 0], [0, 0, 1], [0, 0, 0]]"
+     ]
+    ],
+    [
+     "Pivot columns",
+     "The pivots are in columns ___.",
+     "The pivots are in columns 1 and 3."
+    ],
+    [
+     "Therefore",
+     "The original vectors with these numbers are a basis: {___}. The dimension is ___.",
+     "A basis is {v₁, v₃} = {(1, 0, 1), (0, 1, 1)}. The dimension is 2."
+    ]
+   ],
+   "note": "Take the original columns, not the reduced ones. For a matrix with n columns: dim Col(A) + dim Nul(A) = n.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "basiscond",
+   "n": "Basis of a space given by conditions",
+   "t": [
+    "W3"
+   ],
+   "x": "Final 2020 Q3c",
+   "see": "Find a basis of W = {(x, y, z) : a condition}.",
+   "rec": [
+    "The condition tells you which variables are free."
+   ],
+   "q": "W = {(x, y, z) : x + y − 2z = 0}",
+   "s": [
+    [
+     "Solve",
+     "Solve the condition for one variable: ___",
+     "x = −y + 2z"
+    ],
+    [
+     "Free variables",
+     "The others are free: ___",
+     "y and z are free."
+    ],
+    [
+     "Split",
+     "Write a general vector and split it: ___",
+     "(−y + 2z, y, z) = y·(−1, 1, 0) + z·(2, 0, 1)"
+    ],
+    [
+     "Therefore",
+     "A basis is {___} and dim W = ___.",
+     "A basis is {(−1, 1, 0), (2, 0, 1)} and dim W = 2."
+    ]
+   ],
+   "chk": "Each basis vector must satisfy the condition: −1 + 1 − 0 = 0 and 2 + 0 − 2 = 0.",
+   "note": "With several conditions, write them as Ax = 0 and use the null space format.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "linear",
+   "n": "Prove that a map is linear",
+   "t": [
+    "F1"
+   ],
+   "x": "Practice test Q4, Midterm 2023 Q13a, Q15b, Q17b",
+   "see": "Prove that T is a linear map. Is T linear? Why?",
+   "rec": [
+    "T : ℝⁿ → ℝᵐ takes a vector with n entries and gives one with m entries.",
+    "Linear means two rules: T(u + v) = T(u) + T(v) and T(cu) = c·T(u)."
+   ],
+   "q": "T(x, y) = (2x − y, 3y)",
+   "s": [
+    [
+     "Start",
+     "Let u = ___ and v = ___ be any vectors and c any number.",
+     "Let u = (x₁, y₁) and v = (x₂, y₂) be any vectors and c any number."
+    ],
+    [
+     "Addition",
+     "T(u + v) = ___ = T(u) + T(v)",
+     [
+      "T(x₁ + x₂, y₁ + y₂) = (2(x₁ + x₂) − (y₁ + y₂), 3(y₁ + y₂))",
+      "= (2x₁ − y₁, 3y₁) + (2x₂ − y₂, 3y₂) = T(u) + T(v)"
+     ]
+    ],
+    [
+     "Scalar multiplication",
+     "T(cu) = ___ = c·T(u)",
+     "T(cx₁, cy₁) = (2cx₁ − cy₁, 3cy₁) = c·(2x₁ − y₁, 3y₁) = c·T(u)"
+    ],
+    [
+     "Therefore",
+     "Both rules hold, so T is linear.",
+     "Both rules hold, so T is linear."
+    ]
+   ],
+   "note": "Use letters, not numbers. Quick look first: only \"number · variable\" added together is linear. A lone + 1, x², xy or max is not.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "notlinear",
+   "n": "Prove that a map is not linear",
+   "t": [
+    "F1"
+   ],
+   "x": "Final 2022 Q1c, Midterm 2023 Q14b, Q16b",
+   "see": "Is T linear? (and the answer is no)",
+   "rec": [
+    "A linear map always sends 0 to 0."
+   ],
+   "q": "(a) T(x, y) = (2x + 1, y)   (b) S(x, y) = xy",
+   "s": [
+    [
+     "Test T(0)",
+     "T(0) = ___. If it is not 0, T is not linear and you are done.",
+     "(a) T(0, 0) = (1, 0) ≠ (0, 0). Done.  (b) S(0, 0) = 0. Go on."
+    ],
+    [
+     "Break a rule",
+     "Choose numbers with T(cu) ≠ c·T(u) or T(u + v) ≠ T(u) + T(v): ___",
+     "(b) S(2·(1, 1)) = S(2, 2) = 4, but 2·S(1, 1) = 2."
+    ],
+    [
+     "Therefore",
+     "T is not linear, because ___.",
+     "(a) is not linear, because T(0) ≠ 0. (b) is not linear, because S(2u) ≠ 2·S(u) for u = (1, 1)."
+    ]
+   ],
+   "note": "T(0) = 0 does not prove \"yes\". For max{x, y} try u = (1, 0) and v = (0, 1).",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "matmap",
+   "n": "Matrix of a linear map from its formula",
+   "t": [
+    "F1",
+    "F2"
+   ],
+   "x": "Final 2020 Q5b, Midterm 2023 Q12b",
+   "see": "Find the standard matrix of T.",
+   "rec": [
+    "e₁ = (1, 0) and e₂ = (0, 1) are the standard basis vectors of ℝ². In ℝ³ there are three.",
+    "The columns of the matrix are T(e₁), T(e₂), …"
+   ],
+   "q": "T(x, y) = (2x − y, 3x + 4y, x)",
+   "s": [
+    [
+     "Put in the basis vectors",
+     "T(e₁) = ___ and T(e₂) = ___",
+     "T(1, 0) = (2, 3, 1) and T(0, 1) = (−1, 4, 0)"
+    ],
+    [
+     "Therefore",
+     "Write them as columns: \\(A\\) = ___",
+     "A = [[2, −1], [3, 4], [1, 0]]"
+    ]
+   ],
+   "chk": "A·(x, y) must give the formula of T back.",
+   "note": "They are columns, not rows. For T : ℝⁿ → ℝᵐ the matrix is m × n.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "mapvalues",
+   "n": "Find T when you know T(u) and T(v)",
+   "t": [
+    "F1"
+   ],
+   "x": "Final 2022 Q5, Midterm 2023 Q1b",
+   "see": "T is linear with T(1, 1) = … and T(2, 3) = … Find T(e₁), T(e₂) and the matrix. Find T(2u − v).",
+   "rec": [
+    "Linear means T(au + bv) = a·T(u) + b·T(v) for numbers a, b."
+   ],
+   "q": "T(1, 2) = (4, 1) and T(0, 1) = (1, −1)",
+   "s": [
+    [
+     "Build e₁",
+     "Solve a·u + b·v = e₁: ___",
+     "(1, 0) = 1·(1, 2) − 2·(0, 1)"
+    ],
+    [
+     "Build e₂",
+     "Solve a·u + b·v = e₂: ___",
+     "(0, 1) = 0·(1, 2) + 1·(0, 1)"
+    ],
+    [
+     "Use linearity",
+     "T(e₁) = a·T(u) + b·T(v) = ___, and the same for e₂",
+     "T(e₁) = (4, 1) − 2·(1, −1) = (2, 3) and T(e₂) = (1, −1)"
+    ],
+    [
+     "Therefore",
+     "The columns are T(e₁) and T(e₂): \\(A\\) = ___",
+     "A = [[2, 1], [3, −1]]"
+    ]
+   ],
+   "chk": "A·(1, 2) = (2 + 2, 3 − 2) = (4, 1), as given.",
+   "note": "For T(2u − v) you need no matrix: it is 2·T(u) − T(v).",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "kernel",
+   "n": "Kernel and image of a linear map",
+   "t": [
+    "F1",
+    "F2"
+   ],
+   "x": "Midterm 2023 Q13b",
+   "see": "Find ker(T). Find im(T). Give bases and dimensions.",
+   "rec": [
+    "ker(T) is the kernel: all v with T(v) = 0.",
+    "im(T) is the image: all vectors that come out of T. It is the span of the columns of the matrix."
+   ],
+   "q": "T(x, y, z) = (x + y, y + z)",
+   "s": [
+    [
+     "Kernel",
+     "Solve T(v) = 0: ___",
+     "x + y = 0 and y + z = 0. With z = t: y = −t and x = t."
+    ],
+    [
+     "Its basis",
+     "ker(T) = Span{___}, dimension ___",
+     "ker(T) = Span{(1, −1, 1)}, dimension 1"
+    ],
+    [
+     "Image",
+     "Columns of the matrix, then keep the pivot columns: ___",
+     "The columns are (1, 0), (1, 1), (0, 1). The first two are independent, so im(T) = ℝ², dimension 2."
+    ],
+    [
+     "Therefore",
+     "Check: dim ker(T) + dim im(T) = dimension of the start space.",
+     "1 + 2 = 3, the dimension of ℝ³."
+    ]
+   ],
+   "note": "The kernel lies in the start space, the image lies in the target space.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "rotation",
+   "n": "Rotation, reflection, projection",
+   "t": [
+    "F2"
+   ],
+   "x": "Final 2020 Q5, Midterm 2023 Q8b, Q12",
+   "see": "Rotate v by φ. Find the matrix of the reflection or projection.",
+   "rec": [
+    "Rotation by the angle φ, counterclockwise: \\(\\begin{pmatrix}\\cos\\varphi & -\\sin\\varphi\\\\ \\sin\\varphi & \\cos\\varphi\\end{pmatrix}\\)",
+    "Reflection in the x-axis [[1, 0], [0, −1]], in the y-axis [[−1, 0], [0, 1]], in the line y = x [[0, 1], [1, 0]]. Projection onto the x-axis [[1, 0], [0, 0]]."
+   ],
+   "q": "Rotate (2, 1) by 90° counterclockwise.",
+   "s": [
+    [
+     "Angle",
+     "φ = ___, cos φ = ___, sin φ = ___",
+     "φ = 90°, cos φ = 0, sin φ = 1"
+    ],
+    [
+     "Matrix",
+     "\\(A\\) = ___",
+     "A = [[0, −1], [1, 0]]"
+    ],
+    [
+     "Therefore",
+     "The image is A·v = ___",
+     "A·(2, 1) = (0·2 − 1·1, 1·2 + 0·1) = (−1, 2)"
+    ]
+   ],
+   "note": "Clockwise means the angle −φ. Know these: \\(\\cos 30^\\circ = \\sin 60^\\circ = \\frac{\\sqrt3}{2}\\), \\(\\sin 30^\\circ = \\cos 60^\\circ = \\frac12\\), \\(\\cos 45^\\circ = \\sin 45^\\circ = \\frac{\\sqrt2}{2}\\).",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "compose",
+   "n": "One map after another: T(T(v)), S∘T",
+   "t": [
+    "F2",
+    "F1"
+   ],
+   "x": "Final 2020 Q5c",
+   "see": "Find T(T(v)). Find the matrix of S∘T. First rotate, then reflect.",
+   "rec": [
+    "S∘T means: first T, then S. T² means T twice.",
+    "If A is the matrix of T and B is the matrix of S, then S∘T has the matrix B·A."
+   ],
+   "q": "T(v) = (−v₂, v₁) for v = (v₁, v₂). Find T(T(v)).",
+   "s": [
+    [
+     "Say the rule in words",
+     "(first, second) → ___",
+     "(first, second) → (−second, first)"
+    ],
+    [
+     "Inside first",
+     "T(v) = ___",
+     "T(v) = (−v₂, v₁)"
+    ],
+    [
+     "Rename",
+     "New first = ___, new second = ___",
+     "New first = −v₂, new second = v₁"
+    ],
+    [
+     "Therefore",
+     "Use the rule again: T(T(v)) = ___",
+     "T(T(v)) = (−v₁, −v₂) = −v"
+    ]
+   ],
+   "chk": "With matrices: [[0, −1], [1, 0]]² = [[−1, 0], [0, −1]].",
+   "note": "Move every entry together with its sign. In B·A the first map stands on the right.",
+   "p": "Linear algebra"
+  },
+  {
+   "id": "stmt",
+   "n": "Is it a statement?",
+   "t": [
+    "L1"
+   ],
+   "see": "Which of these are propositions?",
+   "rec": [
+    "A statement (proposition) is a sentence that is definitely true or definitely false."
+   ],
+   "q": "(a) 7 is even.   (b) x + 2 = 5   (c) Open the window!",
+   "s": [
+    [
+     "Test",
+     "Can you say \"true\" or \"false\" without knowing more?",
+     "(a) Yes, it is false. (b) No, it depends on x. (c) No, it is a command."
+    ],
+    [
+     "Therefore",
+     "It is a statement with value ___, or it is not one because ___.",
+     "(a) is a statement with value F. (b) is not, because x is unknown. (c) is not, because it is a command."
+    ]
+   ],
+   "note": "A false sentence is still a statement. \"∀x\" or \"∃x\" in front turns (b) into a statement.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "translate",
+   "n": "Translate a sentence into symbols",
+   "t": [
+    "L2",
+    "L3",
+    "L9"
+   ],
+   "x": "Final 2022 Q6b",
+   "see": "Write in symbols. (words: if, only if, unless, sufficient, necessary)",
+   "rec": [
+    {
+     "table": {
+      "head": [
+       "In words",
+       "In symbols"
+      ],
+      "rows": [
+       [
+        "if \\(A\\) then \\(B\\);  \\(B\\) if \\(A\\)",
+        "A → B"
+       ],
+       [
+        "\\(A\\) only if \\(B\\)",
+        "A → B"
+       ],
+       [
+        "\\(A\\) is sufficient for \\(B\\)",
+        "A → B"
+       ],
+       [
+        "\\(B\\) is necessary for \\(A\\)",
+        "A → B"
+       ],
+       [
+        "\\(A\\) but \\(B\\);  \\(A\\) and \\(B\\)",
+        "A ∧ B"
+       ],
+       [
+        "\\(A\\) unless \\(B\\)",
+        "¬B → A"
+       ],
+       [
+        "\\(A\\) if and only if \\(B\\)",
+        "A ↔ B"
+       ]
+      ]
+     }
+    }
+   ],
+   "q": "\"To pass it is necessary to study. If you study, you are tired.\"",
+   "s": [
+    [
+     "Letters",
+     "One letter for each simple sentence, without \"not\": ___",
+     "p = \"you pass\", s = \"you study\", t = \"you are tired\""
+    ],
+    [
+     "Joining words",
+     "Find each joining word in the table: ___",
+     "\"Study is necessary for pass\" is p → s. \"If you study, you are tired\" is s → t."
+    ],
+    [
+     "Therefore",
+     "The formula is ___.",
+     "(p → s) ∧ (s → t)"
+    ]
+   ],
+   "note": "\"Only if\" and \"necessary\" are the traps. The necessary thing stands after the arrow.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "truth",
+   "n": "Truth table",
+   "t": [
+    "L4"
+   ],
+   "x": "Final 2020 Q7a, Practice test Q5b",
+   "see": "Make the truth table of a formula.",
+   "rec": [
+    "Order: first ¬, then ∧, then ∨, then →, and ↔ last.",
+    "p → q is F only for p = T, q = F."
+   ],
+   "q": "(p → q) ∧ ¬q",
+   "s": [
+    [
+     "Rows",
+     "n letters need 2ⁿ rows: ___",
+     "2 letters, so 2² = 4 rows"
+    ],
+    [
+     "Columns",
+     "One column for each part, small parts first: ___",
+     "p, q, p → q, ¬q, then the whole formula"
+    ],
+    [
+     "Fill in",
+     "Go column by column: ___",
+     [
+      {
+       "table": {
+        "head": [
+         "p",
+         "q",
+         "p → q",
+         "¬q",
+         "(p → q) ∧ ¬q"
+        ],
+        "rows": [
+         [
+          "T",
+          "T",
+          "T",
+          "F",
+          "F"
+         ],
+         [
+          "T",
+          "F",
+          "F",
+          "T",
+          "F"
+         ],
+         [
+          "F",
+          "T",
+          "T",
+          "F",
+          "F"
+         ],
+         [
+          "F",
+          "F",
+          "T",
+          "T",
+          "T"
+         ]
+        ]
+       }
+      }
+     ]
+    ],
+    [
+     "Therefore",
+     "The last column is the answer.",
+     "The formula is T only for p = F, q = F."
+    ]
+   ],
+   "note": "Write the rows always in the same order: TT, TF, FT, FF. Then you never miss one.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "taut",
+   "n": "Tautology, contradiction or satisfiable?",
+   "t": [
+    "L6",
+    "L8"
+   ],
+   "x": "Final 2022 Q1d, Q6a, Final 2020 Q7c",
+   "see": "Is the statement a tautology? Is the formula satisfiable?",
+   "rec": [
+    "Tautology: T in every row. Contradiction: F in every row. Satisfiable: T in at least one row."
+   ],
+   "q": "Is (p → q) ∧ p a tautology? Is it satisfiable?",
+   "s": [
+    [
+     "Try to make it F",
+     "Find one row with F: ___. If there is one, it is not a tautology.",
+     "p = T, q = F: (T → F) ∧ T = F ∧ T = F"
+    ],
+    [
+     "Try to make it T",
+     "Find one row with T: ___. If there is one, it is satisfiable.",
+     "p = T, q = T: (T → T) ∧ T = T"
+    ],
+    [
+     "Therefore",
+     "It is ___, because ___.",
+     "It is not a tautology, because p = T, q = F gives F. It is satisfiable, because p = q = T gives T."
+    ]
+   ],
+   "note": "One row is enough for \"satisfiable\" and for \"not a tautology\". For \"is a tautology\" or \"is a contradiction\" you need the full truth table.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "equivtable",
+   "n": "Prove an equivalence with a truth table",
+   "t": [
+    "L6"
+   ],
+   "x": "Final 2020 Q6a, Q7a, Practice test Q6a",
+   "see": "Show that the two propositions are logically equivalent.",
+   "rec": [
+    "A ≡ B means that A and B have the same value in every row."
+   ],
+   "q": "p → q ≡ ¬p ∨ q",
+   "s": [
+    [
+     "Table",
+     "Put both formulas in one table: ___",
+     [
+      {
+       "table": {
+        "head": [
+         "p",
+         "q",
+         "¬p",
+         "p → q",
+         "¬p ∨ q"
+        ],
+        "rows": [
+         [
+          "T",
+          "T",
+          "F",
+          "T",
+          "T"
+         ],
+         [
+          "T",
+          "F",
+          "F",
+          "F",
+          "F"
+         ],
+         [
+          "F",
+          "T",
+          "T",
+          "T",
+          "T"
+         ],
+         [
+          "F",
+          "F",
+          "T",
+          "T",
+          "T"
+         ]
+        ]
+       }
+      }
+     ]
+    ],
+    [
+     "Compare",
+     "Compare the two columns row by row.",
+     "The columns of p → q and ¬p ∨ q are the same in all 4 rows."
+    ],
+    [
+     "Therefore",
+     "The formulas are equivalent, because their columns are the same in every row.",
+     "p → q ≡ ¬p ∨ q, because the columns are the same in every row."
+    ]
+   ],
+   "note": "To show \"not equivalent\", one row with different values is enough. The set version of this is the membership table with 0 and 1.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "equivlaws",
+   "n": "Prove an equivalence with laws",
+   "t": [
+    "L6"
+   ],
+   "x": "Practice test Q6a",
+   "see": "Show the equivalence without a truth table. Simplify the formula.",
+   "rec": [
+    {
+     "table": {
+      "head": [
+       "Law",
+       "Says"
+      ],
+      "rows": [
+       [
+        "Implication",
+        "p → q ≡ ¬p ∨ q"
+       ],
+       [
+        "De Morgan",
+        "¬(p ∧ q) ≡ ¬p ∨ ¬q  and  ¬(p ∨ q) ≡ ¬p ∧ ¬q"
+       ],
+       [
+        "Double negation",
+        "¬(¬p) ≡ p"
+       ],
+       [
+        "Contrapositive",
+        "p → q ≡ ¬q → ¬p"
+       ],
+       [
+        "Distributive",
+        "p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)"
+       ],
+       [
+        "Absorption",
+        "p ∧ (p ∨ q) ≡ p"
+       ],
+       [
+        "Constants",
+        "p ∨ ¬p ≡ T,  p ∧ ¬p ≡ F,  p ∧ T ≡ p,  p ∨ F ≡ p"
+       ]
+      ]
+     }
+    }
+   ],
+   "q": "¬(p → q) ≡ p ∧ ¬q",
+   "s": [
+    [
+     "Start",
+     "Start with the more complicated side: ___",
+     "¬(p → q)"
+    ],
+    [
+     "One law per line",
+     "Write the name of the law next to it: ___",
+     [
+      "≡ ¬(¬p ∨ q)   (implication)",
+      "≡ ¬(¬p) ∧ ¬q   (De Morgan)",
+      "≡ p ∧ ¬q   (double negation)"
+     ]
+    ],
+    [
+     "Therefore",
+     "You reached the other side, so they are equivalent.",
+     "¬(p → q) ≡ p ∧ ¬q"
+    ]
+   ],
+   "note": "Remove every → first. Then De Morgan works.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "negate",
+   "n": "Negate a statement, without \"if\"",
+   "t": [
+    "L2",
+    "L3",
+    "L6"
+   ],
+   "x": "Final 2020 Q6b, Q7b, Practice test Q6b",
+   "see": "Negate the proposition without using the conditional.",
+   "rec": [
+    "¬(A → B) ≡ A ∧ ¬B",
+    "¬(A ∧ B) ≡ ¬A ∨ ¬B",
+    "¬(A ∨ B) ≡ ¬A ∧ ¬B"
+   ],
+   "q": "\"If I study, then I pass and I am happy.\"",
+   "s": [
+    [
+     "Symbols",
+     "Letters and formula: ___",
+     "s → (p ∧ h)"
+    ],
+    [
+     "Negate",
+     "Put ¬ in front and use the rules until ¬ stands only at single letters: ___",
+     "¬(s → (p ∧ h)) ≡ s ∧ ¬(p ∧ h) ≡ s ∧ (¬p ∨ ¬h)"
+    ],
+    [
+     "Therefore",
+     "Say it in words: ___",
+     "\"I study, and I do not pass or I am not happy.\""
+    ]
+   ],
+   "note": "The negation of an \"if\" sentence has no \"if\". It says: the first part happens, and the second does not.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "nocond",
+   "n": "Rewrite without \"if\"",
+   "t": [
+    "L3",
+    "L6"
+   ],
+   "x": "Practice test Q6c",
+   "see": "Rewrite the statement without using the conditional.",
+   "rec": [
+    "p → q ≡ ¬p ∨ q"
+   ],
+   "q": "\"If it is cold, he wears a hat.\"",
+   "s": [
+    [
+     "Symbols",
+     "p = ___, q = ___, the sentence is p → q",
+     "p = \"it is cold\", q = \"he wears a hat\""
+    ],
+    [
+     "Rule",
+     "p → q ≡ ¬p ∨ q",
+     "¬p ∨ q"
+    ],
+    [
+     "Therefore",
+     "Not the first part, or the second part: ___",
+     "\"It is not cold, or he wears a hat.\""
+    ]
+   ],
+   "note": "This is not a negation. The new sentence means the same as the old one.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "contra",
+   "n": "Converse, inverse, contrapositive",
+   "t": [
+    "L3"
+   ],
+   "see": "Give the converse, the inverse and the contrapositive. Which one is equivalent?",
+   "rec": [
+    "Original: p → q"
+   ],
+   "q": "\"If n is divisible by 4, then n is even.\"",
+   "s": [
+    [
+     "Symbols",
+     "p = ___ and q = ___",
+     "p = \"n is divisible by 4\", q = \"n is even\""
+    ],
+    [
+     "Converse",
+     "Swap: q → p ___",
+     "\"If n is even, then n is divisible by 4.\""
+    ],
+    [
+     "Inverse",
+     "Negate both: ¬p → ¬q ___",
+     "\"If n is not divisible by 4, then n is not even.\""
+    ],
+    [
+     "Contrapositive",
+     "Swap and negate both: ¬q → ¬p ___",
+     "\"If n is not even, then n is not divisible by 4.\""
+    ],
+    [
+     "Therefore",
+     "Only the contrapositive is equivalent to the original.",
+     "Only the contrapositive is equivalent. The converse is false for n = 6."
+    ]
+   ],
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "argtable",
+   "n": "Is the argument valid? With a truth table",
+   "t": [
+    "L9"
+   ],
+   "x": "Final 2020 Q6c, Final 2022 Q6b",
+   "see": "Use a truth table to determine the validity of the argument.",
+   "rec": [
+    "Premises are the given sentences. The conclusion comes after \"therefore\".",
+    "Valid means: in every row where all premises are T, the conclusion is T too."
+   ],
+   "q": "\"If it rains, the road is wet. The road is wet. Therefore it rained.\"",
+   "s": [
+    [
+     "Symbols",
+     "Premises: ___. Conclusion: ___",
+     "Premises: r → w and w. Conclusion: r"
+    ],
+    [
+     "Table",
+     "Columns for each premise and for the conclusion: ___",
+     [
+      {
+       "table": {
+        "head": [
+         "r",
+         "w",
+         "r → w",
+         "w",
+         "r"
+        ],
+        "rows": [
+         [
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+         ],
+         [
+          "T",
+          "F",
+          "F",
+          "F",
+          "T"
+         ],
+         [
+          "F",
+          "T",
+          "T",
+          "T",
+          "F"
+         ],
+         [
+          "F",
+          "F",
+          "T",
+          "F",
+          "F"
+         ]
+        ]
+       }
+      }
+     ]
+    ],
+    [
+     "Look for a bad row",
+     "All premises T, but the conclusion F: ___",
+     "Row 3: r = F, w = T. Both premises are T and the conclusion is F."
+    ],
+    [
+     "Therefore",
+     "A bad row exists: not valid. No bad row: valid.",
+     "The argument is not valid, because of r = F, w = T."
+    ]
+   ],
+   "note": "\"Valid\" is about the form, not about whether the sentences are true in real life.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "argrules",
+   "n": "Prove that an argument is valid, with rules",
+   "t": [
+    "L9",
+    "L9b"
+   ],
+   "x": "Final 2022 Q6b, Final 2020 Q7d",
+   "see": "Show the validity of the inference. Prove r from the premises.",
+   "rec": [
+    {
+     "table": {
+      "head": [
+       "Rule",
+       "From",
+       "You get"
+      ],
+      "rows": [
+       [
+        "Direct proof",
+        "p  and  p → q",
+        "q"
+       ],
+       [
+        "Successive implications",
+        "p → q  and  q → r",
+        "p → r"
+       ],
+       [
+        "Contrapositive",
+        "p → q  and  ¬q",
+        "¬p"
+       ],
+       [
+        "Cases",
+        "p ∨ q  and  ¬p",
+        "q"
+       ]
+      ]
+     }
+    }
+   ],
+   "q": "Premises: p → q;  ¬q ∨ r;  p. Conclusion: r",
+   "s": [
+    [
+     "Write the argument",
+     "Premises above the line, conclusion below: ___",
+     [
+      {
+       "inf": {
+        "prem": [
+         "p → q",
+         "¬q ∨ r",
+         "p"
+        ],
+        "concl": "r",
+        "rule": "what we must show"
+       }
+      }
+     ]
+    ],
+    [
+     "One rule per line",
+     "Use only premises or lines you already have. Name the rule: ___",
+     [
+      {
+       "inf": {
+        "prem": [
+         "p",
+         "p → q"
+        ],
+        "concl": "q",
+        "rule": "Direct proof"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "q",
+         "¬q ∨ r"
+        ],
+        "concl": "r",
+        "rule": "Cases"
+       }
+      }
+     ]
+    ],
+    [
+     "Therefore",
+     "The last line is the conclusion, so the argument is valid.",
+     "We reached r, so the argument is valid."
+    ]
+   ],
+   "note": "p → q together with q gives nothing about p. That is the most common wrong step.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "argcontra",
+   "n": "Proof by contradiction in the lecture format",
+   "t": [
+    "L9b"
+   ],
+   "see": "Prove r from the premises by contradiction.",
+   "rec": [
+    "Assume the opposite of what you want. Then go on until two lines contradict each other."
+   ],
+   "q": "Premises: p ∨ q;  p → r;  q → r. Prove r.",
+   "s": [
+    [
+     "Assume the opposite",
+     "Assume ¬(goal): ___",
+     "Assume ¬r."
+    ],
+    [
+     "Small steps",
+     "One rule per line, with its name: ___",
+     [
+      {
+       "inf": {
+        "prem": [
+         "¬r",
+         "p → r"
+        ],
+        "concl": "¬p",
+        "rule": "Contrapositive"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "p ∨ q",
+         "¬p"
+        ],
+        "concl": "q",
+        "rule": "Cases"
+       }
+      },
+      {
+       "inf": {
+        "prem": [
+         "q",
+         "q → r"
+        ],
+        "concl": "r",
+        "rule": "Direct proof"
+       }
+      }
+     ]
+    ],
+    [
+     "Contradiction",
+     "Two lines that cannot both be true: ___ ∧ ___ = F",
+     "r ∧ ¬r = F"
+    ],
+    [
+     "Therefore",
+     "The assumption was wrong, so the goal is true.",
+     "¬r was wrong, so r is true."
+    ]
+   ],
+   "note": "Write the sentence \"Assume …\" first. Without it the proof has no start.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "cnf",
+   "n": "DNF and CNF from a truth table",
+   "t": [
+    "L7"
+   ],
+   "see": "Write the formula in DNF. Write it in CNF.",
+   "rec": [
+    "DNF is an OR of ANDs. CNF is an AND of ORs."
+   ],
+   "q": "p ⊕ q (T when exactly one of p, q is T)",
+   "s": [
+    [
+     "Table",
+     "Make the truth table: ___",
+     [
+      {
+       "table": {
+        "head": [
+         "p",
+         "q",
+         "p ⊕ q"
+        ],
+        "rows": [
+         [
+          "T",
+          "T",
+          "F"
+         ],
+         [
+          "T",
+          "F",
+          "T"
+         ],
+         [
+          "F",
+          "T",
+          "T"
+         ],
+         [
+          "F",
+          "F",
+          "F"
+         ]
+        ]
+       }
+      }
+     ]
+    ],
+    [
+     "DNF: use the T rows",
+     "For each T row write an AND: the letter for T, ¬letter for F. Join them with ∨: ___",
+     "Rows TF and FT: (p ∧ ¬q) ∨ (¬p ∧ q)"
+    ],
+    [
+     "CNF: use the F rows",
+     "For each F row write an OR with the opposite: ¬letter for T, the letter for F. Join them with ∧: ___",
+     "Rows TT and FF: (¬p ∨ ¬q) ∧ (p ∨ q)"
+    ]
+   ],
+   "chk": "Put one row back in: p = T, q = F gives T in both.",
+   "note": "In the CNF the signs are the other way round from the DNF.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "boolcount",
+   "n": "Count Boolean functions",
+   "t": [
+    "L5"
+   ],
+   "see": "How many Boolean functions of n variables are there?",
+   "rec": [
+    "A Boolean function gives T or F for every row of the truth table."
+   ],
+   "q": "n = 2 variables",
+   "s": [
+    [
+     "Rows",
+     "The number of rows is 2ⁿ = ___",
+     "2² = 4 rows"
+    ],
+    [
+     "Functions",
+     "Every row can be T or F, so there are \\(2^{\\text{number of rows}}\\) functions: ___",
+     "2⁴ = 16 functions"
+    ],
+    [
+     "With exactly k times T",
+     "Choose the k rows: ___",
+     "Exactly one T: 4 functions, one for each row."
+    ]
+   ],
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "quant",
+   "n": "True or false with ∀ and ∃",
+   "t": [
+    "L10",
+    "L11"
+   ],
+   "see": "Decide T or F for ∀x … and ∃x …, also with two quantifiers.",
+   "rec": [
+    "∀x means \"for every x\". ∃x means \"there is at least one x\".",
+    "The domain is the set where x and y come from."
+   ],
+   "q": "Real numbers: (a) ∀x ∃y (y > x)   (b) ∃y ∀x (y > x)",
+   "s": [
+    [
+     "Read the order",
+     "∀x ∃y: y may change with x. ∃y ∀x: one y must work for every x.",
+     "(a) For each x, find a y. (b) One y for all x."
+    ],
+    [
+     "Show it",
+     "∀ true: take any x and show it works. ∀ false: one counterexample. ∃ true: give one example. ∃ false: show that nothing works.",
+     "(a) Take any x. Choose y = x + 1. Then y > x. (b) Take any y. For x = y the statement y > y is false."
+    ],
+    [
+     "Therefore",
+     "The statement is ___, because ___.",
+     "(a) is true, because y = x + 1 always works. (b) is false, because no y is greater than itself."
+    ]
+   ],
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "quantneg",
+   "n": "Negate ∀ and ∃",
+   "t": [
+    "L10",
+    "L11"
+   ],
+   "see": "Negate the statement. Write the negation so that ¬ stands only in front of the predicate.",
+   "rec": [
+    "¬∀x P(x) ≡ ∃x ¬P(x)",
+    "¬∃x P(x) ≡ ∀x ¬P(x)"
+   ],
+   "q": "∀x ∃y (x + y > 0)",
+   "s": [
+    [
+     "Flip",
+     "Change every ∀ to ∃ and every ∃ to ∀. Keep the order: ___",
+     "∃x ∀y …"
+    ],
+    [
+     "Negate the inside",
+     "> becomes ≤,  = becomes ≠,  and De Morgan for ∧ and ∨: ___",
+     "x + y ≤ 0"
+    ],
+    [
+     "Therefore",
+     "___",
+     "∃x ∀y (x + y ≤ 0)"
+    ]
+   ],
+   "note": "The opposite of > is ≤, not <. In words: the negation of \"every student has a laptop\" is \"at least one student has no laptop\".",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "direct",
+   "n": "Direct proof",
+   "t": [
+    "L9"
+   ],
+   "see": "Prove: if p, then q.",
+   "rec": [
+    "Even means n = 2k, odd means n = 2k + 1, with an integer k."
+   ],
+   "q": "If n is odd, then n² is odd.",
+   "s": [
+    [
+     "Assume",
+     "Assume ___ (the \"if\" part).",
+     "Assume n is odd."
+    ],
+    [
+     "Definition",
+     "Write what it means: ___",
+     "Then n = 2k + 1 for an integer k."
+    ],
+    [
+     "Compute",
+     "Work until it has the form you need: ___",
+     "n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1"
+    ],
+    [
+     "Therefore",
+     "So ___ (the \"then\" part).",
+     "n² = 2·(an integer) + 1, so n² is odd."
+    ]
+   ],
+   "note": "Use a letter for the number. An example such as n = 3 does not prove it.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "contrapos",
+   "n": "Proof by contrapositive",
+   "t": [
+    "L9"
+   ],
+   "see": "Prove: if p, then q (and the direct way is hard).",
+   "rec": [
+    "p → q ≡ ¬q → ¬p. So prove \"if not q, then not p\"."
+   ],
+   "q": "If 3n + 2 is odd, then n is odd.",
+   "s": [
+    [
+     "Turn it round",
+     "We prove the contrapositive: if ___ (not q), then ___ (not p).",
+     "We prove: if n is even, then 3n + 2 is even."
+    ],
+    [
+     "Assume",
+     "Assume ___",
+     "Assume n is even, so n = 2k for an integer k."
+    ],
+    [
+     "Compute",
+     "___",
+     "3n + 2 = 6k + 2 = 2(3k + 1), which is even."
+    ],
+    [
+     "Therefore",
+     "The contrapositive is true, so the original statement is true.",
+     "The contrapositive is true, so if 3n + 2 is odd, then n is odd."
+    ]
+   ],
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "contradict",
+   "n": "Proof by contradiction",
+   "t": [
+    "L9"
+   ],
+   "see": "Prove that something is impossible, or that √2 is irrational.",
+   "rec": [
+    "Assume the opposite and find something impossible.",
+    "Rational means m/n with integers m, n and n ≠ 0."
+   ],
+   "q": "√2 is irrational.",
+   "s": [
+    [
+     "Assume the opposite",
+     "Suppose ___",
+     "Suppose √2 = m/n with integers m, n that share no factor."
+    ],
+    [
+     "Work with it",
+     "___",
+     [
+      "Then m² = 2n², so \\(m^2\\) is even and m is even: m = 2k.",
+      "Then 4k² = 2n², so n² = 2k² and n is even too."
+     ]
+    ],
+    [
+     "Contradiction",
+     "This is impossible, because ___.",
+     "m and n are both even, so they share the factor 2. But they share no factor."
+    ],
+    [
+     "Therefore",
+     "The assumption was wrong, so ___.",
+     "The assumption was wrong, so √2 is irrational."
+    ]
+   ],
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "induction",
+   "n": "Proof by induction",
+   "t": [
+    "L9",
+    "D1"
+   ],
+   "x": "Final 2022 Q4b (bonus)",
+   "see": "Prove a formula for every n ≥ 1.",
+   "rec": [
+    "Show it for the first number. Then show that each number passes it on to the next."
+   ],
+   "q": "1 + 2 + … + n = n(n + 1)/2 for every n ≥ 1",
+   "s": [
+    [
+     "Start",
+     "For n = 1: left = ___ and right = ___",
+     "Left = 1 and right = 1·2/2 = 1."
+    ],
+    [
+     "Assume",
+     "Assume the formula is true for n = k: ___",
+     "1 + 2 + … + k = k(k + 1)/2"
+    ],
+    [
+     "Next number",
+     "Show it for n = k + 1, using the assumption: ___",
+     "1 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2"
+    ],
+    [
+     "Therefore",
+     "By induction the formula is true for every n ≥ 1.",
+     "By induction the formula is true for every n ≥ 1."
+    ]
+   ],
+   "note": "Say where you use the assumption. That is where the marks are.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "counter",
+   "n": "Disprove with a counterexample",
+   "t": [
+    "L10"
+   ],
+   "see": "Is the statement true for all x? (and the answer is no)",
+   "rec": [
+    "One example that breaks an \"always\" statement is enough."
+   ],
+   "q": "For every real number x: x² ≥ x",
+   "s": [
+    [
+     "Find numbers",
+     "Try 0, 1, −1, 2, 1/2: ___",
+     "x = 1/2"
+    ],
+    [
+     "Compute both sides",
+     "___",
+     "x² = 1/4 and x = 1/2, and 1/4 < 1/2"
+    ],
+    [
+     "Therefore",
+     "The statement is false. Counterexample: ___",
+     "The statement is false. Counterexample: x = 1/2."
+    ]
+   ],
+   "note": "One example disproves \"for all\", but it never proves it.",
+   "p": "Logic and proofs"
+  },
+  {
+   "id": "setops",
+   "n": "Union, intersection, difference, complement",
+   "t": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "x": "Practice test Q5h",
+   "see": "Find A ∪ B, A ∩ B, A \\ B, A ⊕ B and the complement of A.",
+   "rec": [
+    "U is the universal set: everything we look at.",
+    "A ⊕ B is the symmetric difference: the elements in exactly one of the two sets."
+   ],
+   "q": "U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 3}, B = {3, 4}",
+   "s": [
+    [
+     "A ∪ B",
+     "In A or in B (or both): ___",
+     "A ∪ B = {1, 2, 3, 4}"
+    ],
+    [
+     "A ∩ B",
+     "In both: ___",
+     "A ∩ B = {3}"
+    ],
+    [
+     "A \\ B",
+     "In A but not in B: ___",
+     "A \\ B = {1, 2}"
+    ],
+    [
+     "A ⊕ B",
+     "In exactly one: ___",
+     "A ⊕ B = {1, 2, 4}"
+    ],
+    [
+     "Complement of A",
+     "In U but not in A: ___",
+     "{4, 5, 6}"
+    ]
+   ],
+   "note": "{2} ⊆ A means the set {2} is inside A. 2 ∈ A means the element 2 is in A. Do not mix ⊆ and ∈.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "bits",
+   "n": "Sets as bit strings",
+   "t": [
+    "R6"
+   ],
+   "x": "Practice test Q5h",
+   "see": "Write the set as a bit string. Compute with bit strings.",
+   "rec": [
+    "Fix the order of U. Bit number i is 1 when element number i is in the set, otherwise 0."
+   ],
+   "q": "U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 3}, B = {3, 4}",
+   "s": [
+    [
+     "Write the strings",
+     "\\(A\\) = ___ and B = ___",
+     "A = 111000 and B = 001100"
+    ],
+    [
+     "Work bit by bit",
+     "∪ is OR, ∩ is AND, ⊕ is XOR, complement flips every bit: ___",
+     "A ∪ B = 111100, A ∩ B = 001000, A ⊕ B = 110100, complement of A = 000111"
+    ],
+    [
+     "Therefore",
+     "Read the 1s back as elements: ___",
+     "A ⊕ B = {1, 2, 4}"
+    ]
+   ],
+   "p": "Sets and relations"
+  },
+  {
+   "id": "setproof",
+   "n": "Prove that two sets are equal",
+   "t": [
+    "R4"
+   ],
+   "see": "Prove a set law. Prove X \\ Y = \\(X \\cap \\overline{Y}\\).",
+   "rec": [
+    "x ∈ X means x is in X. The bar in \\(\\overline{Y}\\) means the complement of Y.",
+    "Use logic: ∪ becomes ∨, ∩ becomes ∧, complement becomes ¬."
+   ],
+   "q": "X \\ (Y ∪ Z) = (X \\ Y) ∩ (X \\ Z)",
+   "s": [
+    [
+     "Take any element",
+     "x ∈ (left side) ⇔ ___ (definition)",
+     "x ∈ X \\ (Y ∪ Z) ⇔ x ∈ X and not (x ∈ Y or x ∈ Z)"
+    ],
+    [
+     "Use logic",
+     "⇔ ___ (name the law)",
+     [
+      "⇔ x ∈ X and x ∉ Y and x ∉ Z   (De Morgan)",
+      "⇔ (x ∈ X and x ∉ Y) and (x ∈ X and x ∉ Z)"
+     ]
+    ],
+    [
+     "Go back to sets",
+     "⇔ x ∈ (right side)",
+     "⇔ x ∈ (X \\ Y) ∩ (X \\ Z)"
+    ],
+    [
+     "Therefore",
+     "Both sides have the same elements, so they are equal.",
+     "Both sides have the same elements, so they are equal."
+    ]
+   ],
+   "note": "To prove only A ⊆ B write: \"Let x ∈ A. Then … So x ∈ B.\" You may also use a membership table with 0 and 1.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "count",
+   "n": "Count the elements of a union or product",
+   "t": [
+    "R3",
+    "R5"
+   ],
+   "see": "Find |X ∪ Y|. Find |X × Y|. List X × Y.",
+   "rec": [
+    "|X| is the number of elements in X.",
+    "X × Y is the set of all pairs (x, y) with x ∈ X and y ∈ Y."
+   ],
+   "q": "|X| = 10, |Y| = 7, |X ∩ Y| = 3",
+   "s": [
+    [
+     "Union",
+     "|X ∪ Y| = |X| + |Y| − |X ∩ Y| = ___",
+     "|X ∪ Y| = 10 + 7 − 3 = 14"
+    ],
+    [
+     "Product",
+     "|X × Y| = |X|·|Y| = ___",
+     "|X × Y| = 10·7 = 70"
+    ],
+    [
+     "List a product",
+     "Take the first x with every y, then the next x: ___",
+     "{1, 2} × {a, b} = {(1, a), (1, b), (2, a), (2, b)}"
+    ]
+   ],
+   "note": "(1, a) and (a, 1) are different pairs. So X × Y and Y × X are different in general.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "powerset",
+   "n": "Power set and counting subsets",
+   "t": [
+    "R7"
+   ],
+   "x": "Final 2020 Q2c, Practice test Q5g",
+   "see": "List P(X). How many subsets of A contain both 1 and n?",
+   "rec": [
+    "P(X), also written 2^X, is the set of all subsets of X. It contains ∅ and X itself."
+   ],
+   "q": "How many subsets of {1, 2, …, 6} contain both 1 and 6?",
+   "s": [
+    [
+     "Free elements",
+     "Every element that is not fixed can be in or out: ___ free elements",
+     "1 and 6 are fixed, so 4 elements are free: 2, 3, 4, 5."
+    ],
+    [
+     "Count",
+     "\\(2^{\\text{number of free elements}}\\) = ___",
+     "2⁴ = 16"
+    ],
+    [
+     "List by size",
+     "For a list: first ∅, then size 1, size 2, …: ___",
+     "P({a, b}) = {∅, {a}, {b}, {a, b}}"
+    ]
+   ],
+   "note": "With nothing fixed: |P(X)| = 2^|X|. For {1, …, n} with 1 and n fixed the answer is 2ⁿ⁻².",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "relmatrix",
+   "n": "List a relation, write its matrix",
+   "t": [
+    "R8",
+    "R11"
+   ],
+   "x": "Final 2020 Q2d, Q8a, Q8b, Practice test Q7a",
+   "see": "List the pairs of R. Write the matrix M_R. Read the pairs from a matrix.",
+   "rec": [
+    "A relation R is a set of pairs. \\(a\\,R\\,b\\) means (a, b) ∈ R.",
+    "M_R has a row for each first element and a column for each second element."
+   ],
+   "q": "On {1, 2, 3}: \\(a\\,R\\,b\\) when a + b is even",
+   "s": [
+    [
+     "Test every pair",
+     "Go through a = first, then a = next: R = {___}",
+     "R = {(1, 1), (1, 3), (2, 2), (3, 1), (3, 3)}"
+    ],
+    [
+     "Fix the order",
+     "Rows and columns in the order ___",
+     "Rows and columns in the order 1, 2, 3"
+    ],
+    [
+     "Matrix",
+     "Write 1 when (row, column) ∈ R, otherwise 0: M_R = ___",
+     "M_R = [[1, 0, 1], [0, 1, 0], [1, 0, 1]]"
+    ]
+   ],
+   "chk": "The number of 1s is the number of pairs: 5.",
+   "note": "The first element of the pair is the row, the second is the column.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "relops",
+   "n": "Union, complement and inverse of relations",
+   "t": [
+    "R9",
+    "R11"
+   ],
+   "see": "Find R ∪ S, R ∩ S, R \\ S, the complement and R⁻¹.",
+   "rec": [
+    "R⁻¹ is the inverse: turn every pair round.",
+    "The complement of R contains all pairs that are not in R."
+   ],
+   "q": "On {1, 2}: R = {(1, 1), (1, 2)} and S = {(1, 2), (2, 1)}",
+   "s": [
+    [
+     "As sets of pairs",
+     "R ∪ S = ___, R ∩ S = ___, R \\ S = ___",
+     "R ∪ S = {(1, 1), (1, 2), (2, 1)}, R ∩ S = {(1, 2)}, R \\ S = {(1, 1)}"
+    ],
+    [
+     "Complement",
+     "All pairs of the product that are missing in R: ___",
+     "{(2, 1), (2, 2)}"
+    ],
+    [
+     "Inverse",
+     "Turn every pair round: R⁻¹ = ___",
+     "R⁻¹ = {(1, 1), (2, 1)}"
+    ]
+   ],
+   "note": "With matrices: ∪ is OR and ∩ is AND entry by entry, the complement flips every entry, and R⁻¹ is the transpose.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "relcomp",
+   "n": "Composition S∘R and R²",
+   "t": [
+    "R10",
+    "R11",
+    "R17"
+   ],
+   "see": "Find S∘R. Find R². What does R² mean?",
+   "rec": [
+    "S∘R means: first R, then S. (x, z) ∈ S∘R when there is a y with (x, y) ∈ R and (y, z) ∈ S.",
+    "R² = R∘R: two steps of R."
+   ],
+   "q": "On {1, 2, 3}: R = {(1, 2), (2, 3)} and S = {(2, 1), (3, 3)}",
+   "s": [
+    [
+     "Chain the pairs",
+     "For each (x, y) ∈ R look for pairs of S that start with y: ___",
+     "(1, 2) then (2, 1) gives (1, 1). (2, 3) then (3, 3) gives (2, 3)."
+    ],
+    [
+     "Therefore",
+     "S∘R = {___}",
+     "S∘R = {(1, 1), (2, 3)}"
+    ],
+    [
+     "With matrices",
+     "The matrix of S∘R is M_R ⊙ M_S (row · column, with 1 + 1 = 1): ___",
+     "[[0, 1, 0], [0, 0, 1], [0, 0, 0]] ⊙ [[0, 0, 0], [1, 0, 0], [0, 0, 1]] = [[1, 0, 0], [0, 0, 1], [0, 0, 0]]"
+    ]
+   ],
+   "note": "The order looks turned round: S∘R uses R first, and the matrix M_R stands on the left. In words, for direct flights: (a, b) ∈ R² means you get from a to b with exactly two flights.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "props",
+   "n": "Reflexive, symmetric, antisymmetric, transitive?",
+   "t": [
+    "R12",
+    "R17"
+   ],
+   "x": "Final 2022 Q7, Final 2020 Q8c, Practice test Q5d, Q7b",
+   "see": "Which properties does R have? Give reasons.",
+   "rec": [
+    {
+     "table": {
+      "head": [
+       "Property",
+       "Means",
+       "In the matrix"
+      ],
+      "rows": [
+       [
+        "Reflexive",
+        "\\(a\\,R\\,a\\) for every a",
+        "the diagonal is all 1"
+       ],
+       [
+        "Symmetric",
+        "\\(a\\,R\\,b\\) gives \\(b\\,R\\,a\\)",
+        "M_R equals its transpose"
+       ],
+       [
+        "Antisymmetric",
+        "\\(a\\,R\\,b\\) and \\(b\\,R\\,a\\) only when a = b",
+        "mirrored entries are never both 1"
+       ],
+       [
+        "Transitive",
+        "\\(a\\,R\\,b\\) and \\(b\\,R\\,c\\) give \\(a\\,R\\,c\\)",
+        "no two-step path without its shortcut"
+       ]
+      ]
+     }
+    }
+   ],
+   "q": "On {1, 2, 3}: R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3)}",
+   "s": [
+    [
+     "Reflexive",
+     "Yes: \\(a\\,R\\,a\\) for every a, because ___. No: (___) ∉ R.",
+     "Yes: (1, 1), (2, 2), (3, 3) are all in R."
+    ],
+    [
+     "Symmetric",
+     "Yes: if \\(a\\,R\\,b\\) then \\(b\\,R\\,a\\), because ___. No: (___) ∈ R but (___) ∉ R.",
+     "No: (2, 3) ∈ R but (3, 2) ∉ R."
+    ],
+    [
+     "Antisymmetric",
+     "Yes: \\(a\\,R\\,b\\) and \\(b\\,R\\,a\\) force a = b. No: (___) and (___) are both in R, but ___ ≠ ___.",
+     "No: (1, 2) and (2, 1) are both in R, but 1 ≠ 2."
+    ],
+    [
+     "Transitive",
+     "Yes: if \\(a\\,R\\,b\\) and \\(b\\,R\\,c\\) then \\(a\\,R\\,c\\), because ___. No: (___) and (___) ∈ R but (___) ∉ R.",
+     "No: (1, 2) and (2, 3) are in R, but (1, 3) ∉ R."
+    ]
+   ],
+   "note": "\"Yes\" needs a reason for all elements. \"No\" needs one example. \"Speaks a common language\" is not transitive: a and b share English, b and c share German, a and c share nothing.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "equiv",
+   "n": "Prove an equivalence relation",
+   "t": [
+    "R13",
+    "R17"
+   ],
+   "x": "Final 2022 Q8a, Practice test Q7d",
+   "see": "Show that R is an equivalence relation.",
+   "rec": [
+    "An equivalence relation is reflexive, symmetric and transitive.",
+    "4 | m means that 4 divides m: m = 4·k for an integer k."
+   ],
+   "q": "On ℤ: \\(a\\,R\\,b\\) when 4 | (a − b)",
+   "s": [
+    [
+     "Reflexive",
+     "Let a be any element. Then \\(a\\,R\\,a\\), because ___.",
+     "a − a = 0 = 4·0, so \\(a\\,R\\,a\\)."
+    ],
+    [
+     "Symmetric",
+     "Let \\(a\\,R\\,b\\). This means ___. Then ___, so \\(b\\,R\\,a\\).",
+     "Let \\(a\\,R\\,b\\). Then a − b = 4k. So b − a = 4·(−k), and \\(b\\,R\\,a\\)."
+    ],
+    [
+     "Transitive",
+     "Let \\(a\\,R\\,b\\) and \\(b\\,R\\,c\\). This means ___. Then ___, so \\(a\\,R\\,c\\).",
+     "Let a − b = 4k and b − c = 4m. Adding them: a − c = 4(k + m), so \\(a\\,R\\,c\\)."
+    ],
+    [
+     "Therefore",
+     "R is reflexive, symmetric and transitive, so it is an equivalence relation.",
+     "R is reflexive, symmetric and transitive, so it is an equivalence relation."
+    ]
+   ],
+   "note": "For \"same\" relations (same age, same number of elements) use =: |B| = |B|; |B| = |C| gives |C| = |B|; |B| = |C| and |C| = |D| give |B| = |D|.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "classes",
+   "n": "Equivalence classes and the partition",
+   "t": [
+    "R13"
+   ],
+   "x": "Final 2022 Q8b (bonus), Final 2020 Q8d, Practice test Q7d",
+   "see": "Find the partition. List the equivalence classes. How many pairs are in R?",
+   "rec": [
+    "[a] is the class of a: all elements related to a.",
+    "A partition cuts the set into blocks: no block is empty, no two overlap, together they cover everything."
+   ],
+   "q": "On X = {1, 2, 3, 4, 5, 6}: \\(a\\,R\\,b\\) when 4 | (a − b)",
+   "s": [
+    [
+     "First class",
+     "Take the first element and collect everything related to it: ___",
+     "[1] = {1, 5}"
+    ],
+    [
+     "Next classes",
+     "Take the first element that is not used yet. Repeat: ___",
+     "[2] = {2, 6}, [3] = {3}, [4] = {4}"
+    ],
+    [
+     "Therefore",
+     "The partition is {___}.",
+     "The partition is {{1, 5}, {2, 6}, {3}, {4}}."
+    ],
+    [
+     "Number of pairs",
+     "Add the squares of the block sizes: ___",
+     "2² + 2² + 1² + 1² = 10 pairs"
+    ]
+   ],
+   "chk": "Every element is in exactly one block.",
+   "note": "From a partition back to R: two elements are related when they are in the same block.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "closure",
+   "n": "Reflexive, symmetric and transitive closure",
+   "t": [
+    "R14"
+   ],
+   "x": "Practice test Q7c",
+   "see": "Find the closures of R. Find R*.",
+   "rec": [
+    "The closure is R plus the fewest pairs that give it the property."
+   ],
+   "q": "R = {(1, 2), (2, 1), (2, 3)} on {1, 2, 3}",
+   "s": [
+    [
+     "Reflexive",
+     "Add every missing (a, a): ___",
+     "Add (1, 1), (2, 2), (3, 3)."
+    ],
+    [
+     "Symmetric",
+     "Add the turned pair of every pair: ___",
+     "Add (3, 2)."
+    ],
+    [
+     "Transitive",
+     "For every (a, b) and (b, c) add (a, c). Repeat until nothing new comes: ___",
+     [
+      "(1, 2), (2, 1) give (1, 1). (1, 2), (2, 3) give (1, 3). (2, 1), (1, 2) give (2, 2).",
+      "Another round gives nothing new."
+     ]
+    ],
+    [
+     "Therefore",
+     "The transitive closure is {___}.",
+     "{(1, 2), (2, 1), (2, 3), (1, 1), (1, 3), (2, 2)}"
+    ]
+   ],
+   "note": "Always start from the original R for each closure. After adding pairs, check again: new pairs can create new chains.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "warshall",
+   "n": "Transitive closure with Warshall's algorithm",
+   "t": [
+    "R15"
+   ],
+   "see": "Use Warshall's algorithm to find the transitive closure.",
+   "rec": [
+    "Wₖ is the matrix after step k. W₀ = M_R.",
+    "In step k, element number k may be used as a stop in between."
+   ],
+   "q": "R = {(1, 2), (2, 1), (2, 3)} on {1, 2, 3}",
+   "s": [
+    [
+     "Start",
+     "W₀ = M_R = ___",
+     "W₀ = [[0, 1, 0], [1, 0, 1], [0, 0, 0]]"
+    ],
+    [
+     "Step k",
+     "Look at column k. For every row with a 1 there: new row = that row OR row k. ___",
+     [
+      "k = 1: column 1 has a 1 in row 2. Row 2 OR row 1 gives W₁ = [[0, 1, 0], [1, 1, 1], [0, 0, 0]]",
+      "k = 2: column 2 has a 1 in rows 1 and 2. Row 1 OR row 2 gives W₂ = [[1, 1, 1], [1, 1, 1], [0, 0, 0]]",
+      "k = 3: row 3 is all 0, so nothing changes."
+     ]
+    ],
+    [
+     "Therefore",
+     "The last matrix Wₙ is the closure: ___",
+     "W₃ = [[1, 1, 1], [1, 1, 1], [0, 0, 0]], so R* = {(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3)}"
+    ]
+   ],
+   "note": "Do the steps in the order k = 1, 2, 3, … and never remove a 1.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "porder",
+   "n": "Prove a partial order",
+   "t": [
+    "R16",
+    "R12",
+    "R17"
+   ],
+   "x": "Final 2020 Q8c",
+   "see": "Show that R is a partial order.",
+   "rec": [
+    "A partial order is reflexive, antisymmetric and transitive.",
+    "a | b means that a divides b: b = a·k for an integer k."
+   ],
+   "q": "a | b on the positive integers",
+   "s": [
+    [
+     "Reflexive",
+     "\\(a\\,R\\,a\\), because ___.",
+     "a = a·1, so a | a."
+    ],
+    [
+     "Antisymmetric",
+     "Let \\(a\\,R\\,b\\) and \\(b\\,R\\,a\\). Then ___, so a = b.",
+     "Let b = a·k and a = b·m. Then a = a·k·m, so k·m = 1 and k = m = 1. So a = b."
+    ],
+    [
+     "Transitive",
+     "Let \\(a\\,R\\,b\\) and \\(b\\,R\\,c\\). Then ___, so \\(a\\,R\\,c\\).",
+     "Let b = a·k and c = b·m. Then c = a·(k·m), so a | c."
+    ],
+    [
+     "Therefore",
+     "R is reflexive, antisymmetric and transitive, so it is a partial order.",
+     "R is reflexive, antisymmetric and transitive, so it is a partial order."
+    ]
+   ],
+   "note": "Partial order needs antisymmetric, equivalence relation needs symmetric. On all of ℤ \"a | b\" is not a partial order: 2 | −2 and −2 | 2, but 2 ≠ −2.",
+   "p": "Sets and relations"
+  },
+  {
+   "id": "hasse",
+   "n": "Hasse diagram, minimal and maximal elements",
+   "t": [
+    "R16"
+   ],
+   "see": "Draw the Hasse diagram. Name the minimal and maximal elements.",
+   "rec": [
+    "Smaller elements are drawn lower. b covers a when a < b and nothing lies between them."
+   ],
+   "q": "Divisibility on {1, 2, 4, 5, 10, 20}",
+   "s": [
+    [
+     "Bottom",
+     "Put the smallest elements at the bottom: ___",
+     "1 at the bottom"
+    ],
+    [
+     "Lines",
+     "Draw a line only when b covers a: ___",
+     "1–2, 1–5, 2–4, 2–10, 5–10, 4–20, 10–20"
+    ],
+    [
+     "Leave out",
+     "No loops, no arrows, no line that a longer path already shows.",
+     "No line 1–4, because 1–2–4 is there."
+    ],
+    [
+     "Therefore",
+     "Minimal: nothing below, ___. Maximal: nothing above, ___.",
+     "Minimal: 1. Maximal: 20."
+    ]
+   ],
+   "p": "Sets and relations"
+  },
+  {
+   "id": "mod",
+   "n": "a mod n, also for a negative number",
+   "t": [
+    "T1"
+   ],
+   "x": "Final 2020 Q1d",
+   "see": "Find 200 mod 13. Find −45 mod 7. Quotient and remainder.",
+   "rec": [
+    "a mod n is the remainder r in a = q·n + r with 0 ≤ r < n. q is the quotient."
+   ],
+   "q": "−45 mod 7",
+   "s": [
+    [
+     "Quotient",
+     "Find the largest multiple of n that is not bigger than a: q·n = ___",
+     "7·(−7) = −49, and −49 ≤ −45"
+    ],
+    [
+     "Remainder",
+     "r = a − q·n = ___",
+     "r = −45 − (−49) = 4"
+    ],
+    [
+     "Therefore",
+     "a mod n = ___",
+     "−45 mod 7 = 4"
+    ]
+   ],
+   "chk": "The remainder must lie between 0 and n − 1, and −7·7 + 4 = −45.",
+   "note": "The remainder is never negative. For a negative a go down to the next multiple, not up. In sums and products reduce every number first.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "divides",
+   "n": "Prove a divisibility or a congruence",
+   "t": [
+    "T1"
+   ],
+   "see": "Prove: if a | b and a | c, then a | (b + c). Prove a ≡ b (mod n).",
+   "rec": [
+    "a | b means b = a·k for an integer k.",
+    "a ≡ b (mod n) means n | (a − b)."
+   ],
+   "q": "If a | b and a | c, then a | (b + c).",
+   "s": [
+    [
+     "Definitions",
+     "Write what is given with letters: ___",
+     "b = a·k and c = a·m for integers k, m"
+    ],
+    [
+     "Compute",
+     "Work with what you want: ___",
+     "b + c = a·k + a·m = a·(k + m)"
+    ],
+    [
+     "Therefore",
+     "It is a times an integer, so ___.",
+     "k + m is an integer, so a | (b + c)."
+    ]
+   ],
+   "note": "Use two different letters k and m. With the same letter you would say b = c.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "prime",
+   "n": "Is n prime? Prime factors",
+   "t": [
+    "T1"
+   ],
+   "see": "Is 119 prime? Write n as a product of primes.",
+   "rec": [
+    "A prime has exactly two divisors: 1 and itself. 1 is not prime."
+   ],
+   "q": "Is 97 prime?",
+   "s": [
+    [
+     "Limit",
+     "You only need to test primes up to √n ≈ ___",
+     "√97 < 10"
+    ],
+    [
+     "Test",
+     "Divide by 2, 3, 5, 7, 11, … up to the limit: ___",
+     "97 = 2·48 + 1 = 3·32 + 1 = 5·19 + 2 = 7·13 + 6"
+    ],
+    [
+     "Therefore",
+     "No prime divides n: prime. One does: n = ___.",
+     "No remainder is 0, so 97 is prime."
+    ]
+   ],
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "power",
+   "n": "Large power mod n with Fermat or Euler",
+   "t": [
+    "T1",
+    "T3"
+   ],
+   "see": "Find 7¹²¹ mod 13. Find 3¹⁰⁰ mod 7.",
+   "rec": [
+    "Fermat: aᵖ⁻¹ ≡ 1 (mod p) for a prime p that does not divide a.",
+    "Euler: a^(φ(n)) ≡ 1 (mod n) when gcd(a, n) = 1. φ(n) counts the numbers from 1 to n that share no factor with n."
+   ],
+   "q": "2¹⁰³ mod 11",
+   "s": [
+    [
+     "Check",
+     "gcd(a, n) = ___ and φ(n) = ___",
+     "gcd(2, 11) = 1 and φ(11) = 10, so 2¹⁰ ≡ 1 (mod 11)"
+    ],
+    [
+     "Split the exponent",
+     "exponent = φ(n)·q + r: ___",
+     "103 = 10·10 + 3"
+    ],
+    [
+     "Shorten",
+     "\\(a^{\\text{exponent}} \\equiv a^r \\equiv\\) ___",
+     "2¹⁰³ ≡ 2³ = 8 (mod 11)"
+    ],
+    [
+     "Therefore",
+     "The answer is ___.",
+     "2¹⁰³ mod 11 = 8"
+    ]
+   ],
+   "note": "Reduce the exponent mod φ(n), not mod n.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "square",
+   "n": "Power mod n by squaring",
+   "t": [
+    "T5",
+    "T1"
+   ],
+   "x": "Final 2020 Q10c",
+   "see": "Compute mᵉ mod n without a calculator.",
+   "rec": [
+    "Every exponent is a sum of 1, 2, 4, 8, 16, …"
+   ],
+   "q": "5¹³ mod 21",
+   "s": [
+    [
+     "Split the exponent",
+     "___",
+     "13 = 8 + 4 + 1"
+    ],
+    [
+     "Square again and again",
+     "Reduce mod n after every step: ___",
+     "5² = 25 ≡ 4,  5⁴ ≡ 4² = 16,  5⁸ ≡ 16² = 256 ≡ 4 (mod 21)"
+    ],
+    [
+     "Multiply",
+     "Multiply the powers you need and reduce each time: ___",
+     "5¹³ = 5⁸·5⁴·5 ≡ 4·16·5 ≡ 64·5 ≡ 1·5 = 5 (mod 21)"
+    ],
+    [
+     "Therefore",
+     "The answer is ___.",
+     "5¹³ mod 21 = 5"
+    ]
+   ],
+   "note": "A number close to n is easier as a negative: 49 mod 51 is the same as −2.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "gcd",
+   "n": "gcd with Euclid, and lcm",
+   "t": [
+    "T2"
+   ],
+   "x": "Final 2022 Q1e",
+   "see": "Find gcd(a, b) with Euclid. Find lcm(a, b).",
+   "rec": [
+    "gcd is the greatest common divisor. lcm is the least common multiple."
+   ],
+   "q": "gcd(84, 30)",
+   "s": [
+    [
+     "Divide",
+     "Bigger = q · smaller + remainder: ___",
+     "84 = 2·30 + 24"
+    ],
+    [
+     "Repeat",
+     "Take the smaller number and the remainder, until the remainder is 0: ___",
+     [
+      "30 = 1·24 + 6",
+      "24 = 4·6 + 0"
+     ]
+    ],
+    [
+     "Therefore",
+     "The last remainder that is not 0 is the gcd: ___",
+     "gcd(84, 30) = 6"
+    ],
+    [
+     "lcm",
+     "lcm(a, b) = a·b/gcd(a, b) = ___",
+     "lcm(84, 30) = 84·30/6 = 420"
+    ]
+   ],
+   "note": "Write every line. You need them again for s and t.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "bezout",
+   "n": "Write the gcd as s·a + t·b (Bézout)",
+   "t": [
+    "T2"
+   ],
+   "x": "Final 2020 Q10d",
+   "see": "Express gcd(a, b) as a linear combination of a and b. Extended Euclid.",
+   "rec": [
+    "s and t are integers. One of them is usually negative."
+   ],
+   "q": "gcd(84, 30) = 6 with  84 = 2·30 + 24  and  30 = 1·24 + 6",
+   "s": [
+    [
+     "Solve for the remainders",
+     "Write each Euclid line as remainder = …: ___",
+     [
+      "24 = 84 − 2·30",
+      "6 = 30 − 1·24"
+     ]
+    ],
+    [
+     "Go back",
+     "Start with the gcd and replace the remainders one at a time: ___",
+     "6 = 30 − 24 = 30 − (84 − 2·30)"
+    ],
+    [
+     "Collect",
+     "Count how many a and how many b: ___",
+     "6 = (−1)·84 + 3·30"
+    ],
+    [
+     "Therefore",
+     "s = ___ and t = ___",
+     "s = −1 and t = 3"
+    ]
+   ],
+   "chk": "−84 + 90 = 6",
+   "note": "Do not multiply out a and b while you go back. Keep them as symbols and only count them.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "inverse",
+   "n": "Inverse a⁻¹ in Zₙ",
+   "t": [
+    "T3"
+   ],
+   "x": "Final 2022 Q9b, Practice test Q5c",
+   "see": "Find 7⁻¹ mod 40. Does a have an inverse in Zₙ?",
+   "rec": [
+    "a⁻¹ is the number in Zₙ = {0, …, n − 1} with a·a⁻¹ ≡ 1 (mod n).",
+    "It exists exactly when gcd(a, n) = 1."
+   ],
+   "q": "7⁻¹ mod 40",
+   "s": [
+    [
+     "Euclid",
+     "Show gcd(n, a) = 1: ___",
+     "40 = 5·7 + 5,  7 = 1·5 + 2,  5 = 2·2 + 1. So the gcd is 1."
+    ],
+    [
+     "Go back",
+     "Write 1 = s·n + t·a: ___",
+     [
+      "1 = 5 − 2·2 = 5 − 2·(7 − 5) = 3·5 − 2·7",
+      "= 3·(40 − 5·7) − 2·7 = 3·40 − 17·7"
+     ]
+    ],
+    [
+     "Take t",
+     "a⁻¹ ≡ t (mod n). If t is negative, add n: ___",
+     "−17 + 40 = 23"
+    ],
+    [
+     "Therefore",
+     "a⁻¹ = ___",
+     "7⁻¹ = 23 in Z₄₀"
+    ]
+   ],
+   "chk": "7·23 = 161 = 4·40 + 1",
+   "note": "The answer is the number in front of a, not the one in front of n. For a small n you can also just try 1, 2, 3, …",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "lincong",
+   "n": "Solve a·x ≡ b (mod n)",
+   "t": [
+    "T3"
+   ],
+   "see": "Solve 7x ≡ 3 (mod 40). What is 1/4 in Z₉?",
+   "rec": [
+    "Dividing by a in Zₙ means multiplying by a⁻¹."
+   ],
+   "q": "7x ≡ 3 (mod 40)",
+   "s": [
+    [
+     "Inverse",
+     "gcd(a, n) = 1, and a⁻¹ = ___",
+     "gcd(7, 40) = 1, and 7⁻¹ = 23"
+    ],
+    [
+     "Multiply",
+     "x ≡ a⁻¹·b = ___",
+     "x ≡ 23·3 = 69"
+    ],
+    [
+     "Therefore",
+     "Reduce: x ≡ ___ (mod n)",
+     "x ≡ 29 (mod 40)"
+    ]
+   ],
+   "chk": "7·29 = 203 = 5·40 + 3",
+   "note": "If d = gcd(a, n) is bigger than 1: no solution when d does not divide b. Otherwise divide a, b and n by d first.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "phi",
+   "n": "Euler φ(n) and the set Zₙ×",
+   "t": [
+    "T3"
+   ],
+   "x": "Practice test Q5a, Q8a, Q8b, Final 2020 Q10a",
+   "see": "Compute φ(n). List Zₙ×. How many elements does Zₙ× have?",
+   "rec": [
+    "φ(n) counts the numbers from 1 to n that share no factor with n. Zₙ× is the set of these numbers, so it has φ(n) elements.",
+    "φ(p) = p − 1 and φ(pᵏ) = pᵏ − pᵏ⁻¹ for a prime p."
+   ],
+   "q": "φ(60), and list Z₁₀×",
+   "s": [
+    [
+     "Prime factors",
+     "n = ___",
+     "60 = 2²·3·5"
+    ],
+    [
+     "One factor at a time",
+     "φ of each prime power: ___",
+     "φ(2²) = 4 − 2 = 2,  φ(3) = 2,  φ(5) = 4"
+    ],
+    [
+     "Multiply",
+     "φ(n) = ___",
+     "φ(60) = 2·2·4 = 16"
+    ],
+    [
+     "List",
+     "For Zₙ× write all numbers from 1 to n − 1 with gcd 1: ___",
+     "Z₁₀× = {1, 3, 7, 9}, and φ(10) = 4"
+    ]
+   ],
+   "note": "φ(p·q) = (p − 1)(q − 1) works only for two different primes. φ(9) = 9 − 3 = 6, not 2·2.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "checkdigit",
+   "n": "Check digit",
+   "t": [
+    "T1"
+   ],
+   "x": "Final 2020 Q9",
+   "see": "Find Σ i·xᵢ mod 11. Find the check digit.",
+   "rec": [
+    "xᵢ is digit number i. The check digit is the last one, chosen so that the whole sum is ≡ 0 (mod 11)."
+   ],
+   "q": "x = 2014, find x₅",
+   "s": [
+    [
+     "Weighted sum",
+     "1·x₁ + 2·x₂ + 3·x₃ + … = ___",
+     "1·2 + 2·0 + 3·1 + 4·4 = 21"
+    ],
+    [
+     "Reduce",
+     "___ mod 11",
+     "21 ≡ 10 (mod 11)"
+    ],
+    [
+     "Equation",
+     "sum + (position)·x ≡ 0 (mod 11): ___",
+     "10 + 5·x₅ ≡ 0, so 5·x₅ ≡ −10 ≡ 1 (mod 11)"
+    ],
+    [
+     "Therefore",
+     "Multiply by the inverse: x = ___. The value 10 is written X.",
+     "5⁻¹ = 9, so x₅ = 9"
+    ]
+   ],
+   "chk": "21 + 5·9 = 66 = 6·11",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "caesar",
+   "n": "Caesar cipher",
+   "t": [
+    "T4"
+   ],
+   "x": "Final 2022 Q2b, Final 2020 Q2e",
+   "see": "Find the plaintext. Each letter is shifted k places to the right.",
+   "rec": [
+    "Letters are numbers: A = 0, B = 1, …, Z = 25.",
+    "Encrypt: move k to the right. Decrypt: move k to the left."
+   ],
+   "q": "Decrypt FDW with k = 3",
+   "s": [
+    [
+     "Direction",
+     "Encrypt is + k, decrypt is − k.",
+     "Decrypt, so − 3"
+    ],
+    [
+     "Letter by letter",
+     "number − k, and add 26 if it is negative: ___",
+     "F = 5 becomes 2 = C,  D = 3 becomes 0 = A,  W = 22 becomes 19 = T"
+    ],
+    [
+     "Therefore",
+     "The plaintext is ___.",
+     "The plaintext is CAT."
+    ]
+   ],
+   "note": "A, B, C go round to the end: with k = 3, A decrypts to X. Spaces stay where they are.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "multcipher",
+   "n": "Multiplicative cipher x ↦ x·k mod n",
+   "t": [
+    "T4",
+    "T3"
+   ],
+   "x": "Final 2022 Q9, Practice test Q5i",
+   "see": "Find the smallest valid key k. Find k⁻¹. Decrypt y.",
+   "rec": [
+    "k is the key. Encrypt: y = x·k mod n. Decrypt: x = y·k⁻¹ mod n.",
+    "k is valid when gcd(k, n) = 1. Otherwise k⁻¹ does not exist."
+   ],
+   "q": "n = 26. Find the smallest valid k > 1 and decrypt y = 7.",
+   "s": [
+    [
+     "Valid key",
+     "Try 2, 3, 4, … until gcd(k, n) = 1: ___",
+     "gcd(2, 26) = 2 fails. gcd(3, 26) = 1, so k = 3."
+    ],
+    [
+     "Inverse",
+     "k⁻¹ in Zₙ = ___ (extended Euclid)",
+     "3·9 = 27 ≡ 1, so k⁻¹ = 9"
+    ],
+    [
+     "Decrypt",
+     "x = y·k⁻¹ mod n = ___",
+     "x = 7·9 = 63 ≡ 11 (mod 26)"
+    ],
+    [
+     "Therefore",
+     "The plaintext is ___.",
+     "The plaintext is 11."
+    ]
+   ],
+   "chk": "Encrypt again: 11·3 = 33 ≡ 7.",
+   "note": "If you know one pair (x, y), the key is k = y·x⁻¹ mod n. Without the \"mod n\", two ciphertexts x₁·k and x₂·k with different primes x₁, x₂ give away k: it is their gcd.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "transpos",
+   "n": "Transposition cipher",
+   "t": [
+    "T4"
+   ],
+   "see": "Encrypt or decrypt with a permutation σ of the positions.",
+   "rec": [
+    "Cut the text into blocks. The letter at position i moves to position σ(i). σ⁻¹ moves it back."
+   ],
+   "q": "Encrypt MATH with σ(1) = 3, σ(2) = 1, σ(3) = 4, σ(4) = 2",
+   "s": [
+    [
+     "Blocks",
+     "Cut the text into blocks of the length of σ: ___",
+     "One block of 4: M A T H"
+    ],
+    [
+     "Move",
+     "Letter i goes to position σ(i): ___",
+     "M goes to 3, A to 1, T to 4, H to 2"
+    ],
+    [
+     "Therefore",
+     "Read the new positions 1, 2, 3, …: ___",
+     "A H M T"
+    ]
+   ],
+   "note": "To decrypt, the letter at position σ(i) goes back to position i.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "rsakeys",
+   "n": "RSA: find φ(n), e and d",
+   "t": [
+    "T5",
+    "T2",
+    "T3"
+   ],
+   "x": "Final 2020 Q10a, Q10b, Q10d, Practice test Q8c, Q8d",
+   "see": "Given n, find φ(n). Find the smallest valid e. Find the private exponent d.",
+   "rec": [
+    "n = p·q with two primes p and q. The public key is (n, e), the private key is d.",
+    "e is valid when gcd(e, φ(n)) = 1. d is the inverse of e mod φ(n)."
+   ],
+   "q": "n = 51, smallest valid e > 1",
+   "s": [
+    [
+     "Factor n",
+     "n = p·q = ___",
+     "51 = 3·17"
+    ],
+    [
+     "φ(n)",
+     "φ(n) = (p − 1)(q − 1) = ___",
+     "φ(51) = 2·16 = 32"
+    ],
+    [
+     "Choose e",
+     "Try 2, 3, 4, … until gcd(e, φ(n)) = 1: ___",
+     "gcd(2, 32) = 2 fails. gcd(3, 32) = 1, so e = 3."
+    ],
+    [
+     "Find d",
+     "Extended Euclid for e⁻¹ mod φ(n): ___",
+     [
+      "32 = 10·3 + 2 and 3 = 1·2 + 1",
+      "1 = 3 − 2 = 3 − (32 − 10·3) = 11·3 − 32"
+     ]
+    ],
+    [
+     "Therefore",
+     "φ(n) = ___, e = ___, d = ___",
+     "φ(n) = 32, e = 3, d = 11"
+    ]
+   ],
+   "chk": "e·d = 3·11 = 33 = 32 + 1",
+   "note": "Use φ(n) for e and d, not n. \"Second smallest e\" means: find the smallest, then go on to the next valid one.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "rsaenc",
+   "n": "RSA: encrypt and decrypt",
+   "t": [
+    "T5"
+   ],
+   "x": "Final 2020 Q10c, Practice test Q8",
+   "see": "Encrypt the message x. Decrypt the ciphertext c.",
+   "rec": [
+    "Encrypt with the public e: c = mᵉ mod n. Decrypt with the private d: m = cᵈ mod n."
+   ],
+   "q": "n = 51, e = 3, d = 11. Encrypt m = 5, then decrypt the result.",
+   "s": [
+    [
+     "Encrypt",
+     "c = mᵉ mod n = ___",
+     "5³ = 125 = 2·51 + 23, so c = 23"
+    ],
+    [
+     "Decrypt",
+     "m = cᵈ mod n. Split d into 8, 4, 2, 1: ___",
+     "m = 23¹¹ mod 51, and 11 = 8 + 2 + 1"
+    ],
+    [
+     "Square and reduce",
+     "___",
+     "23² = 529 ≡ 19,  23⁴ ≡ 361 ≡ 4,  23⁸ ≡ 16 (mod 51)"
+    ],
+    [
+     "Therefore",
+     "Multiply the powers you need: ___",
+     "16·19·23 ≡ 49·23 ≡ (−2)·23 = −46 ≡ 5, so m = 5"
+    ]
+   ],
+   "chk": "After decrypting you must get the message back.",
+   "note": "Here you work mod n. Only e and d are found with φ(n).",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "rsarisk",
+   "n": "RSA: the \"what is the risk?\" question",
+   "t": [
+    "T5"
+   ],
+   "x": "Final 2020 Q10e, Final 2022 Q9d (bonus)",
+   "see": "What is the risk if the plaintext shares a factor with n? How does the attacker use it?",
+   "rec": [
+    "The attacker knows n, e and the ciphertext c. If n is factored, everything can be computed."
+   ],
+   "q": "n = 51, e = 3, and Alice encrypts m = 6",
+   "s": [
+    [
+     "What leaks",
+     "m and n share the prime p, so c = mᵉ mod n is also divisible by p.",
+     "c = 6³ mod 51 = 216 mod 51 = 12, and 3 divides 6, 12 and 51."
+    ],
+    [
+     "Attack",
+     "The attacker computes gcd(c, n) = p, and then q = n/p: ___",
+     "gcd(12, 51) = 3, and 51/3 = 17"
+    ],
+    [
+     "Everything is open",
+     "φ(n) = (p − 1)(q − 1), then d = e⁻¹ mod φ(n): ___",
+     "φ(51) = 32 and d = 11"
+    ],
+    [
+     "Therefore",
+     "The attacker can decrypt every message sent with this key.",
+     "The attacker has d = 11 and can decrypt every message sent with this key."
+    ]
+   ],
+   "note": "Write all three steps: gcd, factor n, compute d. \"It is not safe\" alone gets no points.",
+   "p": "Number theory and ciphers"
+  },
+  {
+   "id": "tf",
+   "n": "True or false",
+   "t": [
+    "E1"
+   ],
+   "x": "Every past paper",
+   "see": "t / f: decide if the statement is true.",
+   "rec": [
+    "In your exam papers: +1 for right, −1 for wrong, 0 for blank, and the block is never below 0.",
+    {
+     "table": {
+      "head": [
+       "Common trap",
+       "Truth"
+      ],
+      "rows": [
+       [
+        "Ax = 0 has no solution",
+        "False. x = 0 always works."
+       ],
+       [
+        "A translation (x, y) ↦ (x + 1, y + 1) is linear",
+        "False. T(0) ≠ 0."
+       ],
+       [
+        "dim V = number of vectors in a spanning set",
+        "False. A spanning set can be too big."
+       ],
+       [
+        "An RSA exponent e needs gcd(e, n) = 1",
+        "False. It needs gcd(e, φ(n)) = 1."
+       ],
+       [
+        "\"a divides b\" is an equivalence relation",
+        "False. It is not symmetric."
+       ],
+       [
+        "det(2A) = 2·det A",
+        "False. It is 2ⁿ·det A."
+       ],
+       [
+        "−2020 mod 7 is negative",
+        "False. A remainder is never negative. It is 3."
+       ]
+      ]
+     }
+    }
+   ],
+   "q": "\"If det A = 0, then Ax = 0 has no solution.\"",
+   "s": [
+    [
+     "Read exactly",
+     "Look for \"all\", \"always\", \"every\", \"only\": ___",
+     "It speaks about every A with det A = 0."
+    ],
+    [
+     "True?",
+     "Name the rule that says so: ___",
+     "No rule says this."
+    ],
+    [
+     "False?",
+     "Give one counterexample: ___",
+     "x = 0 always solves Ax = 0."
+    ],
+    [
+     "Therefore",
+     "True or false, because ___. No reason found: leave it blank.",
+     "False, because x = 0 is always a solution."
+    ]
+   ],
+   "note": "Answer only when you have a reason. A guess can cost a point, a blank cannot.",
+   "p": "True or false"
+  }
+ ]
 }

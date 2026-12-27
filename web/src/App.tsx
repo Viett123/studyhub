@@ -1,3 +1,4 @@
+import { FormatsPage } from './components/Formats';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type MouseEvent as Click } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from './lib/types';
@@ -74,6 +75,7 @@ export default function App() {
       else if (r2 === 'cards') page = <CardsPage course={course} />;
       else if (r2 === 'match') page = <MatchPage course={course} />;
       else if (r2 === 'practice') page = <PracticePage course={course} />;
+      else if (r2 === 'formats' && course.formats) page = <FormatsPage course={course} id={tid} />;
       else if (r2 === 'mocks') page = <MocksPage course={course} />;
       else if (r2 === 'lab') page = <LabPage course={course} />;
       else if (r2 === 'run') page = <RunPage course={course} />;
@@ -126,7 +128,7 @@ export default function App() {
           <button className="searchbtn" onClick={() => setSearch(true)}><span>Search lessons</span><Kbd>Ctrl K</Kbd></button>
           <TimerClock course={course?.id ?? (r0 === 'ovaltine' ? cid : undefined)} />
         </header>
-        <motion.main key={route.slice(0, r2 === 'videos' ? 3 : 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
+        <motion.main key={route.slice(0, r2 === 'videos' || r2 === 'formats' ? 3 : 4).join('/')} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .2 }}>{page}</motion.main>
       </div>
       {search && courses && <Search courses={[...current, ...past]} onClose={() => setSearch(false)} />}
       <UpdateToast />
@@ -170,15 +172,15 @@ function ThemePicker() {
 
 function Search({ courses, onClose }: { courses: Course[]; onClose: () => void }) {
   const [q, setQ] = useState(''); const [i, setI] = useState(0);
-  const all = useMemo(() => courses.flatMap(c => c.topics.map(t => ({ c, t, hay: (t.id + ' ' + plain(t.title) + ' ' + plain(t.nutshell || '') + ' ' + t.part).toLowerCase() }))), [courses]);
+  const all = useMemo(() => courses.flatMap(c => c.topics.map(t => ({ c, hay: (t.id + ' ' + plain(t.title) + ' ' + plain(t.nutshell || '') + ' ' + t.part).toLowerCase(), to: `/c/${c.id}/t/${t.id}`, name: plain(t.title), id: t.id, part: t.part })).concat((c.formats || []).map(f => ({ c, hay: ('format ' + plain(f.n) + ' ' + plain(f.see) + ' ' + f.p).toLowerCase(), to: `/c/${c.id}/formats/${f.id}`, name: plain(f.n), id: 'Format', part: f.p })))), [courses]);
   const res = useMemo(() => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) return []; return all.filter(x => w.every(k => x.hay.includes(k))).slice(0, 12); }, [q, all]);
   useEffect(() => setI(0), [q]);
-  const open = (x: typeof all[0]) => { go(`/c/${x.c.id}/t/${x.t.id}`); onClose(); };
+  const open = (x: typeof all[0]) => { go(x.to); onClose(); };
   return <div className="search-wrap" onClick={onClose}>
     <motion.div className="search" onClick={e => e.stopPropagation()} initial={{ opacity: 0, y: -10, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
       <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search every lesson: pipelining, Cramer, GDPR Art. 9, malloc…"
         onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); setI(x => Math.min(res.length - 1, x + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setI(x => Math.max(0, x - 1)); } if (e.key === 'Enter' && res[i]) open(res[i]); }} />
-      <ul>{res.map((x, j) => <li key={x.c.id + x.t.id}><button className={j === i ? 'on' : ''} onMouseEnter={() => setI(j)} onClick={() => open(x)}><span className={'mono hue-' + x.c.hue}>{x.c.mono}</span><b>{x.t.id}</b><span>{plain(x.t.title)}</span><small>{x.t.part}</small></button></li>)}
+      <ul>{res.map((x, j) => <li key={x.to}><button className={j === i ? 'on' : ''} onMouseEnter={() => setI(j)} onClick={() => open(x)}><span className={'mono hue-' + x.c.hue}>{x.c.mono}</span><b>{x.id}</b><span>{x.name}</span><small>{x.part}</small></button></li>)}
         {q && !res.length && <li className="none">No lesson matches “{q}”.</li>}</ul>
     </motion.div>
   </div>;

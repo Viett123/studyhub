@@ -799,3 +799,38 @@ p:has(.fx .mfrac),li:has(.fx .mfrac),.ex-q:has(.mfrac),.mcq-q:has(.mfrac){line-h
 .bk-new{margin-top:16px;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}.bk-new p{margin:0 0 10px}.bk-new p:last-child{margin:12px 0 0}
 .bk-new table{border-collapse:collapse;margin:0 0 16px;font-size:15px}.bk-new th,.bk-new td{padding:5px 22px 5px 0;text-align:left;font-weight:400}.bk-new thead th{color:var(--muted);font-size:13.5px}.bk-new td{font-variant-numeric:tabular-nums;font-weight:600}
 .bk-undo{margin:14px 0 0!important}
+
+/* Formats: what to write for each exercise type */
+.fos{border-top:1px solid var(--rule)}
+.fo{border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+.fo h3{margin:0;font:inherit}
+.fo h3 button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 6px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:16px;text-align:left;cursor:pointer}
+.fo h3 button:hover{color:var(--accent)}
+.fo h3 small{font-size:12.5px;font-weight:600;color:var(--amber);white-space:nowrap}
+.fo h3 i{margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.fo.open h3 i{transform:rotate(-135deg)}
+.fo-b{padding:2px 6px 26px}
+.fo-b p{margin:0}
+.fo-see,.fo-chk,.fo-note{max-width:78ch;line-height:1.6}
+.fo-see>b,.fo-rec>b,.fo-chk>b,.fo-note>b{color:var(--muted);font-weight:600;margin-right:6px}
+.fo-rec{max-width:78ch;margin:10px 0 18px;line-height:1.65}
+.fo-rec .lx{margin:8px 0}
+.fo-g{border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+.fo-h,.fo-g li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 26px;padding:12px 18px}
+.fo-h{border-bottom:1px solid var(--rule);line-height:1.6}
+.fo-h b{font-weight:650}
+.fo-g ol{list-style:none;margin:0;padding:0}
+.fo-g li+li{border-top:1px solid var(--rule2)}
+.fo-g li{line-height:1.75}
+.fo-w>b{font-weight:650;margin-right:4px}.fo-w>b::after{content:"."}
+.fo-e{color:var(--accent-strong,var(--accent));min-width:0;overflow-x:auto;overflow-y:hidden}
+:root[data-reading="night"] .fo-e{color:var(--accent)}
+.fo-e p+p,.fo-e .lx{margin-top:6px}
+.fo-gap{display:inline-block;width:3.4em;height:1em;border-bottom:1.5px solid var(--muted);margin:0 2px;vertical-align:baseline}
+.fo-chk{margin-top:16px!important}.fo-note{margin-top:10px!important;padding-left:14px;border-left:3px solid var(--amber)}
+.fo-f{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px!important;font-size:13.5px;color:var(--muted)}
+.fo-page h2{margin:34px 0 10px}
+.fo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 0;color:var(--muted);font-size:14px}
+.fo-bar input{flex:1 1 260px;max-width:420px;padding:9px 13px;border:1px solid var(--rule);border-radius:9px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px}
+.fo-bar .btn.on{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.fo-h,.fo-g li{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px}.fo-h>b{display:none}.fo h3 button{align-items:flex-start}.fo h3 i{margin-top:5px}}

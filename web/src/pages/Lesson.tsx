@@ -11,11 +11,12 @@ import { Exercise, levelOf } from '../components/Exercise';
 import { Checkpoint } from '../components/Checkpoint';
 import { TopicMcqs } from '../components/Mcq';
 import { LessonVideos, videosOf } from '../components/MicroVideos';
+import { LessonFormats } from '../components/Formats';
 import { WrittenPractice } from '../components/Written';
 
 const STAGES: { k: string; n: string }[] = [
   { k: 'watch', n: 'Watch' }, { k: 'goals', n: 'Objectives' }, { k: 'prereq', n: 'Before you start' }, { k: 'intuition', n: 'Intuition' }, { k: 'formal', n: 'Explanation' }, { k: 'quick', n: 'Check yourself' },
-  { k: 'visual', n: 'See it' }, { k: 'examples', n: 'Worked examples' }, { k: 'mistakes', n: 'Common mistakes' }, { k: 'real', n: 'Real world' },
+  { k: 'visual', n: 'See it' }, { k: 'examples', n: 'Worked examples' }, { k: 'formats', n: 'How to write it' }, { k: 'mistakes', n: 'Common mistakes' }, { k: 'real', n: 'Real world' },
   { k: 'check', n: 'Knowledge check' }, { k: 'exam', n: 'Exam-style questions' }, { k: 'written', n: 'Written answers' }, { k: 'summary', n: 'Summary' }, { k: 'cards', n: 'Flashcards' }, { k: 'match', n: 'Match it' },
 ];
 
@@ -32,7 +33,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
   const tools = (topic.tools || []).map(k => course.toolLinks[k]).filter(Boolean);
   const has: Record<string, boolean> = {
     watch: videosOf(topic).length > 0, goals: true, prereq: pre.length > 0, intuition: !!topic.nutshell, formal: !!topic.explain?.length, quick: cards.filter(c => c.kind === 'term' || c.kind === 'cloze').length >= 2 || cards.filter(c => c.kind === 'table').length >= 4, visual: !!topic.visual?.length || tools.length > 0,
-    examples: !!topic.example?.length, mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, exam: course.mcq.some(q => q.topic === topic.id), written: !!topic.written?.length, summary: true, cards: cards.length > 0, match: pairs.length >= 3,
+    examples: !!topic.example?.length, formats: !!course.formats?.some(f => f.t.includes(topic.id)), mistakes: mistakes.length > 0, real: real.length > 0, check: !!topic.exercises?.length, exam: course.mcq.some(q => q.topic === topic.id), written: !!topic.written?.length, summary: true, cards: cards.length > 0, match: pairs.length >= 3,
   };
   if (topic.tutorial) for (const k of ['goals', 'prereq', 'quick', 'mistakes', 'real', 'check', 'exam', 'written', 'summary', 'cards', 'match']) has[k] = false;
   const stages = STAGES.filter(x => has[x.k]);
@@ -89,6 +90,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
         {sec('visual', <>{topic.visual?.length ? <Html html={bodyHTML(topic.visual)} className="body" /> : null}
           {tools.length > 0 && <p className="tools-line">Interactive tools: {tools.map(([id, label]) => <a key={id} href={href(`/c/${course.id}/lab?tool=${id}`)}>{label}</a>)}</p>}</>)}
         {sec('examples', <Html html={bodyHTML(topic.example)} className="body" runnable={course.id === 'prog'} />)}
+        {sec('formats', <LessonFormats key={topic.id} course={course} topic={topic.id} />, <small className="h-note">The format for each exercise type in this lesson. Copy the lines and fill the gaps.</small>)}
         {sec('mistakes', <ul className="mistakes">{mistakes.map((x, j) => <F key={j} s={x} as="li" />)}</ul>)}
         {sec('real', <div className="real">{real.map((r: any, j) => typeof r === 'string' ? <F key={j} s={r} as="p" /> : <Html key={j} html={bodyHTML([r])} />)}</div>)}
         {sec('check', <div className="exs">{topic.exercises!.map((e, j) => <Exercise key={topic.id + j} ex={e} i={j} course={course.id} topic={topic.id} level={levelOf(e)} />)}</div>,

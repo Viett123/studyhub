@@ -21,8 +21,10 @@ export interface Mock { id: string; title: string; minutes: number; source?: str
 export interface Course {
   id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; sub?: string; method?: string;
   intro?: string; examNote?: string; review?: { src: string; title: string; note?: string; chapters: [number, string][] }; examInfo?: string; examTopics?: Record<string, string>; mustStudy?: string[]; mustWhy?: string; parts: string[]; prereq: Record<string, string[]>; mocks: Mock[]; tools: { id: string; name: string }[];
-  toolLinks: Record<string, [string, string]>; topics: Topic[]; mcq: Mcq[];
+  toolLinks: Record<string, [string, string]>; topics: Topic[]; mcq: Mcq[]; formats?: Format[];
 }
+/** The answer format for one exercise type (content/extra/<course>.json, "formats"). s: [step name, what to write with ___ for gaps, the same step filled in]. */
+export interface Format { id: string; n: string; p: string; t: string[]; x?: string; see: string; rec: (string | Item)[]; q: string; s: [string, string, string | (string | Item)[]][]; chk?: string; note?: string }
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
 
 export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; o?: 'clean' | 'helped' | 'missed'; w?: 1 }

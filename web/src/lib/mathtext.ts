@@ -309,6 +309,7 @@ export function draw(tex: string, src: string): string | null {
 /** Called by the text formatter (public/engine/legacy-render.js, fmt): formulas are taken out, the rest is formatted as before, then they go back in. */
 export function withMath(s: string, rest: (s: string) => string): string {
   if (!mode.on && !s.includes('\\(')) return rest(s);
+  if (s === 'T' || s === 'F') return rest(s); // a cell of a truth table
   const hit = cache.get(s); if (hit != null) return hit;
   const html: string[] = []; const sg = segments(s, mode);
   // a full stop or comma right after a formula is drawn with it, so it never starts a line on its own

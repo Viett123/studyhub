@@ -57,6 +57,7 @@ export function loadCourse(id: string): Promise<Course> {
     // overrides also reach lessons that were added above (newTopics)
     for (const t of extra.newTopics || []) { const x = extra.topics?.[t.id]; if (x) Object.assign(t, x); }
     if (extra.course) Object.assign(c, extra.course);
+    if (extra.formats) c.formats = extra.formats;
     if (extra.mcq) c.mcq = c.mcq.concat(extra.mcq);
     if (extra.mcqKeys) for (const q of c.mcq) { const k = extra.mcqKeys[q.id]; if (k) { if (k.key) q.key = k.key; if (k.whyNot) q.whyNot = k.whyNot; if (k.hint) q.hint = k.hint; if (k.walk) q.walk = k.walk; } }
     if (extra.mocks) c.mocks = c.mocks.concat(extra.mocks);

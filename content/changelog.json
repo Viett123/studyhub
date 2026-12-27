@@ -506,5 +506,22 @@
    "A list in brackets where one value is expected gets a clear message instead of \"A bracket is not closed\""
   ],
   "v": "1.27.2"
+ },
+ {
+  "n": 34,
+  "date": "2026-12-27",
+  "title": "A format for every Algebra exercise type",
+  "parts": [
+   "Algebra",
+   "Lessons",
+   "Search"
+  ],
+  "items": [
+   "New Formats tab in Algebra: 90 exercise types, each with the lines to write, the gaps to fill and the same lines filled in",
+   "The same formats stand in each lesson under \"How to write it\"",
+   "Past exam only shows the types that came up in earlier papers",
+   "Search (Ctrl K) finds formats too"
+  ],
+  "v": "1.28.0"
  }
 ]
