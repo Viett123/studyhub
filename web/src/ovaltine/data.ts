@@ -4,7 +4,7 @@ import { schedule, today, DAY, shuffle } from '../lib/learn';
 import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
-export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[] }
+export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number }
 export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number }[] }
 export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' } } as const;
 export type CourseId = keyof typeof COURSES;
@@ -14,11 +14,17 @@ const cache: Record<string, Promise<Deck>> = {};
 export const loadDeck = (c: CourseId) => cache[c] ||= fetch(`content/ovaltine/${c}.json`).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }).catch(e => { delete cache[c]; throw e; });
 export function useDeck(c: CourseId) {
   const [d, set] = useState<Deck | null>(null), [err, setErr] = useState(false);
-  useEffect(() => { let on = true; set(null); setErr(false); loadDeck(c).then(x => on && set(x)).catch(() => on && setErr(true)); return () => { on = false; }; }, [c]);
+  useEffect(() => { let on = true; set(null); setErr(false); loadDeck(c).then(x => { if (!on) return; renew(c, x); set(x); }).catch(() => on && setErr(true)); return () => { on = false; }; }, [c]);
   return { deck: d, err };
 }
 
 // ---------- progress ----------
+/** Some questions were completed later and ask more now (r = their revision). What was saved for the older, shorter version is dropped, for those questions only. */
+function renew(course: CourseId, d: Deck) {
+  const old = (s: AppState) => d.q.filter(q => q.r && !q.d && s.ov?.[q.id] && (s.ov[q.id].r || 0) < q.r).map(q => q.id);
+  if (!old(getState()).length) return;
+  update(s => { const a = s.arena?.[course]; for (const id of old(s)) { delete s.ov![id]; if (a) { delete a.soon[id]; delete a.skip[id]; if (a.cur && (a.cur.id === id || a.cur.of === id) && a.cur.kind === 'review') a.cur = undefined; } } });
+}
 export const key = (q: Q) => q.d || q.id;
 export const stateOf = (s: AppState, q: Q): CardState | undefined => s.ov?.[key(q)];
 export const isSolid = (c?: CardState) => !!c && c.box >= 3;
@@ -31,7 +37,7 @@ export function record(course: CourseId, q: Q, o: Outcome, exam?: string, slip =
     s.ov ||= {}; const n = schedule(s.ov[key(q)], o === 'clean' ? 'good' : o === 'helped' ? 'hard' : 'again');
     // never plan the next review for after the exam
     if (exam && o !== 'missed') { const [y, m, d] = exam.split('-').map(Number), last = new Date(y, m - 1, d).getTime() - DAY; if (last > today() && n.due > last) n.due = last; }
-    n.o = o; delete n.w; if (slip && o === 'helped') { n.w = 1; n.box = 1; n.lapses++; n.due = Date.now(); } // wrong first, then right: it waits like a miss until it is right at once
+    n.o = o; if (q.r) n.r = q.r; delete n.w; if (slip && o === 'helped') { n.w = 1; n.box = 1; n.lapses++; n.due = Date.now(); } // wrong first, then right: it waits like a miss until it is right at once
     s.ov[key(q)] = n; s.log.push({ at: Date.now(), course, kind: 'ov', ok: o === 'clean' ? 1 : o === 'helped' ? .5 : 0 });
   });
 }

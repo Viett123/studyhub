@@ -523,5 +523,22 @@
    "Search (Ctrl K) finds formats too"
   ],
   "v": "1.28.0"
+ },
+ {
+  "n": 35,
+  "date": "2026-12-27",
+  "title": "Ovaltine Algebra now asks every part of an exercise",
+  "parts": [
+   "Ovaltine",
+   "Arena"
+  ],
+  "items": [
+   "Checked against all exercise sheets, both finals and the practice test: no exercise was missing, but many boxes tested only one part of the question",
+   "187 questions now have boxes for everything they ask, for example the inverse and not only \"is it invertible?\", or the solution and not only \"is it in echelon form?\"",
+   "143 of them had no box at all before, such as truth tables, null spaces, bases, group tables and partitions",
+   "Progress on these questions starts again from zero. Everything else is untouched",
+   "1d on the linear systems sheet has a note, because the lecturer's key says something else"
+  ],
+  "v": "1.29.0"
  }
 ]

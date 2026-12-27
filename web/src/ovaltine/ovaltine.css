@@ -93,10 +93,12 @@
 .ov-opt:disabled{cursor:default}
 @media (pointer:coarse){.ov-opt kbd{display:none}}
 .ov-ask{display:inline-flex;align-items:center;gap:10px}
-.ov-matwrap{display:inline-flex;flex-direction:column;gap:10px}
+.ov-matwrap{max-width:100%;overflow-x:auto;display:inline-flex;flex-direction:column;gap:10px}
 .ov-mat{position:relative;display:inline-grid;gap:7px;padding:8px 14px;justify-content:start}
 .ov-mat::before,.ov-mat::after{content:"";position:absolute;top:0;bottom:0;width:8px;border:2px solid var(--ink)}
 .ov-mat::before{left:0;border-right:0}.ov-mat::after{right:0;border-left:0}
+@media (max-width:560px){.ov-mat{gap:5px;padding:7px 10px}.ov-mat .ov-box.small,.ov-mat .ov-box.small math-field{min-width:44px}.ov-mat .ov-box.small math-field{padding-inline:3px}}
+.ov-box.small math-field::part(virtual-keyboard-toggle){display:none}
 .ov-sizes{display:flex;gap:18px}.ov-size{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
 .ov-size b{min-width:1ch;color:var(--ink)}.ov-size button{width:26px;height:26px;border:1px solid var(--rule);border-radius:7px;background:var(--sheet)}
 .ov-tick{font-weight:700}.ov-tick.ok{color:var(--T)}.ov-tick.no{color:var(--F)}

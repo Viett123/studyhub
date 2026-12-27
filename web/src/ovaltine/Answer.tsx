@@ -36,7 +36,7 @@ function Blank({ p, g, set, r, locked, onEnter, auto, n }: { p: Part; g: Given; 
       {s.ask && v === 0 && <span className="ov-ask"><span>{s.ask}</span><MathBox value={val} onChange={x => set({ p: 0, v: x })} onEnter={onEnter} label={s.ask} disabled={locked} mark={mark} auto /></span>}</span>;
   }
   if (s.t === 'mat' || (s.t === 'none' && p.free)) return <>{g !== 'DNE' && <Matrix spec={s} free={!!p.free} g={Array.isArray(g) ? g : null} set={set} r={r} locked={locked} onEnter={onEnter} auto={auto} name={name} />}{dne}</>;
-  if (s.t === 'txt') return <input className={'ov-txt ' + mark} value={(g as string) || ''} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnter(); } }} readOnly={locked} aria-label={name} spellCheck={false} autoComplete="off" autoFocus={auto} />;
+  if (s.t === 'txt') return <input className={'ov-txt ' + mark} placeholder={/^[TF]{2,}$/.test(s.v) ? 'like ' + 'TFFTTFFT'.slice(0, s.v.length) : undefined} value={(g as string) || ''} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnter(); } }} readOnly={locked} aria-label={name} spellCheck={false} autoComplete="off" autoFocus={auto} />;
   return <>{g !== 'DNE' && <MathBox value={(g as string) || ''} onChange={set} onEnter={onEnter} label={name} disabled={locked} mark={mark} auto={auto} colon={s.t !== 'set'} />}{dne}</>;
 }
 

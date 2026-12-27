@@ -27,7 +27,7 @@ export interface Course {
 export interface Format { id: string; n: string; p: string; t: string[]; x?: string; see: string; rec: (string | Item)[]; q: string; s: [string, string, string | (string | Item)[]][]; chk?: string; note?: string }
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
 
-export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; o?: 'clean' | 'helped' | 'missed'; w?: 1 }
+export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; o?: 'clean' | 'helped' | 'missed'; w?: 1; r?: number }
 export interface TopicState { opened?: number; seen?: Record<string, 1>; ex?: Record<string, number>; exAt?: number; matchBest?: number; }
 export interface AppState {
   v: 1;

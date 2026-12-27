@@ -13,12 +13,12 @@ function Near({ children }: { children: ReactNode }) {
   useEffect(() => { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { set(true); o.disconnect(); } }, { rootMargin: '900px' }); o.observe(ref.current!); return () => o.disconnect(); }, []);
   return <div ref={ref} style={on ? undefined : { minHeight: 90 }}>{on && children}</div>;
 }
-interface P { at: number; given: Record<string, Given[]>; done?: number; self: Record<string, Outcome> }
+interface P { at: number; given: Record<string, Given[]>; done?: number; self: Record<string, Outcome>; r?: number }
 
 /** A past paper as an exam: 90 minutes, no feedback until you hand it in. */
 export function Paper({ deck, course, c, exam }: { deck: Deck; course: CourseId; c: number; exam?: string }) {
-  const qs = useMemo(() => deck.q.filter(q => q.c === c), [deck, c]), id = `ov:paper:${course}:${c}`, sig = useMemo(() => sigOf(qs.map(q => q.id)), [qs]);
-  const [p, set] = useState<P>(() => readSaved<P>(id, sig) || { at: 0, given: {}, self: {} }), [now, tick] = useState(Date.now()), [ask, setAsk] = useState(false);
+  const qs = useMemo(() => deck.q.filter(q => q.c === c), [deck, c]), id = `ov:paper:${course}:${c}`, sig = useMemo(() => sigOf(qs.map(q => q.id)), [qs]), rev = Math.max(0, ...qs.map(q => q.r || 0)); // questions that ask more than before start empty; a paper handed in before that can be taken again
+  const [p, set] = useState<P>(() => { const x = readSaved<P>(id, sig), none: P = { at: 0, given: {}, self: {} }; if (!x || (x.r || 0) >= rev) return x || none; if (x.done) return none; const given = { ...x.given }, self = { ...x.self }; for (const q of qs) if ((q.r || 0) > (x.r || 0)) { delete given[q.id]; delete self[q.id]; } return { ...x, given, self, r: rev }; }), [now, tick] = useState(Date.now()), [ask, setAsk] = useState(false);
   useEffect(() => { writeSaved(id, sig, p.at ? p : null); }, [p, id, sig]);
   useEffect(() => { if (!p.at || p.done) return; const t = setInterval(() => tick(Date.now()), 1000); return () => clearInterval(t); }, [p.at, p.done]);
   const res = useMemo(() => p.done ? Object.fromEntries(qs.filter(q => q.p).map(q => [q.id, check(q, p.given[q.id] || q.p!.map(() => null))])) : {}, [p.done]);
@@ -27,7 +27,7 @@ export function Paper({ deck, course, c, exam }: { deck: Deck; course: CourseId;
   const handIn = () => { set(x => ({ ...x, done: Date.now() })); setAsk(false); for (const q of auto) record(course, q, check(q, p.given[q.id] || q.p!.map(() => null)).verdict === 'right' ? 'clean' : 'missed', exam); scrollTo({ top: 0 }); };
   if (!p.at) return <div className="page ov"><a className="ov-back" href={back}>{COURSES[course].name}</a><h1 className="ov-h">{name}</h1>
     <p className="ov-lead">{qs.length} questions in 90 minutes. You see no feedback until you hand it in. {auto.length} are checked for you, and you compare the other {qs.length - auto.length} with the solution. Your answers are kept if you close the page, but the clock keeps running.</p>
-    <div className="ov-do"><button type="button" className="btn primary" onClick={() => { set({ at: Date.now(), given: {}, self: {} }); tick(Date.now()); }}>Start the exam</button></div></div>;
+    <div className="ov-do"><button type="button" className="btn primary" onClick={() => { set({ at: Date.now(), given: {}, self: {}, r: rev }); tick(Date.now()); }}>Start the exam</button></div></div>;
   const right = auto.filter(q => res[q.id]?.verdict === 'right').length, mm = Math.floor(left / 60000), ss = Math.floor(left / 1000) % 60;
   return <div className="page ov ov-paper"><a className="ov-back" href={back}>{COURSES[course].name}</a><h1 className="ov-h">{name}</h1>
     {p.done ? <div className="ov-score"><p><b>{right} of {auto.length}</b> checked answers right.{qs.length > auto.length && ` ${Object.values(p.self).filter(x => x === 'clean').length} of ${qs.length - auto.length} marked right by you.`} It took {Math.max(1, Math.round((p.done - p.at) / 60000))} min.</p><button type="button" className="btn" onClick={() => set({ at: 0, given: {}, self: {} })}>Start again</button></div>
