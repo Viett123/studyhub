@@ -26,12 +26,13 @@ export const due = (c?: CardState) => !!c && c.due <= Date.now();
 /** clean = right without help; helped = right after a hint, a miss or a partly right self-check; missed = not yet */
 export type Outcome = 'clean' | 'helped' | 'missed';
 
-export function record(course: CourseId, q: Q, o: Outcome, exam?: string) {
+export function record(course: CourseId, q: Q, o: Outcome, exam?: string, slip = false) {
   update(s => {
     s.ov ||= {}; const n = schedule(s.ov[key(q)], o === 'clean' ? 'good' : o === 'helped' ? 'hard' : 'again');
     // never plan the next review for after the exam
     if (exam && o !== 'missed') { const [y, m, d] = exam.split('-').map(Number), last = new Date(y, m - 1, d).getTime() - DAY; if (last > today() && n.due > last) n.due = last; }
-    n.o = o; s.ov[key(q)] = n; s.log.push({ at: Date.now(), course, kind: 'ov', ok: o === 'clean' ? 1 : o === 'helped' ? .5 : 0 });
+    n.o = o; delete n.w; if (slip && o === 'helped') { n.w = 1; n.box = 1; n.lapses++; n.due = Date.now(); } // wrong first, then right: it waits like a miss until it is right at once
+    s.ov[key(q)] = n; s.log.push({ at: Date.now(), course, kind: 'ov', ok: o === 'clean' ? 1 : o === 'helped' ? .5 : 0 });
   });
 }
 export const answeredToday = (s: AppState, course?: CourseId) => { const t = today(); let n = 0; for (let i = s.log.length - 1; i >= 0 && s.log[i].at >= t; i--) if (s.log[i].kind === 'ov' && (!course || s.log[i].course === course)) n++; return n; };

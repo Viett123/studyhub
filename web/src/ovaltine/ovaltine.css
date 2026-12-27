@@ -195,6 +195,7 @@
 .ar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ar-round{flex:1;min-width:120px}.ar-round>span{display:flex;gap:8px;font-size:13px;color:var(--muted);margin-bottom:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.ar-round b{color:var(--ink);font-weight:600}
 .ar-tag{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 14px;font-size:14.5px;color:var(--muted);animation:ov-in .2s var(--ease)}
+.ar-line{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;margin:0 0 14px}.ar-line .ar-tag{margin:0}.ar-wait{display:flex;align-items:center;gap:12px;margin:0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.ar-wait b{color:var(--amber);font-weight:640}
 .ar-tag b{font-size:13px;font-weight:640;border-radius:99px;padding:3px 12px;background:var(--wash);color:var(--accent)}
 .k-review .ar-tag b,.k-again .ar-tag b{background:var(--amber-wash);color:var(--amber)}
 .k-boss .ar-tag b{background:var(--ink);color:var(--bg)}.k-boss .ov-question{border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 24px 24px;background:var(--sheet)}

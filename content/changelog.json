@@ -475,5 +475,22 @@
    "Click an empty spot or a link in the sidebar on a computer and a small cat comes to chase your mouse"
   ],
   "v": "1.27.0"
+ },
+ {
+  "n": 32,
+  "date": "2026-12-27",
+  "title": "Wrong answers come back much sooner",
+  "parts": [
+   "Ovaltine",
+   "Algebra",
+   "Calculus"
+  ],
+  "items": [
+   "Arena: what you get wrong comes back after about 6 questions instead of 20 or more, and keeps coming back until you get it right at the first try",
+   "Wrong first and then right now counts as wrong, in Arena, in the chapters and in Fix your mistakes",
+   "Arena shows how many questions wait for review and when the next ones come, with a Review now button",
+   "Questions you got wrong in the last two days are added to your reviews"
+  ],
+  "v": "1.27.1"
  }
 ]

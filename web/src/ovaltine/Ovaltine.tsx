@@ -29,7 +29,7 @@ function InCourse({ c, a, mode, arg, course }: { c: CourseId; a?: string; mode?:
   if (a === 'see') return <MovePage c={c} id={mode} />;
   if (err) return <div className="page ov"><h1 className="ov-h">The questions did not load</h1><p className="ov-lead">Check your connection and refresh the page.</p></div>;
   if (!deck) return <div className="loading"><span /><span /><span /></div>;
-  if (a === 'arena' || (a === 'go' && mode === 'mix')) return <Arena key={mode} deck={deck} course={c} exam={exam} pickFocus={mode === 'focus'} />;
+  if (a === 'arena' || (a === 'go' && mode === 'mix')) return <Arena key={mode} deck={deck} course={c} exam={exam} pickFocus={mode === 'focus'} startReview={mode === 'review'} />;
   if (a === 'sprint') return <Sprint deck={deck} course={c} exam={exam} />;
   if (a === 'go' && mode) return <Session key={mode + arg} deck={deck} course={c} mode={mode} arg={arg || ''} exam={exam} />;
   if (a === 'paper' && mode && deck.chapters[+mode]?.exam) return <Paper key={mode} deck={deck} course={c} c={+mode} exam={exam} />;
@@ -66,7 +66,7 @@ function CoursePage({ deck, c, course }: { deck: Deck; c: CourseId; course?: Cou
 
     <ArenaDoor deck={deck} course={c} />
     <div className="ov-two"><section><h2>3-minute sprint</h2><p>Short questions against the clock.{best ? ` Your best is ${best} right.` : ''}</p><a className="btn" href={href(`/ovaltine/${c}/sprint`)}>Start a sprint</a></section>
-      <section><h2>Fix your mistakes</h2><p>{fix ? `${fix} question${fix === 1 ? '' : 's'} you missed and have not put right yet.` : 'Nothing to fix. Questions you miss wait here until you get them right.'}</p>{fix > 0 && <a className="btn" href={href(`/ovaltine/${c}/go/fix`)}>Fix {Math.min(fix, 15)} now</a>}</section></div>
+      <section><h2>Fix your mistakes</h2><p>{fix ? `${fix} question${fix === 1 ? '' : 's'} you got wrong and have not got right at the first try since.` : 'Nothing to fix. Questions you get wrong wait here until you get them right at the first try.'}</p>{fix > 0 && <a className="btn" href={href(`/ovaltine/${c}/go/fix`)}>Fix {Math.min(fix, 15)} now</a>}</section></div>
 
     <TopicMap deck={deck} course={c} />
 
