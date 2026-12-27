@@ -492,5 +492,19 @@
    "Questions you got wrong in the last two days are added to your reviews"
   ],
   "v": "1.27.1"
+ },
+ {
+  "n": 33,
+  "date": "2026-12-27",
+  "title": "Rotation question accepts (−v₁, −v₂)",
+  "parts": [
+   "Ovaltine",
+   "Algebra"
+  ],
+  "items": [
+   "\"Find T(T(v))\" now accepts the answer as a pair or as −v",
+   "A list in brackets where one value is expected gets a clear message instead of \"A bracket is not closed\""
+  ],
+  "v": "1.27.2"
  }
 ]

@@ -2,7 +2,7 @@ import { clean, ev, MathError, parseTokens, same, size, tokens, vars, type N, ty
 
 /** How one blank is checked. Built once per card by tools/ovaltine/build.mjs. */
 export type Spec =
-  | { t: 'x'; v: string; mod?: number; anti?: 1 | 2; deg?: 1; tol?: number; le?: 1; nc?: 1; dec?: 1; fn?: string }   // number or formula
+  | { t: 'x'; v: string; mod?: number; anti?: 1 | 2; deg?: 1; tol?: number; le?: 1; nc?: 1; dec?: 1; fn?: string; or?: string }   // number or formula; or = the same answer written as a pair, like (-v_1, -v_2) for -v
   | { t: 'none' }                                                    // does not exist / undefined
   | { t: 'txt'; v: string }                                          // letters or digits, compared as text
   | { t: 'cyc'; v: string }                                          // permutation in cycle notation
@@ -175,6 +175,12 @@ const squash = (t: Tok[]) => t.map(x => x.v ?? x.t).join(' ');
 export const comma = (tex: string) => tex.replace(/(\d)\s*(?:\{,\}|,)\s*(\d)/g, '$1.$2');
 
 export function checkPart(s: Spec, g: Given, qMath: string[] = []): Result {
+  if (s.t === 'x' && s.or) { const a = one(s, g, qMath); if (a.ok || !pair(g)) return a; return one({ t: 'tup', v: s.or }, g, qMath); }
+  return one(s, g, qMath);
+}
+/** Something like (1, 2), typed as one group? */
+const pair = (g: Given) => { if (typeof g !== 'string') return false; const t = stripEq(tokens(comma(g))); return splitTop(t, ',').length > 1 || (wrapped(t) && splitTop(t.slice(1, -1), ',').length > 1); };
+function one(s: Spec, g: Given, qMath: string[]): Result {
   try {
     if (s.t === 'none') return { ok: g === 'DNE' }; if (g === 'DNE') return { ok: false };
     if (s.t === 'txt') { const u = plainTxt(g as string || ''); if (!u) throw new MathError('Type an answer first.'); const c = plainTxt(s.v); if (u === c) return { ok: true }; let n = 0; for (let i = 0; i < c.length; i++) if (u[i] === c[i]) n++; return { ok: false, near: u.length !== c.length ? `${c.length} characters are expected (without spaces), you gave ${u.length}.` : n ? `${n} of ${c.length} characters are right.` : undefined }; }
@@ -199,8 +205,8 @@ export function checkPart(s: Spec, g: Given, qMath: string[] = []): Result {
       return { ok: false, cells, near: `${n} of ${tot} entries are right.` };
     }
     if (s.t === 'x') {
-      const raw = (g as string) || '';
-      const ut = subs(tokens(comma(raw)), s.v), u = parseTokens(stripEq(ut), s.fn), c = parseTokens(tokens(s.v), s.fn);
+      const raw = (g as string) || ''; if (!s.fn && wrapped(stripEq(tokens(raw))) && pair(g)) throw new MathError('One value is expected here, not several in brackets.');
+      const ut = subs(tokens(comma(raw)), s.v + (s.or || '')), u = parseTokens(stripEq(ut), s.fn), c = parseTokens(tokens(s.v), s.fn);
       if (s.nc) { const a = evM(u, MATS), b = evM(c, MATS); if (a.every((x, i) => Math.abs(x - b[i]) < 1e-9)) return size(u) < size(c) - 2 && size(u) < 8 ? { ok: false, need: 'That is right, but it is not expanded yet.' } : { ok: true }; const w = same(u, c); return { ok: false, near: w.ok ? 'For matrices AB and BA are different, so you cannot combine them.' : w.near }; }
       if (s.deg) { const a = ev(u), b = ev(c); const inDeg = ut.some(x => x.t === 'circ') ? a * 180 / Math.PI : a; if (Math.abs(inDeg - b) < .06 || Math.abs(a - b * Math.PI / 180) < 1e-3) return { ok: true }; return { ok: false, near: Math.abs(((inDeg - b) % 360 + 360) % 360) < .06 ? 'Right direction, but give the angle between 0 and 360 degrees.' : undefined }; }
       if (s.dec && ut.some(x => x.t === 'sqrt' || x.t === '^')) return { ok: false, need: 'Give the decimal number here.' };
@@ -220,7 +226,7 @@ export function checkPart(s: Spec, g: Given, qMath: string[] = []): Result {
       const M = vs.map(x => { if (x.t !== 'tup') throw new MathError('Write each vector as (1, 0, 2), separated by commas.'); return x.v.map(num); });
       return sameSpan(M, s.v.map(r => r.map(c => ev(parseTokens(tokens(c))))), !!s.gen);
     }
-    let ut = stripEq(tokens(g as string)); if (s.t === 'tup' && s.by) ut = ut.map(x => x.t === '*' ? { t: ',' } : x); let u = readValue(ut), c = readValue(tokens(s.v));
+    let ut = subs(stripEq(tokens(g as string)), s.v); if (s.t === 'tup' && s.by) ut = ut.map(x => x.t === '*' ? { t: ',' } : x); let u = readValue(ut), c = readValue(tokens(s.v));
     if (s.t === 'ivl' && c.t !== 'ivl') c = { t: 'ivl', v: toIvl(c) };
     return sameValue(u, c);
   } catch (e) { if (e instanceof MathError) return { ok: false, need: e.message }; throw e; }

@@ -63,3 +63,5 @@ Object.assign(FIX, {
 const gen = { b: [['x_1 =', '-1-4x_4'], ['x_2 =', '6-2x_4'], ['x_3 =', '2-3x_4']], c: [['x_1 =', '-2-6x_2-4x_5'], ['x_3 =', '1-3x_5'], ['x_4 =', '2-5x_5']], d: [['x_1 =', '7-2x_2-3x_4'], ['x_3 =', '1'], ['x_5 =', '2']] };
 for (const p of ['la', 'ls']) { for (const k in gen) FIX[`${p}-04${k}`] = more(xs(...gen[k])); FIX[p + '-05b'] = xs(['x =', '-\\frac17-\\frac37z'], ['y =', '\\frac17-\\frac47z']); FIX[p + '-05c'] = xs(['x =', '\\frac13-\\frac{11}{3}t-\\frac53w'], ['y =', '\\frac13+\\frac73t+\\frac13w'], ['z =', '1-7t']); }
 FIX['nt-11a'].p[0].l = '(s, t)\\text{ with }5s+11t=\\gcd(5,11):';
+// T(T(v)): the vector letter or the pair of coordinates
+for (const p of ['la-64', 'lm-06']) { FIX[p + 'a'] = one('T(T(v)) =', x('v', { or: '(v_1, v_2)' })); FIX[p + 'c'] = one('T(T(v)) =', x('-v', { or: '(-v_1, -v_2)' })); }
