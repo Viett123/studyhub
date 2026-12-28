@@ -1,5 +1,5 @@
 import { FormatsPage } from './components/Formats';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type MouseEvent as Click } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course } from './lib/types';
 import { courseIndex, loadCourse, loadState, useAppState, isLoaded } from './lib/store';
@@ -20,6 +20,7 @@ import { CalendarPage } from './pages/Calendar';
 import { NoticesPage, useUnreadNotices } from './pages/Notices';
 import { PALETTES, DARK } from './lib/palettes';
 import { MasteryDots, Ring, Kbd } from './components/ui';
+import { PetBar } from './components/PetBar';
 import { UpdateToast, WhatsNew } from './components/UpdateToast';
 
 const Ovaltine = lazy(() => import('./ovaltine/Ovaltine')); // loaded only when opened: it brings its own maths input
@@ -30,18 +31,13 @@ function setTheme(k: string) {
   try { localStorage.setItem('guide-theme', JSON.stringify(k)); } catch { }
 }
 
-/** A click anywhere in the sidebar brings out the cat (mouse or pen only, and not if the system asks for less motion). */
-const callCat = (e: Click<HTMLElement>) => {
-  if (!e.detail || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const side = e.currentTarget, x = e.clientX, y = e.clientY; import('./lib/sidecat').then(m => m.call(side, x, y)).catch(() => { });
-};
-
 export default function App() {
   const route = useRoute();
   const s = useAppState();
   const [courses, setCourses] = useState<Course[] | null>(null);
   const [search, setSearch] = useState(false);
   const [side, setSide] = useState(false);
+  const sideRef = useRef<HTMLElement>(null);
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('hub2-side') === 'closed'; } catch { return false; } });
   const toggleSide = () => { if (matchMedia('(max-width: 820px)').matches) setSide(x => !x); else setCollapsed(c => { try { localStorage.setItem('hub2-side', c ? 'open' : 'closed'); } catch { } return !c; }); };
   useEffect(() => { loadState(); courseIndex().then((ix: { id: string }[]) => Promise.all(ix.map(c => loadCourse(c.id)))).then(setCourses); }, []);
@@ -91,7 +87,7 @@ export default function App() {
 
   return (
     <div className={'app' + (side ? ' side-open' : '') + (collapsed ? ' side-collapsed' : '')}>
-      <aside className="side" aria-label="Courses" onClick={callCat}>
+      <aside className="side" aria-label="Courses" ref={sideRef}>
         {side && <button className="side-close" onClick={() => setSide(false)} aria-label="Close sidebar">✕</button>}
         <a className="brand" href="#/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden><rect width="32" height="32" rx="8" className="b-bg" /><path d="M9 11h14M9 16h10M9 21h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="b-ln" /></svg><span>Study Hub</span></a>
         <nav className="snav">
@@ -125,6 +121,7 @@ export default function App() {
             {c.id === course?.id && <ModuleTree course={c} tid={topic?.id} />}
           </li>)}</ul>
         </>}
+        <PetBar side={sideRef} />
         <ThemePicker />
         <Version />
       </aside>

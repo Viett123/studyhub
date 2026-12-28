@@ -1,0 +1,40 @@
+/* The sidebar pets. Only transforms move. */
+.pet{position:fixed;left:0;top:0;z-index:46;width:52px;height:44px;margin:-40px 0 0 -26px;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;will-change:transform;contain:layout style;--fur:#e09a55;--fur2:#c67c39;--cream:#fbe8d0;--dot:#2c2320}
+.pet svg{display:block;width:100%;height:100%;overflow:visible;transition:scale .15s}
+.pet .turn{transform-origin:50% 50%}
+.pet g[data-p]{display:none}.pet[data-pose=held] g[data-p=run]{display:inline}.pet[data-pose=run] g[data-p=run],.pet[data-pose=sit] g[data-p=sit],.pet[data-pose=nap] g[data-p=nap]{display:inline}
+.pet .f{fill:var(--fur)}.pet .f2{fill:var(--fur2)}.pet .c{fill:var(--cream)}.pet .d{fill:var(--dot)}.pet .p{fill:#e58a86}
+.pet .l{fill:none;stroke:var(--fur);stroke-width:5;stroke-linecap:round}.pet .l.b{stroke:var(--fur2)}.pet .s{fill:none;stroke:var(--fur2);stroke-width:2.4;stroke-linecap:round}.pet .m{fill:none;stroke:var(--dot);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pet .leg{transform-box:fill-box;transform-origin:50% 0}
+.pet[data-pose=run] .leg{animation:pet-leg .3s ease-in-out infinite alternate}.pet[data-pose=run] .leg.o{animation-direction:alternate-reverse}
+.pet[data-pose=run] .bob{animation:pet-bob .15s ease-in-out infinite alternate}.pet[data-pose=run] .tail{transform-origin:12px 28px;animation:pet-tail .3s ease-in-out infinite alternate}
+.pet .blink{transform-box:fill-box;transform-origin:50% 50%;animation:pet-blink 3.6s 3}
+.pet .wag{transform-origin:42px 46px;animation:pet-wag 1.6s ease-in-out 3 alternate}
+.pet .z{font:700 11px var(--font-ui,sans-serif);fill:var(--muted,#789);opacity:0;animation:pet-z 2.4s ease-out 4}
+.pet .heart{opacity:0;fill:#e5686b}.pet.hop .heart{animation:pet-heart .9s ease-out}.pet.hop svg{animation:pet-hop .42s cubic-bezier(.3,.7,.4,1)}
+.pet.in svg{animation:pet-in .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pet-leg{from{transform:rotate(34deg)}to{transform:rotate(-34deg)}}@keyframes pet-bob{to{transform:translateY(-1.6px)}}@keyframes pet-tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes pet-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes pet-wag{to{transform:rotate(-14deg)}}@keyframes pet-z{0%{opacity:0;transform:translate(0,4px)}35%{opacity:1}100%{opacity:0;transform:translate(7px,-13px)}}
+@keyframes pet-heart{0%{opacity:0;transform:translateY(4px)}25%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}@keyframes pet-hop{40%{transform:translateY(-13px)}}@keyframes pet-in{from{transform:scale(.2);opacity:0}}
+/* one colour set per animal */
+.pet[data-kind=dog]{--fur:#b9875a;--fur2:#7d5637}
+.pet[data-kind=turtle]{--fur:#8cbf6a;--fur2:#2f6b4a;--cream:#ecdfa6}
+.pet[data-kind=slime]{--fur:#6fc6d9;--fur2:#5aa860;--cream:#d9f5fa}
+.pet[data-kind=hamster]{--fur:#dfa95f;--fur2:#b9823f}
+.pet .s2{fill:var(--fur2)}.pet[data-kind=turtle] .s{stroke:#8cbf6a}
+.pet[data-kind=turtle] .l{stroke-width:6}
+.pet .squish,.pet .breathe{transform-origin:32px 51px}
+.pet[data-pose=run] .squish{animation:pet-squish .3s ease-in-out infinite alternate}
+.pet .breathe{animation:pet-breathe 1.8s ease-in-out 4 alternate}
+@keyframes pet-squish{from{transform:scale(1.12,.86)}to{transform:translateY(-6px) scale(.92,1.1)}}@keyframes pet-breathe{to{transform:scale(1.04,.95)}}
+/* picked up: it dangles, swings and kicks */
+.pet.held{cursor:grabbing}
+.pet[data-pose=held] svg{transform-origin:50% 0;animation:pet-swing .55s ease-in-out infinite alternate}
+.pet[data-pose=held] .leg{animation:pet-leg .16s ease-in-out infinite alternate}.pet[data-pose=held] .leg.o{animation-direction:alternate-reverse}
+.pet[data-pose=held] .tail{transform-origin:12px 28px;animation:pet-tail .2s ease-in-out infinite alternate}
+.pet[data-pose=held] .squish{transform-origin:32px 10px;animation:pet-stretch .4s ease-in-out infinite alternate}
+@keyframes pet-swing{from{transform:rotate(-16deg) scale(1.12)}to{transform:rotate(16deg) scale(1.12)}}@keyframes pet-stretch{from{transform:scale(.86,1.16)}to{transform:scale(.94,1.28)}}
+.pet.land svg{animation:pet-land .3s ease-out}@keyframes pet-land{40%{transform-origin:50% 100%;transform:scale(1.2,.75)}}
+.pet .say{position:absolute;left:50%;bottom:100%;translate:-50% 0;font:650 11px var(--font-ui,sans-serif);color:var(--muted,#789);white-space:nowrap;pointer-events:none;opacity:0}
+.pet.hop .say{animation:pet-say 1.1s ease-out}@keyframes pet-say{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.pet.bounce svg{animation:pet-hop .42s cubic-bezier(.3,.7,.4,1)}

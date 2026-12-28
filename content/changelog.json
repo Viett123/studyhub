@@ -575,5 +575,6 @@
    "Videos have parts you can jump to. Intro CS videos stop once and ask you a question",
    "Ask my teacher: copies a question with your work and where you got stuck, ready to paste into Claude"
   ]
- }
+ },
+ {"n": 38, "date": "2026-12-28", "title": "Sidebar pets", "parts": ["All courses"], "items": ["Five pets: cat, dog, turtle, slime and hamster. Switch them on or off and pick one at the bottom of the sidebar", "Your pet follows the mouse in the sidebar. Click to make it sit, click again to pat it", "Pick it up and drop it anywhere. Outside the sidebar it stays there and plays; drop it back on the sidebar to have it follow you again"], "v": "2.1.0"}
 ]
