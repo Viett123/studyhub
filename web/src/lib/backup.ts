@@ -34,11 +34,11 @@ const byTime = <T extends { at: number }>(l: T[]) => l.sort((x, y) => x.at - y.a
 export function merge(a: AppState, b: AppState): AppState {
   return {
     ...b, ...a,
-    topics: both(a.topics, b.topics, (x, y) => { const late = (y.exAt || 0) > (x.exAt || 0) ? y : x, early = late === x ? y : x, best = [x.matchBest, y.matchBest].filter((n): n is number => n !== undefined); return { ...early, ...late, opened: Math.max(x.opened || 0, y.opened || 0) || undefined, seen: { ...x.seen, ...y.seen }, ex: { ...early.ex, ...late.ex }, ...(best.length ? { matchBest: Math.max(...best) } : {}) }; }),
+    topics: both(a.topics, b.topics, (x, y) => { const late = (y.exAt || 0) > (x.exAt || 0) ? y : x, early = late === x ? y : x, best = [x.matchBest, y.matchBest].filter((n): n is number => n !== undefined); return { ...early, ...late, opened: Math.max(x.opened || 0, y.opened || 0) || undefined, seen: { ...x.seen, ...y.seen }, ex: { ...early.ex, ...late.ex }, ...(x.helped || y.helped ? { helped: { ...early.helped, ...late.helped } } : {}), ...(best.length ? { matchBest: Math.max(...best) } : {}) }; }),
     cards: both(a.cards, b.cards, newest), mcq: both(a.mcq, b.mcq, newest), ov: both(a.ov, b.ov, newest),
     arena: both(a.arena, b.arena, (x, y) => y.n > x.n ? y : x), ovBest: both(a.ovBest, b.ovBest, Math.max), watched: both(a.watched, b.watched, Math.max), past: both(a.past, b.past, x => x),
     mocks: byTime(join(a.mocks, b.mocks, x => x.at + x.course + x.id)), log: byTime(join(a.log, b.log, x => x.at + x.course + x.kind)), mistakes: byTime(join(a.mistakes, b.mistakes, x => x.at + x.text)), focus: byTime(join(a.focus, b.focus, x => String(x.at))),
-    notes: both(a.notes, b.notes, (x, y) => join(x, y, n => n.text)), ovFlags: join(a.ovFlags, b.ovFlags, x => x.id)
+    notes: both(a.notes, b.notes, (x, y) => join(x, y, n => n.text)), ovFlags: join(a.ovFlags, b.ovFlags, x => x.id), conf: byTime(join(a.conf, b.conf, x => x.at + x.id))
   };
 }
 /** Puts a file in place. What was here before is kept, so one click can undo it. */

@@ -31,6 +31,7 @@ export function update(fn: (s: AppState) => void) {
   const next: AppState = structuredClone(state); fn(next);
   if (next.log.length > 4000) next.log = next.log.slice(-3000);
   if (next.mistakes.length > 500) next.mistakes = next.mistakes.slice(-400);
+  if (next.conf && next.conf.length > 1200) next.conf = next.conf.slice(-1000);
   state = next; emit(); save();
 }
 /** Swaps in a whole progress file and waits until it is stored. */

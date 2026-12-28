@@ -10,6 +10,9 @@ import { Today, ProgressPage } from './pages/Today';
 import { CourseHome } from './pages/CourseHome';
 import { Lesson } from './pages/Lesson';
 import { CardsPage, MatchPage, PracticePage, MocksPage, LabPage, RunPage } from './pages/Study';
+import { ClassPage } from './pages/Class';
+import { ExamCheckPage } from './pages/ExamCheck';
+import { SessionPage } from './pages/Session';
 import { VideosPage } from './components/MicroVideos';
 import { setMathCourse } from './lib/mathtext';
 import { TimerClock } from './components/Timer';
@@ -57,7 +60,7 @@ export default function App() {
   const course = r0 === 'c' ? courses?.find(c => c.id === cid) : undefined;
   const byExam = (courses || []).slice().sort((a, b) => a.exam.localeCompare(b.exam));
   const current = byExam.filter(c => !isPast(s, c)), past = byExam.filter(c => isPast(s, c));
-  const topic = course && r2 === 't' ? course.topics.find(t => t.id === tid) : undefined;
+  const topic = course && (r2 === 't' || r2 === 'learn') ? course.topics.find(t => t.id === tid) : undefined;
 
   setMathCourse(r0 === 'c' ? cid : undefined);
   let page: React.ReactNode = <div className="loading"><span /><span /><span /></div>;
@@ -66,11 +69,14 @@ export default function App() {
     else if (r0 === 'progress') page = <ProgressPage courses={courses} />;
     else if (r0 === 'calendar') page = <CalendarPage courses={courses} />;
     else if (r0 === 'past') page = <PastPage courses={courses} />;
+    else if (r0 === 'session') page = <SessionPage courses={courses} id={cid} />;
     else if (r0 === 'notices') page = <NoticesPage courses={courses} />;
     else if (r0 === 'ovaltine') page = <Suspense fallback={page}><Ovaltine route={route} courses={courses} /></Suspense>;
     else if (r0 === 'c' && course) {
       if (!r2) page = <CourseHome course={course} />;
       else if (r2 === 't' && topic) page = <Lesson course={course} topic={topic} />;
+      else if (r2 === 'learn' && course.topics.some(t => t.id === tid && !t.tutorial)) page = <ClassPage key={cid + tid!} course={course} topic={course.topics.find(t => t.id === tid)!} />;
+      else if (r2 === 'check') page = <ExamCheckPage course={course} />;
       else if (r2 === 'videos') page = <VideosPage course={course} vid={tid} />;
       else if (r2 === 'cards') page = <CardsPage course={course} />;
       else if (r2 === 'match') page = <MatchPage course={course} />;
@@ -90,6 +96,7 @@ export default function App() {
         <a className="brand" href="#/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden><rect width="32" height="32" rx="8" className="b-bg" /><path d="M9 11h14M9 16h10M9 21h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="b-ln" /></svg><span>Study Hub</span></a>
         <nav className="snav">
           <a href="#/" className={!r0 ? 'on' : ''}><span className="ic">◎</span>Today</a>
+          <a href="#/session" className={r0 === 'session' ? 'on' : ''}><span className="ic">▷</span>Study session</a>
           <a href="#/calendar" className={r0 === 'calendar' ? 'on' : ''}><span className="ic">▤</span>Calendar</a>
           <a href="#/progress" className={r0 === 'progress' ? 'on' : ''}><span className="ic">▦</span>Progress</a>
           <a href="#/notices" className={r0 === 'notices' ? 'on' : ''}><span className="ic">!</span>Notices{unread > 0 && <span className="nt-badge" aria-label={unread + ' new'}>{unread}</span>}</a>

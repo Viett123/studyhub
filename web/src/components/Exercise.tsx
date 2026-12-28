@@ -7,6 +7,8 @@ import { plain, tkey, bodyHTML } from '../lib/learn';
 import { update, useAppState } from '../lib/store';
 import { F, Html } from './ui';
 import type { Given } from '../answer/kinds';
+import { copy } from '../ovaltine/copy';
+import { forTeacher } from '../lib/teacher';
 
 const AnswerBox = lazy(() => import('../answer/AnswerBox')); // brings its own maths input, so it loads only when an exercise needs it
 /** Mounts its content only when it comes near the screen: a lesson can hold many answer boxes. */
@@ -44,11 +46,11 @@ export function Walkthrough({ walk, shown, onShow }: { walk: Walk; shown: number
 
 /** An exercise with a built-in coach: try it, then check your work one step at a time.
  *  The first step that does not match is recorded, so the mistake log says where you went wrong. */
-export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; course: string; topic: string; level?: number }) {
+export function Exercise({ ex, i, course, topic, level, slot = 'ex', onGrade }: { ex: Ex; i: number; course: string; topic: string; level?: number; /** a separate sheet of paper: a class or drill starts clean, the lesson keeps what you wrote there */ slot?: string; onGrade?: (g: number, alone: boolean) => void }) {
   const s = useAppState();
   const prev = s.topics[tkey(course, topic)]?.ex?.[String(i)];
   // what you typed / revealed survives a refresh; it resets only if this question is edited
-  const sid = `ex:${course}:${topic}:${i}`;
+  const sid = `${slot}:${course}:${topic}:${i}`;
   const sig = useMemo(() => sigOf([ex.q, ex.a]), [ex]);
   const saved = useMemo(() => readSaved<any>(sid, sig) || {}, [sid, sig]);
   const [attempt, setAttempt] = useState<string>(saved.attempt || '');
@@ -61,6 +63,8 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
   const [mode, setMode] = useState<null | 'steps' | 'full' | 'walk'>(saved.mode || null);
   const [wk, setWk] = useState<number>(saved.wk || 1);
   const [k, setK] = useState<number>(saved.k || 0);
+  const [helped, setHelped] = useState<boolean>(!!saved.helped); // the walkthrough was open before you solved it
+  const [copied, setCopied] = useState(false);
   const [stuck, setStuck] = useState<number | null>(saved.stuck ?? null);
   const [wrongAt, setWrongAt] = useState<number | null>(saved.wrongAt ?? null);
   // exercises whose answer is MIPS code get a live runner
@@ -70,14 +74,15 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
   const [showModel, setShowModel] = useState<boolean>(!!saved.showModel);
   useEffect(() => {
     const custom = start && suggested && JSON.stringify(start) !== JSON.stringify(suggested) ? start : undefined;
-    writeSaved(sid, sig, attempt || hints || mode || custom || given ? { attempt, given: given || undefined, tries: tries || undefined, solved: solved || undefined, hints, mode, k, stuck, wrongAt, start: custom, showModel: showModel || undefined, wk: wk > 1 ? wk : undefined } : null);
-  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt, start, showModel, suggested, wk, given, tries, solved]);
+    writeSaved(sid, sig, attempt || hints || mode || custom || given ? { attempt, given: given || undefined, tries: tries || undefined, solved: solved || undefined, hints, mode, k, stuck, wrongAt, helped: helped || undefined, start: custom, showModel: showModel || undefined, wk: wk > 1 ? wk : undefined } : null);
+  }, [sid, sig, attempt, hints, mode, k, stuck, wrongAt, start, showModel, suggested, wk, given, tries, solved, helped]);
   const hl = ex.hint ? (Array.isArray(ex.hint) ? ex.hint : [ex.hint]) : [];
   const ans = Array.isArray(ex.a) ? ex.a : [ex.a];
   const done = mode === 'steps' && k >= ans.length;
   function grade(g: number, at?: number | null) {
+    const alone = g === 1 && !hints && !helped && mode !== 'walk'; onGrade?.(g, alone);
     update(st => {
-      const kk = tkey(course, topic); const t = (st.topics[kk] ||= { opened: Date.now() }); (t.ex ||= {})[String(i)] = g; t.exAt = Date.now();
+      const kk = tkey(course, topic); const t = (st.topics[kk] ||= { opened: Date.now() }); (t.ex ||= {})[String(i)] = g; t.exAt = Date.now(); if (g === 1 && !alone) (t.helped ||= {})[String(i)] = 1; else if (t.helped) delete t.helped[String(i)];
       st.log.push({ at: Date.now(), course, kind: 'ex', topic, ok: g });
       if (g < 1) st.mistakes.push({ at: Date.now(), course, topic, text: plain(ex.q).slice(0, 200) + (at != null ? ` — went wrong at step ${at + 1}: ${plain(typeof ans[at] === 'string' ? ans[at] : '(diagram step)').slice(0, 120)}` : '') + (attempt ? ` — my attempt: ${attempt.slice(0, 120)}` : '') });
     });
@@ -95,7 +100,7 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
         {level != null && <span className={'lvl l' + level} title="Difficulty level 1–5">L{level}</span>}
         {ex.src && <span className="src">{ex.src}</span>}
         {ex.board && <span className="src">board</span>}
-        {prev != null && <span className="ex-prev">{prev === 1 ? 'Solved' : prev === 0 ? 'Missed last time' : 'Partly'}</span>}
+        {prev != null && <span className="ex-prev">{prev === 1 ? (s.topics[tkey(course, topic)]?.helped?.[String(i)] ? 'Solved with help' : 'Solved') : prev === 0 ? 'Missed last time' : 'Partly'}</span>}
       </div>
       <F s={ex.q} as="div" className="ex-q" />
       {ex.pre && <Html html={bodyHTML([ex.pre])} className="ex-pre body" />}
@@ -105,16 +110,17 @@ export function Exercise({ ex, i, course, topic, level }: { ex: Ex; i: number; c
         <StartEditor value={start} onChange={setStart} onReset={() => setStart(suggested)} />
         <CodeRunner code={attempt} start={start} title="Your code" />
       </> : boxes ? <><Near><AnswerBox parts={boxes} note={ex.pn} given={given} onGiven={setGiven} tries={tries} solved={solved} onTry={() => setTries(t => t + 1)}
-        onSolved={() => { if (!solved) { setSolved(true); grade(tries || hints || mode ? .5 : 1); } }} onAgain={() => { setGiven(null); setTries(0); setSolved(false); setHints(0); reset(); }}
+        onSolved={() => { if (!solved) { setSolved(true); grade(tries || hints || mode ? .5 : 1); } }} onAgain={() => { setGiven(null); setTries(0); setSolved(false); setHints(0); setHelped(false); reset(); }}
         actions={!notes && !solved && <button type="button" className="btn ghost sm" onClick={() => setNotes(true)}>Write notes</button>} /></Near>
         {notes && <textarea className="ex-try ex-notes" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Your working…" />}</>
       : <textarea className="ex-try" rows={2} value={attempt} onChange={e => setAttempt(e.target.value)} placeholder="Work it out on paper or here first…" />}
       {!mode && <div className="ex-actions">
         {hints < hl.length && <button className="btn ghost" onClick={() => setHints(h => h + 1)}>{hl.length > 1 ? `Hint ${hints + 1} of ${hl.length}` : 'Hint'}</button>}
-        {ex.walk && <button className="btn ghost" onClick={() => setMode('walk')}>Walk me through it</button>}
+        {ex.walk && <button className="btn ghost" onClick={() => { setHelped(true); setMode('walk'); }}>Walk me through it</button>}
         <button className={'btn ' + (boxes ? 'ghost' : 'primary')} onClick={() => { setMode('steps'); setK(0); }}>{boxes ? 'Compare step by step' : 'Check my work step by step'}</button>
         <button className="btn ghost" onClick={() => setMode('full')}>Show full solution</button>
       </div>}
+      <button type="button" className="ask-teacher" onClick={async () => { setCopied(await copy(forTeacher({ course, topic, ex, attempt: attempt || (given ? given.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ; ') : ''), hints, stuck, seen: !!mode || solved }))); setTimeout(() => setCopied(false), 4000); }}>{copied ? 'Copied. Paste it into Claude.' : 'Ask my teacher'}</button>
       <AnimatePresence>
         {hints > 0 && !mode && <motion.div className="hints" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
           {hl.slice(0, hints).map((h, j) => <p key={j}>{hl.length > 1 && <b className="hint-n">Hint {j + 1}</b>}<F s={h} /></p>)}

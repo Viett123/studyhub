@@ -3,7 +3,8 @@ export type Item = any; // legacy body block (string | {h}|{table}|viz ...)
 export interface Walk { terms?: [string, string][]; steps: { t: string; b: string | Item | (string | Item)[] }[]; check?: string; trap?: string; }
 export interface Exercise { q: string; pre?: Item; hint?: string | string[]; a: string[] | string; key?: (string | Item)[]; walk?: Walk; src?: string; board?: boolean; p?: import('../answer/kinds').Part[]; /** p: answer boxes, pn: what to compare by hand. Written by tools/answers/build.mjs */ pn?: string; }
 /** A micro-lecture (about 2 minutes, one idea) and what to keep from it. */
-export interface Micro { id: string; src: string; title: string; part?: string; sec?: number; understand?: string; remember?: string[]; trap?: string; check?: [string, string]; }
+export interface Micro { id: string; src: string; title: string; part?: string; sec?: number; understand?: string; remember?: string[]; trap?: string; check?: [string, string];
+  ch?: [number, string][]; /** where each part starts (seconds, title) */ ask?: { t: number; q: string; o: string[]; why: string }[]; /** the video stops at t and asks; o[0] is right */ }
 export interface Topic {
   id: string; part: string; title: string; nutshell?: string;
   explain?: Item[]; example?: Item[]; exercises?: Exercise[]; tools?: string[]; real?: string | Item[]; visual?: Item[];
@@ -28,7 +29,9 @@ export interface Format { id: string; n: string; p: string; t: string[]; x?: str
 export interface CourseMeta { id: string; name: string; short: string; mono: string; hue: string; exam: string; time: string; len: number; topics: number; mcq: number; }
 
 export interface CardState { box: number; due: number; reps: number; lapses: number; last: number; o?: 'clean' | 'helped' | 'missed'; w?: 1; r?: number }
-export interface TopicState { opened?: number; seen?: Record<string, 1>; ex?: Record<string, number>; exAt?: number; matchBest?: number; }
+export interface TopicState { opened?: number; seen?: Record<string, 1>; ex?: Record<string, number>; exAt?: number; matchBest?: number; helped?: Record<string, 1>; /** solved, but with hints or the walkthrough open */ classAt?: number; /** class finished */ }
+/** c: 0 guess, 1 think so, 2 sure */
+export interface Conf { at: number; course: string; topic: string; id: string; q: string; a: string; c: 0 | 1 | 2; ok: 0 | 1 }
 export interface AppState {
   v: 1;
   topics: Record<string, TopicState>;      // key course:topic
@@ -45,5 +48,6 @@ export interface AppState {
   ovBest?: Record<string, number>;         // Ovaltine: best sprint, key course
   ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
   watched?: Record<string, number>; // videos watched to the end: key course:video id
+  conf?: Conf[]; // how sure you said you were, and whether you were right
   past?: Record<string, boolean>; // set by hand: true = in Past subjects, false = kept with the current courses
 }

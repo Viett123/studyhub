@@ -557,5 +557,23 @@
    "Your progress stays"
   ],
   "v": "1.30.0"
+ },
+ {
+  "n": 37,
+  "v": "2.0.0",
+  "date": "2026-12-28",
+  "title": "Study Hub 2.0: classes, study sessions and an exam check",
+  "parts": [
+   "All courses"
+  ],
+  "items": [
+   "Start class: any lesson, one thing on screen at a time. Warm-up, short parts with a question after each, a solved example, one you finish, then two on your own",
+   "You say how sure you are before you see an answer. Being sure and wrong puts that question first next time",
+   "Study session: about 15 minutes of old material mixed across lessons, then your next class",
+   "Exam check: every exercise in the course, and whether you solved it alone, with help, missed it or never tried it",
+   "Solving with hints or the walkthrough now counts as \"with help\"",
+   "Videos have parts you can jump to. Intro CS videos stop once and ask you a question",
+   "Ask my teacher: copies a question with your work and where you got stuck, ready to paste into Claude"
+  ]
  }
 ]

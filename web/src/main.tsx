@@ -8,6 +8,7 @@ import './styles/tokens.css';
 import './styles/legacy.css';
 import './styles/palettes.css';
 import './styles/app.css';
+import './styles/coach.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(<App />);

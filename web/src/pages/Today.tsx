@@ -5,6 +5,7 @@ import type { Course } from '../lib/types';
 import { cardsFor, courseStats, daysUntil, dueCards, isPast, mastery, plain, today, DAY, MASTERY_NAMES } from '../lib/learn';
 import { useAppState } from '../lib/store';
 import { ROADMAP, isoToday, todayPlan } from '../lib/roadmap';
+import { allExercises, nextLesson } from '../lib/coach';
 import { href } from '../lib/router';
 import { F, MasteryDots, Ring } from '../components/ui';
 import { PathToOvaltine } from '../ovaltine/PathToOvaltine';
@@ -16,6 +17,7 @@ export function Today({ courses }: { courses: Course[] }) {
   const upcoming = courses.filter(c => !isPast(s, c)).sort((a, b) => a.exam.localeCompare(b.exam));
   const nPast = courses.length - upcoming.length;
   const nextExam = upcoming[0];
+  const start = upcoming.find(c => c.id === plan?.course) || nextExam, cls = start && nextLesson(s, start), xs = start ? allExercises(s, start) : [];
   const due = useMemo(() => courses.filter(c => !isPast(s, c)).map(c => ({ c, n: dueCards(s, c).length })), [s, courses]);
   const weak = useMemo(() => {
     const c = plan ? byId[plan.course] : nextExam; if (!c) return [];
@@ -48,6 +50,12 @@ export function Today({ courses }: { courses: Course[] }) {
           </motion.a>); })}
       </section>
       {nPast > 0 && <p className="past-link"><a href="#/past">Past subjects ({nPast})</a></p>}
+
+      {start && <section className="startrow" aria-label="Start studying">
+        <a className="cta main" href={href('/session/' + start.id)}><small>Study session · about 15 min</small><b>Repeat old {start.short}, mixed</b></a>
+        {cls && <a className="cta" href={href(`/c/${start.id}/learn/${cls.id}`)}><small>Next class</small><b>{cls.id} · {plain(cls.title)}</b></a>}
+        <a className="cta" href={href(`/c/${start.id}/check`)}><small>Exam check</small><b>{xs.filter(r => r.st === 'alone').length} of {xs.length} exercises solved alone</b></a>
+      </section>}
 
       <PathToOvaltine />
 

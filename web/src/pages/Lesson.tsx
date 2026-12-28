@@ -75,6 +75,7 @@ export function Lesson({ course, topic }: { course: Course; topic: Topic }) {
           <div className="crumb"><a href={href('/c/' + course.id)}>{course.short}</a><span>›</span><span>{topic.part}</span></div>
           <h1><span className="tid">{topic.id}</span><F s={topic.title} /></h1>
           <div className="lesson-tools">
+            {!topic.tutorial && <a className="btn primary" href={href(`/c/${course.id}/learn/${topic.id}`)}>{ts?.classAt ? 'Take the class again' : 'Start class'}</a>}
             {tools.map(([id, label]) => <a key={id} className="btn ghost" href={href(`/c/${course.id}/lab?tool=${id}`)}>{label}</a>)}
           </div>
         </motion.header>

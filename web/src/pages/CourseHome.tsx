@@ -4,12 +4,14 @@ import { motion } from 'motion/react';
 import type { Course } from '../lib/types';
 import { cardsFor, courseStats, daysUntil, dueCards, isPast, mastery, plain, tkey, MASTERY_NAMES } from '../lib/learn';
 import { useAppState, isStatic, update } from '../lib/store';
+import { nextLesson } from '../lib/coach';
 import { href } from '../lib/router';
 import { F, MasteryDots, Ring } from '../components/ui';
 
 export function CourseTabs({ course, on }: { course: Course; on: string }) {
   const tabs: [string, string][] = [['', 'Lessons'], ['cards', 'Flashcards'], ['match', 'Nối từ'], ['practice', 'Practice'], ['mocks', 'Mock exams'], ['lab', 'Workbench']];
   if (course.topics.some(t => t.videos?.length || t.reel)) tabs.splice(1, 0, ['videos', 'Videos']);
+  if (course.topics.some(t => t.exercises?.length)) tabs.splice(1, 0, ['check', 'Exam check']);
   if (course.formats?.length) tabs.splice(1, 0, ['formats', 'Formats']);
   if (course.id === 'prog' && !isStatic()) tabs.splice(tabs.length - 1, 0, ['run', 'C runner']);
   return <nav className="ctabs" aria-label="Course sections">{tabs.map(([k, n]) => <a key={k} href={href(`/c/${course.id}${k ? '/' + k : ''}`)} className={on === k ? 'on' : ''} aria-current={on === k ? 'page' : undefined}>{n}{on === k && <motion.span layoutId="ctab-u" className="u" />}</a>)}</nav>;
@@ -39,7 +41,7 @@ export function CourseHome({ course }: { course: Course }) {
   const s = useAppState();
   const due = useMemo(() => dueCards(s, course).length, [s, course]);
   const ms = useMemo(() => Object.fromEntries(course.topics.map(t => [t.id, mastery(s, course.id, t, cardsFor(course.id, t))])), [s, course]);
-  const nextT = course.topics.find(t => !t.tutorial && ms[t.id] < 3 && (course.prereq[t.id] || []).every(p => (ms[p] ?? 3) >= 2)) || course.topics.find(t => ms[t.id] < 4);
+  const nextT = nextLesson(s, course);
   const last = s.last?.course === course.id ? course.topics.find(t => t.id === s.last!.topic) : undefined;
   const past = isPast(s, course);
   return (
@@ -49,7 +51,7 @@ export function CourseHome({ course }: { course: Course }) {
       <CourseTabs course={course} on="" />
       <div className="cta-row">
         {last && <a className="cta" href={href(`/c/${course.id}/t/${last.id}`)}><small>Continue</small><b>{last.id} · {plain(last.title)}</b></a>}
-        {!past && nextT && nextT !== last && <a className="cta" href={href(`/c/${course.id}/t/${nextT.id}`)}><small>Next by the roadmap</small><b>{nextT.id} · {plain(nextT.title)}</b></a>}
+        {nextT && <a className="cta main" href={href(`/c/${course.id}/learn/${nextT.id}`)}><small>Start the next class</small><b>{nextT.id} · {plain(nextT.title)}</b></a>}
         <a className={'cta' + (due ? ' due' : '')} href={href(`/c/${course.id}/cards`)}><small>Flashcards due</small><b>{due} card{due === 1 ? '' : 's'}</b></a>
       </div>
       {course.examNote && <F s={course.examNote} as="p" className="exam-note" />}

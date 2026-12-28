@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Course, Micro, Topic } from '../lib/types';
 import { href, go } from '../lib/router';
 import { update, useAppState } from '../lib/store';
-import { plain, tkey } from '../lib/learn';
+import { plain, shuffle, tkey } from '../lib/learn';
 import { CourseHeader, CourseTabs } from '../pages/CourseHome';
 import { F } from './ui';
 
@@ -14,12 +14,30 @@ export function videosOf(t: Topic): Micro[] {
   return t.reel ? [{ id: t.id, src: t.reel, title: plain(t.title) }] : [];
 }
 
-function Player({ course, v, onEnd, auto }: { course: string; v: Micro; onEnd?: () => void; auto?: boolean }) {
-  const done = useRef(false);
-  useEffect(() => { done.current = false; }, [v.src]);
+const pausesOn = () => { try { return localStorage.getItem('hub2-pauses') !== 'off'; } catch { return true; } };
+/** The question a video stops for. Answer it, then the video goes on. */
+function Stop({ a, go }: { a: NonNullable<Micro['ask']>[0]; go: () => void }) {
+  const [opts] = useState(() => shuffle(a.o)); const [pick, setPick] = useState<string | null>(null);
+  return <div className="vstop" role="dialog" aria-label="Question"><div className="vstop-in"><small>Your turn</small><F s={a.q} as="p" className="vstop-q" />
+    <div className="ask-opts">{opts.map(o => <button key={o} disabled={pick != null} className={pick == null ? '' : o === a.o[0] ? 'right' : o === pick ? 'wrong' : 'dim'} onClick={() => setPick(o)}><F s={o} /></button>)}</div>
+    {pick != null && <F s={(pick === a.o[0] ? '**Right.** ' : '**Not quite.** ') + a.why} as="p" />}
+    <button className={'btn' + (pick != null ? ' primary' : ' ghost')} onClick={go}>{pick != null ? 'Go on' : 'Skip'}</button></div></div>;
+}
+export function Player({ course, v, onEnd, auto }: { course: string; v: Micro; onEnd?: () => void; auto?: boolean }) {
+  const done = useRef(false), vid = useRef<HTMLVideoElement>(null), asked = useRef(new Set<number>());
+  const [stop, setStop] = useState<number | null>(null), [part, setPart] = useState(0), [on, setOn] = useState(pausesOn);
+  useEffect(() => { done.current = false; asked.current.clear(); setStop(null); setPart(0); }, [v.src]);
+  const tick = (x: HTMLVideoElement) => {
+    const t = x.currentTime; if (v.ch) { let k = 0; while (v.ch[k + 1] && v.ch[k + 1][0] <= t + .05) k++; setPart(k); }
+    if (on && !x.paused && !x.seeking) { const k = (v.ask || []).findIndex((a, j) => !asked.current.has(j) && t >= a.t - .45 && t < a.t + .6); if (k >= 0) { asked.current.add(k); x.pause(); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); setStop(k); } }
+  };
+  const jump = (t: number) => { const x = vid.current; if (!x) return; setStop(null); x.currentTime = t; x.play().catch(() => { }); };
   const seen = () => { if (done.current) return; done.current = true; update(s => { (s.watched ||= {})[tkey(course, v.id)] = Date.now(); }); };
-  return <video key={v.src} controls playsInline autoPlay={auto} preload="none" poster={v.src.replace(/\.mp4$/, '.jpg')} src={v.src}
-    onTimeUpdate={e => { const x = e.currentTarget; if (x.duration && x.currentTime > x.duration * .85) seen(); }} onEnded={() => { seen(); onEnd?.(); }} />;
+  return <div className="vbox"><div className="vwrap"><video ref={vid} key={v.src} controls playsInline autoPlay={auto} preload="none" poster={v.src.replace(/\.mp4$/, '.jpg')} src={v.src}
+    onTimeUpdate={e => { const x = e.currentTarget; tick(x); if (x.duration && x.currentTime > x.duration * .85) seen(); }} onEnded={() => { seen(); onEnd?.(); }} />
+    {stop != null && v.ask?.[stop] && <Stop key={stop} a={v.ask[stop]} go={() => { setStop(null); vid.current?.play().catch(() => { }); }} />}</div>
+    {v.ch && v.ch.length > 1 && <ol className="vch" aria-label="Parts of this video">{v.ch.map(([t, n], k) => <li key={k}><button className={k === part ? 'on' : ''} onClick={() => jump(t)}><small>{mmss(t)}</small><F s={n} /></button></li>)}</ol>}
+    {!!v.ask?.length && <label className="chk small muted"><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); try { localStorage.setItem('hub2-pauses', e.target.checked ? 'on' : 'off'); } catch { /* ignore */ } }} /> Stop the video and ask me questions</label>}</div>;
 }
 
 /** What the video taught: what it means, what to know for the exam, the usual trap, one question. */
@@ -34,6 +52,12 @@ function Notes({ v }: { v: Micro }) {
     {v.check && <div className="mv-n check"><h3>Quick self-check</h3><F s={v.check[0]} as="p" />
       {open ? <F s={v.check[1]} as="p" className="mv-a" /> : <button className="btn sm" onClick={() => setOpen(true)}>Show answer</button>}</div>}
   </div>;
+}
+
+/** After the video in a class: its exam-style question, answer hidden until you ask. */
+export function VideoCheck({ v }: { v: Micro }) {
+  const [open, setOpen] = useState(false); if (!v.check) return null;
+  return <div className="mv-notes one"><div className="mv-n check"><h3>Try this on paper</h3><F s={v.check[0]} as="p" />{open ? <F s={v.check[1]} as="p" className="mv-a" /> : <button className="btn sm" onClick={() => setOpen(true)}>I have an answer, show me</button>}</div></div>;
 }
 
 /** The Watch step of a lesson: one player, with a button per part when the lesson has several videos. */

@@ -243,6 +243,52 @@
      "check": [
       "Write −44 in 8-bit signed magnitude, one's complement and two's complement.",
       "+44 = 32 + 8 + 4 = 0010 1100. Signed magnitude: **1010 1100**. One's complement: **1101 0011**. Two's complement: 1101 0011 + 1 = **1101 0100**. Check: the leftmost bit counts −128, so −128 + 64 + 16 + 4 = −44."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Where does the minus go?"
+      ],
+      [
+       13.4,
+       "Spend one bit on the sign"
+      ],
+      [
+       34.0,
+       "What should −37 do?"
+      ],
+      [
+       59.8,
+       "Flip, then add 1"
+      ],
+      [
+       84.8,
+       "Write −37 in 8 bits"
+      ],
+      [
+       108.1,
+       "How far can 8 bits count?"
+      ],
+      [
+       126.8,
+       "Only the minus needs a flip"
+      ],
+      [
+       131.7,
+       "Flip, then add 1"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 131.7,
+       "q": "How is +5 written in 8-bit two's complement?",
+       "o": [
+        "0000 0101",
+        "1111 1011",
+        "1111 1010"
+       ],
+       "why": "Positive numbers are not flipped. 1111 1011 is −5."
+      }
      ]
     },
     {
@@ -261,6 +307,48 @@
      "check": [
       "Compute (−100) + (−40) in 8-bit two's complement. Is there overflow? Give the carry in and the carry out.",
       "−100 = 1001 1100, −40 = 1101 1000. Sum: 1 0111 0100, drop the 9th bit: 0111 0100 = **116**. Carry in = 0, carry out = 1: different, so **overflow**. Two negatives gave a positive, and −140 is below −128."
+     ],
+     "ch": [
+      [
+       0.0,
+       "A sum that turns negative"
+      ],
+      [
+       6.4,
+       "The answer has to fit"
+      ],
+      [
+       34.0,
+       "Watch the leftmost column"
+      ],
+      [
+       62.7,
+       "Compare carry in and carry out"
+      ],
+      [
+       90.9,
+       "23 + (−9)"
+      ],
+      [
+       103.2,
+       "The lost ninth bit is fine"
+      ],
+      [
+       110.4,
+       "Different carries: overflow"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 110.4,
+       "q": "You add two 8-bit numbers. A carry goes into the sign bit and a carry comes out of it. Overflow?",
+       "o": [
+        "No, the two carries are equal",
+        "Yes, a carry came out",
+        "Yes, there are nine bits now"
+       ],
+       "why": "Overflow only happens when the two carries differ. The ninth bit is dropped."
+      }
      ]
     }
    ]
@@ -413,6 +501,48 @@
      "check": [
       "A supermarket chain. Which discipline fits best, and why? (a) Designing the chip in the self-checkout machine. (b) Repairing the shop's Wi-Fi and tills. (c) Using sales data to decide what each shop should order.",
       "(a) **CE**: builds computer-based devices. (b) **IT**: keeps the technology running. (c) **IS**: uses information to reach a business goal."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Who builds a hospital's computers?"
+      ],
+      [
+       16.7,
+       "One heartbeat, six jobs"
+      ],
+      [
+       73.3,
+       "From wires to people"
+      ],
+      [
+       82.3,
+       "IT or IS?"
+      ],
+      [
+       100.3,
+       "CS or SE?"
+      ],
+      [
+       109.5,
+       "Which discipline?"
+      ],
+      [
+       129.3,
+       "From hardware to organisation"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 129.3,
+       "q": "A bank wants software that links its technology to how the business works. Which discipline?",
+       "o": [
+        "Information systems (IS)",
+        "Information technology (IT)",
+        "Software engineering (SE)"
+       ],
+       "why": "IS joins technology and business processes. IT looks at the technology first, SE at building large software."
+      }
      ]
     }
    ]
@@ -612,6 +742,48 @@
      "check": [
       "A chip has 100 million transistors. How many after 6 years (Moore, 18 months)? And what does a 5 billion dollar chip factory cost after 8 years (Rock)?",
       "6 years = 72 months, 72 ÷ 18 = 4 doublings: 100 million × 2⁴ = **1.6 billion**. 8 years = 2 doublings of 4 years: 5 × 2² = **20 billion dollars**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "From a room to a pocket"
+      ],
+      [
+       10.2,
+       "Always the same part: a switch"
+      ],
+      [
+       17.9,
+       "Each one fixes the last"
+      ],
+      [
+       63.3,
+       "Doubling, again and again"
+      ],
+      [
+       99.1,
+       "Six doublings is not times six"
+      ],
+      [
+       107.8,
+       "The price of the factory"
+      ],
+      [
+       114.0,
+       "Four switches, one law"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 114.0,
+       "q": "Transistors per chip double every 18 months. By what factor do they grow in 9 years?",
+       "o": [
+        "64",
+        "6",
+        "12"
+       ],
+       "why": "9 years = 108 months = 6 doublings, and 2⁶ = 64. Six doublings is not times six."
+      }
      ]
     }
    ]
@@ -822,6 +994,44 @@
      "check": [
       "\"1. Set x to 10. 2. Subtract 3 from x. 3. If x is not 0, go to step 2. 4. Print x.\" Is this an algorithm? Check all three conditions.",
       "**No.** The steps are clear and doable, but it does not terminate: x is 7, 4, 1, −2, ... and never exactly 0. Repair: \"if x > 0, go to step 2\". Then it stops at −2."
+     ],
+     "ch": [
+      [
+       0.0,
+       "A recipe for a robot"
+      ],
+      [
+       13.8,
+       "Three tests for a list of steps"
+      ],
+      [
+       69.1,
+       "Idea, text, machine"
+      ],
+      [
+       84.6,
+       "Run the three tests"
+      ],
+      [
+       99.8,
+       "Numbers don't make an algorithm"
+      ],
+      [
+       105.0,
+       "Clear, doable, finished"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 105.0,
+       "q": "“Wet hair, lather, rinse, repeat.” Why is this not an algorithm?",
+       "o": [
+        "It never stops",
+        "It has too few steps",
+        "It is not written in code"
+       ],
+       "why": "An algorithm must terminate. Nothing here says when to stop repeating."
+      }
      ]
     }
    ]
@@ -1058,6 +1268,56 @@
      "check": [
       "x = 6, y = 6. The body is “print x, add 1 to x”, the condition is x < y. What do the pre-test and the post-test loop print? And which symbol do you use for “print x”?",
       "Pre-test: 6 < 6 is false, so it prints **nothing** (0 runs). Post-test: it prints **6**, then x = 7 and 7 < 6 is false (1 run). “Print x” is output, so a **parallelogram**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Same loop, two results"
+      ],
+      [
+       9.7,
+       "A map of the steps"
+      ],
+      [
+       34.0,
+       "How steps connect"
+      ],
+      [
+       43.8,
+       "Ask first, then act"
+      ],
+      [
+       56.8,
+       "Act first, then ask"
+      ],
+      [
+       68.8,
+       "Where the question sits"
+      ],
+      [
+       79.1,
+       "Trace it step by step"
+      ],
+      [
+       87.9,
+       "The loop that never ends"
+      ],
+      [
+       95.7,
+       "Trace it by hand"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 95.7,
+       "q": "The condition is false right from the start. How often does a post-test loop run?",
+       "o": [
+        "Once",
+        "Never",
+        "Forever"
+       ],
+       "why": "The post-test loop runs its body first and checks afterwards. A pre-test loop would run 0 times."
+      }
      ]
     }
    ]
@@ -1266,6 +1526,48 @@
      "check": [
       "Architecture or organisation: (a) the machine has a divide instruction, (b) the main memory uses a new kind of chip? And how long is one cycle of a 1.6 GHz processor?",
       "(a) **Architecture**: the programmer can use it. (b) **Organisation**: the programmer does not see it. Cycle time = 1 / (1.6 × 10⁹) s = 0.625 × 10⁻⁹ s = **0.625 ns**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Two words that sound alike"
+      ],
+      [
+       9.6,
+       "Outside and inside"
+      ],
+      [
+       29.0,
+       "The driver is the programmer"
+      ],
+      [
+       63.1,
+       "Hardware and software can swap"
+      ],
+      [
+       76.8,
+       "How long is one tick?"
+      ],
+      [
+       102.3,
+       "Two kinds of giga"
+      ],
+      [
+       109.3,
+       "Seen, or hidden inside"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 109.3,
+       "q": "Which one belongs to the architecture, the part a programmer has to know?",
+       "o": [
+        "The instruction set",
+        "The control signals",
+        "The memory technology"
+       ],
+       "why": "Control signals and memory technology are organisation: how the hardware does it inside."
+      }
      ]
     }
    ]
@@ -1427,6 +1729,40 @@
      "check": [
       "At which level do these live: a C++ program, a NAND gate, the control unit, the set of machine instructions of a processor? What does level 4 hide from level 5?",
       "C++ program: **5**. NAND gate: **0**. Control unit: **1**. Machine instructions (ISA): **2**. Level 4 hides the details below: someone who writes C++ doesn't need to know the assembly commands, the machine code or the gates."
+     ],
+     "ch": [
+      [
+       0.0,
+       "From a click to the circuits"
+      ],
+      [
+       15.1,
+       "One click, seven levels"
+      ],
+      [
+       69.3,
+       "Use the level below, hide it"
+      ],
+      [
+       87.0,
+       "Two ways to build control"
+      ],
+      [
+       100.6,
+       "At which level?"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 100.6,
+       "q": "What is the advantage of a microprogrammed control unit over a hardwired one?",
+       "o": [
+        "It is easier to change",
+        "It is faster",
+        "It needs no levels below it"
+       ],
+       "why": "Microprogrammed is flexible but slower. Hardwired is fast but hard to change."
+      }
      ]
     }
    ]
@@ -1602,6 +1938,44 @@
      "check": [
       "Box 20 holds SUB 22, 23 (box 22 minus box 23), box 22 holds 8, box 23 holds 5, and the program counter is 20. Go through the four steps. How often is the path between CPU and memory used, if the result stays in a register?",
       "1) Fetch SUB 22, 23 from box 20; the counter becomes 21. 2) Decode: subtract box 23 from box 22. 3) Fetch the operands 8 and 5 into registers. 4) The ALU calculates 8 − 5 = **3** and puts it in a register. The path is used **3 times**: one instruction and two operands."
+     ],
+     "ch": [
+      [
+       0.0,
+       "New program, same machine"
+      ],
+      [
+       26.9,
+       "Three systems, one path"
+      ],
+      [
+       52.8,
+       "Fetch, decode, execute"
+      ],
+      [
+       98.9,
+       "One narrow door"
+      ],
+      [
+       123.1,
+       "Address, not instruction"
+      ],
+      [
+       128.9,
+       "Four things to write"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 128.9,
+       "q": "What does the program counter hold?",
+       "o": [
+        "The address of the next instruction",
+        "The next instruction itself",
+        "The result of the last instruction"
+       ],
+       "why": "It holds an address, for example 10. The instruction itself is stored in memory at that address."
+      }
      ]
     }
    ]
@@ -1815,6 +2189,44 @@
      "check": [
       "Convert 201 to binary, hexadecimal and octal.",
       "201 ÷ 2 again and again gives the remainders 1, 0, 0, 1, 0, 0, 1, 1. Read upwards: **1100 1001**. Fours: 1100 | 1001 = **C9**. Threes: 011 | 001 | 001 = **311**. Check: 12 · 16 + 9 = 201."
+     ],
+     "ch": [
+      [
+       0.0,
+       "One number, three spellings"
+      ],
+      [
+       8.6,
+       "What is a digit worth?"
+      ],
+      [
+       31.8,
+       "Divide, keep the remainder"
+      ],
+      [
+       74.3,
+       "Four bits, one digit"
+      ],
+      [
+       99.1,
+       "Which end do you start?"
+      ],
+      [
+       104.9,
+       "Divide, or group"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 104.9,
+       "q": "You convert 13 to binary and get the remainders 1, 0, 1, 1 in this order. What is 13?",
+       "o": [
+        "1101₂",
+        "1011₂",
+        "1110₂"
+       ],
+       "why": "Read the remainders from bottom to top: 1101. Check: 8 + 4 + 1 = 13."
+      }
      ]
     },
     {
@@ -1833,6 +2245,44 @@
      "check": [
       "Convert 26.3125 to binary.",
       "26 ÷ 2 gives the remainders 0, 1, 0, 1, 1, read upwards: 11010. 0.3125 × 2 = **0**.625, 0.625 × 2 = **1**.25, 0.25 × 2 = **0**.5, 0.5 × 2 = **1**.0, read downwards: .0101. Result: **11010.0101**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Bits after the point"
+      ],
+      [
+       9.0,
+       "Every step halves the value"
+      ],
+      [
+       28.0,
+       "Multiply, take the whole part"
+      ],
+      [
+       79.8,
+       "213 in base 5"
+      ],
+      [
+       92.8,
+       "Up or down?"
+      ],
+      [
+       98.1,
+       "Two methods, two directions"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 98.1,
+       "q": "You convert 0.625 to binary. 0.625 × 2 = 1.25, so you write 1. What do you multiply next?",
+       "o": [
+        "0.25",
+        "1.25",
+        "0.625"
+       ],
+       "why": "The whole part 1 is already written down. Go on with the rest only: 0.25."
+      }
      ]
     }
    ]
@@ -2061,6 +2511,48 @@
      "check": [
       "Encode −20.5 in IEEE 754 single precision. Give the three fields and the hex.",
       "20.5 = 10100.1₂ = 1.01001 × 2⁴. Sign **1**. Exponent 4 + 127 = 131 = **1000 0011**. Significand **01001** and then 18 zeros. Bits: 1100 0001 1010 0100 0000 … = **0xC1A40000**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Where does the point go?"
+      ],
+      [
+       8.3,
+       "Digits, and where the point goes"
+      ],
+      [
+       26.2,
+       "Binary, then slide the point"
+      ],
+      [
+       41.5,
+       "Fill the three fields"
+      ],
+      [
+       90.8,
+       "Write it as hex"
+      ],
+      [
+       100.5,
+       "The first 1 stays hidden"
+      ],
+      [
+       107.4,
+       "Three fields, one hidden 1"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 107.4,
+       "q": "You store 1.01₂ × 2³ in single precision. What goes into the exponent field?",
+       "o": [
+        "130",
+        "3",
+        "124"
+       ],
+       "why": "The stored exponent is e + 127 = 3 + 127 = 130."
+      }
      ]
     },
     {
@@ -2079,6 +2571,52 @@
      "check": [
       "Which decimal number is 0xC2280000 in IEEE 754 single precision?",
       "1100 0010 0010 1000 0000 … → sign **1**, exponent 1000 0100 = 132, so e = 132 − 127 = **5**, digits 0101. 1.0101₂ × 2⁵ = 101010₂ = 32 + 8 + 2 = 42. The number is **−42**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "What number is this?"
+      ],
+      [
+       7.4,
+       "Undo what was done"
+      ],
+      [
+       20.1,
+       "Hex to bits, then cut"
+      ],
+      [
+       35.8,
+       "Read the three fields"
+      ],
+      [
+       60.7,
+       "Put it together"
+      ],
+      [
+       73.4,
+       "Don't lose the hidden 1"
+      ],
+      [
+       79.7,
+       "A small negative number"
+      ],
+      [
+       98.2,
+       "Cut, subtract, add the 1"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 98.2,
+       "q": "The exponent field is 128 and the significand starts 1000… What is the value (sign bit 0)?",
+       "o": [
+        "3",
+        "1",
+        "1.5"
+       ],
+       "why": "e = 128 − 127 = 1. With the hidden 1 it is 1.1₂ × 2¹ = 11₂ = 3. Without the hidden 1 you would get 1."
+      }
      ]
     }
    ]
@@ -2245,6 +2783,44 @@
      "check": [
       "Find the even and the odd parity bit for 1010111. Then: a receiver with even parity gets 11000101 (parity bit included). Is an error detected?",
       "1010111 has five 1s: even parity bit **1**, odd parity bit **0**. 11000101 has four 1s, which is even: **no error detected** (two flipped bits would still be possible)."
+     ],
+     "ch": [
+      [
+       0.0,
+       "A letter through a wire"
+      ],
+      [
+       7.1,
+       "Letters are agreed numbers"
+      ],
+      [
+       27.3,
+       "From digits to every language"
+      ],
+      [
+       51.4,
+       "One extra bit on guard"
+      ],
+      [
+       91.4,
+       "What parity can't do"
+      ],
+      [
+       102.2,
+       "Count the ones"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 102.2,
+       "q": "Even parity. The data bits are 1011001. What is the parity bit?",
+       "o": [
+        "0",
+        "1",
+        "It depends on the data length"
+       ],
+       "why": "There are already four 1s, an even number, so the parity bit is 0."
+      }
      ]
     }
    ]
@@ -2421,6 +2997,48 @@
      "check": [
       "Find the complement of G = (x + y')z and simplify it as far as DeMorgan lets you.",
       "The last operation is the AND, so break there: G' = (x + y')' + z'. Then (x + y')' = x' · y'' = x'y. So **G' = x'y + z'**. Check with x = 1, y = 1, z = 1: G = 1 and G' = 0 + 0 = 0."
+     ],
+     "ch": [
+      [
+       0.0,
+       "When is the lamp off?"
+      ],
+      [
+       7.0,
+       "AND, OR, NOT"
+      ],
+      [
+       33.6,
+       "A law is a fact about lamps"
+      ],
+      [
+       48.1,
+       "When is the lamp off?"
+      ],
+      [
+       74.4,
+       "The sign must change"
+      ],
+      [
+       88.6,
+       "Complement a function"
+      ],
+      [
+       116.0,
+       "Break the bar, change the sign"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 116.0,
+       "q": "What is (x + y)'?",
+       "o": [
+        "x'y'",
+        "x' + y'",
+        "(xy)'"
+       ],
+       "why": "Break the bar and change the sign: + becomes AND, so x'y'."
+      }
      ]
     },
     {
@@ -2439,6 +3057,44 @@
      "check": [
       "F(x, y, z) is 1 exactly on the rows 000, 100 and 110. Write F in canonical SOP form. Which POS bracket belongs to row 001?",
       "F = **x'y'z' + xy'z' + xyz'**. Row 001 has F = 0; its bracket must be 0 there, so x and y stay plain and z gets the bar: **(x + y + z')**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "From table to formula"
+      ],
+      [
+       14.3,
+       "One guard for one row"
+      ],
+      [
+       51.3,
+       "Table to formula"
+      ],
+      [
+       78.6,
+       "The bar goes on the zeros"
+      ],
+      [
+       86.9,
+       "Product of sums"
+      ],
+      [
+       109.1,
+       "Table to formula in three steps"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 109.1,
+       "q": "Sum of products: which term belongs to the row x y z = 1 0 1?",
+       "o": [
+        "xy'z",
+        "x'yz'",
+        "xyz"
+       ],
+       "why": "The bar goes on the 0, so only y gets one."
+      }
      ]
     }
    ]
@@ -2603,6 +3259,56 @@
      "check": [
       "Do the same with NOR (1 only when both inputs are 0): build NOT x, x OR y and x AND y from NOR gates only.",
       "NOT x = **NOR(x, x)**. x OR y = a NOR, then a NOT: **NOR(NOR(x, y), NOR(x, y))**. x AND y: flip both inputs first: **NOR(NOR(x, x), NOR(y, y))**. Check 1 AND 1: NOR(0, 0) = 1."
+     ],
+     "ch": [
+      [
+       0.0,
+       "One gate for everything?"
+      ],
+      [
+       12.5,
+       "What each gate does"
+      ],
+      [
+       24.5,
+       "The opposite of AND"
+      ],
+      [
+       37.6,
+       "One NAND"
+      ],
+      [
+       52.1,
+       "Two NANDs"
+      ],
+      [
+       65.1,
+       "Three NANDs"
+      ],
+      [
+       87.3,
+       "Why these three are enough"
+      ],
+      [
+       98.4,
+       "AND takes two"
+      ],
+      [
+       104.5,
+       "Say why, then draw"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 104.5,
+       "q": "How many NAND gates do you need to build x AND y?",
+       "o": [
+        "2",
+        "1",
+        "3"
+       ],
+       "why": "One NAND gives the opposite of AND. A second NAND works as the NOT behind it. OR is the one that needs 3."
+      }
      ]
     }
    ]
@@ -2834,6 +3540,48 @@
      "check": [
       "A full adder gets x = 1, y = 0 and carry-in z = 1. Go through both half adders and the OR. What are Sum and Carry?",
       "Half adder 1: 1 ⊕ 0 = 1, carry 0. Half adder 2: 1 ⊕ 1 = 0, carry 1. OR: 0 + 1 = 1. So **Sum = 0, Carry = 1**, which is 10₂ = 2 = 1 + 0 + 1."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How can gates add?"
+      ],
+      [
+       21.0,
+       "Two outputs, two gates"
+      ],
+      [
+       46.2,
+       "Three bits to add"
+      ],
+      [
+       66.9,
+       "1 + 1 + 1 through the circuit"
+      ],
+      [
+       83.5,
+       "Write the expressions"
+      ],
+      [
+       97.0,
+       "A chain of full adders"
+      ],
+      [
+       110.5,
+       "XOR for the sum, AND for the carry"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 110.5,
+       "q": "A full adder gets 1, 1 and 0. What are sum and carry?",
+       "o": [
+        "Sum 0, carry 1",
+        "Sum 1, carry 0",
+        "Sum 1, carry 1"
+       ],
+       "why": "1 + 1 + 0 = 2 = 10₂: sum 0, carry 1. Two ones are enough for a carry."
+      }
      ]
     },
     {
@@ -2852,6 +3600,40 @@
      "check": [
       "A decoder has 4 inputs and gets 1001. How many outputs does it have, and which one is 1? How many select lines does a 16-to-1 MUX need?",
       "2⁴ = **16 outputs**. 1001₂ = 8 + 1 = 9, so **output 9** is 1. The MUX needs log₂ 16 = **4 select lines**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Which chip is meant?"
+      ],
+      [
+       21.5,
+       "One gate for each number"
+      ],
+      [
+       46.9,
+       "Decoder with input 110"
+      ],
+      [
+       62.6,
+       "Many in, one out"
+      ],
+      [
+       95.6,
+       "Decoder or multiplexer?"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 95.6,
+       "q": "A multiplexer has 8 data inputs. How many select lines does it need?",
+       "o": [
+        "3",
+        "8",
+        "1"
+       ],
+       "why": "2³ = 8, so 3 select lines can name every input."
+      }
      ]
     }
    ]
@@ -3024,6 +3806,52 @@
      "check": [
       "A JK flip-flop starts with Q = 0. The clock ticks with (J, K) = (1, 1), (0, 0), (1, 1), (1, 0). What is Q after each tick?",
       "Toggle: 1. No change: 1. Toggle: 0. Set: 1. So **1, 1, 0, 1**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How do you store one bit?"
+      ],
+      [
+       15.9,
+       "A loop that holds a bit"
+      ],
+      [
+       31.0,
+       "Set, reset, keep"
+      ],
+      [
+       61.1,
+       "When may it change?"
+      ],
+      [
+       69.3,
+       "A camera for one bit"
+      ],
+      [
+       77.8,
+       "Q after each tick"
+      ],
+      [
+       104.3,
+       "One flip-flop per bit"
+      ],
+      [
+       109.7,
+       "Explain the difference"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 109.7,
+       "q": "D changes in the middle between two clock edges. What does Q of the D flip-flop do?",
+       "o": [
+        "It keeps its value",
+        "It changes at once",
+        "It becomes undefined"
+       ],
+       "why": "Q copies D only at the clock edge and holds it until the next one."
+      }
      ]
     }
    ]
@@ -3205,6 +4033,52 @@
      "check": [
       "A phone turns your speech into text. (a) ANI, AGI or ASI? (b) Learning, perception or cognition? (c) Name the three factors that made it possible.",
       "(a) **ANI**: one specific task. (b) **Perception**: it understands speech. (c) **Data** (many recordings), **hardware** (fast processors) and **algorithms** (deep learning)."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Smart, or just good at chess?"
+      ],
+      [
+       8.5,
+       "Machines that act intelligent"
+      ],
+      [
+       32.7,
+       "Three things came together"
+      ],
+      [
+       54.9,
+       "How many tasks can it do?"
+      ],
+      [
+       90.7,
+       "Three abilities"
+      ],
+      [
+       101.9,
+       "Which kind is it?"
+      ],
+      [
+       111.5,
+       "It talks about everything"
+      ],
+      [
+       119.0,
+       "Three things to write"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 119.0,
+       "q": "A chatbot can talk about almost any topic. What kind of AI is it?",
+       "o": [
+        "Narrow AI (ANI)",
+        "General AI (AGI)",
+        "Superintelligence (ASI)"
+       ],
+       "why": "It still cannot do everything a human can. All AI we have today is narrow."
+      }
      ]
     }
    ]
@@ -3446,6 +4320,56 @@
      "check": [
       "Name the type and the task: (a) predict a house price from 1,000 past sales, (b) decide if a photo shows a ripe or a raw tomato, using labelled photos, (c) find groups of similar songs without labels, (d) a program learns a game by winning or losing points.",
       "(a) **Supervised, regression**: known answers, a number. (b) **Supervised, classification**: known answers, a category. (c) **Unsupervised, clustering**: no labels, groups. (d) **Reinforcement**: it learns from rewards and penalties."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How do you describe an apple?"
+      ],
+      [
+       10.6,
+       "Learn from examples"
+      ],
+      [
+       26.6,
+       "What do you give the machine?"
+      ],
+      [
+       32.3,
+       "Examples with answers"
+      ],
+      [
+       56.0,
+       "Examples without answers"
+      ],
+      [
+       73.2,
+       "Learning from rewards"
+      ],
+      [
+       93.0,
+       "Which type is it?"
+      ],
+      [
+       110.9,
+       "Grouping is not classifying"
+      ],
+      [
+       119.4,
+       "What does it learn from?"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 119.4,
+       "q": "A shop groups its customers by behaviour. Nobody has labelled them. What is this?",
+       "o": [
+        "Clustering, unsupervised",
+        "Classification, supervised",
+        "Reinforcement learning"
+       ],
+       "why": "No labels means unsupervised. Classification would need the right groups in the training data."
+      }
      ]
     },
     {
@@ -3464,6 +4388,64 @@
      "check": [
       "You build a spam filter. Which of the seven steps is each? (a) You delete e-mails that are saved twice. (b) You count how many unseen e-mails it sorts correctly. (c) You double the number of training rounds and train again. (d) It sorts an e-mail that arrived today.",
       "(a) **Preparing the data** (step 2). (b) **Evaluation** (step 5). (c) **Hyperparameter tuning** (step 6). (d) **Prediction** (step 7)."
+     ],
+     "ch": [
+      [
+       0.0,
+       "An app that knows fruit"
+      ],
+      [
+       5.6,
+       "Gathering data"
+      ],
+      [
+       12.7,
+       "Preparing the data"
+      ],
+      [
+       28.0,
+       "Choosing a model"
+      ],
+      [
+       36.4,
+       "Training"
+      ],
+      [
+       45.2,
+       "Evaluation"
+      ],
+      [
+       63.1,
+       "Hyperparameter tuning"
+      ],
+      [
+       76.6,
+       "Prediction"
+      ],
+      [
+       83.5,
+       "Tell it as a story"
+      ],
+      [
+       93.1,
+       "Score first, then tune"
+      ],
+      [
+       100.1,
+       "Each step prepares the next"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 100.1,
+       "q": "Which step comes directly after training?",
+       "o": [
+        "Evaluation",
+        "Hyperparameter tuning",
+        "Choosing a model"
+       ],
+       "why": "You need a score first. Only then do you know whether tuning is worth it."
+      }
      ]
     }
    ]
@@ -3652,6 +4634,48 @@
      "check": [
       "(a) Inputs (3, 1), weights (0.2, −0.5), bias 0.3, ReLU: what is the output? (b) A network has 2 inputs, 6 hidden perceptrons and 2 outputs. How many learnable parameters?",
       "(a) z = 3 · 0.2 + 1 · (−0.5) + 0.3 = 0.6 − 0.5 + 0.3 = 0.4. It is positive, so ReLU gives **0.4**. (b) Weights: 2 · 6 + 6 · 2 = 24. Biases: 6 + 2 = 8. Together **32**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Cinema or homework?"
+      ],
+      [
+       11.7,
+       "A weight for every input"
+      ],
+      [
+       45.8,
+       "What to do with the sum?"
+      ],
+      [
+       78.5,
+       "Many perceptrons in layers"
+      ],
+      [
+       90.7,
+       "Count the parameters"
+      ],
+      [
+       124.6,
+       "Inputs have no bias"
+      ],
+      [
+       136.8,
+       "Two things to write down"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 136.8,
+       "q": "A network has 2 inputs, 3 hidden nodes and 1 output. How many biases?",
+       "o": [
+        "4",
+        "6",
+        "3"
+       ],
+       "why": "One bias per perceptron: 3 hidden + 1 output = 4. The inputs only pass numbers in."
+      }
      ]
     }
    ]
@@ -3854,6 +4878,52 @@
      "check": [
       "ŷ = wx, L = (y − ŷ)², w = 2, x = 2, y = 5, η = 0.1. Do one update. Is the new prediction better?",
       "ŷ = 4, so y − ŷ = 1. Gradient: −2 · 2 · 1 = −4. New w = 2 − 0.1 · (−4) = **2.4**. New ŷ = 4.8, closer to 5: **better**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "What's the price per kilo?"
+      ],
+      [
+       16.8,
+       "Predict, and see how wrong"
+      ],
+      [
+       30.6,
+       "Walk downhill"
+      ],
+      [
+       58.6,
+       "One full update"
+      ],
+      [
+       93.0,
+       "Too small, too big"
+      ],
+      [
+       100.9,
+       "The same, for many weights"
+      ],
+      [
+       110.3,
+       "The minus sign"
+      ],
+      [
+       118.4,
+       "Four steps, repeated"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 118.4,
+       "q": "The gradient for a weight is positive. What does the update do to that weight?",
+       "o": [
+        "It makes it smaller",
+        "It makes it bigger",
+        "It leaves it as it is"
+       ],
+       "why": "w ← w − η · gradient. Subtracting something positive makes w smaller."
+      }
      ]
     }
    ]
@@ -4062,6 +5132,48 @@
      "check": [
       "The filter has three rows (−1, 0, 1). It lies on three picture rows (1, 1, 0). What is the output number, and what does its sign tell you?",
       "Each row: 1 · (−1) + 1 · 0 + 0 · 1 = −1. Three rows: **−3**. It is big but negative, so there is an edge the other way round: bright on the left, dark on the right."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Where is the edge?"
+      ],
+      [
+       8.3,
+       "A small window that slides"
+      ],
+      [
+       22.9,
+       "Multiply and add"
+      ],
+      [
+       59.4,
+       "Weight sharing"
+      ],
+      [
+       82.9,
+       "Many filters, stacked"
+      ],
+      [
+       98.8,
+       "What is shared?"
+      ],
+      [
+       107.6,
+       "Slide, multiply, add"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 107.6,
+       "q": "What does weight sharing mean in a convolution layer?",
+       "o": [
+        "One filter uses the same weights everywhere",
+        "Two layers use the same weights",
+        "All filters have the same weights"
+       ],
+       "why": "The same filter slides over the whole picture. Different filters have different weights."
+      }
      ]
     },
     {
@@ -4080,6 +5192,52 @@
      "check": [
       "A 32 × 32 picture goes through a 3 × 3 filter with stride 2 and no padding, then through 2 × 2 max pooling with stride 2. Which size comes out?",
       "Filter: (32 − 3) / 2 = 14.5, round down to 14, plus 1 = 15, so 15 × 15. Pooling: (15 − 2) / 2 = 6.5, round down to 6, plus 1 = 7. Result: **7 × 7**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How big is the output?"
+      ],
+      [
+       8.2,
+       "Count the positions"
+      ],
+      [
+       29.4,
+       "Where it comes from"
+      ],
+      [
+       57.3,
+       "A frame of zeros"
+      ],
+      [
+       70.9,
+       "Keep the strongest"
+      ],
+      [
+       80.4,
+       "Follow the size"
+      ],
+      [
+       104.5,
+       "Don't lose the plus one"
+      ],
+      [
+       112.6,
+       "Count the positions"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 112.6,
+       "q": "Picture 7 × 7, filter 3 × 3, stride 2, no padding. How wide is the output?",
+       "o": [
+        "3",
+        "2",
+        "4"
+       ],
+       "why": "(7 − 3) / 2 + 1 = 2 + 1 = 3. Without the + 1 you would get 2."
+      }
      ]
     }
    ]
@@ -4278,6 +5436,48 @@
      "check": [
       "A lift sends its fault codes over its own cable to a control panel in the same building. A fitness watch sends your pulse to the cloud, and your doctor's app can read it. Which one is IoT, which one is M2M? Give two reasons each.",
       "The lift is **M2M**: a direct point-to-point link between two parties, and no Internet is needed. The watch is **IoT**: it uses the Internet and the cloud, and its data is shared with another app."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Why can't the bin just tell us?"
+      ],
+      [
+       11.7,
+       "Give the object senses and a voice"
+      ],
+      [
+       43.2,
+       "Four verbs, one bin"
+      ],
+      [
+       64.7,
+       "IoT or M2M?"
+      ],
+      [
+       102.7,
+       "What we win, what is hard"
+      ],
+      [
+       113.3,
+       "Too short an answer"
+      ],
+      [
+       122.8,
+       "The full-mark definition"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 122.8,
+       "q": "Which sentence would get full marks for “What is IoT?”",
+       "o": [
+        "Smart objects that collect, exchange and analyse data, and respond",
+        "Devices that are connected to Wi-Fi",
+        "Computers that talk to each other over the Internet"
+       ],
+       "why": "Name what the object does with its data. “On Wi-Fi” says nothing about sensing, analysing or responding."
+      }
      ]
     }
    ]
@@ -4499,6 +5699,48 @@
      "check": [
       "An automatic door opens when somebody walks up to it. Name one sensor and one actuator in it, and say for each what goes in and what comes out. Which other four parts does a smart object need?",
       "Sensor: a **motion sensor** (movement in, signal out). Actuator: a **motor** (signal in, movement of the door out). It also needs a **processing unit, memory, a communication unit and a power source**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Can a pot water itself?"
+      ],
+      [
+       6.3,
+       "One feels, one acts"
+      ],
+      [
+       29.1,
+       "Five parts, each for a reason"
+      ],
+      [
+       63.5,
+       "Which sensor fits?"
+      ],
+      [
+       80.7,
+       "Motion is not presence"
+      ],
+      [
+       89.4,
+       "The IoT core"
+      ],
+      [
+       102.1,
+       "Write the direction and an example"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 102.1,
+       "q": "An office light must stay on while someone sits still at a desk. Which sensor?",
+       "o": [
+        "Occupancy sensor (radar)",
+        "Motion sensor (PIR)",
+        "Light sensor"
+       ],
+       "why": "A PIR sensor needs movement. Someone who sits still is presence, not motion."
+      }
      ]
     }
    ]
@@ -4690,6 +5932,48 @@
      "check": [
       "A smart home hub gets 50 motion messages per minute. It ignores repeats and switches the light on by itself. Every evening it sends a summary to the cloud, where it is saved. Which layers are the two bold jobs: **ignoring repeats** and **saving in the cloud**? Why is the first one done in the hub?",
       "Ignoring repeats is **layer 3, edge (fog) computing**. Saving is **layer 4, data accumulation**. The hub is close to the sensors, so the light reacts at once and far less data travels to the cloud."
+     ],
+     "ch": [
+      [
+       0.0,
+       "From a sensor to a decision"
+      ],
+      [
+       14.6,
+       "Three layers"
+      ],
+      [
+       32.7,
+       "Seven floors, one reading"
+      ],
+      [
+       78.5,
+       "Work near the thing"
+      ],
+      [
+       100.1,
+       "oneM2M"
+      ],
+      [
+       109.4,
+       "Four or five?"
+      ],
+      [
+       118.5,
+       "Seven jobs, one story"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 118.5,
+       "q": "In the 7-layer model, what comes directly after data accumulation?",
+       "o": [
+        "Data abstraction",
+        "Edge computing",
+        "Application"
+       ],
+       "why": "First store the data (layer 4), then bring it into one common format (layer 5)."
+      }
      ]
     }
    ]
@@ -4887,6 +6171,44 @@
      "check": [
       "20 light switches in one house run on small batteries and send a few bytes to the lamps, which have mains power. The walls are thick, so messages must be passed on. Which technology and which topology do you choose, and why not LoRaWAN or Wi-Fi?",
       "**Zigbee** (or Thread) in a **mesh**: medium range is enough, the lamps (FFDs, mains power) pass messages on, and 250 kbps is plenty. LoRaWAN is made for kilometres and is no mesh. Wi-Fi draws too much current for small batteries."
+     ],
+     "ch": [
+      [
+       0.0,
+       "A meter in the cellar"
+      ],
+      [
+       9.3,
+       "Four questions, one answer"
+      ],
+      [
+       104.9,
+       "The list decides"
+      ],
+      [
+       112.9,
+       "What constrained means"
+      ],
+      [
+       122.8,
+       "The popular answer"
+      ],
+      [
+       131.2,
+       "A choice needs reasons"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 131.2,
+       "q": "A soil sensor sits 3 km away and runs on a battery for years. Which technology fits?",
+       "o": [
+        "LoRaWAN",
+        "Wi-Fi",
+        "Bluetooth"
+       ],
+       "why": "Long range and very low power. Wi-Fi reaches about 100 m, Bluetooth tens of metres."
+      }
      ]
     }
    ]
@@ -5131,6 +6453,48 @@
      "check": [
       "The letter T has code 84 = 01010100. Write its 8E1 frame bit by bit. How long do 480 such letters take at 19200 baud?",
       "Start **0**, data lowest bit first **00101010**, parity **1** (three 1s, so one more makes four), stop **1**. That is 11 bits per letter: 480 × 11 = 5280 bits, and 5280 / 19200 = **0.275 s**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Where does the letter begin?"
+      ],
+      [
+       13.1,
+       "How do both sides keep in step?"
+      ],
+      [
+       42.7,
+       "Wrap the letter so it can be found"
+      ],
+      [
+       87.6,
+       "Parity catches a flipped bit"
+      ],
+      [
+       100.3,
+       "How fast is it really?"
+      ],
+      [
+       117.6,
+       "Ten bits, not eight"
+      ],
+      [
+       124.9,
+       "How to draw the frame"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 124.9,
+       "q": "8N1 at 9600 baud. How many bytes per second?",
+       "o": [
+        "960",
+        "1200",
+        "9600"
+       ],
+       "why": "Start + 8 data + stop = 10 bits per byte, so 9600 / 10 = 960."
+      }
      ]
     },
     {
@@ -5149,6 +6513,44 @@
      "check": [
       "A master wants to **write** one byte to the slave with address 10. Which 8 bits does it send first? Who sends the ACK after these 8 bits, and who after the data byte?",
       "10 in seven bits is 0001010, plus 0 for write: **0001010 0**. Both times the **slave** sends the ACK, because it receives both bytes."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Do we need all these wires?"
+      ],
+      [
+       13.5,
+       "Shared wires, and names"
+      ],
+      [
+       37.3,
+       "The master reads sensor 9"
+      ],
+      [
+       91.0,
+       "UART, I2C, SPI"
+      ],
+      [
+       107.9,
+       "Down starts, up stops"
+      ],
+      [
+       116.9,
+       "One message, START to STOP"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 116.9,
+       "q": "The master reads a byte from a slave. Who sends the ACK for that byte?",
+       "o": [
+        "The master",
+        "The slave",
+        "Nobody"
+       ],
+       "why": "The receiver of the byte answers. When the master reads, the master is the receiver."
+      }
      ]
     }
    ]

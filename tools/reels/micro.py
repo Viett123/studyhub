@@ -75,5 +75,7 @@ def main():
     mp4 = dst / f'{rid}.mp4'; make.sh(f'ffmpeg -loglevel error -y -i {out}/final.mp4 -c:v copy -c:a aac -b:a 96k -movflags +faststart {mp4}')
     pt = spec.get('poster'); pt = f'L{pt}' if isinstance(pt, int) else pt or f"L{len(spec['lines']) // 2}"
     f = node(p, '--at', pt, out / 'poster', *tl).splitlines()[-1]; make.sh(f'ffmpeg -loglevel error -y -i {f} -vf scale=960:-1 -q:v 4 {mp4.with_suffix(".jpg")}')
+    tm = json.load(open(film / 'timeline.json'))['lines']; cf = TOOLS / 'chapters.json'; ch = json.loads(cf.read_text('utf-8')) if cf.exists() else {}   # chapters for the player
+    ch[rid] = [[round(tm[k][0], 1) if k else 0.0, re.sub(r'[*]', '', l['head']['big'])] for k, l in enumerate(spec['lines']) if l.get('head')]; cf.write_text(json.dumps(dict(sorted(ch.items())), ensure_ascii=False, separators=(',', ':')), 'utf-8')
     print(f'done {mp4} {mp4.stat().st_size / 1e6:.1f} MB, {dur:.0f} s of film in {time.time() - t0:.0f} s')
 if __name__ == '__main__': main()

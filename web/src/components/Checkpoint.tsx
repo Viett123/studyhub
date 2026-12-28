@@ -6,11 +6,14 @@ import { plain, schedule, shuffle } from '../lib/learn';
 import { update } from '../lib/store';
 import { F } from './ui';
 
-type Q = { card: Card; type: 'mcq'; options: string[]; answer: string } | { card: Card; type: 'type'; answer: string };
-const norm = (s: string) => plain(s).toLowerCase().replace(/[\s.,;:'"()\[\]]+/g, ' ').trim();
-const firstLine = (s: string) => s.split('\n')[0];
+export type Q = { card: Card; type: 'mcq'; options: string[]; answer: string } | { card: Card; type: 'type'; answer: string };
+export const norm = (s: string) => plain(s).toLowerCase().replace(/[\s.,;:'"()\[\]]+/g, ' ').trim();
+export const firstLine = (s: string) => s.split('\n')[0];
 
-function build(cards: Card[], n = 5): Q[] {
+/** A typed term counts when it is the answer or clearly contains it. */
+export function sameTerm(given: string, ans: string) { const t = norm(given), a = norm(ans); return !!t && (t === a || (a.length > 3 && (a.includes(t) && t.length >= a.length * .6 || t.includes(a)))); }
+
+export function build(cards: Card[], n = 5): Q[] {
   // distractors only come from the same family: authored terms with terms, rows of one table with rows of that table
   const fam = (c: Card) => c.kind === 'table' ? 'table:' + (c.hint || '') : c.kind;
   const pool = cards.filter(c => c.kind !== 'problem');
@@ -59,10 +62,7 @@ export function Checkpoint({ course, topic, cards }: { course: string; topic: st
     if (tried[i]) return; setTried(t => ({ ...t, [i]: 1 }));   // only the first attempt counts for the flashcard schedule
     update(st => { st.cards[c.id] = schedule(st.cards[c.id], ok ? 'good' : 'again'); st.log.push({ at: Date.now(), course: c.course, kind: 'check', topic: c.topic, ok: ok ? 1 : 0 }); });
   }
-  function checkTyped(i: number, ans: string) {
-    const t = norm(typed[i] || ''); const a = norm(ans);
-    mark(i, !!t && (t === a || (a.length > 3 && (a.includes(t) && t.length >= a.length * .6 || t.includes(a)))));
-  }
+  const checkTyped = (i: number, ans: string) => mark(i, sameTerm(typed[i] || '', ans));
   if (!qs.length) return null;
   return (
     <div className="checkpoint">

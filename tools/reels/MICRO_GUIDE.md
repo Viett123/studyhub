@@ -51,6 +51,21 @@ Use a header (`head=`) for each part, 4-6 in total: small label + a short, meani
 - Never put a full sentence on the board that the caption already shows.
 - Pip reacts 6-10 times, when it means something: `wave` at the hook, `think` at a real question, `point` with `look` at a new thing, `nod` when a step lands, `worried` at the trap, `cheer` at the end.
 
+## Not boring (from v2.0)
+- **Rotate the opening.** Never the same kind twice in a row within a course: *puzzle* (what does this print?), *something breaks* (the wrong way runs and visibly fails), *bet* (two answers, which one?), *small story* (one person, one problem, two sentences), *everyday object* (switches, parcels, a queue).
+- **Let the wrong idea lose on screen.** Run the tempting wrong method for one or two lines until it gives an impossible result, then fix it. Say that it is wrong as soon as it breaks.
+- **One thing travels.** The object from the opening is still there in the example and comes back in the last line.
+- **Pip has a part.** He makes the usual mistake or carries the thing, at most 3 short jokes, always about the topic. No joke in the line that explains the key idea.
+- Something meaningful moves every 2-5 s. Movement that explains nothing is cut: it costs attention.
+- No facts squeezed in to be complete. The lesson page has them.
+
+## The pause question
+The player stops before the last part and asks. Write it in `tools/reels/asks/<course>.json`:
+`"L1a": {"q": "...", "o": ["right", "wrong", "wrong"], "why": "one or two sentences"}`
+- Answerable from what the video has **already taught**, in 10-20 seconds, with new numbers or a new case. Never the video's own example.
+- The wrong options are the real mistakes (use the trap), as long as the right one. `why` says what the wrong pick got wrong.
+- Chapters come by themselves from the `head=` lines (`micro.py --final` writes `chapters.json`), so give every part a short, clear title.
+
 ## Endings
 - The last spoken line is a rule they can use tomorrow, not a goodbye.
 - `V.notes(...)` is shown under the video: *understand* (what it means, 1-2 sentences), *remember* (max 3 things to know for the exam), *trap*, and a *check* question with its answer: a fresh exam-style question that is **not** the video's example, solvable in 1-2 minutes. Notes use plain text with unicode maths (A⁻¹, ≡, ∈, φ) and **bold**, no TeX.
@@ -61,4 +76,5 @@ Use a header (`head=`) for each part, 4-6 in total: small label + a short, meani
 - [ ] No skipped step in the example; every number recomputed in python.
 - [ ] Recognise + method + trap are all there.
 - [ ] `--check` says "layout check: clean" and you looked at the contact sheet and 3+ full stills: nothing small, cramped, cut or off-centre.
+- [ ] The opening is a different kind from the previous video's. The pause question is written and was not answered word for word in the last line before it.
 - [ ] `say` is spelled for the voice (no symbols), captions use notation.
