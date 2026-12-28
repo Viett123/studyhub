@@ -1,6 +1,6 @@
 // Gives every Ovaltine question its topics for Arena and the topic map: node tools/ovaltine/topics.mjs [--list]
 // Writes `tp` (the topics: name n, chapter c) into content/ovaltine/<course>.json and `g` (its topics, the main one first) into each question.
-// Run it again after build.mjs, and then more.mjs (the complete answer boxes). Algebra keeps the deck's own skills; questions without one, and Relations and Groups, are sorted by number.
+// Run it again after build.mjs, and then more.mjs (the complete answer boxes) and basics.mjs (which questions are the basics). Algebra keeps the deck's own skills; questions without one, and Relations and Groups, are sorted by number.
 import { readFileSync, writeFileSync } from 'node:fs';
 const DIR = new URL('../../content/ovaltine/', import.meta.url);
 const text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

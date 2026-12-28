@@ -4,7 +4,7 @@ import { schedule, today, DAY, shuffle } from '../lib/learn';
 import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
-export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number }
+export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1 }
 export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number }[] }
 export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' } } as const;
 export type CourseId = keyof typeof COURSES;

@@ -45,7 +45,7 @@ function Aids({ deck, q, course, on, lead }: { deck: Deck; q: Q; course: CourseI
 
 interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o: Outcome, like?: Q) => void; onMark?: (m: Outcome | 'wrong', slip?: boolean) => void; like?: Q; last?: boolean;
   /** Arena: one = a boss question with one try and no hints; help = the topic missed twice in a row, so its video is offered first. */
-  arena?: { one?: boolean; help?: string; onSkip?: () => void } }
+  arena?: { one?: boolean; help?: string; onSkip?: () => void; onOut?: () => void; topic?: string } }
 export function Question({ deck, q, course, exam, onNext, onMark, like, last, arena }: Props) {
   const [given, setGiven] = useState<Given[]>(() => (q.p || []).map(() => null)), [res, setRes] = useState<{ r: Result[]; verdict: string } | null>(null);
   const [tries, setTries] = useState(0), [steps, setSteps] = useState(0), [done, setDone] = useState<Outcome | null>(null), [shown, setShown] = useState(false);
@@ -86,6 +86,7 @@ export function Question({ deck, q, course, exam, onNext, onMark, like, last, ar
         {tries > 0 && <button type="button" className="btn ghost ov-dispute" onClick={() => { dispute(q, course, text); setShown(true); finish('clean'); }}>My answer is right</button>}</>}
       {!q.p && !shown && <><button type="button" className="btn primary" onClick={() => setShown(true)}>Show the solution</button>{!arena?.one && hints > steps && <button type="button" className="btn" onClick={() => setSteps(s => s + 1)}>{steps ? 'Another hint' : 'Get a hint'}</button>}</>}
       {arena?.onSkip && !solved && !tries && <button type="button" className="btn ghost" onClick={arena.onSkip}>Skip for now</button>}
+      {arena?.onOut && !solved && !tries && <button type="button" className="btn ghost" title={arena.topic} onClick={arena.onOut}>Leave out this topic</button>}
       {!q.p && shown && !done && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn g-' + o} onClick={() => { finish(o); onNext(o); }}>{l}</button>)}</div>}
       {done && q.p && <><button type="button" className="btn primary" ref={next} onClick={() => onNext(done)}>{last ? 'Finish' : 'Next question'}</button>{like && done !== 'clean' && <button type="button" className="btn" onClick={() => onNext(done, like)}>Try one like it</button>}<CopyAI primary deck={deck} q={q} course={course} given={text} solved feedback={say} /></>}
     </div>

@@ -540,5 +540,22 @@
    "1d on the linear systems sheet has a note, because the lecturer's key says something else"
   ],
   "v": "1.29.0"
+ },
+ {
+  "n": 36,
+  "date": "2026-12-28",
+  "title": "Arena is one run, no more rounds",
+  "parts": [
+   "Ovaltine",
+   "Arena"
+  ],
+  "items": [
+   "All questions of a course are mixed into one run: 703 in Calculus, 606 in Algebra, with one counter",
+   "The basics of each topic come up most often and come back later. By the halfway point you have met every topic and every basic question",
+   "Reviews are mixed in one at a time, and about every tenth question is a boss",
+   "New button: Leave out this topic. Bring it back from the topic map or from Focus",
+   "Your progress stays"
+  ],
+  "v": "1.30.0"
  }
 ]
