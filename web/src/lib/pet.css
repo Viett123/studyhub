@@ -29,12 +29,34 @@
 @keyframes pet-squish{from{transform:scale(1.12,.86)}to{transform:translateY(-6px) scale(.92,1.1)}}@keyframes pet-breathe{to{transform:scale(1.04,.95)}}
 /* picked up: it dangles, swings and kicks */
 .pet.held{cursor:grabbing}
-.pet[data-pose=held] svg{transform-origin:50% 0;animation:pet-swing .55s ease-in-out infinite alternate}
+.pet[data-pose=held] svg{transform-origin:50% 0;transition:none}
 .pet[data-pose=held] .leg{animation:pet-leg .16s ease-in-out infinite alternate}.pet[data-pose=held] .leg.o{animation-direction:alternate-reverse}
 .pet[data-pose=held] .tail{transform-origin:12px 28px;animation:pet-tail .2s ease-in-out infinite alternate}
-.pet[data-pose=held] .squish{transform-origin:32px 10px;animation:pet-stretch .4s ease-in-out infinite alternate}
-@keyframes pet-swing{from{transform:rotate(-16deg) scale(1.12)}to{transform:rotate(16deg) scale(1.12)}}@keyframes pet-stretch{from{transform:scale(.86,1.16)}to{transform:scale(.94,1.28)}}
-.pet.land svg{animation:pet-land .3s ease-out}@keyframes pet-land{40%{transform-origin:50% 100%;transform:scale(1.2,.75)}}
+
 .pet .say{position:absolute;left:50%;bottom:100%;translate:-50% 0;font:650 11px var(--font-ui,sans-serif);color:var(--muted,#789);white-space:nowrap;pointer-events:none;opacity:0}
 .pet.hop .say{animation:pet-say 1.1s ease-out}@keyframes pet-say{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .pet.bounce svg{animation:pet-hop .42s cubic-bezier(.3,.7,.4,1)}
+.pet[data-kind=trex]{--fur:#84a352;--fur2:#56702f;--cream:#e6dca8}
+.pet .t{fill:none;stroke:#fff;stroke-width:1.3;stroke-linejoin:round}.pet .arm{stroke-width:3}
+/* dropped: falls the last bit, squashes, bounces, and kicks up dust. Each body lands its own way. */
+.pet.land svg{transform-origin:50% 100%;animation:pet-drop .6s ease-in}
+.pet[data-kind=slime].land svg{animation:pet-jelly .8s ease-out}
+.pet[data-kind=turtle].land svg,.pet[data-kind=trex].land svg{animation:pet-thud .5s ease-in}
+@keyframes pet-drop{0%{transform:translateY(-26px) scale(.9,1.15)}35%{transform:translateY(0) scale(1.28,.7)}60%{transform:translateY(-9px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.1,.9)}}
+@keyframes pet-jelly{0%{transform:translateY(-24px) scale(.8,1.3)}22%{transform:scale(1.55,.45)}42%{transform:translateY(-10px) scale(.75,1.3)}62%{transform:scale(1.25,.75)}80%{transform:scale(.92,1.1)}}
+@keyframes pet-thud{0%{transform:translateY(-22px)}40%{transform:translateY(0) scale(1.18,.78)}60%{transform:translateX(-2px) scale(1.04,.95)}75%{transform:translateX(2px)}}
+.pet .dust{position:absolute;left:50%;bottom:0;width:0;height:0;pointer-events:none}
+.pet .dust::before,.pet .dust::after{content:'';position:absolute;bottom:0;width:10px;height:7px;border-radius:50%;background:var(--muted,#789);opacity:0}
+.pet.land .dust::before{animation:pet-dust-l .5s .2s ease-out}.pet.land .dust::after{animation:pet-dust-r .5s .2s ease-out}
+@keyframes pet-dust-l{from{opacity:.6;transform:translateX(-14px)}to{opacity:0;transform:translate(-38px,-8px) scale(1.7)}}@keyframes pet-dust-r{from{opacity:.6;transform:translateX(4px)}to{opacity:0;transform:translate(28px,-8px) scale(1.7)}}
+/* shaken too hard: stars circle, eyes swirl, and it sways */
+.pet .stars{position:absolute;left:50%;top:-2px;width:0;height:0;pointer-events:none;display:none}
+.pet.dizzy .stars{display:block}
+.pet .stars i{position:absolute;font:normal 12px/1 sans-serif;color:#f2c14e;animation:pet-orbit 1.2s linear infinite}
+.pet .stars i:nth-child(2){animation-delay:-.4s}.pet .stars i:nth-child(3){animation-delay:-.8s}
+@keyframes pet-orbit{0%{transform:translate(-22px,0)}25%{transform:translate(-5px,6px)}50%{transform:translate(14px,0)}75%{transform:translate(-5px,-6px)}100%{transform:translate(-22px,0)}}
+.pet .swirl{display:none;fill:none;stroke:var(--dot);stroke-width:1;stroke-linecap:round}
+.pet.dizzy .swirl{display:inline}.pet.dizzy .eyes{display:none}
+.pet.dizzy:not(.held):not(.land) svg{transform-origin:50% 100%;animation:pet-woozy .9s ease-in-out infinite alternate}
+@keyframes pet-woozy{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.pet.shakeoff svg{animation:pet-shakeoff .45s linear}@keyframes pet-shakeoff{20%,60%{transform:rotate(-12deg)}40%,80%{transform:rotate(12deg)}}

@@ -576,5 +576,6 @@
    "Ask my teacher: copies a question with your work and where you got stuck, ready to paste into Claude"
   ]
  },
- {"n": 38, "date": "2026-12-28", "title": "Sidebar pets", "parts": ["All courses"], "items": ["Five pets: cat, dog, turtle, slime and hamster. Switch them on or off and pick one at the bottom of the sidebar", "Your pet follows the mouse in the sidebar. Click to make it sit, click again to pat it", "Pick it up and drop it anywhere. Outside the sidebar it stays there and plays; drop it back on the sidebar to have it follow you again"], "v": "2.1.0"}
+ {"n": 38, "date": "2026-12-28", "title": "Sidebar pets", "parts": ["All courses"], "items": ["Five pets: cat, dog, turtle, slime and hamster. Switch them on or off and pick one at the bottom of the sidebar", "Your pet follows the mouse in the sidebar. Click to make it sit, click again to pat it", "Pick it up and drop it anywhere. Outside the sidebar it stays there and plays; drop it back on the sidebar to have it follow you again"], "v": "2.1.0"},
+ {"n": 39, "date": "2026-12-28", "title": "Pets: weight, dizziness and a T-rex", "parts": ["All courses"], "items": ["A new pet: the T-rex", "A picked-up pet swings and stretches with the way you move it", "Dropped pets land with a bounce and a puff of dust", "Shake one too much and it gets dizzy for a few seconds"], "v": "2.2.0"}
 ]
