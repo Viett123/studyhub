@@ -112,7 +112,7 @@ export default function App() {
           {courses && !current.length && <li className="none-left">No exams left.</li>}
         </ul>
         <div className="side-h"><a href="#/ovaltine" className={r0 === 'ovaltine' && !cid ? 'on' : ''}>Ovaltine</a></div>
-        <ul className="clist">{([['algebra', 'Σ', 'Algebra', 'violet'], ['calc', '∫', 'Calculus', 'teal']] as const).map(([id, mono, n, hue]) => <li key={id} className={r0 === 'ovaltine' && cid === id ? 'on' : ''}>
+        <ul className="clist">{([['algebra', 'Σ', 'Algebra', 'violet'], ['calc', '∫', 'Calculus', 'teal'], ['ics', 'CS', 'Intro CS', 'amber']] as const).map(([id, mono, n, hue]) => <li key={id} className={r0 === 'ovaltine' && cid === id ? 'on' : ''}>
           <a href={href('/ovaltine/' + id)} className={'cl hue-' + hue}><span className="mono">{mono}</span><span className="cn">{n} practice</span></a></li>)}</ul>
         {past.length > 0 && <>
           <div className="side-h"><a href="#/past" className={r0 === 'past' ? 'on' : ''}>Past subjects</a></div>

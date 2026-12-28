@@ -1,5 +1,7 @@
 import { useRef } from 'react';
 import { MathBox, insert, keyboard } from './MathBox';
+import { PlayBlank } from './PlayBlank';
+import { isPlay, sayPlay } from './play.ts';
 import { tex } from './tex.ts';
 import { comma, type Given, type Part, type Result, type Spec } from './check.ts';
 
@@ -12,7 +14,7 @@ export function Answer({ parts, given, set, results, locked, onEnter: submit, au
   const latest = useRef(submit); latest.current = submit; const onEnter = () => { setTimeout(() => latest.current()); }; // after the last keystroke has been stored
   const first = parts.findIndex(p => p.s.t !== 'pick');
   return <div className="ov-answer">
-    {parts.map((p, i) => { const r = results?.[i], bad = r && !r.ok && !r.need; return <div key={i} className={'ov-part' + (p.s.t === 'pick' ? ' is-pick' : '')}>
+    {parts.map((p, i) => { const r = results?.[i], bad = r && !r.ok && !r.need; return <div key={i} className={'ov-part' + (p.s.t === 'pick' ? ' is-pick' : '') + (isPlay(p.s) ? ' is-play' : '')}>
       <div className="ov-line">
         {(p.x || p.l) && <span className="ov-lab">{p.x && <span>{p.x}</span>}{p.l && <M s={p.l} />}</span>}
         <Blank p={p} g={given[i]} set={g => set(i, g)} r={r} locked={locked || !!r?.ok} onEnter={onEnter} auto={auto && i === first} n={parts.length > 1 ? i + 1 : 0} />
@@ -30,9 +32,10 @@ export function Answer({ parts, given, set, results, locked, onEnter: submit, au
 function Blank({ p, g, set, r, locked, onEnter, auto, n }: { p: Part; g: Given; set: (g: Given) => void; r?: Result | null; locked?: boolean; onEnter: () => void; auto: boolean; n: number }) {
   const s = p.s, mark = r && !r.need ? (r.ok ? 'ok' : 'no') : '', name = `Answer${n ? ' ' + n : ''}${p.x ? ': ' + p.x : ''}`;
   const dne = p.u && <button type="button" className={'ov-opt' + (g === 'DNE' ? ' on ' + mark : '')} aria-pressed={g === 'DNE'} disabled={locked} onClick={() => set(g === 'DNE' ? '' : 'DNE')}>{p.u}</button>;
+  if (isPlay(s)) return <PlayBlank s={s} g={g} set={set} r={r} locked={locked} name={name} onEnter={onEnter} auto={auto} />;
   if (s.t === 'pick') {
     const v = typeof g === 'object' && g && 'p' in g ? g.p : typeof g === 'number' ? g : -1, val = typeof g === 'object' && g && 'v' in g ? g.v : '';
-    return <span className="ov-pick" role="radiogroup" aria-label={name}>{s.o.map((o, i) => <button type="button" key={o} role="radio" aria-checked={v === i} disabled={locked} className={'ov-opt' + (v === i ? ' on ' + mark : '')} onClick={() => set(s.ask ? { p: i, v: val } : i)}><kbd>{i + 1}</kbd>{o}</button>)}
+    return <span className={'ov-pick' + (s.col ? ' col' : '')} role="radiogroup" aria-label={name}>{s.o.map((o, i) => <button type="button" key={o} role="radio" aria-checked={v === i} disabled={locked} className={'ov-opt' + (v === i ? ' on ' + mark : '')} onClick={() => set(s.ask ? { p: i, v: val } : i)}><kbd>{i + 1}</kbd>{o}</button>)}
       {s.ask && v === 0 && <span className="ov-ask"><span>{s.ask}</span><MathBox value={val} onChange={x => set({ p: 0, v: x })} onEnter={onEnter} label={s.ask} disabled={locked} mark={mark} auto /></span>}</span>;
   }
   if (s.t === 'mat' || (s.t === 'none' && p.free)) return <>{g !== 'DNE' && <Matrix spec={s} free={!!p.free} g={Array.isArray(g) ? g : null} set={set} r={r} locked={locked} onEnter={onEnter} auto={auto} name={name} />}{dne}</>;
@@ -55,12 +58,12 @@ function Matrix({ spec, free, g, set, r, locked, onEnter, auto, name }: { spec: 
 const BASE: [string, string, string][] = [['\\frac{a}{b}', '\\frac{#@}{#?}', 'Fraction, or type /'], ['x^{n}', '#@^{#?}', 'Power, or type ^'], ['\\sqrt{x}', '\\sqrt{#0}', 'Square root, or type sqrt'], ['\\pi', '\\pi', 'Pi, or type pi'], ['\\infty', '\\infty', 'Infinity, or type oo']];
 const EXTRA: Partial<Record<string, [string, string, string][]>> = { x: [['|x|', '\\left|#0\\right|', 'Absolute value'], ['\\sqrt[n]{x}', '\\sqrt[#?]{#0}', 'n-th root']], ivl: [['\\cup', '\\cup', 'Union, or type cup'], ['\\mathbb{R}', '\\mathbb{R}', 'All real numbers'], ['\\setminus', '\\setminus', 'Without']], set: [['\\{\\,\\}', '\\left\\{#0\\right\\}', 'Curly brackets'], ['\\varnothing', '\\varnothing', 'Empty set']] };
 function Symbols({ kinds }: { kinds: Set<string> }) {
-  if (![...kinds].some(k => !['pick', 'txt', 'cyc', 'lin'].includes(k))) return null;
+  if (![...kinds].some(k => !['pick', 'txt', 'cyc', 'lin', 'many', 'word', 'match', 'ord', 'bits', 'tt', 'circ', 'wave'].includes(k))) return null;
   const list = [...BASE, ...['x', 'ivl', 'set'].flatMap(k => kinds.has(k) || (k === 'x' && kinds.has('mat')) ? EXTRA[k]! : [])];
   return <div className="ov-syms" role="toolbar" aria-label="Maths symbols">{list.map(([show, ins, t]) => <button type="button" key={t} title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => insert(ins)}><M s={show} /></button>)}<button type="button" title="On-screen maths keyboard" aria-label="On-screen maths keyboard" onMouseDown={e => e.preventDefault()} onClick={keyboard}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{ verticalAlign: 'middle' }}><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8" /></svg></button><span className="ov-how">Type / or : for a fraction and ^ for a power. Use brackets to keep terms together, as on a calculator.</span></div>;
 }
 /** The learner's answer as text, for copying and for disputes. */
 export function givenText(parts: Part[], given: Given[]): string {
-  const one = (p: Part, g: Given): string => g == null || g === '' ? '' : p.s.t === 'pick' ? p.s.o[typeof g === 'object' && 'p' in g ? g.p : g as number] + (typeof g === 'object' && 'v' in g && g.v ? `, $${g.v}$` : '') : g === 'DNE' ? p.u || 'does not exist' : Array.isArray(g) ? `$\\begin{bmatrix}${g.map(r => r.join(' & ')).join(' \\\\ ')}\\end{bmatrix}$` : p.s.t === 'txt' ? String(g) : `$${g}$`;
+  const one = (p: Part, g: Given): string => g == null || g === '' ? '' : isPlay(p.s) ? sayPlay(p.s, g) : p.s.t === 'pick' ? p.s.o[typeof g === 'object' && 'p' in g ? g.p : g as number] + (typeof g === 'object' && 'v' in g && g.v ? `, $${g.v}$` : '') : g === 'DNE' ? p.u || 'does not exist' : Array.isArray(g) ? `$\\begin{bmatrix}${g.map(r => r.join(' & ')).join(' \\\\ ')}\\end{bmatrix}$` : p.s.t === 'txt' ? String(g) : `$${g}$`;
   return parts.map((p, i) => { const v = one(p, given[i]); return v && (p.x ? p.x + ' ' : '') + (p.l ? `$${p.l}$ ` : '') + v; }).filter(Boolean).join('\n');
 }

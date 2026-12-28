@@ -1,3 +1,4 @@
+import { checkPlay, isPlay } from './play.ts';
 import { clean, ev, MathError, parseTokens, same, size, tokens, vars, type N, type Tok, type Verdict } from './maths.ts';
 
 /** How one blank is checked. Built once per card by tools/ovaltine/build.mjs. */
@@ -7,11 +8,19 @@ export type Spec =
   | { t: 'txt'; v: string }                                          // letters or digits, compared as text
   | { t: 'cyc'; v: string }                                          // permutation in cycle notation
   | { t: 'lin'; a: number[]; b: number }                             // any whole numbers s, t with a·(s, t) = b
-  | { t: 'pick'; o: string[]; v: number; ask?: string; then?: Spec } // buttons; ask = label of a follow-up value
+  | { t: 'pick'; o: string[]; v: number; ask?: string; then?: Spec; col?: 1 } // buttons; ask = label of a follow-up value
   | { t: 'mat'; v: string[][] }                                     // matrix or column vector, one box per entry
   | { t: 'tup'; v: string; by?: 1 }                                    // ordered: points, vectors, sequences
   | { t: 'set'; v: string }                                         // order and repeats don't matter
   | { t: 'ivl'; v: string }                                         // intervals and unions
+  | { t: 'many'; o: string[]; v: number[] }                         // several options, all the right ones and no others
+  | { t: 'word'; v: string[] }                                      // a word or short phrase; v = everything that counts
+  | { t: 'match'; l: string[]; r: string[]; v: number[] }           // l[i] belongs to r[v[i]]
+  | { t: 'ord'; o: string[]; v: number[] }                          // v = the right order, as places in o
+  | { t: 'bits'; v: string; lab?: string[]; cut?: number[]; names?: string[] } // click bits; cut = sizes of the groups, names = one per group
+  | { t: 'tt'; in: string[]; rows: string[]; out: string[]; v: string[] } // truth table; v[j] = column j from top to bottom
+  | { t: 'circ'; c: string; set?: string; want?: string }           // circuit.ts: set = given inputs, work out the lamps; want = lamps to reach (- = any), find the switches
+  | { t: 'wave'; rows: [string, string][]; n: string; v: string; lab?: string[] } // draw the signal n
   | { t: 'span'; v: string[][]; gen?: 1 };                          // any basis (gen: any spanning set) of the same space
 /** x: words before, l: maths before, r: unit after, u: label of the "does not exist" button, free: learner picks the matrix size */
 export interface Part { x?: string; l?: string; s: Spec; r?: string; u?: string; free?: 1 }
@@ -175,12 +184,14 @@ const squash = (t: Tok[]) => t.map(x => x.v ?? x.t).join(' ');
 export const comma = (tex: string) => tex.replace(/(\d)\s*(?:\{,\}|,)\s*(\d)/g, '$1.$2');
 
 export function checkPart(s: Spec, g: Given, qMath: string[] = []): Result {
+  if (isPlay(s)) return checkPlay(s, g);
   if (s.t === 'x' && s.or) { const a = one(s, g, qMath); if (a.ok || !pair(g)) return a; return one({ t: 'tup', v: s.or }, g, qMath); }
   return one(s, g, qMath);
 }
 /** Something like (1, 2), typed as one group? */
 const pair = (g: Given) => { if (typeof g !== 'string') return false; const t = stripEq(tokens(comma(g))); return splitTop(t, ',').length > 1 || (wrapped(t) && splitTop(t.slice(1, -1), ',').length > 1); };
 function one(s: Spec, g: Given, qMath: string[]): Result {
+  if (isPlay(s)) return checkPlay(s, g);
   try {
     if (s.t === 'none') return { ok: g === 'DNE' }; if (g === 'DNE') return { ok: false };
     if (s.t === 'txt') { const u = plainTxt(g as string || ''); if (!u) throw new MathError('Type an answer first.'); const c = plainTxt(s.v); if (u === c) return { ok: true }; let n = 0; for (let i = 0; i < c.length; i++) if (u[i] === c[i]) n++; return { ok: false, near: u.length !== c.length ? `${c.length} characters are expected (without spaces), you gave ${u.length}.` : n ? `${n} of ${c.length} characters are right.` : undefined }; }

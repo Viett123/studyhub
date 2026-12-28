@@ -26,7 +26,8 @@ function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++
 // ---------- flashcards ----------
 export interface Card { id: string; course: string; topic: string; front: string; back: string; hint?: string; why?: string; kind: 'term' | 'cloze' | 'table' | 'problem'; }
 
-function sentences(s: string) { return s.split(/(?<=[.!?])\s+(?=[A-Z(*“"])/).map(x => x.trim()).filter(Boolean); }
+function sentences(s: string) { return s.split(/(?<=[.!?])\s+(?=[A-Z(*“"])/).map(x => x.trim()).filter(Boolean)
+  .reduce<string[]>((l, x) => { const p = l[l.length - 1]; if (p && (p.match(/\*\*/g) || []).length % 2) l[l.length - 1] = p + ' ' + x; else l.push(x); return l; }, []); } // never cut inside **bold**
 const short = (s: string, n: number) => plain(s).length <= n;
 
 export function cardsFor(course: string, t: Topic): Card[] {

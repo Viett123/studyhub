@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { Board } from './PlayBlank';
+import { CIRC, run } from './circuit.ts';
 import { href } from '../lib/router';
 import { M } from './Answer';
 import { COURSES, type CourseId } from './data.ts';
@@ -166,7 +168,32 @@ function Seq() {
     <Say>{q.L != null ? <><M s={`|a_n - ${q.l}| < ${e} \\quad\\text{for every } n > ${N}`} /><span>{q.why} Make ε smaller: you need a bigger N, but there always is one.</span></> : <span>{q.why}</span>}</Say></>;
 }
 
-const ALL: Record<MoveId, () => JSX.Element> = { clock: Clock, star: Star, euclid: Euclid, rows: Rows, map: MapDemo, tangent: Tangent, area: Area, seq: Seq };
+// ---------- Intro CS ----------
+function BoardMove() {
+  const keys = ['half', 'full', 'f1', 'dec', 'mux', 'mystery', 'par'], [k, setK] = useState(0), c = CIRC[keys[k]], [inp, setInp] = useState('000000'); const use = inp.slice(0, c.i.length), v = run(c, use);
+  const say = keys[k] === 'half' ? `${use[0]} + ${use[1]} = ${v.c}${v.s} in binary: Carry ${v.c}, Sum ${v.s}.` : keys[k] === 'full' ? `${use[0]} + ${use[1]} + ${use[2]} = ${v.c}${v.s} in binary.` : keys[k] === 'dec' ? `The input is the number ${parseInt(use, 2)}, so exactly one line is on.` : keys[k] === 'mux' ? `S1 S0 = ${use.slice(0, 2)} chooses input I${parseInt(use.slice(0, 2), 2)}. The output copies it: ${v.f}.` : keys[k] === 'mystery' ? `Three NAND gates. F is ${v.f}: compare all four cases with OR.` : keys[k] === 'par' ? `F is 1 when the number of 1s is odd: here ${[...use].filter(x => x === '1').length}.` : `F = X + Y'Z = ${v.f}.`;
+  return <><div className="mo-ctl pl-tabs">{keys.map((x, i) => <button type="button" key={x} className={'btn sm' + (i === k ? ' on' : '')} aria-pressed={i === k} onClick={() => setK(i)}>{x === 'mystery' ? 'Three NANDs' : CIRC[x].name}</button>)}</div>
+    <Board c={c} v={v} inp={use} onIn={i => setInp(inp.slice(0, i) + (inp[i] === '1' ? '0' : '1') + inp.slice(i + 1))} /><Say><span>{say}</span></Say></>;
+}
+function BitsMove() {
+  const [b, setB] = useState('10000011'), u = parseInt(b, 2), neg = b[0] === '1', mag = parseInt(b.slice(1), 2), one = neg ? u - 255 : u, two = neg ? u - 256 : u, z = (n: number) => neg && n === 0 ? '−0' : String(n).replace('-', '−');
+  const W8 = [128, 64, 32, 16, 8, 4, 2, 1];
+  return <><div className="pl-bits big">{[0, 4].map(o => <span className="pl-field" key={o}><span className="pl-row">{[0, 1, 2, 3].map(i => <span className="pl-bitc" key={i}><small>{W8[o + i]}</small><button type="button" className={'pl-bit' + (b[o + i] === '1' ? ' one' : '')} aria-label={`Bit worth ${W8[o + i]}: ${b[o + i]}`} onClick={() => setB(b.slice(0, o + i) + (b[o + i] === '1' ? '0' : '1') + b.slice(o + i + 1))}>{b[o + i]}</button></span>)}</span><em>hex {parseInt(b.slice(o, o + 4), 2).toString(16).toUpperCase()}</em></span>)}</div>
+    <dl className="pl-read">{([['Unsigned', String(u)], ['Signed magnitude', z(neg ? -mag : mag)], ["One's complement", z(one)], ["Two's complement", z(two)]] as const).map(([l, x]) => <div key={l}><dt>{l}</dt><dd>{x}</dd></div>)}</dl>
+    <div className="mo-ctl"><button type="button" className="btn sm" onClick={() => setB([...b].map(x => x === '1' ? '0' : '1').join(''))}>Flip all bits</button><button type="button" className="btn sm" onClick={() => setB(((u + 1) & 255).toString(2).padStart(8, '0'))}>Add 1</button></div>
+    <Say><span>{neg ? 'The leftmost bit is 1, so the three signed readings are negative.' : 'The leftmost bit is 0, so all four readings are the same.'} Flip all bits, then add 1: the two's complement value changes its sign.</span></Say></>;
+}
+function ConvMove() {
+  const [w, setW] = useState(7), [f, setF] = useState(3), [p, setP] = useState(0), [s, setS] = useState(1), [k, setK] = useState(0); const T = w + 2 * p, n = f > T ? 0 : Math.floor((T - f) / s) + 1, at = n ? k % (n * n) : 0, r = Math.floor(at / n) * s, c = at % n * s, over = n ? (T - f) % s : 0;
+  const R = (l: string, v: number, set: (x: number) => void, a: number, b: number) => <label className="pl-range"><span>{l} <b>{v}</b></span><input type="range" min={a} max={b} value={v} onChange={e => { set(+e.target.value); setK(0); }} /></label>;
+  return <><div className="mo-ctl">{R('Picture W', w, setW, 3, 9)}{R('Filter F', f, setF, 1, 5)}{R('Padding P', p, setP, 0, 2)}{R('Stride S', s, setS, 1, 3)}</div>
+    <div className="pl-conv"><div className="pl-px" style={{ gridTemplateColumns: `repeat(${T},1fr)` }} aria-hidden>{Array.from({ length: T * T }, (_, i) => { const y = Math.floor(i / T), x = i % T; return <i key={i} className={(y < p || x < p || y >= T - p || x >= T - p ? 'pad' : '') + (n && y >= r && y < r + f && x >= c && x < c + f ? ' in' : '')} />; })}</div>
+      <div className="pl-px out" style={{ gridTemplateColumns: `repeat(${Math.max(n, 1)},1fr)`, width: `min(45%, ${n * 26}px)` }}>{Array.from({ length: n * n }, (_, i) => <button type="button" key={i} aria-label={`Output ${Math.floor(i / n) + 1}, ${i % n + 1}`} className={i === at ? 'in' : ''} onClick={() => setK(i)} onMouseEnter={() => setK(i)} />)}</div></div>
+    <div className="mo-ctl"><button type="button" className="btn sm" disabled={!n} onClick={() => setK(at + 1)}>Slide the filter</button></div>
+    <Say>{n ? <><M s={`\\left\\lfloor\\frac{${w} - ${f} + 2\\cdot ${p}}{${s}}\\right\\rfloor + 1 = ${n}`} /><span>The output is {n} × {n}: one number for each position of the filter.{over ? ` The filter never reaches the last ${over} column${over > 1 ? 's' : ''} and row${over > 1 ? 's' : ''}.` : ''}</span></> : <span>The filter is bigger than the picture, so it fits nowhere.</span>}</Say></>;
+}
+
+const ALL: Record<MoveId, () => JSX.Element> = { board: BoardMove, bits: BitsMove, conv: ConvMove, clock: Clock, star: Star, euclid: Euclid, rows: Rows, map: MapDemo, tangent: Tangent, area: Area, seq: Seq };
 export function Move({ id }: { id: MoveId }) { const C = ALL[id]; return <div className="mo">{<C />}</div>; }
 export function MovePage({ c, id }: { c: CourseId; id?: string }) {
   const list = (Object.keys(MOVES) as MoveId[]).filter(k => MOVES[k].c === c), cur = list.find(k => k === id) || list[0];

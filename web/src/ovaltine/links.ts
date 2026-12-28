@@ -20,15 +20,18 @@ const VIDEO: Record<string, string> = {
 export function useVideo(course: CourseId, d: Deck, q: Q, on: boolean): { v: Micro; t: Topic } | null {
   const [r, set] = useState<{ v: Micro; t: Topic } | null>(null);
   useEffect(() => {
-    let live = true; set(null); const id = course === 'algebra' ? (q.k || []).map(k => VIDEO[d.skills[k]]).find(Boolean) : undefined; if (!on || !id) return;
+    let live = true; set(null); const id = course === 'ics' ? q.v || d.tp?.[q.g?.[0] ?? -1]?.v : course === 'algebra' ? (q.k || []).map(k => VIDEO[d.skills[k]]).find(Boolean) : undefined; if (!on || !id) return;
     loadCourse(course).then(c => { if (!live) return; for (const t of c.topics) for (const v of t.videos || []) if (v.id === id) return set({ v, t }); }).catch(() => { });
     return () => { live = false; };
   }, [course, d, q, on]);
   return r;
 }
 
-export type MoveId = 'clock' | 'star' | 'euclid' | 'rows' | 'map' | 'tangent' | 'area' | 'seq';
+export type MoveId = 'board' | 'bits' | 'conv' | 'clock' | 'star' | 'euclid' | 'rows' | 'map' | 'tangent' | 'area' | 'seq';
 export const MOVES: Record<MoveId, { c: CourseId; tab: string; name: string; line: string }> = {
+  board: { c: 'ics', tab: 'Circuits', name: 'Circuit board', line: 'Flip the switches of an adder, a decoder or a multiplexer and follow the signal' },
+  bits: { c: 'ics', tab: 'Bits', name: 'One byte, four meanings', line: 'Click the bits and read them as unsigned, signed magnitude, one\'s and two\'s complement' },
+  conv: { c: 'ics', tab: 'Convolution', name: 'A filter slides over a picture', line: 'Change size, filter, padding and stride, and count the positions' },
   clock: { c: 'algebra', tab: 'Remainders', name: 'Remainders on a clock', line: 'Walk a steps round n hours, forwards or backwards' },
   star: { c: 'algebra', tab: 'Inverses mod n', name: 'Which numbers have an inverse', line: 'Jump by k round Zₙ and see which numbers you reach' },
   euclid: { c: 'algebra', tab: 'Euclid', name: "Euclid's algorithm in squares", line: 'Cut a rectangle into squares until the gcd is left' },
@@ -41,6 +44,7 @@ export const MOVES: Record<MoveId, { c: CourseId; tab: string; name: string; lin
 const BY_SKILL: [MoveId, RegExp][] = [['euclid', /Euclidean Algorithm/], ['star', /Inverses Modulo|Linear Congruences/], ['clock', /Modular Residues|Modular Arithmetic|Division Algorithm|Modular Congruence/],
   ['map', /2x2 Determinant|Determinant of a 2x2|Determinant Equals Zero|Rotations as|Using 2x2 Matrices|Introduction to Linear Trans|Standard Matrix|Area Scale/], ['rows', /Gaussian|Echelon|Row Operations$|Augmented|Null Space|Back Substitution|Pivot Columns|Rank of a Matrix|Linear Dependence|Basis of (a Span|the Column)|Column Space/]];
 export function moveFor(course: CourseId, d: Deck, q: Q): MoveId | undefined {
+  if (course === 'ics') { const l = d.tp?.[q.g?.[0] ?? -1]?.l; return l === 'D2' ? 'bits' : l === 'L2' || l === 'L3' ? 'board' : l === 'N3' && /stride|padding|output|filter/i.test(q.q) ? 'conv' : undefined; }
   if (course === 'algebra') { for (const k of q.k || []) { const n = d.skills[k]; if (/on Determinants|Determinants Using/.test(n)) continue; const m = BY_SKILL.find(([, r]) => r.test(n)); if (m) return m[0]; } return /generator|cyclic/i.test(q.q) ? 'star' : undefined; }
   if (q.c === 0) return /power series|Maclaurin|Taylor|radius/i.test(q.q) ? undefined : 'seq';
   if (/Differentiation|derivatives/.test(d.chapters[q.c].name)) return /tangent|slope|definition of|rate of change|velocity/i.test(q.q) ? 'tangent' : undefined;

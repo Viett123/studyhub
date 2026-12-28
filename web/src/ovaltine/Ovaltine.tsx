@@ -4,7 +4,7 @@ import type { Course } from '../lib/types';
 import { daysUntil, isPast } from '../lib/learn';
 import { href } from '../lib/router';
 import { useAppState } from '../lib/store';
-import { answeredToday, COURSES, due, mistakes, weakTopics, GOAL, isCourse, isSolid, stateOf, undispute, useDeck, type CourseId, type Deck } from './data.ts';
+import { answeredToday, COURSES, due, KINDS, kindOf, type KindId, mistakes, weakTopics, GOAL, isCourse, isSolid, stateOf, undispute, useDeck, type CourseId, type Deck } from './data.ts';
 import { Mug } from './Mug';
 import { Paper } from './Paper';
 import { Card } from './Question';
@@ -39,7 +39,7 @@ function InCourse({ c, a, mode, arg, course }: { c: CourseId; a?: string; mode?:
 function Home({ courses }: { courses: Course[] }) {
   const s = useAppState(), n = answeredToday(s);
   return <div className="page ov">
-    <header className="ov-hero"><div><h1 className="ov-h big">Ovaltine</h1><p className="ov-lead">Warm up with real questions from your slides, textbook and past papers. Type the maths, and any correct form of the answer counts.</p>
+    <header className="ov-hero"><div><h1 className="ov-h big">Ovaltine</h1><p className="ov-lead">Warm up with questions from your slides, textbook and past papers. Type the maths, connect the words, switch the circuits. Any correct form of the answer counts.</p>
       <p className="ov-goal">{n >= GOAL ? `${n} questions today. The mug is full.` : `${n} of ${GOAL} questions today`}</p></div><Mug value={n / GOAL} size={168} label={`${n} of ${GOAL} questions answered today`} /></header>
     <div className="ov-doors">{(Object.keys(COURSES) as CourseId[]).map(c => <Door key={c} c={c} course={courses.find(x => x.id === c)} />)}</div>
   </div>;
@@ -76,9 +76,11 @@ function CoursePage({ deck, c, course }: { deck: Deck; c: CourseId; course?: Cou
     <ul className="ov-rows">{deck.chapters.map((ch, i) => { if (ch.exam) return null; const r = row(i); return <li key={i}><a href={href(`/ovaltine/${c}/go/ch/${i}`)}><span className="ov-rn">{ch.name}</span><Bar seen={r.seen / r.all} solid={r.solid / r.all} /><span className="ov-rc">{r.seen} of {r.all}{r.rev > 0 && <b>{r.rev} to review</b>}</span></a></li>; })}</ul>
     <p className="ov-key-line"><span><i className="a" />Tried</span><span><i className="b" />Solid (right three times)</span></p>
 
+    {c === 'ics' && <><h2 className="ov-sub">Practise one kind of question</h2><div className="pl-kinds">{(Object.keys(KINDS) as KindId[]).map(k => { const l = deck.q.filter(q => !deck.chapters[q.c].exam && kindOf(q) === k), t = l.filter(q => stateOf(s, q)).length; return <a key={k} href={href(`/ovaltine/${c}/go/kind/${k}`)}><b>{KINDS[k]}</b><span>{t} of {l.length} tried</span></a>; })}</div></>}
+
     <h2 className="ov-sub">See it move</h2><ul className="ov-papers">{(Object.keys(MOVES) as MoveId[]).filter(k => MOVES[k].c === c).map(k => <li key={k}><div><b>{MOVES[k].name}</b><span>{MOVES[k].line}</span></div><a className="btn sm" href={href(`/ovaltine/${c}/see/${k}`)} aria-label={'Open ' + MOVES[k].name}>Open</a></li>)}</ul>
 
-    {deck.chapters.some(x => x.exam) && <><h2 className="ov-sub">Past papers</h2><ul className="ov-papers">{deck.chapters.map((ch, i) => { if (!ch.exam) return null; const r = row(i); return <li key={i}><div><b>{ch.name}</b><span>{r.seen} of {r.all} questions tried</span></div><a className="btn sm" href={href(`/ovaltine/${c}/paper/${i}`)}>Take as an exam</a><a className="btn sm" href={href(`/ovaltine/${c}/go/ch/${i}`)}>Practise with help</a></li>; })}</ul></>}
+    {deck.chapters.some(x => x.exam) && <><h2 className="ov-sub">{c === 'ics' ? 'Mock tests in the format of the final' : 'Past papers'}</h2><ul className="ov-papers">{deck.chapters.map((ch, i) => { if (!ch.exam) return null; const r = row(i); return <li key={i}><div><b>{ch.name}</b><span>{r.seen} of {r.all} questions tried</span></div><a className="btn sm" href={href(`/ovaltine/${c}/paper/${i}`)}>Take as an exam</a><a className="btn sm" href={href(`/ovaltine/${c}/go/ch/${i}`)}>Practise with help</a></li>; })}</ul></>}
 
     {flags.length > 0 && <><h2 className="ov-sub">Answers you disagreed with</h2><ul className="ov-flags">{flags.map(f => { const q = deck.q.find(x => x.id === f.id); return q && <li key={f.id}><small>{q.id}</small><Card html={q.q} /><Card html={'<p><b>Yours:</b> ' + f.given.replace(/[<>&]/g, x => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[x]!)).replace(/\$([^$]*)\$/g, '\\($1\\)') + '</p>'} /><Card html={'<p><b>Deck:</b></p>' + q.a} /><button type="button" className="btn sm" onClick={() => undispute(f.id)}>Remove</button></li>; })}</ul></>}
   </div>;

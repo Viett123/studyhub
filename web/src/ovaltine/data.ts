@@ -4,11 +4,11 @@ import { schedule, today, DAY, shuffle } from '../lib/learn';
 import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
-export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1 }
-export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number }[] }
-export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' } } as const;
+export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1; /** written answer: one line per mark */ w?: string[]; /** exam papers: heading of the part this question belongs to */ pt?: string; /** video id, if not the topic's */ v?: string }
+export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string }[]; /** minutes for a practice paper */ min?: number }
+export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' }, ics: { name: 'Intro CS', mono: 'CS', hue: 'amber' } } as const;
 export type CourseId = keyof typeof COURSES;
-export const isCourse = (x?: string): x is CourseId => x === 'algebra' || x === 'calc';
+export const isCourse = (x?: string): x is CourseId => !!x && x in COURSES;
 
 const cache: Record<string, Promise<Deck>> = {};
 export const loadDeck = (c: CourseId) => cache[c] ||= fetch(`content/ovaltine/${c}.json`).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }).catch(e => { delete cache[c]; throw e; });
@@ -65,6 +65,12 @@ export function weakTopics(d: Deck, s: AppState): Weak[] {
 }
 /** One topic: open questions first, about ten minutes' worth. Past-paper questions stay unseen. */
 export function topic(d: Deck, k: number, tile = false): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && (tile ? q.g : q.k)?.includes(k)), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return fill(shuffle(open.length ? open : all), 600); }
+// ---------- kinds of questions (Intro CS) ----------
+export const KINDS = { mcq: 'Multiple choice', tf: 'True or false', multi: 'Multiple select', fill: 'Fill in the blank', match: 'Nối từ and ordering', play: 'Circuits, bits and tables', short: 'Short and written answers' } as const;
+export type KindId = keyof typeof KINDS;
+export function kindOf(q: Q): KindId { const s = q.p?.[0].s; if (!s) return 'short'; return s.t === 'pick' ? s.o[0] === 'True' && s.o.length === 2 ? 'tf' : 'mcq' : s.t === 'many' ? 'multi' : s.t === 'match' || s.t === 'ord' ? 'match' : ['bits', 'tt', 'circ', 'wave', 'mat'].includes(s.t) ? 'play' : 'fill'; }
+/** One kind of question from every chapter: open ones first, about 15 at a time. */
+export function ofKind(d: Deck, k: string): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && kindOf(q) === k), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return shuffle(open.length ? open : all).slice(0, 15); }
 /** Another question on the same idea: the same exercise with other numbers, then the same main topic, then its neighbour in the deck. */
 export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {
   const s = getState(), no = new Set(skip), stem = (x: string) => x.replace(/[a-z]$/, ''), at = d.q.indexOf(q); let best: Q | undefined, top = -1e9;
@@ -78,4 +84,4 @@ export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {
   return best;
 }
 /** Sprint: quick questions with one blank. */
-export const quick = (d: Deck) => { const s = getState(); return shuffle(d.q.filter(q => !q.d && !q.m && q.p?.length === 1 && q.t <= 90 && !/<img/.test(q.q) && !d.chapters[q.c].exam && !['mat', 'none', 'txt'].includes(q.p[0].s.t))).sort((a, b) => +!!stateOf(s, a) - +!!stateOf(s, b)); };
+export const quick = (d: Deck) => { const s = getState(); return shuffle(d.q.filter(q => !q.d && !q.m && q.p?.length === 1 && q.t <= 90 && !/<img/.test(q.q) && !d.chapters[q.c].exam && !['mat', 'none', 'txt', 'match', 'ord', 'tt', 'circ', 'wave'].includes(q.p[0].s.t))).sort((a, b) => +!!stateOf(s, a) - +!!stateOf(s, b)); };

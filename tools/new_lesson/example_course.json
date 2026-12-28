@@ -1,0 +1,40 @@
+{
+ "id": "demo", "name": "Data Structures", "short": "Data Struct.", "mono": "DS", "hue": "sky",
+ "exam": "2027-06-30", "time": "9:30", "len": 90,
+ "intro": "One or two sentences: what the course is about and how the exam tests it.",
+ "parts": ["Basic structures"], "prereq": {"B1": []}, "mocks": [], "tools": [], "toolLinks": {}, "mustStudy": ["B1"],
+ "topics": [{
+  "id": "B1", "part": "Basic structures", "title": "Stacks: last in, first out", "src": "Lecture 3, slides 4-15",
+  "nutshell": "A **stack** is a pile: you add on top and you take from the top. So the last thing you put in is the first thing you get out, called **LIFO**. The two operations are **push** (add) and **pop** (take away).",
+  "objectives": ["Say what LIFO means and recognise a problem that needs a stack", "Trace push and pop by hand", "Check brackets with a stack"],
+  "explain": [
+   {"h": "What a stack is"}, "Think of a pile of plates. You put a clean plate **on top**, and you take the next plate **from the top**. The plate at the bottom waits longest.", "That order has a name: **LIFO**, last in, first out.",
+   {"h": "The operations"}, {"table": {"head": ["Operation", "What it does"], "rows": [["push(x)", "puts x on top"], ["pop()", "removes the top element and returns it"], ["top()", "shows the top element without removing it"], ["isEmpty()", "says whether nothing is left"]]}}, "Popping from an empty stack is an error called **underflow**, so check isEmpty() first.",
+   {"h": "Why programs need it"}, "When function A calls B, A has to wait until B is done. The computer pushes A's return address, runs B, then pops the address to continue with A. The **last** call finishes **first**, which is exactly LIFO."
+  ],
+  "visual": [{"table": {"head": ["Step", "Stack (top on the right)"], "rows": [["push 3", "3"], ["push 7", "3 7"], ["pop → 7", "3"], ["push 5", "3 5"]]}}],
+  "example": ["**Are the brackets in ( [ ] ) correct?**", {"ol": ["Read ( → an opening bracket, so push it. Stack: (", "Read [ → push it. Stack: ( [", "Read ] → pop. We get [, which matches ]. Stack: (", "Read ) → pop. We get (, which matches ). Stack: empty", "The input is finished and the stack is empty, so the brackets are **correct**."]}],
+  "real": ["The Undo button is a stack: the last thing you did is the first thing that is undone."],
+  "mistakes": ["Taking the element that was added **first**. That is a queue (FIFO), not a stack.", "Mixing up top() and pop(). Only pop() removes the element."],
+  "summary": ["LIFO: the last element in is the first one out.", "push adds on top, pop removes from the top, top only looks.", "Use a stack when the newest thing must be finished first: function calls, undo, brackets."],
+  "cards": [["What does LIFO mean?", "**Last in, first out**: the newest element leaves first.", "A pile of plates: you can only reach the top one."], ["What does pop() do?", "It **removes** the top element and returns it."], ["What does top() do?", "It **shows** the top element and leaves it there."], ["What is underflow?", "Calling **pop() on an empty stack**."], ["Why do function calls use a stack?", "The function that was called **last** has to finish **first**."]],
+  "pairs": [["push(x)", "puts x on top"], ["pop()", "removes the top element"], ["top()", "looks at the top element"], ["isEmpty()", "tells you if nothing is left"], ["underflow", "pop on an empty stack"]],
+  "exercises": [
+   {"q": "Start with an empty stack. Run: push 4, push 9, pop, push 2, push 6, pop. What is in the stack, bottom to top?", "src": "Sheet 2, Q1", "a": ["4, 2"], "p": [{"x": "Bottom to top", "s": {"t": "tup", "v": "4, 2"}}],
+    "hint": ["A pop always takes the newest element that is still there.", "Write the stack after every operation, with the top on the right.", "After push 4, push 9, pop, only the 4 is left. Go on with push 2."],
+    "walk": {"terms": [["push", "put on top"], ["pop", "remove from the top"]], "steps": [{"t": "Push 4 and 9", "b": "Stack: 4 9. The top is 9."}, {"t": "First pop", "b": "The newest element is 9, so it leaves. Stack: 4."}, {"t": "Push 2 and 6", "b": "Stack: 4 2 6."}, {"t": "Second pop", "b": "6 is on top, so it leaves. Stack: **4 2**."}], "check": "4 pushes and 2 pops leave 2 elements.", "trap": "Removing the 4 because it came first. That would be a queue."}},
+   {"q": "Which bracket is on top of the stack after you have read ( [ ( ) with the bracket check?", "src": "Sheet 2, Q2", "a": ["["], "p": [{"x": "Top of the stack", "s": {"t": "pick", "o": ["(", "[", "the stack is empty"], "v": 1}}],
+    "hint": ["Opening brackets are pushed. A closing bracket pops one.", "Before the ) is read, the stack is ( [ (.", "The ) pops exactly one element. Which one is now on top?"],
+    "walk": {"steps": [{"t": "Push the three opening brackets", "b": "Stack: ( [ ("}, {"t": "Read )", "b": "Pop: the top ( matches."}, {"t": "Look at the top", "b": "Stack: ( [ so the top is **[**."}], "check": "3 pushes and 1 pop leave 2 brackets.", "trap": "Pushing the closing bracket as well. Closing brackets never go on the stack."}},
+   {"q": "A program pushes 1, 2, 3, 4 in this order, and you may pop at any time. Can the output be 2, 1, 4, 3?", "src": "Past exam, Q3", "a": ["Yes: push 1, push 2, pop 2, pop 1, push 3, push 4, pop 4, pop 3."], "p": [{"x": "Possible?", "s": {"t": "pick", "o": ["Yes", "No"], "v": 0}}],
+    "hint": ["You decide when to pop, so build the output one number at a time.", "To get 2 first, 1 and 2 must both be in the stack.", "After 2 and 1 are out, the stack is empty. Now get 4 out before 3."],
+    "walk": {"steps": [{"t": "Get the 2", "b": "Push 1, push 2, pop → **2**. Stack: 1."}, {"t": "Get the 1", "b": "1 is now on top. Pop → **1**. Stack: empty."}, {"t": "Get the 4", "b": "Push 3, push 4, pop → **4**. Stack: 3."}, {"t": "Get the 3", "b": "Pop → **3**. Output: 2, 1, 4, 3, so **yes**."}], "check": "Every pop took the element that was on top at that moment.", "trap": "Thinking that all pushes have to come before the first pop."}}
+  ]
+ }],
+ "mcq": [
+  {"id": "b1a", "topic": "B1", "q": "Which everyday situation works like a stack?", "options": ["A pile of plates", "A queue at a shop", "A list of phone numbers", "A shuffled deck"], "why": "You put plates on top and take them from the top, so it is LIFO.", "whyNot": [null, "The first person in the queue is served first: that is FIFO.", "You can look up any number directly, in any order.", "A shuffled deck has a random order, not LIFO."], "hint": ["Ask who or what leaves first.", "In a stack, the newest one leaves first."], "src": "Own question"},
+  {"id": "b1b", "topic": "B1", "q": "The stack is 5 8 (top on the right). What does top() return, and what is left?", "options": ["8, and 5 8 is left", "8, and 5 is left", "5, and 8 is left", "5, and 5 8 is left"], "why": "top() only looks, so nothing is removed.", "whyNot": [null, "That is what pop() does.", "5 is at the bottom, and top() removes nothing.", "The top is on the right, so it is 8."], "hint": ["Find the top first.", "Does top() change the stack?"], "src": "Own question"},
+  {"id": "b1c", "topic": "B1", "q": "What happens when pop() is called on an empty stack?", "options": ["Underflow", "Overflow", "It returns 0", "It returns the last removed element"], "why": "There is nothing to remove. That error is called underflow.", "whyNot": [null, "Overflow is the opposite: no room for a push.", "0 could be a real element, so it can't mean empty.", "A removed element is gone."], "hint": ["Is there too much or too little in the stack?", "Under = below what is possible."], "src": "Own question"},
+  {"id": "b1d", "topic": "B1", "q": "A calls B, and B calls C. Which function finishes first?", "options": ["C", "A", "B", "All at the same time"], "why": "C was called last, so it finishes first: LIFO.", "whyNot": [null, "A waits for B, and B waits for C.", "B has to wait for C.", "Each caller waits for the function it called."], "hint": ["Who is waiting for whom?", "The one that waits for nobody finishes first."], "src": "Own question"}
+ ]
+}

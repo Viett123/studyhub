@@ -43,13 +43,23 @@ function Aids({ deck, q, course, on, lead }: { deck: Deck; q: Q; course: CourseI
     {open === 'm' && mv && <div className="ov-in"><Move id={mv} /></div>}</section>;
 }
 
+export const WrittenBox = ({ value, set, locked }: { value: string; set: (v: string) => void; locked?: boolean }) => <textarea className="pl-write" rows={5} value={value} readOnly={locked} onChange={e => set(e.target.value)} placeholder="Write your answer here, or on paper" aria-label="Your answer" />;
+/** What the written part should have, to compare with. */
+export const Points = ({ q }: { q: Q }) => <section className="ov-sol"><h3>{q.p ? 'Your explanation should have' : 'Your answer should have'}</h3><ul className="pl-marks">{q.w!.map((x, i) => <li key={i}><Card html={x} /></li>)}</ul></section>;
+/** Tick the points you had. All of them = right, at least half = partly. */
+function Marks({ q, onDone }: { q: Q; onDone: (o: Outcome) => void }) {
+  const [on, set] = useState<number[]>([]), n = q.w!.length;
+  return <section className="ov-sol"><h3>Tick what your answer had</h3><ul className="pl-marks">{q.w!.map((x, i) => <li key={i}><label><input type="checkbox" checked={on.includes(i)} onChange={() => set(l => l.includes(i) ? l.filter(y => y !== i) : [...l, i])} /><Card html={x} /></label></li>)}</ul>
+    <div className="ov-do"><button type="button" className="btn primary" onClick={() => onDone(on.length === n ? 'clean' : on.length * 2 >= n ? 'helped' : 'missed')}>{on.length} of {n} points. Next question</button></div></section>;
+}
+
 interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o: Outcome, like?: Q) => void; onMark?: (m: Outcome | 'wrong', slip?: boolean) => void; like?: Q; last?: boolean;
   /** Arena: one = a boss question with one try and no hints; help = the topic missed twice in a row, so its video is offered first. */
   arena?: { one?: boolean; help?: string; onSkip?: () => void; onOut?: () => void; topic?: string } }
 export function Question({ deck, q, course, exam, onNext, onMark, like, last, arena }: Props) {
   const [given, setGiven] = useState<Given[]>(() => (q.p || []).map(() => null)), [res, setRes] = useState<{ r: Result[]; verdict: string } | null>(null);
   const [tries, setTries] = useState(0), [steps, setSteps] = useState(0), [done, setDone] = useState<Outcome | null>(null), [shown, setShown] = useState(false);
-  const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
+  const [txt, setTxt] = useState(''); const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
   const finish = (o: Outcome) => { if (done) return; const slip = o === 'helped' && tries > 0; setDone(o); record(course, q, o, exam, slip); onMark?.(o, slip); };
   const set = (i: number, g: Given) => { setGiven(x => x.map((y, j) => j === i ? g : y)); setRes(x => x && { ...x, verdict: '', r: x.r.map((y, j) => j === i ? null as any : y) }); };
   const submit = () => { if (done) return onNext(done); if (spent) return giveUp(); const c = check(q, given); setRes(c); if (c.verdict === 'right') finish(tries || steps ? 'helped' : 'clean'); else if (c.verdict === 'wrong') { setTries(t => t + 1); onMark?.('wrong'); } };
@@ -60,18 +70,19 @@ export function Question({ deck, q, course, exam, onNext, onMark, like, last, ar
     const k = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement; if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|MATH-FIELD)$/.test(t.tagName)) return;
       const p = q.p?.[0]; if (!done && p?.s.t === 'pick' && /^[1-9]$/.test(e.key) && +e.key <= p.s.o.length) { e.preventDefault(); set(0, p.s.ask ? { p: +e.key - 1, v: typeof given[0] === 'object' && given[0] && 'v' in given[0] ? given[0].v : '' } : +e.key - 1); }
+      else if (!done && p?.s.t === 'many' && /^[1-9]$/.test(e.key) && +e.key <= p.s.o.length) { e.preventDefault(); const a = typeof given[0] === 'string' && given[0] ? given[0].split(',').map(Number) : [], i = +e.key - 1; set(0, (a.includes(i) ? a.filter(x => x !== i) : [...a, i]).sort((x, y) => x - y).join(',')); }
       else if (e.key === 'Enter' && t.tagName !== 'BUTTON' && t.tagName !== 'A') { e.preventDefault(); if (q.p) submit(); else if (!shown) setShown(true); }
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   });
-  const one = q.p?.length === 1 ? res?.r[0] : undefined, text = q.p ? givenText(q.p, given) : '';
+  const one = q.p?.length === 1 ? res?.r[0] : undefined, text = q.p ? givenText(q.p, given) + (q.w && txt ? '\n' + txt : '') : txt;
   const wrongN = res?.verdict === 'wrong' ? res.r.filter(x => x && !x.ok).length : 0;
   const say = done === 'missed' ? '' : res?.verdict === 'right' ? (one?.note || (one?.round ? 'Rounded values count. The exact value is below.' : '')) : res?.verdict === 'wrong' ? one ? one.near || (spent ? 'Not this time.' : 'Not yet. Check your working and try again.') : `${q.p!.length - wrongN} of ${q.p!.length} blanks are right.` : '';
 
   return <article className="ov-question">
     <header className="ov-meta"><span>{deck.chapters[q.c].name}</span>{q.s && q.s !== 'Slides' && <span>{q.s}</span>}<CopyAI deck={deck} q={q} course={course} given={text} solved={solved} feedback={say} /></header>
     <Card html={q.q} className="ov-q" />
-    {q.p ? <Answer parts={q.p} given={given} set={set} results={res?.r} locked={!!done || spent} onEnter={submit} /> : !shown && <p className="ov-self">Work this one out on paper, then compare it with the solution.</p>}
+    {q.p ? <><Answer parts={q.p} given={given} set={set} results={res?.r} locked={!!done || spent} onEnter={submit} />{q.w && <WrittenBox value={txt} set={setTxt} locked={!!done} />}</> : q.w ? <WrittenBox value={txt} set={setTxt} locked={shown} /> : !shown && <p className="ov-self">Work this one out on paper, then compare it with the solution.</p>}
 
     {steps > 0 && !solved && <section className="ov-steps" aria-live="polite"><h3>{steps <= hints ? 'Hint' : 'First steps'}</h3>{q.e.slice(0, steps).map((e, i) => <Card key={i} html={e} />)}</section>}
 
@@ -87,11 +98,13 @@ export function Question({ deck, q, course, exam, onNext, onMark, like, last, ar
       {!q.p && !shown && <><button type="button" className="btn primary" onClick={() => setShown(true)}>Show the solution</button>{!arena?.one && hints > steps && <button type="button" className="btn" onClick={() => setSteps(s => s + 1)}>{steps ? 'Another hint' : 'Get a hint'}</button>}</>}
       {arena?.onSkip && !solved && !tries && <button type="button" className="btn ghost" onClick={arena.onSkip}>Skip for now</button>}
       {arena?.onOut && !solved && !tries && <button type="button" className="btn ghost" title={arena.topic} onClick={arena.onOut}>Leave out this topic</button>}
-      {!q.p && shown && !done && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn g-' + o} onClick={() => { finish(o); onNext(o); }}>{l}</button>)}</div>}
+      {!q.p && !q.w && shown && !done && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn g-' + o} onClick={() => { finish(o); onNext(o); }}>{l}</button>)}</div>}
       {done && q.p && <><button type="button" className="btn primary" ref={next} onClick={() => onNext(done)}>{last ? 'Finish' : 'Next question'}</button>{like && done !== 'clean' && <button type="button" className="btn" onClick={() => onNext(done, like)}>Try one like it</button>}<CopyAI primary deck={deck} q={q} course={course} given={text} solved feedback={say} /></>}
     </div>
     {done && q.m && res?.verdict === 'right' && <p className="ov-how">Only the main result was checked. Compare the rest with the full answer below.</p>}
     {!solved && !tries && arena?.help ? <Aids deck={deck} q={q} course={course} on lead={`You've missed ${arena.help} twice in a row. Two minutes of video first may save you time.`} /> : <Aids deck={deck} q={q} course={course} on={solved || tries > 0} lead={done === 'missed' && arena?.help ? `That's two misses in a row on ${arena.help}. Watch this before you go on.` : undefined} />}
+    {q.w && shown && !done && <Marks q={q} onDone={o => { finish(o); onNext(o); }} />}
+    {solved && q.p && q.w && <Points q={q} />}
     {solved && <Solution q={q} open={done !== 'clean' || !q.p} steps={!!q.p && done !== 'clean' && q.e.length > 2} />}
   </article>;
 }

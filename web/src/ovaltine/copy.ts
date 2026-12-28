@@ -1,3 +1,4 @@
+import { sayOptions } from './play.ts';
 import { COURSES, type CourseId, type Deck, type Q } from './data.ts';
 
 const un = (s: string) => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ldquo;|&rdquo;/g, '"').replace(/&#36;/g, '$').replace(/&amp;/g, '&');
@@ -18,7 +19,7 @@ export function forAI(d: Deck, q: Q, course: CourseId, o: { given: string; solve
     '(If you have no /tutor skill, act as a patient maths tutor and follow the line above.)', '',
     `Course: ${COURSES[course].name}, chapter "${d.chapters[q.c].name}"${q.s && q.s !== 'Slides' ? ` (${q.s})` : ''}`];
   if (skills) out.push('Topic: ' + skills);
-  out.push('', '## Question', toText(q.q));
+  out.push('', '## Question', toText(q.q), ...(q.p || []).map(p => sayOptions(p.s)).filter(Boolean), ...(q.w ? ['(written question)'] : []));
   if (o.given) out.push('', '## My answer', o.given); if (o.feedback) out.push('', 'Feedback I got: ' + o.feedback);
   if (o.solved) { out.push('', '## Correct answer', toText(q.a)); if (q.e.length) out.push('', '## Worked solution from my course', q.e.map(toText).join('\n\n')); }
   return out.join('\n');

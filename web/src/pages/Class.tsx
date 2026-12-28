@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Course, Topic } from '../lib/types';
-import { bodyHTML, mistakesFor, objectivesFor, plain, summaryFor, tkey } from '../lib/learn';
-import { exStatus, nextLesson, planClass, type Phase, type Step } from '../lib/coach';
+import { bodyHTML, objectivesFor, plain, summaryFor, tkey } from '../lib/learn';
+import { exStatus, nextLesson, planClass, trapsFor, type Phase, type Step } from '../lib/coach';
 import { getState, update, useAppState } from '../lib/store';
 import { href } from '../lib/router';
 import { clearSaved, readSaved, writeSaved } from '../lib/saved';
@@ -82,7 +82,7 @@ function Body({ st, course, topic, finish, each, tally, setTally, setMood, again
     case 'see': return <><h1>See it</h1><Html html={bodyHTML(topic.visual)} className="body" /></>;
     case 'example': return <><h1>Watch one being solved</h1><Html html={bodyHTML(topic.example)} className="body" runnable={run} /></>;
     case 'together': return <><h1>Finish this one</h1><HalfDone course={course.id} topic={topic} i={st.ex} onEnd={(a, b) => { finish(); setMood(a === b ? ['happy', 'Every step matched.'] : ['think', 'Now you know which step to watch.']); }} /></>;
-    case 'trap': return <><h1>Common mistakes</h1><ul className="mistakes">{mistakesFor(topic).map((x, j) => <F key={j} s={x} as="li" />)}</ul></>;
+    case 'trap': return <><h1>Common mistakes</h1><ul className="mistakes">{trapsFor(topic).map((x, j) => <F key={j} s={x} as="li" />)}</ul></>;
     case 'mcq': return <><h1>Exam-style questions</h1><AskRun mcqs={st.qs} course={course.id} topic={topic.id} onEnd={finish} onEach={each} /></>;
     case 'alone': return <Alone course={course} topic={topic} pool={st.pool} finish={finish} setTally={setTally} setMood={setMood} />;
     case 'exit': return <><h1>Last check</h1><p className="muted">These come back in a few days, so they stick.</p><AskRun qs={st.qs} course={course.id} topic={topic.id} onEnd={finish} onEach={each} /></>;

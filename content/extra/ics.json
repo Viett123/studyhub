@@ -11693,10 +11693,10 @@
   }
  },
  "course": {
-  "examNote": "**Exam format (lecturer's notice, 21 Dec): multiple choice + written, about 5 parts.** Roughly **10 multiple-choice** and **5 written** questions in **120 minutes**. **Open book**: books, notes and written papers are allowed; no electronic devices except a **calculator**. Content is mainly the lectures, and you hand in both answer and question sheets. Practise with the **MCQ mock** and the exam questions in each lesson, and for the written part explain definitions and work calculations in full in the lesson exercises.",
+  "examNote": "**Exam format (from the lecturer): 5 parts, each with 2 multiple-choice questions and 1 written question.** That is **10 multiple-choice** and **5 written** questions in **90 minutes**, about 18 minutes for each part. **Open book**: books, notes and written papers are allowed; no electronic devices except a **calculator**. Content is mainly the lectures, and you hand in both answer and question sheets. The **4 mock tests under Ovaltine, Intro CS practice** have exactly this format. Practise with them, with the **MCQ mock** and the exam questions in each lesson, and for the written part explain definitions and work calculations in full in the lesson exercises.",
   "method": "Multiple choice and written: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, written exercises and code-checked number drills for the calculation questions.",
-  "len": 120,
-  "examInfo": "120 min · about 10 MCQ + 5 written, 5 parts · open book, calculator allowed",
+  "len": 90,
+  "examInfo": "90 min · 5 parts, each 2 MCQ + 1 written · open book, calculator allowed",
   "mustStudy": [
    "S3",
    "D1",
@@ -11714,11 +11714,10 @@
  "mocks": [
   {
    "id": "icsF1",
-   "title": "Final-format mock 1",
-   "minutes": 120,
-   "final": true,
-   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 120 minutes, open book, calculator allowed",
-   "source": "Modelled on the lecturer's notice (21 Dec): about 15 questions in about 5 parts, roughly 10 MCQ and 5 written, 120 min, open book, content mainly the lectures. Pass mark not announced.",
+   "title": "Extra mock 1",
+   "minutes": 90,
+   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 90 minutes, open book, calculator allowed",
+   "source": "Extra practice with the right number of questions, but in another order than the final. The final has 5 parts, each with 2 MCQ + 1 written. The 4 mock tests in Ovaltine have that order.",
    "questions": [
     {
      "part": "Part A: Multiple choice",
@@ -11986,11 +11985,10 @@
   },
   {
    "id": "icsF2",
-   "title": "Final-format mock 2",
-   "minutes": 120,
-   "final": true,
-   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 120 minutes, open book, calculator allowed",
-   "source": "Modelled on the lecturer's notice (21 Dec): about 15 questions in about 5 parts, roughly 10 MCQ and 5 written, 120 min, open book, content mainly the lectures. Pass mark not announced.",
+   "title": "Extra mock 2",
+   "minutes": 90,
+   "format": "Part A: 10 multiple choice (1 pt each) + Parts B-E: 5 written questions (50 pts); 60 points, 90 minutes, open book, calculator allowed",
+   "source": "Extra practice with the right number of questions, but in another order than the final. The final has 5 parts, each with 2 MCQ + 1 written. The 4 mock tests in Ovaltine have that order.",
    "questions": [
     {
      "part": "Part A: Multiple choice",

@@ -63,6 +63,10 @@ export function bites(items: Item[] = []): Item[][] {
   // a heading on its own, or a scrap at the end, belongs to its neighbour
   return out.reduce<Item[][]>((a, b) => { const last = a[a.length - 1]; if (last && (last.length === 1 && typeof last[0] === 'object' && last[0].h || bodyText(b).length < 90)) last.push(...b); else a.push(b); return a; }, []);
 }
+/** The mistakes to warn about: the written list, otherwise the traps from the lesson's videos (those of a walkthrough only make sense next to its exercise). */
+export function trapsFor(t: Topic): string[] {
+  return t.mistakes?.length ? t.mistakes : (t.videos || []).map(v => v.trap).filter((x): x is string => !!x);
+}
 export function solvable(t: Topic, i: number) {
   const e = t.exercises![i]; const a = Array.isArray(e.a) ? e.a : [e.a];
   return e.walk?.steps?.length ? e.walk.steps.map(x => ({ t: x.t, b: x.b })) : a.map((b, j) => ({ t: `Step ${j + 1}`, b }));
@@ -92,7 +96,7 @@ export function planClass(s: AppState, c: Course, t: Topic): Step[] {
   const order = (t.exercises || []).map((e, i) => ({ i, lv: levelOf(e), st: exStatus(ts, i), n: solvable(t, i).length })).sort((a, b) => +(a.st === 'alone') - +(b.st === 'alone') || a.lv - b.lv || a.i - b.i);
   const half = order.find(x => x.n >= 3) || order.find(x => x.n === 2);
   if (half && order.length > 1) out.push({ id: 'together', ph: 'together', k: 'together', ex: half.i });
-  if (t.mistakes?.length) out.push({ id: 'trap', ph: 'together', k: 'trap', stage: 'mistakes' });
+  if (trapsFor(t).length) out.push({ id: 'trap', ph: 'together', k: 'trap', stage: 'mistakes' });
   const pool = order.filter(x => x !== half || order.length === 1).map(x => x.i);
   if (pool.length) out.push({ id: 'alone', ph: 'alone', k: 'alone', pool, stage: 'check' });
   const mq = shuffle(c.mcq.filter(q => q.topic === t.id)).sort((a, b) => (s.mcq[c.id + ':' + a.id]?.n || 0) - (s.mcq[c.id + ':' + b.id]?.n || 0)).slice(0, 4);

@@ -37,6 +37,7 @@ export function Today({ courses }: { courses: Course[] }) {
         <p className="date">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>{hello}.</h1>
         {plan ? <p className="lead">{plan.exam && <><b className="examtag">{byId[plan.exam]?.name} exam {byId[plan.exam] && isPast(s, byId[plan.exam]) ? 'done' : 'today'}</b> </>}Today's main block is <a href={href('/c/' + plan.course)}><b>{byId[plan.course]?.name}</b></a>: {plan.main}.</p>
+          : nextExam ? <p className="lead">Next exam: <a href={href('/c/' + nextExam.id)}><b>{nextExam.name}</b></a>, {daysUntil(nextExam.exam) > 1 ? `in ${daysUntil(nextExam.exam)} days` : daysUntil(nextExam.exam) === 1 ? 'tomorrow' : 'today'}. Repeat something old, then take the next class.</p>
           : <p className="lead">All exams are behind you.</p>}
       </motion.header>
 
@@ -68,12 +69,13 @@ export function Today({ courses }: { courses: Course[] }) {
             {plan.side && <li><span><b>Then</b> {plan.side}</span></li>}
             {plan.check && <li><span><b>Check before bed</b> {plan.check}</span></li>}
             {due.filter(x => x.n).map(x => <li key={x.c.id}><a href={href(`/c/${x.c.id}/cards`)}><b>Flashcards</b> {x.n} due in {x.c.short}</a></li>)}
-          </ol> : <p>No plan left.</p>}
-          <details className="road"><summary>Full roadmap to 7 Jan</summary>
+          </ol> : upcoming.length ? <ol className="todo">{upcoming.slice(0, 4).map(c => { const t = nextLesson(s, c); return t && <li key={c.id}><a href={href(`/c/${c.id}/learn/${t.id}`)}><b>{c.short}</b> {t.id} · {plain(t.title)}</a></li>; })}
+            {due.filter(x => x.n).map(x => <li key={x.c.id}><a href={href(`/c/${x.c.id}/cards`)}><b>Flashcards</b> {x.n} due in {x.c.short}</a></li>)}</ol> : <p>No plan left.</p>}
+          {plan && <details className="road"><summary>Full roadmap to 7 Jan</summary>
             <table><tbody>{ROADMAP.map(d => <tr key={d.date} className={d.date === iso ? 'now' : d.date < iso ? 'past' : ''}>
               <td>{new Date(d.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</td>
               <td>{d.exam && <b className="examtag">{byId[d.exam]?.short} exam</b>} <span className={'dot hue-' + byId[d.course]?.hue} /> {d.main}{d.side && <><br /><small className="muted">Then {d.side}</small></>}</td></tr>)}</tbody></table>
-          </details>
+          </details>}
         </section>
 
         <section className="panel">
