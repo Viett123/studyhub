@@ -1,0 +1,636 @@
+{
+ "id": "calc-A5",
+ "course": "calc",
+ "topic": "A5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "L'Hôpital's rule",
+ "part": null,
+ "end": {
+  "small": "Calculus A5",
+  "big": "L'Hôpital's rule",
+  "next": "Next: Newton's method"
+ },
+ "lines": [
+  {
+   "say": "What is this at x equals zero? Top: one minus one. Bottom: zero. Zero over zero. Your calculator says error.",
+   "cap": "At $x=0$ this is $\\dfrac00$: *error*",
+   "head": {
+    "small": "The question",
+    "big": "What is zero over zero?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\frac{e^{3x}-1}{x}",
+      "x": 560,
+      "y": 560,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "=\\;\\frac{0}{0}",
+      "x": 1010,
+      "y": 560,
+      "size": 150,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But go close to zero. At zero point one you get three point five. At zero point zero one, three point zero five. Then three point zero zero five.",
+   "cap": "Close to 0 it heads for *3*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "x",
+        "value"
+       ],
+       [
+        "0.1",
+        "3.50"
+       ],
+       [
+        "0.01",
+        "3.05"
+       ],
+       [
+        "0.001",
+        "3.005"
+       ]
+      ],
+      "x": 510,
+      "y": 290,
+      "size": 68,
+      "rowh": 126,
+      "colw": [
+       420,
+       480
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It clearly heads for three. So where does that three come from?",
+   "cap": "Where does the *3* come from?",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think",
+      "say": "3?"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at top and bottom as two separate curves. Both start at zero, so at zero there is nothing to compare.",
+   "cap": "Top and bottom both *start at 0*",
+   "head": {
+    "small": "The idea",
+    "big": "Two curves leave zero"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 330,
+      "y": 830,
+      "unit": 170,
+      "xr": [
+       -0.4,
+       3.2
+      ],
+      "yr": [
+       -0.3,
+       3.2
+      ],
+      "grid": false,
+      "ticks": false
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "o",
+      "type": "pt",
+      "on": "p",
+      "at": [
+       0,
+       0
+      ],
+      "label": "0"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "top",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       1,
+       3
+      ],
+      "color": 0,
+      "label": "top",
+      "head": false
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "bot",
+      "type": "vec",
+      "on": "p",
+      "to": [
+       3,
+       1
+      ],
+      "color": 2,
+      "label": "bottom",
+      "head": false
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But they leave zero at different speeds. That speed is the slope: the derivative. For the top it's three e to the three x, so three at zero. For the bottom it's one.",
+   "cap": "How fast they leave 0 is the *slope*, so the *derivative*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "top",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "bot",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.42,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "top: $3e^{3x}$, at 0: $3$",
+       "bottom: $1$"
+      ],
+      "y": 320,
+      "size": 62
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The top climbs three times as fast. So just after the start it is three times as high. Three over one is three.",
+   "cap": "Slope 3 against slope 1: the quotient is $\\frac31=$ *3*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "top",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\frac{3}{1}=3",
+      "x": 1290,
+      "y": 730,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That is L'Hôpital's rule. If you get zero over zero, or infinity over infinity, differentiate the top and the bottom, each on its own.",
+   "cap": "*L'Hôpital*: for $\\frac00$ or $\\frac{\\infty}{\\infty}$, differentiate top and bottom *separately*",
+   "head": {
+    "small": "The rule",
+    "big": "Compare the slopes"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "rule",
+      "type": "tex",
+      "tex": "\\lim\\frac{f}{g}\\;=\\;\\lim\\frac{f'}{g'}",
+      "x": 960,
+      "y": 500,
+      "size": 150,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "only for  $\\frac{0}{0}$  or  $\\frac{\\infty}{\\infty}$",
+      "x": 960,
+      "y": 730,
+      "size": 72,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "rule",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam-style example. Put in zero: one minus one minus zero, over zero. Zero over zero, so the rule is allowed.",
+   "cap": "First *check the form*: $\\frac00$",
+   "head": {
+    "small": "The example",
+    "big": "Use it, check, use it again"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       [
+        "\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}\\;&",
+        "$\\frac00$"
+       ],
+       [
+        "=\\lim_{x\\to0}\\frac{e^x-1}{2x}\\;&",
+        "$\\frac00$ again"
+       ],
+       [
+        "=\\lim_{x\\to0}\\frac{e^x}{2}\\;&",
+        ""
+       ],
+       [
+        "=\\frac12\\;&",
+        ""
+       ]
+      ],
+      "x": 230,
+      "y": 350,
+      "size": 64,
+      "lh": 0.42
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Differentiate the top: e to the x, minus one. The bottom: two x. Put in zero again: still zero over zero.",
+   "cap": "$\\dfrac{e^x-1}{2x}$ is *still* $\\frac00$",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then you may use the rule again. Top: e to the x. Bottom: two. Now nothing is zero any more: one over two.",
+   "cap": "Once more: $\\dfrac{e^x}{2}\\to$ *½*",
+   "gap": 1,
+   "do": [
+    [
+     0.2,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: people see a fraction and use the quotient rule. That gives a different, wrong answer.",
+   "cap": "*Not* the quotient rule",
+   "head": {
+    "small": "Watch out",
+    "big": "It isn't the quotient rule",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "\\frac{f'g-fg'}{g^2}",
+      "x": 520,
+      "y": 540,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "\\frac{f'}{g'}",
+      "x": 1240,
+      "y": 540,
+      "size": 130,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: check the form, differentiate top and bottom on their own, and check the form again. Write zero over zero on your paper each time.",
+   "cap": "*Check, differentiate, check again*. Write $\\frac00$ every time.",
+   "head": {
+    "small": "Remember",
+    "big": "Three small steps",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  check the form",
+      "x": 330,
+      "y": 400,
+      "size": 78
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  top and bottom, each on its own",
+      "x": 330,
+      "y": 550,
+      "size": 78
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "3.  check the form again",
+      "x": 330,
+      "y": 700,
+      "size": 78
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "Near the point, top and bottom are both almost 0. What decides the quotient is how fast each one leaves 0, and that speed is the derivative.",
+  "remember": [
+   "Only for 0/0 or ∞/∞. Write the form down before every use.",
+   "Differentiate the top and the bottom separately, then put the number in again.",
+   "0·∞ and ∞ − ∞: make one fraction first. 1^∞, 0⁰, ∞⁰: take ln first, and undo it at the end."
+  ],
+  "trap": "Using the quotient rule, or using the rule when the form is not 0/0 or ∞/∞.",
+  "check": {
+   "q": "Find lim (tan 3x)/(sin 2x) as x → 0.",
+   "a": "0/0. Derivatives: 3·sec²(3x) and 2·cos(2x). At 0 they are 3 and 2, so the limit is **3/2**."
+  }
+ }
+}

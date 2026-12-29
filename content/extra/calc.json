@@ -377,5 +377,66 @@
   "calA",
   "calB",
   "calC"
- ]
+ ],
+ "topics": {
+  "A5": {
+   "videos": [
+    {
+     "id": "A5",
+     "src": "content/media/reels/calc-A5.mp4",
+     "title": "L'Hôpital's rule",
+     "sec": 100,
+     "understand": "Near the point, top and bottom are both almost 0. What decides the quotient is how fast each one leaves 0, and that speed is the derivative.",
+     "remember": [
+      "Only for 0/0 or ∞/∞. Write the form down before every use.",
+      "Differentiate the top and the bottom separately, then put the number in again.",
+      "0·∞ and ∞ − ∞: make one fraction first. 1^∞, 0⁰, ∞⁰: take ln first, and undo it at the end."
+     ],
+     "trap": "Using the quotient rule, or using the rule when the form is not 0/0 or ∞/∞.",
+     "check": [
+      "Find lim (tan 3x)/(sin 2x) as x → 0.",
+      "0/0. Derivatives: 3·sec²(3x) and 2·cos(2x). At 0 they are 3 and 2, so the limit is **3/2**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "What is zero over zero?"
+      ],
+      [
+       23.5,
+       "Two curves leave zero"
+      ],
+      [
+       48.9,
+       "Compare the slopes"
+      ],
+      [
+       58.2,
+       "Use it, check, use it again"
+      ],
+      [
+       82.4,
+       "It isn't the quotient rule"
+      ],
+      [
+       89.1,
+       "Three small steps"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 89.1,
+       "q": "What is the limit of (e^(5x) − 1)/(2x) as x → 0?",
+       "o": [
+        "5/2",
+        "1/2",
+        "It does not exist, because it is 0/0"
+       ],
+       "why": "It is 0/0, so compare the slopes: 5e^(5x) is 5 at x = 0, and 2x has slope 2. If you got 1/2, the factor 5 from the chain rule is missing."
+      }
+     ]
+    }
+   ]
+  }
+ }
 }

@@ -54,7 +54,9 @@
    "Allowed: a scientific calculator and one handwritten double-sided A4 reference sheet with your name and ID",
    "All other documents and electronic devices are forbidden",
    "Topic 1: L'Hôpital's rule; Newton's method; absolute maximum and minimum values; related rates; the Mean Value Theorem; Taylor and Maclaurin series",
-   "Topic 2: the Fundamental Theorem of Calculus; approximate integration (midpoint and trapezoidal rules); improper integrals (Type 1 only); applications of integration (area and volume)"
+   "Topic 2: the Fundamental Theorem of Calculus; approximate integration (midpoint and trapezoidal rules); improper integrals (Type 1 only); applications of integration (area and volume)",
+   "Pages in the lecturer's list (Stewart, 8th edition): L'Hôpital 500 (and VTP 109), Newton 276, maximum/minimum 212, related rates 187, Mean Value Theorem 220, Taylor 811, Fundamental Theorem 327, approximate integration 564, improper integrals 574-575, area 394, volume 406",
+   "Area 394 and volume 406 are the page numbers of the PDF. In the printed book they are pages 362 (section 5.1) and 374 (section 5.2)"
   ],
   "advice": "Focus on the 10 listed topics (marked 'Exam topic' on the course page). Simpson's rule and Type 2 improper integrals aren't on the list, and sequences and series only come in through Taylor and Maclaurin series. Your reference sheet must be handwritten."
  }

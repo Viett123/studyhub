@@ -13,7 +13,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent; HUB = TOOLS.parents[1]; sys.path.insert(0, str(TOOLS)); import make  # noqa: E402  (long_music, paths)
 HOME, TTS, VENDOR = make.HOME, make.TTS, make.VENDOR
 VERBISH = r'(?:is|has|times|plus|minus|and|or|inverse|transpose|equals|squared|cubed|union|intersect\w*|cross|goes|becomes|does|to|must|can|can\'t|isn\'t|dot|sub|into|applied|star|gives|would|will|maps|sends|turns|moves|contains|implies|only|itself|alone|on|in|times|complement)'
-SAY = [(r'B[ée]zout', 'bay zoo'), (r'\bHasse\b', 'hossuh'), (r'\b[Cc]oprime', 'co-prime'), (r'\bgcd\b', 'G C D'), (r'\b[Xx][Oo][Rr]\b', 'ex or'), (r'\bRSA\b', 'R S eh'), (r'\bSAT\b', 'sat'), (r'\bCNF\b', 'C N F'), (r'\bDNF\b', 'D N F'), (r'\bφ\b', 'phi')]
+SAY = [(r"L'H[ôo]s?pital", 'low pee tahl'), (r'B[ée]zout', 'bay zoo'), (r'\bHasse\b', 'hossuh'), (r'\b[Cc]oprime', 'co-prime'), (r'\bgcd\b', 'G C D'), (r'\b[Xx][Oo][Rr]\b', 'ex or'), (r'\bRSA\b', 'R S eh'), (r'\bSAT\b', 'sat'), (r'\bCNF\b', 'C N F'), (r'\bDNF\b', 'D N F'), (r'\bφ\b', 'phi')]
 
 SAY2 = [(r'\bIEEE\b', 'I triple E'), (r'\bUARTs?\b', 'you art'), (r'\bIoT\b', 'I O T'), (r'\bASCII\b', 'askey'), (r'\bEBCDIC\b', 'eb-si-dick'), (r'\bReLU\b', 'ray-loo'), (r'\bNAND(s?)\b', r'nand\1'), (r'\bNOR(s?)\b', r'nor\1'), (r'\bANDs\b', 'ands'), (r'\bNOTs\b', 'nots'), (r'\bORs\b', 'ors'), (r'\bXORs\b', 'ex ors'), (r'\bALU\b', 'eh L you'), (r'\bSPI\b', 'S P I'), (r'\bXNOR\b', 'ex nor'), (r'\b[Mm]ux(es)?\b|\bMUX\b', 'mucks'), (r'\bRAM\b', 'ram'), (r'\bWi-?Fi\b', 'why-fye'), (r'\boneM2M\b', 'one M to M'), (r'\bM2M\b', 'M to M'), (r'\bI²C\b|\bI2C\b', 'I two C')]
 def speak(t, course='algebra'):

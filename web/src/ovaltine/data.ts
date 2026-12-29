@@ -5,7 +5,7 @@ import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
 export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1; /** written answer: one line per mark */ w?: string[]; /** places on the cheat sheet: page, title, position, group, tip */ cs?: [number, string, string, string, string?][]; /** what the cheat sheet does not have */ csx?: string; /** exam papers: heading of the part this question belongs to */ pt?: string; /** video id, if not the topic's */ v?: string }
-export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string }[]; /** minutes for a practice paper */ min?: number }
+export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string }[]; /** minutes for a practice paper */ min?: number; /** topics the lecturer listed for the final */ ex?: number[] }
 export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' }, ics: { name: 'Intro CS', mono: 'CS', hue: 'amber' } } as const;
 export type CourseId = keyof typeof COURSES;
 export const isCourse = (x?: string): x is CourseId => !!x && x in COURSES;

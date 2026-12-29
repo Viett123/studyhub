@@ -1,0 +1,1 @@
+{"A5": {"q": "What is the limit of (e^(5x) − 1)/(2x) as x → 0?", "o": ["5/2", "1/2", "It does not exist, because it is 0/0"], "why": "It is 0/0, so compare the slopes: 5e^(5x) is 5 at x = 0, and 2x has slope 2. If you got 1/2, the factor 5 from the chain rule is missing."}}

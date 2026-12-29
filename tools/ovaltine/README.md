@@ -15,3 +15,6 @@ Progress is stored per question id, so rebuilding keeps it.
 
 Then run `node topics.mjs` (always after a build). It gives every question its topics, which Arena and the topic map need. `--list` prints them.
 Arena's rules are at the top of `web/src/ovaltine/arena.ts` (`RULES`).
+
+## Calculus: textbook questions for the final
+`tools/ovaltine/calc/` holds the Stewart questions from the lecturer's range (`bank1.py`, `bank2.py`) and Mock tests 1-4. Order: `build.mjs`, `topics.mjs`, `more.mjs`, `basics.mjs`, then `python3 tools/ovaltine/calc/build.py` last. It also writes the textbook example and two exercises into 11 lessons of `content/calc.json`, and can be run again safely. `sh tools/ovaltine/calc/check.sh` recomputes every answer and tests every answer box.
