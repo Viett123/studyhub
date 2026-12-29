@@ -14,24 +14,7 @@
    "G1": "2.10",
    "G2": "2.10",
    "I6": "2.9"
-  },
-  "mustStudy": [
-   "A5",
-   "A6",
-   "A2",
-   "A1",
-   "A3",
-   "D5",
-   "I4",
-   "I5",
-   "I6",
-   "G1",
-   "G2",
-   "D2",
-   "D3",
-   "I2"
-  ],
-  "mustWhy": "The 11 lessons the lecturer's notice lists (each carries one of the 10 equal-weight exam questions), plus the three prerequisites they lean on: derivative rules (D2), the chain rule (D3) and integration techniques (I2, needed for improper integrals, areas and volumes)."
+  }
  },
  "mocks": [
   {

@@ -11696,20 +11696,7 @@
   "examNote": "**Exam format (from the lecturer): 5 parts, each with 2 multiple-choice questions and 1 written question.** That is **10 multiple-choice** and **5 written** questions in **90 minutes**, about 18 minutes for each part. **Open book**: books, notes and written papers are allowed; no electronic devices except a **calculator**. Content is mainly the lectures, and you hand in both answer and question sheets. The **4 mock tests under Ovaltine, Intro CS practice** have exactly this format. Practise with them, with the **MCQ mock** and the exam questions in each lesson, and for the written part explain definitions and work calculations in full in the lesson exercises.",
   "method": "Multiple choice and written: a 208-question bank with hints, walkthroughs and why-not notes, a timed MCQ mock, exam questions inside every lesson, written exercises and code-checked number drills for the calculation questions.",
   "len": 90,
-  "examInfo": "90 min · 5 parts, each 2 MCQ + 1 written · open book, calculator allowed",
-  "mustStudy": [
-   "S3",
-   "D1",
-   "D2",
-   "D3",
-   "L1",
-   "L3",
-   "M2",
-   "N1",
-   "T1",
-   "T5"
-  ],
-  "mustWhy": "Chosen from the exam notice (mainly lecture content, written answers with calculations and explanations): the lessons with worked calculations (number systems, two's complement, IEEE 754, Boolean logic, adders/MUX, perceptron counting, UART), plus the core definitions on von Neumann, machine learning and IoT that the written questions rely on."
+  "examInfo": "90 min · 5 parts, each 2 MCQ + 1 written · open book, calculator allowed"
  },
  "mocks": [
   {

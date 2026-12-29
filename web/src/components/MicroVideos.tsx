@@ -108,7 +108,7 @@ export function VideosPage({ course, vid }: { course: Course; vid?: string }) {
       <div className="mv-list" ref={list}>{course.parts.map(p => { const xs = all.filter(x => x.t.part === p); if (!xs.length) return null; return (
         <section key={p}><h3>{p}</h3><ol>{xs.map(({ v, t }) => <li key={v.id}><button className={v === cur.v ? 'on' : ''} aria-current={v === cur.v} onClick={() => play(v.id)}>
           <span className={'mv-k' + (seen(v.id) ? ' ok' : '')} aria-label={seen(v.id) ? 'Watched' : undefined}>{seen(v.id) ? '✓' : ''}</span>
-          <span className="tid">{course.mustStudy?.includes(t.id) && <span className="star" title="Must study to pass">★</span>}{t.id}</span><span className="tt">{v.title}</span>{v.sec ? <small>{mmss(v.sec)}</small> : null}</button></li>)}</ol></section>); })}</div>
+          <span className="tid">{t.id}</span><span className="tt">{v.title}</span>{v.sec ? <small>{mmss(v.sec)}</small> : null}</button></li>)}</ol></section>); })}</div>
     </div>
   </div>;
 }

@@ -709,7 +709,6 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .mv-list button{width:100%;display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;font:inherit;font-size:14px;padding:7px 8px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 .mv-list button:hover{background:var(--wash)}.mv-list button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
 .mv-list .mv-k{border:1px solid var(--rule);background:none}.mv-list .mv-k.ok{border-color:transparent;background:var(--T-wash);color:var(--T)}
-.mv-list .tid .star{margin-left:0;font-size:11px;margin-right:2px}
 @media(max-width:1080px){.mv-page{grid-template-columns:minmax(0,1fr)}.mv-list{position:static;max-height:none}}
 @media(max-width:640px){.mv-notes{grid-template-columns:1fr;padding:16px}.mv-parts{width:100%;flex-direction:column}.mv-parts button{width:100%}.mv-parts small{margin-left:auto}}
 
@@ -742,9 +741,7 @@ input.num{width:64px;border:1px solid var(--rule);border-radius:8px;padding:6px 
 .nt-advice{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--wash);line-height:1.5}
 .xt{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);white-space:nowrap}
 
-/* v1.16 final-format mocks, written practice, must-study stars */
-.star{color:#E0A100;margin-right:4px;font-size:.95em}
-.tid .star{margin-left:-1.15em;font-size:15px;vertical-align:-1px}
+/* v1.16 final-format mocks, written practice */
 .tmeta{white-space:nowrap}
 .tile.final{border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
 .final-tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}

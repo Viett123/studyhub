@@ -2,20 +2,7 @@
  "course": {
   "method": "Multiple-choice first: a 198-question bank with detailed keys, the 40 class-quiz questions, a timed MCQ mock with flagging and review. Written answers too: the four-step scenario method (issue, rule, apply, conclusion), assignment questions and written mocks. Revision only: no assignment help.",
   "examNote": "**Exam format (lecturer's notice): about 80% multiple choice and 20% written, 90 minutes.** Start with the **final-format mocks** (Mock exams tab: 40 multiple-choice questions + 2 written scenarios). For speed on multiple choice use the **MCQ mock**, the **class-quiz** questions and lesson **X2**; for the written part use lessons **LA1–LA2** and the four-step method in **X1** (issue, rule, apply, conclusion).",
-  "examInfo": "90 min · about 80% multiple choice + 20% written",
-  "mustStudy": [
-   "G1",
-   "R1",
-   "R5",
-   "R6",
-   "S1",
-   "S2",
-   "S3",
-   "K1",
-   "E3",
-   "G2"
-  ],
-  "mustWhy": "The MCQ bank and the scenario method centre on lawful bases and consent (R5, R6), the principles (R1), what counts as personal data (G1, G2), data subject rights (S1-S3), special categories (K1) and fines (E3), so these carry the most points; the rest of each chapter builds on them."
+  "examInfo": "90 min · about 80% multiple choice + 20% written"
  },
  "newTopics": [
   {

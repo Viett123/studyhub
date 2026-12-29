@@ -29,7 +29,6 @@ export function ExamCheckPage({ course }: { course: Course }) {
   const sure = sureButWrong(s, course.id), mq = useMemo(() => { const c = { none: 0, shaky: 0, right: 0 }; course.mcq.forEach(q => c[mcqStatus(s, course.id, q)]++); return c; }, [s, course]);
   const redo = useMemo(() => ask ? course.mcq.filter(q => sureButWrong(getState(), course.id).some(x => x.id === 'm:' + q.id)).slice(0, 10) : [], [ask, course]);
   const start = (refs: Ref[]) => { clearSaved(`drl:${course.id}:`); setRun(refs.slice(0, 10)); window.scrollTo({ top: 0 }); };
-  const star = all.filter(r => r.star), gap = star.filter(r => r.st === 'none').length;
   if (run) return <div className="page"><CourseHeader course={course} /><CourseTabs course={course} on="check" /><Drill course={course} refs={run} onExit={() => setRun(null)} /></div>;
   if (ask && redo.length) return <div className="page"><CourseHeader course={course} /><CourseTabs course={course} on="check" /><AskRun mcqs={redo} course={course.id} topic="" onEnd={() => setAsked(true)} />{asked && <button className="btn primary" onClick={() => { setAsk(false); setAsked(false); }}>Back</button>}</div>;
   return <div className="page"><CourseHeader course={course} /><CourseTabs course={course} on="check" />
@@ -37,14 +36,13 @@ export function ExamCheckPage({ course }: { course: Course }) {
       <h2>{n('alone')} of {all.length} exercises solved alone</h2>
       <div className="xc-bar" role="img" aria-label={KS.map(k => `${NAME[k]}: ${n(k)}`).join(', ')}>{KS.map(k => n(k) > 0 && <span key={k} className={'x-' + k} style={{ flex: n(k) }} />)}</div>
       <ul className="xc-key">{KS.map(k => <li key={k}><i className={'x-' + k} /><b>{n(k)}</b> {NAME[k]}</li>)}</ul>
-      {gap > 0 && <p className="xc-warn"><b>{gap} exercise{gap > 1 ? 's' : ''} in must-study lessons {gap > 1 ? 'have' : 'has'} never been tried.</b> An exam question you have never practised is the most expensive kind.</p>}
       <div className="row wrap"><button className="btn primary" disabled={n('alone') === all.length} onClick={() => start(drillQueue(getState(), course))}>Practise the next 10</button>
         {n('miss') + n('help') > 0 && <button className="btn" onClick={() => start(drillQueue(getState(), course).filter(r => r.st !== 'none'))}>Only missed or helped</button>}</div>
     </section>
     {course.mcq.length > 0 && <section className="panel"><h2>Multiple choice <small>{course.mcq.length} questions</small></h2><p>{mq.right} solid, {mq.shaky} shaky, {mq.none} never tried.</p><a className="btn" href={href(`/c/${course.id}/practice`)}>Open the question bank</a></section>}
     {sure.length > 0 && <section className="panel"><h2>You were sure, but wrong <small>fix these first</small></h2><ul className="surel">{sure.slice(0, 12).map(x => <li key={x.id}><a href={href(`/c/${course.id}/t/${x.topic}`)}>{x.topic}</a><div><p>{x.q}</p><p className="muted">{x.a}</p></div></li>)}</ul>{sure.some(x => x.id.startsWith('m:')) && <button className="btn" onClick={() => setAsk(true)}>Ask me the multiple-choice ones again</button>}</section>}
     <section className="panel"><h2>Every exercise</h2><p className="muted small">One square per exercise. Click one to do it now.</p>
-      <div className="xc-list">{course.topics.filter(t => t.exercises?.length).map(t => <div key={t.id} className="xc-row"><a href={href(`/c/${course.id}/t/${t.id}`)}><span className="tid">{course.mustStudy?.includes(t.id) && <span className="star">★</span>}{t.id}</span><F s={t.title} /></a>
+      <div className="xc-list">{course.topics.filter(t => t.exercises?.length).map(t => <div key={t.id} className="xc-row"><a href={href(`/c/${course.id}/t/${t.id}`)}><span className="tid">{t.id}</span><F s={t.title} /></a>
         <span className="xc-sq">{all.filter(r => r.t === t).map(r => <button key={r.i} className={'x-' + r.st} title={`Exercise ${r.i + 1}: ${NAME[r.st]}`} aria-label={`${t.id} exercise ${r.i + 1}, ${NAME[r.st]}`} onClick={() => start([r])}>{r.i + 1}</button>)}</span></div>)}</div></section>
   </div>;
 }

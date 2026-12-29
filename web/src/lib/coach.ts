@@ -1,6 +1,6 @@
 /** The teaching plan: turns the lesson content that already exists into a class, a drill queue and a study session. */
 import type { AppState, Course, Item, Mcq, Micro, Topic, TopicState } from './types';
-import { bodyText, cardsFor, daysUntil, mastery, plain, shuffle, tkey, type Card } from './learn';
+import { bodyText, cardsFor, mastery, plain, shuffle, tkey, type Card } from './learn';
 import { build, type Q } from '../components/Checkpoint';
 import { levelOf } from '../components/Exercise';
 import { videosOf } from '../components/MicroVideos';
@@ -11,15 +11,15 @@ export function exStatus(ts: TopicState | undefined, i: number): Status {
   const g = ts?.ex?.[String(i)]; if (g == null) return 'none';
   return g === 0 ? 'miss' : g < 1 || ts?.helped?.[String(i)] ? 'help' : 'alone';
 }
-export interface Ref { t: Topic; i: number; st: Status; lv: number; star: boolean }
+export interface Ref { t: Topic; i: number; st: Status; lv: number }
 export function allExercises(s: AppState, c: Course): Ref[] {
-  return c.topics.flatMap(t => (t.exercises || []).map((e, i) => ({ t, i, st: exStatus(s.topics[tkey(c.id, t.id)], i), lv: levelOf(e), star: !!c.mustStudy?.includes(t.id) })));
+  return c.topics.flatMap(t => (t.exercises || []).map((e, i) => ({ t, i, st: exStatus(s.topics[tkey(c.id, t.id)], i), lv: levelOf(e) })));
 }
-/** What to practise next: untried questions from must-study lessons, then misses, then "with help", then the rest. Never two in a row from one lesson if it can be avoided. */
+/** What to practise next: misses, then "with help", then untried ones in course order. Never two in a row from one lesson if it can be avoided. */
 export function drillQueue(s: AppState, c: Course, only?: Status): Ref[] {
-  const rank = (r: Ref) => r.st === 'none' ? (r.star ? 0 : 3) : r.st === 'miss' ? 1 : 2;
+  const rank = (r: Ref) => r.st === 'miss' ? 0 : r.st === 'help' ? 1 : 2;
   const xs = allExercises(s, c).filter(r => r.st !== 'alone' && (!only || r.st === only)); const out: Ref[] = [];
-  for (const k of [0, 1, 2, 3]) {
+  for (const k of [0, 1, 2]) {
     const by = new Map<string, Ref[]>(); for (const r of xs.filter(r => rank(r) === k).sort((a, b) => a.lv - b.lv)) by.set(r.t.id, [...(by.get(r.t.id) || []), r]);
     while (by.size) for (const [id, l] of [...by]) { out.push(l.shift()!); if (!l.length) by.delete(id); }
   }
@@ -33,12 +33,13 @@ export function sureButWrong(s: AppState, course: string) {
   return wrong.reverse().filter(x => !last.get(x.id)!.ok && !seen.has(x.id) && seen.add(x.id));
 }
 
-/** The next lesson to take. In the last three days before an exam the must-study lessons go first. */
+/** The next class: the first one not taken yet AFTER the class finished last. Progress is not shared between devices, so whoever continues at S2 on another device goes on with S3 and is not sent back to the start.
+ *  Nothing finished yet: the first lesson. End of the course reached: the first one that was left out, then the first one that is not solid yet.
+ *  A lesson counts as taken after its class, or when it was studied on the lesson page (mastery 3). */
 export function nextLesson(s: AppState, c: Course): Topic | undefined {
-  const m = (t: Topic) => mastery(s, c.id, t, cardsFor(c.id, t)), ts = c.topics.filter(t => !t.tutorial), d = daysUntil(c.exam);
-  const fresh = (t: Topic) => m(t) < 3 && !s.topics[tkey(c.id, t.id)]?.classAt;
-  if (d >= 0 && d <= 3 && c.mustStudy?.length) { const t = ts.find(t => c.mustStudy!.includes(t.id) && fresh(t)); if (t) return t; }
-  return ts.find(t => fresh(t) && (c.prereq[t.id] || []).every(p => { const pt = c.topics.find(x => x.id === p); return !pt || m(pt) >= 2; })) || ts.find(fresh) || ts.find(t => m(t) < 4);
+  const m = (t: Topic) => mastery(s, c.id, t, cardsFor(c.id, t)), at = (t: Topic) => s.topics[tkey(c.id, t.id)]?.classAt || 0, ts = c.topics.filter(t => !t.tutorial);
+  const last = ts.reduce((a, t, i) => at(t) > (a < 0 ? 0 : at(ts[a])) ? i : a, -1), open = (t: Topic) => !at(t) && m(t) < 3;
+  return ts.slice(last + 1).find(open) || ts.find(open) || ts.find(t => m(t) < 4);
 }
 
 // ---------- a class ----------

@@ -107,11 +107,12 @@ function Alone({ course, topic, pool, finish, setTally, setMood }: { course: Cou
 
 function Done({ course, topic, tally, again }: { course: Course; topic: Topic; tally: Tally; again: () => void }) {
   const s = useAppState(), ts = s.topics[tkey(course.id, topic.id)], n = topic.exercises?.length || 0; const alone = (topic.exercises || []).filter((_, i) => exStatus(ts, i) === 'alone').length;
-  const next = nextLesson(s, course);
+  const next = nextLesson(s, course), missed = !!next && !s.topics[tkey(course.id, next.id)]?.classAt && course.topics.indexOf(next) < course.topics.indexOf(topic);
   return <div className="cdone"><Pip mood="cheer" size={92} /><h1>Class finished</h1>
     <ul className="cdone-n">{tally.ask > 0 && <li><b>{tally.right}/{tally.ask}</b>questions right</li>}{tally.tried > 0 && <li><b>{tally.alone}</b>solved without help just now</li>}{n > 0 && <li><b>{alone}/{n}</b>of this lesson's exercises solved alone so far</li>}</ul>
     {tally.sure > 0 && <p className="cdone-w">{tally.sure === 1 ? 'Once' : `${tally.sure} times`} you were sure and it was wrong. {tally.sure === 1 ? 'That question is' : 'Those questions are'} first in your next study session.</p>}
     <h2>Take this with you</h2><ul className="summary">{summaryFor(topic).map((x, j) => <F key={j} s={x} as="li" />)}</ul>
+    {missed && <p className="cdone-w">You reached the end of the course. {next!.id} is the first class you left out.</p>}
     <div className="row wrap">{next && next !== topic && <a className="btn primary" href={href(`/c/${course.id}/learn/${next.id}`)}>Next class: {next.id} · {plain(next.title)}</a>}
       {n > alone && <a className="btn" href={href(`/c/${course.id}/check`)}>See what's still open</a>}<a className="btn ghost" href={href(`/c/${course.id}/t/${topic.id}`)}>Open the full lesson</a><button className="btn ghost" onClick={again}>Take the class again</button></div></div>;
 }

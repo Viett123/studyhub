@@ -4576,16 +4576,6 @@
   }
  },
  "course": {
-  "mustStudy": [
-   "C3",
-   "C6",
-   "C9",
-   "C11",
-   "C13",
-   "C14",
-   "C15"
-  ],
-  "mustWhy": "The final is almost all trace-the-code questions, and the heaviest topics (functions with pointers, pointers, malloc/free, structs and linked lists) all build on operators (C3), loops (C6) and pointers (C11); these seven carry the most questions and the others depend on them."
  },
  "mocks": [
   {

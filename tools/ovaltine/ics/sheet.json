@@ -1,0 +1,1433 @@
+{
+"pseudo": {
+"p": 2,
+"t": "Pseudocode: “Write an algorithm that…”",
+"at": "left column, top",
+"tip": "Copy the closest pattern and change the names",
+"in": "Write or draw an algorithm"
+},
+"pcount": {
+"p": 2,
+"t": "Pseudocode: “Write an algorithm that…”",
+"at": "left column, middle",
+"tip": "Pattern COUNT THE EVEN NUMBERS",
+"in": "Write or draw an algorithm"
+},
+"pavg": {
+"p": 2,
+"t": "Pseudocode: “Write an algorithm that…”",
+"at": "left column, top",
+"tip": "Pattern AVERAGE OF N NUMBERS",
+"in": "Write or draw an algorithm"
+},
+"pgcd": {
+"p": 2,
+"t": "Pseudocode: “Write an algorithm that…”",
+"at": "left column, middle",
+"tip": "Pattern GCD",
+"in": "Write or draw an algorithm"
+},
+"pif": {
+"p": 2,
+"t": "Pseudocode: “Write an algorithm that…”",
+"at": "left column, middle",
+"tip": "Pattern PAY WITH OVERTIME shows if … else",
+"in": "Write or draw an algorithm"
+},
+"flow": {
+"p": 2,
+"t": "Flowchart: “Draw a flowchart…”",
+"at": "right column, top",
+"in": "Write or draw an algorithm"
+},
+"sym": {
+"p": 2,
+"t": "The four symbols (pictures)",
+"at": "bottom",
+"in": "Write or draw an algorithm"
+},
+"trace": {
+"p": 2,
+"t": "“Trace it” / “How many times does the loop run?”",
+"at": "right column, middle",
+"in": "Write or draw an algorithm"
+},
+"isalg": {
+"p": 2,
+"t": "“Is this an algorithm? Why (not)?”",
+"at": "right column, middle",
+"in": "Write or draw an algorithm"
+},
+"which": {
+"p": 2,
+"t": "“Which discipline is it?”",
+"at": "left column, bottom",
+"in": "Fields, growth, time, units"
+},
+"moore": {
+"p": 3,
+"t": "“Moore’s Law: how many after … ?”",
+"at": "left column, top",
+"in": "Fields, growth, time, units"
+},
+"cycle": {
+"p": 3,
+"t": "Cycle time and frequency",
+"at": "left column, top",
+"in": "Fields, growth, time, units"
+},
+"conv": {
+"p": 3,
+"t": "Convert between bases: all directions",
+"at": "left column, top",
+"in": "Numbers"
+},
+"neg": {
+"p": 3,
+"t": "Negative numbers: “Write −N in 8 bits”",
+"at": "left column, middle",
+"in": "Numbers"
+},
+"negread": {
+"p": 3,
+"t": "Negative numbers: “Write −N in 8 bits”",
+"at": "left column, middle",
+"tip": "“Read a pattern” under the table",
+"in": "Numbers"
+},
+"add": {
+"p": 3,
+"t": "Add, subtract, overflow (two’s complement)",
+"at": "left column, bottom",
+"tip": "It goes on at the top of the right column",
+"in": "Numbers"
+},
+"fast": {
+"p": 3,
+"t": "Add, subtract, overflow (two’s complement)",
+"at": "right column, middle",
+"tip": "“Fast check”, under the example",
+"in": "Numbers"
+},
+"fnb": {
+"p": 3,
+"t": "Floating point: number → bits",
+"at": "right column, middle",
+"in": "Numbers"
+},
+"fbn": {
+"p": 3,
+"t": "Floating point: bits → number",
+"at": "right column, middle",
+"in": "Numbers"
+},
+"bcd": {
+"p": 3,
+"t": "BCD and ASCII",
+"at": "right column, bottom",
+"in": "Numbers"
+},
+"ascii": {
+"p": 3,
+"t": "ASCII table",
+"at": "bottom",
+"in": "Numbers"
+},
+"tt": {
+"p": 4,
+"t": "Truth table → formulas",
+"at": "left column, top",
+"in": "Boolean logic and circuits"
+},
+"simp": {
+"p": 4,
+"t": "“Simplify” (write one law on each line)",
+"at": "left column, middle",
+"in": "Boolean logic and circuits"
+},
+"comp": {
+"p": 4,
+"t": "“Find the complement” (DeMorgan)",
+"at": "right column, top",
+"in": "Boolean logic and circuits"
+},
+"nand": {
+"p": 4,
+"t": "“Draw the circuit” / “only NAND”",
+"at": "right column, top",
+"in": "Boolean logic and circuits"
+},
+"mux": {
+"p": 4,
+"t": "Adder, decoder, multiplexer",
+"at": "right column, top",
+"in": "Boolean logic and circuits"
+},
+"ff": {
+"p": 4,
+"t": "Flip-flops: “Give Q after each clock pulse”",
+"at": "right column, middle",
+"in": "Boolean logic and circuits"
+},
+"type": {
+"p": 4,
+"t": "“Which type of learning?”",
+"at": "left column, bottom",
+"in": "Machine learning"
+},
+"rl": {
+"p": 4,
+"t": "“Map it to reinforcement learning”",
+"at": "right column, bottom",
+"in": "Machine learning"
+},
+"acc": {
+"p": 4,
+"t": "Accuracy",
+"at": "right column, bottom",
+"in": "Machine learning"
+},
+"perc": {
+"p": 5,
+"t": "Perceptron: “Calculate the output”",
+"at": "left column, top",
+"in": "Neural networks"
+},
+"par": {
+"p": 5,
+"t": "“How many parameters?”",
+"at": "left column, top",
+"in": "Neural networks"
+},
+"loss": {
+"p": 5,
+"t": "Loss",
+"at": "left column, top",
+"in": "Neural networks"
+},
+"gd": {
+"p": 5,
+"t": "One step of gradient descent",
+"at": "right column, top",
+"in": "Neural networks"
+},
+"size": {
+"p": 5,
+"t": "“Size of the output?”",
+"at": "left column, bottom",
+"tip": "The table goes on at the top of page 6",
+"in": "Convolutional networks"
+},
+"same": {
+"p": 6,
+"t": "“Size of the output?”",
+"at": "left column, top",
+"tip": "“Keep the same size”, under the table",
+"in": "Convolutional networks"
+},
+"cnv": {
+"p": 6,
+"t": "“Calculate the convolution” and “max pooling”",
+"at": "left column, top",
+"in": "Convolutional networks"
+},
+"wrong": {
+"p": 6,
+"t": "“What is wrong with the training?”",
+"at": "right column, top",
+"in": "Convolutional networks"
+},
+"iot7": {
+"p": 6,
+"t": "“Describe / design an IoT system for…” (7 lines)",
+"at": "left column, middle",
+"in": "Internet of Things"
+},
+"layer": {
+"p": 6,
+"t": "“Which layer?” (IoTWF, 7 layers)",
+"at": "right column, middle",
+"tip": "The picture with all 7 layers is at the top of page 7",
+"in": "Internet of Things"
+},
+"sensact": {
+"p": 6,
+"t": "Sensor or actuator?",
+"at": "right column, middle",
+"in": "Internet of Things"
+},
+"choose": {
+"p": 7,
+"t": "“Choose the technology and justify”",
+"at": "left column, top",
+"in": "Networks"
+},
+"uart": {
+"p": 7,
+"t": "“Draw the UART frame for…”",
+"at": "left column, middle",
+"in": "UART and I²C"
+},
+"uread": {
+"p": 7,
+"t": "“Draw the UART frame for…”",
+"at": "left column, bottom",
+"tip": "“Read a frame”, last lines",
+"in": "UART and I²C"
+},
+"baud": {
+"p": 7,
+"t": "Baud rate",
+"at": "right column, middle",
+"in": "UART and I²C"
+},
+"i2c": {
+"p": 7,
+"t": "I²C message",
+"at": "right column, bottom",
+"in": "UART and I²C"
+},
+"i2cpic": {
+"p": 8,
+"t": "START and STOP (pictures)",
+"at": "top",
+"in": "UART and I²C"
+},
+"s_alg": {
+"p": 9,
+"t": "Explain the three requirements of an algorithm.",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_ml": {
+"p": 9,
+"t": "Compare traditional programming and machine learning.",
+"at": "right column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_pseudo": {
+"p": 9,
+"t": "Why pseudocode and not natural language or a programming language?",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_ani": {
+"p": 9,
+"t": "ANI, AGI, ASI.",
+"at": "right column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_loop": {
+"p": 9,
+"t": "Compare pre-test and post-test loops.",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_vn": {
+"p": 9,
+"t": "Describe the von Neumann model and its bottleneck.",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_fde": {
+"p": 9,
+"t": "Describe the fetch–decode–execute cycle.",
+"at": "left column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_org": {
+"p": 9,
+"t": "Organization or architecture?",
+"at": "left column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_moore": {
+"p": 9,
+"t": "Explain Moore’s and Rock’s Law.",
+"at": "left column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_two": {
+"p": 9,
+"t": "Why do computers use two’s complement?",
+"at": "left column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_over": {
+"p": 9,
+"t": "When does overflow happen and how is it detected?",
+"at": "left column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_comb": {
+"p": 9,
+"t": "Combinational or sequential circuits?",
+"at": "left column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_ai": {
+"p": 9,
+"t": "Why is AI successful now?",
+"at": "left column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_types": {
+"p": 9,
+"t": "Compare the three types of learning.",
+"at": "right column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_split": {
+"p": 9,
+"t": "Why separate training data and test data?",
+"at": "right column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_gd": {
+"p": 9,
+"t": "Explain gradient descent and backpropagation.",
+"at": "right column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_cnn": {
+"p": 9,
+"t": "Why convolution instead of a fully connected layer?",
+"at": "right column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_fit": {
+"p": 9,
+"t": "What is overfitting? What helps?",
+"at": "right column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_iot": {
+"p": 9,
+"t": "Define the Internet of Things.",
+"at": "right column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_wsn": {
+"p": 9,
+"t": "Compare IoT, M2M and WSN.",
+"at": "right column, middle",
+"in": "Written questions: sentences you can copy"
+},
+"s_silo": {
+"p": 9,
+"t": "What is a silo, and how does oneM2M help?",
+"at": "right column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_gate": {
+"p": 9,
+"t": "What does a gateway do?",
+"at": "right column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_six": {
+"p": 9,
+"t": "Why is an adaptation layer (6LoWPAN) needed?",
+"at": "right column, bottom",
+"in": "Written questions: sentences you can copy"
+},
+"s_ss": {
+"p": 10,
+"t": "Why does UART need start and stop bits?",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"s_ui": {
+"p": 10,
+"t": "Compare UART and I²C.",
+"at": "left column, top",
+"in": "Written questions: sentences you can copy"
+},
+"1.2": {
+"p": 13,
+"t": "1.2 Why computer science matters",
+"at": "left column, top",
+"in": "1. The Computing Disciplines"
+},
+"1.2pay": {
+"p": 13,
+"t": "1.2 Why computer science matters",
+"at": "left column, top",
+"tip": "Point 5, “It pays”",
+"in": "1. The Computing Disciplines"
+},
+"1.2stem": {
+"p": 13,
+"t": "1.2 Why computer science matters",
+"at": "left column, middle",
+"tip": "The “STEM problem”",
+"in": "1. The Computing Disciplines"
+},
+"1.3": {
+"p": 13,
+"t": "1.3 The six computing disciplines",
+"at": "left column, middle",
+"in": "1. The Computing Disciplines"
+},
+"1.4": {
+"p": 13,
+"t": "1.4 Each discipline in detail",
+"at": "right column, top",
+"in": "1. The Computing Disciplines"
+},
+"1.5": {
+"p": 13,
+"t": "1.5 Who develops and who deploys",
+"at": "right column, bottom",
+"tip": "The three patterns are at the top of page 14",
+"in": "1. The Computing Disciplines"
+},
+"1.6": {
+"p": 14,
+"t": "1.6 Telling similar disciplines apart",
+"at": "right column, top",
+"in": "1. The Computing Disciplines"
+},
+"2.1": {
+"p": 14,
+"t": "2.1 Early history: before electronic computers",
+"at": "left column, top",
+"in": "2. The History of Computing"
+},
+"2.1h": {
+"p": 14,
+"t": "2.1 Early history: before electronic computers",
+"at": "left column, middle",
+"tip": "Look for “Punched card tabulating machines”",
+"in": "2. The History of Computing"
+},
+"2.2": {
+"p": 14,
+"t": "2.2 How generations are defined",
+"at": "left column, middle",
+"in": "2. The History of Computing"
+},
+"2.3b": {
+"p": 14,
+"t": "2.3 Hardware generations",
+"at": "right column, middle",
+"tip": "“Second generation: transistors”",
+"in": "2. The History of Computing"
+},
+"2.3d": {
+"p": 14,
+"t": "2.3 Hardware generations",
+"at": "right column, bottom",
+"tip": "“Fourth generation: VLSI”",
+"in": "2. The History of Computing"
+},
+"2.rep": {
+"p": 15,
+"t": "What each generation replaced",
+"at": "left column, top",
+"in": "2. The History of Computing"
+},
+"2.5": {
+"p": 15,
+"t": "2.5 Software generations",
+"at": "left column, top",
+"in": "2. The History of Computing"
+},
+"2.5r": {
+"p": 15,
+"t": "2.5 Software generations",
+"at": "right column, top",
+"tip": "“How to read the rings” and the lines above it",
+"in": "2. The History of Computing"
+},
+"2.5s": {
+"p": 15,
+"t": "Systems programmers and application programmers",
+"at": "left column, middle",
+"in": "2. The History of Computing"
+},
+"2.6": {
+"p": 15,
+"t": "2.6 Moore’s Law and Rock’s Law",
+"at": "right column, top",
+"in": "2. The History of Computing"
+},
+"3.1": {
+"p": 15,
+"t": "3.1 What computer science studies",
+"at": "left column, bottom",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.1t": {
+"p": 15,
+"t": "Terminology",
+"at": "right column, bottom",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.2": {
+"p": 16,
+"t": "3.2 What counts as an algorithm",
+"at": "left column, top",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.4": {
+"p": 16,
+"t": "3.4 How to express an algorithm",
+"at": "left column, middle",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.5": {
+"p": 16,
+"t": "3.5 Variables and primitive operations",
+"at": "left column, bottom",
+"tip": "It goes on at the top of the right column",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.5b": {
+"p": 16,
+"t": "3.5 Variables and primitive operations",
+"at": "right column, top",
+"tip": "“Worked example: trace the boxes”",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.5s": {
+"p": 16,
+"t": "3.5 Variables and primitive operations",
+"at": "right column, top",
+"tip": "“Worked example 1: sum and average”",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.6": {
+"p": 16,
+"t": "3.6 Flowcharts and their symbols",
+"at": "right column, middle",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.6p": {
+"p": 17,
+"t": "Stepping through the pay flowchart",
+"at": "left column, top",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.7f": {
+"p": 17,
+"t": "3.7 Sequence and decision structures",
+"at": "left column, top",
+"tip": "The line just above the title",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.8": {
+"p": 17,
+"t": "3.8 Repetition structures (loops)",
+"at": "left column, middle",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.8i": {
+"p": 17,
+"t": "Controlling the loop: avoiding infinite loops",
+"at": "left column, bottom",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.8p": {
+"p": 17,
+"t": "Pre-test and post-test loops",
+"at": "right column, top",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.9": {
+"p": 17,
+"t": "3.9 Case structure and combined structures",
+"at": "right column, middle",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.9l": {
+"p": 17,
+"t": "3.9 Case structure and combined structures",
+"at": "right column, middle",
+"tip": "“Combining structures”: the example with min and max",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"3.10": {
+"p": 17,
+"t": "3.10 Homework problem: greatest common divisor",
+"at": "right column, middle",
+"in": "3. Algorithms, Pseudocode and Flowcharts"
+},
+"4.1": {
+"p": 18,
+"t": "4.1 Organization and architecture",
+"at": "left column, top",
+"in": "4. Computer Systems"
+},
+"4.1p": {
+"p": 18,
+"t": "4.1 Organization and architecture",
+"at": "left column, top",
+"tip": "“Principle of Equivalence”, under the table",
+"in": "4. Computer Systems"
+},
+"4.3": {
+"p": 18,
+"t": "4.3 Units of capacity, speed, time and space",
+"at": "left column, middle",
+"in": "4. Computer Systems"
+},
+"4.3s": {
+"p": 18,
+"t": "Small prefixes",
+"at": "left column, bottom",
+"in": "4. Computer Systems"
+},
+"4.3t": {
+"p": 18,
+"t": "4.3 Units of capacity, speed, time and space",
+"at": "left column, bottom",
+"tip": "The lines “Millisecond = …” and “Nanosecond = …”",
+"in": "4. Computer Systems"
+},
+"4.4": {
+"p": 18,
+"t": "4.4 Cycle time and clock frequency",
+"at": "right column, top",
+"in": "4. Computer Systems"
+},
+"4.5": {
+"p": 18,
+"t": "4.5 Reading a computer advertisement",
+"at": "right column, top",
+"in": "4. Computer Systems"
+},
+"4.5p": {
+"p": 19,
+"t": "Ports and buses",
+"at": "left column, top",
+"in": "4. Computer Systems"
+},
+"4.6": {
+"p": 19,
+"t": "4.6 Standards organizations",
+"at": "left column, top",
+"in": "4. Computer Systems"
+},
+"4.7": {
+"p": 19,
+"t": "4.7 Divide and conquer: virtual machine layers",
+"at": "left column, middle",
+"in": "4. Computer Systems"
+},
+"4.8": {
+"p": 19,
+"t": "4.8 The seven-level hierarchy",
+"at": "left column, middle",
+"in": "4. Computer Systems"
+},
+"4.8k": {
+"p": 19,
+"t": "4.8 The seven-level hierarchy",
+"at": "right column, top",
+"tip": "“Two kinds of control unit”, after the table",
+"in": "4. Computer Systems"
+},
+"4.9": {
+"p": 19,
+"t": "4.9 The von Neumann model",
+"at": "right column, top",
+"in": "4. Computer Systems"
+},
+"4.9c": {
+"p": 19,
+"t": "4.9 The von Neumann model",
+"at": "right column, middle",
+"tip": "“Why bottleneck?”: the cache is named there",
+"in": "4. Computer Systems"
+},
+"4.10": {
+"p": 19,
+"t": "4.10 The fetch–decode–execute cycle",
+"at": "right column, middle",
+"in": "4. Computer Systems"
+},
+"4.11": {
+"p": 19,
+"t": "4.11 Beyond von Neumann: parallelism",
+"at": "right column, bottom",
+"tip": "It goes on at the top of page 20",
+"in": "4. Computer Systems"
+},
+"5.1": {
+"p": 20,
+"t": "5.1 Bits, nibbles, bytes and words",
+"at": "left column, top",
+"in": "5. Data Representation"
+},
+"5.2": {
+"p": 20,
+"t": "5.2 Positional number systems",
+"at": "left column, middle",
+"in": "5. Data Representation"
+},
+"5.3": {
+"p": 20,
+"t": "5.3 Decimal integer to any base: repeated division",
+"at": "left column, bottom",
+"in": "5. Data Representation"
+},
+"5.3x": {
+"p": 20,
+"t": "5.3 Decimal integer to any base: repeated division",
+"at": "right column, top",
+"tip": "The slide exercise “190 to base 2”",
+"in": "5. Data Representation"
+},
+"5.4": {
+"p": 20,
+"t": "5.4 Decimal fraction to any base: repeated multiplication",
+"at": "right column, middle",
+"in": "5. Data Representation"
+},
+"5.5": {
+"p": 20,
+"t": "5.5 Hexadecimal and octal",
+"at": "right column, middle",
+"in": "5. Data Representation"
+},
+"5.6": {
+"p": 21,
+"t": "5.6 Signed integers: the three systems",
+"at": "left column, top",
+"in": "5. Data Representation"
+},
+"5.8t": {
+"p": 21,
+"t": "5.8 One’s complement and two’s complement arithmetic",
+"at": "right column, top",
+"tip": "“Two’s complement addition: discard the carry”",
+"in": "5. Data Representation"
+},
+"5.9": {
+"p": 21,
+"t": "5.9 Overflow",
+"at": "right column, top",
+"in": "5. Data Representation"
+},
+"5.9n": {
+"p": 21,
+"t": "5.9 Overflow",
+"at": "right column, middle",
+"tip": "“Example without overflow”",
+"in": "5. Data Representation"
+},
+"5.11": {
+"p": 21,
+"t": "5.11 The floating-point fields and the 14-bit simple model",
+"at": "right column, bottom",
+"in": "5. Data Representation"
+},
+"5.12": {
+"p": 22,
+"t": "5.12 The IEEE 754 standard",
+"at": "left column, top",
+"in": "5. Data Representation"
+},
+"5.12h": {
+"p": 22,
+"t": "5.12 The IEEE 754 standard",
+"at": "left column, top",
+"tip": "The line under the table: “implied 1”",
+"in": "5. Data Representation"
+},
+"5.13": {
+"p": 22,
+"t": "5.13 Character codes",
+"at": "left column, bottom",
+"tip": "The table is in the right column",
+"in": "5. Data Representation"
+},
+"5.13u": {
+"p": 22,
+"t": "Unicode codespace",
+"at": "right column, bottom",
+"tip": "The line under the table",
+"in": "5. Data Representation"
+},
+"6.2": {
+"p": 23,
+"t": "6.2 Operators and truth tables",
+"at": "left column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.3": {
+"p": 23,
+"t": "6.3 Boolean functions and precedence",
+"at": "left column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.4": {
+"p": 23,
+"t": "6.4 The Boolean identities",
+"at": "left column, middle",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.6": {
+"p": 23,
+"t": "6.6 DeMorgan’s law and complements",
+"at": "right column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.7": {
+"p": 23,
+"t": "6.7 Canonical forms",
+"at": "right column, middle",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.8x": {
+"p": 23,
+"t": "6.8 Logic gates",
+"at": "right column, bottom",
+"tip": "“The exclusive OR (XOR) gate”",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.8u": {
+"p": 24,
+"t": "Universal gates",
+"at": "left column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.10h": {
+"p": 24,
+"t": "Half adder",
+"at": "left column, middle",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.10f": {
+"p": 24,
+"t": "Full adder",
+"at": "left column, middle",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.10r": {
+"p": 24,
+"t": "Ripple-carry adder",
+"at": "left column, bottom",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.11d": {
+"p": 24,
+"t": "6.11 Decoders, multiplexers and shifters",
+"at": "left column, bottom",
+"tip": "The decoder table is at the top of the right column",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.11m": {
+"p": 24,
+"t": "Multiplexer (MUX)",
+"at": "right column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.11s": {
+"p": 24,
+"t": "Shifter",
+"at": "right column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.12": {
+"p": 24,
+"t": "6.12 Sequential circuits and clocks",
+"at": "right column, middle",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.13": {
+"p": 24,
+"t": "6.13 Feedback and the SR flip-flop",
+"at": "right column, bottom",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.14": {
+"p": 25,
+"t": "6.14 JK and D flip-flops",
+"at": "left column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.14d": {
+"p": 25,
+"t": "6.14 JK and D flip-flops",
+"at": "right column, top",
+"tip": "“The D flip-flop is the fundamental circuit …”",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"6.15": {
+"p": 25,
+"t": "6.15 Registers, memory and counters",
+"at": "right column, top",
+"in": "6. Boolean Algebra and Digital Logic"
+},
+"7.1": {
+"p": 25,
+"t": "7.1 What AI is",
+"at": "left column, bottom",
+"in": "7. Artificial Intelligence"
+},
+"7.2": {
+"p": 25,
+"t": "7.2 The 60-year rise of AI",
+"at": "left column, bottom",
+"in": "7. Artificial Intelligence"
+},
+"7.2n": {
+"p": 25,
+"t": "7.2 The 60-year rise of AI",
+"at": "left column, bottom",
+"tip": "“The timeline shows the nesting”",
+"in": "7. Artificial Intelligence"
+},
+"7.3": {
+"p": 25,
+"t": "7.3 AI: why now?",
+"at": "right column, bottom",
+"in": "7. Artificial Intelligence"
+},
+"7.5": {
+"p": 26,
+"t": "7.5 How to make a machine intelligent",
+"at": "left column, top",
+"in": "7. Artificial Intelligence"
+},
+"7.6": {
+"p": 26,
+"t": "7.6 ANI, AGI and ASI",
+"at": "left column, middle",
+"in": "7. Artificial Intelligence"
+},
+"7.8": {
+"p": 26,
+"t": "7.8 Capabilities of narrow AI: learning, perception, cognition",
+"at": "right column, top",
+"in": "7. Artificial Intelligence"
+},
+"8.2": {
+"p": 27,
+"t": "8.2 The seven steps of machine learning",
+"at": "left column, top",
+"in": "8. Machine Learning"
+},
+"8.3": {
+"p": 27,
+"t": "8.3 The machine learning process in two pictures",
+"at": "left column, middle",
+"in": "8. Machine Learning"
+},
+"8.4": {
+"p": 27,
+"t": "8.4 Big data for training models",
+"at": "left column, middle",
+"in": "8. Machine Learning"
+},
+"8.5": {
+"p": 27,
+"t": "8.5 The three types of machine learning",
+"at": "left column, bottom",
+"in": "8. Machine Learning"
+},
+"8.6": {
+"p": 27,
+"t": "8.6 Supervised and unsupervised learning in detail",
+"at": "right column, middle",
+"in": "8. Machine Learning"
+},
+"8.6l": {
+"p": 27,
+"t": "8.6 Supervised and unsupervised learning in detail",
+"at": "right column, middle",
+"tip": "“Logistic regression predicts a probability”",
+"in": "8. Machine Learning"
+},
+"8.7": {
+"p": 27,
+"t": "8.7 Reinforcement learning",
+"at": "right column, bottom",
+"in": "8. Machine Learning"
+},
+"8.8": {
+"p": 28,
+"t": "8.8 Practical: Google Teachable Machine",
+"at": "left column, top",
+"in": "8. Machine Learning"
+},
+"8.8n": {
+"p": 28,
+"t": "8.8 Practical: Google Teachable Machine",
+"at": "right column, middle",
+"tip": "The table under the code, line “/ 127.0 - 1”",
+"in": "8. Machine Learning"
+},
+"9.1": {
+"p": 28,
+"t": "9.1 A short history of deep learning",
+"at": "right column, middle",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.2": {
+"p": 28,
+"t": "9.2 The perceptron",
+"at": "right column, bottom",
+"tip": "It goes on at the top of page 29",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.2a": {
+"p": 29,
+"t": "9.2 The perceptron",
+"at": "left column, top",
+"tip": "The table of activation functions, at the top",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.3": {
+"p": 29,
+"t": "9.3 Neural networks and counting parameters",
+"at": "left column, top",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.4": {
+"p": 29,
+"t": "9.4 The learning problem",
+"at": "left column, middle",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.5": {
+"p": 29,
+"t": "9.5 Loss functions",
+"at": "left column, bottom",
+"tip": "The table is at the top of the right column",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.6": {
+"p": 29,
+"t": "9.6 Gradient descent",
+"at": "right column, top",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.6a": {
+"p": 29,
+"t": "The algorithm",
+"at": "right column, middle",
+"in": "9. Neural Networks and How They Learn"
+},
+"9.9": {
+"p": 30,
+"t": "9.9 Backpropagation: the chain rule",
+"at": "left column, middle",
+"in": "9. Neural Networks and How They Learn"
+},
+"10.1": {
+"p": 30,
+"t": "10.1 The big picture",
+"at": "left column, bottom",
+"tip": "“Before and after deep learning”",
+"in": "10. Convolutional Neural Networks"
+},
+"10.4": {
+"p": 31,
+"t": "10.4 Weight sharing and convolution",
+"at": "left column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.4p": {
+"p": 31,
+"t": "10.4 Weight sharing and convolution",
+"at": "left column, middle",
+"tip": "“Parameters of a convolution layer”",
+"in": "10. Convolutional Neural Networks"
+},
+"10.5": {
+"p": 31,
+"t": "10.5 Stride and padding",
+"at": "left column, bottom",
+"in": "10. Convolutional Neural Networks"
+},
+"10.6": {
+"p": 31,
+"t": "10.6 How big is the output?",
+"at": "right column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.7": {
+"p": 31,
+"t": "10.7 Pooling",
+"at": "right column, middle",
+"in": "10. Convolutional Neural Networks"
+},
+"10.8b": {
+"p": 32,
+"t": "Mini-batch gradient descent",
+"at": "left column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.8p": {
+"p": 32,
+"t": "Step 1: data pre-processing",
+"at": "left column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.8w": {
+"p": 32,
+"t": "Step 3: initialize your weights",
+"at": "left column, middle",
+"in": "10. Convolutional Neural Networks"
+},
+"10.9": {
+"p": 32,
+"t": "Plot the loss",
+"at": "right column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.9a": {
+"p": 32,
+"t": "Visualize the accuracy",
+"at": "right column, top",
+"in": "10. Convolutional Neural Networks"
+},
+"10.9w": {
+"p": 32,
+"t": "Visualize the weights",
+"at": "right column, middle",
+"in": "10. Convolutional Neural Networks"
+},
+"10.10": {
+"p": 32,
+"t": "10.10 Knobs, regularization and dropout",
+"at": "right column, middle",
+"in": "10. Convolutional Neural Networks"
+},
+"11.1": {
+"p": 32,
+"t": "11.1 What the IoT is",
+"at": "left column, bottom",
+"in": "11. Introduction to the Internet of Things"
+},
+"11.2": {
+"p": 32,
+"t": "11.2 A brief history",
+"at": "right column, bottom",
+"in": "11. Introduction to the Internet of Things"
+},
+"11.3": {
+"p": 33,
+"t": "11.3 Benefits of IoT",
+"at": "left column, top",
+"in": "11. Introduction to the Internet of Things"
+},
+"11.4": {
+"p": 33,
+"t": "11.4 IoT compared with WSN and M2M",
+"at": "left column, middle",
+"in": "11. Introduction to the Internet of Things"
+},
+"11.4m": {
+"p": 33,
+"t": "Machine-to-machine (M2M)",
+"at": "left column, middle",
+"tip": "The comparison table under it",
+"in": "11. Introduction to the Internet of Things"
+},
+"11.8": {
+"p": 34,
+"t": "11.8 The main challenges",
+"at": "right column, top",
+"in": "11. Introduction to the Internet of Things"
+},
+"12.1": {
+"p": 34,
+"t": "12.1 The seven community components",
+"at": "left column, middle",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"12.2": {
+"p": 34,
+"t": "12.2 IoT frameworks",
+"at": "left column, bottom",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"12.3": {
+"p": 34,
+"t": "12.3 The four core components",
+"at": "left column, bottom",
+"tip": "The list “Actuators shown” is at the top of the right column",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"12.5": {
+"p": 35,
+"t": "Sensors by what they measure",
+"at": "left column, top",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"12.6": {
+"p": 35,
+"t": "12.6 Classifying actuators",
+"at": "right column, top",
+"tip": "The second table: “Actuator by energy type”",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"12.7": {
+"p": 35,
+"t": "12.7 Smart objects in detail",
+"at": "right column, top",
+"in": "12. The IoT Ecosystem and Its \"Things\""
+},
+"13.2": {
+"p": 36,
+"t": "13.2 The basic three-layer architecture",
+"at": "left column, bottom",
+"in": "13. IoT Architecture"
+},
+"13.4": {
+"p": 36,
+"t": "13.4 The oneM2M architecture",
+"at": "right column, bottom",
+"tip": "ETSI is named at the top of page 37",
+"in": "13. IoT Architecture"
+},
+"13.5": {
+"p": 37,
+"t": "13.5 The IoTWF seven-layer stack",
+"at": "left column, top",
+"in": "13. IoT Architecture"
+},
+"13.5e": {
+"p": 37,
+"t": "13.5 The IoTWF seven-layer stack",
+"at": "left column, middle",
+"tip": "“Layer 3 is often referred to as the fog layer”",
+"in": "13. IoT Architecture"
+},
+"14.2": {
+"p": 38,
+"t": "14.2 Range",
+"at": "left column, top",
+"in": "14. IoT Access Technologies"
+},
+"14.3": {
+"p": 38,
+"t": "14.3 Frequency bands",
+"at": "left column, top",
+"in": "14. IoT Access Technologies"
+},
+"14.3c": {
+"p": 38,
+"t": "14.3 Frequency bands",
+"at": "left column, bottom",
+"tip": "“Hidden text on this slide”, last lines",
+"in": "14. IoT Access Technologies"
+},
+"14.4": {
+"p": 38,
+"t": "14.4 Power consumption",
+"at": "right column, top",
+"tip": "The table with sleeping, transmitting, receiving",
+"in": "14. IoT Access Technologies"
+},
+"14.5": {
+"p": 38,
+"t": "14.5 Topology",
+"at": "right column, middle",
+"in": "14. IoT Access Technologies"
+},
+"14.6": {
+"p": 38,
+"t": "14.6 The big comparison table",
+"at": "right column, bottom",
+"in": "14. IoT Access Technologies"
+},
+"14.7": {
+"p": 39,
+"t": "14.7 Constrained networks and the IPv6 size problem",
+"at": "left column, top",
+"in": "14. IoT Access Technologies"
+},
+"15.1": {
+"p": 39,
+"t": "15.1 Serial communication and timing",
+"at": "left column, bottom",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.2": {
+"p": 39,
+"t": "15.2 UART basics",
+"at": "right column, bottom",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.2m": {
+"p": 39,
+"t": "15.2 UART basics",
+"at": "right column, bottom",
+"tip": "The table at the end: simplex, half duplex, full duplex",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.3": {
+"p": 40,
+"t": "15.3 Baud rate and bit rate",
+"at": "left column, top",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.5": {
+"p": 40,
+"t": "15.5 The UART frame and parity",
+"at": "left column, middle",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.5p": {
+"p": 40,
+"t": "15.5 The UART frame and parity",
+"at": "left column, bottom",
+"tip": "“Parity”, under the table",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.7": {
+"p": 40,
+"t": "15.7 Worked example: 9600 8N1",
+"at": "right column, top",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.8": {
+"p": 40,
+"t": "15.8 UART: advantages, disadvantages, applications",
+"at": "right column, middle",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.9": {
+"p": 40,
+"t": "15.9 I²C basics",
+"at": "right column, middle",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.10": {
+"p": 41,
+"t": "15.10 An I²C message",
+"at": "left column, top",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.10n": {
+"p": 41,
+"t": "15.10 An I²C message",
+"at": "left column, middle",
+"tip": "“Step 10. A NACK in period 9 …”",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.10r": {
+"p": 41,
+"t": "15.10 An I²C message",
+"at": "left column, middle",
+"tip": "“Step 11. Master writing / Master reading”",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.11": {
+"p": 41,
+"t": "15.11 The Wire library and the demo",
+"at": "right column, top",
+"in": "15. Serial Communication: UART and I²C"
+},
+"15.12": {
+"p": 41,
+"t": "15.12 UART compared with I²C",
+"at": "right column, middle",
+"in": "15. Serial Communication: UART and I²C"
+}
+}

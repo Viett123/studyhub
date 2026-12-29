@@ -1,3 +1,4 @@
+import { Sheet } from './Sheet';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Answer, givenText } from './Answer';
 import { checkPart, type Given, type Result } from './check.ts';
@@ -59,7 +60,7 @@ interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o:
 export function Question({ deck, q, course, exam, onNext, onMark, like, last, arena }: Props) {
   const [given, setGiven] = useState<Given[]>(() => (q.p || []).map(() => null)), [res, setRes] = useState<{ r: Result[]; verdict: string } | null>(null);
   const [tries, setTries] = useState(0), [steps, setSteps] = useState(0), [done, setDone] = useState<Outcome | null>(null), [shown, setShown] = useState(false);
-  const [txt, setTxt] = useState(''); const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
+  const [txt, setTxt] = useState(''), [sheet, setSheet] = useState(false); const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
   const finish = (o: Outcome) => { if (done) return; const slip = o === 'helped' && tries > 0; setDone(o); record(course, q, o, exam, slip); onMark?.(o, slip); };
   const set = (i: number, g: Given) => { setGiven(x => x.map((y, j) => j === i ? g : y)); setRes(x => x && { ...x, verdict: '', r: x.r.map((y, j) => j === i ? null as any : y) }); };
   const submit = () => { if (done) return onNext(done); if (spent) return giveUp(); const c = check(q, given); setRes(c); if (c.verdict === 'right') finish(tries || steps ? 'helped' : 'clean'); else if (c.verdict === 'wrong') { setTries(t => t + 1); onMark?.('wrong'); } };
@@ -96,11 +97,13 @@ export function Question({ deck, q, course, exam, onNext, onMark, like, last, ar
         <button type="button" className={'btn ' + (spent ? 'primary' : arena ? '' : 'ghost')} onClick={giveUp}>{arena && !tries ? "I don't know" : 'Show the solution'}</button>
         {tries > 0 && <button type="button" className="btn ghost ov-dispute" onClick={() => { dispute(q, course, text); setShown(true); finish('clean'); }}>My answer is right</button>}</>}
       {!q.p && !shown && <><button type="button" className="btn primary" onClick={() => setShown(true)}>Show the solution</button>{!arena?.one && hints > steps && <button type="button" className="btn" onClick={() => setSteps(s => s + 1)}>{steps ? 'Another hint' : 'Get a hint'}</button>}</>}
+      {q.cs && <button type="button" className={'btn' + (sheet ? ' on' : '')} aria-expanded={sheet} onClick={() => setSheet(!sheet)}>Where on the cheat sheet?</button>}
       {arena?.onSkip && !solved && !tries && <button type="button" className="btn ghost" onClick={arena.onSkip}>Skip for now</button>}
       {arena?.onOut && !solved && !tries && <button type="button" className="btn ghost" title={arena.topic} onClick={arena.onOut}>Leave out this topic</button>}
       {!q.p && !q.w && shown && !done && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn g-' + o} onClick={() => { finish(o); onNext(o); }}>{l}</button>)}</div>}
       {done && q.p && <><button type="button" className="btn primary" ref={next} onClick={() => onNext(done)}>{last ? 'Finish' : 'Next question'}</button>{like && done !== 'clean' && <button type="button" className="btn" onClick={() => onNext(done, like)}>Try one like it</button>}<CopyAI primary deck={deck} q={q} course={course} given={text} solved feedback={say} /></>}
     </div>
+    {sheet && q.cs && <Sheet q={q} />}
     {done && q.m && res?.verdict === 'right' && <p className="ov-how">Only the main result was checked. Compare the rest with the full answer below.</p>}
     {!solved && !tries && arena?.help ? <Aids deck={deck} q={q} course={course} on lead={`You've missed ${arena.help} twice in a row. Two minutes of video first may save you time.`} /> : <Aids deck={deck} q={q} course={course} on={solved || tries > 0} lead={done === 'missed' && arena?.help ? `That's two misses in a row on ${arena.help}. Watch this before you go on.` : undefined} />}
     {q.w && shown && !done && <Marks q={q} onDone={o => { finish(o); onNext(o); }} />}
