@@ -16,7 +16,7 @@ export type Spec =
   | { t: 'many'; o: string[]; v: number[] }                         // several options, all the right ones and no others
   | { t: 'word'; v: string[] }                                      // a word or short phrase; v = everything that counts
   | { t: 'match'; l: string[]; r: string[]; v: number[] }           // l[i] belongs to r[v[i]]
-  | { t: 'ord'; o: string[]; v: number[] }                          // v = the right order, as places in o
+  | { t: 'ord'; o: string[]; v: number[]; lab?: string[] }                          // v = the right order, as places in o
   | { t: 'bits'; v: string; lab?: string[]; cut?: number[]; names?: string[] } // click bits; cut = sizes of the groups, names = one per group
   | { t: 'tt'; in: string[]; rows: string[]; out: string[]; v: string[] } // truth table; v[j] = column j from top to bottom
   | { t: 'circ'; c: string; set?: string; want?: string }           // circuit.ts: set = given inputs, work out the lamps; want = lamps to reach (- = any), find the switches

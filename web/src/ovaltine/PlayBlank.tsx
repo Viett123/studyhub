@@ -37,7 +37,7 @@ function Match({ s, g, set, locked, name }: P<Extract<Play, { t: 'match' }>>) {
 /** Tap the items in the right order. Tap a placed item to take it out again. */
 function Order({ s, g, set, locked, name }: P<Extract<Play, { t: 'ord' }>>) {
   const a = nums(g), rest = s.o.map((_, i) => i).filter(i => !a.includes(i));
-  return <div className="pl-ord" role="group" aria-label={name}><ol>{s.o.map((_, n) => { const i = a[n]; return <li key={n} className={i == null ? 'blank' : flag(locked, s.v[n] === i)}><b>{n + 1}</b>{i == null ? <span>{n === a.length ? 'Tap the next one below' : ''}</span> : <button type="button" disabled={locked} onClick={() => set(a.filter(x => x !== i).join(','))}>{s.o[i]}</button>}</li>; })}</ol>
+  return <div className={'pl-ord' + (s.lab ? ' lab' : '')} role="group" aria-label={name}><ol>{s.o.map((_, n) => { const i = a[n]; return <li key={n} className={i == null ? 'blank' : flag(locked, s.v[n] === i)}><b>{s.lab?.[n] ?? n + 1}</b>{i == null ? <span>{n === a.length ? 'Tap the next one below' : ''}</span> : <button type="button" disabled={locked} onClick={() => set(a.filter(x => x !== i).join(','))}>{s.o[i]}</button>}</li>; })}</ol>
     {rest.length > 0 && !locked && <div className="pl-chips">{rest.map(i => <button type="button" className="ov-opt" key={i} onClick={() => set([...a, i].join(','))}>{s.o[i]}</button>)}</div>}</div>;
 }
 

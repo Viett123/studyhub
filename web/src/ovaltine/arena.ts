@@ -3,9 +3,10 @@
  *  2. Basics come back up to three more times later in the run (once on tiny topics).
  *  3. Reviews are mixed in one at a time. Questions you got wrong go first (given up, or right only on a second try), then ones done with a hint, then old right ones that are due by date. A wrong one keeps coming back until it is right at the first try.
  *  4. About every tenth question is a boss: a harder one, one try, no hints.
- *  5. Topics you leave out never come up and count nowhere. */
+ *  5. A deck can ask for a mix of kinds (deck.mix), for example more multiple choice and written questions because the final has only these. The kind that is furthest behind comes next, never the same one twice in a row.
+ *  6. Topics you leave out never come up and count nowhere. */
 import type { AppState, CardState } from '../lib/types';
-import type { Deck, Outcome, Q } from './data.ts';
+import { kindOf, type Deck, type KindId, type Outcome, type Q } from './data.ts';
 
 export type Why = 'missed' | 'slip' | 'helped' | 'right'; // slip = wrong first, then right
 export interface Turn { id: string; kind: 'new' | 'basic' | 'review' | 'boss' | 'again'; of?: string; why?: Why; ago?: number; days?: number; i?: number; len?: number }
@@ -104,6 +105,7 @@ export function next(d: Deck, s: AppState, a: ArenaSave, now = Date.now(), rnd =
     const bad = w.filter(x => wrong(x.w)).length;
     if (w.length && a.fresh >= (bad > 5 ? 1 : bad ? RULES.gap : w.some(x => x.w === 'helped') ? RULES.calm : RULES.old)) return review();
     if (a.boss25 >= RULES.boss) { const b = boss(d, s, a, rnd); if (b) return { id: b.id, kind: 'boss' }; }
+    const k = behind(d, a, news, by); if (k) return { id: choose(d, s, a, news.filter(q => kindOf(q) === k), by, rnd, true).id, kind: 'new' };
     if (a.n - (a.based ?? -99) >= RULES.backGap) { const b = back(d, s, a, now); if (b) return b; }
     return { id: choose(d, s, a, news, by, rnd).id, kind: 'new' };
   }
@@ -114,6 +116,12 @@ export function next(d: Deck, s: AppState, a: ArenaSave, now = Date.now(), rnd =
   if (!a.again) return null;
   const old = mine(d, a).filter(q => !a.recent.includes(q.id)).sort((x, y) => (card(s, x)?.box ?? 0) - (card(s, y)?.box ?? 0) || (card(s, x)?.last ?? 0) - (card(s, y)?.last ?? 0))[0];
   return old ? { id: old.id, kind: 'again' } : null;
+}
+/** The kind that is furthest behind its share among the last 20 questions, if it is at least half a question behind. */
+function behind(d: Deck, a: ArenaSave, news: Q[], by: Map<string, Q>): KindId | undefined {
+  if (!d.mix) return; const l = a.recent.slice(-19).map(id => by.get(id)).filter(Boolean).map(q => kindOf(q!)), prev = l.at(-1); let best: KindId | undefined, top = .5;
+  for (const [k, share] of Object.entries(d.mix) as [KindId, number][]) { const gap = share * (l.length + 1) - l.filter(x => x === k).length; if (k !== prev && gap >= top && news.some(q => kindOf(q) === k)) { top = gap; best = k; } }
+  return best;
 }
 /** A topic whose basics are due again: one of them you haven't seen yet, or else the one you did longest ago. */
 function back(d: Deck, s: AppState, a: ArenaSave, now: number): Turn | null {
@@ -126,10 +134,10 @@ function back(d: Deck, s: AppState, a: ArenaSave, now: number): Turn | null {
   return null;
 }
 /** A new question. Basics: nearly all at the start, every second one once half the topics are met, and topics you haven't met go first. Paced so that all basics, and with them every topic, are done by the halfway point. Harder ones only come from topics whose basics you have met. Never the same chapter or exercise twice in a row if it can be helped. */
-function choose(d: Deck, s: AppState, a: ArenaSave, list: Q[], by: Map<string, Q>, rnd: () => number): Q {
+function choose(d: Deck, s: AppState, a: ArenaSave, list: Q[], by: Map<string, Q>, rnd: () => number, any = false): Q {
   const t = topics(d, s), prev = a.recent.slice(-10).map(id => by.get(id)).filter(Boolean).reverse() as Q[], easy = list.filter(q => q.b), waits = new Set(easy.map(main)), hard = list.filter(q => !q.b && (t[main(q)]?.st !== 'new' || !waits.has(main(q))));
   const its = t.filter(x => (!a.focus.length || a.focus.includes(x.c)) && !a.out?.includes(x.i)), met = its.filter(x => x.st !== 'new').length / Math.max(its.length, 1), pl = mine(d, a), half = pl.length * .45 - pl.filter(q => card(s, q)).length, share = Math.max(RULES.basics + .4 * Math.max(0, 1 - met / .5), half > 0 ? Math.min(.95, easy.length / half) : easy.length ? .9 : 0);
-  const from = easy.length && (!hard.length || rnd() < share) ? easy : hard.length ? hard : list, part: Record<number, [number, number]> = {}; for (const q of mine(d, a)) { const p = part[place(d, q)] ||= [0, 0]; p[1]++; if (card(s, q)) p[0]++; }
+  const from = any ? list : easy.length && (!hard.length || rnd() < share) ? easy : hard.length ? hard : list, part: Record<number, [number, number]> = {}; for (const q of mine(d, a)) { const p = part[place(d, q)] ||= [0, 0]; p[1]++; if (card(s, q)) p[0]++; }
   let best = from[0], top = -1e9;
   for (const q of from) {
     const c = place(d, q), m = main(q), st = t[m]?.st, p = part[c]; let v = rnd() * .35 + (q.p ? .15 : 0) + 2 * (1 - p[0] / p[1]) + (t[m] ? 1.6 * (1 - t[m].tried / t[m].all) : 0) + (st === 'new' ? 3 : st === 'weak' ? 1.4 : st === 'started' ? 1 : 0) - .7 * prev.filter(x => main(x) === m).length;

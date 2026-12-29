@@ -17,14 +17,17 @@ def md(s):
         if all(x.startswith('- ') for x in L): out.append('<ul>' + ''.join(f'<li>{x[2:]}</li>' for x in L) + '</ul>')
         else: out.append('<p>' + '<br>'.join(L) + '</p>')
     return re.sub(r'\x00(\d+)\x00', lambda m: keep[int(m[1])], ''.join(out))
-def add(kind, q, a, why, p=None, hint='', s=None, b=0, t=60, v=None, w=None, fig=''):
+def add(kind, q, a, why, p=None, hint='', s=None, b=0, t=60, v=None, w=None, fig='', cs='', was='', id=''):
+    """cs = blocks of the cheat sheet (keys in sheet.py). was = the old wording, when only the wording of a question changes: it keeps the id and with it the learner's progress. id = the same when the parts change too."""
     why = why if isinstance(why, list) else [why]; l = TP[cur['t']]['l']; e = ([hint] if hint else []) + [x for x in why if x]
-    r = {'id': f"I-{l}-{hashlib.sha1((kind + q + str(p)).encode()).hexdigest()[:6]}", 'c': cur['c'], 'q': md(q) + fig, 'a': md(a), 'e': [md(x) for x in e], 't': t, 'k': [cur['t']], 'g': [cur['t']], 's': cur['s'] if s is None else s}
+    r = {'id': f"I-{l}-{hashlib.sha1((kind + (was or q) + str(p)).encode()).hexdigest()[:6]}", 'c': cur['c'], 'q': md(q) + fig, 'a': md(a), 'e': [md(x) for x in e], 't': t, 'k': [cur['t']], 'g': [cur['t']], 's': cur['s'] if s is None else s}
+    if id: r['id'] = id
     if hint: r['h'] = 1
     if p: r['p'] = p
     if b: r['b'] = 1
     if v: r['v'] = v
     if w: r['w'] = [md(x) for x in w]
+    if cs: r['_cs'] = cs.split()
     assert r['id'] not in {x['id'] for x in Q}, q; Q.append(r)
 def rng(q): return random.Random(int(hashlib.sha1(q.encode()).hexdigest()[:8], 16))
 def mcq(q, o, why, **k):
@@ -45,10 +48,12 @@ def match(q, pairs, why='', **k):
     i = list(range(len(pairs))); r = rng(q)
     while any(x == n for n, x in enumerate(i)) and len(pairs) > 2 or i == sorted(i): r.shuffle(i)
     add('match', q, '\n'.join(f'- **{a}**: {b}' for a, b in pairs), why, [{'s': {'t': 'match', 'l': [a for a, _ in pairs], 'r': [pairs[x][1] for x in i], 'v': [i.index(n) for n in range(len(pairs))]}}], **{'t': 80, **k})
-def order(q, items, why='', **k):
-    i = list(range(len(items))); r = rng(q)
+def order(q, items, why='', lab=None, **k):
+    """lab = names of the places (Level 6, Level 5 ...) instead of 1, 2, 3."""
+    i = list(range(len(items))); r = rng(k.get('was') or q)
     while i == sorted(i): r.shuffle(i)
-    add('ord', q, '\n'.join(f'{n + 1}. {x}' for n, x in enumerate(items)), why, [{'s': {'t': 'ord', 'o': [items[x] for x in i], 'v': [i.index(n) for n in range(len(items))]}}], **{'t': 80, **k})
+    add('ord', q, '\n'.join(f'- **{lab[n]}**: {x}' if lab else f'{n + 1}. {x}' for n, x in enumerate(items)), why, [{'s': {'t': 'ord', 'o': [items[x] for x in i], 'v': [i.index(n) for n in range(len(items))]}}], **{'t': 80, **k})
+    if lab: Q[-1]['p'][0]['s']['lab'] = lab
 def bits(q, v, why, cut=None, lab=None, names=None, **k):
     c = cut or [4] * (len(v) // 4); g, n = [], 0
     for x in c: g.append(v[n:n + x]); n += x
