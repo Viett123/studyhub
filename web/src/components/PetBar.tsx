@@ -1,4 +1,5 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useAppState } from '../lib/store';
 import { PETS, type Kind } from '../lib/petart';
 
 const read = (k: string, d: string) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
@@ -15,6 +16,16 @@ export function PetBar({ side }: { side: RefObject<HTMLElement | null> }) {
     import('../lib/pet').then(m => { if (!gone && side.current) stop = m.start(side.current, kind); }).catch(() => { });
     return () => { gone = true; stop?.(); };
   }, [able, on, kind]);
+  // Study buddy: every answer lands in the progress log and every finished class is stamped, so watching those covers all pages.
+  const state = useAppState(), since = useRef(Date.now());
+  useEffect(() => {
+    const now = Date.now(), fresh = (at: number) => at > since.current && now - at < 5000; // not old progress being loaded or restored
+    const done = Object.values(state.topics).some(t => fresh(t.classAt || 0)), got = state.log.filter(l => l.ok !== undefined && fresh(l.at));
+    if (!done && !got.length) return;
+    since.current = now;
+    const score = got.reduce((n, l) => n + l.ok!, 0) / (got.length || 1);
+    dispatchEvent(new CustomEvent('hub-pet', { detail: done ? 'party' : score > .7 ? 'cheer' : score > .3 ? 'nudge' : 'comfort' }));
+  }, [state]);
   if (!able) return null;
   return <div className="petbar">
     <label><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); write('hub2-pet', e.target.checked ? 'on' : 'off'); }} /> Pet</label>
