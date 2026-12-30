@@ -7,12 +7,13 @@ if BAD: print(*BAD,sep='\n'); sys.exit('wrong answers')
 f=H/'content/ovaltine/calc.json'; raw=f.read_text('utf-8'); d=json.loads(raw)
 d['q']=[q for q in d['q'] if not q['id'].startswith('st-')]; d['chapters']=[c for c in d['chapters'] if not c.get('exam')]
 idx={t['n']:i for i,t in enumerate(d['tp'])}
-for n,c in (('Taylor and Maclaurin series',0),('Improper integrals of Type 2',5)):
+for n,c in (('Taylor and Maclaurin series',0),('Improper integrals of Type 2',5),("Simpson's rule",5)):
     if n not in idx: idx[n]=len(d['tp']); d['tp'].append({'n':n,'c':c})
 by={q['id']:q for q in d['q']}
 for q in d['q']: # where the deck's questions come from, with the numbers of the course book (8th edition)
     m=re.match(r'c(\d)([ab]?)-s\d+',q['id'])
     q['s']=source(q['id']) or (f'Lecture slides, chapter {m[1]}{m[2]}' if m else q['s'])
+for i in 'c5-s20 c5-s23 c5-h7.7-15c c5-h7.7-32a'.split(): by[i]['g']=[idx["Simpson's rule"]] # the final asks for the midpoint and the trapezoidal rule only
 for i in 'c5-s31 c5-s32 c5-s33 c5-s34 c5-s35 c5-h7.8-36 c5-h7.8-44 c5-h7.8-67'.split(): by[i]['g']=[idx['Improper integrals of Type 2']]; by[i].pop('b',None)
 for i in ('c4-s16','c4-s17'): by[i].pop('b',None); by[i]['t']=240 # the rule three times and a 0^0 limit are no basics
 by['c5-s34']['b']=1; base=len(d['chapters'])

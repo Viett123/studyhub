@@ -1,0 +1,2175 @@
+{
+ "id": "calc-L5",
+ "course": "calc",
+ "topic": "L5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The Intermediate Value Theorem",
+ "part": null,
+ "end": {
+  "small": "Calculus L5",
+  "big": "The Intermediate Value Theorem",
+  "next": "Next: the derivative"
+ },
+ "lines": [
+  {
+   "say": "You start a walk two hundred metres below sea level. In the evening you stand on a hill, three hundred metres above it. Were you ever exactly at sea level?",
+   "cap": "From $-200$ m to $+300$ m. *Ever at 0?*",
+   "head": {
+    "small": "The question",
+    "big": "Were you ever at sea level?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "sea",
+      "type": "line",
+      "pts": [
+       [
+        270,
+        570
+       ],
+       [
+        1464.0,
+        570
+       ]
+      ],
+      "color": "cyan",
+      "width": 5
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "sl",
+      "type": "text",
+      "text": "sea level",
+      "x": 1410,
+      "y": 632,
+      "size": 50,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s0",
+      "type": "shape",
+      "x": 330,
+      "y": 730,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "$-200$",
+      "x": 330,
+      "y": 802,
+      "size": 58,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "person-standing",
+      "size": 90,
+      "color": "yellow",
+      "over": true,
+      "x": 330,
+      "y": 668
+     }
+    ],
+    [
+     0.45,
+     "rm",
+     {
+      "id": [
+       "m"
+      ]
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "s1",
+      "type": "shape",
+      "x": 1410,
+      "y": 330,
+      "r": 15,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "m2",
+      "type": "icon",
+      "name": "person-standing",
+      "size": 90,
+      "color": "yellow",
+      "over": true,
+      "x": 1410,
+      "y": 268
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "$+300$",
+      "x": 1450,
+      "y": 350,
+      "size": 58,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes, you must have been. You walk, you don't jump, so your path has no gap. It has to cross that line. We don't know where, or how often. But at least once.",
+   "cap": "No gap in the path: *it must cross*",
+   "head": {
+    "small": "The idea",
+    "big": "Below, above, so across"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "line",
+      "pts": [
+       [
+        330.0,
+        730.0
+       ],
+       [
+        341.25,
+        707.0
+       ],
+       [
+        352.5,
+        684.4
+       ],
+       [
+        363.75,
+        662.4
+       ],
+       [
+        375.0,
+        641.3
+       ],
+       [
+        386.25,
+        621.5
+       ],
+       [
+        397.5,
+        603.2
+       ],
+       [
+        408.75,
+        586.6
+       ],
+       [
+        420.0,
+        572.0
+       ],
+       [
+        431.25,
+        559.5
+       ],
+       [
+        442.5,
+        549.2
+       ],
+       [
+        453.75,
+        541.4
+       ],
+       [
+        465.0,
+        536.0
+       ],
+       [
+        476.25,
+        533.1
+       ],
+       [
+        487.5,
+        532.6
+       ],
+       [
+        498.75,
+        534.5
+       ],
+       [
+        510.0,
+        538.6
+       ],
+       [
+        521.25,
+        544.9
+       ],
+       [
+        532.5,
+        553.2
+       ],
+       [
+        543.75,
+        563.2
+       ],
+       [
+        555.0,
+        574.7
+       ],
+       [
+        566.25,
+        587.4
+       ],
+       [
+        577.5,
+        601.1
+       ],
+       [
+        588.75,
+        615.4
+       ],
+       [
+        600.0,
+        630.0
+       ],
+       [
+        611.25,
+        644.6
+       ],
+       [
+        622.5,
+        658.9
+       ],
+       [
+        633.75,
+        672.6
+       ],
+       [
+        645.0,
+        685.3
+       ],
+       [
+        656.25,
+        696.8
+       ],
+       [
+        667.5,
+        706.8
+       ],
+       [
+        678.75,
+        715.1
+       ],
+       [
+        690.0,
+        721.4
+       ],
+       [
+        701.25,
+        725.5
+       ],
+       [
+        712.5,
+        727.4
+       ],
+       [
+        723.75,
+        726.9
+       ],
+       [
+        735.0,
+        724.0
+       ],
+       [
+        746.25,
+        718.6
+       ],
+       [
+        757.5,
+        710.8
+       ],
+       [
+        768.75,
+        700.5
+       ],
+       [
+        780.0,
+        688.0
+       ],
+       [
+        791.25,
+        673.4
+       ],
+       [
+        802.5,
+        656.8
+       ],
+       [
+        813.75,
+        638.5
+       ],
+       [
+        825.0,
+        618.7
+       ],
+       [
+        836.25,
+        597.6
+       ],
+       [
+        847.5,
+        575.6
+       ],
+       [
+        858.75,
+        553.0
+       ],
+       [
+        870.0,
+        530.0
+       ],
+       [
+        881.25,
+        507.0
+       ],
+       [
+        892.5,
+        484.4
+       ],
+       [
+        903.75,
+        462.4
+       ],
+       [
+        915.0,
+        441.3
+       ],
+       [
+        926.25,
+        421.5
+       ],
+       [
+        937.5,
+        403.2
+       ],
+       [
+        948.75,
+        386.6
+       ],
+       [
+        960.0,
+        372.0
+       ],
+       [
+        971.25,
+        359.5
+       ],
+       [
+        982.5,
+        349.2
+       ],
+       [
+        993.75,
+        341.4
+       ],
+       [
+        1005.0,
+        336.0
+       ],
+       [
+        1016.25,
+        333.1
+       ],
+       [
+        1027.5,
+        332.6
+       ],
+       [
+        1038.75,
+        334.5
+       ],
+       [
+        1050.0,
+        338.6
+       ],
+       [
+        1061.25,
+        344.9
+       ],
+       [
+        1072.5,
+        353.2
+       ],
+       [
+        1083.75,
+        363.2
+       ],
+       [
+        1095.0,
+        374.7
+       ],
+       [
+        1106.25,
+        387.4
+       ],
+       [
+        1117.5,
+        401.1
+       ],
+       [
+        1128.75,
+        415.4
+       ],
+       [
+        1140.0,
+        430.0
+       ],
+       [
+        1151.25,
+        444.6
+       ],
+       [
+        1162.5,
+        458.9
+       ],
+       [
+        1173.75,
+        472.6
+       ],
+       [
+        1185.0,
+        485.3
+       ],
+       [
+        1196.25,
+        496.8
+       ],
+       [
+        1207.5,
+        506.8
+       ],
+       [
+        1218.75,
+        515.1
+       ],
+       [
+        1230.0,
+        521.4
+       ],
+       [
+        1241.25,
+        525.5
+       ],
+       [
+        1252.5,
+        527.4
+       ],
+       [
+        1263.75,
+        526.9
+       ],
+       [
+        1275.0,
+        524.0
+       ],
+       [
+        1286.25,
+        518.6
+       ],
+       [
+        1297.5,
+        510.8
+       ],
+       [
+        1308.75,
+        500.5
+       ],
+       [
+        1320.0,
+        488.0
+       ],
+       [
+        1331.25,
+        473.4
+       ],
+       [
+        1342.5,
+        456.8
+       ],
+       [
+        1353.75,
+        438.5
+       ],
+       [
+        1365.0,
+        418.7
+       ],
+       [
+        1376.25,
+        397.6
+       ],
+       [
+        1387.5,
+        375.6
+       ],
+       [
+        1398.75,
+        353.0
+       ],
+       [
+        1410.0,
+        330.0
+       ]
+      ],
+      "color": 0,
+      "width": 10,
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "x": 421,
+      "y": 570,
+      "r": 15,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.6599999999999999,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "x": 550,
+      "y": 570,
+      "r": 15,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "x": 850,
+      "y": 570,
+      "r": 15,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the Intermediate Value Theorem. If a function is continuous between [a] and b, it takes every height between f of [a] and f of b.",
+   "cap": "*Continuous* on $[a,b]$: every height between $f(a)$ and $f(b)$",
+   "head": {
+    "small": "The rule",
+    "big": "It takes every height in between"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "m2",
+       "sl",
+       "sea",
+       "c0",
+       "c1",
+       "c2"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "t0",
+      "text": "$f(a)$"
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "t1",
+      "text": "$f(b)$"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "lv",
+      "type": "shape",
+      "kind": "rect",
+      "x": 870,
+      "y": 666,
+      "w": 1080,
+      "h": 4,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.68,
+     "move",
+     {
+      "id": "lv",
+      "y": 522,
+      "dur": 1
+     }
+    ],
+    [
+     0.84,
+     "move",
+     {
+      "id": "lv",
+      "y": 394,
+      "dur": 1
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Most of the time we want the height zero. Minus on one side, plus on the other. Then there's a root in between.",
+   "cap": "Minus here, plus there: *a root in between*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "move",
+     {
+      "id": "lv",
+      "y": 570,
+      "dur": 1
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "$0$",
+      "x": 300,
+      "y": 588,
+      "size": 58,
+      "align": "right",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t0",
+      "dur": 1.4,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 1.4,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The example. Is there a number that is exactly one more than its cube? So x equals x cubed plus one.",
+   "cap": "A number that is *one more than its cube*",
+   "head": {
+    "small": "The example",
+    "big": "A proof in four lines"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\cssId{l}{x}=\\cssId{r}{x^3+1}",
+      "x": 960,
+      "y": 560,
+      "size": 160,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "e",
+      "part": "r",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "e",
+      "part": "l",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's hard to solve. But we only have to prove that such an x exists.",
+   "cap": "*Prove* that a solution exists",
+   "do": [
+    [
+     0.5,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Line one: bring everything to one side, and call it f. Line two: say why it's continuous. It's a polynomial, so it has no gaps. Never leave this line out.",
+   "cap": "$f$ is a polynomial, so $f$ is *continuous*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "$f(x)=x^3-x+1$,  want $f(x)=0$",
+      "x": 120,
+      "y": 340,
+      "size": 58
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "$f$ is a polynomial: continuous",
+      "x": 120,
+      "y": 460,
+      "size": 58
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "p2",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Line three: try numbers until the sign changes. At minus one you get one: plus. At minus two you get minus eight, plus two, plus one. That's minus five: minus.",
+   "cap": "$f(-1)=$ *1*,  $f(-2)=$ *$-5$*",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        1050,
+        420
+       ],
+       [
+        1604,
+        420
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p4",
+      "type": "text",
+      "text": "$f(-1)=-1+1+1=1>0$",
+      "x": 120,
+      "y": 700,
+      "size": 58,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "shape",
+      "x": 1520,
+      "y": 360,
+      "r": 15,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "lb",
+      "type": "text",
+      "text": "$-1$",
+      "x": 1520,
+      "y": 484,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "p3",
+      "type": "text",
+      "text": "$f(-2)=-8+2+1=-5<0$",
+      "x": 120,
+      "y": 580,
+      "size": 58,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a",
+      "type": "shape",
+      "x": 1100,
+      "y": 720,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.77,
+     "add",
+     {
+      "id": "la",
+      "type": "text",
+      "text": "$-2$",
+      "x": 1100,
+      "y": 394,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Line four: so by the theorem, there's a c between minus two and minus one where f is zero. Done. That's a proof.",
+   "cap": "By the IVT: *$f(c)=0$* for some $c$ in $(-2,-1)$",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "cu",
+      "type": "line",
+      "pts": [
+       [
+        1100.0,
+        720.0
+       ],
+       [
+        1108.8,
+        706.4
+       ],
+       [
+        1117.5,
+        693.1
+       ],
+       [
+        1126.2,
+        680.1
+       ],
+       [
+        1135.0,
+        667.5
+       ],
+       [
+        1143.8,
+        655.1
+       ],
+       [
+        1152.5,
+        643.0
+       ],
+       [
+        1161.2,
+        631.2
+       ],
+       [
+        1170.0,
+        619.7
+       ],
+       [
+        1178.8,
+        608.5
+       ],
+       [
+        1187.5,
+        597.6
+       ],
+       [
+        1196.2,
+        586.9
+       ],
+       [
+        1205.0,
+        576.6
+       ],
+       [
+        1213.8,
+        566.5
+       ],
+       [
+        1222.5,
+        556.6
+       ],
+       [
+        1231.2,
+        547.1
+       ],
+       [
+        1240.0,
+        537.8
+       ],
+       [
+        1248.8,
+        528.7
+       ],
+       [
+        1257.5,
+        520.0
+       ],
+       [
+        1266.2,
+        511.4
+       ],
+       [
+        1275.0,
+        503.2
+       ],
+       [
+        1283.8,
+        495.1
+       ],
+       [
+        1292.5,
+        487.3
+       ],
+       [
+        1301.2,
+        479.8
+       ],
+       [
+        1310.0,
+        472.5
+       ],
+       [
+        1318.8,
+        465.4
+       ],
+       [
+        1327.5,
+        458.6
+       ],
+       [
+        1336.2,
+        452.0
+       ],
+       [
+        1345.0,
+        445.6
+       ],
+       [
+        1353.8,
+        439.4
+       ],
+       [
+        1362.5,
+        433.5
+       ],
+       [
+        1371.2,
+        427.7
+       ],
+       [
+        1380.0,
+        422.2
+       ],
+       [
+        1388.8,
+        416.9
+       ],
+       [
+        1397.5,
+        411.8
+       ],
+       [
+        1406.2,
+        406.9
+       ],
+       [
+        1415.0,
+        402.2
+       ],
+       [
+        1423.8,
+        397.7
+       ],
+       [
+        1432.5,
+        393.4
+       ],
+       [
+        1441.2,
+        389.2
+       ],
+       [
+        1450.0,
+        385.3
+       ],
+       [
+        1458.8,
+        381.5
+       ],
+       [
+        1467.5,
+        377.9
+       ],
+       [
+        1476.2,
+        374.5
+       ],
+       [
+        1485.0,
+        371.3
+       ],
+       [
+        1493.8,
+        368.2
+       ],
+       [
+        1502.5,
+        365.3
+       ],
+       [
+        1511.2,
+        362.6
+       ],
+       [
+        1520.0,
+        360.0
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "p5",
+      "type": "text",
+      "text": "IVT: $f(c)=0$ for a $c$ in $(-2,-1)$",
+      "x": 120,
+      "y": 820,
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r",
+      "type": "shape",
+      "x": 1384,
+      "y": 420,
+      "r": 17,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "lc",
+      "type": "text",
+      "text": "$c$",
+      "x": 1398,
+      "y": 486,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Want it closer? Test the middle. At minus one point five you're still below zero. So the root is between minus one point five and minus one.",
+   "cap": "$f(-1.5)=-0.875<0$: *root in $(-1.5,-1)$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "mm",
+      "type": "shape",
+      "x": 1310,
+      "y": 472,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "lm",
+      "type": "text",
+      "text": "$-1.5$",
+      "x": 1300,
+      "y": 394,
+      "size": 52,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "seg",
+      "type": "line",
+      "pts": [
+       [
+        1310,
+        420
+       ],
+       [
+        1520,
+        420
+       ]
+      ],
+      "color": "yellow",
+      "width": 12,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "seg",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a warning. One over x is minus one at minus one, and plus one at one. Minus, then plus. So there's a root? No. One over x is never zero.",
+   "cap": "$\\frac1x$ goes from $-1$ to $1$ but is *never 0*",
+   "head": {
+    "small": "Watch out",
+    "big": "It must not jump",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        222.0,
+        570
+       ],
+       [
+        1378.0,
+        570
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\frac1x",
+      "x": 1390,
+      "y": 360,
+      "size": 110,
+      "color": 0
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c1",
+      "type": "line",
+      "pts": [
+       [
+        239.0,
+        595.8
+       ],
+       [
+        246.3,
+        596.1
+       ],
+       [
+        253.6,
+        596.4
+       ],
+       [
+        260.9,
+        596.8
+       ],
+       [
+        268.1,
+        597.2
+       ],
+       [
+        275.4,
+        597.5
+       ],
+       [
+        282.7,
+        597.9
+       ],
+       [
+        290.0,
+        598.3
+       ],
+       [
+        297.3,
+        598.7
+       ],
+       [
+        304.6,
+        599.2
+       ],
+       [
+        311.9,
+        599.6
+       ],
+       [
+        319.1,
+        600.1
+       ],
+       [
+        326.4,
+        600.5
+       ],
+       [
+        333.7,
+        601.0
+       ],
+       [
+        341.0,
+        601.5
+       ],
+       [
+        348.3,
+        602.0
+       ],
+       [
+        355.6,
+        602.5
+       ],
+       [
+        362.9,
+        603.1
+       ],
+       [
+        370.1,
+        603.6
+       ],
+       [
+        377.4,
+        604.2
+       ],
+       [
+        384.7,
+        604.8
+       ],
+       [
+        392.0,
+        605.4
+       ],
+       [
+        399.3,
+        606.1
+       ],
+       [
+        406.6,
+        606.7
+       ],
+       [
+        413.9,
+        607.4
+       ],
+       [
+        421.1,
+        608.1
+       ],
+       [
+        428.4,
+        608.9
+       ],
+       [
+        435.7,
+        609.7
+       ],
+       [
+        443.0,
+        610.5
+       ],
+       [
+        450.3,
+        611.3
+       ],
+       [
+        457.6,
+        612.2
+       ],
+       [
+        464.9,
+        613.1
+       ],
+       [
+        472.1,
+        614.1
+       ],
+       [
+        479.4,
+        615.1
+       ],
+       [
+        486.7,
+        616.1
+       ],
+       [
+        494.0,
+        617.2
+       ],
+       [
+        501.3,
+        618.4
+       ],
+       [
+        508.6,
+        619.6
+       ],
+       [
+        515.9,
+        620.9
+       ],
+       [
+        523.1,
+        622.2
+       ],
+       [
+        530.4,
+        623.6
+       ],
+       [
+        537.7,
+        625.1
+       ],
+       [
+        545.0,
+        626.7
+       ],
+       [
+        552.3,
+        628.3
+       ],
+       [
+        559.6,
+        630.1
+       ],
+       [
+        566.9,
+        632.0
+       ],
+       [
+        574.1,
+        634.0
+       ],
+       [
+        581.4,
+        636.1
+       ],
+       [
+        588.7,
+        638.4
+       ],
+       [
+        596.0,
+        640.8
+       ],
+       [
+        603.3,
+        643.5
+       ],
+       [
+        610.6,
+        646.3
+       ],
+       [
+        617.9,
+        649.3
+       ],
+       [
+        625.1,
+        652.6
+       ],
+       [
+        632.4,
+        656.2
+       ],
+       [
+        639.7,
+        660.2
+       ],
+       [
+        647.0,
+        664.4
+       ],
+       [
+        654.3,
+        669.2
+       ],
+       [
+        661.6,
+        674.4
+       ],
+       [
+        668.9,
+        680.2
+       ],
+       [
+        676.1,
+        686.7
+       ],
+       [
+        683.4,
+        694.0
+       ],
+       [
+        690.7,
+        702.2
+       ],
+       [
+        698.0,
+        711.7
+       ],
+       [
+        705.3,
+        722.6
+       ],
+       [
+        712.6,
+        735.3
+       ],
+       [
+        719.9,
+        750.3
+       ],
+       [
+        727.1,
+        768.3
+       ],
+       [
+        734.4,
+        790.4
+       ],
+       [
+        741.7,
+        817.9
+       ],
+       [
+        749.0,
+        853.3
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c2",
+      "type": "line",
+      "pts": [
+       [
+        851.0,
+        286.7
+       ],
+       [
+        858.3,
+        322.1
+       ],
+       [
+        865.6,
+        349.6
+       ],
+       [
+        872.9,
+        371.7
+       ],
+       [
+        880.1,
+        389.7
+       ],
+       [
+        887.4,
+        404.7
+       ],
+       [
+        894.7,
+        417.4
+       ],
+       [
+        902.0,
+        428.3
+       ],
+       [
+        909.3,
+        437.8
+       ],
+       [
+        916.6,
+        446.0
+       ],
+       [
+        923.9,
+        453.3
+       ],
+       [
+        931.1,
+        459.8
+       ],
+       [
+        938.4,
+        465.6
+       ],
+       [
+        945.7,
+        470.8
+       ],
+       [
+        953.0,
+        475.6
+       ],
+       [
+        960.3,
+        479.8
+       ],
+       [
+        967.6,
+        483.8
+       ],
+       [
+        974.9,
+        487.4
+       ],
+       [
+        982.1,
+        490.7
+       ],
+       [
+        989.4,
+        493.7
+       ],
+       [
+        996.7,
+        496.5
+       ],
+       [
+        1004.0,
+        499.2
+       ],
+       [
+        1011.3,
+        501.6
+       ],
+       [
+        1018.6,
+        503.9
+       ],
+       [
+        1025.9,
+        506.0
+       ],
+       [
+        1033.1,
+        508.0
+       ],
+       [
+        1040.4,
+        509.9
+       ],
+       [
+        1047.7,
+        511.7
+       ],
+       [
+        1055.0,
+        513.3
+       ],
+       [
+        1062.3,
+        514.9
+       ],
+       [
+        1069.6,
+        516.4
+       ],
+       [
+        1076.9,
+        517.8
+       ],
+       [
+        1084.1,
+        519.1
+       ],
+       [
+        1091.4,
+        520.4
+       ],
+       [
+        1098.7,
+        521.6
+       ],
+       [
+        1106.0,
+        522.8
+       ],
+       [
+        1113.3,
+        523.9
+       ],
+       [
+        1120.6,
+        524.9
+       ],
+       [
+        1127.9,
+        525.9
+       ],
+       [
+        1135.1,
+        526.9
+       ],
+       [
+        1142.4,
+        527.8
+       ],
+       [
+        1149.7,
+        528.7
+       ],
+       [
+        1157.0,
+        529.5
+       ],
+       [
+        1164.3,
+        530.3
+       ],
+       [
+        1171.6,
+        531.1
+       ],
+       [
+        1178.9,
+        531.9
+       ],
+       [
+        1186.1,
+        532.6
+       ],
+       [
+        1193.4,
+        533.3
+       ],
+       [
+        1200.7,
+        533.9
+       ],
+       [
+        1208.0,
+        534.6
+       ],
+       [
+        1215.3,
+        535.2
+       ],
+       [
+        1222.6,
+        535.8
+       ],
+       [
+        1229.9,
+        536.4
+       ],
+       [
+        1237.1,
+        536.9
+       ],
+       [
+        1244.4,
+        537.5
+       ],
+       [
+        1251.7,
+        538.0
+       ],
+       [
+        1259.0,
+        538.5
+       ],
+       [
+        1266.3,
+        539.0
+       ],
+       [
+        1273.6,
+        539.5
+       ],
+       [
+        1280.9,
+        539.9
+       ],
+       [
+        1288.1,
+        540.4
+       ],
+       [
+        1295.4,
+        540.8
+       ],
+       [
+        1302.7,
+        541.3
+       ],
+       [
+        1310.0,
+        541.7
+       ],
+       [
+        1317.3,
+        542.1
+       ],
+       [
+        1324.6,
+        542.5
+       ],
+       [
+        1331.9,
+        542.8
+       ],
+       [
+        1339.1,
+        543.2
+       ],
+       [
+        1346.4,
+        543.6
+       ],
+       [
+        1353.7,
+        543.9
+       ],
+       [
+        1361.0,
+        544.2
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "x": 630,
+      "y": 655,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "x": 970,
+      "y": 485,
+      "r": 15,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "c1",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "ax",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It jumps from far below to far above at zero, because there it isn't continuous. No continuity, no theorem.",
+   "cap": "Not continuous at 0: the theorem *doesn't work*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "j",
+      "type": "line",
+      "pts": [
+       [
+        800,
+        260
+       ],
+       [
+        800,
+        860
+       ]
+      ],
+      "color": 4,
+      "width": 6,
+      "dash": true
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "j",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write four lines. Everything on one side. Continuous, and why. Two values with different signs. And then: by the theorem, there's a root in between.",
+   "cap": "*Continuous* + *sign change* $=$ a root",
+   "head": {
+    "small": "Remember",
+    "big": "Four lines",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1.  one side: $f(x)=0$",
+      "x": 330,
+      "y": 370,
+      "size": 74
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "2.  $f$ is continuous, because …",
+      "x": 330,
+      "y": 500,
+      "size": 74,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "3.  $f(a)<0$ and $f(b)>0$",
+      "x": 330,
+      "y": 630,
+      "size": 74
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "4.  IVT: a root in $(a,b)$",
+      "x": 330,
+      "y": 760,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "A continuous curve can't jump over a height. If it is below 0 at one end and above 0 at the other, it has to cross 0 somewhere in between.",
+  "remember": [
+   "Four lines: f(x) = 0, f is continuous because …, two values with different signs, so by the IVT there is a root in (a, b).",
+   "It works for every height N between f(a) and f(b), not only for 0.",
+   "Halve the interval and test the middle to get closer to the root."
+  ],
+  "trap": "Using the theorem without continuity. 1/x changes its sign between −1 and 1, but it has no root, because it jumps at 0.",
+  "check": {
+   "q": "Show that x³ + x − 5 = 0 has a solution between 1 and 2.",
+   "a": "f(x) = x³ + x − 5 is a polynomial, so it is continuous on [1, 2]. f(1) = −3 < 0 and f(2) = 5 > 0. By the IVT there is a c in **(1, 2)** with f(c) = 0."
+  }
+ }
+}

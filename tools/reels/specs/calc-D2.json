@@ -1,0 +1,907 @@
+{
+ "id": "calc-D2",
+ "course": "calc",
+ "topic": "D2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The product rule, and why it has two parts",
+ "part": null,
+ "end": {
+  "small": "Calculus D2",
+  "big": "The product rule, and why it has two parts",
+  "next": "Next: the chain rule"
+ },
+ "lines": [
+  {
+   "say": "What's the derivative of x squared times x cubed? Pip says: easy. Differentiate both, then multiply. Two x times three x squared.",
+   "cap": "$(x^2\\cdot x^3)'=2x\\cdot3x^2$? *Bet on it?*",
+   "head": {
+    "small": "The question",
+    "big": "Just multiply the derivatives?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "(x^2\\cdot x^3)'",
+      "x": 330,
+      "y": 400,
+      "size": 110
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "p",
+      "type": "tex",
+      "tex": "2x\\cdot 3x^2=6x^3",
+      "x": 900,
+      "y": 400,
+      "size": 100,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "Pip's answer",
+      "x": 900,
+      "y": 500,
+      "size": 48,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's check. Multiply first: x to the fifth. The power rule says: bring the power down, then make it one smaller. Five x to the fourth.",
+   "cap": "Power rule: $(x^n)'=n\\,x^{n-1}$",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "t",
+      "type": "tex",
+      "tex": "(x^5)'",
+      "x": 330,
+      "y": 700,
+      "size": 110
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "5x^4",
+      "x": 900,
+      "y": 700,
+      "size": 110,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "rl",
+      "type": "text",
+      "text": "the true answer",
+      "x": 900,
+      "y": 800,
+      "size": 48,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not the same. Pip loses the bet. But why does it go wrong?",
+   "cap": "$6x^3\\neq5x^4$: *you can't just multiply*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "cross",
+     {
+      "id": "p"
+     }
+    ],
+    [
+     0.12,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "q",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Draw it. A product is the area of a rectangle: one side is f, the other side is g.",
+   "cap": "$f\\cdot g$ is an *area*",
+   "head": {
+    "small": "The idea",
+    "big": "A rectangle that grows"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "m",
+      "type": "poly",
+      "pts": [
+       [
+        300,
+        790
+       ],
+       [
+        900,
+        790
+       ],
+       [
+        900,
+        460
+       ],
+       [
+        300,
+        460
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ml",
+      "type": "tex",
+      "tex": "f\\cdot g",
+      "x": 600.0,
+      "y": 649.0,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "lf",
+      "type": "tex",
+      "tex": "f",
+      "x": 600.0,
+      "y": 860,
+      "size": 70,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "lg",
+      "type": "tex",
+      "tex": "g",
+      "x": 260,
+      "y": 645.0,
+      "size": 70,
+      "align": "right",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now both sides grow a little. On the right you get a strip: the growth of f, times the height g.",
+   "cap": "Right strip: *growth of $f$* times $g$",
+   "do": [
+    [
+     0.32,
+     "add",
+     {
+      "id": "s1",
+      "type": "poly",
+      "pts": [
+       [
+        900,
+        790
+       ],
+       [
+        1070,
+        790
+       ],
+       [
+        1070,
+        460
+       ],
+       [
+        900,
+        460
+       ]
+      ],
+      "color": 2,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t1",
+      "type": "tex",
+      "tex": "(\\text{growth of }f)\\cdot g",
+      "x": 1160,
+      "y": 660,
+      "size": 68,
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "On top you get a second strip: the length f, times the growth of g. That's why there are two parts.",
+   "cap": "Top strip: $f$ times *growth of $g$*",
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "s2",
+      "type": "poly",
+      "pts": [
+       [
+        300,
+        460
+       ],
+       [
+        900,
+        460
+       ],
+       [
+        900,
+        350
+       ],
+       [
+        300,
+        350
+       ]
+      ],
+      "color": 3,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t2",
+      "type": "tex",
+      "tex": "f\\cdot(\\text{growth of }g)",
+      "x": 1160,
+      "y": 430,
+      "size": 68,
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the corner? That's small times small. Let the growth shrink, and the corner almost disappears. So we can drop it.",
+   "cap": "Corner: $0.01\\cdot0.01=0.0001$, *almost nothing*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "s3",
+      "type": "poly",
+      "pts": [
+       [
+        900,
+        460
+       ],
+       [
+        1070,
+        460
+       ],
+       [
+        1070,
+        350
+       ],
+       [
+        900,
+        350
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.7
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1.3
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s1",
+      "flat": [
+       900,
+       790,
+       934,
+       790,
+       934,
+       460,
+       900,
+       460
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s2",
+      "flat": [
+       300,
+       460,
+       900,
+       460,
+       900,
+       438,
+       300,
+       438
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "s3",
+      "flat": [
+       900,
+       460,
+       934,
+       460,
+       934,
+       438,
+       900,
+       438
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "rm",
+     {
+      "id": [
+       "s3"
+      ]
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How fast each side grows is its derivative. So we get f prime g, plus f g prime. That's the product rule. Each factor gets its turn, and the other one waits.",
+   "cap": "*Product rule*: each factor gets its turn",
+   "head": {
+    "small": "The rule",
+    "big": "Two strips, two parts"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "(f\\,g)'=\\cssId{a}{\\color{orange}{f'}\\,g}\\cssId{b}{\\,+\\,f\\,\\color{green}{g'}}",
+      "x": 960,
+      "y": 480,
+      "size": 140,
+      "align": "center",
+      "hide": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "r",
+      "show": "a"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "r",
+      "show": "b"
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "r",
+      "part": "a",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "r",
+      "part": "b",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try again. Two x times x cubed, plus x squared times three x squared. Two x to the fourth plus three x to the fourth: five x to the fourth. It fits.",
+   "cap": "$2x\\cdot x^3+x^2\\cdot3x^2=$ *$5x^4$*",
+   "gap": 1,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "(x^2\\cdot x^3)'&=2x\\cdot x^3+x^2\\cdot 3x^2",
+       "&=2x^4+3x^4=5x^4"
+      ],
+      "x": 440,
+      "y": 660,
+      "size": 78,
+      "lh": 0.45
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer",
+      "say": "yes"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a typical exam one: e to the x, times x squared minus three x. First write down both factors with their derivatives.",
+   "cap": "First write down *both factors and both derivatives*",
+   "head": {
+    "small": "The example",
+    "big": "Two factors, two turns"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "y=e^x\\,(x^2-3x)",
+      "x": 200,
+      "y": 330,
+      "size": 88,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "factor",
+        "derivative"
+       ],
+       [
+        "$e^x$",
+        "$e^x$"
+       ],
+       [
+        "$x^2-3x$",
+        "$2x-3$"
+       ]
+      ],
+      "x": 1010,
+      "y": 250,
+      "size": 54,
+      "rowh": 92,
+      "colw": [
+       340,
+       340
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The derivative of e to the x is e to the x again. First turn: e to the x times the bracket. Second turn: e to the x times two x minus three.",
+   "cap": "$(e^x)'=e^x$, so $e^x$ stands in *both* parts",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "y'&=e^x(x^2-3x)",
+       "&\\quad+\\,e^x(2x-3)",
+       "&=e^x(x^2-3x+2x-3)",
+       "&=e^x(x^2-x-3)"
+      ],
+      "x": 200,
+      "y": 520,
+      "size": 74,
+      "lh": 0.36
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Both parts share e to the x, so take it out. Then minus three x plus two x is minus x. Done.",
+   "cap": "$y'=$ *$e^x(x^2-x-3)$*",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A fraction works in a similar way, but with a minus. So the order matters: differentiate the top first. Then divide by the bottom squared.",
+   "cap": "*Quotient rule*: the top is differentiated *first*",
+   "head": {
+    "small": "Watch out",
+    "big": "A fraction has a minus",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "\\left(\\frac fg\\right)'=\\frac{\\cssId{a}{f'\\,g}-\\cssId{b}{f\\,g'}}{\\cssId{c}{g^2}}",
+      "x": 960,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "k",
+      "part": "a",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "k",
+      "part": "c",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: never just multiply the derivatives. Each factor gets its turn while the other one waits, and then you add.",
+   "cap": "$(fg)'=f'g+fg'$, *never* $f'g'$",
+   "head": {
+    "small": "Remember",
+    "big": "Each factor gets its turn",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "(fg)'=f'g'",
+      "x": 960,
+      "y": 420,
+      "size": 100,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.25,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "(fg)'=f'g+fg'",
+      "x": 960,
+      "y": 640,
+      "size": 130,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "g",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "A product is the area of a rectangle. When both sides grow, two strips are added: one from f growing, one from g growing. That's why the product rule has two parts.",
+  "remember": [
+   "(fg)′ = f′g + fg′.",
+   "(f/g)′ = (f′g − fg′)/g². Mind the minus: the top is differentiated first.",
+   "Power rule (xⁿ)′ = n·xⁿ⁻¹. Also: (eˣ)′ = eˣ, (ln x)′ = 1/x, (sin x)′ = cos x, (cos x)′ = −sin x."
+  ],
+  "trap": "(fg)′ = f′g′ is wrong. Test it on x²·x³: you would get 6x³, but the derivative of x⁵ is 5x⁴.",
+  "check": {
+   "q": "Differentiate y = x² sin x.",
+   "a": "Factors x² and sin x, derivatives 2x and cos x. So **y′ = 2x sin x + x² cos x**."
+  }
+ }
+}

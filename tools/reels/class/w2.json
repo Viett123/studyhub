@@ -1,0 +1,1295 @@
+{
+ "F1": {
+  "objectives": [
+   "Find the domain: one condition for each fraction, root and logarithm",
+   "Find the range of a simple function",
+   "Decide whether a function is even, odd or neither"
+  ],
+  "cards": [
+   [
+    "What is a function?",
+    "A rule that gives each input in its domain **exactly one** output.",
+    "Vertical line test: every vertical line meets the graph at most once."
+   ],
+   [
+    "What is the difference between domain and range?",
+    "**Domain**: all inputs that are allowed. **Range**: all outputs that really come out."
+   ],
+   [
+    "Which three things do you look for in a domain question?",
+    "Bottom of a fraction **≠ 0**, inside an even root **≥ 0**, inside a logarithm **> 0**."
+   ],
+   [
+    "What changes if the root is in the bottom?",
+    "The inside must be **> 0**. ≥ 0 is not enough, because √0 = 0 and you can't divide by 0."
+   ],
+   [
+    "How do you test for even or odd?",
+    "Put in −x. **f(−x) = f(x)** is even, **f(−x) = −f(x)** is odd.",
+    "Even: mirror image at the y-axis, like x². Odd: symmetric about the origin, like x³."
+   ],
+   [
+    "What is the range of eˣ?",
+    "**(0, ∞)**. eˣ comes as close to 0 as you like, but it is never 0 and never negative."
+   ]
+  ],
+  "mistakes": [
+   "Writing ≥ 0 for a root in the bottom of a fraction. There it must be > 0.",
+   "Stopping after one condition. In √x/(x − 4) you need x ≥ 0 **and** x ≠ 4.",
+   "Mixing up the brackets. Square [ ] means the end belongs to it, round ( ) means it doesn't. ∞ always gets a round bracket."
+  ],
+  "summary": [
+   "Look for fractions, even roots and logarithms, and write one condition for each.",
+   "Keep only the numbers that fit all conditions, and test the ends.",
+   "Even or odd: put in −x and compare with f(x)."
+  ],
+  "hints": {
+   "0": [
+    "Which of the three danger spots do you see?",
+    "It is a square root, so the inside must be at least 0: 4 − x² ≥ 0.",
+    "That means x² ≤ 4. Which numbers have a square of at most 4? Think of the negative ones too."
+   ],
+   "1": [
+    "Which danger spot is there? The top never makes trouble.",
+    "The bottom can't be 0. Solve x² − 5x + 6 = 0.",
+    "Find two numbers with product 6 and sum 5. Those are the numbers you throw out."
+   ],
+   "2": [
+    "Put −x in for x in each function.",
+    "(−x)³ = −x³, (−x)² = x², cos(−x) = cos x, sin(−x) = −sin x.",
+    "Did every sign flip (odd), did nothing change (even), or something in between (neither)?"
+   ],
+   "3": [
+    "Which numbers can eˣ be? Start with that.",
+    "eˣ is always bigger than 0, and it can be as big as you like.",
+    "Now take it away from 3. Can 3 − eˣ be 3? Can it be −1000?"
+   ],
+   "4": [
+    "First find the slope: how much up for each step to the right?",
+    "m = (11 − 2)/(4 − 1). Then use one of the points.",
+    "y − 2 = m(x − 1). Put your slope in and multiply out."
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "Write the condition",
+      "b": "There is a square root, so the inside must be at least 0: 4 − x² ≥ 0."
+     },
+     {
+      "t": "Move x² over",
+      "b": "x² ≤ 4."
+     },
+     {
+      "t": "Solve",
+      "b": "The square is at most 4 for all numbers from −2 to 2."
+     },
+     {
+      "t": "Write the domain",
+      "b": "**[−2, 2]**. Square brackets, because √0 = 0 is allowed."
+     }
+    ],
+    "check": "x = 2 gives √0 = 0, fine. x = 3 gives √(−5), not allowed.",
+    "trap": "Writing only x ≤ 2. For x = −3 you also get √(−5)."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "Find the danger spot",
+      "b": "It is a fraction, so the bottom can't be 0."
+     },
+     {
+      "t": "Factor the bottom",
+      "b": "x² − 5x + 6 = (x − 2)(x − 3)."
+     },
+     {
+      "t": "Find the forbidden numbers",
+      "b": "The bottom is 0 for x = 2 and x = 3."
+     },
+     {
+      "t": "Write the domain",
+      "b": "All real numbers without these two: **ℝ \\ {2, 3}**."
+     }
+    ],
+    "check": "x = 2: 4 − 10 + 6 = 0. x = 3: 9 − 15 + 6 = 0.",
+    "trap": "Throwing out x = −3 because the top is 0 there. 0 in the top is fine: 0/30 = 0."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "x³ − x",
+      "b": "Put in −x: −x³ + x = −(x³ − x). All signs flip: **odd**."
+     },
+     {
+      "t": "x² + cos x",
+      "b": "Put in −x: x² + cos x. Nothing changes: **even**."
+     },
+     {
+      "t": "x + 1",
+      "b": "Put in −x: −x + 1. That is not x + 1 and not −x − 1: **neither**."
+     },
+     {
+      "t": "x sin x",
+      "b": "Put in −x: (−x)·(−sin x) = x sin x. Nothing changes: **even**."
+     }
+    ],
+    "check": "Test x + 1 with numbers: f(1) = 2 and f(−1) = 0. Not equal, and not opposite.",
+    "trap": "Thinking that every function is even or odd. Most of them are neither."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Start with eˣ",
+      "b": "eˣ takes every value in (0, ∞)."
+     },
+     {
+      "t": "Put the minus in front",
+      "b": "−eˣ takes every value in (−∞, 0)."
+     },
+     {
+      "t": "Add 3",
+      "b": "Everything moves up by 3: **(−∞, 3)**."
+     }
+    ],
+    "check": "x = −10 gives 3 − 0.00005, just below 3. x = 10 gives about −22 023.",
+    "trap": "Writing (−∞, 3]. The value 3 is never reached, because eˣ is never 0."
+   },
+   "4": {
+    "steps": [
+     {
+      "t": "Slope",
+      "b": "m = (11 − 2)/(4 − 1) = 9/3 = 3."
+     },
+     {
+      "t": "Use the point (1, 2)",
+      "b": "y − 2 = 3(x − 1)."
+     },
+     {
+      "t": "Multiply out",
+      "b": "y − 2 = 3x − 3."
+     },
+     {
+      "t": "Solve for y",
+      "b": "**y = 3x − 1**."
+     }
+    ],
+    "check": "Put in x = 4: 12 − 1 = 11. The second point fits.",
+    "trap": "Turning the slope upside down. It is the change in y divided by the change in x."
+   }
+  }
+ },
+ "F2": {
+  "objectives": [
+   "Read a shift, a stretch or a mirror image off the formula",
+   "Put one function into another one",
+   "Find an inverse and its domain"
+  ],
+  "cards": [
+   [
+    "In which direction does f(x − 3) shift the graph?",
+    "To the **right** by 3.",
+    "It feels backwards: you need an x that is 3 bigger to get the same value."
+   ],
+   [
+    "What does (f ∘ g)(x) mean?",
+    "**f(g(x))**: first g, then f. The function next to x comes first."
+   ],
+   [
+    "How do you find an inverse?",
+    "Write y = f(x), **solve for x**, then **swap the names** x and y."
+   ],
+   [
+    "When does a function have an inverse?",
+    "When it is **one-to-one**: no output comes from two different inputs.",
+    "Horizontal line test: every horizontal line meets the graph at most once."
+   ],
+   [
+    "How do the graphs of f and f⁻¹ fit together?",
+    "They are **mirror images** at the line y = x, because x and y swap places."
+   ],
+   [
+    "What is the domain of f⁻¹?",
+    "The **range of f**. What comes out of f goes into f⁻¹."
+   ]
+  ],
+  "mistakes": [
+   "Reading f⁻¹(x) as 1/f(x). The −1 means \"undo\", it is not a power.",
+   "Shifting in the wrong direction: (x + 2)² goes to the **left**.",
+   "Using the wrong order in f(g(x)). The inner function comes first, and f(g(x)) is usually not g(f(x))."
+  ],
+  "summary": [
+   "Change outside f: up, down, stretch. Change inside f: left, right, and it works backwards.",
+   "f(g(x)): put the whole g(x) in for x, with brackets.",
+   "Inverse: solve for x, swap the names, test it with one number."
+  ],
+  "hints": {
+   "0": [
+    "There are two changes: one with x inside the bracket, one outside.",
+    "Inside works backwards. For which x is the bracket 0?",
+    "The number outside moves the graph up or down. Where does the lowest point (0, 0) of x² land?"
+   ],
+   "1": [
+    "f(g(x)): put all of 3x − 2 in for the x of f.",
+    "f(g(x)) = (3x − 2)² + 1. Multiply out with (a − b)² = a² − 2ab + b².",
+    "For g(f(1)) start inside: what is f(1)? Then put that number into g."
+   ],
+   "2": [
+    "Write y = e²ˣ + 1 and get x alone.",
+    "First take the 1 away, then use ln to get rid of e.",
+    "2x = ln(y − 1). Divide by 2, swap the names. What must be true inside an ln?"
+   ],
+   "3": [
+    "One-to-one means: different inputs give different outputs. Try 2 and −2.",
+    "Both have the same square. So which half of the number line could you throw away?",
+    "Keep a part where x² only goes up and still takes all values from 0 on."
+   ],
+   "4": [
+    "arcsin(½) asks: which angle has sine ½?",
+    "The angle for arcsin and arctan lies between −π/2 and π/2, for arccos between 0 and π.",
+    "Use the special angles 30°, 45° and 180°, and write them in radians."
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "Look inside the bracket",
+      "b": "(x + 2)² is 0 at x = −2. So the graph moves **2 to the left**."
+     },
+     {
+      "t": "Look outside",
+      "b": "−3 moves it **3 down**."
+     },
+     {
+      "t": "Find the new lowest point",
+      "b": "(0, 0) lands at **(−2, −3)**."
+     }
+    ],
+    "check": "Put in x = −2: 0² − 3 = −3. That fits.",
+    "trap": "Going to the right because of the plus. Inside the bracket it is the other way round."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "Put g into f",
+      "b": "f(g(x)) = (3x − 2)² + 1."
+     },
+     {
+      "t": "Multiply out",
+      "b": "(3x − 2)² = 9x² − 12x + 4."
+     },
+     {
+      "t": "Add 1",
+      "b": "(f ∘ g)(x) = **9x² − 12x + 5**."
+     },
+     {
+      "t": "The other order at 1",
+      "b": "f(1) = 1 + 1 = 2."
+     },
+     {
+      "t": "Put 2 into g",
+      "b": "g(2) = 3·2 − 2 = **4**."
+     }
+    ],
+    "check": "Test x = 1 in the first one: g(1) = 1, f(1) = 2, and 9 − 12 + 5 = 2.",
+    "trap": "Writing (3x − 2)² = 9x² + 4. The middle term −12x is missing then."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Write y",
+      "b": "y = e²ˣ + 1."
+     },
+     {
+      "t": "Take 1 away",
+      "b": "y − 1 = e²ˣ."
+     },
+     {
+      "t": "Use ln",
+      "b": "ln(y − 1) = 2x."
+     },
+     {
+      "t": "Divide by 2",
+      "b": "x = ½ ln(y − 1)."
+     },
+     {
+      "t": "Swap the names",
+      "b": "**f⁻¹(x) = ½ ln(x − 1)**."
+     },
+     {
+      "t": "Domain",
+      "b": "The inside of ln must be above 0: x − 1 > 0, so **x > 1**, that is (1, ∞)."
+     }
+    ],
+    "check": "f(0) = 2 and f⁻¹(2) = ½ ln 1 = 0. We are home again.",
+    "trap": "Using ln before you take the 1 away. ln(e²ˣ + 1) is not 2x + ln 1."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Test two inputs",
+      "b": "f(−2) = 4 and f(2) = 4. Two inputs, one output: **not one-to-one**."
+     },
+     {
+      "t": "Throw one half away",
+      "b": "Keep only x ≥ 0. There x² goes up all the time."
+     },
+     {
+      "t": "Write the inverse",
+      "b": "On **[0, ∞)** the inverse is **√x**."
+     }
+    ],
+    "check": "3 → 9 → √9 = 3. It works both ways.",
+    "trap": "Keeping [−1, 1]. There −1 and 1 still give the same value."
+   },
+   "4": {
+    "steps": [
+     {
+      "t": "arcsin(½)",
+      "b": "Which angle between −π/2 and π/2 has sine ½? 30°, so **π/6**."
+     },
+     {
+      "t": "arctan(1)",
+      "b": "Which angle has tangent 1? There sin = cos: 45°, so **π/4**."
+     },
+     {
+      "t": "arccos(−1)",
+      "b": "Which angle between 0 and π has cosine −1? 180°, so **π**."
+     }
+    ],
+    "check": "sin(π/6) = 0.5, tan(π/4) = 1, cos π = −1.",
+    "trap": "Reading arcsin(½) as 1/sin(½). It asks for an angle."
+   }
+  }
+ },
+ "L1": {
+  "objectives": [
+   "Read a limit from the left and from the right",
+   "Decide whether the limit exists",
+   "Say in plain words what ε and δ do, and find δ for a straight line"
+  ],
+  "cards": [
+   [
+    "What does \"the limit of f(x) for x → a is L\" mean?",
+    "f(x) comes **as close to L as you like** when x is close enough to a.",
+    "x comes close to a, but it is never equal to a."
+   ],
+   [
+    "Does the value f(a) change the limit at a?",
+    "**No.** The value can be different, or it can be missing. Only the points near a count."
+   ],
+   [
+    "When does a limit exist?",
+    "When the **left limit** and the **right limit** exist and are **the same number**."
+   ],
+   [
+    "What do x → a⁻ and x → a⁺ mean?",
+    "**a⁻**: from the left, x < a. **a⁺**: from the right, x > a."
+   ],
+   [
+    "Three ways a limit can fail to exist?",
+    "A **jump** (left ≠ right), values that run off to **±∞** (1/x at 0), or endless **wobbling** (sin(π/x) at 0)."
+   ],
+   [
+    "What do ε and δ mean?",
+    "**ε** is how close f(x) should be to L. **δ** is how close x has to be to a so that this works.",
+    "It is like a game: someone names ε, and you answer with a δ that is small enough."
+   ]
+  ],
+  "mistakes": [
+   "Taking the value f(a) as the limit. Look at the points next to a.",
+   "Using the wrong piece: for x → 2⁻ you need the piece for x < 2.",
+   "Forgetting that |x| = −x for negative x. Split into left and right when you see | |."
+  ],
+  "summary": [
+   "The limit is the height the curve is heading for, not the value at the point.",
+   "Work out left and right on their own. Same number: that is the limit. Different: it does not exist.",
+   "ε is the distance in height, δ the distance in x. For a line with slope m, δ = ε/|m| works (m ≠ 0)."
+  ],
+  "hints": {
+   "0": [
+    "Which piece is used just right of 1, and which one just left of 1?",
+    "Right of 1: x − 1. Left of 1: 1 − x². Put 1 into both and compare.",
+    "At −1: left piece −x, right piece 1 − x². Put −1 into both. Are they the same?"
+   ],
+   "1": [
+    "What is |x| when x is positive? And when x is negative?",
+    "For x > 0 the two fractions are the same. What is left over?",
+    "For x < 0 you have |x| = −x, so −1/|x| becomes +1/x. Add the two fractions and go to 0 from the left."
+   ],
+   "2": [
+    "ε says how close 4x − 1 has to be to 3. Write down that distance.",
+    "|4x − 1 − 3| = |4x − 4| = 4·|x − 1|. This has to be smaller than 0.02.",
+    "The distance in height is 4 times the distance in x. So how small does the distance in x have to be?"
+   ],
+   "3": [
+    "What happens to π/x when x gets very small?",
+    "Try x = 2/5, 2/9, 2/13 and then x = 2/3, 2/7, 2/11. What does the sine do?",
+    "However close you are to 0, both 1 and −1 still turn up. Can there be one number that all the values come close to?"
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "At 1 from the right",
+      "b": "Use x − 1: 1 − 1 = **0**."
+     },
+     {
+      "t": "At 1 from the left",
+      "b": "Use 1 − x²: 1 − 1 = **0**."
+     },
+     {
+      "t": "Compare at 1",
+      "b": "Both are 0, so the limit at 1 is **0**."
+     },
+     {
+      "t": "At −1 from the left",
+      "b": "Use −x: −(−1) = 1."
+     },
+     {
+      "t": "At −1 from the right",
+      "b": "Use 1 − x²: 1 − 1 = 0."
+     },
+     {
+      "t": "Compare at −1",
+      "b": "1 and 0 are different: the limit at −1 **does not exist**."
+     }
+    ],
+    "check": "Test near −1: g(−1.01) = 1.01, but g(−0.99) = 0.0199. That is a jump.",
+    "trap": "Taking g(−1) = 1 as the limit. The other side goes to 0."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "Right side: x > 0",
+      "b": "|x| = x, so 1/x − 1/x = 0 for every x > 0."
+     },
+     {
+      "t": "Limit from the right",
+      "b": "It is 0 all the time, so the limit is **0**."
+     },
+     {
+      "t": "Left side: x < 0",
+      "b": "|x| = −x, so −1/|x| = +1/x."
+     },
+     {
+      "t": "Add",
+      "b": "1/x + 1/x = 2/x."
+     },
+     {
+      "t": "Limit from the left",
+      "b": "x is a tiny negative number, so 2/x goes to **−∞**."
+     }
+    ],
+    "check": "x = −0.01 gives −100 − 100 = −200.",
+    "trap": "Saying ∞ − ∞ = 0 on the left side. There both parts pull down."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Write the distance in height",
+      "b": "|f(x) − 3| = |4x − 1 − 3| = |4x − 4|."
+     },
+     {
+      "t": "Take out the 4",
+      "b": "= 4·|x − 1|."
+     },
+     {
+      "t": "Say what you want",
+      "b": "4·|x − 1| < 0.02."
+     },
+     {
+      "t": "Divide by 4",
+      "b": "|x − 1| < 0.02/4 = 0.005."
+     },
+     {
+      "t": "Answer",
+      "b": "**δ = 0.005**. Any smaller positive number works too."
+     }
+    ],
+    "check": "x = 1.004 gives 4·1.004 − 1 = 3.016. That is less than 0.02 away from 3.",
+    "trap": "Taking δ = ε = 0.02. The line has slope 4, so the height changes 4 times as fast as x."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Look at the inside",
+      "b": "When x → 0⁺, π/x gets bigger and bigger without end. So the sine keeps going up and down."
+     },
+     {
+      "t": "Find points with the value 1",
+      "b": "x = 2/5, 2/9, 2/13, …: π/x = 5π/2, 9π/2, …, and the sine is **1**."
+     },
+     {
+      "t": "Find points with the value −1",
+      "b": "x = 2/3, 2/7, 2/11, …: π/x = 3π/2, 7π/2, …, and the sine is **−1**."
+     },
+     {
+      "t": "Conclude",
+      "b": "Both lists run to 0. As close to 0 as you like you find 1 and −1, so the values never settle on one number: the limit **does not exist**."
+     }
+    ],
+    "check": "x = 2/401 ≈ 0.005 gives 1, and x = 2/403 ≈ 0.005 gives −1.",
+    "trap": "Writing sin(π/0). You can't put 0 in. You have to look at points near 0."
+   }
+  },
+  "pn": {
+   "3": "Compare: did you say that sin(π/x) takes the values 1 and −1 again and again, as close to 0 as you like?"
+  }
+ },
+ "L2": {
+  "objectives": [
+   "Put the number in first and recognise 0/0",
+   "Choose the right trick: factor, conjugate, one fraction or sin u/u",
+   "Use the squeeze theorem for something small times something bounded"
+  ],
+  "cards": [
+   [
+    "What do you try first in every limit?",
+    "**Put the number in.** If the bottom isn't 0 and everything is allowed, you are done."
+   ],
+   [
+    "What does 0/0 tell you?",
+    "Nothing yet. **Rewrite first**: the same zero hides in the top and in the bottom."
+   ],
+   [
+    "Which trick for which 0/0?",
+    "Polynomials: **factor and cancel**. Roots: **conjugate**. Fractions inside fractions: **common denominator**. Sine: **sin u/u → 1**."
+   ],
+   [
+    "What is the conjugate of √A − 3?",
+    "**√A + 3**. Together they give A − 9, and the root is gone.",
+    "Because (a − b)(a + b) = a² − b²."
+   ],
+   [
+    "What is the limit of sin(4x)/x for x → 0?",
+    "**4**. Write it as 4 · sin(4x)/(4x), and the fraction goes to 1."
+   ],
+   [
+    "What does the squeeze theorem say?",
+    "If f is **between** two functions that both go to L, then f goes to L too.",
+    "In short: (goes to 0) × (bounded) goes to 0."
+   ]
+  ],
+  "mistakes": [
+   "Writing 0/0 = 0 or \"does not exist\". It only means: rewrite.",
+   "Using sin u/u → 1 when the inside and the bottom don't match. In sin(3x)/x the bottom needs 3x too.",
+   "Multiplying only the bottom by the conjugate. The top gets it too, or the fraction changes."
+  ],
+  "summary": [
+   "Put the number in. No 0 in the bottom: finished.",
+   "0/0: factor, conjugate, one fraction or sin u/u, then cancel and put the number in again.",
+   "A number that isn't 0 over 0: look from the left and from the right. It goes to ±∞."
+  ],
+  "hints": {
+   "0": [
+    "Put 3 in. What do you get above and below?",
+    "There is a root in the bottom. Multiply top and bottom by √(x² + 7) + 4.",
+    "The bottom becomes x² + 7 − 16 = x² − 9. That is also in the top. What is left after cancelling?"
+   ],
+   "1": [
+    "Put −1 in. If top and bottom are both 0, which factor must be in both?",
+    "x + 1 is in both. The top is (x + 1)(x − 2).",
+    "x³ + 1 = (x + 1)(x² − x + 1). Cancel x + 1, then put −1 in."
+   ],
+   "2": [
+    "Use sin u/u → 1. What does each sine need below it?",
+    "First one: write sin 3x = 3x · sin(3x)/(3x) and sin 5x = 5x · sin(5x)/(5x).",
+    "Second one: cot x = cos x/sin x. Sort it into (x/sin x) · cos x."
+   ],
+   "3": [
+    "It is 0/0. A 1 − cos x becomes useful with a 1 + cos x.",
+    "Multiply top and bottom by 1 + cos x. The top becomes 1 − cos²x = sin²x.",
+    "Cancel one sin x. Then you have (sin x/x) · 1/(1 + cos x)."
+   ],
+   "4": [
+    "sin(π/x) has no limit at 0. But how big can it get?",
+    "It always lies between −1 and 1. So the product lies between −√(x³ + x²) and √(x³ + x²).",
+    "Where do these two outer functions go when x → 0?"
+   ],
+   "5": [
+    "1/t and 1/(t² + t) both blow up. Make one fraction first.",
+    "t² + t = t(t + 1), so that is the common denominator.",
+    "The top becomes (t + 1) − 1. Cancel, then put t = 0 in."
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "Put 3 in",
+      "b": "Top 9 − 9 = 0, bottom √16 − 4 = 0: it is 0/0."
+     },
+     {
+      "t": "Multiply by the conjugate",
+      "b": "Top and bottom times √(x² + 7) + 4."
+     },
+     {
+      "t": "Work out the bottom",
+      "b": "(x² + 7) − 16 = x² − 9."
+     },
+     {
+      "t": "Cancel",
+      "b": "x² − 9 stands in the top too. √(x² + 7) + 4 is left."
+     },
+     {
+      "t": "Put 3 in again",
+      "b": "√16 + 4 = **8**."
+     }
+    ],
+    "check": "x = 3.001 gives about 8.0008.",
+    "trap": "Multiplying out the top. Leave x² − 9 as it is, because it cancels."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "Put −1 in",
+      "b": "Top 1 + 1 − 2 = 0, bottom −1 + 1 = 0: it is 0/0."
+     },
+     {
+      "t": "Factor the top",
+      "b": "x² − x − 2 = (x + 1)(x − 2)."
+     },
+     {
+      "t": "Factor the bottom",
+      "b": "x³ + 1 = (x + 1)(x² − x + 1)."
+     },
+     {
+      "t": "Cancel x + 1",
+      "b": "(x − 2)/(x² − x + 1)."
+     },
+     {
+      "t": "Put −1 in again",
+      "b": "−3/(1 + 1 + 1) = **−1**."
+     }
+    ],
+    "check": "Multiply out as a test: (x + 1)(x² − x + 1) = x³ + 1.",
+    "trap": "x² − x + 1 at −1 is 1 + 1 + 1 = 3 and not 1. Watch the signs."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Give each sine its own bottom",
+      "b": "sin 3x/sin 5x = [3x · sin(3x)/(3x)] / [5x · sin(5x)/(5x)]."
+     },
+     {
+      "t": "Use sin u/u → 1",
+      "b": "Both sine fractions go to 1, and 3x/(5x) is left."
+     },
+     {
+      "t": "First answer",
+      "b": "**3/5**."
+     },
+     {
+      "t": "Write cot as a fraction",
+      "b": "x cot x = x · cos x/sin x = (x/sin x) · cos x."
+     },
+     {
+      "t": "Second answer",
+      "b": "1 · cos 0 = **1**."
+     }
+    ],
+    "check": "x = 0.01: sin 0.03/sin 0.05 ≈ 0.6002.",
+    "trap": "Cancelling the word sin and the x: right number here, but it is not a rule. Show the step with sin u/u."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Put 0 in",
+      "b": "1 − 1 = 0 above and 0 below: it is 0/0."
+     },
+     {
+      "t": "Multiply by 1 + cos x",
+      "b": "The top becomes 1 − cos²x = sin²x."
+     },
+     {
+      "t": "Write it out",
+      "b": "sin²x/(x · sin x · (1 + cos x))."
+     },
+     {
+      "t": "Cancel one sin x",
+      "b": "(sin x/x) · 1/(1 + cos x)."
+     },
+     {
+      "t": "Let x → 0",
+      "b": "1 · 1/(1 + 1) = **1/2**."
+     }
+    ],
+    "check": "x = 0.1 gives about 0.5004.",
+    "trap": "Writing 1 − cos²x = cos²x. It is sin²x, because sin²x + cos²x = 1."
+   },
+   "4": {
+    "steps": [
+     {
+      "t": "Look at the wild part",
+      "b": "sin(π/x) jumps around, but it stays between −1 and 1."
+     },
+     {
+      "t": "Multiply by the root",
+      "b": "−√(x³ + x²) ≤ √(x³ + x²)·sin(π/x) ≤ √(x³ + x²). The root is never negative, so the signs ≤ stay."
+     },
+     {
+      "t": "Take the limit outside",
+      "b": "√(x³ + x²) → √0 = 0, and −√(x³ + x²) → 0 too."
+     },
+     {
+      "t": "Squeeze",
+      "b": "The product is trapped between them, so it goes to **0**."
+     }
+    ],
+    "check": "x = 0.01: the root is about 0.01005, so the product can't be bigger than that.",
+    "trap": "Saying \"sin(π/x) has no limit, so the product has none\". Something that goes to 0 beats something bounded."
+   },
+   "5": {
+    "steps": [
+     {
+      "t": "Factor the second bottom",
+      "b": "t² + t = t(t + 1)."
+     },
+     {
+      "t": "Make one fraction",
+      "b": "1/t = (t + 1)/(t(t + 1)), so you get (t + 1 − 1)/(t(t + 1))."
+     },
+     {
+      "t": "Simplify the top",
+      "b": "t/(t(t + 1))."
+     },
+     {
+      "t": "Cancel t",
+      "b": "1/(t + 1)."
+     },
+     {
+      "t": "Put 0 in",
+      "b": "1/1 = **1**."
+     }
+    ],
+    "check": "t = 0.01: 100 − 1/0.0101 ≈ 0.990.",
+    "trap": "Saying ∞ − ∞ = 0. First make one fraction, then look."
+   }
+  }
+ },
+ "L3": {
+  "objectives": [
+   "Find the limit at ±∞ by comparing the highest powers",
+   "Find vertical asymptotes and tell them apart from holes",
+   "Handle ∞ − ∞ with a root"
+  ],
+  "cards": [
+   [
+    "What does a limit for x → ∞ ask?",
+    "Which height does the curve go to **far out on the right**? That gives the horizontal asymptote y = L."
+   ],
+   [
+    "Same highest power on top and bottom: what is the limit?",
+    "The **numbers in front divided**. (3x² + 1)/(2x² − x) → 3/2."
+   ],
+   [
+    "Bigger power below, bigger power on top: what happens?",
+    "Bigger below: the limit is **0**. Bigger on top: it goes to **∞ or −∞**, and there is no horizontal asymptote."
+   ],
+   [
+    "When is x = a a vertical asymptote of a fraction?",
+    "When the bottom is **0** at a and the top is **not 0** (after cancelling)."
+   ],
+   [
+    "The bottom and the top are both 0 at a. What do you do?",
+    "**Factor and cancel.** If the zero in the bottom is gone, there is only a hole."
+   ],
+   [
+    "What is √(x²) for negative x?",
+    "**−x**, because √(x²) = |x|.",
+    "That is why √(4x² + 1)/x goes to 2 on the right, but to −2 on the left."
+   ]
+  ],
+  "mistakes": [
+   "Calling every zero of the bottom an asymptote. Check the top first.",
+   "Mixing up x and y. Horizontal asymptotes are y = …, vertical ones are x = …",
+   "Writing ∞ − ∞ = 0. With a root, multiply by the conjugate first."
+  ],
+  "summary": [
+   "Far away only the highest powers count: compare top and bottom.",
+   "Wall at x = a: bottom 0, top not 0. Both 0: cancel first.",
+   "√(…) − x for x → ∞: conjugate, then divide by x."
+  ],
+  "hints": {
+   "0": [
+    "Two questions: where is the bottom 0, and what happens far away?",
+    "Bottom 0 at x = −2. What is the top there?",
+    "Far away compare x with x: same power, so divide the numbers in front."
+   ],
+   "1": [
+    "Look only at the highest power on top and in the bottom.",
+    "First one: both have x³. What stands in front of them?",
+    "Second one: x² over x behaves like x. Which way does x run here?"
+   ],
+   "2": [
+    "√(x² + x) − x is ∞ − ∞. Which trick helps with a root?",
+    "Multiply and divide by √(x² + x) + x. The top becomes x² + x − x².",
+    "You have x/(√(x² + x) + x). Divide top and bottom by x. Under the root that means dividing by x²."
+   ],
+   "3": [
+    "Can you find a function that has only a hole at a?",
+    "Look at (x² − 1)/(x − 1) at x = 1. What is the top there?",
+    "Cancel x − 1. Does what is left run off to infinity at 1?"
+   ],
+   "4": [
+    "How many directions are there to go \"far away\"?",
+    "x → ∞ and x → −∞. Each direction has at most one limit.",
+    "Think of arctan x: it uses both directions. Is there any place left for one more?"
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "Bottom equal to 0",
+      "b": "x + 2 = 0, so x = −2."
+     },
+     {
+      "t": "Check the top",
+      "b": "−2 + 3 = 1, not 0. So **x = −2** is a vertical asymptote."
+     },
+     {
+      "t": "Look far away",
+      "b": "x over x: the same power, 1/1 = 1."
+     },
+     {
+      "t": "Horizontal asymptote",
+      "b": "**y = 1**, on the right and on the left."
+     }
+    ],
+    "check": "x = 1000 gives 1003/1002 ≈ 1.001.",
+    "trap": "Writing x = −3. There the top is 0, and that is only where the curve meets the x-axis."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "First: highest powers",
+      "b": "5x³ on top, 2x³ below: the same power."
+     },
+     {
+      "t": "Divide the numbers in front",
+      "b": "**5/2**."
+     },
+     {
+      "t": "Second: highest powers",
+      "b": "x² on top, x below: bigger on top. It behaves like x²/x = x."
+     },
+     {
+      "t": "Watch the direction",
+      "b": "x → −∞, so the fraction goes to **−∞**."
+     }
+    ],
+    "check": "x = −1000 in the second one: 1 000 001/(−1004) ≈ −996.",
+    "trap": "Writing +∞ because x² is positive. The bottom is negative for x → −∞."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Name the form",
+      "b": "∞ − ∞. Nothing to read off yet."
+     },
+     {
+      "t": "Multiply by the conjugate",
+      "b": "((x² + x) − x²)/(√(x² + x) + x) = x/(√(x² + x) + x)."
+     },
+     {
+      "t": "Divide by x",
+      "b": "√(x² + x)/x = √(1 + 1/x) for x > 0, so you get 1/(√(1 + 1/x) + 1)."
+     },
+     {
+      "t": "Let x → ∞",
+      "b": "1/x → 0, so 1/(1 + 1) = **1/2**."
+     }
+    ],
+    "check": "x = 100: √10100 − 100 ≈ 0.4988.",
+    "trap": "Dividing by x under the root. Inside the root you have to divide by x²."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Look for a counterexample",
+      "b": "One example that breaks the sentence is enough."
+     },
+     {
+      "t": "Take (x² − 1)/(x − 1)",
+      "b": "At x = 1 the bottom is 0, so it isn't defined there."
+     },
+     {
+      "t": "Cancel",
+      "b": "(x − 1)(x + 1)/(x − 1) = x + 1, and that goes to 2."
+     },
+     {
+      "t": "Answer",
+      "b": "The curve has a hole at 1 and no asymptote. The sentence is **false**."
+     }
+    ],
+    "check": "f(1.001) = 2.001, nothing runs off to infinity.",
+    "trap": "Not defined only tells you where to look. An asymptote needs values that go to ±∞."
+   },
+   "4": {
+    "steps": [
+     {
+      "t": "What makes one horizontal asymptote?",
+      "b": "A limit L for x → ∞ or for x → −∞."
+     },
+     {
+      "t": "Count the directions",
+      "b": "There are only these two directions, and each one gives at most one number."
+     },
+     {
+      "t": "Answer",
+      "b": "**No**, at most **2**."
+     }
+    ],
+    "check": "arctan x has exactly two: y = π/2 and y = −π/2.",
+    "trap": "Mixing them up with vertical asymptotes. tan x has infinitely many of those."
+   }
+  }
+ },
+ "L4": {
+  "objectives": [
+   "Check continuity with three numbers: left, right and value",
+   "Name the type of a break: removable, jump or infinite",
+   "Find a letter so that two pieces fit together"
+  ],
+  "cards": [
+   [
+    "When is f continuous at a?",
+    "When f(a) exists, the limit at a exists, and **both are the same number**."
+   ],
+   [
+    "What is a removable discontinuity?",
+    "The **limit exists**, but f(a) is missing or different. Put in the right value and it is repaired."
+   ],
+   [
+    "What is a jump?",
+    "The limit from the left and the limit from the right are **two different numbers**."
+   ],
+   [
+    "What is an infinite discontinuity?",
+    "The values go to **±∞** near the point: there is a vertical asymptote."
+   ],
+   [
+    "How do you make two pieces fit together at x = a?",
+    "Put a into **both pieces**, set them **equal**, and solve for the letter."
+   ],
+   [
+    "Which functions are continuous on their whole domain?",
+    "Polynomials, fractions of polynomials, roots, eˣ, ln, sin, cos, tan, and what you build from them with +, −, ·, / and by putting one into another."
+   ]
+  ],
+  "mistakes": [
+   "Comparing only left and right. The value f(a) has to be the same number too.",
+   "Calling every 0 in the bottom infinite. If the top is 0 too, factor first: it can be removable.",
+   "Thinking \"defined everywhere\" means continuous. The sign function is defined at 0, but it jumps there."
+  ],
+  "summary": [
+   "Three numbers: left limit, right limit, value. All the same: continuous.",
+   "Limit exists but the value doesn't fit: removable. Left ≠ right: jump. ±∞: infinite.",
+   "A letter in the formula: set the two pieces equal at the break point and solve."
+  ],
+  "hints": {
+   "0": [
+    "For each one ask: does the limit at a exist?",
+    "(a) −4 makes top and bottom 0. Factor x³ + 64 = (x + 4)(x² − 4x + 16).",
+    "(b) What is |x − 7| for x > 7 and for x < 7? Work out both sides."
+   ],
+   "1": [
+    "Put 9 in: it is 0/0. So there may be something to cancel.",
+    "Write 9 − x as 3² − (√x)² and factor it.",
+    "9 − x = (3 − √x)(3 + √x). Cancel 3 − √x. What is left is your g."
+   ],
+   "2": [
+    "Where can this function break? Only where the pieces meet.",
+    "Put x = 2 into both pieces: k·2² and 2·2 + k.",
+    "Set them equal: 4k = 4 + k. Bring the k to one side."
+   ],
+   "3": [
+    "f(g(x)): which number goes into f when x = a?",
+    "g(a) goes into f, not a. So where does f have to be continuous?",
+    "Take a = 0, g(x) = x + 1 and an f that breaks only at 1. Is f(g(x)) fine at 0?"
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "(a) Put −4 in",
+      "b": "−64 + 64 = 0 above and 0 below: 0/0, so factor."
+     },
+     {
+      "t": "Cancel",
+      "b": "(x + 4)(x² − 4x + 16)/(x + 4) = x² − 4x + 16."
+     },
+     {
+      "t": "Take the limit",
+      "b": "16 + 16 + 16 = 48. The limit exists, so it is **removable**, with g(−4) = **48**."
+     },
+     {
+      "t": "(b) Right of 7",
+      "b": "x − 7 is positive, so the fraction is +1."
+     },
+     {
+      "t": "(b) Left of 7",
+      "b": "|x − 7| = −(x − 7), so the fraction is −1."
+     },
+     {
+      "t": "Compare",
+      "b": "−1 and +1 are different: a **jump**."
+     }
+    ],
+    "check": "(a) x = −3.99 gives about 47.88, close to 48.",
+    "trap": "−4x at x = −4 is +16. With a wrong sign you get 16 and not 48."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "Put 9 in",
+      "b": "3 − 3 = 0 above, 9 − 9 = 0 below: 0/0."
+     },
+     {
+      "t": "Factor the bottom",
+      "b": "9 − x = (3 − √x)(3 + √x)."
+     },
+     {
+      "t": "Cancel 3 − √x",
+      "b": "f(x) = 1/(3 + √x) for x ≠ 9."
+     },
+     {
+      "t": "Take the limit",
+      "b": "1/(3 + 3) = 1/6. It exists, so the break is **removable**."
+     },
+     {
+      "t": "Write the repaired function",
+      "b": "**g(x) = 1/(3 + √x)**, with **g(9) = 1/6**."
+     }
+    ],
+    "check": "x = 9.01: (3 − 3.001666)/(−0.01) ≈ 0.1666.",
+    "trap": "Saying \"the bottom is 0, so it is infinite\". The top is 0 too."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Find the joint",
+      "b": "The pieces meet at x = 2. Away from 2 both are polynomials, so nothing can break there."
+     },
+     {
+      "t": "Left piece at 2",
+      "b": "k·2² = 4k. This is also the value f(2)."
+     },
+     {
+      "t": "Right piece at 2",
+      "b": "2·2 + k = 4 + k."
+     },
+     {
+      "t": "Set them equal",
+      "b": "4k = 4 + k, so 3k = 4."
+     },
+     {
+      "t": "Solve",
+      "b": "**k = 4/3**."
+     }
+    ],
+    "check": "Left 4·4/3 = 16/3, right 4 + 4/3 = 16/3.",
+    "trap": "Forgetting the k in the second piece. It stands in both."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "Follow the number",
+      "b": "x = a goes into g. Then g(a) goes into f."
+     },
+     {
+      "t": "Say what is needed",
+      "b": "g has to be continuous at a, and f has to be continuous **at g(a)**, not at a."
+     },
+     {
+      "t": "Find a counterexample",
+      "b": "a = 0, g(x) = x + 1, and f(x) = 0 for x < 1, f(x) = 1 for x ≥ 1. Both are continuous at 0."
+     },
+     {
+      "t": "Look at f(g(x)) near 0",
+      "b": "For x < 0 it is 0, for x ≥ 0 it is 1: a jump at 0. So the sentence is **false**."
+     }
+    ],
+    "check": "f breaks only at 1, and g(0) = 1 lands exactly on that break.",
+    "trap": "Checking f at a. The number that goes into f is g(a)."
+   }
+  }
+ },
+ "L5": {
+  "objectives": [
+   "Say what the theorem needs and what it promises",
+   "Write a proof that a root exists in four lines",
+   "Halve the interval to get closer to the root"
+  ],
+  "cards": [
+   [
+    "What does the Intermediate Value Theorem say?",
+    "If f is **continuous on [a, b]** and N lies between f(a) and f(b), then **f(c) = N** for some c in (a, b)."
+   ],
+   [
+    "How do you use it for a root?",
+    "Take N = 0: f continuous, and f(a) and f(b) have **different signs**. Then there is a root in (a, b)."
+   ],
+   [
+    "What are the four lines of the proof?",
+    "**f(x) = 0** on one side. **f is continuous**, because … **Two values** with different signs. **By the IVT** there is a root in (a, b)."
+   ],
+   [
+    "What does the theorem not tell you?",
+    "**Where** the root is, and **how many** there are. It only says: at least one."
+   ],
+   [
+    "What is bisection?",
+    "Test the **middle** of the interval. Keep the half where the sign changes. Repeat."
+   ],
+   [
+    "Why doesn't it work for 1/x on [−1, 1]?",
+    "1/x is **not continuous** at 0. It jumps over 0 and never takes the value 0."
+   ]
+  ],
+  "mistakes": [
+   "Leaving out the line \"f is continuous, because …\". Without it the proof doesn't hold.",
+   "Using the theorem across a break, as with 1/x on [−1, 1].",
+   "Showing only one value. You need one below and one above."
+  ],
+  "summary": [
+   "Everything on one side: f(x) = 0.",
+   "Continuous (say why) and two different signs: then the IVT gives a root in between.",
+   "Closer: test the middle and keep the half with the sign change."
+  ],
+  "hints": {
+   "0": [
+    "Everything is already on one side. Why is this f continuous?",
+    "Now try small whole numbers: 0, −1, 1, … and look at the sign.",
+    "f(0) is positive. So look for a number close to 0 where f is negative."
+   ],
+   "1": [
+    "Bring everything to one side: f(x) = √(x − 5) − 1/(x + 3).",
+    "Where is f defined and continuous? The root needs x ≥ 5. So start at 5.",
+    "Compare f(5) with f(6). At 5 the root is 0. At 6 the root is 1."
+   ],
+   "2": [
+    "Which theorem speaks about all the values between f(−1) and f(1)?",
+    "Is f continuous on [−1, 1]? And which numbers lie between 3 and 4?",
+    "π ≈ 3.14. Where does that lie? And |r| < 1 means: r lies strictly between −1 and 1."
+   ],
+   "3": [
+    "Bring everything to one side: f(x) = x² + 10 sin x − 1000.",
+    "10 sin x always lies between −10 and 10. So you don't even need its exact value.",
+    "Compare the two ends 30 and 32: what are 30² and 32²? Is x² ± 10 below or above 1000?"
+   ]
+  },
+  "walks": {
+   "0": {
+    "steps": [
+     {
+      "t": "One side",
+      "b": "f(x) = x⁵ − x² + 2x + 3. We look for f(x) = 0."
+     },
+     {
+      "t": "Continuous",
+      "b": "f is a polynomial, so it is continuous everywhere."
+     },
+     {
+      "t": "A positive value",
+      "b": "f(0) = 3 > 0."
+     },
+     {
+      "t": "A negative value",
+      "b": "f(−1) = −1 − 1 − 2 + 3 = −1 < 0."
+     },
+     {
+      "t": "Use the theorem",
+      "b": "By the IVT there is a c in **(−1, 0)** with f(c) = 0. The interval has length 1."
+     }
+    ],
+    "check": "A calculator gives c ≈ −0.871, and that lies in (−1, 0).",
+    "trap": "(−1)⁵ = −1, but (−1)² = +1, so −x² gives −1. Check every sign."
+   },
+   "1": {
+    "steps": [
+     {
+      "t": "One side",
+      "b": "f(x) = √(x − 5) − 1/(x + 3). We look for f(x) = 0."
+     },
+     {
+      "t": "Continuous",
+      "b": "On [5, 6] the root is defined and x + 3 is not 0. So f is continuous there."
+     },
+     {
+      "t": "Value at 5",
+      "b": "√0 − 1/8 = −1/8 < 0."
+     },
+     {
+      "t": "Value at 6",
+      "b": "√1 − 1/9 = 8/9 > 0."
+     },
+     {
+      "t": "Use the theorem",
+      "b": "By the IVT there is a solution in **(5, 6)**."
+     }
+    ],
+    "check": "At 5.01 the root is 0.1 and 1/8.01 ≈ 0.125: still below. At 5.02 it is 0.141 against 0.125: above. So the crossing is near 5.02.",
+    "trap": "Starting at x = 4. There √(4 − 5) isn't defined, so f isn't continuous on that interval."
+   },
+   "2": {
+    "steps": [
+     {
+      "t": "Check the condition",
+      "b": "f is continuous on [−1, 1]. That is given."
+     },
+     {
+      "t": "Compare the values",
+      "b": "f(−1) = 4 and f(1) = 3. π ≈ 3.14 lies between 3 and 4."
+     },
+     {
+      "t": "Use the theorem",
+      "b": "By the IVT there is an r in (−1, 1) with f(r) = π."
+     },
+     {
+      "t": "Answer",
+      "b": "r in (−1, 1) is the same as |r| < 1. So **yes**."
+     }
+    ],
+    "check": "Example: the line f(x) = 3.5 − 0.5x has these end values. It hits π at x ≈ 0.717.",
+    "trap": "Thinking that f(−1) has to be the smaller one. N only has to lie between the two values."
+   },
+   "3": {
+    "steps": [
+     {
+      "t": "One side",
+      "b": "f(x) = x² + 10 sin x − 1000. We look for f(x) = 0."
+     },
+     {
+      "t": "Continuous",
+      "b": "x² and sin x are continuous, so f is too."
+     },
+     {
+      "t": "Value at 30",
+      "b": "900 + 10 sin 30 − 1000 is at most 900 + 10 − 1000 = −90 < 0."
+     },
+     {
+      "t": "Value at 32",
+      "b": "1024 + 10 sin 32 − 1000 is at least 1024 − 10 − 1000 = 14 > 0."
+     },
+     {
+      "t": "Use the theorem",
+      "b": "By the IVT there is a solution in **(30, 32)**."
+     }
+    ],
+    "check": "In radians f(31) ≈ −43.0 and f(32) ≈ 29.5, so it even lies in (31, 32).",
+    "trap": "Using degrees in the calculator. In calculus the angle is always in radians."
+   }
+  },
+  "pn": {
+   "0": "Compare: f is continuous (and why), one negative and one positive value, and an interval of length 1.",
+   "1": "Compare: everything on one side, continuous on your interval (and why), and the two signs.",
+   "3": "Compare: f is continuous (and why), a value below 0 and a value above 0 between 30 and 32, and the sentence with the IVT."
+  }
+ }
+}

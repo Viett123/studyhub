@@ -58,5 +58,6 @@ HINTS = {
  'Average value': r'The average is \(\frac{1}{b-a}\int_a^b f(x)\,dx\).',
  'Volumes with shells': r'Strips parallel to the axis: \(2\pi\cdot\text{radius}\cdot\text{height}\). The radius is the distance to the axis.',
  'Taylor and Maclaurin series': r'Make a table: derivative, value at a, divided by n!. Or start from a series you know (\(e^x,\ \sin x,\ \frac{1}{1-x}\)) and put something in.',
+ "Simpson's rule": r'The number of strips n must be even. Width \(\Delta x=\frac{b-a}{n}\), counts 1, 4, 2, 4, …, 4, 1, and in front \(\frac{\Delta x}{3}\).',
  'Improper integrals of Type 2': 'Where does the function blow up? Stop just before that point with a t, integrate, and let t run to it.',
 }

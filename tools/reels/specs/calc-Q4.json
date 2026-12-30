@@ -1,0 +1,1428 @@
+{
+ "id": "calc-Q4",
+ "course": "calc",
+ "topic": "Q4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Convergence tests",
+ "part": null,
+ "end": {
+  "small": "Calculus Q4",
+  "big": "Convergence tests",
+  "next": "Next: alternating and power series"
+ },
+ "lines": [
+  {
+   "say": "One plus a half plus a third plus a quarter. And one plus a quarter plus a ninth. Both go on for ever. But only one of these sums is finite. Which one?",
+   "cap": "Two endless sums. *Only one* is finite.",
+   "head": {
+    "small": "The question",
+    "big": "Which one is finite?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "A",
+      "type": "tex",
+      "tex": "1+\\frac12+\\frac13+\\frac14+\\cdots",
+      "x": 900,
+      "y": 430,
+      "size": 110,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "B",
+      "type": "tex",
+      "tex": "1+\\frac14+\\frac19+\\frac{1}{16}+\\cdots",
+      "x": 900,
+      "y": 710,
+      "size": 110,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "A",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "B",
+      "dur": 1.2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's add them up and draw the totals. The orange one, with one over n, keeps climbing. The blue one, with one over n squared, gets flat.",
+   "cap": "Totals: $\\sum\\frac1n$ *climbs*, $\\sum\\frac{1}{n^2}$ gets *flat*",
+   "head": {
+    "small": "The idea",
+    "big": "How fast do the terms shrink?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        220,
+        245
+       ],
+       [
+        220,
+        830
+       ],
+       [
+        1132.0,
+        830
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "nl",
+      "type": "text",
+      "text": "$n$",
+      "x": 1148.0,
+      "y": 844,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.316,
+     "add",
+     {
+      "id": "h1",
+      "type": "shape",
+      "x": 260,
+      "y": 680,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.33199999999999996,
+     "add",
+     {
+      "id": "h2",
+      "type": "shape",
+      "x": 300,
+      "y": 605,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.348,
+     "add",
+     {
+      "id": "h3",
+      "type": "shape",
+      "x": 340,
+      "y": 555,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.364,
+     "add",
+     {
+      "id": "h4",
+      "type": "shape",
+      "x": 380,
+      "y": 518,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "h5",
+      "type": "shape",
+      "x": 420,
+      "y": 488,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.396,
+     "add",
+     {
+      "id": "h6",
+      "type": "shape",
+      "x": 460,
+      "y": 462,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.412,
+     "add",
+     {
+      "id": "h7",
+      "type": "shape",
+      "x": 500,
+      "y": 441,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.428,
+     "add",
+     {
+      "id": "h8",
+      "type": "shape",
+      "x": 540,
+      "y": 422,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.444,
+     "add",
+     {
+      "id": "h9",
+      "type": "shape",
+      "x": 580,
+      "y": 406,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.45999999999999996,
+     "add",
+     {
+      "id": "h10",
+      "type": "shape",
+      "x": 620,
+      "y": 391,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.476,
+     "add",
+     {
+      "id": "h11",
+      "type": "shape",
+      "x": 660,
+      "y": 377,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.492,
+     "add",
+     {
+      "id": "h12",
+      "type": "shape",
+      "x": 700,
+      "y": 365,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.508,
+     "add",
+     {
+      "id": "h13",
+      "type": "shape",
+      "x": 740,
+      "y": 353,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.524,
+     "add",
+     {
+      "id": "h14",
+      "type": "shape",
+      "x": 780,
+      "y": 342,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "h15",
+      "type": "shape",
+      "x": 820,
+      "y": 332,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.556,
+     "add",
+     {
+      "id": "h16",
+      "type": "shape",
+      "x": 860,
+      "y": 323,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.5720000000000001,
+     "add",
+     {
+      "id": "h17",
+      "type": "shape",
+      "x": 900,
+      "y": 314,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.5880000000000001,
+     "add",
+     {
+      "id": "h18",
+      "type": "shape",
+      "x": 940,
+      "y": 306,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.604,
+     "add",
+     {
+      "id": "h19",
+      "type": "shape",
+      "x": 980,
+      "y": 298,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "h20",
+      "type": "shape",
+      "x": 1020,
+      "y": 290,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.636,
+     "add",
+     {
+      "id": "h21",
+      "type": "shape",
+      "x": 1060,
+      "y": 283,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.6519999999999999,
+     "add",
+     {
+      "id": "h22",
+      "type": "shape",
+      "x": 1100,
+      "y": 276,
+      "r": 10,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.708,
+     "add",
+     {
+      "id": "q1",
+      "type": "shape",
+      "x": 260,
+      "y": 680,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.716,
+     "add",
+     {
+      "id": "q2",
+      "type": "shape",
+      "x": 300,
+      "y": 642,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.724,
+     "add",
+     {
+      "id": "q3",
+      "type": "shape",
+      "x": 340,
+      "y": 626,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.732,
+     "add",
+     {
+      "id": "q4",
+      "type": "shape",
+      "x": 380,
+      "y": 616,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "q5",
+      "type": "shape",
+      "x": 420,
+      "y": 610,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.748,
+     "add",
+     {
+      "id": "q6",
+      "type": "shape",
+      "x": 460,
+      "y": 606,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.756,
+     "add",
+     {
+      "id": "q7",
+      "type": "shape",
+      "x": 500,
+      "y": 603,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.764,
+     "add",
+     {
+      "id": "q8",
+      "type": "shape",
+      "x": 540,
+      "y": 601,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.772,
+     "add",
+     {
+      "id": "q9",
+      "type": "shape",
+      "x": 580,
+      "y": 599,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.7799999999999999,
+     "add",
+     {
+      "id": "q10",
+      "type": "shape",
+      "x": 620,
+      "y": 598,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.7879999999999999,
+     "add",
+     {
+      "id": "q11",
+      "type": "shape",
+      "x": 660,
+      "y": 596,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.7959999999999999,
+     "add",
+     {
+      "id": "q12",
+      "type": "shape",
+      "x": 700,
+      "y": 595,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.8039999999999999,
+     "add",
+     {
+      "id": "q13",
+      "type": "shape",
+      "x": 740,
+      "y": 594,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.8119999999999999,
+     "add",
+     {
+      "id": "q14",
+      "type": "shape",
+      "x": 780,
+      "y": 594,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "q15",
+      "type": "shape",
+      "x": 820,
+      "y": 593,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.828,
+     "add",
+     {
+      "id": "q16",
+      "type": "shape",
+      "x": 860,
+      "y": 592,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.836,
+     "add",
+     {
+      "id": "q17",
+      "type": "shape",
+      "x": 900,
+      "y": 592,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.844,
+     "add",
+     {
+      "id": "q18",
+      "type": "shape",
+      "x": 940,
+      "y": 591,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.852,
+     "add",
+     {
+      "id": "q19",
+      "type": "shape",
+      "x": 980,
+      "y": 591,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "q20",
+      "type": "shape",
+      "x": 1020,
+      "y": 591,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.868,
+     "add",
+     {
+      "id": "q21",
+      "type": "shape",
+      "x": 1060,
+      "y": 590,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.8759999999999999,
+     "add",
+     {
+      "id": "q22",
+      "type": "shape",
+      "x": 1100,
+      "y": 590,
+      "r": 10,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "lh",
+      "type": "tex",
+      "tex": "\\sum\\frac1n",
+      "x": 290,
+      "y": 330,
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "lq",
+      "type": "tex",
+      "tex": "\\sum\\frac{1}{n^2}",
+      "x": 800,
+      "y": 730,
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "After ten terms: two point nine three, and one point five five. After a thousand: seven point four nine, and only one point six four. The blue terms shrink fast enough.",
+   "cap": "The squares shrink *fast enough*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$n$",
+        "$\\sum\\frac1n$",
+        "$\\sum\\frac{1}{n^2}$"
+       ],
+       [
+        "10",
+        "2.93",
+        "1.55"
+       ],
+       [
+        "100",
+        "5.19",
+        "1.63"
+       ],
+       [
+        "1000",
+        "7.49",
+        "1.64"
+       ]
+      ],
+      "x": 1220,
+      "y": 330,
+      "size": 48,
+      "rowh": 88,
+      "colw": [
+       150,
+       170,
+       190
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Both are p-series: one over n to the power p. If p is bigger than one, it converges. If p is one or smaller, it diverges. Learn that by heart.",
+   "cap": "*p-series*: converges only for $p>1$",
+   "head": {
+    "small": "The rule",
+    "big": "Your measuring sticks"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "p",
+      "type": "tex",
+      "tex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^p}",
+      "x": 560,
+      "y": 560,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "$p>1$: converges",
+      "x": 900,
+      "y": 490,
+      "size": 80,
+      "color": 3
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "$p\\leq 1$: diverges",
+      "x": 900,
+      "y": 640,
+      "size": 80,
+      "color": 4
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now compare. Divide your term by a known one. It goes to a normal number, bigger than zero? Then far out they only differ by a factor, so both do the same.",
+   "cap": "*Limit comparison* (positive terms): $\\frac{a_n}{b_n}\\to c$ with $0<c<\\infty$",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "\\frac{a_n}{b_n}\\to c",
+      "x": 960,
+      "y": 450,
+      "size": 140,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "c",
+      "type": "tex",
+      "tex": "0<c<\\infty",
+      "x": 960,
+      "y": 640,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "both converge, or both diverge",
+      "x": 960,
+      "y": 790,
+      "size": 68,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The example. Which known one fits? Look at the strongest parts: n on top, n cubed below. n over n cubed is one over n squared. That's the partner.",
+   "cap": "Strongest parts: $\\frac{n}{n^3}=\\frac{1}{n^2}$",
+   "head": {
+    "small": "The example",
+    "big": "Strongest parts first"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "a_n=\\frac{2n+5}{n^3-n+4}",
+      "x": 200,
+      "y": 390,
+      "size": 84
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "st",
+      "type": "tex",
+      "tex": "\\frac{n}{n^3}=\\frac{1}{n^2}",
+      "x": 900,
+      "y": 390,
+      "size": 84,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "b_n=\\frac{1}{n^2}",
+      "x": 1380,
+      "y": 390,
+      "size": 76,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now divide. Dividing by one over n squared means times n squared. Then divide every piece by n cubed. The small fractions go to zero, and two is left.",
+   "cap": "$\\frac{a_n}{b_n}=a_n\\cdot n^2\\to$ *2*",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "\\frac{a_n}{b_n}&=\\frac{2n^3+5n^2}{n^3-n+4}",
+       "&=\\frac{2+\\frac5n}{1-\\frac{1}{n^2}+\\frac{4}{n^3}}\\ \\to\\ 2"
+      ],
+      "x": 200,
+      "y": 590,
+      "size": 62,
+      "lh": 0.5,
+      "n": 1
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two is a normal number, so both do the same. One over n squared converges, because p is two. So our series converges too.",
+   "cap": "$\\sum\\frac{1}{n^2}$ converges ($p=2$), so ours *converges* too",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "converges",
+      "x": 1180,
+      "y": 700,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A factorial, or a number to the power n? Then take the ratio test: next term divided by this one. Below one, it converges. Above one, it diverges.",
+   "cap": "*Ratio test*: $L=\\lim\\left|\\frac{a_{n+1}}{a_n}\\right|$",
+   "head": {
+    "small": "The method",
+    "big": "With $n!$ or $c^n$"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\frac{3^n}{n!}",
+      "x": 330,
+      "y": 430,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "\\frac{a_{n+1}}{a_n}=\\frac{3}{n+1}\\to 0",
+      "x": 620,
+      "y": 430,
+      "size": 96
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "$L<1$: converges",
+      "x": 960,
+      "y": 640,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "$L>1$: diverges",
+      "x": 960,
+      "y": 770,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pip tries it on one over n. The ratio goes to one. One, so it converges, he says.",
+   "cap": "$\\frac{n}{n+1}\\to1$. So it *converges*?",
+   "head": {
+    "small": "Watch out",
+    "big": "Ratio 1 says nothing",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\sum\\frac1n:\\quad\\frac{n}{n+1}\\to 1",
+      "x": 930,
+      "y": 400,
+      "size": 92,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "wt",
+      "type": "text",
+      "text": "1, so it converges",
+      "x": 930,
+      "y": 560,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But you saw it climb for ever! And one over n squared also gives one, and that converges. So a ratio of one tells you nothing.",
+   "cap": "$L=1$: *no answer*. Take another test.",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "cross",
+     {
+      "id": "wt"
+     }
+    ],
+    [
+     0.08,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "\\sum\\frac{1}{n^2}:\\quad\\frac{n^2}{(n+1)^2}\\to 1",
+      "x": 930,
+      "y": 760,
+      "size": 92,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "w",
+      "dur": 2
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "w2",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: strongest parts first. Powers of n? Compare with a p-series. Factorial, or a number to the n? Ratio test. And one means: no answer.",
+   "cap": "*Strongest parts*, then pick the test",
+   "head": {
+    "small": "Remember",
+    "big": "Look, then pick a test",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "look at the strongest parts",
+      "x": 330,
+      "y": 370,
+      "size": 74
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "powers of $n$: compare with $\\sum\\frac{1}{n^p}$",
+      "x": 330,
+      "y": 510,
+      "size": 74,
+      "color": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "$n!$ or $c^n$: ratio test",
+      "x": 330,
+      "y": 650,
+      "size": 74,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "ratio $1$: no answer",
+      "x": 330,
+      "y": 790,
+      "size": 74,
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "What counts is how fast the terms shrink. So you look at the strongest parts and compare your series with one you already know.",
+  "remember": [
+   "p-series Σ1/nᵖ: converges for p > 1, diverges for p ≤ 1.",
+   "Limit comparison (positive terms): a_n/b_n → c with 0 < c < ∞, then both do the same.",
+   "Ratio test with n! or cⁿ, root test with (…)ⁿ: L < 1 converges, L > 1 diverges, L = 1 no answer."
+  ],
+  "trap": "Calling a series convergent because the ratio goes to 1. That happens for 1/n and for 1/n², and only one of them converges.",
+  "check": {
+   "q": "Converge or diverge?  a) Σ (n² + 3)/(2n³ − 1)  b) Σ 5ⁿ/n!",
+   "a": "a) Strongest parts: n²/n³ = 1/n. a_n/(1/n) = (n³ + 3n)/(2n³ − 1) → 1/2, so it does the same as Σ1/n: **diverges**.  b) Ratio: 5/(n + 1) → 0 < 1: **converges**."
+  }
+ }
+}

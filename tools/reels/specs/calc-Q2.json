@@ -1,0 +1,1152 @@
+{
+ "id": "calc-Q2",
+ "course": "calc",
+ "topic": "Q2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Bounded and monotone",
+ "part": null,
+ "end": {
+  "small": "Calculus Q2",
+  "big": "Bounded and monotone",
+  "next": "Next: series"
+ },
+ "lines": [
+  {
+   "say": "Start with two. The next number is always one over three minus the last one. Where does this end? You can't put in a huge n, because there's no formula with n.",
+   "cap": "Each term comes from the *one before*",
+   "head": {
+    "small": "The question",
+    "big": "Where does it end?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "r1",
+      "type": "tex",
+      "tex": "a_1=2",
+      "x": 960,
+      "y": 390,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "r2",
+      "type": "tex",
+      "tex": "a_{n+1}=\\frac{1}{3-a_n}",
+      "x": 960,
+      "y": 670,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "r2",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So just compute. Three minus two is one, so you get one. Three minus one is two, so one half. Then zero point four, then zero point three eight five.",
+   "cap": "$\\frac{1}{3-2}=1,\\quad\\frac{1}{3-1}=\\frac12$, and so on",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "2",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "cell": 230,
+      "size": 68,
+      "x": 330,
+      "y": 400
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "u0",
+      "type": "tex",
+      "tex": "a_1",
+      "x": 446,
+      "y": 720,
+      "size": 62,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "u1",
+      "type": "tex",
+      "tex": "a_2",
+      "x": 686,
+      "y": 720,
+      "size": 62,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "u2",
+      "type": "tex",
+      "tex": "a_3",
+      "x": 926,
+      "y": 720,
+      "size": 62,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "u3",
+      "type": "tex",
+      "tex": "a_4",
+      "x": 1166,
+      "y": 720,
+      "size": 62,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "u4",
+      "type": "tex",
+      "tex": "a_5",
+      "x": 1406,
+      "y": 720,
+      "size": 62,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "i": 1,
+      "val": "1"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "t",
+      "i": 2,
+      "val": "$\\frac12$"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "i": 3,
+      "val": "0.4"
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "i": 4,
+      "val": "0.385"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Draw it. The dots only go down, like on stairs. But there's a floor at zero, and they never get below it.",
+   "cap": "Only *down*, but never through the *floor*",
+   "head": {
+    "small": "The idea",
+    "big": "Stairs with a floor"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        250,
+        250
+       ],
+       [
+        250,
+        810
+       ],
+       [
+        1570,
+        810
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "2",
+      "x": 222,
+      "y": 428,
+      "size": 52,
+      "align": "right",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "y0",
+      "type": "text",
+      "text": "0",
+      "x": 222,
+      "y": 826,
+      "size": 52,
+      "align": "right",
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "nl",
+      "type": "text",
+      "text": "$n$",
+      "x": 1590,
+      "y": 824,
+      "size": 54,
+      "color": "dim"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "x": 415,
+      "y": 410,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "x": 580,
+      "y": 610,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "d3",
+      "type": "shape",
+      "x": 745,
+      "y": 710,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "d4",
+      "type": "shape",
+      "x": 910,
+      "y": 730,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "d5",
+      "type": "shape",
+      "x": 1075,
+      "y": 733,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.37,
+     "add",
+     {
+      "id": "d6",
+      "type": "shape",
+      "x": 1240,
+      "y": 734,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "d7",
+      "type": "shape",
+      "x": 1405,
+      "y": 734,
+      "r": 15,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "s1",
+      "type": "line",
+      "pts": [
+       [
+        432,
+        410
+       ],
+       [
+        580,
+        410
+       ],
+       [
+        580,
+        593
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s2",
+      "type": "line",
+      "pts": [
+       [
+        597,
+        610
+       ],
+       [
+        745,
+        610
+       ],
+       [
+        745,
+        693
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s3",
+      "type": "line",
+      "pts": [
+       [
+        762,
+        710
+       ],
+       [
+        910,
+        710
+       ],
+       [
+        910,
+        713
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "s4",
+      "type": "line",
+      "pts": [
+       [
+        927,
+        730
+       ],
+       [
+        1075,
+        730
+       ],
+       [
+        1075,
+        730
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s5",
+      "type": "line",
+      "pts": [
+       [
+        1092,
+        733
+       ],
+       [
+        1240,
+        733
+       ],
+       [
+        1240,
+        733
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s6",
+      "type": "line",
+      "pts": [
+       [
+        1257,
+        734
+       ],
+       [
+        1405,
+        734
+       ],
+       [
+        1405,
+        734
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "fl",
+      "type": "line",
+      "pts": [
+       [
+        250,
+        810
+       ],
+       [
+        1570,
+        810
+       ]
+      ],
+      "color": 3,
+      "width": 10
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "ft",
+      "type": "text",
+      "text": "floor",
+      "x": 1561.75,
+      "y": 776,
+      "size": 54,
+      "align": "right",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1200,
+       790
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Always down, but never through the floor? Then the steps can't stay big. The dots have to settle somewhere.",
+   "cap": "The steps can't stay big: it *has to settle*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.5800000000000001,
+     "hl",
+     {
+      "id": "d3",
+      "dur": 1
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "d4",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "d5",
+      "dur": 1
+     }
+    ],
+    [
+     0.76,
+     "hl",
+     {
+      "id": "d6",
+      "dur": 1
+     }
+    ],
+    [
+     0.8200000000000001,
+     "hl",
+     {
+      "id": "d7",
+      "dur": 1
+     }
+    ],
+    [
+     0.86,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the theorem. Monotone means it goes in one direction only. Bounded means there's a floor and a ceiling. Both together: it converges.",
+   "cap": "The *monotone convergence theorem* (Weierstrass)",
+   "head": {
+    "small": "The rule",
+    "big": "One direction, plus a wall"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "*monotone*: only up, or only down",
+      "x": 960,
+      "y": 390,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "*bounded*: a floor and a ceiling",
+      "x": 960,
+      "y": 530,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "both $\\Rightarrow$ it converges",
+      "x": 960,
+      "y": 710,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the proof. Step one, bounded. Is every term above zero and at most two? The first one is two. Fine.",
+   "cap": "Step 1, *bounded*: is $0<a_n\\leq2$ for every $n$?",
+   "head": {
+    "small": "The example",
+    "big": "Bounded, monotone, solve"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "1.  bounded:  $0<a_n\\leq 2$",
+      "x": 200,
+      "y": 330,
+      "size": 76,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "start: $a_1=2$",
+      "x": 290,
+      "y": 450,
+      "size": 62
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 760,
+      "y": 430,
+      "size": 60
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If one term is inside, three minus it lies between one and three. One over that lies between one third and one. So the next term is inside too. Then all are.",
+   "cap": "One inside, so the *next one* inside too: *induction*",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "0<a_n\\leq2\\ \\Rightarrow\\ 1\\leq 3-a_n<3",
+      "x": 290,
+      "y": 570,
+      "size": 66
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "k3",
+      "type": "tex",
+      "tex": "\\Rightarrow\\ \\tfrac13<a_{n+1}\\leq 1",
+      "x": 290,
+      "y": 690,
+      "size": 66
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "k3",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two, monotone. The first step goes down, from two to one. A smaller term makes the bottom bigger, so the next fraction is smaller again. It keeps going down.",
+   "cap": "Step 2, *monotone*: smaller $a_n$, bigger bottom, smaller fraction",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "2.  monotone:  $a_{n+1}<a_n$",
+      "x": 200,
+      "y": 330,
+      "size": 76,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "start: $a_2=1<2=a_1$",
+      "x": 290,
+      "y": 460,
+      "size": 62
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "a_{n+1}<a_n\\ \\Rightarrow\\ 3-a_{n+1}>3-a_n",
+      "x": 290,
+      "y": 590,
+      "size": 66
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "k3",
+      "type": "tex",
+      "tex": "\\Rightarrow\\ \\frac{1}{3-a_{n+1}}<\\frac{1}{3-a_n}",
+      "x": 290,
+      "y": 740,
+      "size": 66
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a limit exists. Only now may you call it L. Far out, this term and the next one are both L. So L equals one over three minus L.",
+   "cap": "Step 3: now the limit exists, so *solve* for $L$",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "3.  solve:  $a_n\\to L$ and $a_{n+1}\\to L$",
+      "x": 200,
+      "y": 330,
+      "size": 76,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "L&=\\frac{1}{3-L}",
+       "L^2-3L+1&=0",
+       "L&=\\frac{3\\pm\\sqrt5}{2}"
+      ],
+      "x": 420,
+      "y": 490,
+      "size": 72,
+      "lh": 0.4,
+      "n": 1
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Multiply out and use the quadratic formula. Two answers: about two point six two, and zero point three eight two.",
+   "cap": "$L\\approx2.62$ or $L\\approx$ *0.382*",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "2.62",
+      "x": 1330,
+      "y": 560,
+      "size": 84
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "0.382",
+      "x": 1330,
+      "y": 700,
+      "size": 84
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But it starts at two and goes down. So two point six two is out. The limit is three minus root five, over two.",
+   "cap": "$L=\\dfrac{3-\\sqrt5}{2}\\approx$ *0.382*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "cross",
+     {
+      "id": "v1"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "v2",
+      "dur": 2.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why not solve straight away? Take one, two, four, eight, always doubling. L equals two L gives zero. But the numbers run to infinity. There is no limit at all.",
+   "cap": "$L=2L$ gives 0, but *there is no limit*",
+   "head": {
+    "small": "Watch out",
+    "big": "Solving too early",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "2",
+       "4",
+       "8",
+       "16"
+      ],
+      "cell": 170,
+      "size": 72,
+      "x": 480,
+      "y": 330
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "L=2L\\ \\Rightarrow\\ L=0",
+      "x": 905,
+      "y": 700,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "cross",
+     {
+      "id": "e"
+     }
+    ],
+    [
+     0.72,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: first bounded, then monotone. Then the limit exists, and you may solve for L. Keep the answer that fits.",
+   "cap": "*Bounded, monotone, solve*. Keep the $L$ that fits.",
+   "head": {
+    "small": "Remember",
+    "big": "First prove, then solve",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1.  bounded: a floor and a ceiling",
+      "x": 330,
+      "y": 370,
+      "size": 74
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "2.  monotone: one direction",
+      "x": 330,
+      "y": 500,
+      "size": 74
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "3.  put $L$ on both sides and solve",
+      "x": 330,
+      "y": 630,
+      "size": 74
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "4.  keep the $L$ inside the bounds",
+      "x": 330,
+      "y": 760,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "A sequence that only goes down but never through a floor has to settle somewhere. That tells you the limit exists. After that you may calculate it.",
+  "remember": [
+   "Bounded + monotone ⇒ convergent (Weierstrass, monotone convergence theorem).",
+   "Recursive rule: 1. bounded by induction, 2. monotone, 3. solve L = f(L) and keep the root inside the bounds.",
+   "Squeeze: b_n ≤ a_n ≤ c_n and both outer ones → L, then a_n → L."
+  ],
+  "trap": "Solving L = f(L) before you know that a limit exists. The equation can give a number even when the sequence runs to infinity.",
+  "check": {
+   "q": "a₁ = 1, a_{n+1} = √(a_n + 6). You may use that it is increasing and that 0 < a_n < 3. Does it converge, and to what?",
+   "a": "Increasing and bounded, so it converges. L = √(L + 6) gives L² − L − 6 = 0, so (L − 3)(L + 2) = 0. L can't be negative, so **L = 3**."
+  }
+ }
+}

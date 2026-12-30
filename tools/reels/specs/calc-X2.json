@@ -1,0 +1,1257 @@
+{
+ "id": "calc-X2",
+ "course": "calc",
+ "topic": "X2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The past exam: sequences",
+ "part": null,
+ "end": {
+  "small": "Calculus X2",
+  "big": "The past exam: sequences",
+  "next": "Next: the lecturer's board methods"
+ },
+ "lines": [
+  {
+   "say": "A real exam question, five of the ten points. Is this sequence bounded and monotone? Does it converge, and to what?",
+   "cap": "Bounded? Monotone? *Limit?* Justify your answer.",
+   "head": {
+    "small": "The question",
+    "big": "Five points"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "a_n=\\frac{4n+3}{2n+5}",
+      "x": 960,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "5 of 10 points",
+      "x": 1560,
+      "y": 300,
+      "size": 54,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "bounded?",
+      "x": 430,
+      "y": 720,
+      "size": 70,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "monotone?",
+      "x": 880,
+      "y": 720,
+      "size": 70,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "limit?",
+      "x": 1310,
+      "y": 720,
+      "size": 70,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pip writes: it clearly gets bigger. Is that true? Yes. Does it bring the points? No. The paper says, justify your answer, and Pip gives no reason.",
+   "cap": "True, but there's *no reason*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "\"It clearly gets bigger.\"",
+      "x": 960,
+      "y": 700,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.52,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "p",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So every claim needs a because. Three sentences, three reasons: monotone, bounded, limit.",
+   "cap": "Three sentences, each with a *because*",
+   "head": {
+    "small": "The idea",
+    "big": "Claim, because"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "cb",
+      "type": "text",
+      "text": "claim  +  because",
+      "x": 960,
+      "y": 310,
+      "size": 70,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b0",
+      "type": "text",
+      "text": "monotone",
+      "x": 420,
+      "y": 470,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.49,
+     "add",
+     {
+      "id": "c0",
+      "type": "text",
+      "text": "because …",
+      "x": 930,
+      "y": 470,
+      "size": 76
+     }
+    ],
+    [
+     0.63,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "bounded",
+      "x": 420,
+      "y": 610,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "because …",
+      "x": 930,
+      "y": 610,
+      "size": 76
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "limit",
+      "x": 420,
+      "y": 750,
+      "size": 84,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8400000000000001,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "because …",
+      "x": 930,
+      "y": 750,
+      "size": 76
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First make n easier to see. Two times the bottom is four n plus ten. We only have four n plus three. That's seven less.",
+   "cap": "$4n+3=2(2n+5)-$ *7*",
+   "head": {
+    "small": "The method",
+    "big": "n in one place only"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "a_n&=\\frac{4n+3}{2n+5}",
+       "&=\\frac{2(2n+5)-7}{2n+5}",
+       "&=2-\\frac{7}{2n+5}"
+      ],
+      "x": 200,
+      "y": 355,
+      "size": 82,
+      "lh": 0.45,
+      "n": 1
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "h",
+      "type": "tex",
+      "tex": "2(2n+5)=4n+10",
+      "x": 1000,
+      "y": 370,
+      "size": 70,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Divide, and you get two minus seven over two n plus five. Now n stands in one place only. You start at two and take a piece away.",
+   "cap": "$a_n=2-\\dfrac{7}{2n+5}$: 2 *minus a piece*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2.5
+     }
+    ],
+    [
+     0.65,
+     "rm",
+     {
+      "id": [
+       "h"
+      ]
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "2 minus a piece",
+      "x": 1000,
+      "y": 750,
+      "size": 70,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's the picture. The dots climb, the piece gets smaller, and two is the ceiling. That's what the three sentences must say.",
+   "cap": "The *piece* up to 2 gets smaller and smaller",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        260
+       ],
+       [
+        230,
+        830
+       ],
+       [
+        1550,
+        830
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "nl",
+      "type": "text",
+      "text": "$n$",
+      "x": 1566,
+      "y": 816,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.13799999999999998,
+     "add",
+     {
+      "id": "d1",
+      "type": "shape",
+      "x": 296,
+      "y": 595,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.156,
+     "add",
+     {
+      "id": "d2",
+      "type": "shape",
+      "x": 362,
+      "y": 543,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.174,
+     "add",
+     {
+      "id": "d3",
+      "type": "shape",
+      "x": 428,
+      "y": 510,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.192,
+     "add",
+     {
+      "id": "d4",
+      "type": "shape",
+      "x": 494,
+      "y": 487,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.21,
+     "add",
+     {
+      "id": "d5",
+      "type": "shape",
+      "x": 560,
+      "y": 470,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.22799999999999998,
+     "add",
+     {
+      "id": "d6",
+      "type": "shape",
+      "x": 626,
+      "y": 457,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.246,
+     "add",
+     {
+      "id": "d7",
+      "type": "shape",
+      "x": 692,
+      "y": 447,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.264,
+     "add",
+     {
+      "id": "d8",
+      "type": "shape",
+      "x": 758,
+      "y": 438,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.282,
+     "add",
+     {
+      "id": "d9",
+      "type": "shape",
+      "x": 824,
+      "y": 432,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "d10",
+      "type": "shape",
+      "x": 890,
+      "y": 426,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.31799999999999995,
+     "add",
+     {
+      "id": "d11",
+      "type": "shape",
+      "x": 956,
+      "y": 421,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.33599999999999997,
+     "add",
+     {
+      "id": "d12",
+      "type": "shape",
+      "x": 1022,
+      "y": 417,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.354,
+     "add",
+     {
+      "id": "d13",
+      "type": "shape",
+      "x": 1088,
+      "y": 413,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.372,
+     "add",
+     {
+      "id": "d14",
+      "type": "shape",
+      "x": 1154,
+      "y": 410,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.38999999999999996,
+     "add",
+     {
+      "id": "d15",
+      "type": "shape",
+      "x": 1220,
+      "y": 407,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.408,
+     "add",
+     {
+      "id": "d16",
+      "type": "shape",
+      "x": 1286,
+      "y": 404,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.426,
+     "add",
+     {
+      "id": "d17",
+      "type": "shape",
+      "x": 1352,
+      "y": 402,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.44399999999999995,
+     "add",
+     {
+      "id": "d18",
+      "type": "shape",
+      "x": 1418,
+      "y": 400,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.46199999999999997,
+     "add",
+     {
+      "id": "d19",
+      "type": "shape",
+      "x": 1484,
+      "y": 398,
+      "r": 12,
+      "fill": 1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "L",
+      "type": "line",
+      "pts": [
+       [
+        230,
+        360
+       ],
+       [
+        1550,
+        360
+       ]
+      ],
+      "color": 3,
+      "width": 5,
+      "dash": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "L2",
+      "type": "text",
+      "text": "2",
+      "x": 200,
+      "y": 378,
+      "size": 56,
+      "align": "right",
+      "color": 3
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "L1",
+      "type": "text",
+      "text": "1",
+      "x": 200,
+      "y": 613,
+      "size": 56,
+      "align": "right",
+      "color": "dim"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "g1",
+      "type": "line",
+      "pts": [
+       [
+        296,
+        365
+       ],
+       [
+        296,
+        579
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.41000000000000003,
+     "add",
+     {
+      "id": "g2",
+      "type": "line",
+      "pts": [
+       [
+        362,
+        365
+       ],
+       [
+        362,
+        527
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "g3",
+      "type": "line",
+      "pts": [
+       [
+        428,
+        365
+       ],
+       [
+        428,
+        494
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.47,
+     "add",
+     {
+      "id": "g5",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        365
+       ],
+       [
+        560,
+        454
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g7",
+      "type": "line",
+      "pts": [
+       [
+        692,
+        365
+       ],
+       [
+        692,
+        431
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "L",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       900,
+       400
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now write. Sentence one. When n grows, two n plus five grows, so seven over it shrinks. You take away less each time. So the sequence is strictly increasing.",
+   "cap": "Bottom grows, the piece shrinks: *increasing*",
+   "head": {
+    "small": "The example",
+    "big": "Write three sentences"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "sh",
+      "type": "shape",
+      "kind": "rect",
+      "x": 875,
+      "y": 553,
+      "w": 1500,
+      "h": 630,
+      "rad": 18,
+      "fill": 0.05,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "a_n=2-\\frac{7}{2n+5}",
+      "x": 170,
+      "y": 332,
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "$2n+5$ grows, so $\\frac{7}{2n+5}$ shrinks. So $a_n$ is *strictly increasing*.",
+      "x": 170,
+      "y": 445,
+      "size": 48
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sentence two. You always take something away, so every term is below two. It's increasing, so the first term is the smallest. Put in one: seven over seven is one.",
+   "cap": "$a_1=\\frac{4+3}{2+5}=1$, so $1\\leq a_n<2$",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "$\\frac{7}{2n+5}>0$, so $a_n<2$. Increasing, so $a_n\\geq a_1=1$.",
+      "x": 170,
+      "y": 545,
+      "size": 48
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "a2",
+      "text": "$\\frac{7}{2n+5}>0$, so $a_n<2$. Increasing, so $a_n\\geq a_1=1$. *Bounded*."
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Sentence three. Bounded and monotone, so it converges. Write the name down: Monotone Convergence Theorem. The piece goes to zero, so the limit is two.",
+   "cap": "$\\frac{7}{2n+5}\\to0$, so $\\lim a_n=$ *2*",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "Bounded and monotone, so $a_n$ is *convergent*",
+      "x": 170,
+      "y": 640,
+      "size": 48
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "by the *Monotone Convergence Theorem*.",
+      "x": 170,
+      "y": 725,
+      "size": 48
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "a5",
+      "type": "text",
+      "text": "$\\frac{7}{2n+5}\\to 0$, so $\\lim a_n=2$.",
+      "x": 170,
+      "y": 815,
+      "size": 48
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "a5",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You don't see the trick in the exam? Then take the derivative of the same formula. Fourteen over a square is positive, so it's increasing.",
+   "cap": "Plan B: $f'(x)=\\dfrac{14}{(2x+5)^2}>0$",
+   "head": {
+    "small": "The method",
+    "big": "Plan B: the derivative"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d1",
+      "type": "tex",
+      "tex": "f(x)=\\frac{4x+3}{2x+5}",
+      "x": 960,
+      "y": 390,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "d2",
+      "type": "tex",
+      "tex": "f'(x)=\\frac{4(2x+5)-2(4x+3)}{(2x+5)^2}=\\frac{14}{(2x+5)^2}>0",
+      "x": 960,
+      "y": 680,
+      "size": 78,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "d2",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more trap. Pip writes: bounded, because it's below two. That's only the ceiling. Bounded needs a floor too, so write both numbers.",
+   "cap": "Bounded $=$ *floor and ceiling*",
+   "head": {
+    "small": "Watch out",
+    "big": "Only half of bounded",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "a_n<2",
+      "x": 960,
+      "y": 430,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "1\\leq a_n<2",
+      "x": 960,
+      "y": 700,
+      "size": 130,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "ok",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: rewrite, then three sentences. Monotone, bounded, convergent with its limit. Each one with a because, and the name of the theorem.",
+   "cap": "*Claim, because*, name of the theorem",
+   "head": {
+    "small": "Remember",
+    "big": "Claim, because, theorem",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r0",
+      "type": "text",
+      "text": "rewrite: $n$ in one place",
+      "x": 330,
+      "y": 370,
+      "size": 74
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "1.  monotone, because …",
+      "x": 330,
+      "y": 500,
+      "size": 74
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "2.  bounded: floor and ceiling, because …",
+      "x": 330,
+      "y": 630,
+      "size": 74
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "3.  so it converges (theorem), limit $L$",
+      "x": 330,
+      "y": 760,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The points are for the reasons. Write a_n so that n stands in one place only. Then you can read off that it climbs, that it stays between two numbers, and where it goes.",
+  "remember": [
+   "Rewrite: (4n + 3)/(2n + 5) = 2 − 7/(2n + 5). Or show f′(x) > 0.",
+   "Bounded means a floor and a ceiling: 1 ≤ a_n < 2.",
+   "Bounded + monotone ⇒ convergent. Write the name: Monotone Convergence Theorem."
+  ],
+  "trap": "\"It clearly gets bigger\" without a reason, or only one bound. Both cost points.",
+  "check": {
+   "q": "a_n = (6n + 1)/(2n + 3), n ≥ 1. Show that it is monotone and bounded, and find the limit.",
+   "a": "6n + 1 = 3(2n + 3) − 8, so a_n = 3 − 8/(2n + 3). 2n + 3 grows, so 8/(2n + 3) shrinks: strictly increasing. So a_n ≥ a₁ = 7/5, and a_n < 3: bounded. By the Monotone Convergence Theorem it converges, and the limit is **3**."
+  }
+ }
+}

@@ -1,0 +1,1073 @@
+{
+ "id": "calc-Q3",
+ "course": "calc",
+ "topic": "Q3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Series: adding up for ever",
+ "part": null,
+ "end": {
+  "small": "Calculus Q3",
+  "big": "Series: adding up for ever",
+  "next": "Next: convergence tests"
+ },
+ "lines": [
+  {
+   "say": "Eat half of a pizza. Then half of what's left. Then half of that, and so on for ever. How much do you eat in the end?",
+   "cap": "Half, then half of the rest, and so on *for ever*",
+   "head": {
+    "small": "The question",
+    "big": "How much pizza is that?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "bar",
+      "type": "shape",
+      "kind": "rect",
+      "x": 910.0,
+      "y": 440,
+      "w": 1352,
+      "h": 170,
+      "rad": 14,
+      "fill": 0.03,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 575,
+      "y": 440,
+      "w": 664,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "f1",
+      "type": "tex",
+      "tex": "\\frac{1}{2}",
+      "x": 575,
+      "y": 456,
+      "size": 56,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "b2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1078,
+      "y": 440,
+      "w": 329,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f2",
+      "type": "tex",
+      "tex": "\\frac{1}{4}",
+      "x": 1078,
+      "y": 456,
+      "size": 56,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "b3",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1329,
+      "y": 440,
+      "w": 162,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "f3",
+      "type": "tex",
+      "tex": "\\frac{1}{8}",
+      "x": 1329,
+      "y": 456,
+      "size": 56,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b4",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1454,
+      "y": 440,
+      "w": 78,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": 1,
+      "over": true
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "b5",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1517,
+      "y": 440,
+      "w": 36,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b6",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1549,
+      "y": 440,
+      "w": 15,
+      "h": 156,
+      "rad": 8,
+      "fill": 0.55,
+      "color": "cyan",
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think",
+      "say": "yum"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Keep count. First a half. Then three quarters, seven eighths, fifteen sixteenths. The rest halves every time and goes to zero. So in the end it's one whole pizza.",
+   "cap": "Eaten so far: $\\frac12,\\ \\frac34,\\ \\frac78,\\ \\frac{15}{16},\\ \\ldots\\to$ *1*",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "s0",
+      "type": "tex",
+      "tex": "\\frac12",
+      "x": 330,
+      "y": 725,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "s1",
+      "type": "tex",
+      "tex": "\\frac34",
+      "x": 590,
+      "y": 725,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "s2",
+      "type": "tex",
+      "tex": "\\frac78",
+      "x": 850,
+      "y": 725,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s3",
+      "type": "tex",
+      "tex": "\\frac{15}{16}",
+      "x": 1110,
+      "y": 725,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s5",
+      "type": "tex",
+      "tex": "\\cdots\\to 1",
+      "x": 1420,
+      "y": 725,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.84,
+     "hl",
+     {
+      "id": "bar",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A sum that never ends is called a series. Nobody can add for ever. So you stop after n terms and write down the total so far, s n.",
+   "cap": "$s_n$ is the total so far, the *partial sum*",
+   "head": {
+    "small": "The idea",
+    "big": "Watch the running total"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "a_1+a_2+a_3+\\cdots",
+      "x": 960,
+      "y": 370,
+      "size": 104,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "s_n=a_1+a_2+\\cdots+a_n",
+      "x": 960,
+      "y": 560,
+      "size": 104,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then watch where s n goes. If the totals settle on one number, the series converges, and that number is its sum.",
+   "cap": "$s_n\\to s$: the series *converges*, its sum is $s$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "s_n\\to s",
+      "x": 960,
+      "y": 760,
+      "size": 120,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "l",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the pizza sum every term is the last one times one half. Always times the same r: that's a geometric series.",
+   "cap": "*Geometric*: always times the same $r$",
+   "head": {
+    "small": "The rule",
+    "big": "First term over 1 − r"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "S=a+ar+ar^2+ar^3+\\cdots",
+      "x": 960,
+      "y": 370,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "g",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Leave out the first term, and the rest is the whole series again, times r. Solve for S: first term over one minus r. That works if r is between minus one and one.",
+   "cap": "$S=a+r\\cdot S$, so $S=\\dfrac{a}{1-r}$ if $|r|<1$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "S=a+r\\cdot S",
+      "x": 960,
+      "y": 520,
+      "size": 96,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "g3",
+      "type": "tex",
+      "tex": "S=\\frac{a}{1-r}\\quad(|r|<1)",
+      "x": 960,
+      "y": 730,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "g3",
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam example that isn't geometric. The trick: split the fraction. One over n plus one, minus one over n plus three.",
+   "cap": "*Split* it: $\\frac{2}{(n+1)(n+3)}=\\frac{1}{n+1}-\\frac{1}{n+3}$",
+   "head": {
+    "small": "The example",
+    "big": "A sum that eats itself"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\sum_{n=1}^{\\infty}\\frac{2}{(n+1)(n+3)}",
+      "x": 960,
+      "y": 390,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "q2",
+      "type": "tex",
+      "tex": "=\\ \\sum_{n=1}^{\\infty}\\Big(\\frac{1}{n+1}-\\frac{1}{n+3}\\Big)",
+      "x": 960,
+      "y": 670,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "q2",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write the first lines. One half minus one quarter. One third minus one fifth. One quarter minus one sixth. One fifth minus one seventh.",
+   "cap": "Put in $n=1,2,3,4$",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n0",
+      "type": "tex",
+      "tex": "n=1",
+      "x": 330,
+      "y": 420,
+      "size": 58,
+      "color": "dim"
+     }
+    ],
+    [
+     0.21,
+     "add",
+     {
+      "id": "p0",
+      "type": "tex",
+      "tex": "\\tfrac12",
+      "x": 640,
+      "y": 420,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "m0",
+      "type": "tex",
+      "tex": "-\\tfrac14",
+      "x": 850,
+      "y": 420,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.39,
+     "add",
+     {
+      "id": "n1",
+      "type": "tex",
+      "tex": "n=2",
+      "x": 330,
+      "y": 545,
+      "size": 58,
+      "color": "dim"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "\\tfrac13",
+      "x": 640,
+      "y": 545,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "m1",
+      "type": "tex",
+      "tex": "-\\tfrac15",
+      "x": 850,
+      "y": 545,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.5800000000000001,
+     "add",
+     {
+      "id": "n2",
+      "type": "tex",
+      "tex": "n=3",
+      "x": 330,
+      "y": 670,
+      "size": 58,
+      "color": "dim"
+     }
+    ],
+    [
+     0.59,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "\\tfrac14",
+      "x": 640,
+      "y": 670,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "m2",
+      "type": "tex",
+      "tex": "-\\tfrac16",
+      "x": 850,
+      "y": 670,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.77,
+     "add",
+     {
+      "id": "n3",
+      "type": "tex",
+      "tex": "n=4",
+      "x": 330,
+      "y": 795,
+      "size": 58,
+      "color": "dim"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "p3",
+      "type": "tex",
+      "tex": "\\tfrac15",
+      "x": 640,
+      "y": 795,
+      "size": 88,
+      "align": "center"
+     }
+    ],
+    [
+     0.8400000000000001,
+     "add",
+     {
+      "id": "m3",
+      "type": "tex",
+      "tex": "-\\tfrac17",
+      "x": 850,
+      "y": 795,
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Minus one quarter meets plus one quarter, and they're gone. The fifths too. Every minus meets its plus two lines later. That's telescoping.",
+   "cap": "Every minus finds its plus: *telescoping*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "m0",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.12,
+     "hl",
+     {
+      "id": "p2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.25,
+     "cross",
+     {
+      "id": "m0"
+     }
+    ],
+    [
+     0.27,
+     "cross",
+     {
+      "id": "p2"
+     }
+    ],
+    [
+     0.36,
+     "cross",
+     {
+      "id": "m1"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "p3"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       775,
+       455
+      ],
+      "to": [
+       690,
+       595
+      ],
+      "color": "yellow",
+      "width": 6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only one half and one third have no partner. At the end two tiny minuses are left, and they go to zero. One half plus one third: five sixths.",
+   "cap": "$\\frac12+\\frac13=\\frac36+\\frac26=$ *$\\frac56$*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "ar"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "p0",
+      "tex": "\\color{green}{\\tfrac12}"
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "p1",
+      "tex": "\\color{green}{\\tfrac13}"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "sn",
+      "type": "tex",
+      "tex": "s_n=\\frac12+\\frac13-\\frac{1}{n+2}-\\frac{1}{n+3}",
+      "x": 1400,
+      "y": 440,
+      "size": 58,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "sn",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\frac12+\\frac13=\\frac56",
+      "x": 1330,
+      "y": 660,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the trap. One plus a half plus a third plus a quarter. Pip says: the terms go to zero, so it converges. Wrong!",
+   "cap": "$\\frac1n\\to0$. Does the sum *converge*?",
+   "head": {
+    "small": "Watch out",
+    "big": "Small terms are not enough",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "tex",
+      "tex": "1+\\frac12+\\frac13+\\frac14+\\frac15+\\frac16+\\frac17+\\frac18+\\cdots",
+      "x": 930,
+      "y": 370,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "terms go to 0, so it converges",
+      "x": 930,
+      "y": 560,
+      "size": 66,
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A third plus a quarter is more than a half. The next four together: again more than a half. There's always another half, so it grows for ever.",
+   "cap": "Always another $\\frac12$: it *diverges*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w"
+      ]
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "h1",
+      "type": "tex",
+      "tex": "\\frac13+\\frac14>\\frac12",
+      "x": 470,
+      "y": 590,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "h2",
+      "type": "tex",
+      "tex": "\\frac15+\\frac16+\\frac17+\\frac18>\\frac12",
+      "x": 1200,
+      "y": 590,
+      "size": 84,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "h3",
+      "type": "tex",
+      "tex": "s_n\\to\\infty",
+      "x": 930,
+      "y": 780,
+      "size": 96,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: if the terms don't go to zero, it diverges. If they do, you know nothing yet. Then look: geometric, or telescoping?",
+   "cap": "Terms $\\not\\to0$: *diverges*. Terms $\\to0$: keep looking.",
+   "head": {
+    "small": "Remember",
+    "big": "Watch the running total",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "$a_n\\not\\to 0$: diverges, done",
+      "x": 330,
+      "y": 390,
+      "size": 74,
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "$a_n\\to 0$: you know nothing yet",
+      "x": 330,
+      "y": 530,
+      "size": 74
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "geometric: $\\frac{a}{1-r}$ if $|r|<1$",
+      "x": 330,
+      "y": 670,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "telescoping: split, then cancel",
+      "x": 330,
+      "y": 800,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "You can't add for ever. So you look at the total after n terms. If these totals settle on one number, that number is the sum of the series.",
+  "remember": [
+   "Partial sums: s_n = a₁ + … + a_n. The series converges to s if s_n → s.",
+   "Geometric: first term/(1 − r) if |r| < 1. For |r| ≥ 1 it diverges.",
+   "Divergence test: a_n does not go to 0 ⇒ the series diverges. It never proves convergence."
+  ],
+  "trap": "The terms go to 0, so it converges. No: 1 + 1/2 + 1/3 + … has terms going to 0 and still grows to ∞.",
+  "check": {
+   "q": "Find the sum if there is one.  a) 6 + 2 + 2/3 + 2/9 + …  b) Σ n/(2n + 1), n from 1 to ∞",
+   "a": "a) Geometric with first term 6 and r = 1/3: 6/(1 − 1/3) = 6·3/2 = **9**.  b) The terms go to 1/2 and not to 0, so it **diverges**."
+  }
+ }
+}

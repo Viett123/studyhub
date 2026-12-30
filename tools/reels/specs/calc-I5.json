@@ -828,8 +828,8 @@
    ]
   },
   {
-   "say": "Or bend the top. Simpson's rule puts a parabola through three points, so it always needs two strips together. It hugs the curve much better.",
-   "cap": "*Simpson's rule*: a parabola through 3 points, over 2 strips",
+   "say": "A parabola on top would hug the curve even better. That's Simpson's rule. But your final only asks for the first two, so we stay with them.",
+   "cap": "On the final: *midpoint* and *trapezoidal*. Simpson is extra.",
    "gap": 0.9,
    "do": [
     [
@@ -843,7 +843,7 @@
      }
     ],
     [
-     0.2,
+     0.1,
      "add",
      {
       "id": "s",
@@ -1118,31 +1118,70 @@
      }
     ],
     [
-     0.4,
-     "hl",
+     0.5,
+     "rm",
      {
-      "id": "d0",
-      "dur": 1
+      "id": [
+       "s"
+      ]
      }
     ],
     [
-     0.44,
-     "hl",
+     0.52,
+     "add",
      {
-      "id": "d1",
-      "dur": 1
+      "id": "t0",
+      "type": "poly",
+      "pts": [
+       [
+        480.0,
+        612.0
+       ],
+       [
+        910.0,
+        558.6
+       ],
+       [
+        910.0,
+        800
+       ],
+       [
+        480.0,
+        800
+       ]
+      ],
+      "color": 1
      }
     ],
     [
-     0.48,
-     "hl",
+     0.55,
+     "add",
      {
-      "id": "d2",
-      "dur": 1
+      "id": "t1",
+      "type": "poly",
+      "pts": [
+       [
+        910.0,
+        558.6
+       ],
+       [
+        1340.0,
+        289.0
+       ],
+       [
+        1340.0,
+        800
+       ],
+       [
+        910.0,
+        800
+       ]
+      ],
+      "color": 1
      }
     ],
     [
-     0.88,
+     0.7,
      "bot",
      {
       "mood": "nod"
@@ -1447,11 +1486,11 @@
    ]
   },
   {
-   "say": "Use it for one over x, from one to two, with four strips. The width is one divided by four: zero point two five. Then the five heights.",
+   "say": "Use both for one over x, from one to two, with four strips. The width is one divided by four: zero point two five. First the trapezoids: they need the five heights.",
    "cap": "$\\int_1^2\\frac1x\\,dx$ with $n=4$: $\\Delta x=\\frac{2-1}{4}=$ *0.25*",
    "head": {
     "small": "The example",
-    "big": "One table, two rules"
+    "big": "One integral, two rules"
    },
    "do": [
     [
@@ -1485,26 +1524,18 @@
         "0.5"
        ],
        [
-        "trapezoid",
+        "count",
         "1",
         "2",
         "2",
         "2",
-        "1"
-       ],
-       [
-        "Simpson",
-        "1",
-        "4",
-        "2",
-        "4",
         "1"
        ]
       ],
       "x": 235,
-      "y": 250,
-      "size": 56,
-      "rowh": 92,
+      "y": 260,
+      "size": 60,
+      "rowh": 106,
       "colw": [
        350,
        220,
@@ -1517,7 +1548,7 @@
      }
     ],
     [
-     0.72,
+     0.78,
      "set",
      {
       "id": "t",
@@ -1525,7 +1556,7 @@
      }
     ],
     [
-     0.76,
+     0.82,
      "hl",
      {
       "id": "t",
@@ -1536,7 +1567,7 @@
    ]
   },
   {
-   "say": "Trapezoid: one, two, two, two, one. Height times count, add it all: five point five seven six. Times half the width. Zero point six nine seven.",
+   "say": "The counts are one, two, two, two, one. Height times count, add it all: five point five seven six. Times half the width. Zero point six nine seven.",
    "cap": "*Trapezoid*: half the width × the sum $\\approx$ *0.6970*",
    "gap": 0.8,
    "do": [
@@ -1556,8 +1587,8 @@
       "type": "tex",
       "tex": "T_4=\\frac{0.25}{2}\\cdot 5.576\\approx \\cssId{r}{0.6970}",
       "x": 235,
-      "y": 745,
-      "size": 76
+      "y": 710,
+      "size": 80
      }
     ],
     [
@@ -1572,141 +1603,159 @@
    ]
   },
   {
-   "say": "Simpson: one parabola counts its three points one, four, one. Where two parabolas meet, one plus one makes two. So: one, four, two, four, one.",
-   "cap": "1, 4, 1 and 1, 4, 1 together: *1, 4, 2, 4, 1*",
+   "say": "Now the midpoint rule. It needs the middle of each strip. One point one two five, one point three seven five, and so on. Four strips, so four middles.",
+   "cap": "*Midpoint*: go to the *middle* of each strip",
    "do": [
     [
-     0.0,
-     "rm",
+     0,
+     "clear",
      {
-      "id": [
-       "T"
-      ]
+      "keep": []
      }
     ],
     [
-     0.03,
+     0.12,
      "add",
      {
-      "id": "p1",
-      "type": "tiles",
-      "cells": [
-       "1",
-       "4",
-       "1"
+      "id": "m",
+      "type": "table",
+      "rows": [
+       [
+        "middle $x$",
+        "1.125",
+        "1.375",
+        "1.625",
+        "1.875"
+       ],
+       [
+        "height $1/x$",
+        "0.8889",
+        "0.7273",
+        "0.6154",
+        "0.5333"
+       ]
       ],
-      "x": 653,
-      "y": 650,
-      "cell": 84,
-      "gap": 136,
-      "size": 56
+      "x": 235,
+      "y": 260,
+      "size": 60,
+      "rowh": 106,
+      "colw": [
+       350,
+       270,
+       270,
+       270,
+       270
+      ],
+      "n": 1
      }
     ],
     [
-     0.45,
-     "add",
-     {
-      "id": "p2",
-      "type": "tiles",
-      "cells": [
-       "1",
-       "4",
-       "1"
-      ],
-      "x": 1093,
-      "y": 750,
-      "cell": 84,
-      "gap": 136,
-      "size": 56
-     }
-    ],
-    [
-     0.55,
+     0.3,
      "hl",
      {
-      "id": "p1",
-      "cells": [
-       2
-      ],
+      "id": "m",
+      "row": 0,
       "dur": 2
      }
     ],
     [
-     0.55,
-     "hl",
-     {
-      "id": "p2",
-      "cells": [
-       0
-      ],
-      "dur": 2
-     }
-    ],
-    [
-     0.72,
+     0.75,
      "set",
      {
-      "id": "t",
-      "n": 4
+      "id": "m",
+      "n": 2
      }
     ],
     [
      0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No doubling here. Add the four heights: two point seven six five. Times the whole width: zero point six nine one two.",
+   "cap": "*Midpoint*: the whole width × the sum $\\approx$ *0.6912*",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "S",
+      "type": "tex",
+      "tex": "M_4=0.25\\cdot 2.765\\approx \\cssId{r}{0.6912}",
+      "x": 235,
+      "y": 600,
+      "size": 80
+     }
+    ],
+    [
+     0.7,
      "hl",
      {
-      "id": "t",
-      "row": 3,
+      "id": "S",
+      "part": "r",
       "dur": 2
      }
     ]
    ]
   },
   {
-   "say": "The sum is eight point three one nine. Times a third of the width: zero point six nine three three. The true value is zero point six nine three one. So close.",
-   "cap": "*Simpson*: a third of the width × the sum $\\approx$ *0.6933*",
+   "say": "The true value is zero point six nine three one. This curve bends like a bowl. So the trapezoids are a bit too big, and the midpoint is a bit too small.",
+   "cap": "True: $\\ln2\\approx0.6931$, *between* the two",
    "gap": 1,
    "do": [
     [
-     0,
+     0.05,
      "rm",
      {
       "id": [
-       "p1",
-       "p2"
+       "S"
       ]
      }
     ],
     [
-     0.05,
+     0.08,
      "add",
      {
-      "id": "S",
-      "type": "tex",
-      "tex": "S_4=\\frac{0.25}{3}\\cdot 8.319\\approx \\cssId{r}{0.6933}",
-      "x": 235,
-      "y": 745,
-      "size": 76
+      "id": "v",
+      "type": "table",
+      "rows": [
+       [
+        "midpoint",
+        "true",
+        "trapezoid"
+       ],
+       [
+        "0.6912",
+        "0.6931",
+        "0.6970"
+       ]
+      ],
+      "x": 510,
+      "y": 570,
+      "size": 60,
+      "rowh": 106,
+      "colw": [
+       300,
+       300,
+       300
+      ]
      }
     ],
     [
      0.5,
-     "hl",
+     "set",
      {
-      "id": "S",
-      "part": "r",
-      "dur": 1.6
-     }
-    ],
-    [
-     0.68,
-     "add",
-     {
-      "id": "tr",
-      "type": "text",
-      "text": "true: $\\ln 2\\approx 0.6931$",
-      "x": 1230,
-      "y": 735,
-      "size": 52,
+      "id": "v",
+      "mark": [
+       [
+        1,
+        1
+       ]
+      ],
       "color": 3
      }
     ],
@@ -1985,8 +2034,8 @@
    ]
   },
   {
-   "say": "In the exam, make the table first: x, height, count. Ends once. And for Simpson, check that the number of strips is even.",
-   "cap": "Table first. *Ends once.* Simpson: $n$ must be *even*.",
+   "say": "So make a table first. Trapezoid: the ends count once, the rest twice, times half the width. Midpoint: only the middles, each one once, times the whole width.",
+   "cap": "Trapezoid: *half* the width. Midpoint: the *whole* width.",
    "head": {
     "small": "Remember",
     "big": "Table, count, multiply",
@@ -2001,39 +2050,41 @@
      }
     ],
     [
-     0.12,
+     0.05,
      "add",
      {
       "id": "a1",
       "type": "text",
-      "text": "1.  table: $x$, height, count",
-      "x": 330,
-      "y": 400,
-      "size": 78
+      "text": "1.  make a table: $x$ and height",
+      "x": 300,
+      "y": 370,
+      "size": 72
      }
     ],
     [
-     0.45,
+     0.2,
      "add",
      {
       "id": "a2",
-      "type": "text",
-      "text": "2.  the ends count once",
-      "x": 330,
+      "type": "tex",
+      "tex": "T_n=\\frac{\\Delta x}{2}\\,(1,\\,2,\\,2,\\ldots,2,\\,1)",
+      "x": 300,
       "y": 550,
-      "size": 78
+      "size": 84,
+      "color": 1
      }
     ],
     [
-     0.7,
+     0.62,
      "add",
      {
       "id": "a3",
-      "type": "text",
-      "text": "3.  Simpson: $n$ even",
-      "x": 330,
-      "y": 700,
-      "size": 78
+      "type": "tex",
+      "tex": "M_n=\\Delta x\\,(\\text{all the middles})",
+      "x": 300,
+      "y": 730,
+      "size": 84,
+      "color": 2
      }
     ],
     [
@@ -2048,16 +2099,16 @@
  ],
  "poster": 3,
  "notes": {
-  "understand": "If you can't find an antiderivative, replace the curve by simple shapes: rectangles, trapezoids or parabolas. You only need the heights at a few points.",
+  "understand": "If you can't find an antiderivative, replace the curve by simple shapes: rectangles or trapezoids. You only need the heights at a few points.",
   "remember": [
    "Trapezoid: Tₙ = (Δx/2)·[f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)], with Δx = (b − a)/n.",
-   "Simpson (n even): Sₙ = (Δx/3)·[f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ)].",
-   "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors."
+   "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors.",
+   "Bowl (f″ > 0): Tₙ is too big and Mₙ too small. The final asks for these two rules, not for Simpson's."
   ],
-  "trap": "Doubling the two end values, or using Simpson with an odd number of strips.",
+  "trap": "Doubling the two end values, or using the ends of the strips in the midpoint rule.",
   "check": {
-   "q": "Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then Simpson's rule (3 decimals).",
-   "a": "Δx = 1, heights 0, 1, 1.4142, 1.7321, 2. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. S₄ = ⅓·(0 + 4 + 2.8284 + 6.9282 + 2) ≈ **5.252**. (Exact: 16/3 ≈ 5.333.)"
+   "q": "Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then the midpoint rule (3 decimals).",
+   "a": "Δx = 1. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. Middles 0.5, 1.5, 2.5, 3.5: M₄ = 0.7071 + 1.2247 + 1.5811 + 1.8708 ≈ **5.384**. (Exact: 16/3 ≈ 5.333.)"
   }
  }
 }

@@ -1,0 +1,1662 @@
+{
+ "id": "calc-G3",
+ "course": "calc",
+ "topic": "G3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Average value and arc length",
+ "part": null,
+ "end": {
+  "small": "Calculus G3",
+  "big": "Average value and arc length",
+  "next": "Next: which technique?"
+ },
+ "lines": [
+  {
+   "say": "Pip has a box of sand, three units long. On the left it's empty. On the right the sand is nine high. The top follows x squared.",
+   "cap": "The sand is *$x^2$* high, from $x=0$ to $x=3$",
+   "head": {
+    "small": "The question",
+    "big": "How high is the flat sand?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "bx",
+      "type": "line",
+      "pts": [
+       [
+        210,
+        290
+       ],
+       [
+        210,
+        800
+       ],
+       [
+        900,
+        800
+       ],
+       [
+        900,
+        290
+       ]
+      ],
+      "color": "dim",
+      "width": 7
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s",
+      "type": "poly",
+      "pts": [
+       [
+        210.0,
+        800.0
+       ],
+       [
+        227.2,
+        799.7
+       ],
+       [
+        244.5,
+        798.8
+       ],
+       [
+        261.8,
+        797.3
+       ],
+       [
+        279.0,
+        795.1
+       ],
+       [
+        296.2,
+        792.4
+       ],
+       [
+        313.5,
+        789.1
+       ],
+       [
+        330.8,
+        785.1
+       ],
+       [
+        348.0,
+        780.6
+       ],
+       [
+        365.2,
+        775.4
+       ],
+       [
+        382.5,
+        769.6
+       ],
+       [
+        399.8,
+        763.2
+       ],
+       [
+        417.0,
+        756.3
+       ],
+       [
+        434.2,
+        748.7
+       ],
+       [
+        451.5,
+        740.5
+       ],
+       [
+        468.8,
+        731.7
+       ],
+       [
+        486.0,
+        722.2
+       ],
+       [
+        503.2,
+        712.2
+       ],
+       [
+        520.5,
+        701.6
+       ],
+       [
+        537.8,
+        690.3
+       ],
+       [
+        555.0,
+        678.5
+       ],
+       [
+        572.2,
+        666.0
+       ],
+       [
+        589.5,
+        653.0
+       ],
+       [
+        606.8,
+        639.3
+       ],
+       [
+        624.0,
+        625.0
+       ],
+       [
+        641.2,
+        610.2
+       ],
+       [
+        658.5,
+        594.7
+       ],
+       [
+        675.8,
+        578.6
+       ],
+       [
+        693.0,
+        561.9
+       ],
+       [
+        710.2,
+        544.5
+       ],
+       [
+        727.5,
+        526.6
+       ],
+       [
+        744.8,
+        508.1
+       ],
+       [
+        762.0,
+        489.0
+       ],
+       [
+        779.2,
+        469.2
+       ],
+       [
+        796.5,
+        448.9
+       ],
+       [
+        813.8,
+        427.9
+       ],
+       [
+        831.0,
+        406.3
+       ],
+       [
+        848.2,
+        384.2
+       ],
+       [
+        865.5,
+        361.4
+       ],
+       [
+        882.8,
+        338.0
+       ],
+       [
+        900.0,
+        314.0
+       ],
+       [
+        900.0,
+        800
+       ],
+       [
+        882.8,
+        800
+       ],
+       [
+        865.5,
+        800
+       ],
+       [
+        848.2,
+        800
+       ],
+       [
+        831.0,
+        800
+       ],
+       [
+        813.8,
+        800
+       ],
+       [
+        796.5,
+        800
+       ],
+       [
+        779.2,
+        800
+       ],
+       [
+        762.0,
+        800
+       ],
+       [
+        744.8,
+        800
+       ],
+       [
+        727.5,
+        800
+       ],
+       [
+        710.2,
+        800
+       ],
+       [
+        693.0,
+        800
+       ],
+       [
+        675.8,
+        800
+       ],
+       [
+        658.5,
+        800
+       ],
+       [
+        641.2,
+        800
+       ],
+       [
+        624.0,
+        800
+       ],
+       [
+        606.8,
+        800
+       ],
+       [
+        589.5,
+        800
+       ],
+       [
+        572.2,
+        800
+       ],
+       [
+        555.0,
+        800
+       ],
+       [
+        537.8,
+        800
+       ],
+       [
+        520.5,
+        800
+       ],
+       [
+        503.2,
+        800
+       ],
+       [
+        486.0,
+        800
+       ],
+       [
+        468.8,
+        800
+       ],
+       [
+        451.5,
+        800
+       ],
+       [
+        434.2,
+        800
+       ],
+       [
+        417.0,
+        800
+       ],
+       [
+        399.8,
+        800
+       ],
+       [
+        382.5,
+        800
+       ],
+       [
+        365.2,
+        800
+       ],
+       [
+        348.0,
+        800
+       ],
+       [
+        330.8,
+        800
+       ],
+       [
+        313.5,
+        800
+       ],
+       [
+        296.2,
+        800
+       ],
+       [
+        279.0,
+        800
+       ],
+       [
+        261.8,
+        800
+       ],
+       [
+        244.5,
+        800
+       ],
+       [
+        227.2,
+        800
+       ],
+       [
+        210.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.5
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "0",
+      "x": 210,
+      "y": 858,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "3",
+      "x": 900,
+      "y": 858,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h9",
+      "type": "text",
+      "text": "9",
+      "x": 924,
+      "y": 332,
+      "size": 60,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "l",
+      "type": "tex",
+      "tex": "x^2",
+      "x": 560,
+      "y": 430,
+      "size": 84,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "He shakes the box until the sand is flat. How high is it? Pip says: between zero and nine, so four and a half.",
+   "cap": "Pip: $\\dfrac{0+9}{2}=4.5$",
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "bx",
+      "x": 9,
+      "y": 0
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "s",
+      "x": 9,
+      "y": 0
+     }
+    ],
+    [
+     0.12,
+     "move",
+     {
+      "id": "bx",
+      "x": -9,
+      "y": 0
+     }
+    ],
+    [
+     0.12,
+     "move",
+     {
+      "id": "s",
+      "x": -9,
+      "y": 0
+     }
+    ],
+    [
+     0.19,
+     "move",
+     {
+      "id": "bx",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    [
+     0.19,
+     "move",
+     {
+      "id": "s",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "g",
+      "type": "poly",
+      "pts": [
+       [
+        210,
+        800
+       ],
+       [
+        900,
+        800
+       ],
+       [
+        900,
+        557.0
+       ],
+       [
+        210,
+        557.0
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.12,
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\frac{0+9}{2}=4.5",
+      "x": 1080,
+      "y": 430,
+      "size": 92
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But that block needs four and a half times three: thirteen and a half. There isn't that much sand. Most of it is low.",
+   "cap": "$4.5\\cdot3=13.5$: *more sand than he has*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.15,
+     "hl",
+     {
+      "id": "g",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "4.5\\cdot 3=13.5",
+      "x": 1080,
+      "y": 620,
+      "size": 92
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Shaking doesn't change the amount of sand. So the flat block has the same area as the area under the curve.",
+   "cap": "*Same area*, but with a flat top",
+   "head": {
+    "small": "The idea",
+    "big": "Same area, flat top"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w",
+       "w2",
+       "g"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "poly",
+      "pts": [
+       [
+        210,
+        800
+       ],
+       [
+        900,
+        800
+       ],
+       [
+        900,
+        638
+       ],
+       [
+        210,
+        638
+       ]
+      ],
+      "color": 3,
+      "fill": 0.35,
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "same area",
+      "x": 1080,
+      "y": 560,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The area is the integral. Divide it by the length, and you get the height. That's the average value.",
+   "cap": "*Average value* = area ÷ length",
+   "head": {
+    "small": "The rule",
+    "big": "Area divided by length"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "e"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "f_{\\text{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,dx",
+      "x": 990,
+      "y": 560,
+      "size": 76
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "b",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "r",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here: the integral of x squared from zero to three. That's x cubed over three: twenty-seven thirds, so nine. Nine divided by three: the flat sand is three high.",
+   "cap": "$\\frac13\\int_0^3x^2\\,dx=\\frac13\\cdot 9=$ *3*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "steps",
+      "lines": [
+       "\\int_0^3\\!x^2\\,dx&=\\Big[\\frac{x^3}{3}\\Big]_0^3=9",
+       "f_{\\text{avg}}&=\\frac{9}{3}=3"
+      ],
+      "x": 1010,
+      "y": 430,
+      "size": 80,
+      "lh": 0.6
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "c",
+      "n": 2
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "c",
+      "line": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "3",
+      "x": 924,
+      "y": 656,
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And look: at root three, the sand was already three high. A continuous function always reaches its average. That's the Mean Value Theorem for integrals.",
+   "cap": "$f(c)=f_{\\text{avg}}$ at $c=$ *$\\sqrt3$*",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "d",
+      "type": "shape",
+      "x": 608.3716857408417,
+      "y": 638,
+      "r": 15,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "dl",
+      "type": "tex",
+      "tex": "c=\\sqrt3",
+      "x": 370,
+      "y": 608,
+      "size": 66,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       601.0,
+       638
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a new question. An ant walks along a curve. How long is its path? Take a tiny piece. It's almost straight.",
+   "cap": "*Arc length*: how long is the curve?",
+   "head": {
+    "small": "The method",
+    "big": "How long is a curve?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        250,
+        280
+       ],
+       [
+        250,
+        800
+       ],
+       [
+        775,
+        800
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "cv",
+      "type": "line",
+      "pts": [
+       [
+        250.0,
+        800.0
+       ],
+       [
+        259.1,
+        798.5
+       ],
+       [
+        268.1,
+        795.7
+       ],
+       [
+        277.2,
+        792.2
+       ],
+       [
+        286.2,
+        787.9
+       ],
+       [
+        295.3,
+        783.1
+       ],
+       [
+        304.4,
+        777.8
+       ],
+       [
+        313.4,
+        772.0
+       ],
+       [
+        322.5,
+        765.8
+       ],
+       [
+        331.6,
+        759.2
+       ],
+       [
+        340.6,
+        752.2
+       ],
+       [
+        349.7,
+        744.9
+       ],
+       [
+        358.8,
+        737.2
+       ],
+       [
+        367.8,
+        729.2
+       ],
+       [
+        376.9,
+        720.9
+       ],
+       [
+        385.9,
+        712.3
+       ],
+       [
+        395.0,
+        703.3
+       ],
+       [
+        404.1,
+        694.1
+       ],
+       [
+        413.1,
+        684.7
+       ],
+       [
+        422.2,
+        674.9
+       ],
+       [
+        431.2,
+        664.9
+       ],
+       [
+        440.3,
+        654.6
+       ],
+       [
+        449.4,
+        644.1
+       ],
+       [
+        458.4,
+        633.4
+       ],
+       [
+        467.5,
+        622.4
+       ],
+       [
+        476.6,
+        611.2
+       ],
+       [
+        485.6,
+        599.8
+       ],
+       [
+        494.7,
+        588.1
+       ],
+       [
+        503.8,
+        576.2
+       ],
+       [
+        512.8,
+        564.1
+       ],
+       [
+        521.9,
+        551.8
+       ],
+       [
+        530.9,
+        539.3
+       ],
+       [
+        540.0,
+        526.6
+       ],
+       [
+        549.1,
+        513.7
+       ],
+       [
+        558.1,
+        500.6
+       ],
+       [
+        567.2,
+        487.2
+       ],
+       [
+        576.2,
+        473.8
+       ],
+       [
+        585.3,
+        460.1
+       ],
+       [
+        594.4,
+        446.2
+       ],
+       [
+        603.4,
+        432.1
+       ],
+       [
+        612.5,
+        417.9
+       ],
+       [
+        621.6,
+        403.5
+       ],
+       [
+        630.6,
+        388.9
+       ],
+       [
+        639.7,
+        374.1
+       ],
+       [
+        648.8,
+        359.2
+       ],
+       [
+        657.8,
+        344.1
+       ],
+       [
+        666.9,
+        328.8
+       ],
+       [
+        675.9,
+        313.3
+       ],
+       [
+        685.0,
+        297.7
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ant",
+      "type": "icon",
+      "name": "bug",
+      "x": 250,
+      "y": 760,
+      "size": 80,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "move",
+     {
+      "id": "ant",
+      "x": 370,
+      "y": 663
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "ant",
+      "x": 505,
+      "y": 492
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "ant",
+      "x": 640,
+      "y": 278
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "tp",
+      "type": "line",
+      "pts": [
+       [
+        374.7,
+        722.9
+       ],
+       [
+        375.5,
+        722.1
+       ],
+       [
+        376.4,
+        721.3
+       ],
+       [
+        377.2,
+        720.5
+       ],
+       [
+        378.1,
+        719.7
+       ],
+       [
+        378.9,
+        719.0
+       ],
+       [
+        379.8,
+        718.2
+       ],
+       [
+        380.6,
+        717.3
+       ],
+       [
+        381.5,
+        716.5
+       ],
+       [
+        382.3,
+        715.7
+       ],
+       [
+        383.2,
+        714.9
+       ],
+       [
+        384.0,
+        714.1
+       ],
+       [
+        384.9,
+        713.3
+       ],
+       [
+        385.7,
+        712.5
+       ],
+       [
+        386.5,
+        711.7
+       ],
+       [
+        387.4,
+        710.8
+       ],
+       [
+        388.2,
+        710.0
+       ],
+       [
+        389.1,
+        709.2
+       ],
+       [
+        389.9,
+        708.4
+       ],
+       [
+        390.8,
+        707.5
+       ],
+       [
+        391.6,
+        706.7
+       ],
+       [
+        392.5,
+        705.9
+       ],
+       [
+        393.3,
+        705.0
+       ],
+       [
+        394.2,
+        704.2
+       ],
+       [
+        395.0,
+        703.3
+       ],
+       [
+        395.8,
+        702.5
+       ],
+       [
+        396.7,
+        701.6
+       ],
+       [
+        397.5,
+        700.8
+       ],
+       [
+        398.4,
+        699.9
+       ],
+       [
+        399.2,
+        699.1
+       ],
+       [
+        400.1,
+        698.2
+       ],
+       [
+        400.9,
+        697.4
+       ],
+       [
+        401.8,
+        696.5
+       ],
+       [
+        402.6,
+        695.6
+       ],
+       [
+        403.5,
+        694.8
+       ],
+       [
+        404.3,
+        693.9
+       ],
+       [
+        405.1,
+        693.0
+       ],
+       [
+        406.0,
+        692.1
+       ],
+       [
+        406.8,
+        691.3
+       ],
+       [
+        407.7,
+        690.4
+       ],
+       [
+        408.5,
+        689.5
+       ],
+       [
+        409.4,
+        688.6
+       ],
+       [
+        410.2,
+        687.7
+       ],
+       [
+        411.1,
+        686.8
+       ],
+       [
+        411.9,
+        685.9
+       ],
+       [
+        412.8,
+        685.0
+       ],
+       [
+        413.6,
+        684.1
+       ],
+       [
+        414.5,
+        683.2
+       ],
+       [
+        415.3,
+        682.3
+       ]
+      ],
+      "color": "yellow",
+      "width": 16,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "tr",
+      "type": "poly",
+      "pts": [
+       [
+        1010,
+        780
+       ],
+       [
+        1390,
+        780
+       ],
+       [
+        1390,
+        400
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.15
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "tr",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It goes d x to the right and d y up. Pythagoras gives its length. And d y is the slope times d x.",
+   "cap": "Pythagoras: $\\sqrt{dx^2+dy^2}$, with *$dy=f'(x)\\,dx$*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "dx",
+      "type": "tex",
+      "tex": "dx",
+      "x": 1200,
+      "y": 850,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "dy",
+      "type": "tex",
+      "tex": "dy",
+      "x": 1420,
+      "y": 610,
+      "size": 72
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ds",
+      "type": "tex",
+      "tex": "\\sqrt{dx^2+dy^2}",
+      "x": 800,
+      "y": 490,
+      "size": 66,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "dy",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take d x out of the root, and add up all the pieces. There's your formula: one plus the slope squared, under a root.",
+   "cap": "$L=\\int_a^b\\sqrt{1+f'(x)^2}\\,dx$",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "L",
+      "type": "tex",
+      "tex": "L=\\int_a^b\\sqrt{1+\\cssId{k}{f'(x)^2}}\\;dx",
+      "x": 960,
+      "y": 580,
+      "size": 140,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "L",
+      "part": "k",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The ant's curve is two thirds x to the three halves. Its slope is root x. Square it, and you get x. So one plus x is under the root.",
+   "cap": "$f'(x)=\\sqrt x$, squared: *$x$*",
+   "head": {
+    "small": "The example",
+    "big": "The ant's path"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "f(x)=\\tfrac23x^{3/2}",
+      "x": 150,
+      "y": 320,
+      "size": 76,
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "fp",
+      "type": "tex",
+      "tex": "f'(x)=\\sqrt x",
+      "x": 920,
+      "y": 320,
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "L&=\\int_0^3\\sqrt{1+x}\\;dx",
+       "&=\\Big[\\tfrac23(1+x)^{3/2}\\Big]_0^3",
+       "&=\\tfrac23(8-1)=\\tfrac{14}{3}"
+      ],
+      "x": 150,
+      "y": 475,
+      "size": 74,
+      "lh": 0.45
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Go backwards: two thirds, times one plus x to the three halves. At three: four to the three halves is eight. At zero: one. Two thirds times seven: fourteen thirds.",
+   "cap": "$\\frac23\\,(8-1)=$ *$\\frac{14}{3}$* $\\approx4.67$",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "$4^{3/2}=(\\sqrt4)^3=8$",
+      "x": 1110,
+      "y": 620,
+      "size": 62,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: average value is area divided by length. And for a curve's length, square the slope, add one, take the root, integrate.",
+   "cap": "Average: *area ÷ length*. Curve: *slope squared, plus 1, root*",
+   "head": {
+    "small": "Remember",
+    "big": "Two formulas, two pictures",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "f_{\\text{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,dx",
+      "x": 960,
+      "y": 420,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "L=\\int_a^b\\sqrt{1+f'(x)^2}\\,dx",
+      "x": 960,
+      "y": 710,
+      "size": 100,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "The average value is the height of the flat rectangle with the same area. The arc length adds up tiny straight pieces, each measured with Pythagoras.",
+  "remember": [
+   "f_avg = 1/(b − a) · ∫ₐᵇ f(x) dx. A continuous f takes this value at some c in [a, b].",
+   "L = ∫ₐᵇ √(1 + f′(x)²) dx. Find f′, square it, simplify, then integrate.",
+   "No simple antiderivative? Use Simpson's rule."
+  ],
+  "trap": "Taking (f(a) + f(b))/2 as the average. That only looks at the two ends. For the length: f′ goes under the root, not f.",
+  "check": {
+   "q": "Find the average value of f(x) = 3x² on [0, 2], and the c where f takes it.",
+   "a": "∫₀² 3x² dx = 8, divided by 2 gives **4**. 3c² = 4, so c = 2/√3 ≈ 1.155, which is inside. (0 + 12)/2 = 6 would be wrong."
+  }
+ }
+}

@@ -1,0 +1,1606 @@
+{
+ "id": "calc-X3",
+ "course": "calc",
+ "topic": "X3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "x in both limits",
+ "part": null,
+ "end": {
+  "small": "Calculus X3",
+  "big": "x in both limits",
+  "next": "Next: a mock test"
+ },
+ "lines": [
+  {
+   "say": "Differentiate this. x stands in both limits. And there's no formula for an antiderivative of e to the t squared. So how can this work?",
+   "cap": "$x$ in *both* limits, and no antiderivative",
+   "head": {
+    "small": "The question",
+    "big": "Two limits that move"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "y(x)=\\int_{\\cssId{v}{\\sqrt x}}^{\\cssId{u}{x^3}} \\cssId{f}{e^{t^2}}\\,dt",
+      "x": 960,
+      "y": 580,
+      "size": 160,
+      "align": "center"
+     }
+    ],
+    [
+     0.06,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.22,
+     "hl",
+     {
+      "id": "q",
+      "part": "u",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.28,
+     "hl",
+     {
+      "id": "q",
+      "part": "v",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "q",
+      "part": "f",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An integral is an area between two walls. One wall stands at the lower limit, one at the upper limit. When x grows, both walls move.",
+   "cap": "The limits are *two walls*",
+   "head": {
+    "small": "The idea",
+    "big": "Two moving walls"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        140,
+        780
+       ],
+       [
+        1382.5,
+        780
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        200.0,
+        580.0
+       ],
+       [
+        223.7,
+        567.9
+       ],
+       [
+        247.5,
+        555.8
+       ],
+       [
+        271.2,
+        543.9
+       ],
+       [
+        295.0,
+        532.3
+       ],
+       [
+        318.7,
+        520.9
+       ],
+       [
+        342.4,
+        510.0
+       ],
+       [
+        366.2,
+        499.5
+       ],
+       [
+        389.9,
+        489.5
+       ],
+       [
+        413.7,
+        480.0
+       ],
+       [
+        437.4,
+        471.2
+       ],
+       [
+        461.1,
+        463.0
+       ],
+       [
+        484.9,
+        455.6
+       ],
+       [
+        508.6,
+        448.8
+       ],
+       [
+        532.4,
+        442.7
+       ],
+       [
+        556.1,
+        437.4
+       ],
+       [
+        579.8,
+        432.8
+       ],
+       [
+        603.6,
+        428.9
+       ],
+       [
+        627.3,
+        425.8
+       ],
+       [
+        651.1,
+        423.2
+       ],
+       [
+        674.8,
+        421.4
+       ],
+       [
+        698.5,
+        420.1
+       ],
+       [
+        722.3,
+        419.3
+       ],
+       [
+        746.0,
+        419.0
+       ],
+       [
+        769.8,
+        419.2
+       ],
+       [
+        793.5,
+        419.7
+       ],
+       [
+        817.2,
+        420.4
+       ],
+       [
+        841.0,
+        421.4
+       ],
+       [
+        864.7,
+        422.4
+       ],
+       [
+        888.4,
+        423.5
+       ],
+       [
+        912.2,
+        424.6
+       ],
+       [
+        935.9,
+        425.5
+       ],
+       [
+        959.7,
+        426.2
+       ],
+       [
+        983.4,
+        426.7
+       ],
+       [
+        1007.1,
+        426.8
+       ],
+       [
+        1030.9,
+        426.5
+       ],
+       [
+        1054.6,
+        425.7
+       ],
+       [
+        1078.4,
+        424.3
+       ],
+       [
+        1102.1,
+        422.4
+       ],
+       [
+        1125.8,
+        419.8
+       ],
+       [
+        1149.6,
+        416.6
+       ],
+       [
+        1173.3,
+        412.6
+       ],
+       [
+        1197.1,
+        408.0
+       ],
+       [
+        1220.8,
+        402.6
+       ],
+       [
+        1244.5,
+        396.4
+       ],
+       [
+        1268.3,
+        389.6
+       ],
+       [
+        1292.0,
+        382.1
+       ],
+       [
+        1315.8,
+        373.8
+       ],
+       [
+        1339.5,
+        364.9
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "cl",
+      "type": "tex",
+      "tex": "f(t)",
+      "x": 1363.5,
+      "y": 384.9360465334341,
+      "size": 66,
+      "color": 0
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a",
+      "type": "poly",
+      "pts": [
+       [
+        458.0,
+        464.1
+       ],
+       [
+        494.3,
+        452.8
+       ],
+       [
+        530.6,
+        443.2
+       ],
+       [
+        566.8,
+        435.2
+       ],
+       [
+        603.1,
+        429.0
+       ],
+       [
+        639.4,
+        424.4
+       ],
+       [
+        675.7,
+        421.3
+       ],
+       [
+        712.0,
+        419.6
+       ],
+       [
+        748.2,
+        419.0
+       ],
+       [
+        784.5,
+        419.4
+       ],
+       [
+        820.8,
+        420.5
+       ],
+       [
+        857.1,
+        422.1
+       ],
+       [
+        893.4,
+        423.7
+       ],
+       [
+        929.7,
+        425.3
+       ],
+       [
+        965.9,
+        426.4
+       ],
+       [
+        1002.2,
+        426.8
+       ],
+       [
+        1038.5,
+        426.3
+       ],
+       [
+        1038.5,
+        780
+       ],
+       [
+        1002.2,
+        780
+       ],
+       [
+        965.9,
+        780
+       ],
+       [
+        929.7,
+        780
+       ],
+       [
+        893.4,
+        780
+       ],
+       [
+        857.1,
+        780
+       ],
+       [
+        820.8,
+        780
+       ],
+       [
+        784.5,
+        780
+       ],
+       [
+        748.2,
+        780
+       ],
+       [
+        712.0,
+        780
+       ],
+       [
+        675.7,
+        780
+       ],
+       [
+        639.4,
+        780
+       ],
+       [
+        603.1,
+        780
+       ],
+       [
+        566.8,
+        780
+       ],
+       [
+        530.6,
+        780
+       ],
+       [
+        494.3,
+        780
+       ],
+       [
+        458.0,
+        780
+       ]
+      ],
+      "color": 0,
+      "fill": 0.35,
+      "label": "area",
+      "size": 64
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "wv",
+      "type": "line",
+      "pts": [
+       [
+        458.0,
+        794
+       ],
+       [
+        458.0,
+        430.0776548419664
+       ]
+      ],
+      "color": 2,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "lv",
+      "type": "text",
+      "text": "$v(x)$",
+      "x": 458.0,
+      "y": 862,
+      "size": 56,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "wu",
+      "type": "line",
+      "pts": [
+       [
+        1038.5,
+        794
+       ],
+       [
+        1038.5,
+        392.2659695510384
+       ]
+      ],
+      "color": 3,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "lu",
+      "type": "text",
+      "text": "$u(x)$",
+      "x": 1038.5,
+      "y": 862,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "a",
+      "flat": [
+       544.0,
+       440.0,
+       583.0,
+       432.3,
+       621.9,
+       426.4,
+       660.9,
+       422.4,
+       699.9,
+       420.0,
+       738.8,
+       419.1,
+       777.8,
+       419.3,
+       816.8,
+       420.4,
+       855.8,
+       422.0,
+       894.7,
+       423.8,
+       933.7,
+       425.4,
+       972.7,
+       426.5,
+       1011.6,
+       426.8,
+       1050.6,
+       425.8,
+       1089.6,
+       423.5,
+       1128.5,
+       419.5,
+       1167.5,
+       413.7,
+       1167.5,
+       780,
+       1128.5,
+       780,
+       1089.6,
+       780,
+       1050.6,
+       780,
+       1011.6,
+       780,
+       972.7,
+       780,
+       933.7,
+       780,
+       894.7,
+       780,
+       855.8,
+       780,
+       816.8,
+       780,
+       777.8,
+       780,
+       738.8,
+       780,
+       699.9,
+       780,
+       660.9,
+       780,
+       621.9,
+       780,
+       583.0,
+       780,
+       544.0,
+       780
+      ]
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "wv",
+      "x": 86.00000000000003,
+      "y": 0
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "wu",
+      "x": 129.00000000000003,
+      "y": 0
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "lv",
+      "x": 544.0,
+      "y": 862
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "lu",
+      "x": 1167.5,
+      "y": 862
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At the right wall new area comes in. How fast? The height of the curve there, times the speed of the wall.",
+   "cap": "Right wall: *plus* height × speed",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "sr",
+      "type": "poly",
+      "pts": [
+       [
+        1038.5,
+        426.3
+       ],
+       [
+        1046.6,
+        426.0
+       ],
+       [
+        1054.6,
+        425.7
+       ],
+       [
+        1062.7,
+        425.3
+       ],
+       [
+        1070.8,
+        424.8
+       ],
+       [
+        1078.8,
+        424.3
+       ],
+       [
+        1086.9,
+        423.7
+       ],
+       [
+        1094.9,
+        423.0
+       ],
+       [
+        1103.0,
+        422.3
+       ],
+       [
+        1111.1,
+        421.5
+       ],
+       [
+        1119.1,
+        420.6
+       ],
+       [
+        1127.2,
+        419.6
+       ],
+       [
+        1135.2,
+        418.6
+       ],
+       [
+        1143.3,
+        417.5
+       ],
+       [
+        1151.4,
+        416.3
+       ],
+       [
+        1159.4,
+        415.0
+       ],
+       [
+        1167.5,
+        413.7
+       ],
+       [
+        1167.5,
+        780
+       ],
+       [
+        1159.4,
+        780
+       ],
+       [
+        1151.4,
+        780
+       ],
+       [
+        1143.3,
+        780
+       ],
+       [
+        1135.2,
+        780
+       ],
+       [
+        1127.2,
+        780
+       ],
+       [
+        1119.1,
+        780
+       ],
+       [
+        1111.1,
+        780
+       ],
+       [
+        1103.0,
+        780
+       ],
+       [
+        1094.9,
+        780
+       ],
+       [
+        1086.9,
+        780
+       ],
+       [
+        1078.8,
+        780
+       ],
+       [
+        1070.8,
+        780
+       ],
+       [
+        1062.7,
+        780
+       ],
+       [
+        1054.6,
+        780
+       ],
+       [
+        1046.6,
+        780
+       ],
+       [
+        1038.5,
+        780
+       ]
+      ],
+      "color": 3,
+      "fill": 0.65,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "gr",
+      "type": "tex",
+      "tex": "+f(u)\\cdot u'",
+      "x": 1107.5,
+      "y": 300,
+      "size": 72,
+      "align": "right",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "gr",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At the left wall area gets lost. Same idea: height times speed. But this part counts minus.",
+   "cap": "Left wall: *minus* height × speed",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "sl",
+      "type": "poly",
+      "pts": [
+       [
+        458.0,
+        464.1
+       ],
+       [
+        463.4,
+        462.3
+       ],
+       [
+        468.8,
+        460.6
+       ],
+       [
+        474.1,
+        458.9
+       ],
+       [
+        479.5,
+        457.2
+       ],
+       [
+        484.9,
+        455.6
+       ],
+       [
+        490.2,
+        454.0
+       ],
+       [
+        495.6,
+        452.4
+       ],
+       [
+        501.0,
+        450.9
+       ],
+       [
+        506.4,
+        449.4
+       ],
+       [
+        511.8,
+        447.9
+       ],
+       [
+        517.1,
+        446.5
+       ],
+       [
+        522.5,
+        445.2
+       ],
+       [
+        527.9,
+        443.8
+       ],
+       [
+        533.2,
+        442.5
+       ],
+       [
+        538.6,
+        441.3
+       ],
+       [
+        544.0,
+        440.0
+       ],
+       [
+        544.0,
+        780
+       ],
+       [
+        538.6,
+        780
+       ],
+       [
+        533.2,
+        780
+       ],
+       [
+        527.9,
+        780
+       ],
+       [
+        522.5,
+        780
+       ],
+       [
+        517.1,
+        780
+       ],
+       [
+        511.8,
+        780
+       ],
+       [
+        506.4,
+        780
+       ],
+       [
+        501.0,
+        780
+       ],
+       [
+        495.6,
+        780
+       ],
+       [
+        490.2,
+        780
+       ],
+       [
+        484.9,
+        780
+       ],
+       [
+        479.5,
+        780
+       ],
+       [
+        474.1,
+        780
+       ],
+       [
+        468.8,
+        780
+       ],
+       [
+        463.4,
+        780
+       ],
+       [
+        458.0,
+        780
+       ]
+      ],
+      "color": 4,
+      "fill": 0.65,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "gl",
+      "type": "tex",
+      "tex": "-f(v)\\cdot v'",
+      "x": 243.0,
+      "y": 385,
+      "size": 72,
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "gl",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       544.0,
+       600
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The lecturer writes it like this. Big G is an antiderivative of f. You don't need to know it. The integral is G of u minus G of v.",
+   "cap": "$\\int_v^u f(t)\\,dt=G(u)-G(v)$, with $G'=f$",
+   "head": {
+    "small": "The rule",
+    "big": "Upper part minus lower part"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\int_{v(x)}^{u(x)}\\!f(t)\\,dt=G(u)-G(v)",
+      "x": 960,
+      "y": 400,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "g",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Differentiate with the chain rule. G becomes f, and then times the derivative of the limit. Once for the top, once for the bottom.",
+   "cap": "The *chain rule* on each part",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\frac{d}{dx}\\!\\int_{v}^{u}\\!f\\,dt=\\cssId{a}{f(u)\\,u'}-\\cssId{b}{f(v)\\,v'}",
+      "x": 960,
+      "y": 700,
+      "size": 100,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "r",
+      "part": "a",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "r",
+      "part": "b",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to our task. The top limit is x cubed. Put it in for t, and the square of x cubed is x to the six. Then times its derivative, three x squared.",
+   "cap": "Top: $e^{(x^3)^2}\\cdot(x^3)'=e^{x^6}\\cdot$ *$3x^2$*",
+   "head": {
+    "small": "The example",
+    "big": "Put in, times derivative, twice"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "y=\\int_{\\cssId{v}{\\sqrt x}}^{\\cssId{u}{x^3}} e^{t^2}dt",
+      "x": 150,
+      "y": 390,
+      "size": 100
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "q",
+      "part": "u",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "top",
+      "x": 830,
+      "y": 370,
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p1",
+      "type": "tex",
+      "tex": "e^{(x^3)^2}=e^{x^6}",
+      "x": 1020,
+      "y": 370,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "p1",
+      "tex": "e^{x^6}\\cdot 3x^2"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The lower limit is root x. Put it in: the square of root x is just x. Then times its derivative, one over two root x.",
+   "cap": "Bottom: $e^{(\\sqrt x)^2}\\cdot(\\sqrt x)'=e^x\\cdot$ *$\\frac{1}{2\\sqrt x}$*",
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "q",
+      "part": "v",
+      "dur": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "bottom",
+      "x": 830,
+      "y": 530,
+      "size": 60,
+      "color": 4
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p2",
+      "type": "tex",
+      "tex": "e^{(\\sqrt x)^2}=e^{x}",
+      "x": 1110,
+      "y": 530,
+      "size": 84,
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "p2",
+      "tex": "e^{x}\\cdot\\frac{1}{2\\sqrt x}"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Top part minus bottom part, and that's the answer. No integration at all.",
+   "cap": "*Top − bottom*. Nothing to integrate",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "y'=3x^2\\,e^{x^6}-\\frac{e^x}{2\\sqrt x}",
+      "x": 870,
+      "y": 790,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "y",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Most people only count the top limit. Test it on a rectangle, one high, from x to three x. Its area is two x. So the derivative must be two.",
+   "cap": "A rectangle from $x$ to $3x$, 1 high: area *$2x$*",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't forget the lower limit",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\int_x^{3x}\\!1\\,dt=3x-x=2x",
+      "x": 150,
+      "y": 400,
+      "size": 92
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "re",
+      "type": "poly",
+      "pts": [
+       [
+        1240,
+        330
+       ],
+       [
+        1640,
+        330
+       ],
+       [
+        1640,
+        460
+       ],
+       [
+        1240,
+        460
+       ]
+      ],
+      "color": 0,
+      "fill": 0.35,
+      "label": "$2x$",
+      "size": 64
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "e1",
+      "type": "tex",
+      "tex": "x",
+      "x": 1240,
+      "y": 520,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e3",
+      "type": "tex",
+      "tex": "3x",
+      "x": 1640,
+      "y": 520,
+      "size": 60,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "eh",
+      "type": "tex",
+      "tex": "1",
+      "x": 1200,
+      "y": 415,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "(2x)'=2",
+      "x": 150,
+      "y": 630,
+      "size": 92,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The top alone gives three. Wrong. Minus the one that you lose at the bottom: two. That fits.",
+   "cap": "Top alone: 3. With the bottom: $3-1=$ *2*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "1\\cdot 3=3",
+      "x": 900,
+      "y": 630,
+      "size": 92
+     }
+    ],
+    [
+     0.32,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.34,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "1\\cdot 3-1\\cdot 1=2",
+      "x": 150,
+      "y": 800,
+      "size": 92,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And if one limit is just a number? That wall stands still. Its speed is zero, so its part drops out.",
+   "cap": "A number as a limit: that wall *stands still*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "\\frac{d}{dx}\\int_{\\sin x}^{\\cssId{n}{2}} f\\,dt",
+      "x": 490,
+      "y": 570,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "k",
+      "part": "n",
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "k2",
+      "type": "tex",
+      "tex": "=0-f(\\sin x)\\cdot\\cos x",
+      "x": 850,
+      "y": 570,
+      "size": 92,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: put the top limit in, times its derivative. Minus: the lower limit in, times its derivative.",
+   "cap": "$f(u)\\,u'-f(v)\\,v'$",
+   "head": {
+    "small": "Remember",
+    "big": "Top minus bottom, each times its derivative",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "top:  $f(u)\\cdot u'$",
+      "x": 960,
+      "y": 400,
+      "size": 96,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "minus",
+      "x": 960,
+      "y": 550,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "bottom:  $f(v)\\cdot v'$",
+      "x": 960,
+      "y": 700,
+      "size": 96,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The limits are two walls that move. Each wall changes the area by height times its speed: plus at the upper limit, minus at the lower limit. So you never have to integrate.",
+  "remember": [
+   "d/dx ∫ᵥᵘ f(t) dt = f(u)·u′ − f(v)·v′.",
+   "Put the limit in for t everywhere: e^(t²) with t = x³ becomes e^(x⁶).",
+   "A limit that is only a number stands still: its part is 0."
+  ],
+  "trap": "Only counting the upper limit, or forgetting to multiply by the derivatives of the limits.",
+  "check": {
+   "q": "Find y′ for y = ∫ from 2x to x² of sin(t²) dt.",
+   "a": "Top: sin(x⁴)·2x. Bottom: sin(4x²)·2. **y′ = 2x sin(x⁴) − 2 sin(4x²)**."
+  }
+ }
+}

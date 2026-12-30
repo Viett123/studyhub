@@ -2,12 +2,14 @@ import math
 from dsl import *
 V = Video("calc-I5", topic="I5", title="Numerical integration", next="Next: improper integrals", poster=3)
 H = [1/(1+k/4) for k in range(5)]; h = .25
-sT = H[0]+2*sum(H[1:4])+H[4]; sS = H[0]+4*H[1]+2*H[2]+4*H[3]+H[4]
+sT = H[0]+2*sum(H[1:4])+H[4]; sS = 0
 assert [f"{q:.4f}" for q in H] == ["1.0000", "0.8000", "0.6667", "0.5714", "0.5000"]
-assert f"{sT:.3f} {sT*h/2:.4f}" == "5.576 0.6970" and f"{sS:.3f} {sS*h/3:.4f}" == "8.319 0.6933" and f"{math.log(2):.4f}" == "0.6931"
+assert f"{sT:.3f} {sT*h/2:.4f}" == "5.576 0.6970" and f"{math.log(2):.4f}" == "0.6931"
+MX = [1.125, 1.375, 1.625, 1.875]; M = [1/x for x in MX]                      # the final asks for midpoint and trapezoid, not for Simpson
+assert [f"{q:.4f}" for q in M] == ["0.8889", "0.7273", "0.6154", "0.5333"] and f"{sum(M):.3f} {sum(M)*h:.4f}" == "2.765 0.6912"
 assert h/2*10 == 1.25 and h/2*8 == 1
 R = [math.sqrt(k) for k in range(5)]
-assert f"{(R[0]+2*sum(R[1:4])+R[4])/2:.3f} {(R[0]+4*R[1]+2*R[2]+4*R[3]+R[4])/3:.3f}" == "5.146 5.252"
+assert f"{(R[0]+2*sum(R[1:4])+R[4])/2:.3f} {sum(math.sqrt(k+.5) for k in range(4)):.3f}" == "5.146 5.384"
 
 e = lambda s: math.exp(s*s)
 X, Y, U, W = 480, 800, 860, 188                    # e^(x^2) on [0, 1]
@@ -31,9 +33,9 @@ V.line("So swap the curve for shapes you can add. Cut the area into strips of eq
 V.line("Or join points on the curve with straight lines. Each strip is now a trapezoid. Its area is the width, times the average of its two sides.",
        r"*Trapezoidal rule*: width × average of the two sides",
        (0, rm("r0", "r1", "m0", "m1")), *[(.04+.03*i, d[1]) for i, d in enumerate(dots)], (.2, add("t0", "poly", pts=strip(chord(0), 0, .5), color=1)), (.28, add("t1", "poly", pts=strip(chord(1), .5, 1), color=1)), (.7, hl("t1", dur=2)))
-V.line("Or bend the top. Simpson's rule puts a parabola through three points, so it always needs two strips together. It hugs the curve much better.",
-       r"*Simpson's rule*: a parabola through 3 points, over 2 strips",
-       (0, rm("t0", "t1")), (.2, add("s", "poly", pts=strip(para, 0, 1, 32), color=3)), (.4, hl("d0", dur=1)), (.44, hl("d1", dur=1)), (.48, hl("d2", dur=1)), (.88, pip("nod")), gap=.9)
+V.line("A parabola on top would hug the curve even better. That's Simpson's rule. But your final only asks for the first two, so we stay with them.",
+       r"On the final: *midpoint* and *trapezoidal*. Simpson is extra.",
+       (0, rm("t0", "t1")), (.1, add("s", "poly", pts=strip(para, 0, 1, 32), color=3)), (.5, rm("s")), (.52, add("t0", "poly", pts=strip(chord(0), 0, .5), color=1)), (.55, add("t1", "poly", pts=strip(chord(1), .5, 1), color=1)), (.7, pip("nod")), gap=.9)
 
 A, B, K = 330, 760, 1100                             # the strips of 1/x: x = 1 at pixel A, 1.25 is K/4 further
 Z = 380
@@ -47,19 +49,22 @@ V.line("Four trapezoids. Every inner side belongs to two strips, so it counts tw
        (.72, add("n0", "text", text="1", x=top(0)[0], y=top(0)[1]-34, size=76, align="center", color=2)), (.8, add("n4", "text", text="1", x=top(4)[0], y=top(4)[1]-34, size=76, align="center", color=2)), (.85, pip("point", look=[1400, 520])),
        head=("The rule", "Who counts twice?"))
 
-V.line("Use it for one over x, from one to two, with four strips. The width is one divided by four: zero point two five. Then the five heights.",
+V.line("Use both for one over x, from one to two, with four strips. The width is one divided by four: zero point two five. First the trapezoids: they need the five heights.",
        r"$\int_1^2\frac1x\,dx$ with $n=4$: $\Delta x=\frac{2-1}{4}=$ *0.25*",
-       (0, clear()), (.05, add("t", "table", rows=[["$x$", "1", "1.25", "1.5", "1.75", "2"], ["height $1/x$", "1", "0.8", "0.6667", "0.5714", "0.5"], ["trapezoid", "1", "2", "2", "2", "1"], ["Simpson", "1", "4", "2", "4", "1"]], x=235, y=250, size=56, rowh=92, colw=[350, 220, 220, 220, 220, 220], n=1)), (.72, set_("t", n=2)), (.76, hl("t", row=1, dur=2)),
-       head=("The example", "One table, two rules"))
-V.line("Trapezoid: one, two, two, two, one. Height times count, add it all: five point five seven six. Times half the width. Zero point six nine seven.",
+       (0, clear()), (.05, add("t", "table", rows=[["$x$", "1", "1.25", "1.5", "1.75", "2"], ["height $1/x$", "1", "0.8", "0.6667", "0.5714", "0.5"], ["count", "1", "2", "2", "2", "1"]], x=235, y=260, size=60, rowh=106, colw=[350, 220, 220, 220, 220, 220], n=1)), (.78, set_("t", n=2)), (.82, hl("t", row=1, dur=2)),
+       head=("The example", "One integral, two rules"))
+V.line("The counts are one, two, two, two, one. Height times count, add it all: five point five seven six. Times half the width. Zero point six nine seven.",
        r"*Trapezoid*: half the width × the sum $\approx$ *0.6970*",
-       (.02, set_("t", n=3)), (.4, add("T", "tex", tex=r"T_4=\frac{0.25}{2}\cdot 5.576\approx \cssId{r}{0.6970}", x=235, y=745, size=76)), (.88, hl("T", part="r", dur=2)), gap=.8)
-V.line("Simpson: one parabola counts its three points one, four, one. Where two parabolas meet, one plus one makes two. So: one, four, two, four, one.",
-       r"1, 4, 1 and 1, 4, 1 together: *1, 4, 2, 4, 1*",
-       (.0, rm("T")), (.03, add("p1", "tiles", cells=["1", "4", "1"], x=653, y=650, cell=84, gap=136, size=56)), (.45, add("p2", "tiles", cells=["1", "4", "1"], x=1093, y=750, cell=84, gap=136, size=56)), (.55, hl("p1", cells=[2], dur=2)), (.55, hl("p2", cells=[0], dur=2)), (.72, set_("t", n=4)), (.8, hl("t", row=3, dur=2)))
-V.line("The sum is eight point three one nine. Times a third of the width: zero point six nine three three. The true value is zero point six nine three one. So close.",
-       r"*Simpson*: a third of the width × the sum $\approx$ *0.6933*",
-       (0, rm("p1", "p2")), (.05, add("S", "tex", tex=r"S_4=\frac{0.25}{3}\cdot 8.319\approx \cssId{r}{0.6933}", x=235, y=745, size=76)), (.5, hl("S", part="r", dur=1.6)), (.68, add("tr", "text", text=r"true: $\ln 2\approx 0.6931$", x=1230, y=735, size=52, color=3)), (.9, pip("cheer")), gap=1)
+       (.02, set_("t", n=3)), (.4, add("T", "tex", tex=r"T_4=\frac{0.25}{2}\cdot 5.576\approx \cssId{r}{0.6970}", x=235, y=710, size=80)), (.88, hl("T", part="r", dur=2)), gap=.8)
+V.line("Now the midpoint rule. It needs the middle of each strip. One point one two five, one point three seven five, and so on. Four strips, so four middles.",
+       r"*Midpoint*: go to the *middle* of each strip",
+       (0, clear()), (.12, add("m", "table", rows=[["middle $x$", "1.125", "1.375", "1.625", "1.875"], ["height $1/x$", "0.8889", "0.7273", "0.6154", "0.5333"]], x=235, y=260, size=60, rowh=106, colw=[350, 270, 270, 270, 270], n=1)), (.3, hl("m", row=0, dur=2)), (.75, set_("m", n=2)), (.8, pip("point")))
+V.line("No doubling here. Add the four heights: two point seven six five. Times the whole width: zero point six nine one two.",
+       r"*Midpoint*: the whole width × the sum $\approx$ *0.6912*",
+       (.2, add("S", "tex", tex=r"M_4=0.25\cdot 2.765\approx \cssId{r}{0.6912}", x=235, y=600, size=80)), (.7, hl("S", part="r", dur=2)))
+V.line("The true value is zero point six nine three one. This curve bends like a bowl. So the trapezoids are a bit too big, and the midpoint is a bit too small.",
+       r"True: $\ln2\approx0.6931$, *between* the two",
+       (.05, rm("S")), (.08, add("v", "table", rows=[["midpoint", "true", "trapezoid"], ["0.6912", "0.6931", "0.6970"]], x=510, y=570, size=60, rowh=106, colw=[300, 300, 300])), (.5, set_("v", mark=[[1, 1]], color=3)), (.9, pip("cheer")), gap=1)
 
 Q, S0, S1 = 480, 330, 810                            # a flat line: four strips, height 1, width 1
 V.line("The usual mistake: you double the ends too. Test it on a flat line at height one, over a width of one. The area is one.",
@@ -70,12 +75,12 @@ V.line("The usual mistake: you double the ends too. Test it on a flat line at he
 V.line("With all of them doubled, you count ten. Times half the width, that's one point two five. Too much. Ends once: eight times zero point one two five is exactly one.",
        r"$10\cdot 0.125=1.25$ is wrong, $8\cdot 0.125=$ *1* is right",
        (.2, add("b", "tex", tex=r"10\cdot 0.125=1.25", x=960, y=480, size=88)), (.5, cross("b")), (.52, pip("worried")), (.58, set_("m0", text="1", color=2)), (.6, set_("m4", text="1", color=2)), (.68, add("g", "tex", tex=r"8\cdot 0.125=1", x=960, y=660, size=88, color=3)), (.9, pip("nod")))
-V.line("In the exam, make the table first: x, height, count. Ends once. And for Simpson, check that the number of strips is even.",
-       r"Table first. *Ends once.* Simpson: $n$ must be *even*.",
-       (0, clear()), (.12, add("a1", "text", text=r"1.  table: $x$, height, count", x=330, y=400, size=78)), (.45, add("a2", "text", text="2.  the ends count once", x=330, y=550, size=78)), (.7, add("a3", "text", text=r"3.  Simpson: $n$ even", x=330, y=700, size=78)), (.9, pip("cheer")),
+V.line("So make a table first. Trapezoid: the ends count once, the rest twice, times half the width. Midpoint: only the middles, each one once, times the whole width.",
+       r"Trapezoid: *half* the width. Midpoint: the *whole* width.",
+       (0, clear()), (.05, add("a1", "text", text=r"1.  make a table: $x$ and height", x=300, y=370, size=72)), (.2, add("a2", "tex", tex=r"T_n=\frac{\Delta x}{2}\,(1,\,2,\,2,\ldots,2,\,1)", x=300, y=550, size=84, color=1)), (.62, add("a3", "tex", tex=r"M_n=\Delta x\,(\text{all the middles})", x=300, y=730, size=84, color=2)), (.9, pip("cheer")),
        head=("Remember", "Table, count, multiply", 3))
-V.notes(understand="If you can't find an antiderivative, replace the curve by simple shapes: rectangles, trapezoids or parabolas. You only need the heights at a few points.",
-        remember=["Trapezoid: Tₙ = (Δx/2)·[f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)], with Δx = (b − a)/n.", "Simpson (n even): Sₙ = (Δx/3)·[f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ)].", "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors."],
-        trap="Doubling the two end values, or using Simpson with an odd number of strips.",
-        check=("Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then Simpson's rule (3 decimals).", "Δx = 1, heights 0, 1, 1.4142, 1.7321, 2. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. S₄ = ⅓·(0 + 4 + 2.8284 + 6.9282 + 2) ≈ **5.252**. (Exact: 16/3 ≈ 5.333.)"))
+V.notes(understand="If you can't find an antiderivative, replace the curve by simple shapes: rectangles or trapezoids. You only need the heights at a few points.",
+        remember=["Trapezoid: Tₙ = (Δx/2)·[f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)], with Δx = (b − a)/n.", "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors.", "Bowl (f″ > 0): Tₙ is too big and Mₙ too small. The final asks for these two rules, not for Simpson's."],
+        trap="Doubling the two end values, or using the ends of the strips in the midpoint rule.",
+        check=("Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then the midpoint rule (3 decimals).", "Δx = 1. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. Middles 0.5, 1.5, 2.5, 3.5: M₄ = 0.7071 + 1.2247 + 1.5811 + 1.8708 ≈ **5.384**. (Exact: 16/3 ≈ 5.333.)"))
 V.save()

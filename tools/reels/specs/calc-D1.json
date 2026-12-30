@@ -1,0 +1,1263 @@
+{
+ "id": "calc-D1",
+ "course": "calc",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What a derivative is",
+ "part": null,
+ "end": {
+  "small": "Calculus D1",
+  "big": "What a derivative is",
+  "next": "Next: rules that save you the limit"
+ },
+ "lines": [
+  {
+   "say": "A car pulls away. After t seconds it has gone t squared metres. What does the speedometer show at exactly one second?",
+   "cap": "$t^2$ metres after $t$ seconds. *How fast at 1 s?*",
+   "head": {
+    "small": "The question",
+    "big": "How fast, right now?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "rd",
+      "type": "line",
+      "pts": [
+       [
+        200,
+        770
+       ],
+       [
+        1560,
+        770
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "car",
+      "type": "icon",
+      "name": "car",
+      "x": 280,
+      "y": 705,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.12,
+     "move",
+     {
+      "id": "car",
+      "x": 560
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "s(t)=t^2",
+      "x": 330,
+      "y": 460,
+      "size": 110,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "move",
+     {
+      "id": "car",
+      "x": 1100
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gauge",
+      "x": 1250,
+      "y": 430,
+      "size": 230,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Speed is distance over time. But in one single moment, no distance and no time go by. You'd get zero over zero.",
+   "cap": "One moment: $\\dfrac{0\\text{ metres}}{0\\text{ seconds}}$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\frac{\\text{distance}}{\\text{time}}",
+      "x": 400,
+      "y": 440,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "=\\frac{0}{0}",
+      "x": 670,
+      "y": 440,
+      "size": 100,
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So take a second moment, at two seconds. The car goes from one metre to four. That's three metres in one second.",
+   "cap": "From 1 s to 2 s: $\\dfrac{4-1}{2-1}=$ *3 m/s*",
+   "head": {
+    "small": "The idea",
+    "big": "Take a second point"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        200,
+        268.0
+       ],
+       [
+        200,
+        800
+       ],
+       [
+        1208.0,
+        800
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        200.0,
+        800.0
+       ],
+       [
+        218.7,
+        799.8
+       ],
+       [
+        237.4,
+        799.1
+       ],
+       [
+        256.2,
+        798.0
+       ],
+       [
+        274.9,
+        796.4
+       ],
+       [
+        293.6,
+        794.4
+       ],
+       [
+        312.4,
+        792.0
+       ],
+       [
+        331.1,
+        789.1
+       ],
+       [
+        349.8,
+        785.8
+       ],
+       [
+        368.5,
+        782.0
+       ],
+       [
+        387.2,
+        777.7
+       ],
+       [
+        406.0,
+        773.1
+       ],
+       [
+        424.7,
+        767.9
+       ],
+       [
+        443.4,
+        762.4
+       ],
+       [
+        462.1,
+        756.4
+       ],
+       [
+        480.9,
+        749.9
+       ],
+       [
+        499.6,
+        743.0
+       ],
+       [
+        518.3,
+        735.7
+       ],
+       [
+        537.1,
+        727.9
+       ],
+       [
+        555.8,
+        719.6
+       ],
+       [
+        574.5,
+        711.0
+       ],
+       [
+        593.2,
+        701.8
+       ],
+       [
+        612.0,
+        692.3
+       ],
+       [
+        630.7,
+        682.2
+       ],
+       [
+        649.4,
+        671.8
+       ],
+       [
+        668.1,
+        660.9
+       ],
+       [
+        686.9,
+        649.5
+       ],
+       [
+        705.6,
+        637.7
+       ],
+       [
+        724.3,
+        625.5
+       ],
+       [
+        743.0,
+        612.8
+       ],
+       [
+        761.8,
+        599.6
+       ],
+       [
+        780.5,
+        586.1
+       ],
+       [
+        799.2,
+        572.0
+       ],
+       [
+        817.9,
+        557.6
+       ],
+       [
+        836.6,
+        542.7
+       ],
+       [
+        855.4,
+        527.3
+       ],
+       [
+        874.1,
+        511.5
+       ],
+       [
+        892.8,
+        495.2
+       ],
+       [
+        911.6,
+        478.5
+       ],
+       [
+        930.3,
+        461.4
+       ],
+       [
+        949.0,
+        443.8
+       ],
+       [
+        967.7,
+        425.8
+       ],
+       [
+        986.5,
+        407.3
+       ],
+       [
+        1005.2,
+        388.4
+       ],
+       [
+        1023.9,
+        369.0
+       ],
+       [
+        1042.6,
+        349.2
+       ],
+       [
+        1061.4,
+        328.9
+       ],
+       [
+        1080.1,
+        308.2
+       ],
+       [
+        1098.8,
+        287.1
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "cl",
+      "type": "tex",
+      "tex": "s=t^2",
+      "x": 326.0,
+      "y": 430,
+      "size": 70,
+      "color": 0
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "1 s",
+      "x": 620,
+      "y": 860,
+      "size": 46,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "a",
+      "type": "shape",
+      "x": 620,
+      "y": 688,
+      "r": 14,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "b",
+      "type": "shape",
+      "x": 1040,
+      "y": 352,
+      "r": 14,
+      "fill": 1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2 s",
+      "x": 1040,
+      "y": 860,
+      "size": 46,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "d1",
+      "type": "line",
+      "pts": [
+       [
+        620,
+        688
+       ],
+       [
+        1040,
+        688
+       ]
+      ],
+      "color": "yellow",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "d2",
+      "type": "line",
+      "pts": [
+       [
+        1040,
+        688
+       ],
+       [
+        1040,
+        352
+       ]
+      ],
+      "color": "yellow",
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "m",
+      "type": "tex",
+      "tex": "\\frac{4-1}{2-1}=3",
+      "x": 1190,
+      "y": 520,
+      "size": 92
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1400,
+       500
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the picture, that's the slope of the line through both points. This line is called a secant. But three is only an average.",
+   "cap": "The *secant* goes through two points",
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "L",
+      "type": "poly",
+      "pts": [
+       [
+        460.4,
+        813.7
+       ],
+       [
+        1115.6,
+        289.5
+       ],
+       [
+        1115.6,
+        293.5
+       ],
+       [
+        460.4,
+        817.7
+       ]
+      ],
+      "color": 2,
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "se",
+      "type": "text",
+      "text": "secant",
+      "x": 1190,
+      "y": 690,
+      "size": 66,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now slide the second point closer. At one and a half, the slope is two point five. At one point one, it's two point one.",
+   "cap": "Slope: 3, then 2.5, then *2.1*",
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "d1",
+       "d2",
+       "n2"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "move",
+     {
+      "id": "b",
+      "x": 830.0,
+      "y": 548.0
+     }
+    ],
+    [
+     0.1,
+     "set",
+     {
+      "id": "L",
+      "flat": [
+       460.4,
+       792.4,
+       1115.6,
+       355.6,
+       1115.6,
+       359.6,
+       460.4,
+       796.4
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "m",
+      "tex": "\\frac{2.25-1}{1.5-1}=2.5"
+     }
+    ],
+    [
+     0.6,
+     "move",
+     {
+      "id": "b",
+      "x": 662.0,
+      "y": 664.5
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "L",
+      "flat": [
+       460.4,
+       775.4,
+       1115.6,
+       408.5,
+       1115.6,
+       412.5,
+       460.4,
+       779.4
+      ],
+      "dur": 1.2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "m",
+      "tex": "\\frac{1.21-1}{1.1-1}=2.1"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The two points melt together. The secant becomes the tangent, and its slope is two. So the speedometer shows two metres per second.",
+   "cap": "The *tangent* at 1 s has slope *2*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "b",
+      "x": 620,
+      "y": 688
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "L",
+      "flat": [
+       460.4,
+       771.1,
+       1115.6,
+       421.7,
+       1115.6,
+       425.7,
+       460.4,
+       775.1
+      ],
+      "dur": 1
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "T",
+      "type": "poly",
+      "pts": [
+       [
+        460.4,
+        771.1
+       ],
+       [
+        1115.6,
+        421.7
+       ],
+       [
+        1115.6,
+        425.7
+       ],
+       [
+        460.4,
+        775.1
+       ]
+      ],
+      "color": 3,
+      "fill": 1,
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "rm",
+     {
+      "id": [
+       "L"
+      ]
+     }
+    ],
+    [
+     0.32,
+     "set",
+     {
+      "id": "se",
+      "text": "tangent",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "m",
+      "tex": "\\text{slope }2"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "m",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now as a formula. The gap between the two points is called h. Take the slope over that gap, and let h go to zero. That's the derivative, f prime.",
+   "cap": "*Derivative*: slope over a gap $h$, then $h\\to0$",
+   "head": {
+    "small": "The rule",
+    "big": "The slope, with the gap going to 0"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "f'(x)=\\cssId{l}{\\lim_{h\\to0}}\\cssId{q}{\\frac{f(x+h)-f(x)}{h}}",
+      "x": 960,
+      "y": 560,
+      "size": 120,
+      "align": "center",
+      "hide": [
+       "l"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "hl",
+     {
+      "id": "r",
+      "part": "q",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "r",
+      "show": "l"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's do it for x squared. First put x plus h into the function, and take away the old value.",
+   "cap": "$f(x+h)$ means: *write $x+h$ instead of $x$*",
+   "head": {
+    "small": "The example",
+    "big": "The slope of $x^2$"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "e0",
+      "type": "tex",
+      "tex": "f(x)=x^2",
+      "x": 1290,
+      "y": 345,
+      "size": 84,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "e",
+      "type": "steps",
+      "lines": [
+       "\\frac{f(x+h)-f(x)}{h}&=\\frac{(x+h)^2-x^2}{h}",
+       "&=\\frac{x^2+2xh+h^2-x^2}{h}",
+       "&=\\frac{2xh+h^2}{h}",
+       "&=2x+h"
+      ],
+      "x": 200,
+      "y": 370,
+      "size": 66,
+      "lh": 0.42
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Multiply out: x squared, plus two x h, plus h squared. x squared minus x squared is gone.",
+   "cap": "$x^2-x^2$ is gone: *only terms with $h$ stay*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "e",
+      "n": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "e",
+      "n": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now both terms on top have an h. Divide by it. Two x plus h.",
+   "cap": "*Cancel the $h$*: $2x+h$",
+   "do": [
+    [
+     0.5,
+     "set",
+     {
+      "id": "e",
+      "n": 4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "e",
+      "line": 3,
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only now let h go to zero, and two x is left. At x equals one that's two, just like on the speedometer.",
+   "cap": "$h\\to0$:  $f'(x)=$ *$2x$*",
+   "gap": 1,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "f'(x)=2x",
+      "x": 1180,
+      "y": 700,
+      "size": 100,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "f'(1)=2",
+      "x": 1180,
+      "y": 830,
+      "size": 84,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: putting h equals zero in at the start. That's zero over zero, and it tells you nothing. Cancel the h first.",
+   "cap": "$h=0$ too early gives *$\\frac00$*. Cancel first.",
+   "head": {
+    "small": "Watch out",
+    "big": "Not too early, and not at a corner",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\frac{(x+0)^2-x^2}{0}=\\frac00",
+      "x": 960,
+      "y": 560,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And look at this corner. From the left the slope is minus one, from the right it's plus one. No single slope, so no derivative at zero.",
+   "cap": "$|x|$ has a *corner* at 0: no derivative there",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        460,
+        760
+       ],
+       [
+        1460,
+        760
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "k1",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        360
+       ],
+       [
+        960,
+        760
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "k2",
+      "type": "line",
+      "pts": [
+       [
+        960,
+        760
+       ],
+       [
+        1360,
+        360
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "kl",
+      "type": "tex",
+      "tex": "y=|x|",
+      "x": 960,
+      "y": 400,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "slope −1",
+      "x": 610,
+      "y": 600,
+      "size": 62,
+      "align": "right",
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "hl",
+     {
+      "id": "k1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "slope +1",
+      "x": 1310,
+      "y": 600,
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.58,
+     "hl",
+     {
+      "id": "k2",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: take the slope over a gap h, cancel the h, then let h go to zero. That gives you the slope, or the speed, at one single point.",
+   "cap": "Slope over $h$, *cancel $h$*, then $h\\to0$",
+   "head": {
+    "small": "Remember",
+    "big": "Two points melt into one",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  slope over a gap $h$",
+      "x": 330,
+      "y": 400,
+      "size": 76
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  cancel the $h$",
+      "x": 330,
+      "y": 550,
+      "size": 76
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  let $h$ go to 0",
+      "x": 330,
+      "y": 700,
+      "size": 76,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "The derivative is the slope of a curve at one point. You get it from the slope through two points by letting the second point slide into the first. For a distance, it is the speed at that moment.",
+  "remember": [
+   "f′(x) = lim (f(x + h) − f(x))/h for h → 0.",
+   "Tangent line at a: y = f(a) + f′(a)(x − a).",
+   "No derivative at a corner, a jump or a vertical tangent. Differentiable implies continuous, but not the other way round."
+  ],
+  "trap": "Putting h = 0 in before the h is cancelled. That is always 0/0.",
+  "check": {
+   "q": "Use the definition to find f′(x) for f(x) = x² − 3x.",
+   "a": "((x + h)² − 3(x + h) − x² + 3x)/h = (2xh + h² − 3h)/h = 2x + h − 3. Let h → 0: **f′(x) = 2x − 3**."
+  }
+ }
+}

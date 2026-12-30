@@ -97,5 +97,230 @@
    "48π"
   ],
   "why": "Square each radius first: π(4² − 1²) · 3 = 45π. You get 27π from (4 − 1)², and 48π if you forget the hole."
+ },
+ "Q1": {
+  "q": "What does a_n = (3n² + 5)/(6n² − n) do as n → ∞?",
+  "o": [
+   "It converges to 1/2",
+   "It diverges, because top and bottom go to ∞",
+   "It converges to 0, because n² below gets huge"
+  ],
+  "why": "Divide every piece by n²: (3 + 5/n²)/(6 − 1/n) → 3/6 = 1/2. Huge over huge says nothing yet, and the n² on top grows just as fast as the one below."
+ },
+ "Q2": {
+  "q": "a₁ = 2 and a_{n+1} = √(a_n + 12). You already showed that it is increasing and that 0 < a_n < 4. What is the limit?",
+  "o": [
+   "L = 4",
+   "L = −3",
+   "There is none, because the terms keep growing"
+  ],
+  "why": "It is monotone and bounded, so a limit exists. L² = L + 12 gives (L − 4)(L + 3) = 0, and only 4 fits to positive terms. Growing is fine: the terms never get past the ceiling."
+ },
+ "Q3": {
+  "q": "What is 12 + 3 + 3/4 + 3/16 + … ?",
+  "o": [
+   "16",
+   "4",
+   "There is no sum, because it never ends"
+  ],
+  "why": "Every term is the last one times r = 1/4, so the sum is 12/(1 − 1/4) = 12·(4/3) = 16. You get 4 if you take 3 as the first term. Endless is fine as long as |r| < 1."
+ },
+ "Q4": {
+  "q": "Does Σ (3n² + 1)/(n³ + 5n) converge? Look at the strongest parts.",
+  "o": [
+   "No, it does the same as Σ 1/n",
+   "Yes, it does the same as Σ 1/n²",
+   "Yes, because the terms go to 0"
+  ],
+  "why": "n²/n³ = 1/n, and a_n divided by 1/n goes to 3. So it does the same as Σ1/n: it diverges. Terms that go to 0 prove nothing."
+ },
+ "Q5": {
+  "q": "For Σ (x − 5)ⁿ/(n·3ⁿ) the ratio test gives R = 3. What is the interval of convergence?",
+  "o": [
+   "[2, 8)",
+   "(2, 8)",
+   "[−3, 3)"
+  ],
+  "why": "The centre is 5, so it goes from 2 to 8. At x = 8 you get Σ1/n, which diverges. At x = 2 you get Σ(−1)ⁿ/n, which converges, so 2 is in. (2, 8) forgets the ends, and [−3, 3) has the wrong centre."
+ },
+ "X2": {
+  "q": "a_n = (3n + 1)/(n + 2) = 3 − 5/(n + 2). Which sentence proves that a_n is increasing?",
+  "o": [
+   "n + 2 grows, so 5/(n + 2) shrinks, so we take away less each time",
+   "a₁ = 4/3, a₂ = 7/4 and a₃ = 2, so the terms get bigger",
+   "The limit is 3 and a₁ is smaller than 3, so it must go up"
+  ],
+  "why": "A proof needs a reason for every n. Three terms are only three terms, and a sequence can also jump up and down on its way to 3."
+ },
+ "F1": {
+  "q": "What is the domain of 1/√(x − 3)?",
+  "o": [
+   "x > 3",
+   "x ≥ 3",
+   "x ≠ 3"
+  ],
+  "why": "The root needs x − 3 ≥ 0, but it stands in the bottom, so it can't be 0: x − 3 > 0. With x ≥ 3 you would allow 1/√0. With x ≠ 3 you would allow x = 0, and √(−3) isn't a real number."
+ },
+ "F2": {
+  "q": "What is the inverse of f(x) = 5x − 2?",
+  "o": [
+   "(x + 2)/5",
+   "1/(5x − 2)",
+   "x/5 + 2"
+  ],
+  "why": "y = 5x − 2 gives x = (y + 2)/5. Test: f(1) = 3 and (3 + 2)/5 = 1. The second one is 1/f, not the inverse. In the last one the steps are undone in the wrong order: first add 2, then divide by 5."
+ },
+ "L1": {
+  "q": "f(x) = 2x for x < 1, f(1) = 8, f(x) = 3 − x for x > 1. What is the limit for x → 1?",
+  "o": [
+   "2",
+   "8",
+   "It does not exist"
+  ],
+  "why": "From the left 2·1 = 2, from the right 3 − 1 = 2. Both sides agree, so the limit is 2. The value 8 at the point doesn't matter."
+ },
+ "L2": {
+  "q": "What is the limit of (x² − 25)/(x − 5) for x → 5?",
+  "o": [
+   "10",
+   "0",
+   "It does not exist"
+  ],
+  "why": "It is 0/0, so rewrite: (x − 5)(x + 5)/(x − 5) = x + 5, and that goes to 10. 0/0 doesn't mean 0, and it doesn't mean that there is no limit."
+ },
+ "L3": {
+  "q": "Which asymptotes does f(x) = (4x + 1)/(2x − 6) have?",
+  "o": [
+   "y = 2 and x = 3",
+   "y = 3 and x = 2",
+   "y = 2 and x = −3"
+  ],
+  "why": "Far away, 4x/(2x) = 2, so y = 2. The bottom is 0 at x = 3, and the top is 13 there, so x = 3. The far-away line is always y = …, the wall is always x = …"
+ },
+ "L4": {
+  "q": "f(x) = x + 3 for x < 2 and f(x) = kx for x ≥ 2. Which k makes f continuous?",
+  "o": [
+   "k = 5/2",
+   "k = 5",
+   "k = 3/2"
+  ],
+  "why": "Put 2 into both pieces: 2 + 3 = 5 and 2k. So 2k = 5 and k = 5/2. With k = 5 you forgot to put the 2 into kx. With k = 3/2 you forgot the 2 in x + 3."
+ },
+ "L5": {
+  "q": "f is continuous, f(0) = 6 and f(2) = −1. What do you know for sure?",
+  "o": [
+   "f has a root between 0 and 2",
+   "f has exactly one root between 0 and 2",
+   "f(1) = 0"
+  ],
+  "why": "Plus at 0, minus at 2, no gap: it must cross 0 in between. But it may cross more than once, and the theorem doesn't tell you where."
+ },
+ "D1": {
+  "q": "Between x = 3 and x = 3 + h, the slope through two points of a curve is 6 + h. What is f′(3)?",
+  "o": [
+   "6",
+   "6 + h",
+   "It does not exist, because h = 0 gives 0/0"
+  ],
+  "why": "The h is already cancelled, so now you may let h go to 0, and 6 is left. 6 + h is still the average slope over the gap h."
+ },
+ "D2": {
+  "q": "What is the derivative of y = x⁴·eˣ?",
+  "o": [
+   "4x³·eˣ + x⁴·eˣ",
+   "4x³·eˣ",
+   "4x³·eˣ − x⁴·eˣ"
+  ],
+  "why": "Each factor gets its turn: (x⁴)′·eˣ plus x⁴·(eˣ)′. With only 4x³·eˣ you multiplied the two derivatives. The minus belongs to the quotient rule."
+ },
+ "D3": {
+  "q": "What is the derivative of y = (x² + 4)³?",
+  "o": [
+   "6x·(x² + 4)²",
+   "3·(x² + 4)²",
+   "3·(2x)²"
+  ],
+  "why": "Outside: 3·(x² + 4)², the inside stays. Then times the derivative of the inside, 2x. If you got 3·(x² + 4)², this last factor is missing."
+ },
+ "D4": {
+  "q": "You differentiate x·y³ by x. What do you get?",
+  "o": [
+   "y³ + 3x·y²·y′",
+   "3x·y²·y′",
+   "y³ + 3x·y²"
+  ],
+  "why": "It is a product, so there are two parts: 1·y³ and x·(y³)′. And (y³)′ = 3y²·y′, because y depends on x."
+ },
+ "D6": {
+  "q": "Estimate √9.06 with the tangent at a = 9.",
+  "o": [
+   "3.01",
+   "3.06",
+   "3.03"
+  ],
+  "why": "Height 3, slope 1/(2·3) = 1/6, step 0.06. So 3 + 0.06/6 = 3.01. With 3.06 you added the step without the slope. With 3.03 you used the slope 1/2."
+ },
+ "A4": {
+  "q": "Around x = 3 the signs of f′ are +, 0, +. What happens at x = 3?",
+  "o": [
+   "No maximum and no minimum, only a flat spot",
+   "A local maximum, because f′(3) = 0",
+   "A local minimum, because f′ is plus after it"
+  ],
+  "why": "The curve goes up, is flat for a moment, and goes up again. For a maximum or a minimum the sign of f′ has to change."
+ },
+ "I1": {
+  "q": "f′(x) = 6x² and f(0) = 5. What is f(x)?",
+  "o": [
+   "2x³ + 5",
+   "12x + 5",
+   "2x³"
+  ],
+  "why": "Go backwards: 6·x³/3 = 2x³, plus C. f(0) = 5 gives C = 5. With 12x you differentiated instead. 2x³ alone gives f(0) = 0, so the C is missing."
+ },
+ "I2": {
+  "q": "You put u = x² into ∫₀³ x·cos(x²) dx. What do you get?",
+  "o": [
+   "½ ∫₀⁹ cos u du",
+   "½ ∫₀³ cos u du",
+   "2 ∫₀⁹ cos u du"
+  ],
+  "why": "x dx is ½ du, and x = 3 gives u = 9. With 0 to 3 you kept the old limits. With the 2 in front you turned du = 2x dx round the wrong way."
+ },
+ "I3": {
+  "q": "f(x) = x on [0, 2], with two rectangles and right ends. What is the sum?",
+  "o": [
+   "3",
+   "2",
+   "1"
+  ],
+  "why": "The width is 1 and the heights are f(1) = 1 and f(2) = 2, so 1 + 2 = 3. You get 1 with the left ends 0 and 1. 2 is the exact area of the triangle, and right ends give more because f goes up."
+ },
+ "G3": {
+  "q": "What is the average value of f(x) = 3x² on [0, 4]?",
+  "o": [
+   "16",
+   "24",
+   "64"
+  ],
+  "why": "The area is 4³ = 64, and the length is 4, so 64/4 = 16. 24 is only the middle of the two end values 0 and 48. 64 is the area, not yet divided by the length."
+ },
+ "X1": {
+  "q": "Which method fits ∫ x²·e^(x³) dx?",
+  "o": [
+   "Substitution with u = x³",
+   "By parts with u = x²",
+   "By parts with u = e^(x³)"
+  ],
+  "why": "Inside the exponent is x³, and its derivative 3x² is there except for the number 3. By parts with u = x² needs an antiderivative of e^(x³), and there is no formula for that. With u = e^(x³) the new integral gets harder."
+ },
+ "X3": {
+  "q": "What is d/dx ∫ from x² to x³ of cos t dt?",
+  "o": [
+   "3x²·cos(x³) − 2x·cos(x²)",
+   "3x²·cos(x³)",
+   "cos(x³) − cos(x²)"
+  ],
+  "why": "Each limit goes in and is multiplied by its own derivative, top minus bottom. The second answer only counts the top wall. In the third one the speeds 3x² and 2x are missing."
  }
 }

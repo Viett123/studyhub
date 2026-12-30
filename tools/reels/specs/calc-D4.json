@@ -1,0 +1,909 @@
+{
+ "id": "calc-D4",
+ "course": "calc",
+ "topic": "D4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Implicit differentiation",
+ "part": null,
+ "end": {
+  "small": "Calculus D4",
+  "big": "Implicit differentiation",
+  "next": "Next: Taylor series"
+ },
+ "lines": [
+  {
+   "say": "How steep is this circle at the point three, four? You'd like to differentiate. But there's no y equals something. There's only this equation.",
+   "cap": "$x^2+y^2=25$: *where is $y=\\ldots$?*",
+   "head": {
+    "small": "The question",
+    "big": "How steep is a circle?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        151.4,
+        565
+       ],
+       [
+        788.6,
+        565
+       ]
+      ],
+      "color": "dim",
+      "width": 4
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "ay",
+      "type": "line",
+      "pts": [
+       [
+        470,
+        867.4
+       ],
+       [
+        470,
+        262.6
+       ]
+      ],
+      "color": "dim",
+      "width": 4
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "c",
+      "type": "shape",
+      "x": 470,
+      "y": 565,
+      "r": 270,
+      "fill": 0,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "p",
+      "type": "shape",
+      "x": 632,
+      "y": 349,
+      "r": 14,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "(3, 4)",
+      "x": 666,
+      "y": 335,
+      "size": 54,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "x^2+y^2=25",
+      "x": 900,
+      "y": 470,
+      "size": 110,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You could solve for y. But that gives you a root and two cases, and for many equations it doesn't work at all. So let's leave the equation alone.",
+   "cap": "$y=\\pm\\sqrt{25-x^2}$ is *not needed*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "y=\\pm\\sqrt{25-x^2}",
+      "x": 900,
+      "y": 640,
+      "size": 90
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "r"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Walk along the circle. When x changes, y has to change too, or you fall off. So y depends on x. There's an x hiding inside y.",
+   "cap": "$y$ depends on $x$: *$y=y(x)$*",
+   "head": {
+    "small": "The idea",
+    "big": "y hides an x"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r",
+       "pl"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "p",
+      "x": 632.0,
+      "y": 349.0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.10500000000000001,
+     "move",
+     {
+      "id": "p",
+      "x": 539.6,
+      "y": 304.1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.16,
+     "move",
+     {
+      "id": "p",
+      "x": 452.8,
+      "y": 295.5,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.21500000000000002,
+     "move",
+     {
+      "id": "p",
+      "x": 395.3,
+      "y": 305.5,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.27,
+     "move",
+     {
+      "id": "p",
+      "x": 375.8,
+      "y": 312.0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.325,
+     "move",
+     {
+      "id": "p",
+      "x": 395.3,
+      "y": 305.5,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.38,
+     "move",
+     {
+      "id": "p",
+      "x": 452.8,
+      "y": 295.5,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.435,
+     "move",
+     {
+      "id": "p",
+      "x": 539.6,
+      "y": 304.1,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.49,
+     "move",
+     {
+      "id": "p",
+      "x": 632.0,
+      "y": 349.0,
+      "dur": 0.5
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "$y$ depends on $x$",
+      "x": 900,
+      "y": 640,
+      "size": 74,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "d",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then y squared is a function inside a function, and you need the chain rule. The outside gives two y. The inside is y itself, so times y prime.",
+   "cap": "$(y^2)'=$ *$2y\\cdot y'$*, by the chain rule",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "(y^2)'=\\cssId{a}{2y}\\cssId{b}{\\,\\cdot\\,\\color{orange}{y'}}",
+      "x": 900,
+      "y": 670,
+      "size": 110,
+      "hide": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "k",
+      "show": "a"
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "k",
+      "show": "b"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "k",
+      "part": "b",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So here's the rule. Differentiate both sides by x, as always. But every time you differentiate a y, a y prime comes along.",
+   "cap": "Every $y$ brings a *$y'$*",
+   "head": {
+    "small": "The rule",
+    "big": "Both sides, then collect y'"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "ax",
+       "ay",
+       "c",
+       "p"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "x^2+y^2&=25",
+       "2x+2y\\cdot y'&=0",
+       "y'&=-\\frac xy"
+      ],
+      "x": 890,
+      "y": 360,
+      "size": 84,
+      "lh": 0.6
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "x squared gives two x. y squared gives two y times y prime. And twenty-five never changes, so it gives zero. Solve for y prime: minus x over y.",
+   "cap": "$2x+2y\\,y'=0$, so $y'=-\\dfrac xy$",
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put in three and four. The slope is minus three quarters. The circle goes down there, and the picture agrees.",
+   "cap": "At $(3,4)$: slope *$-\\frac34$*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "pl",
+      "type": "text",
+      "text": "(3, 4)",
+      "x": 666,
+      "y": 335,
+      "size": 54,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s4",
+      "type": "tex",
+      "tex": "=-\\frac34",
+      "x": 1580,
+      "y": 665,
+      "size": 84,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "t",
+      "type": "line",
+      "pts": [
+       [
+        491.6,
+        243.7
+       ],
+       [
+        826.4,
+        494.8
+       ]
+      ],
+      "color": 2,
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a harder one. Find y prime. Go through it term by term. x cubed gives three x squared.",
+   "cap": "*Term by term*, both sides",
+   "head": {
+    "small": "The example",
+    "big": "One term after the other"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "x^3+x^2y+4y^2=6",
+      "x": 960,
+      "y": 340,
+      "size": 92,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "term",
+        "derivative"
+       ],
+       [
+        "$x^3$",
+        "$3x^2$"
+       ],
+       [
+        "$x^2\\,y$",
+        "$2x\\,y+x^2\\,y'$"
+       ],
+       [
+        "$4y^2$",
+        "$8y\\,y'$"
+       ],
+       [
+        "$6$",
+        "$0$"
+       ]
+      ],
+      "x": 460,
+      "y": 400,
+      "size": 56,
+      "rowh": 90,
+      "colw": [
+       380,
+       620
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "x squared times y is a product. So each factor gets its turn: two x times y, plus x squared times y prime.",
+   "cap": "$(x^2y)'=2x\\,y+x^2\\,y'$: *product rule*",
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four y squared gives eight y times y prime. And six is a constant, so the right side is zero.",
+   "cap": "$(4y^2)'=$ *$8y\\,y'$*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now collect. The terms with y prime stay on the left, the others go to the right. Take y prime out, and divide.",
+   "cap": "*Collect $y'$*, take it out, divide",
+   "gap": 1.1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "3x^2+2xy+x^2y'+8y\\,y'&=0",
+       "x^2y'+8y\\,y'&=-3x^2-2xy",
+       "y'\\,(x^2+8y)&=-(3x^2+2xy)",
+       "y'&=-\\frac{3x^2+2xy}{x^2+8y}"
+      ],
+      "x": 170,
+      "y": 340,
+      "size": 74,
+      "lh": 0.55
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.93,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two slips cost points here. Two y without the y prime. And only one part for x squared y. It's a product, so you need two parts.",
+   "cap": "$y'$ forgotten, or the *product rule* forgotten",
+   "head": {
+    "small": "Watch out",
+    "big": "Two easy ways to lose points",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "w1",
+      "type": "tex",
+      "tex": "(y^2)'=2y",
+      "x": 250,
+      "y": 440,
+      "size": 92
+     }
+    ],
+    [
+     0.36,
+     "cross",
+     {
+      "id": "w1"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "g1",
+      "type": "tex",
+      "tex": "2y\\,y'",
+      "x": 1130,
+      "y": 440,
+      "size": 92,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w2",
+      "type": "tex",
+      "tex": "(x^2y)'=2x\\,y'",
+      "x": 250,
+      "y": 660,
+      "size": 92
+     }
+    ],
+    [
+     0.68,
+     "cross",
+     {
+      "id": "w2"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "g2",
+      "type": "tex",
+      "tex": "2x\\,y+x^2\\,y'",
+      "x": 1130,
+      "y": 660,
+      "size": 92,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: y hides an x. Differentiate both sides, write y prime behind every y you differentiate, then collect and solve.",
+   "cap": "Every $y$ brings a *$y'$*",
+   "head": {
+    "small": "Remember",
+    "big": "y hides an x",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  differentiate both sides by $x$",
+      "x": 330,
+      "y": 400,
+      "size": 74
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  every $y$ brings a $y'$",
+      "x": 330,
+      "y": 550,
+      "size": 74,
+      "color": 2
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "3.  collect $y'$ and divide",
+      "x": 330,
+      "y": 700,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 6,
+ "notes": {
+  "understand": "On a curve like a circle, y changes when x changes. So y is a function of x, and the chain rule adds y′ whenever you differentiate a y. You never have to solve for y.",
+  "remember": [
+   "(y²)′ = 2y·y′ and (xy)′ = y + x·y′.",
+   "Differentiate both sides, collect the terms with y′, take y′ out, divide.",
+   "Inverse function: (f⁻¹)′(b) = 1/f′(a) with b = f(a)."
+  ],
+  "trap": "Forgetting the y′, or using only one part for a product like x²y. Correct is 2xy + x²y′.",
+  "check": {
+   "q": "Find the slope of xy + y² = 6 at the point (1, 2).",
+   "a": "y + xy′ + 2yy′ = 0, so y′ = −y/(x + 2y). At (1, 2): **y′ = −2/5**."
+  }
+ }
+}

@@ -1,0 +1,1175 @@
+{
+ "id": "calc-L2",
+ "course": "calc",
+ "topic": "L2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Computing limits: 0/0",
+ "part": null,
+ "end": {
+  "small": "Calculus L2",
+  "big": "Computing limits: 0/0",
+  "next": "Next: asymptotes"
+ },
+ "lines": [
+  {
+   "say": "Put zero into this fraction. The top is zero. The root of one is one, minus one: the bottom is zero too. The calculator says error. So is there no answer?",
+   "cap": "At $x=0$: *0/0*",
+   "head": {
+    "small": "The question",
+    "big": "Zero over zero: what now?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\lim_{x\\to0}\\frac{x}{\\sqrt{1+3x}-1}",
+      "x": 620,
+      "y": 520,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "\\to\\ \\frac00",
+      "x": 1180,
+      "y": 520,
+      "size": 130,
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't stand on zero. Come close to it. At zero point one you get about zero point seven one. At zero point zero one, zero point six seven. It's heading somewhere.",
+   "cap": "Close to 0, the values *settle*",
+   "head": {
+    "small": "The idea",
+    "big": "The answer is hiding"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "z"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "move",
+     {
+      "id": "f",
+      "x": 960,
+      "y": 370,
+      "s": 0.75
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$x$",
+        "0.1",
+        "0.01",
+        "0.001"
+       ],
+       [
+        "value",
+        "0.7134",
+        "0.6716",
+        "0.6672"
+       ]
+      ],
+      "x": 360,
+      "y": 580,
+      "size": 60,
+      "rowh": 110,
+      "colw": [
+       240,
+       320,
+       320,
+       320
+      ],
+      "n": 2
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 1,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 2,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "col": 3,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And here's the picture. A smooth curve with one tiny hole. So zero over zero doesn't mean no answer. It means: I can't see it yet, rewrite me first.",
+   "cap": "0/0 means: *rewrite first*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        220,
+        800
+       ],
+       [
+        1572,
+        800
+       ]
+      ],
+      "color": "dim",
+      "width": 4
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "ay",
+      "type": "line",
+      "pts": [
+       [
+        480,
+        832
+       ],
+       [
+        480,
+        256
+       ]
+      ],
+      "color": "dim",
+      "width": 4
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c1",
+      "type": "line",
+      "pts": [
+       [
+        306.7,
+        666.7
+       ],
+       [
+        309.9,
+        648.3
+       ],
+       [
+        313.2,
+        640.7
+       ],
+       [
+        316.5,
+        634.9
+       ],
+       [
+        319.8,
+        630.0
+       ],
+       [
+        323.0,
+        625.7
+       ],
+       [
+        326.3,
+        621.8
+       ],
+       [
+        329.6,
+        618.2
+       ],
+       [
+        332.9,
+        614.8
+       ],
+       [
+        336.1,
+        611.7
+       ],
+       [
+        339.4,
+        608.7
+       ],
+       [
+        342.7,
+        605.9
+       ],
+       [
+        346.0,
+        603.2
+       ],
+       [
+        349.2,
+        600.6
+       ],
+       [
+        352.5,
+        598.1
+       ],
+       [
+        355.8,
+        595.7
+       ],
+       [
+        359.1,
+        593.4
+       ],
+       [
+        362.3,
+        591.1
+       ],
+       [
+        365.6,
+        588.9
+       ],
+       [
+        368.9,
+        586.8
+       ],
+       [
+        372.2,
+        584.7
+       ],
+       [
+        375.4,
+        582.7
+       ],
+       [
+        378.7,
+        580.7
+       ],
+       [
+        382.0,
+        578.8
+       ],
+       [
+        385.3,
+        576.9
+       ],
+       [
+        388.5,
+        575.0
+       ],
+       [
+        391.8,
+        573.2
+       ],
+       [
+        395.1,
+        571.4
+       ],
+       [
+        398.4,
+        569.7
+       ],
+       [
+        401.6,
+        568.0
+       ],
+       [
+        404.9,
+        566.3
+       ],
+       [
+        408.2,
+        564.6
+       ],
+       [
+        411.5,
+        563.0
+       ],
+       [
+        414.8,
+        561.4
+       ],
+       [
+        418.0,
+        559.8
+       ],
+       [
+        421.3,
+        558.2
+       ],
+       [
+        424.6,
+        556.7
+       ],
+       [
+        427.9,
+        555.2
+       ],
+       [
+        431.1,
+        553.7
+       ],
+       [
+        434.4,
+        552.2
+       ],
+       [
+        437.7,
+        550.7
+       ],
+       [
+        441.0,
+        549.3
+       ],
+       [
+        444.2,
+        547.9
+       ],
+       [
+        447.5,
+        546.5
+       ],
+       [
+        450.8,
+        545.1
+       ],
+       [
+        454.1,
+        543.7
+       ],
+       [
+        457.3,
+        542.4
+       ],
+       [
+        460.6,
+        541.0
+       ],
+       [
+        463.9,
+        539.7
+       ]
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c2",
+      "type": "line",
+      "pts": [
+       [
+        496.1,
+        527.3
+       ],
+       [
+        517.5,
+        519.6
+       ],
+       [
+        538.8,
+        512.4
+       ],
+       [
+        560.1,
+        505.4
+       ],
+       [
+        581.4,
+        498.8
+       ],
+       [
+        602.8,
+        492.4
+       ],
+       [
+        624.1,
+        486.2
+       ],
+       [
+        645.4,
+        480.3
+       ],
+       [
+        666.8,
+        474.5
+       ],
+       [
+        688.1,
+        468.9
+       ],
+       [
+        709.4,
+        463.4
+       ],
+       [
+        730.8,
+        458.1
+       ],
+       [
+        752.1,
+        452.9
+       ],
+       [
+        773.4,
+        447.9
+       ],
+       [
+        794.8,
+        442.9
+       ],
+       [
+        816.1,
+        438.1
+       ],
+       [
+        837.4,
+        433.4
+       ],
+       [
+        858.7,
+        428.7
+       ],
+       [
+        880.1,
+        424.2
+       ],
+       [
+        901.4,
+        419.7
+       ],
+       [
+        922.7,
+        415.3
+       ],
+       [
+        944.1,
+        411.0
+       ],
+       [
+        965.4,
+        406.7
+       ],
+       [
+        986.7,
+        402.6
+       ],
+       [
+        1008.1,
+        398.5
+       ],
+       [
+        1029.4,
+        394.4
+       ],
+       [
+        1050.7,
+        390.4
+       ],
+       [
+        1072.1,
+        386.5
+       ],
+       [
+        1093.4,
+        382.6
+       ],
+       [
+        1114.7,
+        378.8
+       ],
+       [
+        1136.0,
+        375.0
+       ],
+       [
+        1157.4,
+        371.3
+       ],
+       [
+        1178.7,
+        367.6
+       ],
+       [
+        1200.0,
+        364.0
+       ],
+       [
+        1221.4,
+        360.4
+       ],
+       [
+        1242.7,
+        356.8
+       ],
+       [
+        1264.0,
+        353.3
+       ],
+       [
+        1285.4,
+        349.8
+       ],
+       [
+        1306.7,
+        346.4
+       ],
+       [
+        1328.0,
+        343.0
+       ],
+       [
+        1349.4,
+        339.6
+       ],
+       [
+        1370.7,
+        336.3
+       ],
+       [
+        1392.0,
+        333.0
+       ],
+       [
+        1413.3,
+        329.8
+       ],
+       [
+        1434.7,
+        326.5
+       ],
+       [
+        1456.0,
+        323.3
+       ],
+       [
+        1477.3,
+        320.2
+       ],
+       [
+        1498.7,
+        317.0
+       ],
+       [
+        1520.0,
+        313.9
+       ]
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "h",
+      "type": "shape",
+      "x": 480,
+      "y": 533,
+      "r": 16,
+      "fill": 0,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.24,
+     "hl",
+     {
+      "id": "h",
+      "dur": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "?",
+      "x": 436,
+      "y": 519,
+      "size": 80,
+      "align": "right",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "fl",
+      "type": "tex",
+      "tex": "\\frac{x}{\\sqrt{1+3x}-1}",
+      "x": 1140,
+      "y": 640,
+      "size": 76,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An easy one first. At three, this is zero over zero. Why? Because the same zero hides in the top and in the bottom. Factor, and you see it: x minus three.",
+   "cap": "The *same zero* hides above and below",
+   "head": {
+    "small": "The rule",
+    "big": "Find the hidden zero, cancel it"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\frac{x^2+x-12}{x-3}",
+      "x": 260,
+      "y": 400,
+      "size": 88
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "z",
+      "type": "tex",
+      "tex": "\\to\\ \\frac00",
+      "x": 880,
+      "y": 400,
+      "size": 88,
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.68,
+     "rm",
+     {
+      "id": [
+       "f",
+       "z"
+      ]
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "\\frac{x^2+x-12}{x-3}&=\\frac{(x-3)(x+4)}{x-3}",
+       "&=x+4",
+       "&\\to 3+4=7"
+      ],
+      "x": 260,
+      "y": 400,
+      "size": 88,
+      "lh": 0.6
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Cancel it. That's allowed, because x comes close to three but never is three. Now put three in: seven.",
+   "cap": "$x\\neq3$, so you may *cancel*. $3+4=$ *7*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now our fraction. The zero sits behind a root, and you can't factor that. So get rid of the root.",
+   "cap": "A *root* minus a number: nothing to factor",
+   "head": {
+    "small": "The example",
+    "big": "Get rid of the root"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "\\frac{x}{\\sqrt{1+3x}-1}&=\\frac{x}{\\sqrt{1+3x}-1}\\cdot\\frac{\\sqrt{1+3x}+1}{\\sqrt{1+3x}+1}",
+       "&=\\frac{x\\,(\\sqrt{1+3x}+1)}{(1+3x)-1}",
+       "&=\\frac{x\\,(\\sqrt{1+3x}+1)}{3x}",
+       "&=\\frac{\\sqrt{1+3x}+1}{3}"
+      ],
+      "n": 0,
+      "x": 170,
+      "y": 320,
+      "size": 58,
+      "lh": 0.34
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\frac{x}{\\sqrt{1+3x}-1}",
+      "x": 170,
+      "y": 320,
+      "size": 58
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The trick: multiply top and bottom by the same thing, but with a plus. It's called the conjugate. Top and bottom are the same, so that's times one.",
+   "cap": "Multiply by the *conjugate*: the sign flips",
+   "do": [
+    [
+     0.12,
+     "rm",
+     {
+      "id": [
+       "f"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 1
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why does it help? Minus times plus gives a square minus a square. So the root goes away: one plus three x, minus one. That's three x.",
+   "cap": "$(\\sqrt{A}-1)(\\sqrt{A}+1)=A-1$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.3,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There's the hidden zero: x above, and x below. Cancel it. Put zero in: root of one plus one is two. Two thirds. That's what the table told us: zero point six six seven.",
+   "cap": "$\\dfrac{1+1}{3}=$ *$\\dfrac23$* $\\approx0.667$",
+   "gap": 1,
+   "do": [
+    [
+     0.12,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 1.5
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "\\to\\ \\frac23",
+      "x": 1200,
+      "y": 690,
+      "size": 110,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two things to avoid. Never write zero over zero equals zero. We've just seen two thirds, and seven. It can be anything.",
+   "cap": "0/0 is *not* 0",
+   "head": {
+    "small": "Watch out",
+    "big": "What 0/0 is not",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\frac00=0",
+      "x": 560,
+      "y": 500,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And five over zero is a different story. Only the bottom is zero, so nothing cancels. The values shoot off to plus or minus infinity.",
+   "cap": "$\\frac50$: nothing to cancel, it goes to $\\pm\\infty$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "v",
+      "type": "tex",
+      "tex": "\\frac50\\ \\to\\ \\pm\\infty",
+      "x": 1270,
+      "y": 500,
+      "size": 130,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "v",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: always put the number in first. Is it zero over zero? Then rewrite. Polynomials: factor. A root: use the conjugate. Cancel, and put the number in again.",
+   "cap": "0/0? *Rewrite, cancel, put in again*",
+   "head": {
+    "small": "Remember",
+    "big": "Rewrite first",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1.  put the number in",
+      "x": 330,
+      "y": 360,
+      "size": 74
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "2.  0/0?  Rewrite:",
+      "x": 330,
+      "y": 480,
+      "size": 74
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "polynomials: factor",
+      "x": 430,
+      "y": 580,
+      "size": 62,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "a root: conjugate",
+      "x": 430,
+      "y": 670,
+      "size": 62,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a5",
+      "type": "text",
+      "text": "3.  cancel, put it in again",
+      "x": 330,
+      "y": 790,
+      "size": 74
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "0/0 means that the same zero hides in the top and in the bottom. Rewrite the fraction until you can cancel it. Then you can put the number in.",
+  "remember": [
+   "Put the number in first. If there is no 0 in the bottom, you are done.",
+   "0/0: factor polynomials, use the conjugate for roots, make one fraction out of two.",
+   "sin x/x → 1 for x → 0."
+  ],
+  "trap": "Writing 0/0 = 0 or \"does not exist\". 0/0 is not an answer yet.",
+  "check": {
+   "q": "Find the limit of (√(4 + x) − 2)/x for x → 0.",
+   "a": "It is 0/0. Multiply top and bottom by √(4 + x) + 2: the top becomes (4 + x) − 4 = x. Cancel x: 1/(√(4 + x) + 2) → 1/(2 + 2) = **1/4**."
+  }
+ }
+}
