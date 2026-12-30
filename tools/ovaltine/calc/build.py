@@ -2,7 +2,7 @@
 exam lessons in content/calc.json. Run last, from the repo folder: python3 tools/ovaltine/calc/build.py   (needs sympy, about a minute)."""
 import json,re,sys; from pathlib import Path
 H=Path(__file__).resolve().parents[3]; sys.path.insert(0,str(Path(__file__).parent))
-import bank1,bank2; from dsl import Q,BAD
+import bank1,bank2; from dsl import Q,BAD; from stewart8 import source; from hints import HINTS
 if BAD: print(*BAD,sep='\n'); sys.exit('wrong answers')
 f=H/'content/ovaltine/calc.json'; raw=f.read_text('utf-8'); d=json.loads(raw)
 d['q']=[q for q in d['q'] if not q['id'].startswith('st-')]; d['chapters']=[c for c in d['chapters'] if not c.get('exam')]
@@ -10,7 +10,11 @@ idx={t['n']:i for i,t in enumerate(d['tp'])}
 for n,c in (('Taylor and Maclaurin series',0),('Improper integrals of Type 2',5)):
     if n not in idx: idx[n]=len(d['tp']); d['tp'].append({'n':n,'c':c})
 by={q['id']:q for q in d['q']}
+for q in d['q']: # where the deck's questions come from, with the numbers of the course book (8th edition)
+    m=re.match(r'c(\d)([ab]?)-s\d+',q['id'])
+    q['s']=source(q['id']) or (f'Lecture slides, chapter {m[1]}{m[2]}' if m else q['s'])
 for i in 'c5-s31 c5-s32 c5-s33 c5-s34 c5-s35 c5-h7.8-36 c5-h7.8-44 c5-h7.8-67'.split(): by[i]['g']=[idx['Improper integrals of Type 2']]; by[i].pop('b',None)
+for i in ('c4-s16','c4-s17'): by[i].pop('b',None); by[i]['t']=240 # the rule three times and a 0^0 limit are no basics
 by['c5-s34']['b']=1; base=len(d['chapters'])
 for k in range(1,5): d['chapters'].append({'name':f'Mock test {k}','exam':1,'n':10})
 T={'pick':30,'x':60,'set':60,'none':50}
@@ -33,9 +37,13 @@ for q in Q:
     z={'id':q['id'],'c':c,'q':html(esc(q['q'])),'a':ans(q),'e':[html(f'<b>{esc(a)}.</b> {esc(b)}') for a,b in q['steps']]+[f"<p><b>Careful:</b> {esc(q['trap'])}</p>"],'s':q['src'],'t':min(420,max(60,sum(T[p['s']['t']] for p in q['p'])+30)) if q['p'] else 150,'g':[idx[q['topic']]]}
     if q['p']: z['p']=[{k:v for k,v in p.items()} for p in q['p']]
     if q['basic'] and not q['mock']: z['b']=1
+    if q['id'] in ('st-m1-5','st-m1-10','st-m3-5'): z['r']=2 # another question since 30 Dec 2026: an old result doesn't count for it
     new.append(z)
 key=lambda z:(z['c'],int(z['id'].split('-')[-1]) if z['c']>=base else 0); d['q']+=sorted(new,key=key)
 for i,c in enumerate(d['chapters']): c['n']=sum(q['c']==i for q in d['q'])
+for t in d['tp']: t['h']=HINTS[t['n']] # used by "I'm stuck"
+for q in d['q']:
+    if q['id'] in ('st-6.8-19','st-6.8-24'): q['b']=1
 d['ex']=[idx[n] for n in ("L'Hôpital's rule","Newton's method",'Absolute maximum and minimum','Related rates',"Rolle's and Mean Value Theorems",'Taylor and Maclaurin series','Definite integrals','Derivative of an integral','Numerical integration','Improper integrals','Do improper integrals converge?','Area between curves','Volumes with discs and washers')]
 f.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+('\n' if raw.endswith('\n') else ''),'utf-8')
 # ---------- lessons: (worked example, {exercise: three hints})

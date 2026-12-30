@@ -4,6 +4,7 @@ import { getState, update, useAppState } from '../lib/store';
 import type { AppState } from '../lib/types';
 import { answeredToday, COURSES, GOAL, type CourseId, type Deck, type Outcome, type Q } from './data.ts';
 import { fresh, leave, main, next, pool, reviewNow, setFocus, settle, skip, status, topics, unseen, upgrade, type ArenaSave, type TopicState, type Turn } from './arena.ts';
+import { canClimb } from './climb.ts';
 import { Mug, type Mood } from './Mug';
 import { Question } from './Question';
 import { Beads, Row } from './Sprint';
@@ -62,6 +63,7 @@ export function Arena({ deck, course, exam, pickFocus, startReview }: { deck: De
     <Question key={k + q.id} deck={deck} q={q} course={course} exam={exam} onNext={() => advance()} onMark={onMark}
       arena={{ one: turn.kind === 'boss', help: turn.kind === 'boss' && !ended ? undefined : twice, onSkip: () => { update(st => skip(saved(st, course), turn, main(q))); advance(); },
         topic: m?.name, onOut: m ? () => { const g = m.i; update(st => leave(deck, saved(st, course), g)); advance(); setGone(g); } : undefined }} />
+    {mark === 'missed' && twice && canClimb(deck, m.i) && <p className="ar-climb"><span>Missed twice in a row. Easy questions first might help.</span><a className="btn sm" href={href(`/ovaltine/${course}/climb/${m.i}`)}>Climb this topic</a></p>}
     {ended && (news.length > 0 || beaten) && <div className="ar-news" role="status">
       {beaten && <p><b>{beaten === 'clean' ? 'Boss beaten.' : 'The boss wins this one.'}</b>{beaten !== 'clean' && 'It comes back as a review.'}</p>}
       {news.map(n => <p key={n}><b>Topic passed</b>{n}</p>)}</div>}
@@ -86,7 +88,7 @@ export function TopicMap({ deck, course }: { deck: Deck; course: CourseId }) {
   return <section className="ar-map"><h2 className="ov-sub">Topic map</h2><p className="ar-mapline">{n('passed')} of {t.length} topics passed{n('weak') ? `, ${n('weak')} to put right` : ''}{out.length ? `, ${out.length} left out` : ''}. A topic is passed once you get two different questions on it right on your own.</p>
     <div className="ar-tiles">{chs.map(c => <div key={c}><h3>{deck.chapters[c].name}</h3><ul>{every.filter(x => x.c === c).map(x => <li key={x.i}><button type="button" className={'s-' + (out.includes(x.i) ? 'out' : x.st) + (at === x.i ? ' on' : '')} title={x.name} aria-label={`${x.name}. ${out.includes(x.i) ? 'Left out' : SAY[x.st]}`} aria-pressed={at === x.i} onClick={() => setAt(at === x.i ? null : x.i)} /></li>)}</ul></div>)}</div>
     <p className="ov-key-line ar-key">{(['passed', 'started', 'weak', 'new'] as const).map(k => <span key={k}><i className={'s-' + k} />{SAY[k]}</span>)}{out.length > 0 && <span><i className="s-out" />Left out</span>}</p>
-    {cur && <div className="ar-pick"><div><b>{cur.name}</b><span>{off ? 'Left out of Arena' : SAY[cur.st]}. {cur.right} of {cur.all} question{cur.all === 1 ? '' : 's'} right on your own.</span></div><button type="button" className="btn sm" onClick={() => update(st => leave(deck, saved(st, course), cur.i, !off))}>{off ? 'Bring back into Arena' : 'Leave out of Arena'}</button><a className="btn sm" href={href(`/ovaltine/${course}/go/tp/${cur.i}`)}>Practise this topic</a></div>}</section>;
+    {cur && <div className="ar-pick"><div><b>{cur.name}</b><span>{off ? 'Left out of Arena' : SAY[cur.st]}. {cur.right} of {cur.all} question{cur.all === 1 ? '' : 's'} right on your own.</span></div><button type="button" className="btn sm" onClick={() => update(st => leave(deck, saved(st, course), cur.i, !off))}>{off ? 'Bring back into Arena' : 'Leave out of Arena'}</button>{canClimb(deck, cur.i) && <a className="btn sm" href={href(`/ovaltine/${course}/climb/${cur.i}`)}>Climb this topic</a>}<a className="btn sm" href={href(`/ovaltine/${course}/go/tp/${cur.i}`)}>Practise this topic</a></div>}</section>;
 }
 
 /** The big way in, on the course page and the Ovaltine home. */

@@ -163,7 +163,8 @@ class P {
     else {
       let x: N | null = null; let neg = false;
       while (this.is('-', '+') && !x) { if (this.c.t === '-') neg = !neg; this.i++; }
-      while (this.c && this.starts() && !(x && (FN.has(this.c.t) || this.is('(', '[')))) { const y = this.factor(); x = x ? mul(x, y) : y; }
+      // without brackets: sin 2x is sin(2x), but cos x·√(…) and ln x·½ are products, so a root or a fraction after a letter ends the argument
+      while (this.c && this.starts() && !(x && (FN.has(this.c.t) || this.is('(', '[') || (this.is('sqrt', 'frac') && [...vars(x)].some(v => v !== 'pi' && v !== 'e'))))) { const y = this.factor(); x = x ? mul(x, y) : y; }
       if (!x) throw new MathError(`What is inside ${f}?`);
       a = [neg ? { k: '-', a: x } : x];
     }

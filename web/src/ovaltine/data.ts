@@ -5,7 +5,7 @@ import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
 export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1; /** written answer: one line per mark */ w?: string[]; /** places on the cheat sheet: page, title, position, group, tip */ cs?: [number, string, string, string, string?][]; /** what the cheat sheet does not have */ csx?: string; /** exam papers: heading of the part this question belongs to */ pt?: string; /** video id, if not the topic's */ v?: string }
-export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string }[]; /** minutes for a practice paper */ min?: number; /** topics the lecturer listed for the final */ ex?: number[]; /** Arena: share of new questions that each of these kinds should have */ mix?: Partial<Record<KindId, number>> }
+export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string; /** how to start, for "I'm stuck" */ h?: string }[]; /** minutes for a practice paper */ min?: number; /** topics the lecturer listed for the final */ ex?: number[]; /** Arena: share of new questions that each of these kinds should have */ mix?: Partial<Record<KindId, number>> }
 export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' }, ics: { name: 'Intro CS', mono: 'CS', hue: 'amber' } } as const;
 export type CourseId = keyof typeof COURSES;
 export const isCourse = (x?: string): x is CourseId => !!x && x in COURSES;
@@ -78,7 +78,7 @@ export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {
     if (x === q || x.d || d.chapters[x.c].exam || no.has(x.id) || !x.p !== !q.p) return;
     const same = (x.k || []).filter(k => q.k?.includes(k)).length, kin = stem(x.id) === stem(q.id);
     if (q.k ? !same : x.c !== q.c || (!kin && Math.abs(i - at) > 12)) return; // must share a topic, or sit right next to it where topics are missing
-    const v = (kin ? 6 : 0) + (x.c === q.c ? 5 : 0) + same * 2 + (q.k && x.k?.[0] === q.k[0] ? 2 : 0) - (x.k ? (x.k.length - same) * .5 : 0) - (stateOf(s, x) ? 3 : 0) - Math.min(1, Math.abs(i - at) / 100);
+    const v = (kin ? 6 : 0) + (q.g && x.g?.[0] === q.g[0] ? 12 : 0) + (x.c === q.c ? 5 : 0) + same * 2 + (q.k && x.k?.[0] === q.k[0] ? 2 : 0) - (x.k ? (x.k.length - same) * .5 : 0) - (stateOf(s, x) ? 3 : 0) - Math.min(1, Math.abs(i - at) / 100);
     if (v > top) { top = v; best = x; }
   });
   return best;

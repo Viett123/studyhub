@@ -45,6 +45,7 @@ export interface AppState {
   notes?: Record<string, { text: string; done?: boolean }[]>;
   ov?: Record<string, CardState>;          // Ovaltine: key question id
   arena?: Record<string, import('../ovaltine/arena').ArenaSave>; // Ovaltine Arena: where the run stands, key course
+  climb?: Record<string, Record<string, import('../ovaltine/climb').ClimbSave>>; // Ovaltine Climb: how far, key course, then topic
   ovBest?: Record<string, number>;         // Ovaltine: best sprint, key course
   ovFlags?: { id: string; course: string; given: string; at: number }[]; // Ovaltine: "My answer is right"
   watched?: Record<string, number>; // videos watched to the end: key course:video id

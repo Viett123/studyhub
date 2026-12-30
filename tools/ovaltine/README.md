@@ -18,3 +18,9 @@ Arena's rules are at the top of `web/src/ovaltine/arena.ts` (`RULES`).
 
 ## Calculus: textbook questions for the final
 `tools/ovaltine/calc/` holds the Stewart questions from the lecturer's range (`bank1.py`, `bank2.py`) and Mock tests 1-4. Order: `build.mjs`, `topics.mjs`, `more.mjs`, `basics.mjs`, then `python3 tools/ovaltine/calc/build.py` last. It also writes the textbook example and two exercises into 11 lessons of `content/calc.json`, and can be run again safely. `sh tools/ovaltine/calc/check.sh` recomputes every answer and tests every answer box.
+
+`stewart8.py` turns the deck's numbers (from the 9th edition) into section, number and page of the course book, the 8th edition; `build.py` writes them as the source of every question. `hints.py` has one "how to start" hint per topic.
+
+## Climb and "I'm stuck"
+- **Climb** (`web/src/ovaltine/climb.ts` decides, `Climb.tsx` draws): `#/ovaltine/<course>/climb/<topic>`. Example, easy (the basics), medium, exam level. The order within a topic comes from time, steps, answers and length of the solution, so a new deck gets levels by itself. Progress is in `climb` of the saved state. Mock test questions never come up.
+- **I'm stuck** (`Question.tsx`): the topic's hint (`tp[i].h`) or the question's own hints, the first step, a similar question of the same topic, then step by step. Offered after 5 minutes. Any use counts as "with help".

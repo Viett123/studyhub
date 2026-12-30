@@ -204,7 +204,7 @@ export function checkPart(s: Spec, g: Given, qMath: string[] = []): Result {
       if (s.nc) { const a = evM(u, MATS), b = evM(c, MATS); if (a.every((x, i) => Math.abs(x - b[i]) < 1e-9)) return size(u) < size(c) - 2 && size(u) < 8 ? { ok: false, need: 'That is right, but it is not expanded yet.' } : { ok: true }; const w = same(u, c); return { ok: false, near: w.ok ? 'For matrices AB and BA are different, so you cannot combine them.' : w.near }; }
       if (s.deg) { const a = ev(u), b = ev(c); const inDeg = ut.some(x => x.t === 'circ') ? a * 180 / Math.PI : a; if (Math.abs(inDeg - b) < .06 || Math.abs(a - b * Math.PI / 180) < 1e-3) return { ok: true }; return { ok: false, near: Math.abs(((inDeg - b) % 360 + 360) % 360) < .06 ? 'Right direction, but give the angle between 0 and 360 degrees.' : undefined }; }
       if (s.dec && ut.some(x => x.t === 'sqrt' || x.t === '^')) return { ok: false, need: 'Give the decimal number here.' };
-      if (s.tol) { const a = ev(u), b = ev(c); return Math.abs(a - b) <= s.tol ? { ok: true, note: 'Read off a graph, so nearby values count too.' } : { ok: false }; }
+      if (s.tol) { const a = ev(u), b = ev(c); return Math.abs(a - b) <= s.tol ? { ok: true, note: s.dec ? 'Rounded values count.' : 'Values close to this one count too.' } : { ok: false }; }
       if (s.le) { const a = ev(u), b = ev(c); if (a > 0 && a < b * (1 - 1e-9)) return { ok: true, note: `This works. The largest possible value is ${b}.` }; }
       if (s.anti === 2) { const w = same(u, c, { anti: true }); if (w.need) return { ok: true }; return w; }
       const r: Result = same(u, c, { mod: s.mod, anti: !!s.anti });
