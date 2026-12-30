@@ -1,0 +1,1322 @@
+{
+ "id": "calc-I4",
+ "course": "calc",
+ "topic": "I4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The Fundamental Theorem",
+ "part": null,
+ "end": {
+  "small": "Calculus I4",
+  "big": "The Fundamental Theorem",
+  "next": "Next: numerical integration"
+ },
+ "lines": [
+  {
+   "say": "A tap gives four litres every minute. After three minutes you have twelve litres. Look: that's the area of this rectangle.",
+   "cap": "4 litres a minute, 3 minutes: *12 litres*",
+   "head": {
+    "small": "The question",
+    "big": "How much water came in?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 330,
+      "y": 800,
+      "unit": 72,
+      "xr": [
+       -0.4,
+       12.6
+      ],
+      "yr": [
+       -0.3,
+       7.3
+      ],
+      "grid": false,
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "lx",
+      "type": "text",
+      "text": "minutes",
+      "x": 1290,
+      "y": 815,
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "ly",
+      "type": "text",
+      "text": "litres per minute",
+      "x": 370,
+      "y": 282,
+      "size": 44,
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        512
+       ],
+       [
+        1140,
+        512
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "t3",
+      "type": "text",
+      "text": "3",
+      "x": 1140,
+      "y": 856,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "a",
+      "type": "poly",
+      "pts": [
+       [
+        330.0,
+        512
+       ],
+       [
+        1140.0,
+        512
+       ],
+       [
+        1140.0,
+        800
+       ],
+       [
+        330.0,
+        800
+       ]
+      ],
+      "color": 0,
+      "label": "$4\\cdot 3=12$",
+      "size": 72
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the tap opens more and more. Its rate is two t plus one. How much water comes in between minute one and minute three?",
+   "cap": "Rate $2t+1$: how much from minute *1* to minute *3*?",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a",
+       "c"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g",
+      "type": "line",
+      "pts": [
+       [
+        330.0,
+        728.0
+       ],
+       [
+        347.4,
+        718.7
+       ],
+       [
+        364.9,
+        709.4
+       ],
+       [
+        382.3,
+        700.1
+       ],
+       [
+        399.8,
+        690.8
+       ],
+       [
+        417.2,
+        681.5
+       ],
+       [
+        434.6,
+        672.2
+       ],
+       [
+        452.1,
+        662.9
+       ],
+       [
+        469.5,
+        653.6
+       ],
+       [
+        486.9,
+        644.3
+       ],
+       [
+        504.4,
+        635.0
+       ],
+       [
+        521.8,
+        625.7
+       ],
+       [
+        539.2,
+        616.4
+       ],
+       [
+        556.7,
+        607.1
+       ],
+       [
+        574.1,
+        597.8
+       ],
+       [
+        591.6,
+        588.5
+       ],
+       [
+        609.0,
+        579.2
+       ],
+       [
+        626.4,
+        569.9
+       ],
+       [
+        643.9,
+        560.6
+       ],
+       [
+        661.3,
+        551.3
+       ],
+       [
+        678.8,
+        542.0
+       ],
+       [
+        696.2,
+        532.7
+       ],
+       [
+        713.6,
+        523.4
+       ],
+       [
+        731.1,
+        514.1
+       ],
+       [
+        748.5,
+        504.8
+       ],
+       [
+        765.9,
+        495.5
+       ],
+       [
+        783.4,
+        486.2
+       ],
+       [
+        800.8,
+        476.9
+       ],
+       [
+        818.2,
+        467.6
+       ],
+       [
+        835.7,
+        458.3
+       ],
+       [
+        853.1,
+        449.0
+       ],
+       [
+        870.6,
+        439.7
+       ],
+       [
+        888.0,
+        430.4
+       ],
+       [
+        905.4,
+        421.1
+       ],
+       [
+        922.9,
+        411.8
+       ],
+       [
+        940.3,
+        402.5
+       ],
+       [
+        957.8,
+        393.2
+       ],
+       [
+        975.2,
+        383.9
+       ],
+       [
+        992.6,
+        374.6
+       ],
+       [
+        1010.1,
+        365.3
+       ],
+       [
+        1027.5,
+        356.0
+       ],
+       [
+        1044.9,
+        346.7
+       ],
+       [
+        1062.4,
+        337.4
+       ],
+       [
+        1079.8,
+        328.1
+       ],
+       [
+        1097.2,
+        318.8
+       ],
+       [
+        1114.7,
+        309.5
+       ],
+       [
+        1132.1,
+        300.2
+       ],
+       [
+        1149.6,
+        290.9
+       ],
+       [
+        1167.0,
+        281.6
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "gl",
+      "type": "text",
+      "text": "$2t+1$",
+      "x": 1190,
+      "y": 330,
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "1",
+      "x": 600,
+      "y": 856,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        600,
+        800
+       ],
+       [
+        600,
+        584
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        1140,
+        800
+       ],
+       [
+        1140,
+        296
+       ]
+      ],
+      "color": 2,
+      "width": 6
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take one very short moment. The rate hardly changes there, so the water is rate times a little time. That's one thin strip.",
+   "cap": "One short moment: *rate × time* = one thin strip",
+   "head": {
+    "small": "The idea",
+    "big": "Add up thin strips"
+   },
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "s3",
+      "type": "poly",
+      "pts": [
+       [
+        802.5,
+        458.0
+       ],
+       [
+        870.0,
+        458.0
+       ],
+       [
+        870.0,
+        800
+       ],
+       [
+        802.5,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.6
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 2
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       843.0,
+       600
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Put all the strips together and you get the area under the line. So adding up a rate gives the total change. That sum is the integral.",
+   "cap": "Adding up a rate gives the *total change*: the *integral*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.04,
+     "add",
+     {
+      "id": "s0",
+      "type": "poly",
+      "pts": [
+       [
+        600.0,
+        566.0
+       ],
+       [
+        667.5,
+        566.0
+       ],
+       [
+        667.5,
+        800
+       ],
+       [
+        600.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s1",
+      "type": "poly",
+      "pts": [
+       [
+        667.5,
+        530.0
+       ],
+       [
+        735.0,
+        530.0
+       ],
+       [
+        735.0,
+        800
+       ],
+       [
+        667.5,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s2",
+      "type": "poly",
+      "pts": [
+       [
+        735.0,
+        494.0
+       ],
+       [
+        802.5,
+        494.0
+       ],
+       [
+        802.5,
+        800
+       ],
+       [
+        735.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s4",
+      "type": "poly",
+      "pts": [
+       [
+        870.0,
+        422.0
+       ],
+       [
+        937.5,
+        422.0
+       ],
+       [
+        937.5,
+        800
+       ],
+       [
+        870.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.24000000000000002,
+     "add",
+     {
+      "id": "s5",
+      "type": "poly",
+      "pts": [
+       [
+        937.5,
+        386.0
+       ],
+       [
+        1005.0,
+        386.0
+       ],
+       [
+        1005.0,
+        800
+       ],
+       [
+        937.5,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.27999999999999997,
+     "add",
+     {
+      "id": "s6",
+      "type": "poly",
+      "pts": [
+       [
+        1005.0,
+        350.0
+       ],
+       [
+        1072.5,
+        350.0
+       ],
+       [
+        1072.5,
+        800
+       ],
+       [
+        1005.0,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "s7",
+      "type": "poly",
+      "pts": [
+       [
+        1072.5,
+        314.0
+       ],
+       [
+        1140.0,
+        314.0
+       ],
+       [
+        1140.0,
+        800
+       ],
+       [
+        1072.5,
+        800
+       ]
+      ],
+      "color": 2,
+      "fill": 0.4
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "i",
+      "type": "tex",
+      "tex": "\\int_1^3 (2t+1)\\,dt",
+      "x": 1520,
+      "y": 560,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How do you get it without strips? Let the right wall move. The area grows exactly as fast as the tap runs. So the derivative of the area is the height of the line.",
+   "cap": "The area grows as fast as the line is high: *area′ = height*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "i",
+       "w3",
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "ar",
+      "type": "poly",
+      "pts": [
+       [
+        600.0,
+        584.0
+       ],
+       [
+        681.0,
+        540.8
+       ],
+       [
+        681.0,
+        800
+       ],
+       [
+        600.0,
+        800
+       ]
+      ],
+      "color": 1,
+      "fill": 0.4,
+      "label": "$A$",
+      "size": 72
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "ar",
+      "flat": [
+       600.0,
+       584.0,
+       843.0,
+       454.4,
+       843.0,
+       800,
+       600.0,
+       800
+      ]
+     }
+    ],
+    [
+     0.45,
+     "set",
+     {
+      "id": "ar",
+      "flat": [
+       600.0,
+       584.0,
+       1005.0,
+       368.0,
+       1005.0,
+       800,
+       600.0,
+       800
+      ]
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "ar",
+      "flat": [
+       600.0,
+       584.0,
+       1140.0,
+       296.0,
+       1140.0,
+       800,
+       600.0,
+       800
+      ]
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "d",
+      "type": "tex",
+      "tex": "A'=2t+1",
+      "x": 1510,
+      "y": 560,
+      "size": 92,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "w3",
+      "type": "line",
+      "pts": [
+       [
+        1140,
+        800
+       ],
+       [
+        1140,
+        296
+       ]
+      ],
+      "color": "cyan",
+      "width": 9
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So go backwards. Find a function whose derivative is the rate: an antiderivative, big F. Then take the end value minus the start value.",
+   "cap": "*End value minus start value* of an antiderivative $F$",
+   "head": {
+    "small": "The rule",
+    "big": "The Fundamental Theorem"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "rule",
+      "type": "tex",
+      "tex": "\\int_a^b f(t)\\,dt\\;=\\;F(b)-F(a)",
+      "x": 960,
+      "y": 510,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "with  $F'=f$",
+      "x": 960,
+      "y": 710,
+      "size": 80,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "rule",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the tap. Which function has the derivative two t plus one? T squared plus t. Check it: two t, plus one.",
+   "cap": "$F(t)=t^2+t$, because $F'(t)=2t+1$",
+   "head": {
+    "small": "The example",
+    "big": "Two exam questions"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "\\int_1^3(2t+1)\\,dt\\;&=\\Big[\\,t^2+t\\,\\Big]_1^3",
+       "&=(9+3)-(1+1)",
+       "&=12-2=10"
+      ],
+      "x": 330,
+      "y": 370,
+      "size": 88,
+      "lh": 0.6
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At three: nine plus three, that's twelve. At one: two. Those two litres came before minute one, so take them away. Ten litres.",
+   "cap": "$F(3)-F(1)=12-2=$ *10 litres*",
+   "gap": 1,
+   "do": [
+    [
+     0.03,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second question looks harder: differentiate an integral with x in the limit. Good news: you don't integrate. The derivative is the height at the wall.",
+   "cap": "$\\frac{d}{dx}$ of an integral: take the *height at the wall*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "\\frac{d}{dx}\\int_1^{\\cssId{u}{x^2}}\\!\\sin t\\,dt",
+      "x": 960,
+      "y": 430,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "h",
+      "type": "tex",
+      "tex": "=\\;\\sin(x^2)",
+      "x": 640,
+      "y": 720,
+      "size": 110
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       800,
+       690
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But this wall stands at x squared, so it moves with speed two x. Height times speed: sine of x squared, times two x.",
+   "cap": "Height × speed of the wall: $\\sin(x^2)\\cdot$ *$2x$*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "q",
+      "part": "u",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "k",
+      "type": "tex",
+      "tex": "\\cdot\\;2x",
+      "x": 1150,
+      "y": 720,
+      "size": 110,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Most people forget that two x. Test it on an easy one: the integral of one, from zero to x squared. That's a rectangle with area x squared.",
+   "cap": "Test: a rectangle, $x^2$ wide and 1 high",
+   "head": {
+    "small": "Watch out",
+    "big": "The limit moves too",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "\\int_0^{x^2}\\!1\\,dt\\;=\\;x^2",
+      "x": 560,
+      "y": 455,
+      "size": 100,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "re",
+      "type": "poly",
+      "pts": [
+       [
+        1120,
+        340
+       ],
+       [
+        1620,
+        340
+       ],
+       [
+        1620,
+        510
+       ],
+       [
+        1120,
+        510
+       ]
+      ],
+      "color": 0,
+      "label": "area $x^2$",
+      "size": 60
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "rw",
+      "type": "tex",
+      "tex": "x^2",
+      "x": 1370,
+      "y": 585,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "rh",
+      "type": "tex",
+      "tex": "1",
+      "x": 1080,
+      "y": 448,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.76,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The derivative of x squared is two x. Without the chain rule you'd say one. Wrong.",
+   "cap": "Its derivative is $2x$, *not* 1",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "(x^2)'=2x",
+      "x": 560,
+      "y": 780,
+      "size": 92,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "(x^2)'=1",
+      "x": 1330,
+      "y": 780,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: numbers as limits? Antiderivative, end minus start. D over d x in front? Put the limit in, times the derivative of the limit.",
+   "cap": "$\\frac{d}{dx}$ in front: put the limit in, *times its derivative*",
+   "head": {
+    "small": "Remember",
+    "big": "Two questions, two moves",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "tex",
+      "tex": "\\int_a^b f\\,dt",
+      "x": 560,
+      "y": 430,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a2",
+      "type": "tex",
+      "tex": "F(b)-F(a)",
+      "x": 1230,
+      "y": 430,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b1",
+      "type": "tex",
+      "tex": "\\frac{d}{dx}\\int_a^{u(x)}\\! f\\,dt",
+      "x": 560,
+      "y": 710,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "f(u(x))\\cdot u'(x)",
+      "x": 1230,
+      "y": 710,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "The integral adds up a rate, so it gives the total change. The area grows as fast as the curve is high, so the area is an antiderivative of the curve.",
+  "remember": [
+   "∫ₐᵇ f(x) dx = F(b) − F(a) with F′ = f, if f is continuous on [a, b].",
+   "d/dx ∫ₐ^(u(x)) f(t) dt = f(u(x)) · u′(x). You don't integrate.",
+   "x in the lower limit: flip the limits first, that gives a minus sign."
+  ],
+  "trap": "Forgetting the derivative of the limit when the limit is x², 5x or sin x.",
+  "check": {
+   "q": "a) Evaluate ∫₁² (6x² − 2x) dx.  b) Find d/dx ∫₀^(5x) e^(t²) dt.",
+   "a": "a) F(x) = 2x³ − x², so F(2) − F(1) = 12 − 1 = **11**.  b) Put 5x in for t and multiply by 5: **5·e^(25x²)**."
+  }
+ }
+}

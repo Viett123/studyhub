@@ -1,1 +1,101 @@
-{"A5": {"q": "What is the limit of (e^(5x) − 1)/(2x) as x → 0?", "o": ["5/2", "1/2", "It does not exist, because it is 0/0"], "why": "It is 0/0, so compare the slopes: 5e^(5x) is 5 at x = 0, and 2x has slope 2. If you got 1/2, the factor 5 from the chain rule is missing."}}
+{
+ "A5": {
+  "q": "What is the limit of (e^(5x) − 1)/(2x) as x → 0?",
+  "o": [
+   "5/2",
+   "1/2",
+   "It does not exist, because it is 0/0"
+  ],
+  "why": "It is 0/0, so compare the slopes: 5e^(5x) is 5 at x = 0, and 2x has slope 2. If you got 1/2, the factor 5 from the chain rule is missing."
+ },
+ "A6": {
+  "q": "Newton's method on f(x) = x² − 3, start x = 2. What is the next x?",
+  "o": [
+   "1.75",
+   "2.25",
+   "0.25"
+  ],
+  "why": "f(2) = 1 and f′(2) = 4, so 2 − 1/4 = 1.75. With 2.25 you added the step instead of taking it away. 0.25 is only the step."
+ },
+ "A2": {
+  "q": "f(x) = x² − 2x on [0, 4]. Where is the largest value?",
+  "o": [
+   "At x = 4",
+   "At x = 1, because f′(1) = 0",
+   "There is none, because the only critical number is a minimum"
+  ],
+  "why": "Compare f(0) = 0, f(1) = −1 and f(4) = 8. The largest is at the end x = 4. x = 1 is the lowest point."
+ },
+ "A1": {
+  "q": "A square grows: its side x gets longer by 3 cm/s. How fast does the area grow when x = 5 cm?",
+  "o": [
+   "30 cm²/s",
+   "9 cm²/s",
+   "0 cm²/s"
+  ],
+  "why": "A = x², so A′ = 2x·x′ = 2·5·3 = 30. You get 0 if you put in x = 5 before you differentiate."
+ },
+ "A3": {
+  "q": "f(x) = x² on [1, 5]. Which c does the Mean Value Theorem promise?",
+  "o": [
+   "c = 3",
+   "c = 6",
+   "c = 0"
+  ],
+  "why": "Average slope: (25 − 1)/4 = 6. Then 2c = 6, so c = 3. 6 is the slope and not c. For c = 0 you set the slope to 0, but the heights at the ends are different."
+ },
+ "D5": {
+  "q": "What is the x³ term in the Maclaurin series of e^(2x)?",
+  "o": [
+   "(4/3)x³",
+   "8x³",
+   "(1/3)x³"
+  ],
+  "why": "Put 2x into the series: (2x)³/3! = 8x³/6 = (4/3)x³. With 8x³ the factorial is missing, and with (1/3)x³ the 2 wasn't cubed."
+ },
+ "I4": {
+  "q": "What is d/dx ∫₂^(x³) cos t dt?",
+  "o": [
+   "3x² · cos(x³)",
+   "cos(x³)",
+   "cos(x³) − cos(2)"
+  ],
+  "why": "Put x³ in for t, then multiply by its derivative 3x², because the wall at x³ moves. cos(x³) alone forgets that factor. End minus start is for the integral, not for its derivative."
+ },
+ "I5": {
+  "q": "f has the heights 2, 3, 5 at x = 0, 1, 2. What does the trapezoidal rule give with n = 2?",
+  "o": [
+   "6.5",
+   "10",
+   "13"
+  ],
+  "why": "The width is 1 and the ends count once: ½ · (2 + 2·3 + 5) = 6.5. You get 10 if you double the ends too, and 13 if you forget the half."
+ },
+ "I6": {
+  "q": "What is ∫₅^∞ 1/x² dx?",
+  "o": [
+   "1/5",
+   "−1/5",
+   "It diverges: the strip never ends"
+  ],
+  "why": "Up to t the area is −1/t + 1/5, and 1/t goes to 0, so 1/5 is left. The start value −1/5 is taken away, so the sign becomes plus. An endless strip can still have a finite area."
+ },
+ "G1": {
+  "q": "Which integral gives the area between y = x² and y = 3x?",
+  "o": [
+   "∫₀³ (3x − x²) dx",
+   "∫₀³ (x² − 3x) dx",
+   "∫₀⁹ (3x − x²) dx"
+  ],
+  "why": "They meet at x = 0 and x = 3, and at x = 1 the line is on top (3 > 1). Bottom minus top gives a negative answer. The 9 is the height of the meeting point, but the limits are x-values."
+ },
+ "G2": {
+  "q": "The region between y = 4 and y = 1, for 0 ≤ x ≤ 3, spins round the x-axis. What is its volume?",
+  "o": [
+   "45π",
+   "27π",
+   "48π"
+  ],
+  "why": "Square each radius first: π(4² − 1²) · 3 = 45π. You get 27π from (4 − 1)², and 48π if you forget the hole."
+ }
+}

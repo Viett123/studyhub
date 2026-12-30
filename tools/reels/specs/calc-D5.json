@@ -1,0 +1,1614 @@
+{
+ "id": "calc-D5",
+ "course": "calc",
+ "topic": "D5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Taylor and Maclaurin series",
+ "part": null,
+ "end": {
+  "small": "Calculus D5",
+  "big": "Taylor and Maclaurin series",
+  "next": "Next: definite integrals"
+ },
+ "lines": [
+  {
+   "say": "What is e to the zero point one? You have no calculator, only plus and times. Can you do it?",
+   "cap": "$e^{0.1}$ with only $+$ and $\\times$",
+   "head": {
+    "small": "The question",
+    "big": "e to a power, by hand"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "e^{0.1}=\\;?",
+      "x": 960,
+      "y": 570,
+      "size": 190,
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "o",
+      "type": "text",
+      "text": "only  $+$  and  $\\times$",
+      "x": 960,
+      "y": 780,
+      "size": 72,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes. One plus zero point one, plus zero point zero zero five. That's one point one zero five. And the calculator says one point one zero five one seven.",
+   "cap": "$1+0.1+0.005=$ *1.105*. Calculator: 1.10517",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "o"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "move",
+     {
+      "id": "q",
+      "x": 960,
+      "y": 430
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "tex",
+      "tex": "1+0.1+0.005=1.105",
+      "x": 960,
+      "y": 620,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "k",
+      "type": "text",
+      "text": "calculator:  $1.10517\\ldots$",
+      "x": 960,
+      "y": 770,
+      "size": 68,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Where do these numbers come from? This is e to the x. We build a simple copy of it, and we only look at one point: x equals zero.",
+   "cap": "Copy the curve, looking only at $x=0$",
+   "head": {
+    "small": "The idea",
+    "big": "Copy the curve at one point"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        369.0,
+        850
+       ],
+       [
+        1044.0,
+        850
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "ay",
+      "type": "line",
+      "pts": [
+       [
+        720,
+        870
+       ],
+       [
+        720,
+        242.5
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e",
+      "type": "line",
+      "pts": [
+       [
+        396.0,
+        837.8
+       ],
+       [
+        406.9,
+        836.7
+       ],
+       [
+        417.8,
+        835.6
+       ],
+       [
+        428.7,
+        834.4
+       ],
+       [
+        439.6,
+        833.1
+       ],
+       [
+        450.6,
+        831.7
+       ],
+       [
+        461.5,
+        830.1
+       ],
+       [
+        472.4,
+        828.4
+       ],
+       [
+        483.3,
+        826.6
+       ],
+       [
+        494.2,
+        824.7
+       ],
+       [
+        505.1,
+        822.5
+       ],
+       [
+        516.0,
+        820.2
+       ],
+       [
+        527.0,
+        817.7
+       ],
+       [
+        537.9,
+        815.0
+       ],
+       [
+        548.8,
+        812.0
+       ],
+       [
+        559.7,
+        808.8
+       ],
+       [
+        570.6,
+        805.4
+       ],
+       [
+        581.5,
+        801.6
+       ],
+       [
+        592.4,
+        797.5
+       ],
+       [
+        603.3,
+        793.1
+       ],
+       [
+        614.2,
+        788.3
+       ],
+       [
+        625.2,
+        783.1
+       ],
+       [
+        636.1,
+        777.5
+       ],
+       [
+        647.0,
+        771.4
+       ],
+       [
+        657.9,
+        764.8
+       ],
+       [
+        668.8,
+        757.6
+       ],
+       [
+        679.7,
+        749.8
+       ],
+       [
+        690.6,
+        741.4
+       ],
+       [
+        701.5,
+        732.2
+       ],
+       [
+        712.5,
+        722.3
+       ],
+       [
+        723.4,
+        711.6
+       ],
+       [
+        734.3,
+        699.9
+       ],
+       [
+        745.2,
+        687.3
+       ],
+       [
+        756.1,
+        673.6
+       ],
+       [
+        767.0,
+        658.7
+       ],
+       [
+        777.9,
+        642.6
+       ],
+       [
+        788.9,
+        625.2
+       ],
+       [
+        799.8,
+        606.3
+       ],
+       [
+        810.7,
+        585.7
+       ],
+       [
+        821.6,
+        563.5
+       ],
+       [
+        832.5,
+        539.4
+       ],
+       [
+        843.4,
+        513.2
+       ],
+       [
+        854.3,
+        484.9
+       ],
+       [
+        865.2,
+        454.1
+       ],
+       [
+        876.1,
+        420.8
+       ],
+       [
+        887.1,
+        384.7
+       ],
+       [
+        898.0,
+        345.5
+       ],
+       [
+        908.9,
+        303.0
+       ],
+       [
+        919.8,
+        257.0
+       ]
+      ],
+      "color": 0,
+      "width": 10,
+      "over": true
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "el",
+      "type": "tex",
+      "tex": "e^x",
+      "x": 938.7,
+      "y": 283.0,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "p",
+      "type": "shape",
+      "x": 720,
+      "y": 715,
+      "r": 15,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First copy the height. That's one. Then copy the slope as well. That's also one, so you get one plus x, the tangent. Close to zero that's already good.",
+   "cap": "Same height, same slope: $1+x$",
+   "do": [
+    [
+     0.04,
+     "add",
+     {
+      "id": "t0",
+      "type": "line",
+      "pts": [
+       [
+        396.0,
+        715
+       ],
+       [
+        407.3,
+        715
+       ],
+       [
+        418.5,
+        715
+       ],
+       [
+        429.8,
+        715
+       ],
+       [
+        441.0,
+        715
+       ],
+       [
+        452.2,
+        715
+       ],
+       [
+        463.5,
+        715
+       ],
+       [
+        474.8,
+        715
+       ],
+       [
+        486.0,
+        715
+       ],
+       [
+        497.2,
+        715
+       ],
+       [
+        508.5,
+        715
+       ],
+       [
+        519.8,
+        715
+       ],
+       [
+        531.0,
+        715
+       ],
+       [
+        542.2,
+        715
+       ],
+       [
+        553.5,
+        715
+       ],
+       [
+        564.8,
+        715
+       ],
+       [
+        576.0,
+        715
+       ],
+       [
+        587.2,
+        715
+       ],
+       [
+        598.5,
+        715
+       ],
+       [
+        609.8,
+        715
+       ],
+       [
+        621.0,
+        715
+       ],
+       [
+        632.2,
+        715
+       ],
+       [
+        643.5,
+        715
+       ],
+       [
+        654.8,
+        715
+       ],
+       [
+        666.0,
+        715
+       ],
+       [
+        677.2,
+        715
+       ],
+       [
+        688.5,
+        715
+       ],
+       [
+        699.8,
+        715
+       ],
+       [
+        711.0,
+        715
+       ],
+       [
+        722.2,
+        715
+       ],
+       [
+        733.5,
+        715
+       ],
+       [
+        744.8,
+        715
+       ],
+       [
+        756.0,
+        715
+       ],
+       [
+        767.2,
+        715
+       ],
+       [
+        778.5,
+        715
+       ],
+       [
+        789.8,
+        715
+       ],
+       [
+        801.0,
+        715
+       ],
+       [
+        812.2,
+        715
+       ],
+       [
+        823.5,
+        715
+       ],
+       [
+        834.8,
+        715
+       ],
+       [
+        846.0,
+        715
+       ],
+       [
+        857.2,
+        715
+       ],
+       [
+        868.5,
+        715
+       ],
+       [
+        879.8,
+        715
+       ],
+       [
+        891.0,
+        715
+       ],
+       [
+        902.2,
+        715
+       ],
+       [
+        913.5,
+        715
+       ],
+       [
+        924.8,
+        715
+       ],
+       [
+        936.0,
+        715
+       ]
+      ],
+      "color": 1,
+      "width": 6,
+      "over": true
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "height: $1$",
+      "x": 1150,
+      "y": 380,
+      "size": 62,
+      "color": 1
+     }
+    ],
+    [
+     0.36,
+     "rm",
+     {
+      "id": [
+       "t0"
+      ]
+     }
+    ],
+    [
+     0.37,
+     "add",
+     {
+      "id": "t1",
+      "type": "line",
+      "pts": [
+       [
+        585.0,
+        850.0
+       ],
+       [
+        594.3,
+        840.7
+       ],
+       [
+        603.6,
+        831.4
+       ],
+       [
+        612.8,
+        822.2
+       ],
+       [
+        622.1,
+        812.9
+       ],
+       [
+        631.4,
+        803.6
+       ],
+       [
+        640.7,
+        794.3
+       ],
+       [
+        650.0,
+        785.0
+       ],
+       [
+        659.2,
+        775.8
+       ],
+       [
+        668.5,
+        766.5
+       ],
+       [
+        677.8,
+        757.2
+       ],
+       [
+        687.1,
+        747.9
+       ],
+       [
+        696.4,
+        738.6
+       ],
+       [
+        705.7,
+        729.3
+       ],
+       [
+        714.9,
+        720.1
+       ],
+       [
+        724.2,
+        710.8
+       ],
+       [
+        733.5,
+        701.5
+       ],
+       [
+        742.8,
+        692.2
+       ],
+       [
+        752.1,
+        682.9
+       ],
+       [
+        761.3,
+        673.7
+       ],
+       [
+        770.6,
+        664.4
+       ],
+       [
+        779.9,
+        655.1
+       ],
+       [
+        789.2,
+        645.8
+       ],
+       [
+        798.5,
+        636.5
+       ],
+       [
+        807.8,
+        627.2
+       ],
+       [
+        817.0,
+        618.0
+       ],
+       [
+        826.3,
+        608.7
+       ],
+       [
+        835.6,
+        599.4
+       ],
+       [
+        844.9,
+        590.1
+       ],
+       [
+        854.2,
+        580.8
+       ],
+       [
+        863.4,
+        571.6
+       ],
+       [
+        872.7,
+        562.3
+       ],
+       [
+        882.0,
+        553.0
+       ],
+       [
+        891.3,
+        543.7
+       ],
+       [
+        900.6,
+        534.4
+       ],
+       [
+        909.8,
+        525.2
+       ],
+       [
+        919.1,
+        515.9
+       ],
+       [
+        928.4,
+        506.6
+       ],
+       [
+        937.7,
+        497.3
+       ],
+       [
+        947.0,
+        488.0
+       ],
+       [
+        956.2,
+        478.8
+       ],
+       [
+        965.5,
+        469.5
+       ],
+       [
+        974.8,
+        460.2
+       ],
+       [
+        984.1,
+        450.9
+       ],
+       [
+        993.4,
+        441.6
+       ],
+       [
+        1002.7,
+        432.3
+       ],
+       [
+        1011.9,
+        423.1
+       ],
+       [
+        1021.2,
+        413.8
+       ],
+       [
+        1030.5,
+        404.5
+       ]
+      ],
+      "color": 2,
+      "width": 6,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "sl",
+      "type": "text",
+      "text": "slope: $x$",
+      "x": 1150,
+      "y": 490,
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then copy the bend too. The bend is the second derivative. Now the copy hugs the curve much longer. And every extra derivative makes it hug even longer.",
+   "cap": "Same *bend* too: $1+x+\\dfrac{x^2}{2}$",
+   "gap": 0.9,
+   "do": [
+    [
+     0.12,
+     "rm",
+     {
+      "id": [
+       "t1"
+      ]
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "t2",
+      "type": "line",
+      "pts": [
+       [
+        396.0,
+        650.2
+       ],
+       [
+        407.4,
+        665.7
+       ],
+       [
+        418.8,
+        680.2
+       ],
+       [
+        430.2,
+        693.7
+       ],
+       [
+        441.6,
+        706.3
+       ],
+       [
+        453.0,
+        717.9
+       ],
+       [
+        464.3,
+        728.6
+       ],
+       [
+        475.7,
+        738.3
+       ],
+       [
+        487.1,
+        747.0
+       ],
+       [
+        498.5,
+        754.8
+       ],
+       [
+        509.9,
+        761.6
+       ],
+       [
+        521.3,
+        767.5
+       ],
+       [
+        532.7,
+        772.4
+       ],
+       [
+        544.1,
+        776.3
+       ],
+       [
+        555.5,
+        779.3
+       ],
+       [
+        566.9,
+        781.3
+       ],
+       [
+        578.2,
+        782.3
+       ],
+       [
+        589.6,
+        782.4
+       ],
+       [
+        601.0,
+        781.5
+       ],
+       [
+        612.4,
+        779.7
+       ],
+       [
+        623.8,
+        776.9
+       ],
+       [
+        635.2,
+        773.2
+       ],
+       [
+        646.6,
+        768.4
+       ],
+       [
+        658.0,
+        762.8
+       ],
+       [
+        669.4,
+        756.1
+       ],
+       [
+        680.8,
+        748.5
+       ],
+       [
+        692.2,
+        740.0
+       ],
+       [
+        703.5,
+        730.5
+       ],
+       [
+        714.9,
+        720.0
+       ],
+       [
+        726.3,
+        708.5
+       ],
+       [
+        737.7,
+        696.1
+       ],
+       [
+        749.1,
+        682.8
+       ],
+       [
+        760.5,
+        668.4
+       ],
+       [
+        771.9,
+        653.1
+       ],
+       [
+        783.3,
+        636.9
+       ],
+       [
+        794.7,
+        619.7
+       ],
+       [
+        806.1,
+        601.5
+       ],
+       [
+        817.5,
+        582.4
+       ],
+       [
+        828.8,
+        562.3
+       ],
+       [
+        840.2,
+        541.2
+       ],
+       [
+        851.6,
+        519.2
+       ],
+       [
+        863.0,
+        496.2
+       ],
+       [
+        874.4,
+        472.3
+       ],
+       [
+        885.8,
+        447.4
+       ],
+       [
+        897.2,
+        421.5
+       ],
+       [
+        908.6,
+        394.7
+       ],
+       [
+        920.0,
+        366.9
+       ],
+       [
+        931.4,
+        338.2
+       ],
+       [
+        942.8,
+        308.5
+       ]
+      ],
+      "color": 3,
+      "width": 7,
+      "over": true
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "bend: $\\frac{x^2}{2}$",
+      "x": 1150,
+      "y": 610,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t2",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But why over two? Differentiate x squared twice, and you get two, not one. So you divide by two. x cubed gives six, so divide by six.",
+   "cap": "$x^2\\to2x\\to$ *2*, so divide by 2",
+   "head": {
+    "small": "The rule",
+    "big": "Divide by n factorial"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a",
+      "type": "tex",
+      "tex": "x^2\\;\\to\\;2x\\;\\to\\;2",
+      "x": 250,
+      "y": 420,
+      "size": 88
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a2",
+      "type": "tex",
+      "tex": "\\frac{x^2}{2!}",
+      "x": 1350,
+      "y": 430,
+      "size": 88,
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "x^3\\;\\to\\;3x^2\\;\\to\\;6x\\;\\to\\;6",
+      "x": 250,
+      "y": 670,
+      "size": 88
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "b2",
+      "type": "tex",
+      "tex": "\\frac{x^3}{3!}",
+      "x": 1350,
+      "y": 680,
+      "size": 88,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two is two factorial, six is three factorial. So every term is a derivative, over n factorial, times a power of x minus a.",
+   "cap": "derivative at $a$, over $n!$, times $(x-a)^n$",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}\\,(x-a)^n",
+      "x": 960,
+      "y": 550,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "[a] is the point where you copy. If that point is zero, it's called a Maclaurin series.",
+   "cap": "$a$: the point you copy at. $a=0$: *Maclaurin*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "$a=0$:  Maclaurin series",
+      "x": 960,
+      "y": 800,
+      "size": 70,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam there are two ways. Way one, a table. For e to the x, every derivative is e to the x, and at zero that's always one. Divide by the factorials, done.",
+   "cap": "Way 1: *a table of derivatives*",
+   "head": {
+    "small": "The example",
+    "big": "Two ways to a series"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$n$",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "derivative at 0",
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "divided by $n!$",
+        "$1$",
+        "$x$",
+        "$x^2/2$",
+        "$x^3/6$"
+       ]
+      ],
+      "x": 200,
+      "y": 300,
+      "size": 58,
+      "rowh": 120,
+      "colw": [
+       480,
+       210,
+       210,
+       230,
+       230
+      ],
+      "n": 1,
+      "vline": 1
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+\\cdots",
+      "x": 200,
+      "y": 800,
+      "size": 84,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way two is faster. You need e to the minus x squared. Don't differentiate. Take the series you know, and put minus x squared in for x.",
+   "cap": "Way 2: *put it into a series you know*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       [
+        "e^{u}&=1+u+\\frac{u^2}{2}+\\frac{u^3}{6}+\\cdots",
+        ""
+       ],
+       [
+        "e^{-x^2}&=1+(-x^2)+\\frac{(-x^2)^2}{2}+\\frac{(-x^2)^3}{6}+\\cdots",
+        ""
+       ],
+       [
+        "&=1-x^2+\\frac{x^4}{2}-\\frac{x^6}{6}+\\cdots",
+        ""
+       ]
+      ],
+      "x": 200,
+      "y": 390,
+      "size": 74,
+      "lh": 0.7
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now clean up. Minus x squared, squared, is plus x to the four. And cubed it's minus x to the six. That's your series.",
+   "cap": "$e^{-x^2}=1-x^2+\\dfrac{x^4}{2}-\\dfrac{x^6}{6}+\\cdots$",
+   "gap": 1,
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s",
+      "line": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The mistake that costs points: forgetting the factorial. Then e to the zero point one becomes one point one one. The right copy says one point one zero five.",
+   "cap": "Without $2!$ you get 1.11 instead of *1.105*",
+   "head": {
+    "small": "Watch out",
+    "big": "The missing factorial",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "bad",
+      "type": "tex",
+      "tex": "1+x+x^2",
+      "x": 530,
+      "y": 460,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "bn",
+      "type": "text",
+      "text": "$1.11$",
+      "x": 530,
+      "y": 640,
+      "size": 84,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "cross",
+     {
+      "id": "bad"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "ok",
+      "type": "tex",
+      "tex": "1+x+\\frac{x^2}{2!}",
+      "x": 1270,
+      "y": 460,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "on",
+      "type": "text",
+      "text": "$1.105$",
+      "x": 1270,
+      "y": 640,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: is it built from a series you know? Put it in. If not, make the table, and divide by n factorial every time.",
+   "cap": "Known series: *put it in*. Else: *table, then divide by* $n!$",
+   "head": {
+    "small": "Remember",
+    "big": "Put it in, or make a table",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  a series you know?  Put it in.",
+      "x": 330,
+      "y": 460,
+      "size": 76
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  if not:  table, then divide by $n!$",
+      "x": 330,
+      "y": 640,
+      "size": 76
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "A Taylor series copies a function at one point: its height, its slope, its bend, and so on. The more derivatives you copy, the longer the copy stays close.",
+  "remember": [
+   "Each term: f⁽ⁿ⁾(a)/n! · (x − a)ⁿ. The derivatives are taken at a, not at x.",
+   "By heart: eˣ, sin x, cos x, 1/(1 − x), ln(1 + x), arctan x.",
+   "e^(−x²), x·cos x and so on: put it into a known series, or multiply it."
+  ],
+  "trap": "Forgetting n!, or using x instead of (x − a) when the centre is not 0.",
+  "check": {
+   "q": "Find the first four nonzero terms of the Taylor series of ln x at a = 1.",
+   "a": "Values at 1: 0, 1, −1, 2, −6. Divide by n!: **(x − 1) − (x − 1)²/2 + (x − 1)³/3 − (x − 1)⁴/4**."
+  }
+ }
+}

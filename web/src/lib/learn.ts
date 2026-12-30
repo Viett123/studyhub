@@ -54,7 +54,7 @@ export function cardsFor(course: string, t: Topic): Card[] {
     if (!it || typeof it !== 'object' || !it.table || !it.table.rows) continue;
     const head: string[] = it.table.head || [];
     for (const r of it.table.rows as string[][]) {
-      if (tn >= 10 || r.length < 2 || !short(r[0], 60) || !plain(r[1])) continue;
+      if (tn >= 10 || r.length < 2 || !short(r[0], 60) || !plain(r[1]) || /^[\d\s.,−-]+$/.test(plain(r[0]))) continue; // a row that starts with a bare number is a step of a calculation, not a fact
       const back = r.slice(1).map((c, i) => (head[i + 1] && r.length > 2 ? `**${plain(head[i + 1])}:** ` : '') + c).join('\n');
       add(r[0], back, 'table', head[1] ? `${plain(head[0] || '')} → ${plain(head.slice(1).join(', '))}` : undefined, 'From the lesson table (' + head.map(plain).join(' | ') + '): ' + r.map((c, i) => (head[i] ? plain(head[i]) + ' = ' : '') + c).join('; ') + '.'); tn++;
     }

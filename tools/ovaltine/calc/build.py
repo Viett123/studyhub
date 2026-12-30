@@ -58,6 +58,18 @@ L={'A5':('6.8-57',{'6.8-14':['What do the top and the bottom become at x = 0?','
  'I6':('7.8-8',{'7.8-9':['Replace ∞ by t. What is the antiderivative of e^(−5p)?','−e^(−5p)/5, from 2 to t.','What happens to e^(−5t) when t grows?'],'7.8-17':['Factor the bottom. Partial fractions?','1/(x² + x) = 1/x − 1/(x + 1).','Put the two logarithms together before you take the limit.']}),
  'G1':('5.1-12',{'5.1-14':['Where do the curves meet?','x² = 4x − x² gives 0 and 2. Test x = 1: which one is on top?','Integrate top minus bottom.'],'5.1-24':['Do the curves cross between 0 and π?','cos x = 1 − cos x at x = π/3.','Two integrals. The top and bottom swap at π/3.']}),
  'G2':('5.2-5',{'5.2-4':['Cut at right angles to the x-axis. What shape is a slice?','A disc with radius √(25 − x²).','Squaring removes the root. Integrate from 2 to 4.'],'5.2-8':['The region doesn\'t touch the axis everywhere. Disc or washer?','Outer radius 6 − x², inner radius 2.','Limits: 6 − x² = 2.']})}
+CHECKS={ # "does it fit?" for the walkthrough of every textbook exercise in the lessons
+ '11.10-8':'Put 1.1 in: 0.1 − 0.005 + 0.000333 − 0.000025 = 0.095308, and ln 1.1 = 0.095310.','11.10-73':'x = 0 gives 1 on both sides. For x = 0.5 the first three terms give 0.93945, and e^(−0.0625) = 0.93941.',
+ '2.8-15':'The tip is faster than the man (8.3 against 5 ft/s), because the shadow gets longer.','2.8-23':'It is a bit less than 35 + 25 = 60, because the ships are not in one line.',
+ '3.1-50':'f(t) can\'t be below (0 − 4)³ = −64, because t² is never negative.','3.1-55':'Test both sides of π/6 ≈ 0.52: f(0.4) ≈ 2.56 and f(0.6) ≈ 2.58, both below 2.598.',
+ '3.2-6':'c = 2 is a solution too, but it is the end of the interval and not inside.','3.2-17':'The two sides really never match: f(4) − f(1) = 1 − 1/4 = 3/4, and f′(x) = 1/4 has only the solution x = 1, which is not inside.',
+ '6.8-14':'x = 0.001 gives 1.500006.','6.8-51':'x = 1.001 gives 0.50008.','6.8-59':'x = 0.001 gives 0.998¹⁰⁰⁰ ≈ 0.1351, and e⁻² ≈ 0.1353.',
+ '3.8-8':'The root itself is −4^(1/7) ≈ −1.2190. After two steps we are on the way.','3.8-15':'sin 0.876726 ≈ 0.768649 and 0.876726² ≈ 0.768648.',
+ '4.3-13':'When x grows, 1/x gets smaller, so the area shrinks. The minus fits.','4.3-29':'The function is 3 at x = 1 and 9 at x = 4, over a width of 3. So the area lies between about 9 and 27. 16.4 fits.',
+ '7.7-3':'The exact value is about 0.904524. It lies between the two estimates.','5.2-44':'The areas are about 0.58 m² on average, times 10 m gives 5.8 m³.',
+ '7.8-9':'The value is about 0.000009. The function is already tiny at p = 2.','7.8-17':'1/(x² + x) is smaller than 1/x², and that integral is 1. ln 2 ≈ 0.693 is less.',
+ '5.1-14':'The region fits into a rectangle 2 wide and 4 high. 8/3 is well below 8.','5.1-24':'Both parts are positive and add up to about 4.51. One integral without the split would give −π.',
+ '5.2-4':'The radius falls from √21 to 3. So the volume lies between 2·9π and 2·21π, which is 18π and 42π. 94π/3 ≈ 31.3π fits.','5.2-8':'A ring with the largest size everywhere would have the volume π(36 − 4)·4 = 128π. 384π/5 = 76.8π is less.'}
 g=H/'content/calc.json'; rc=g.read_text('utf-8'); c=json.loads(rc); B={q['id'][3:]:q for q in Q}
 inl=lambda s:re.sub(r'\\\[(.*?)\\\]',lambda m_:r'\('+r'\displaystyle '+m_[1]+r'\)',s,flags=re.S).strip()
 for t in c['topics']:
@@ -65,7 +77,7 @@ for t in c['topics']:
     ex,hs=L[t['id']]; t['exercises']=[e for e in t['exercises'] if not str(e.get('src','')).startswith('Stewart ')]; E_=t['example']; cut=next((i for i,z in enumerate(E_) if isinstance(z,dict) and str(z.get('h','')).startswith('From the textbook')),None); t['example']=E_[:cut] if cut is not None else E_
     q=B[ex]; t['example']+=[{'h':f"From the textbook ({q['src']})"},inl(q['q']),{'ul':[f'**{a}.** {inl(b)}' for a,b in q['steps']]}]
     for k,h in hs.items():
-        q=B[k]; t['exercises'].append({'q':inl(q['q']),'src':q['src'],'hint':h,'a':[f'**{a}.** {inl(b)}' for a,b in q['steps']],'walk':{'steps':[{'t':a,'b':inl(b)} for a,b in q['steps']],'trap':q['trap']},'p':q['p']})
+        q=B[k]; t['exercises'].append({'q':inl(q['q']),'src':q['src'],'hint':h,'a':[f'**{a}.** {inl(b)}' for a,b in q['steps']],'walk':{'steps':[{'t':a,'b':inl(b)} for a,b in q['steps']],'check':CHECKS[k],'trap':q['trap']},'p':q['p']})
 s=json.dumps(c,ensure_ascii=False,indent=1) if rc[:3]=='{\n ' else json.dumps(c,ensure_ascii=False,separators=(',',':')) if rc[:6]=='{"id":' else json.dumps(c,ensure_ascii=False)
 g.write_text(s+('\n' if rc.endswith('\n') else ''),'utf-8')
 print(len(new),'questions,',len(d['q']),'in the deck; lessons:',len(L))

@@ -1,0 +1,2001 @@
+{
+ "id": "calc-G2",
+ "course": "calc",
+ "topic": "G2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Volumes: discs and washers",
+ "part": null,
+ "end": {
+  "small": "Calculus G2",
+  "big": "Volumes: discs and washers",
+  "next": "Next: a mock test"
+ },
+ "lines": [
+  {
+   "say": "How much metal is in this stack of coins? One coin is a circle, pi times radius squared, times its thickness. Then add up all the coins.",
+   "cap": "One coin: $\\pi R^2\\cdot$ thickness. Then *add them up*.",
+   "head": {
+    "small": "The question",
+    "big": "What's the volume?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 790,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 724,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 658,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "c3",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 592,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.13999999999999999,
+     "add",
+     {
+      "id": "c4",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 526,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "c5",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 460,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.19999999999999998,
+     "add",
+     {
+      "id": "c6",
+      "type": "shape",
+      "kind": "rect",
+      "x": 560,
+      "y": 394,
+      "w": 460,
+      "h": 58,
+      "rad": 16,
+      "color": "yellow",
+      "fill": 0.25
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "c6",
+      "dur": 2
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "f",
+      "type": "tex",
+      "tex": "\\pi R^2\\cdot\\text{thickness}",
+      "x": 1280,
+      "y": 520,
+      "size": 92,
+      "align": "center"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "rr",
+      "type": "arrow",
+      "from": [
+       560,
+       325
+      ],
+      "to": [
+       790,
+       325
+      ],
+      "color": "cyan",
+      "label": "$R$",
+      "size": 60
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "c0",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8200000000000001,
+     "hl",
+     {
+      "id": "c1",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8400000000000001,
+     "hl",
+     {
+      "id": "c2",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.8600000000000001,
+     "hl",
+     {
+      "id": "c3",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "c4",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "c5",
+      "dur": 0.8
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "c6",
+      "dur": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now take the region between y equals x and x squared. Spin it round the x-axis. You get a solid with a hollow inside. Its volume?",
+   "cap": "Spin the region round the *x-axis*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 210,
+      "y": 545,
+      "unit": 100,
+      "xr": [
+       -0.4,
+       7
+      ],
+      "yr": [
+       -3,
+       2.6
+      ],
+      "grid": false,
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "k1",
+      "type": "line",
+      "pts": [
+       [
+        210.0,
+        545.0
+       ],
+       [
+        223.3,
+        539.0
+       ],
+       [
+        236.7,
+        532.9
+       ],
+       [
+        250.0,
+        526.9
+       ],
+       [
+        263.3,
+        520.8
+       ],
+       [
+        276.7,
+        514.8
+       ],
+       [
+        290.0,
+        508.8
+       ],
+       [
+        303.3,
+        502.7
+       ],
+       [
+        316.7,
+        496.7
+       ],
+       [
+        330.0,
+        490.6
+       ],
+       [
+        343.3,
+        484.6
+       ],
+       [
+        356.7,
+        478.5
+       ],
+       [
+        370.0,
+        472.5
+       ],
+       [
+        383.3,
+        466.5
+       ],
+       [
+        396.7,
+        460.4
+       ],
+       [
+        410.0,
+        454.4
+       ],
+       [
+        423.3,
+        448.3
+       ],
+       [
+        436.7,
+        442.3
+       ],
+       [
+        450.0,
+        436.2
+       ],
+       [
+        463.3,
+        430.2
+       ],
+       [
+        476.7,
+        424.2
+       ],
+       [
+        490.0,
+        418.1
+       ],
+       [
+        503.3,
+        412.1
+       ],
+       [
+        516.7,
+        406.0
+       ],
+       [
+        530.0,
+        400.0
+       ],
+       [
+        543.3,
+        394.0
+       ],
+       [
+        556.7,
+        387.9
+       ],
+       [
+        570.0,
+        381.9
+       ],
+       [
+        583.3,
+        375.8
+       ],
+       [
+        596.7,
+        369.8
+       ],
+       [
+        610.0,
+        363.8
+       ],
+       [
+        623.3,
+        357.7
+       ],
+       [
+        636.7,
+        351.7
+       ],
+       [
+        650.0,
+        345.6
+       ],
+       [
+        663.3,
+        339.6
+       ],
+       [
+        676.7,
+        333.5
+       ],
+       [
+        690.0,
+        327.5
+       ],
+       [
+        703.3,
+        321.5
+       ],
+       [
+        716.7,
+        315.4
+       ],
+       [
+        730.0,
+        309.4
+       ],
+       [
+        743.3,
+        303.3
+       ],
+       [
+        756.7,
+        297.3
+       ],
+       [
+        770.0,
+        291.2
+       ],
+       [
+        783.3,
+        285.2
+       ],
+       [
+        796.7,
+        279.2
+       ],
+       [
+        810.0,
+        273.1
+       ],
+       [
+        823.3,
+        267.1
+       ],
+       [
+        836.7,
+        261.0
+       ],
+       [
+        850.0,
+        255.0
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "k2",
+      "type": "line",
+      "pts": [
+       [
+        210.0,
+        545.0
+       ],
+       [
+        223.3,
+        544.9
+       ],
+       [
+        236.7,
+        544.5
+       ],
+       [
+        250.0,
+        543.9
+       ],
+       [
+        263.3,
+        543.0
+       ],
+       [
+        276.7,
+        541.9
+       ],
+       [
+        290.0,
+        540.5
+       ],
+       [
+        303.3,
+        538.8
+       ],
+       [
+        316.7,
+        536.9
+       ],
+       [
+        330.0,
+        534.8
+       ],
+       [
+        343.3,
+        532.4
+       ],
+       [
+        356.7,
+        529.8
+       ],
+       [
+        370.0,
+        526.9
+       ],
+       [
+        383.3,
+        523.7
+       ],
+       [
+        396.7,
+        520.3
+       ],
+       [
+        410.0,
+        516.7
+       ],
+       [
+        423.3,
+        512.8
+       ],
+       [
+        436.7,
+        508.6
+       ],
+       [
+        450.0,
+        504.2
+       ],
+       [
+        463.3,
+        499.6
+       ],
+       [
+        476.7,
+        494.7
+       ],
+       [
+        490.0,
+        489.5
+       ],
+       [
+        503.3,
+        484.1
+       ],
+       [
+        516.7,
+        478.4
+       ],
+       [
+        530.0,
+        472.5
+       ],
+       [
+        543.3,
+        466.3
+       ],
+       [
+        556.7,
+        459.9
+       ],
+       [
+        570.0,
+        453.2
+       ],
+       [
+        583.3,
+        446.3
+       ],
+       [
+        596.7,
+        439.1
+       ],
+       [
+        610.0,
+        431.7
+       ],
+       [
+        623.3,
+        424.0
+       ],
+       [
+        636.7,
+        416.1
+       ],
+       [
+        650.0,
+        407.9
+       ],
+       [
+        663.3,
+        399.5
+       ],
+       [
+        676.7,
+        390.8
+       ],
+       [
+        690.0,
+        381.9
+       ],
+       [
+        703.3,
+        372.7
+       ],
+       [
+        716.7,
+        363.2
+       ],
+       [
+        730.0,
+        353.6
+       ],
+       [
+        743.3,
+        343.6
+       ],
+       [
+        756.7,
+        333.4
+       ],
+       [
+        770.0,
+        323.0
+       ],
+       [
+        783.3,
+        312.3
+       ],
+       [
+        796.7,
+        301.3
+       ],
+       [
+        810.0,
+        290.1
+       ],
+       [
+        823.3,
+        278.7
+       ],
+       [
+        836.7,
+        267.0
+       ],
+       [
+        850.0,
+        255.0
+       ]
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "reg",
+      "type": "poly",
+      "pts": [
+       [
+        210.0,
+        545.0
+       ],
+       [
+        230.0,
+        535.9
+       ],
+       [
+        250.0,
+        526.9
+       ],
+       [
+        270.0,
+        517.8
+       ],
+       [
+        290.0,
+        508.8
+       ],
+       [
+        310.0,
+        499.7
+       ],
+       [
+        330.0,
+        490.6
+       ],
+       [
+        350.0,
+        481.6
+       ],
+       [
+        370.0,
+        472.5
+       ],
+       [
+        390.0,
+        463.4
+       ],
+       [
+        410.0,
+        454.4
+       ],
+       [
+        430.0,
+        445.3
+       ],
+       [
+        450.0,
+        436.2
+       ],
+       [
+        470.0,
+        427.2
+       ],
+       [
+        490.0,
+        418.1
+       ],
+       [
+        510.0,
+        409.1
+       ],
+       [
+        530.0,
+        400.0
+       ],
+       [
+        550.0,
+        390.9
+       ],
+       [
+        570.0,
+        381.9
+       ],
+       [
+        590.0,
+        372.8
+       ],
+       [
+        610.0,
+        363.8
+       ],
+       [
+        630.0,
+        354.7
+       ],
+       [
+        650.0,
+        345.6
+       ],
+       [
+        670.0,
+        336.6
+       ],
+       [
+        690.0,
+        327.5
+       ],
+       [
+        710.0,
+        318.4
+       ],
+       [
+        730.0,
+        309.4
+       ],
+       [
+        750.0,
+        300.3
+       ],
+       [
+        770.0,
+        291.2
+       ],
+       [
+        790.0,
+        282.2
+       ],
+       [
+        810.0,
+        273.1
+       ],
+       [
+        830.0,
+        264.1
+       ],
+       [
+        850.0,
+        255.0
+       ],
+       [
+        850.0,
+        255.0
+       ],
+       [
+        830.0,
+        272.8
+       ],
+       [
+        810.0,
+        290.1
+       ],
+       [
+        790.0,
+        306.8
+       ],
+       [
+        770.0,
+        323.0
+       ],
+       [
+        750.0,
+        338.5
+       ],
+       [
+        730.0,
+        353.6
+       ],
+       [
+        710.0,
+        368.0
+       ],
+       [
+        690.0,
+        381.9
+       ],
+       [
+        670.0,
+        395.2
+       ],
+       [
+        650.0,
+        407.9
+       ],
+       [
+        630.0,
+        420.1
+       ],
+       [
+        610.0,
+        431.7
+       ],
+       [
+        590.0,
+        442.8
+       ],
+       [
+        570.0,
+        453.2
+       ],
+       [
+        550.0,
+        463.2
+       ],
+       [
+        530.0,
+        472.5
+       ],
+       [
+        510.0,
+        481.3
+       ],
+       [
+        490.0,
+        489.5
+       ],
+       [
+        470.0,
+        497.1
+       ],
+       [
+        450.0,
+        504.2
+       ],
+       [
+        430.0,
+        510.7
+       ],
+       [
+        410.0,
+        516.7
+       ],
+       [
+        390.0,
+        522.1
+       ],
+       [
+        370.0,
+        526.9
+       ],
+       [
+        350.0,
+        531.1
+       ],
+       [
+        330.0,
+        534.8
+       ],
+       [
+        310.0,
+        537.9
+       ],
+       [
+        290.0,
+        540.5
+       ],
+       [
+        270.0,
+        542.5
+       ],
+       [
+        250.0,
+        543.9
+       ],
+       [
+        230.0,
+        544.7
+       ],
+       [
+        210.0,
+        545.0
+       ]
+      ],
+      "color": 1,
+      "fill": 0.45
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "l1",
+      "type": "tex",
+      "tex": "y=x",
+      "x": 390,
+      "y": 350,
+      "size": 62,
+      "color": 0
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "l2",
+      "type": "tex",
+      "tex": "y=x^2",
+      "x": 880,
+      "y": 300,
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "mir",
+      "type": "poly",
+      "pts": [
+       [
+        210.0,
+        545.0
+       ],
+       [
+        230.0,
+        554.1
+       ],
+       [
+        250.0,
+        563.1
+       ],
+       [
+        270.0,
+        572.2
+       ],
+       [
+        290.0,
+        581.2
+       ],
+       [
+        310.0,
+        590.3
+       ],
+       [
+        330.0,
+        599.4
+       ],
+       [
+        350.0,
+        608.4
+       ],
+       [
+        370.0,
+        617.5
+       ],
+       [
+        390.0,
+        626.6
+       ],
+       [
+        410.0,
+        635.6
+       ],
+       [
+        430.0,
+        644.7
+       ],
+       [
+        450.0,
+        653.8
+       ],
+       [
+        470.0,
+        662.8
+       ],
+       [
+        490.0,
+        671.9
+       ],
+       [
+        510.0,
+        680.9
+       ],
+       [
+        530.0,
+        690.0
+       ],
+       [
+        550.0,
+        699.1
+       ],
+       [
+        570.0,
+        708.1
+       ],
+       [
+        590.0,
+        717.2
+       ],
+       [
+        610.0,
+        726.2
+       ],
+       [
+        630.0,
+        735.3
+       ],
+       [
+        650.0,
+        744.4
+       ],
+       [
+        670.0,
+        753.4
+       ],
+       [
+        690.0,
+        762.5
+       ],
+       [
+        710.0,
+        771.6
+       ],
+       [
+        730.0,
+        780.6
+       ],
+       [
+        750.0,
+        789.7
+       ],
+       [
+        770.0,
+        798.8
+       ],
+       [
+        790.0,
+        807.8
+       ],
+       [
+        810.0,
+        816.9
+       ],
+       [
+        830.0,
+        825.9
+       ],
+       [
+        850.0,
+        835.0
+       ],
+       [
+        850.0,
+        835.0
+       ],
+       [
+        830.0,
+        817.2
+       ],
+       [
+        810.0,
+        799.9
+       ],
+       [
+        790.0,
+        783.2
+       ],
+       [
+        770.0,
+        767.0
+       ],
+       [
+        750.0,
+        751.5
+       ],
+       [
+        730.0,
+        736.4
+       ],
+       [
+        710.0,
+        722.0
+       ],
+       [
+        690.0,
+        708.1
+       ],
+       [
+        670.0,
+        694.8
+       ],
+       [
+        650.0,
+        682.1
+       ],
+       [
+        630.0,
+        669.9
+       ],
+       [
+        610.0,
+        658.3
+       ],
+       [
+        590.0,
+        647.2
+       ],
+       [
+        570.0,
+        636.8
+       ],
+       [
+        550.0,
+        626.8
+       ],
+       [
+        530.0,
+        617.5
+       ],
+       [
+        510.0,
+        608.7
+       ],
+       [
+        490.0,
+        600.5
+       ],
+       [
+        470.0,
+        592.9
+       ],
+       [
+        450.0,
+        585.8
+       ],
+       [
+        430.0,
+        579.3
+       ],
+       [
+        410.0,
+        573.3
+       ],
+       [
+        390.0,
+        567.9
+       ],
+       [
+        370.0,
+        563.1
+       ],
+       [
+        350.0,
+        558.9
+       ],
+       [
+        330.0,
+        555.2
+       ],
+       [
+        310.0,
+        552.1
+       ],
+       [
+        290.0,
+        549.5
+       ],
+       [
+        270.0,
+        547.5
+       ],
+       [
+        250.0,
+        546.1
+       ],
+       [
+        230.0,
+        545.3
+       ],
+       [
+        210.0,
+        545.0
+       ]
+      ],
+      "color": 1,
+      "fill": 0.2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "sp",
+      "type": "icon",
+      "x": 1330,
+      "y": 530,
+      "name": "rotate-3d",
+      "size": 260,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "ax",
+      "type": "text",
+      "text": "x-axis",
+      "x": 975,
+      "y": 560,
+      "size": 46,
+      "color": "dim"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Do it like the coins: cut it into thin slices. This thin strip spins once round the axis. What does it make? A flat ring.",
+   "cap": "A thin strip spins round and makes a *flat ring*",
+   "head": {
+    "small": "The idea",
+    "big": "Coins with a hole"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "l2",
+       "ax",
+       "sp"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s",
+      "type": "poly",
+      "pts": [
+       [
+        577.0,
+        440.6
+       ],
+       [
+        611.0,
+        440.6
+       ],
+       [
+        611.0,
+        371.0
+       ],
+       [
+        577.0,
+        371.0
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.75
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s2",
+      "type": "poly",
+      "pts": [
+       [
+        577.0,
+        649.4
+       ],
+       [
+        611.0,
+        649.4
+       ],
+       [
+        611.0,
+        719.0
+       ],
+       [
+        577.0,
+        719.0
+       ]
+      ],
+      "color": "yellow",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "o",
+      "type": "shape",
+      "x": 1180,
+      "y": 545,
+      "r": 174.0,
+      "color": "yellow",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "i",
+      "type": "shape",
+      "x": 1180,
+      "y": 545,
+      "r": 104.39999999999999,
+      "color": "#121A26",
+      "fill": 1
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "i2",
+      "type": "shape",
+      "x": 1180,
+      "y": 545,
+      "r": 104.39999999999999,
+      "color": "yellow",
+      "fill": 0
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1180,
+       545
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The outer radius goes from the axis to the far curve: big R is x. The hole goes from the axis to the near curve: small r is x squared.",
+   "cap": "$R=x$ (far curve), $\\;r=x^2$ (near curve)",
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "aR",
+      "type": "arrow",
+      "from": [
+       1180,
+       545
+      ],
+      "to": [
+       1180,
+       371.0
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "aR2",
+      "type": "arrow",
+      "from": [
+       628.0,
+       545
+      ],
+      "to": [
+       628.0,
+       371.0
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "tR",
+      "type": "tex",
+      "tex": "R=x",
+      "x": 1420,
+      "y": 430,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       1180,
+       545
+      ],
+      "to": [
+       1284.4,
+       545
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "ar2",
+      "type": "arrow",
+      "from": [
+       594.0,
+       545
+      ],
+      "to": [
+       594.0,
+       440.6
+      ],
+      "color": 2,
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "tr",
+      "type": "tex",
+      "tex": "r=x^2",
+      "x": 1420,
+      "y": 580,
+      "size": 80,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "How big is the ring? The full circle minus the hole. Pi big R squared, minus pi small r squared. That's called a washer.",
+   "cap": "*Washer* = full circle − hole $=\\pi R^2-\\pi r^2$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "o",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.38,
+     "hl",
+     {
+      "id": "i2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.5,
+     "rm",
+     {
+      "id": [
+       "tR",
+       "tr"
+      ]
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "w",
+      "type": "tex",
+      "tex": "\\pi R^2-\\pi r^2",
+      "x": 1390,
+      "y": 490,
+      "size": 70
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Times the thin thickness, and add all the rings. That's the integral. No gap to the axis? Then there is no hole: small r is zero, and you have a plain disc.",
+   "cap": "Add all rings: $V=\\pi\\int(R^2-r^2)\\,dx$. No gap: $r=0$, a *disc*",
+   "head": {
+    "small": "The rule",
+    "big": "Add up the rings"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "v",
+      "type": "tex",
+      "tex": "V=\\pi\\int_a^b\\!\\big(R^2-r^2\\big)\\,dx",
+      "x": 960,
+      "y": 470,
+      "size": 120,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "v",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "v2",
+      "type": "tex",
+      "tex": "r=0:\\quad V=\\pi\\int_a^b\\! R^2\\,dx",
+      "x": 960,
+      "y": 730,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our region. The curves meet where x equals x squared: at zero and one. Those are the limits. Far curve x, near curve x squared.",
+   "cap": "$x=x^2$ at 0 and 1: *these are the limits*",
+   "head": {
+    "small": "The example",
+    "big": "Between x and x squared"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       "V&=\\pi\\int_0^1\\!\\Big((x)^2-(x^2)^2\\Big)dx",
+       "&=\\pi\\int_0^1\\!\\big(x^2-x^4\\big)\\,dx",
+       "&=\\pi\\Big[\\frac{x^3}{3}-\\frac{x^5}{5}\\Big]_0^1",
+       "&=\\pi\\Big(\\frac13-\\frac15\\Big)=\\frac{2\\pi}{15}"
+      ],
+      "x": 440,
+      "y": 340,
+      "size": 66,
+      "lh": 0.42
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "s",
+      "line": 0,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Square each radius first: x squared, and x to the four. Then integrate: x cubed over three, minus x to the five over five.",
+   "cap": "Square *each* radius, then integrate",
+   "do": [
+    [
+     0.12,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "At one: a third minus a fifth. That's five fifteenths minus three fifteenths, so two. The volume is two pi over fifteen.",
+   "cap": "$\\frac{5}{15}-\\frac{3}{15}=\\frac{2}{15}$, so $V=$ *$\\frac{2\\pi}{15}$*",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 2.2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: subtract first, then square. Test it on a ring with radius three and a hole of radius two. Three minus two is one, squared is one. So pi?",
+   "cap": "Subtract first? $\\pi(3-2)^2=\\pi$",
+   "head": {
+    "small": "Watch out",
+    "big": "Square first, then subtract",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "o",
+      "type": "shape",
+      "x": 440,
+      "y": 550,
+      "r": 255,
+      "color": "yellow",
+      "fill": 0.4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "i",
+      "type": "shape",
+      "x": 440,
+      "y": 550,
+      "r": 170,
+      "color": "#121A26",
+      "fill": 1
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "i2",
+      "type": "shape",
+      "x": 440,
+      "y": 550,
+      "r": 170,
+      "color": "yellow",
+      "fill": 0
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "r3",
+      "type": "arrow",
+      "from": [
+       440,
+       550
+      ],
+      "to": [
+       440,
+       295
+      ],
+      "color": 0,
+      "width": 8,
+      "label": "3",
+      "size": 64,
+      "lx": -36,
+      "ly": 36
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "r2",
+      "type": "arrow",
+      "from": [
+       440,
+       550
+      ],
+      "to": [
+       610,
+       550
+      ],
+      "color": 2,
+      "width": 8,
+      "label": "2",
+      "size": 64
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "\\pi(3-2)^2=\\pi",
+      "x": 1130,
+      "y": 440,
+      "size": 88
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But pi is only this small disc, with radius one. It's clearly not the whole ring. Square first: nine minus four. The ring is five pi.",
+   "cap": "$\\pi(9-4)=$ *$5\\pi$*, not $\\pi$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "sm",
+      "type": "shape",
+      "x": 880,
+      "y": 550,
+      "r": 85,
+      "color": 4,
+      "fill": 0.4,
+      "label": "$\\pi$",
+      "size": 64
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "\\pi(3^2-2^2)=5\\pi",
+      "x": 1130,
+      "y": 660,
+      "size": 88,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: cut across the axis. Far curve is big R, near curve is small r. Square each one, subtract, integrate, and keep the pi.",
+   "cap": "*Far² − near²*, integrate, times $\\pi$",
+   "head": {
+    "small": "Remember",
+    "big": "Square, subtract, add",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1.  cut across the axis",
+      "x": 330,
+      "y": 380,
+      "size": 76
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "2.  far curve $R$, near curve $r$",
+      "x": 330,
+      "y": 520,
+      "size": 76
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "3.  $V=\\pi\\int(R^2-r^2)\\,dx$",
+      "x": 330,
+      "y": 670,
+      "size": 76
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "Cut the solid into thin slices across the axis. Each slice is a disc or a ring (a disc with a hole). The integral adds all the slices.",
+  "remember": [
+   "Washer: V = π ∫ₐᵇ (R² − r²) dx. R = distance from the axis to the far curve, r = distance to the near curve.",
+   "Disc: if the region touches the axis, r = 0 and V = π ∫ₐᵇ R² dx.",
+   "Round the y-axis, washers use dy. Round y = −1, both radii get +1."
+  ],
+  "trap": "(R − r)² instead of R² − r². Square each radius on its own.",
+  "check": {
+   "q": "The region between y = 2x and y = x² is rotated about the x-axis. Find the volume.",
+   "a": "2x = x² gives x = 0 and x = 2. Far curve R = 2x, near curve r = x². V = π∫₀² (4x² − x⁴) dx = π(32/3 − 32/5) = **64π/15**."
+  }
+ }
+}

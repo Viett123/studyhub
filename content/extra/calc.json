@@ -380,6 +380,198 @@
  ],
  "topics": {
   "A5": {
+   "objectives": [
+    "Recognise 0/0 and ∞/∞, and write the form down",
+    "Use L'Hôpital's rule once or more, checking the form every time",
+    "Turn 0·∞, ∞ − ∞ and powers like 1^∞ into a fraction first"
+   ],
+   "cards": [
+    [
+     "When may you use L'Hôpital's rule?",
+     "Only for the forms **0/0** and **∞/∞**.",
+     "Write the form next to the limit before each use."
+    ],
+    [
+     "What does L'Hôpital's rule tell you to do?",
+     "Differentiate the **top** and the **bottom**, each on its own, then take the limit again."
+    ],
+    [
+     "Why is lim (e³ˣ − 1)/x at 0 equal to 3?",
+     "Top and bottom both leave 0. The top has **slope 3**, the bottom slope 1, so the quotient goes to 3."
+    ],
+    [
+     "What do you do with the form 0·∞?",
+     "Write it as **one fraction**: f·g = f/(1/g). Then it is 0/0 or ∞/∞."
+    ],
+    [
+     "What do you do with 1^∞, 0⁰ or ∞⁰?",
+     "Take **ln** first, find that limit L, and the answer is **e^L**."
+    ]
+   ],
+   "mistakes": [
+    "Using the quotient rule. L'Hôpital means f′/g′: top and bottom **separately**.",
+    "Using the rule when the form is not 0/0 or ∞/∞, for example (x + 1)/x at 0. Check the form again before every use.",
+    "Forgetting to undo the ln at the end: if ln y → L, the answer is e^L and not L."
+   ],
+   "summary": [
+    "Put the number in and write down the form.",
+    "0/0 or ∞/∞: differentiate top and bottom separately, then check the form again.",
+    "0·∞ and ∞ − ∞: make one fraction. 1^∞, 0⁰, ∞⁰: take ln, and undo it with e at the end."
+   ],
+   "hints": {
+    "0": [
+     "Put x = 0 in. Which form do you get?",
+     "It is 0/0, so differentiate the top and the bottom on their own.",
+     "The derivative of the top is 3 − cos x, the bottom gives 1. Now put 0 in."
+    ],
+    "1": [
+     "Put x = 0 in: 1 − 1 on top, 0 below.",
+     "Differentiate both. The top needs the chain rule.",
+     "The derivative of e³ˣ is 3e³ˣ. What is that at x = 0?"
+    ],
+    "2": [
+     "Check the form at x = 0 first.",
+     "After one round you get (eˣ − 1)/(2x). Check the form again.",
+     "It is still 0/0, so use the rule once more."
+    ],
+    "3": [
+     "What are sin and cos at π/4?",
+     "They are equal there, so it is 0/0. The bottom has slope 1.",
+     "The derivative of sin x − cos x is cos x + sin x."
+    ],
+    "4": [
+     "This is ∞ − ∞. You need one fraction.",
+     "Multiply top and bottom by the conjugate x + √(x² + x).",
+     "On top x² − (x² + x) = −x is left. Divide everything by x."
+    ],
+    "5": [
+     "This is 0⁰. What helps with an x in the exponent?",
+     "Call it y and take ln: ln y = x·ln x.",
+     "Write x·ln x as ln x / (1/x) and use L'Hôpital. Then undo the ln."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Check the form",
+       "b": "x = 0 gives (0 − 0)/0, so 0/0. The rule is allowed."
+      },
+      {
+       "t": "Differentiate separately",
+       "b": "Top: 3 − cos x. Bottom: 1."
+      },
+      {
+       "t": "Put 0 in",
+       "b": "3 − cos 0 = 3 − 1 = **2**."
+      }
+     ],
+     "check": "Try x = 0.01: (0.03 − 0.0099998)/0.01 ≈ 2.00002. That fits.",
+     "trap": "Don't use the quotient rule. Top and bottom are differentiated on their own."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Check the form",
+       "b": "e⁰ − 1 = 0 on top and 0 below: 0/0."
+      },
+      {
+       "t": "Differentiate separately",
+       "b": "Top: 3e³ˣ (chain rule). Bottom: 1."
+      },
+      {
+       "t": "Put 0 in",
+       "b": "3e⁰ = **3**."
+      }
+     ],
+     "check": "x = 0.001 gives about 3.005.",
+     "trap": "Forgetting the factor 3 from the chain rule."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Check the form",
+       "b": "1 − 1 − 0 = 0 on top and 0 below: 0/0."
+      },
+      {
+       "t": "First round",
+       "b": "(eˣ − 1)/(2x). At 0 this is still 0/0."
+      },
+      {
+       "t": "Second round",
+       "b": "eˣ/2. Now nothing is 0 any more."
+      },
+      {
+       "t": "Put 0 in",
+       "b": "e⁰/2 = **1/2**."
+      }
+     ],
+     "check": "The series agrees: eˣ − 1 − x ≈ x²/2, and divided by x² that is 1/2.",
+     "trap": "Stopping after one round, or writing 0/0 as the answer."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Check the form",
+       "b": "sin(π/4) = cos(π/4), so the top is 0. The bottom is 0 too."
+      },
+      {
+       "t": "Differentiate separately",
+       "b": "Top: cos x + sin x. Bottom: 1."
+      },
+      {
+       "t": "Put π/4 in",
+       "b": "√2/2 + √2/2 = **√2**."
+      }
+     ],
+     "check": "√2 ≈ 1.414. At x = 0.8 the quotient is about 1.414.",
+     "trap": "The derivative of −cos x is **+**sin x."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Name the form",
+       "b": "∞ − ∞. You can't use the rule on a difference."
+      },
+      {
+       "t": "Multiply by the conjugate",
+       "b": "(x² − (x² + x))/(x + √(x² + x)) = −x/(x + √(x² + x))."
+      },
+      {
+       "t": "Divide by x",
+       "b": "−1/(1 + √(1 + 1/x))."
+      },
+      {
+       "t": "Let x → ∞",
+       "b": "1/x → 0, so −1/(1 + 1) = **−1/2**."
+      }
+     ],
+     "check": "x = 100: 100 − √10100 ≈ −0.4988.",
+     "trap": "Saying ∞ − ∞ = 0. The two parts grow at almost the same speed, but not exactly."
+    },
+    "5": {
+     "steps": [
+      {
+       "t": "Name the form",
+       "b": "0⁰, so take ln: with y = xˣ, ln y = x·ln x."
+      },
+      {
+       "t": "Make a fraction",
+       "b": "x·ln x = ln x / (1/x), form −∞/∞."
+      },
+      {
+       "t": "Use the rule",
+       "b": "(1/x)/(−1/x²) = −x → 0. So ln y → 0."
+      },
+      {
+       "t": "Undo the ln",
+       "b": "y → e⁰ = **1**."
+      }
+     ],
+     "check": "0.001^0.001 ≈ 0.993, close to 1.",
+     "trap": "Stopping at 0. That is the limit of ln y, not of y."
+    }
+   },
    "videos": [
     {
      "id": "A5",
@@ -433,6 +625,2205 @@
         "It does not exist, because it is 0/0"
        ],
        "why": "It is 0/0, so compare the slopes: 5e^(5x) is 5 at x = 0, and 2x has slope 2. If you got 1/2, the factor 5 from the chain rule is missing."
+      }
+     ]
+    }
+   ]
+  },
+  "A6": {
+   "objectives": [
+    "Bring an equation into the form f(x) = 0",
+    "Do Newton steps by hand with x − f(x)/f′(x)",
+    "Say when the method fails"
+   ],
+   "cards": [
+    [
+     "What does Newton's method find?",
+     "A solution of **f(x) = 0**: the place where the curve meets the x-axis."
+    ],
+    [
+     "What is the formula for one Newton step?",
+     "New x = **x − f(x)/f′(x)**.",
+     "Height divided by slope is the step."
+    ],
+    [
+     "What is the picture behind Newton's method?",
+     "Follow the **tangent** down to the x-axis. Where it lands is the next guess."
+    ],
+    [
+     "When can't you do the next Newton step?",
+     "When **f′(x) = 0**: the tangent is flat and never meets the axis."
+    ],
+    [
+     "When do you stop?",
+     "When the **decimals you need don't change** any more from one step to the next."
+    ]
+   ],
+   "mistakes": [
+    "Starting before everything is on one side. sin x = x² becomes f(x) = sin x − x².",
+    "Rounding between the steps. Keep all digits in the calculator and round only at the end.",
+    "Leaving the calculator in degrees when there is a sin or cos."
+   ],
+   "summary": [
+    "Write f(x) = 0, then f and f′.",
+    "Repeat x − f(x)/f′(x) until the decimals stay the same.",
+    "f′(x) = 0 means a flat tangent: pick another start."
+   ],
+   "hints": {
+    "0": [
+     "Write down f and f′ first.",
+     "f(−1) = 1 and f′(−1) = 5. What is −1 minus one fifth?",
+     "Second step: x₁ = −1.2. Work out (−1.2)⁵ + 2 and 5·(−1.2)⁴."
+    ],
+    "1": [
+     "f(x) = cos x. What is f′?",
+     "f′(x) = −sin x, so minus times minus gives x + cos x/sin x.",
+     "Calculator in radians. Start: 1 + cos 1/sin 1."
+    ],
+    "2": [
+     "√a solves x² − a = 0. So f(x) = x² − a.",
+     "x − (x² − a)/(2x). Write that as one fraction.",
+     "It becomes (x + a/x)/2: the middle between x and a/x."
+    ],
+    "3": [
+     "What do you divide by in Newton's formula?",
+     "Work out f′(x) = 3x² − 3 at x = 1.",
+     "What does a tangent with slope 0 look like?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Write f and f′",
+       "b": "f(x) = x⁵ + 2, f′(x) = 5x⁴."
+      },
+      {
+       "t": "First step",
+       "b": "x₁ = −1 − 1/5 = −1.2."
+      },
+      {
+       "t": "Values at −1.2",
+       "b": "f = −2.48832 + 2 = −0.48832 and f′ = 5·2.0736 = 10.368."
+      },
+      {
+       "t": "Second step",
+       "b": "x₂ = −1.2 + 0.48832/10.368 ≈ **−1.1529**."
+      }
+     ],
+     "check": "The true root is −2^(1/5) ≈ −1.1487. We are close.",
+     "trap": "f(−1.2) is negative, so minus a negative number moves you to the right."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Write f and f′",
+       "b": "f(x) = cos x, f′(x) = −sin x."
+      },
+      {
+       "t": "Set up the step",
+       "b": "x − cos x/(−sin x) = x + cos x/sin x."
+      },
+      {
+       "t": "First step",
+       "b": "1 + 0.5403/0.8415 ≈ 1.6421."
+      },
+      {
+       "t": "Second step",
+       "b": "1.6421 + cot(1.6421) ≈ **1.5707**."
+      }
+     ],
+     "check": "π/2 = 1.5708. Two steps are enough.",
+     "trap": "Calculator in degrees gives nonsense. Use radians."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Make an equation",
+       "b": "x = √a means x² − a = 0, so f(x) = x² − a and f′(x) = 2x."
+      },
+      {
+       "t": "Set up the step",
+       "b": "x − (x² − a)/(2x) = (x + a/x)/2."
+      },
+      {
+       "t": "First step",
+       "b": "(3 + 10/3)/2 ≈ 3.1667."
+      },
+      {
+       "t": "Second step",
+       "b": "(3.1667 + 3.1579)/2 ≈ **3.1623**."
+      }
+     ],
+     "check": "3.1623² ≈ 10.0001.",
+     "trap": "Don't round 3.16667 to 3.17 before the second step."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Differentiate",
+       "b": "f′(x) = 3x² − 3."
+      },
+      {
+       "t": "Put 1 in",
+       "b": "f′(1) = 0, while f(1) = 4."
+      },
+      {
+       "t": "Conclude",
+       "b": "The step would be 4/0. The tangent is **horizontal** and never meets the x-axis."
+      }
+     ],
+     "check": "Another start works: from −2 you get −2 − 4/9 ≈ −2.444.",
+     "trap": "Saying that the equation has no solution. It has one, only the start is bad."
+    }
+   },
+   "videos": [
+    {
+     "id": "A6",
+     "src": "content/media/reels/calc-A6.mp4",
+     "title": "Newton's method",
+     "sec": 116,
+     "understand": "You replace the curve by its tangent, because a straight line is easy to solve. Where the tangent meets the x-axis is your next, better guess.",
+     "remember": [
+      "Bring everything to one side first: f(x) = 0.",
+      "x_new = x − f(x)/f′(x). Write f and f′ down before you start.",
+      "Stop when the decimals you need don't change any more. Radians for sin and cos."
+     ],
+     "trap": "Rounding between the steps, or a start where f′(x) = 0. There the tangent is flat and you would divide by 0.",
+     "check": [
+      "Use Newton's method on x² − 10 = 0 with x₁ = 3. Find x₂ and x₃ to four decimals.",
+      "f′(x) = 2x. x₂ = 3 − (−1)/6 = 3.1667. x₃ = 3.16667 − 0.02778/6.33333 = **3.1623**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How do you solve this?"
+      ],
+      [
+       14.3,
+       "Follow a straight line"
+      ],
+      [
+       40.0,
+       "Height divided by slope"
+      ],
+      [
+       55.5,
+       "Three steps, four decimals"
+      ],
+      [
+       88.4,
+       "A flat tangent"
+      ],
+      [
+       104.7,
+       "Slide, land, repeat"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 104.7,
+       "q": "Newton's method on f(x) = x² − 3, start x = 2. What is the next x?",
+       "o": [
+        "1.75",
+        "2.25",
+        "0.25"
+       ],
+       "why": "f(2) = 1 and f′(2) = 4, so 2 − 1/4 = 1.75. With 2.25 you added the step instead of taking it away. 0.25 is only the step."
+      }
+     ]
+    }
+   ]
+  },
+  "A2": {
+   "objectives": [
+    "Find critical numbers: slope 0 or no slope",
+    "Find the largest and smallest value on a closed interval",
+    "Turn a word problem into a function of one letter"
+   ],
+   "cards": [
+    [
+     "What is a critical number?",
+     "A number in the domain where **f′ = 0** or **f′ doesn't exist**."
+    ],
+    [
+     "Where can the largest value on [a, b] be?",
+     "At a **critical number inside** or at one of the **ends** a and b."
+    ],
+    [
+     "Into which function do you put the candidates?",
+     "Into **f**. f′ only told you where to look."
+    ],
+    [
+     "When is a largest and a smallest value guaranteed?",
+     "When f is **continuous** on a **closed interval** [a, b]."
+    ],
+    [
+     "First two steps of an optimisation problem?",
+     "Write what should be largest or smallest as a **formula**. Use the condition to get down to **one letter**."
+    ]
+   ],
+   "mistakes": [
+    "Forgetting the ends of the interval. That is the most common lost point.",
+    "Keeping a critical number that lies outside the interval.",
+    "Thinking f′(c) = 0 is always a maximum or minimum. x³ has slope 0 at 0 and neither."
+   ],
+   "summary": [
+    "Differentiate, solve f′(x) = 0, and look where f′ doesn't exist.",
+    "Put the critical numbers inside and both ends into f. Compare.",
+    "Word problem: formula, condition, one letter, then the same steps."
+   ],
+   "hints": {
+    "0": [
+     "Differentiate and set the derivative to 0.",
+     "3x² + 2x − 1 factors as (3x − 1)(x + 1).",
+     "Look at the sign of f′ left and right of each number."
+    ],
+    "1": [
+     "Which numbers do you have to compare on a closed interval?",
+     "f′(x) = −2x gives one critical number. Add both ends.",
+     "Work out f(−3), f(0) and f(1)."
+    ],
+    "2": [
+     "Multiply out first: x^(5/3) + 2x^(2/3).",
+     "Critical means f′ = 0 **or** f′ doesn't exist.",
+     "Write f′ as one fraction: (5x + 4)/(3x^(1/3)). When is the top 0, when the bottom?"
+    ],
+    "3": [
+     "Call the sides x and y. What is fixed, and what should be small?",
+     "xy = 1000, so y = 1000/x. The perimeter is 2x + 2y.",
+     "Set the derivative of 2x + 2000/x to 0."
+    ],
+    "4": [
+     "Write the distance from (x, √x) to (3, 0).",
+     "The square of the distance is easier: (x − 3)² + x.",
+     "Differentiate that and set it to 0."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Differentiate",
+       "b": "f′(x) = 3x² + 2x − 1 = (3x − 1)(x + 1)."
+      },
+      {
+       "t": "Set it to 0",
+       "b": "x = −1 or x = 1/3."
+      },
+      {
+       "t": "Check the signs",
+       "b": "f′ is + before −1, − between them, + after 1/3."
+      },
+      {
+       "t": "Read off",
+       "b": "x = −1 is a **local maximum**, x = 1/3 a **local minimum**."
+      }
+     ],
+     "check": "f(−1) = 1 is higher than f(1/3) = −5/27.",
+     "trap": "+ to − is a maximum (up, then down). Don't swap them."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Differentiate",
+       "b": "f′(x) = −2x, so x = 0. It is inside."
+      },
+      {
+       "t": "Add the ends",
+       "b": "Candidates: −3, 0, 1."
+      },
+      {
+       "t": "Put into f",
+       "b": "f(−3) = −5, f(0) = 4, f(1) = 3."
+      },
+      {
+       "t": "Compare",
+       "b": "Largest **4** at 0, smallest **−5** at −3."
+      }
+     ],
+     "check": "The curve is an upside-down parabola with its top at 0.",
+     "trap": "Without the ends you would never find −5."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Multiply out",
+       "b": "f(x) = x^(5/3) + 2x^(2/3)."
+      },
+      {
+       "t": "Differentiate",
+       "b": "f′(x) = (5/3)x^(2/3) + (4/3)x^(−1/3)."
+      },
+      {
+       "t": "One fraction",
+       "b": "f′(x) = (5x + 4)/(3x^(1/3))."
+      },
+      {
+       "t": "Top 0, bottom 0",
+       "b": "Top: **x = −4/5**. Bottom: **x = 0**, where f′ doesn't exist but f does."
+      }
+     ],
+     "check": "f(0) = 0 exists, so 0 is allowed as a critical number.",
+     "trap": "Forgetting x = 0. No slope is critical too."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Write the condition",
+       "b": "xy = 1000, so y = 1000/x."
+      },
+      {
+       "t": "Write the goal",
+       "b": "P = 2x + 2y = 2x + 2000/x for x > 0."
+      },
+      {
+       "t": "Differentiate",
+       "b": "P′ = 2 − 2000/x² = 0, so x² = 1000."
+      },
+      {
+       "t": "Answer",
+       "b": "x = √1000 ≈ 31.6 m, and y is the same: a **square**."
+      }
+     ],
+     "check": "P″ = 4000/x³ > 0, so it really is a minimum.",
+     "trap": "Give both sides, not only x."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Write the distance",
+       "b": "d² = (x − 3)² + (√x)² = (x − 3)² + x."
+      },
+      {
+       "t": "Differentiate",
+       "b": "2(x − 3) + 1 = 0, so x = 5/2."
+      },
+      {
+       "t": "Find the point",
+       "b": "y = √(5/2), so **(5/2, √(5/2))**."
+      }
+     ],
+     "check": "At x = 0 and for big x the distance is larger, so it is the minimum.",
+     "trap": "The question asks for the point, not for the distance."
+    }
+   },
+   "videos": [
+    {
+     "id": "A2",
+     "src": "content/media/reels/calc-A2.mp4",
+     "title": "Maxima and minima on an interval",
+     "sec": 94,
+     "understand": "On a closed interval, the highest and the lowest point can only be where the slope is 0, where there is no slope, or at an end. So you collect those few x values and compare them.",
+     "remember": [
+      "Critical numbers: f′(x) = 0 or f′(x) doesn't exist.",
+      "Put the critical numbers inside the interval and both ends into f, then compare.",
+      "Word problem: first write what should be largest or smallest as a formula with one letter."
+     ],
+     "trap": "Forgetting the ends of the interval, or putting the numbers into f′ instead of f.",
+     "check": [
+      "Find the largest and smallest value of f(x) = x³ − 6x² + 5 on [−3, 5].",
+      "f′(x) = 3x² − 12x = 3x(x − 4), so x = 0 and x = 4. f(−3) = −76, f(0) = 5, f(4) = −27, f(5) = −20. Largest **5**, smallest **−76**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Where is the highest point?"
+      ],
+      [
+       14.6,
+       "Only three kinds of places"
+      ],
+      [
+       31.6,
+       "Collect and compare"
+      ],
+      [
+       40.8,
+       "Four values to compare"
+      ],
+      [
+       75.7,
+       "Don't forget the ends"
+      ],
+      [
+       83.4,
+       "Both fences count"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 83.4,
+       "q": "f(x) = x² − 2x on [0, 4]. Where is the largest value?",
+       "o": [
+        "At x = 4",
+        "At x = 1, because f′(1) = 0",
+        "There is none, because the only critical number is a minimum"
+       ],
+       "why": "Compare f(0) = 0, f(1) = −1 and f(4) = 8. The largest is at the end x = 4. x = 1 is the lowest point."
+      }
+     ]
+    }
+   ]
+  },
+  "A1": {
+   "objectives": [
+    "Name what changes and write one equation that links it",
+    "Differentiate that equation by time",
+    "Put the numbers in at the right moment: last"
+   ],
+   "cards": [
+    [
+     "What is a related rates problem?",
+     "Two things change **together**. You know the speed of one and want the speed of the other."
+    ],
+    [
+     "What is the derivative of x² by time?",
+     "**2x·x′**. x itself changes, so the chain rule adds x′."
+    ],
+    [
+     "When do you put the numbers in?",
+     "**After** differentiating. A number that is put in early stands still and has speed 0."
+    ],
+    [
+     "What may you put in early?",
+     "Only what **never changes**, like the length of the ladder."
+    ],
+    [
+     "How do you treat a cone that fills with water?",
+     "Use similar triangles to write **r with h**. Then V has only one letter."
+    ]
+   ],
+   "mistakes": [
+    "Putting numbers in before you differentiate. Then every speed becomes 0.",
+    "Forgetting the x′: the derivative of x² by time is 2x·x′, not 2x.",
+    "Losing the minus sign, or the unit. A negative rate means: it gets smaller."
+   ],
+   "summary": [
+    "Draw it and name everything that changes.",
+    "Link the letters with one equation: Pythagoras, similar triangles or a volume formula.",
+    "Differentiate by t, then put the numbers in and solve."
+   ],
+   "hints": {
+    "0": [
+     "Draw the triangle: foot x, height y, ladder 10.",
+     "x² + y² = 100. Differentiate both sides by time.",
+     "At that moment x = 6 and x′ = 1. How high is y?"
+    ],
+    "1": [
+     "Which formula links area and radius?",
+     "A = πr². Differentiate by time, and remember r′.",
+     "A′ = 2πr·r′ with r = 4 and r′ = 0.5."
+    ],
+    "2": [
+     "The water has the same shape as the cone. How are r and h linked?",
+     "r/h = 2/4, so r = h/2. Put that into V = (1/3)πr²h.",
+     "V = πh³/12. Differentiate, then use h = 3 and V′ = 2."
+    ],
+    "3": [
+     "Draw a right triangle: x to the east, y to the north, z between the cars.",
+     "z² = x² + y², so z·z′ = x·x′ + y·y′.",
+     "After one hour x = 80, y = 60 and z = 100."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Link",
+       "b": "x² + y² = 10² at every moment."
+      },
+      {
+       "t": "Differentiate by time",
+       "b": "2x·x′ + 2y·y′ = 0."
+      },
+      {
+       "t": "Find y",
+       "b": "x = 6, so y = √(100 − 36) = 8."
+      },
+      {
+       "t": "Put in and solve",
+       "b": "2·6·1 + 2·8·y′ = 0, so y′ = −12/16 = **−0.75 m/s**."
+      }
+     ],
+     "check": "The minus fits: the top goes down.",
+     "trap": "Don't put x = 6 into the first equation before differentiating."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Link",
+       "b": "A = πr²."
+      },
+      {
+       "t": "Differentiate by time",
+       "b": "A′ = 2πr·r′."
+      },
+      {
+       "t": "Put in",
+       "b": "2π·4·0.5 = **4π ≈ 12.6 m²/s**."
+      }
+     ],
+     "check": "The unit is m²/s, as it should be for an area.",
+     "trap": "Leaving out r′ and answering 8π."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Get one letter",
+       "b": "Similar triangles: r/h = 2/4, so r = h/2."
+      },
+      {
+       "t": "Volume with h only",
+       "b": "V = (1/3)π(h/2)²h = πh³/12."
+      },
+      {
+       "t": "Differentiate by time",
+       "b": "V′ = (π/4)h²·h′."
+      },
+      {
+       "t": "Put in",
+       "b": "2 = (π/4)·9·h′, so h′ = **8/(9π) ≈ 0.283 m/min**."
+      }
+     ],
+     "check": "Near the bottom the cone is narrow, so the level rises faster there. h² in the bottom says the same.",
+     "trap": "Using r = 2. That is the radius at the top, not at the water level."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Link",
+       "b": "z² = x² + y²."
+      },
+      {
+       "t": "Differentiate by time",
+       "b": "2z·z′ = 2x·x′ + 2y·y′."
+      },
+      {
+       "t": "Values after 1 hour",
+       "b": "x = 80, y = 60, z = √(6400 + 3600) = 100."
+      },
+      {
+       "t": "Put in",
+       "b": "z′ = (80·80 + 60·60)/100 = **100 km/h**."
+      }
+     ],
+     "check": "It is less than 60 + 80 = 140, because they don't drive in opposite directions.",
+     "trap": "Adding the two speeds."
+    }
+   },
+   "videos": [
+    {
+     "id": "A1",
+     "src": "content/media/reels/calc-A1.mp4",
+     "title": "Related rates",
+     "sec": 99,
+     "understand": "Two things change together because an equation links them. Differentiate that equation by time and you get a link between their speeds.",
+     "remember": [
+      "Link first, differentiate second, numbers last.",
+      "Every changing letter brings its own speed: (x²)′ = 2x·x′.",
+      "Cone: use r and h to get one letter before you differentiate."
+     ],
+     "trap": "Putting numbers in for things that change before you differentiate. Then every speed becomes 0.",
+     "check": [
+      "A circle grows so that its radius increases by 0.5 m/s. How fast does the area grow when r = 4 m?",
+      "A = πr², so A′ = 2πr·r′ = 2π·4·0.5 = **4π ≈ 12.6 m²/s**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How fast does the top fall?"
+      ],
+      [
+       20.4,
+       "The ladder ties them together"
+      ],
+      [
+       37.9,
+       "Link, differentiate, then numbers"
+      ],
+      [
+       71.1,
+       "Numbers too early"
+      ],
+      [
+       90.9,
+       "Numbers come last"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 90.9,
+       "q": "A square grows: its side x gets longer by 3 cm/s. How fast does the area grow when x = 5 cm?",
+       "o": [
+        "30 cm²/s",
+        "9 cm²/s",
+        "0 cm²/s"
+       ],
+       "why": "A = x², so A′ = 2x·x′ = 2·5·3 = 30. You get 0 if you put in x = 5 before you differentiate."
+      }
+     ]
+    }
+   ]
+  },
+  "A3": {
+   "objectives": [
+    "Check the two conditions of the theorem",
+    "Find every c with f′(c) = average slope",
+    "Use the theorem to show that there is only one root"
+   ],
+   "cards": [
+    [
+     "What does the Mean Value Theorem say?",
+     "Somewhere between a and b there is a c with **f′(c) = (f(b) − f(a))/(b − a)**.",
+     "At some moment your speed equals your average speed."
+    ],
+    [
+     "Which two conditions does it need?",
+     "**Continuous** on [a, b] (no gap) and **differentiable** on (a, b) (no corner)."
+    ],
+    [
+     "What is Rolle's theorem?",
+     "The special case **f(a) = f(b)**. Then some c has **f′(c) = 0**."
+    ],
+    [
+     "Where must c lie?",
+     "**Strictly between** a and b. A solution at the end or outside doesn't count."
+    ],
+    [
+     "How do you show there is at most one root?",
+     "Two roots would give **f′(c) = 0** by Rolle. If f′ is never 0, that is impossible."
+    ]
+   ],
+   "mistakes": [
+    "Not writing the conditions down. They are part of the answer.",
+    "Keeping a c that is outside the interval or at its end.",
+    "Using the theorem for |x − 1| on [0, 3]. There is a corner at 1."
+   ],
+   "summary": [
+    "Check: continuous on [a, b], differentiable on (a, b).",
+    "Average slope (f(b) − f(a))/(b − a), then solve f′(c) = that.",
+    "Keep only the c strictly inside."
+   ],
+   "hints": {
+    "0": [
+     "Work out the average slope between 0 and 4 first.",
+     "(2 − 0)/4 = 1/2. What is the derivative of √x?",
+     "Solve 1/(2√c) = 1/2."
+    ],
+    "1": [
+     "What does Rolle need at the two ends?",
+     "f(0) = f(4) = 1. So there is a c with slope 0.",
+     "Solve 2c − 4 = 0 and check that c is inside."
+    ],
+    "2": [
+     "Which function fits? Look at sin a − sin b.",
+     "Take f(x) = sin x between b and a. Then f′(c) = cos c.",
+     "sin a − sin b = cos c·(a − b). How big can |cos c| be?"
+    ],
+    "3": [
+     "f(4) − f(1) is linked to one slope f′(c).",
+     "f(4) − f(1) = f′(c)·3.",
+     "f′(c) is at least 2. So f(4) − 10 is at least … "
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Check the conditions",
+       "b": "√x is continuous on [0, 4] and differentiable on (0, 4)."
+      },
+      {
+       "t": "Average slope",
+       "b": "(2 − 0)/(4 − 0) = 1/2."
+      },
+      {
+       "t": "Solve",
+       "b": "1/(2√c) = 1/2 gives √c = 1, so **c = 1**."
+      }
+     ],
+     "check": "1 lies between 0 and 4.",
+     "trap": "The slope at 0 itself doesn't exist, and that is fine: only the inside has to be differentiable."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Check the conditions",
+       "b": "A polynomial is continuous and differentiable everywhere. f(0) = f(4) = 1."
+      },
+      {
+       "t": "Set the slope to 0",
+       "b": "f′(c) = 2c − 4 = 0."
+      },
+      {
+       "t": "Solve",
+       "b": "**c = 2**, inside (0, 4)."
+      }
+     ],
+     "check": "2 is the lowest point of the parabola, exactly in the middle.",
+     "trap": "Leaving out that f(0) = f(4). Without it Rolle says nothing."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Choose the function",
+       "b": "f(x) = sin x is continuous and differentiable everywhere."
+      },
+      {
+       "t": "Use the theorem",
+       "b": "(sin a − sin b)/(a − b) = cos c for some c between a and b."
+      },
+      {
+       "t": "Take absolute values",
+       "b": "|sin a − sin b| = |cos c|·|a − b| ≤ **|a − b|**, because |cos c| ≤ 1."
+      }
+     ],
+     "check": "For a = b both sides are 0, so it is true there too.",
+     "trap": "You don't have to find c. It is enough that it exists."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Use the theorem",
+       "b": "f(4) − f(1) = f′(c)·(4 − 1) for some c."
+      },
+      {
+       "t": "Use what you know",
+       "b": "f′(c) ≥ 2, so f(4) − 10 ≥ 6."
+      },
+      {
+       "t": "Answer",
+       "b": "**f(4) ≥ 16**."
+      }
+     ],
+     "check": "The line with slope 2 from (1, 10) reaches exactly 16 at x = 4.",
+     "trap": "Multiply by the length 3, not by 4."
+    }
+   },
+   "videos": [
+    {
+     "id": "A3",
+     "src": "content/media/reels/calc-A3.mp4",
+     "title": "The Mean Value Theorem",
+     "sec": 120,
+     "understand": "Somewhere between the start and the end, the slope of the curve is exactly the average slope. Like in a car: if you averaged 120, you once drove exactly 120.",
+     "remember": [
+      "Conditions: continuous on [a, b], differentiable on (a, b). Write them down first.",
+      "f′(c) = (f(b) − f(a))/(b − a), with c strictly between a and b.",
+      "Rolle: f(a) = f(b), so f′(c) = 0."
+     ],
+     "trap": "Keeping a c that is outside the interval or at its end, or using the theorem for a curve with a gap or a corner.",
+     "check": [
+      "Find the c that the Mean Value Theorem promises for f(x) = √x on [0, 4].",
+      "Average slope: (2 − 0)/4 = 1/2. f′(c) = 1/(2√c) = 1/2, so √c = 1 and **c = 1**, which is inside (0, 4)."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Can they prove you were too fast?"
+      ],
+      [
+       19.9,
+       "Slide the straight line"
+      ],
+      [
+       46.0,
+       "Somewhere you drive the average"
+      ],
+      [
+       62.4,
+       "Find every c"
+      ],
+      [
+       96.1,
+       "Is c really inside?"
+      ],
+      [
+       107.2,
+       "Four small steps"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 107.2,
+       "q": "f(x) = x² on [1, 5]. Which c does the Mean Value Theorem promise?",
+       "o": [
+        "c = 3",
+        "c = 6",
+        "c = 0"
+       ],
+       "why": "Average slope: (25 − 1)/4 = 6. Then 2c = 6, so c = 3. 6 is the slope and not c. For c = 0 you set the slope to 0, but the heights at the ends are different."
+      }
+     ]
+    }
+   ]
+  },
+  "D5": {
+   "objectives": [
+    "Write a Taylor or Maclaurin series from the derivatives at one point",
+    "Build new series by putting something into a known one",
+    "Recognise a sum as a known series"
+   ],
+   "cards": [
+    [
+     "What does a Taylor polynomial copy?",
+     "The **value**, the **slope**, the **bend** and so on of f at **one point a**."
+    ],
+    [
+     "What is the term with (x − a)ⁿ in a Taylor series?",
+     "**f⁽ⁿ⁾(a)/n! · (x − a)ⁿ**. The derivative is taken at a."
+    ],
+    [
+     "What is a Maclaurin series?",
+     "A Taylor series with the centre **a = 0**."
+    ],
+    [
+     "Maclaurin series of eˣ?",
+     "**1 + x + x²/2! + x³/3! + …** for all x."
+    ],
+    [
+     "Maclaurin series of sin x and cos x?",
+     "sin x = **x − x³/3! + x⁵/5! − …** and cos x = **1 − x²/2! + x⁴/4! − …**",
+     "sin has the odd powers, cos the even ones."
+    ],
+    [
+     "Maclaurin series of 1/(1 − x)?",
+     "**1 + x + x² + x³ + …**, only for |x| < 1."
+    ],
+    [
+     "Fast way to the series of e^(−x²)?",
+     "Take the series of eᵘ and **put in u = −x²**."
+    ]
+   ],
+   "mistakes": [
+    "Forgetting to divide by n!.",
+    "Writing x instead of (x − a) when the centre is not 0.",
+    "Taking the derivatives at x instead of at a. The coefficients are numbers."
+   ],
+   "summary": [
+    "Every term: derivative at a, divided by n!, times (x − a)ⁿ.",
+    "Known series are faster: put something in, or multiply by x.",
+    "A sum with n! in the bottom usually comes from eˣ, sin x or cos x."
+   ],
+   "hints": {
+    "0": [
+     "Which known series has a fraction like this?",
+     "Make it 1/(1 − something): take ½ out first.",
+     "1/(2 + 5x) = ½·1/(1 − (−5x/2)). Now put −5x/2 into 1 + u + u² + …"
+    ],
+    "1": [
+     "Which known series has n! in the bottom?",
+     "eˣ = Σ xⁿ/n!.",
+     "3ⁿ/5ⁿ = (3/5)ⁿ. So what is x?"
+    ],
+    "2": [
+     "Replace cos x and eˣ by the first terms of their series.",
+     "1 − cos x ≈ x²/2 and 1 + x − eˣ ≈ −x²/2.",
+     "Cancel x² and let x go to 0."
+    ],
+    "3": [
+     "For eˣ every derivative at 0 is 1.",
+     "T₂ = 1 + x + x²/2. Put 0.1 in.",
+     "The error is the next term with some ξ: e^ξ·0.1³/3!, where e^ξ is at most e^0.1."
+    ],
+    "4": [
+     "Write it as (1 − x)⁻² and differentiate a few times.",
+     "The minus from the power and the minus from the inside cancel. You get 2, then 2·3, then 2·3·4.",
+     "After n steps the number is 2·3·…·(n + 1) = (n + 1)!. What is the power?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Make it look known",
+       "b": "1/(2 + 5x) = ½·1/(1 − (−5x/2))."
+      },
+      {
+       "t": "Put it in",
+       "b": "With u = −5x/2: 1/(1 − u) = Σuⁿ."
+      },
+      {
+       "t": "Write it out",
+       "b": "½·Σ(−5x/2)ⁿ = **Σ(−1)ⁿ5ⁿxⁿ/2ⁿ⁺¹**."
+      },
+      {
+       "t": "Where is it valid?",
+       "b": "|u| < 1 means |x| < **2/5**."
+      }
+     ],
+     "check": "x = 0 gives 1/2 on both sides.",
+     "trap": "The ½ in front adds one more 2 in the bottom: 2ⁿ⁺¹."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Find the known series",
+       "b": "eˣ = Σxⁿ/n!."
+      },
+      {
+       "t": "Match",
+       "b": "3ⁿ/(5ⁿn!) = (3/5)ⁿ/n!, so x = 3/5."
+      },
+      {
+       "t": "Sum",
+       "b": "**e^(3/5)** ≈ 1.822."
+      }
+     ],
+     "check": "The first terms: 1 + 0.6 + 0.18 + 0.036 = 1.816.",
+     "trap": "Without n! it would be a geometric series, 1/(1 − 3/5)."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Series on top",
+       "b": "1 − cos x = x²/2 − x⁴/24 + …"
+      },
+      {
+       "t": "Series below",
+       "b": "1 + x − eˣ = −x²/2 − x³/6 − …"
+      },
+      {
+       "t": "Divide by x²",
+       "b": "(1/2 − …)/(−1/2 − …) → **−1**."
+      }
+     ],
+     "check": "L'Hôpital twice gives cos x/(−eˣ) → −1.",
+     "trap": "Keep enough terms: the first one that doesn't cancel counts."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Derivatives at 0",
+       "b": "All are 1, so T₂(x) = 1 + x + x²/2."
+      },
+      {
+       "t": "Put 0.1 in",
+       "b": "1 + 0.1 + 0.005 = **1.105**."
+      },
+      {
+       "t": "Error formula",
+       "b": "R₂ = e^ξ·x³/3! with ξ between 0 and 0.1."
+      },
+      {
+       "t": "Largest error",
+       "b": "At most e^0.1·0.001/6 ≈ **0.000184**."
+      }
+     ],
+     "check": "The true value is 1.105171. The error is 0.000171, below the limit.",
+     "trap": "The error uses the **third** derivative and 3!, one more than the degree."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Rewrite",
+       "b": "f = (1 − x)⁻²."
+      },
+      {
+       "t": "Differentiate",
+       "b": "f′ = 2(1 − x)⁻³ and f″ = 2·3(1 − x)⁻⁴."
+      },
+      {
+       "t": "See the pattern",
+       "b": "f‴ = 2·3·4(1 − x)⁻⁵. Each step brings the next number."
+      },
+      {
+       "t": "Write it for n",
+       "b": "**f⁽ⁿ⁾ = (n + 1)!/(1 − x)ⁿ⁺²**."
+      }
+     ],
+     "check": "n = 0 gives 1!/(1 − x)² = f. That fits.",
+     "trap": "The power is n + 2 and the factorial n + 1. Test it with n = 1."
+    }
+   },
+   "videos": [
+    {
+     "id": "D5",
+     "src": "content/media/reels/calc-D5.mp4",
+     "title": "Taylor and Maclaurin series",
+     "sec": 121,
+     "understand": "A Taylor series copies a function at one point: its height, its slope, its bend, and so on. The more derivatives you copy, the longer the copy stays close.",
+     "remember": [
+      "Each term: f⁽ⁿ⁾(a)/n! · (x − a)ⁿ. The derivatives are taken at a, not at x.",
+      "By heart: eˣ, sin x, cos x, 1/(1 − x), ln(1 + x), arctan x.",
+      "e^(−x²), x·cos x and so on: put it into a known series, or multiply it."
+     ],
+     "trap": "Forgetting n!, or using x instead of (x − a) when the centre is not 0.",
+     "check": [
+      "Find the first four nonzero terms of the Taylor series of ln x at a = 1.",
+      "Values at 1: 0, 1, −1, 2, −6. Divide by n!: **(x − 1) − (x − 1)²/2 + (x − 1)³/3 − (x − 1)⁴/4**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "e to a power, by hand"
+      ],
+      [
+       18.5,
+       "Copy the curve at one point"
+      ],
+      [
+       47.4,
+       "Divide by n factorial"
+      ],
+      [
+       71.4,
+       "Two ways to a series"
+      ],
+      [
+       99.6,
+       "The missing factorial"
+      ],
+      [
+       110.8,
+       "Put it in, or make a table"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 110.8,
+       "q": "What is the x³ term in the Maclaurin series of e^(2x)?",
+       "o": [
+        "(4/3)x³",
+        "8x³",
+        "(1/3)x³"
+       ],
+       "why": "Put 2x into the series: (2x)³/3! = 8x³/6 = (4/3)x³. With 8x³ the factorial is missing, and with (1/3)x³ the 2 wasn't cubed."
+      }
+     ]
+    }
+   ]
+  },
+  "I4": {
+   "objectives": [
+    "Evaluate an integral with an antiderivative: end value minus start value",
+    "Differentiate an integral that has x in a limit",
+    "Explain why the integral of a rate is the total change"
+   ],
+   "cards": [
+    [
+     "How do you evaluate ∫ₐᵇ f(x) dx?",
+     "Find F with F′ = f. The answer is **F(b) − F(a)**.",
+     "f must be continuous on [a, b]."
+    ],
+    [
+     "Water runs in at 2t + 1 litres per minute. What does ∫₁³ (2t + 1) dt tell you?",
+     "The **water that came in** between minute 1 and minute 3.",
+     "Adding up a rate gives the total change."
+    ],
+    [
+     "What is d/dx ∫ₐˣ f(t) dt?",
+     "**f(x)**. The area grows as fast as the curve is high."
+    ],
+    [
+     "What is d/dx ∫ₐ^(x²) f(t) dt?",
+     "**f(x²)·2x**. Put the limit in, times the derivative of the limit.",
+     "The wall stands at x² and moves with speed 2x."
+    ],
+    [
+     "x is in the lower limit. What do you do?",
+     "**Flip the limits**. That gives a minus sign: ∫ₓ⁵ f(t) dt = −∫₅ˣ f(t) dt."
+    ],
+    [
+     "Displacement or distance: which integral?",
+     "Displacement is **∫ v dt**. Distance is **∫ |v| dt**, so split where v changes its sign."
+    ]
+   ],
+   "mistakes": [
+    "Forgetting the derivative of the limit when the limit is x², 5x or sin x.",
+    "Losing a minus sign: put the whole start value F(a) in brackets before you subtract.",
+    "Using F(b) − F(a) across a point where f blows up, like 1/x² on [−1, 1]."
+   ],
+   "summary": [
+    "Numbers as limits: antiderivative, end value minus start value.",
+    "d/dx in front: put the limit in for t, times the derivative of the limit.",
+    "x in both limits: upper part minus lower part."
+   ],
+   "hints": {
+    "0": [
+     "Write both parts as powers: \\(3x^{1/2}-x^{-2}\\).",
+     "Add 1 to each exponent and divide by the new exponent.",
+     "F(x) = 2x^(3/2) + 1/x. Now work out F(4) and F(1)."
+    ],
+    "1": [
+     "You don't have to integrate anything here.",
+     "Put the upper limit in for t. In the second one the limit is sin x, not x.",
+     "The second one needs one more factor: the derivative of sin x."
+    ],
+    "2": [
+     "x is in both limits. Do the upper part and the lower part one after the other.",
+     "Upper part: put x² in for t, times the derivative of x².",
+     "Lower part: the same with 2x. Then take upper minus lower."
+    ],
+    "3": [
+     "Which function has the derivative sec²x?",
+     "It is tan x.",
+     "What are tan(π/4) and tan 0?"
+    ],
+    "4": [
+     "For a local minimum you need g′. What is the derivative of this integral?",
+     "g′(x) = x² − 4. Where is that 0?",
+     "You get two numbers. At which one does g′ change from − to +?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Write powers",
+       "b": "\\(3\\sqrt x-\\frac{1}{x^2}=3x^{1/2}-x^{-2}\\)."
+      },
+      {
+       "t": "Antiderivative",
+       "b": "F(x) = 2x^(3/2) + 1/x."
+      },
+      {
+       "t": "End value",
+       "b": "F(4) = 2·8 + 1/4 = 16.25."
+      },
+      {
+       "t": "Start value",
+       "b": "F(1) = 2 + 1 = 3."
+      },
+      {
+       "t": "Subtract",
+       "b": "16.25 − 3 = **13.25**."
+      }
+     ],
+     "check": "The curve climbs from 2 to about 5.9 and the width is 3. So the area must lie between 6 and 17.8.",
+     "trap": "The antiderivative of −x^(−2) is **+**1/x. Differentiate it to check the sign."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "First integral",
+       "b": "The upper limit is x. Put it in for t: **x² cos x**."
+      },
+      {
+       "t": "Second integral",
+       "b": "The upper limit is sin x. Put it in for t: √(1 + sin²x)."
+      },
+      {
+       "t": "Chain rule",
+       "b": "Multiply by the derivative of sin x: **√(1 + sin²x)·cos x**."
+      }
+     ],
+     "check": "At x = π/2 the limit sin x stands still for a moment. cos(π/2) = 0 says the same.",
+     "trap": "Leaving out the cos x in the second one."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Upper part",
+       "b": "Put x² in and multiply by its derivative: e^(x²)·2x."
+      },
+      {
+       "t": "Lower part",
+       "b": "Put 2x in and multiply by its derivative: e^(2x)·2."
+      },
+      {
+       "t": "Subtract",
+       "b": "**2x·e^(x²) − 2·e^(2x)**."
+      }
+     ],
+     "check": "Here you can also integrate first: e^(x²) − e^(2x). Its derivative is the same.",
+     "trap": "Putting in the limits without their derivatives 2x and 2."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Antiderivative",
+       "b": "(tan x)′ = sec²x, so F(x) = tan x."
+      },
+      {
+       "t": "End value",
+       "b": "tan(π/4) = 1."
+      },
+      {
+       "t": "Start value",
+       "b": "tan 0 = 0."
+      },
+      {
+       "t": "Subtract",
+       "b": "1 − 0 = **1**."
+      }
+     ],
+     "check": "sec²x lies between 1 and 2 here and the width is about 0.785. So an area between 0.785 and 1.57 is right.",
+     "trap": "Integrating sec x and squaring it. sec²x is one known derivative."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Differentiate the integral",
+       "b": "g′(x) = x² − 4."
+      },
+      {
+       "t": "Set it to 0",
+       "b": "x = −2 or x = 2."
+      },
+      {
+       "t": "Check the signs",
+       "b": "g′ is + before −2, − between them, + after 2."
+      },
+      {
+       "t": "Read off",
+       "b": "From − to + means down, then up: **local minimum at x = 2**."
+      }
+     ],
+     "check": "g(2) = 8/3 − 8 ≈ −5.33. That is lower than g(1) ≈ −3.67 and g(3) = −3.",
+     "trap": "At x = −2 the sign changes from + to −. That is a maximum."
+    }
+   },
+   "videos": [
+    {
+     "id": "I4",
+     "src": "content/media/reels/calc-I4.mp4",
+     "title": "The Fundamental Theorem",
+     "sec": 112,
+     "understand": "The integral adds up a rate, so it gives the total change. The area grows as fast as the curve is high, so the area is an antiderivative of the curve.",
+     "remember": [
+      "∫ₐᵇ f(x) dx = F(b) − F(a) with F′ = f, if f is continuous on [a, b].",
+      "d/dx ∫ₐ^(u(x)) f(t) dt = f(u(x)) · u′(x). You don't integrate.",
+      "x in the lower limit: flip the limits first, that gives a minus sign."
+     ],
+     "trap": "Forgetting the derivative of the limit when the limit is x², 5x or sin x.",
+     "check": [
+      "a) Evaluate ∫₁² (6x² − 2x) dx.  b) Find d/dx ∫₀^(5x) e^(t²) dt.",
+      "a) F(x) = 2x³ − x², so F(2) − F(1) = 12 − 1 = **11**.  b) Put 5x in for t and multiply by 5: **5·e^(25x²)**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "How much water came in?"
+      ],
+      [
+       16.0,
+       "Add up thin strips"
+      ],
+      [
+       42.6,
+       "The Fundamental Theorem"
+      ],
+      [
+       52.0,
+       "Two exam questions"
+      ],
+      [
+       86.3,
+       "The limit moves too"
+      ],
+      [
+       101.3,
+       "Two questions, two moves"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 101.3,
+       "q": "What is d/dx ∫₂^(x³) cos t dt?",
+       "o": [
+        "3x² · cos(x³)",
+        "cos(x³)",
+        "cos(x³) − cos(2)"
+       ],
+       "why": "Put x³ in for t, then multiply by its derivative 3x², because the wall at x³ moves. cos(x³) alone forgets that factor. End minus start is for the integral, not for its derivative."
+      }
+     ]
+    }
+   ]
+  },
+  "I5": {
+   "objectives": [
+    "Explain the shapes behind the midpoint, trapezoidal and Simpson's rules",
+    "Estimate an integral by hand with a table of heights",
+    "Say if an estimate is too big or too small, and how large n must be"
+   ],
+   "cards": [
+    [
+     "When do you need numerical integration?",
+     "When there is **no formula** for an antiderivative (like e^(x²)), or when you only have **measured values**."
+    ],
+    [
+     "How does the midpoint rule work?",
+     "Rectangles, as high as the curve in the **middle** of each strip: width × sum of these heights.",
+     "Every height counts once."
+    ],
+    [
+     "In the trapezoidal rule, which heights count twice?",
+     "All the **inner** ones. The two ends count once. Then multiply by **Δx/2**.",
+     "An inner side belongs to two strips."
+    ],
+    [
+     "What are the counts in Simpson's rule?",
+     "**1, 4, 2, 4, …, 2, 4, 1**, then times **Δx/3**."
+    ],
+    [
+     "Why must n be even for Simpson's rule?",
+     "Each parabola covers **two strips**."
+    ],
+    [
+     "The curve bends upwards. Which rule gives too much?",
+     "The **trapezoidal rule**: the straight tops lie above the curve. The midpoint rule gives too little.",
+     "For a curve that bends downwards it is the other way round."
+    ]
+   ],
+   "mistakes": [
+    "Doubling the two end values as well. They belong to only one strip.",
+    "Using the ends of the strips in the midpoint rule. You need the x in the middle.",
+    "Leaving the calculator in degrees when there is a sin or cos."
+   ],
+   "summary": [
+    "Δx = (b − a)/n, then a table: x, height, count.",
+    "Trapezoid: 1, 2, …, 2, 1 times Δx/2. Simpson: 1, 4, 2, …, 4, 1 times Δx/3, n even.",
+    "Midpoint: heights in the middle of the strips, all counted once, times Δx."
+   ],
+   "hints": {
+    "0": [
+     "How wide is one strip? Which five x-values do you need?",
+     "Δx = 0.5. The heights x² at 0, 0.5, 1, 1.5, 2 are 0, 0.25, 1, 2.25, 4.",
+     "Ends once, inner heights twice, then times 0.25. For the exact value use x³/3."
+    ],
+    "1": [
+     "The heights are the same as in the trapezoidal rule. Only the counts change.",
+     "The counts are 1, 4, 2, 4, 1.",
+     "Add 0 + 4·0.25 + 2·1 + 4·2.25 + 4 and multiply by 0.5/3."
+    ],
+    "2": [
+     "Cut 0 to π into two strips. How wide is one?",
+     "Width π/2. The middles are at π/4 and 3π/4.",
+     "What is sin(π/4)? And sin(3π/4)?"
+    ],
+    "3": [
+     "Use the error formula K(b − a)³/(12n²). What are K, a and b?",
+     "K = 2 and b − a = 1, so 2/(12n²) must be below 0.0001.",
+     "Solve for n², take the root, and round up."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Width",
+       "b": "Δx = (2 − 0)/4 = 0.5."
+      },
+      {
+       "t": "Heights",
+       "b": "x² at 0, 0.5, 1, 1.5, 2: 0, 0.25, 1, 2.25, 4."
+      },
+      {
+       "t": "Count and add",
+       "b": "0 + 2·(0.25 + 1 + 2.25) + 4 = 11."
+      },
+      {
+       "t": "Times half the width",
+       "b": "0.25·11 = **2.75**."
+      },
+      {
+       "t": "Exact value",
+       "b": "[x³/3] from 0 to 2 = **8/3 ≈ 2.667**."
+      }
+     ],
+     "check": "x² bends upwards, so the trapezoids lie above the curve. The estimate must be too big, and it is.",
+     "trap": "Multiplying by Δx = 0.5 instead of Δx/2 = 0.25."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Check n",
+       "b": "n = 4 is even, so Simpson's rule is allowed. Δx = 0.5."
+      },
+      {
+       "t": "Heights and counts",
+       "b": "Heights 0, 0.25, 1, 2.25, 4 with counts 1, 4, 2, 4, 1."
+      },
+      {
+       "t": "Add",
+       "b": "0 + 1 + 2 + 9 + 4 = 16."
+      },
+      {
+       "t": "Times a third of the width",
+       "b": "(0.5/3)·16 = **8/3**."
+      }
+     ],
+     "check": "This is the exact value. The curve is a parabola itself, so Simpson's parabolas fit perfectly.",
+     "trap": "Mixing up the 4 and the 2. The counts go 1, 4, 2, 4, 1."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Width",
+       "b": "Δx = (π − 0)/2 = π/2."
+      },
+      {
+       "t": "Middles",
+       "b": "The strips are 0 to π/2 and π/2 to π. Middles: π/4 and 3π/4."
+      },
+      {
+       "t": "Heights",
+       "b": "sin(π/4) = sin(3π/4) = √2/2."
+      },
+      {
+       "t": "Width × sum",
+       "b": "(π/2)·(√2/2 + √2/2) = **π√2/2 ≈ 2.221**."
+      }
+     ],
+     "check": "The exact value is 2. The sine arch bends downwards, so the midpoint rule gives too much.",
+     "trap": "Using 0, π/2 and π. Those are the ends of the strips, not the middles."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Collect the numbers",
+       "b": "K = 2, because |f″| = 2/x³ is largest at x = 1. b − a = 1."
+      },
+      {
+       "t": "Set up",
+       "b": "2·1³/(12n²) < 0.0001."
+      },
+      {
+       "t": "Solve for n²",
+       "b": "n² > 2/(12·0.0001) ≈ 1666.7."
+      },
+      {
+       "t": "Take the root",
+       "b": "n > 40.8, so **n ≥ 41**."
+      }
+     ],
+     "check": "n = 40 gives 0.000104, a bit too big. n = 41 gives 0.0000991.",
+     "trap": "Rounding 40.8 down to 40. Then the error limit isn't guaranteed."
+    }
+   },
+   "videos": [
+    {
+     "id": "I5",
+     "src": "content/media/reels/calc-I5.mp4",
+     "title": "Numerical integration",
+     "sec": 115,
+     "understand": "If you can't find an antiderivative, replace the curve by simple shapes: rectangles, trapezoids or parabolas. You only need the heights at a few points.",
+     "remember": [
+      "Trapezoid: Tₙ = (Δx/2)·[f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)], with Δx = (b − a)/n.",
+      "Simpson (n even): Sₙ = (Δx/3)·[f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ)].",
+      "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors."
+     ],
+     "trap": "Doubling the two end values, or using Simpson with an odd number of strips.",
+     "check": [
+      "Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then Simpson's rule (3 decimals).",
+      "Δx = 1, heights 0, 1, 1.4142, 1.7321, 2. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. S₄ = ⅓·(0 + 4 + 2.8284 + 6.9282 + 2) ≈ **5.252**. (Exact: 16/3 ≈ 5.333.)"
+     ],
+     "ch": [
+      [
+       0.0,
+       "No antiderivative. What now?"
+      ],
+      [
+       9.6,
+       "Swap the curve for easy shapes"
+      ],
+      [
+       38.3,
+       "Who counts twice?"
+      ],
+      [
+       47.0,
+       "One table, two rules"
+      ],
+      [
+       86.7,
+       "The ends count once"
+      ],
+      [
+       105.0,
+       "Table, count, multiply"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 105.0,
+       "q": "f has the heights 2, 3, 5 at x = 0, 1, 2. What does the trapezoidal rule give with n = 2?",
+       "o": [
+        "6.5",
+        "10",
+        "13"
+       ],
+       "why": "The width is 1 and the ends count once: ½ · (2 + 2·3 + 5) = 6.5. You get 10 if you double the ends too, and 13 if you forget the half."
+      }
+     ]
+    }
+   ]
+  },
+  "I6": {
+   "objectives": [
+    "Write an improper integral as a limit with t",
+    "Decide if it converges, and find the value",
+    "Spot the hidden case: a function that blows up at an end or inside"
+   ],
+   "cards": [
+    [
+     "How do you handle ∞ as a limit of an integral?",
+     "Replace it by **t**, integrate, then let **t → ∞**.",
+     "A wall at t, and then you push it."
+    ],
+    [
+     "What does \"the integral converges\" mean?",
+     "The limit is a **finite number**. If not, the integral diverges."
+    ],
+    [
+     "For which p does ∫₁^∞ 1/xᵖ dx converge?",
+     "Only for **p > 1**.",
+     "1/x² gives 1, but 1/x diverges."
+    ],
+    [
+     "What is a type II improper integral?",
+     "The function **blows up** at an end or inside, like 1/√x at 0. Stop at t and let t go to that point."
+    ],
+    [
+     "The trouble point is inside the interval. What do you do?",
+     "**Split** the integral there. It converges only if **both** parts converge."
+    ],
+    [
+     "How does the comparison test work (0 ≤ f ≤ g)?",
+     "If the bigger one, **g, converges**, then f converges. If the smaller one, **f, diverges**, then g diverges."
+    ]
+   ],
+   "mistakes": [
+    "Putting ∞ in like a number. ∞ − ∞ tells you nothing.",
+    "Not seeing that the bottom becomes 0 inside the interval, like 1/x² on [−1, 1].",
+    "Thinking that a function which goes to 0 always has a finite area. 1/x goes to 0 and still diverges."
+   ],
+   "summary": [
+    "First look for trouble: an ∞ as a limit, or a point where the function blows up.",
+    "Put t there, integrate, take the limit. Write the limit in every line.",
+    "A finite number means it converges. Two trouble points: split, and look at each part alone."
+   ],
+   "hints": {
+    "0": [
+     "Replace ∞ by t. What is the antiderivative of x^(−3)?",
+     "It is −1/(2x²). Put in t and 2.",
+     "You get −1/(2t²) + 1/(2·2²). What happens to the first part when t grows?"
+    ],
+    "1": [
+     "Write 1/√x as a power of x. What is p?",
+     "p = 1/2. Compare it with 1.",
+     "Or work it out: 2√t − 2. What happens when t grows?"
+    ],
+    "2": [
+     "There is no ∞ here. At which x does the bottom become 0?",
+     "At x = 3. So integrate from 0 to t and let t go to 3 from the left.",
+     "The antiderivative of (3 − x)^(−2/3) is −3·∛(3 − x)."
+    ],
+    "3": [
+     "Look at the bottom of 1/x² between −1 and 1. Where is the trouble?",
+     "At 0, inside the interval. Split there and look at ∫₀¹ 1/x² dx.",
+     "From t to 1 you get 1/t − 1. What happens when t goes to 0?"
+    ],
+    "4": [
+     "You don't need an antiderivative. How big can sin²x get?",
+     "sin²x is at most 1, so the top is at most 2.",
+     "Compare with 2/x². What do you know about that integral from 1 to ∞?"
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Write the limit",
+       "b": "lim (t → ∞) ∫₂ᵗ x^(−3) dx."
+      },
+      {
+       "t": "Antiderivative",
+       "b": "F(x) = −1/(2x²)."
+      },
+      {
+       "t": "Put in t and 2",
+       "b": "−1/(2t²) + 1/8."
+      },
+      {
+       "t": "Let t → ∞",
+       "b": "1/(2t²) → 0, so **1/8** is left. It converges."
+      }
+     ],
+     "check": "With the wall at t = 10 the area is 0.125 − 0.005 = 0.12, already close to 0.125.",
+     "trap": "Losing the minus in F. Minus a negative start value gives +1/8."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Write the limit",
+       "b": "lim (t → ∞) ∫₁ᵗ x^(−1/2) dx."
+      },
+      {
+       "t": "Antiderivative",
+       "b": "F(x) = 2√x."
+      },
+      {
+       "t": "Put in t and 1",
+       "b": "2√t − 2."
+      },
+      {
+       "t": "Let t → ∞",
+       "b": "2√t grows without end, so the integral **diverges**."
+      }
+     ],
+     "check": "The p-rule agrees: p = 1/2 is not bigger than 1.",
+     "trap": "Saying it converges because 1/√x goes to 0. It sinks too slowly."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Find the trouble",
+       "b": "At x = 3 the bottom is 0. So write lim (t → 3⁻) ∫₀ᵗ (3 − x)^(−2/3) dx."
+      },
+      {
+       "t": "Antiderivative",
+       "b": "F(x) = −3·∛(3 − x)."
+      },
+      {
+       "t": "Put in t and 0",
+       "b": "−3·∛(3 − t) + 3·∛3."
+      },
+      {
+       "t": "Let t → 3",
+       "b": "∛(3 − t) → 0, so **3∛3 ≈ 4.327** is left. It converges."
+      }
+     ],
+     "check": "Differentiate F: −3·(1/3)·(3 − x)^(−2/3)·(−1) = (3 − x)^(−2/3). That fits.",
+     "trap": "Forgetting the minus from the inside (3 − x) in the antiderivative."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Find the trouble",
+       "b": "1/x² blows up at 0, and 0 lies inside [−1, 1]."
+      },
+      {
+       "t": "Split at 0",
+       "b": "Look at ∫₀¹ 1/x² dx = lim (t → 0⁺) ∫ₜ¹ 1/x² dx."
+      },
+      {
+       "t": "Work it out",
+       "b": "[−1/x] from t to 1 = −1 + 1/t."
+      },
+      {
+       "t": "Let t → 0",
+       "b": "1/t → ∞, so this part diverges. Then the whole integral **diverges**."
+      },
+      {
+       "t": "Why −2 is wrong",
+       "b": "[−1/x] from −1 to 1 gives −1 − 1 = −2. It jumps over the trouble point at 0, so the theorem isn't allowed."
+      }
+     ],
+     "check": "1/x² is always positive, so an area of −2 is impossible.",
+     "trap": "Not checking the bottom for zeros before you integrate."
+    },
+    "4": {
+     "steps": [
+      {
+       "t": "Limit the top",
+       "b": "0 ≤ sin²x ≤ 1, so 1 ≤ 1 + sin²x ≤ 2."
+      },
+      {
+       "t": "Compare",
+       "b": "0 ≤ (1 + sin²x)/x² ≤ 2/x²."
+      },
+      {
+       "t": "Look at the bigger one",
+       "b": "∫₁^∞ 2/x² dx = 2, so it converges (p = 2)."
+      },
+      {
+       "t": "Conclude",
+       "b": "The smaller one **converges** too."
+      }
+     ],
+     "check": "The top is at least 1, so the value lies between 1 and 2.",
+     "trap": "Comparing with something smaller. A convergent smaller function tells you nothing."
+    }
+   },
+   "videos": [
+    {
+     "id": "I6",
+     "src": "content/media/reels/calc-I6.mp4",
+     "title": "Improper integrals",
+     "sec": 115,
+     "understand": "You can't put ∞ into a function. So you compute a normal integral up to a wall at t and watch where the area goes when the wall moves away.",
+     "remember": [
+      "∫ₐ^∞ f(x) dx = lim (t → ∞) ∫ₐᵗ f(x) dx. Keep writing the limit until t is gone.",
+      "∫₁^∞ 1/xᵖ dx converges for p > 1 and diverges for p ≤ 1.",
+      "Type II: if f goes to ±∞ at an end (1/√x at 0), stop at t and let t go to that end. If it happens inside, split there."
+     ],
+     "trap": "Putting ∞ in like a number. ∞ − ∞ is not 0: combine first, then take the limit.",
+     "check": [
+      "Do these converge? Give the value if they do.  a) ∫₁^∞ 1/(x + 2)² dx  b) ∫₁^∞ 1/(x + 2) dx",
+      "a) lim [−1/(x + 2)]₁ᵗ = lim (−1/(t + 2) + 1/3) = **1/3**, converges.  b) lim (ln(t + 2) − ln 3) = ∞, **diverges**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "Endless strip, finite area?"
+      ],
+      [
+       7.9,
+       "Put a wall in, then push it"
+      ],
+      [
+       30.5,
+       "First t, then infinity"
+      ],
+      [
+       43.3,
+       "Two strips, two answers"
+      ],
+      [
+       87.5,
+       "Infinity is not a number"
+      ],
+      [
+       104.9,
+       "Go to t, then let t run"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 104.9,
+       "q": "What is ∫₅^∞ 1/x² dx?",
+       "o": [
+        "1/5",
+        "−1/5",
+        "It diverges: the strip never ends"
+       ],
+       "why": "Up to t the area is −1/t + 1/5, and 1/t goes to 0, so 1/5 is left. The start value −1/5 is taken away, so the sign becomes plus. An endless strip can still have a finite area."
+      }
+     ]
+    }
+   ]
+  },
+  "G1": {
+   "objectives": [
+    "Find where the curves meet and which one is on top",
+    "Set up and work out ∫ (top − bottom) dx",
+    "Split where the curves swap, and use strips in y when that is easier"
+   ],
+   "cards": [
+    [
+     "How tall is one thin strip between two curves?",
+     "**Top minus bottom**. The integral adds all the strips."
+    ],
+    [
+     "Where do you get the limits from?",
+     "From the points where the curves **meet**: set them equal and solve.",
+     "Sometimes the question gives you the limits."
+    ],
+    [
+     "How do you find out which curve is on top?",
+     "**Test one number** between the meeting points in both functions."
+    ],
+    [
+     "Your area is negative. What went wrong?",
+     "You took **bottom minus top**. An area is never negative."
+    ],
+    [
+     "The curves cross inside the interval. What do you do?",
+     "**Split** the integral there and take top minus bottom in each part."
+    ],
+    [
+     "The curves are given as x = … with y. What do you do?",
+     "Use flat strips: **∫ (right − left) dy**. The limits are y-values."
+    ]
+   ],
+   "mistakes": [
+    "Integrating across a crossing point. The two parts cancel, like 0 for y = x and y = x³ on [−1, 1].",
+    "Using the y-values of the meeting points as limits of a dx integral.",
+    "Forgetting the brackets: 4x − x² − (x²), and the minus reaches every term of the bottom curve."
+   ],
+   "summary": [
+    "Meet: set the curves equal.",
+    "Test one number between: who is on top?",
+    "Integrate top minus bottom, or right minus left in y. Split where they cross."
+   ],
+   "hints": {
+    "0": [
+     "Set x² = 4. Where do the curves meet?",
+     "They meet at −2 and 2. Test x = 0: which one is on top?",
+     "Integrate 4 − x² from −2 to 2."
+    ],
+    "1": [
+     "The limits are given: 0 and 1. Which curve is on top? Test x = 0.",
+     "e⁰ = 1 is above 0, so eˣ is on top.",
+     "Integrate eˣ − x. The antiderivative is eˣ − x²/2."
+    ],
+    "2": [
+     "Do sin x and cos x cross between 0 and π/2?",
+     "Yes, at π/4. Before it cos x is on top, after it sin x.",
+     "The two parts are equally big. Work out ∫ (cos x − sin x) dx from 0 to π/4 and double it."
+    ],
+    "3": [
+     "Both curves are given as x = …, so use flat strips and integrate in y.",
+     "y² = 2 − y² gives the limits y = −1 and y = 1.",
+     "Test y = 0: x = 0 and x = 2. So 2 − y² is on the right."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Where they meet",
+       "b": "x² = 4 gives x = −2 and x = 2."
+      },
+      {
+       "t": "Who is on top?",
+       "b": "At x = 0: 4 and 0. So y = 4 is on top."
+      },
+      {
+       "t": "Set up",
+       "b": "A = ∫ (4 − x²) dx from −2 to 2."
+      },
+      {
+       "t": "Integrate",
+       "b": "[4x − x³/3]: (8 − 8/3) − (−8 + 8/3) = 16 − 16/3 = **32/3**."
+      }
+     ],
+     "check": "The region fits into a rectangle of width 4 and height 4, so the area must be below 16. 32/3 ≈ 10.7 fits.",
+     "trap": "Forgetting −2. x² = 4 has two solutions."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Who is on top?",
+       "b": "At x = 0: eˣ gives 1 and x gives 0. On [0, 1] eˣ is at least 1 and x at most 1, so eˣ stays on top."
+      },
+      {
+       "t": "Set up",
+       "b": "A = ∫₀¹ (eˣ − x) dx."
+      },
+      {
+       "t": "Antiderivative",
+       "b": "eˣ − x²/2."
+      },
+      {
+       "t": "Put in the limits",
+       "b": "(e − 1/2) − (1 − 0) = **e − 3/2 ≈ 1.218**."
+      }
+     ],
+     "check": "The gap is 1 at x = 0 and about 1.72 at x = 1. The width is 1, so 1.218 fits.",
+     "trap": "Forgetting that e⁰ = 1. The start value isn't 0 here."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "Where they cross",
+       "b": "sin x = cos x at x = π/4. They swap there, so split."
+      },
+      {
+       "t": "First part",
+       "b": "∫ (cos x − sin x) dx from 0 to π/4 = [sin x + cos x] = √2 − 1."
+      },
+      {
+       "t": "Second part",
+       "b": "∫ (sin x − cos x) dx from π/4 to π/2 = [−cos x − sin x] = −1 + √2."
+      },
+      {
+       "t": "Add",
+       "b": "2(√2 − 1) ≈ **0.828**."
+      }
+     ],
+     "check": "Mirror the picture at π/4 and the two parts land on each other. So they must be equal.",
+     "trap": "One integral from 0 to π/2 gives 0, because the parts cancel."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Where they meet",
+       "b": "y² = 2 − y² gives y² = 1, so y = −1 and y = 1."
+      },
+      {
+       "t": "Who is on the right?",
+       "b": "At y = 0: x = 0 and x = 2. So 2 − y² is on the right."
+      },
+      {
+       "t": "Set up",
+       "b": "A = ∫ (2 − y² − y²) dy = ∫ (2 − 2y²) dy from −1 to 1."
+      },
+      {
+       "t": "Integrate",
+       "b": "[2y − 2y³/3]: 4/3 − (−4/3) = **8/3**."
+      }
+     ],
+     "check": "The region is 2 wide and 2 high at most, so the area must be below 4. 8/3 fits.",
+     "trap": "Using x-values as limits. With dy the limits are y-values."
+    }
+   },
+   "videos": [
+    {
+     "id": "G1",
+     "src": "content/media/reels/calc-G1.mp4",
+     "title": "Area between curves",
+     "sec": 112,
+     "understand": "The region is made of thin upright strips. Each one is as tall as top minus bottom. The integral adds them all.",
+     "remember": [
+      "A = ∫ₐᵇ (top − bottom) dx, where a and b are the points where the curves meet.",
+      "Test one number between a and b to see which curve is on top. Sketch it if you can.",
+      "Curves cross inside? Split there. Curves given as x = …? Integrate right − left over y."
+     ],
+     "trap": "Bottom minus top (a negative area), or one integral across a point where the curves swap.",
+     "check": [
+      "Find the area enclosed by y = x² − 2x and y = x.",
+      "x² − 2x = x gives x(x − 3) = 0, so x = 0 and x = 3. Test x = 1: −1 and 1, so y = x is on top. A = ∫₀³ (3x − x²) dx = 27/2 − 9 = **9/2**. It doesn't matter that a part lies below the x-axis."
+     ],
+     "ch": [
+      [
+       0.0,
+       "A negative area?"
+      ],
+      [
+       10.2,
+       "One thin strip"
+      ],
+      [
+       28.7,
+       "Top minus bottom"
+      ],
+      [
+       37.7,
+       "Meet, test, integrate"
+      ],
+      [
+       79.0,
+       "Curves that swap"
+      ],
+      [
+       102.1,
+       "Meet, test, integrate"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 102.1,
+       "q": "Which integral gives the area between y = x² and y = 3x?",
+       "o": [
+        "∫₀³ (3x − x²) dx",
+        "∫₀³ (x² − 3x) dx",
+        "∫₀⁹ (3x − x²) dx"
+       ],
+       "why": "They meet at x = 0 and x = 3, and at x = 1 the line is on top (3 > 1). Bottom minus top gives a negative answer. The 9 is the height of the meeting point, but the limits are x-values."
+      }
+     ]
+    }
+   ]
+  },
+  "G2": {
+   "objectives": [
+    "Slice a solid into discs or washers and find both radii",
+    "Set up V = π∫ (R² − r²) dx and work it out",
+    "Handle the y-axis with dy or with shells"
+   ],
+   "cards": [
+    [
+     "What does one slice look like when the region touches the axis?",
+     "A full **disc** with area **πR²**.",
+     "V = π∫ R² dx."
+    ],
+    [
+     "What is the area of a washer?",
+     "**π(R² − r²)**: the full circle minus the hole."
+    ],
+    [
+     "How do you find R and r?",
+     "Measure from the **axis**: R goes to the **far** curve, r to the **near** curve.",
+     "Round y = −1 both radii get +1 if the region lies above the x-axis."
+    ],
+    [
+     "You rotate round the y-axis and use discs or washers. What changes?",
+     "The slices are flat, so you integrate in **dy**. Write the curves as **x = …**, and use y-limits."
+    ],
+    [
+     "What is a cylindrical shell?",
+     "A thin upright strip that spins round the y-axis makes a thin **tube**. Its volume is **2π·radius·height·thickness**."
+    ],
+    [
+     "Shells round the y-axis: what is the formula?",
+     "**V = ∫ₐᵇ 2πx·h(x) dx**, with h = top minus bottom.",
+     "Use it when solving for x is hard."
+    ]
+   ],
+   "mistakes": [
+    "(R − r)² instead of R² − r². Square each radius on its own.",
+    "Forgetting to square the radius, or losing the π.",
+    "Mixing the methods: shells have 2πx·h without a square, discs have πR²."
+   ],
+   "summary": [
+    "Draw the region and one strip. Does the strip stand across the axis or along it?",
+    "Across: disc or washer, V = π∫ (R² − r²). Along: shells, V = ∫ 2πx·h dx.",
+    "Limits: where the region starts and ends. dx needs x-values, dy needs y-values."
+   ],
+   "hints": {
+    "0": [
+     "Cut across the x-axis. What shape is one slice, and what is its radius?",
+     "A disc with R = √x. What is R²?",
+     "Integrate x from 0 to 4 and multiply by π."
+    ],
+    "1": [
+     "Each slice is a disc. What is its radius?",
+     "R = x². So R² = (x²)², which is x to a higher power.",
+     "Integrate x⁴ from 0 to 2: use x⁵/5. Keep the π."
+    ],
+    "2": [
+     "An upright strip at x spins round the y-axis. What are its radius and its height?",
+     "Radius x, height 2x − x². So V = 2π∫ x(2x − x²) dx.",
+     "Multiply out: 2x² − x³. Integrate from 0 to 2."
+    ],
+    "3": [
+     "Which line spins round the x-axis here, and from where to where?",
+     "y = rx/h from x = 0 to x = h. Each slice is a disc with this radius.",
+     "R² = r²x²/h². r and h are just numbers, so only x² has to be integrated."
+    ]
+   },
+   "walks": {
+    "0": {
+     "steps": [
+      {
+       "t": "Slice",
+       "b": "Across the x-axis: discs with R = √x."
+      },
+      {
+       "t": "Square the radius",
+       "b": "R² = x."
+      },
+      {
+       "t": "Set up",
+       "b": "V = π∫₀⁴ x dx."
+      },
+      {
+       "t": "Integrate",
+       "b": "π[x²/2] from 0 to 4 = π·16/2 = **8π**."
+      }
+     ],
+     "check": "The solid fits into a cylinder with radius 2 and length 4: volume 16π. We get half of it.",
+     "trap": "Integrating √x instead of x. The radius has to be squared."
+    },
+    "1": {
+     "steps": [
+      {
+       "t": "Slice",
+       "b": "Across the x-axis: discs with R = x²."
+      },
+      {
+       "t": "Square the radius",
+       "b": "R² = x⁴."
+      },
+      {
+       "t": "Set up",
+       "b": "V = π∫₀² x⁴ dx."
+      },
+      {
+       "t": "Integrate",
+       "b": "π[x⁵/5] from 0 to 2 = **32π/5**."
+      }
+     ],
+     "check": "The cylinder around it has radius 4 and length 2: volume 32π. The solid is a fifth of that, because it is very thin near 0.",
+     "trap": "(x²)² is x⁴, not x² and not 2x²."
+    },
+    "2": {
+     "steps": [
+      {
+       "t": "One shell",
+       "b": "Radius x, height 2x − x², thickness dx."
+      },
+      {
+       "t": "Set up",
+       "b": "V = 2π∫₀² x(2x − x²) dx."
+      },
+      {
+       "t": "Multiply out",
+       "b": "x(2x − x²) = 2x² − x³."
+      },
+      {
+       "t": "Integrate",
+       "b": "[2x³/3 − x⁴/4] from 0 to 2 = 16/3 − 4 = 4/3."
+      },
+      {
+       "t": "Times 2π",
+       "b": "2π·4/3 = **8π/3**."
+      }
+     ],
+     "check": "The solid fits into a cylinder with radius 2 and height 1: volume 4π. 8π/3 is less, so it fits.",
+     "trap": "Forgetting the factor x. The radius of the tube belongs in the integral."
+    },
+    "3": {
+     "steps": [
+      {
+       "t": "Slice",
+       "b": "Across the x-axis: discs with R = rx/h, for x from 0 to h."
+      },
+      {
+       "t": "Square the radius",
+       "b": "R² = r²x²/h²."
+      },
+      {
+       "t": "Take the numbers out",
+       "b": "V = (πr²/h²)·∫ x² dx from 0 to h."
+      },
+      {
+       "t": "Integrate",
+       "b": "(πr²/h²)·h³/3 = **πr²h/3**."
+      }
+     ],
+     "check": "This is the cone formula from school: a third of the cylinder.",
+     "trap": "Treating r and h like variables. Only x runs."
+    }
+   },
+   "videos": [
+    {
+     "id": "G2",
+     "src": "content/media/reels/calc-G2.mp4",
+     "title": "Volumes: discs and washers",
+     "sec": 111,
+     "understand": "Cut the solid into thin slices across the axis. Each slice is a disc or a ring (a disc with a hole). The integral adds all the slices.",
+     "remember": [
+      "Washer: V = π ∫ₐᵇ (R² − r²) dx. R = distance from the axis to the far curve, r = distance to the near curve.",
+      "Disc: if the region touches the axis, r = 0 and V = π ∫ₐᵇ R² dx.",
+      "Round the y-axis, washers use dy. Round y = −1, both radii get +1."
+     ],
+     "trap": "(R − r)² instead of R² − r². Square each radius on its own.",
+     "check": [
+      "The region between y = 2x and y = x² is rotated about the x-axis. Find the volume.",
+      "2x = x² gives x = 0 and x = 2. Far curve R = 2x, near curve r = x². V = π∫₀² (4x² − x⁴) dx = π(32/3 − 32/5) = **64π/15**."
+     ],
+     "ch": [
+      [
+       0.0,
+       "What's the volume?"
+      ],
+      [
+       18.9,
+       "Coins with a hole"
+      ],
+      [
+       44.8,
+       "Add up the rings"
+      ],
+      [
+       54.8,
+       "Between x and x squared"
+      ],
+      [
+       81.0,
+       "Square first, then subtract"
+      ],
+      [
+       100.5,
+       "Square, subtract, add"
+      ]
+     ],
+     "ask": [
+      {
+       "t": 100.5,
+       "q": "The region between y = 4 and y = 1, for 0 ≤ x ≤ 3, spins round the x-axis. What is its volume?",
+       "o": [
+        "45π",
+        "27π",
+        "48π"
+       ],
+       "why": "Square each radius first: π(4² − 1²) · 3 = 45π. You get 27π from (4 − 1)², and 48π if you forget the hole."
       }
      ]
     }

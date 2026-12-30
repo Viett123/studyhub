@@ -91,6 +91,7 @@ class R {
           d += this.chain(); if (/\d$/.test(numSrc) || true) { this.hard++; return ` / ${neg}${d}`; }
         }
         while (!'([{ '.includes(this.c) && this.c && k !== this.s.length) { const q = this.tryp(() => this.item()); if (q == null) break; d += q; k = this.i; }
+        if (this.c === '(' && /(^|[^A-Za-z])[fghFG]?[′″']*$/.test(this.s.slice(b0, this.i)) && /[fghFG′″']$/.test(this.s.slice(b0, this.i))) { const q = this.tryp(() => this.item()); if (q != null) d += q; } // f(x)/f′(x): the (x) belongs to the function below
         if (this.c === '/') throw new No();
         const num = /^\d+$/.test(numSrc), den = /^\d+$/.test(this.s.slice(b0, this.i));
         if (num && den) this.hard += .6; else this.hard++;

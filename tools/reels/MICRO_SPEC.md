@@ -73,3 +73,7 @@ Words go outside TeX, or in `\text{}` with plain letters. No unicode maths outsi
 | memory | a `table` with an address column, or `tiles` for one word; the program counter is an `arrow` or `shape` that you `move` |
 Curves (loss, sigmoid): `line` with about 25 `pts` in screen pixels.
 `arrow` and `line` take `set_(id, color=...)`; `pulse(arrow_id)` sends a light along it (a packet). An `icon` can `move` along a path in several steps.
+
+## Icons in the header, curves and areas
+- The small label of `head=` draws its own icon: The question, The idea, The rule, The method, The example, Watch out, Remember. Use exactly these labels, so the same kind of part always looks the same. Don't add icons that mean nothing.
+- `curve(f, a, b, x, y, u)` gives the pixel points of a graph for a plane with its origin at x, y and unit u; `area(f, g, a, b, x, y, u)` the region between two graphs as a `poly`. Draw axes with `plane` at the same x, y, unit.

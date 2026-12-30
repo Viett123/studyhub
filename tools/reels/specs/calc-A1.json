@@ -1,0 +1,850 @@
+{
+ "id": "calc-A1",
+ "course": "calc",
+ "topic": "A1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Related rates",
+ "part": null,
+ "end": {
+  "small": "Calculus A1",
+  "big": "Related rates",
+  "next": "Next: the Mean Value Theorem"
+ },
+ "lines": [
+  {
+   "say": "A ladder, ten metres long, leans on a wall. Its foot slides away at one metre per second. How fast does the top come down?",
+   "cap": "Foot: 1 m/s. *How fast does the top fall?*",
+   "head": {
+    "small": "The question",
+    "big": "How fast does the top fall?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "wall",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        250
+       ],
+       [
+        330,
+        850
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0,
+     "add",
+     {
+      "id": "fl",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        850
+       ],
+       [
+        1010,
+        850
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "lad",
+      "type": "poly",
+      "pts": [
+       [
+        330,
+        850
+       ],
+       [
+        330,
+        318
+       ],
+       [
+        562,
+        850
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "ten",
+      "type": "text",
+      "text": "10 m",
+      "x": 560,
+      "y": 520,
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.45,
+     "rm",
+     {
+      "id": [
+       "ten"
+      ]
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "lad",
+      "flat": [
+       330,
+       850,
+       330,
+       386,
+       678,
+       850
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "fo",
+      "type": "text",
+      "text": "1 m/s",
+      "x": 718,
+      "y": 820,
+      "size": 56,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "tq",
+      "type": "text",
+      "text": "?",
+      "x": 230,
+      "y": 430,
+      "size": 110,
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Also one metre per second? Let's watch. Every second the foot moves by one. But the top drops by zero point eight six, then one point one four, then one point six four.",
+   "cap": "The top gets *faster and faster*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "rm",
+     {
+      "id": [
+       "tq",
+       "fo"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "foot",
+        "top"
+       ],
+       [
+        "6",
+        "8"
+       ],
+       [
+        "7",
+        "7.14"
+       ],
+       [
+        "8",
+        "6"
+       ],
+       [
+        "9",
+        "4.36"
+       ]
+      ],
+      "x": 1080,
+      "y": 270,
+      "size": 56,
+      "rowh": 94,
+      "colw": [
+       230,
+       260
+      ],
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "lad",
+      "flat": [
+       330,
+       850,
+       330,
+       436,
+       736,
+       850
+      ],
+      "dur": 0.7
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "lad",
+      "flat": [
+       330,
+       850,
+       330,
+       502,
+       794,
+       850
+      ],
+      "dur": 0.7
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "lad",
+      "flat": [
+       330,
+       850,
+       330,
+       597,
+       852,
+       850
+      ],
+      "dur": 0.7
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the two speeds are different. But they belong together, because the ladder keeps its ten metres. The lengths are linked. So the speeds are linked too.",
+   "cap": "Linked *lengths* give linked *speeds*",
+   "head": {
+    "small": "The idea",
+    "big": "The ladder ties them together"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "wall",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        250
+       ],
+       [
+        330,
+        850
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "fl",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        850
+       ],
+       [
+        1010,
+        850
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "lad",
+      "type": "poly",
+      "pts": [
+       [
+        330,
+        850
+       ],
+       [
+        330,
+        386
+       ],
+       [
+        678,
+        850
+       ]
+      ],
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "x",
+      "type": "tex",
+      "tex": "x",
+      "x": 504,
+      "y": 828,
+      "size": 76,
+      "color": "cyan",
+      "align": "center"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "y",
+      "type": "tex",
+      "tex": "y",
+      "x": 275,
+      "y": 618,
+      "size": 76,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "ten",
+      "type": "text",
+      "text": "10",
+      "x": 560,
+      "y": 560,
+      "size": 66,
+      "color": 2
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "lad",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "lengths linked",
+      "x": 1090,
+      "y": 430,
+      "size": 62
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "speeds linked",
+      "x": 1090,
+      "y": 590,
+      "size": 62,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The link is a right triangle, so Pythagoras. x squared plus y squared is ten squared, one hundred. That's true at every moment.",
+   "cap": "True *at every moment*: $x^2+y^2=100$",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "rm",
+     {
+      "id": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "eq",
+      "type": "tex",
+      "tex": "x^2+y^2=100",
+      "x": 1050,
+      "y": 500,
+      "size": 96
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "eq",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now differentiate both sides by time. x itself changes with time. So x squared gives two x, times the speed of x. That's the chain rule.",
+   "cap": "By *time*: $x^2$ gives $2x\\cdot x'$",
+   "head": {
+    "small": "The example",
+    "big": "Link, differentiate, then numbers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       [
+        "x^2+y^2&=100",
+        ""
+       ],
+       [
+        "2x\\,x'+2y\\,y'&=0",
+        ""
+       ],
+       [
+        "2\\cdot6\\cdot1+2\\cdot8\\cdot y'&=0",
+        ""
+       ],
+       [
+        "y'&=-\\frac{12}{16}=-0.75",
+        ""
+       ]
+      ],
+      "x": 230,
+      "y": 380,
+      "size": 88,
+      "lh": 0.55
+     }
+    ],
+    [
+     0.3,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "$x'$: speed of the foot",
+       "$y'$: speed of the top"
+      ],
+      "y": 270,
+      "size": 48,
+      "span": 1
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The same for y. And one hundred never changes, so its derivative is zero.",
+   "cap": "$2x\\,x'+2y\\,y'=0$",
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "s",
+      "line": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only now the numbers. The foot is six metres from the wall. Then the top is at eight, because thirty-six plus sixty-four is one hundred.",
+   "cap": "$x=6$, so $y=8$. And $x'=1$.",
+   "do": [
+    [
+     0.25,
+     "card",
+     {
+      "type": "note",
+      "lines": [
+       "$x=6,\\;\\; x'=1$",
+       "$y=\\sqrt{100-36}=8$"
+      ],
+      "y": 270,
+      "size": 54,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Twelve plus sixteen y prime is zero. So y prime is minus zero point seven five. The minus says: the top goes down.",
+   "cap": "$y'=-0.75$: the top *falls* at 0.75 m/s",
+   "gap": 1,
+   "do": [
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: putting six and eight in too early. Then you have thirty-six plus sixty-four is one hundred. Differentiate that, and you get zero equals zero.",
+   "cap": "Numbers too early: $0=0$",
+   "head": {
+    "small": "Watch out",
+    "big": "Numbers too early",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "b",
+      "type": "steps",
+      "lines": [
+       [
+        "6^2+8^2&=100",
+        ""
+       ],
+       [
+        "0&=0",
+        ""
+       ]
+      ],
+      "x": 330,
+      "y": 480,
+      "size": 110,
+      "lh": 0.7
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "b",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's like a photo of the ladder. On a photo nothing moves, so there's no speed. Only things that never change, like the ten metres, may go in early.",
+   "cap": "A number is a *photo*: nothing moves",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "cam",
+      "type": "icon",
+      "name": "camera",
+      "x": 1330,
+      "y": 480,
+      "size": 230,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ok",
+      "type": "text",
+      "text": "10 m never changes: fine",
+      "x": 1330,
+      "y": 700,
+      "size": 52,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: draw it and name what changes. Link it. Differentiate by time. And the numbers come last.",
+   "cap": "Draw, link, differentiate, *numbers last*",
+   "head": {
+    "small": "Remember",
+    "big": "Numbers come last",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  draw it, name what changes",
+      "x": 330,
+      "y": 360,
+      "size": 74
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  write the link",
+      "x": 330,
+      "y": 490,
+      "size": 74
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  differentiate by time",
+      "x": 330,
+      "y": 620,
+      "size": 74
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "4.  numbers last",
+      "x": 330,
+      "y": 750,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Two things change together because an equation links them. Differentiate that equation by time and you get a link between their speeds.",
+  "remember": [
+   "Link first, differentiate second, numbers last.",
+   "Every changing letter brings its own speed: (x²)′ = 2x·x′.",
+   "Cone: use r and h to get one letter before you differentiate."
+  ],
+  "trap": "Putting numbers in for things that change before you differentiate. Then every speed becomes 0.",
+  "check": {
+   "q": "A circle grows so that its radius increases by 0.5 m/s. How fast does the area grow when r = 4 m?",
+   "a": "A = πr², so A′ = 2πr·r′ = 2π·4·0.5 = **4π ≈ 12.6 m²/s**."
+  }
+ }
+}

@@ -1,0 +1,2063 @@
+{
+ "id": "calc-I5",
+ "course": "calc",
+ "topic": "I5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Numerical integration",
+ "part": null,
+ "end": {
+  "small": "Calculus I5",
+  "big": "Numerical integration",
+  "next": "Next: improper integrals"
+ },
+ "lines": [
+  {
+   "say": "You want the area under e to the x squared, from zero to one. But no formula you know has this derivative. End minus start is not possible.",
+   "cap": "There is *no formula* for an antiderivative of $e^{x^2}$",
+   "head": {
+    "small": "The question",
+    "big": "No antiderivative. What now?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "p",
+      "type": "plane",
+      "x": 480,
+      "y": 800,
+      "unit": 100,
+      "xr": [
+       -0.3,
+       10
+      ],
+      "yr": [
+       -0.3,
+       5.3
+      ],
+      "grid": false,
+      "ticks": false,
+      "axes": false
+     }
+    ],
+    [
+     0.03,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        480.0,
+        612.0
+       ],
+       [
+        497.9,
+        611.9
+       ],
+       [
+        515.8,
+        611.7
+       ],
+       [
+        533.8,
+        611.3
+       ],
+       [
+        551.7,
+        610.7
+       ],
+       [
+        569.6,
+        609.9
+       ],
+       [
+        587.5,
+        609.0
+       ],
+       [
+        605.4,
+        608.0
+       ],
+       [
+        623.3,
+        606.7
+       ],
+       [
+        641.2,
+        605.3
+       ],
+       [
+        659.2,
+        603.7
+       ],
+       [
+        677.1,
+        601.9
+       ],
+       [
+        695.0,
+        599.9
+       ],
+       [
+        712.9,
+        597.7
+       ],
+       [
+        730.8,
+        595.3
+       ],
+       [
+        748.8,
+        592.7
+       ],
+       [
+        766.7,
+        589.9
+       ],
+       [
+        784.6,
+        586.9
+       ],
+       [
+        802.5,
+        583.6
+       ],
+       [
+        820.4,
+        580.1
+       ],
+       [
+        838.3,
+        576.4
+       ],
+       [
+        856.2,
+        572.3
+       ],
+       [
+        874.2,
+        568.1
+       ],
+       [
+        892.1,
+        563.5
+       ],
+       [
+        910.0,
+        558.6
+       ],
+       [
+        927.9,
+        553.4
+       ],
+       [
+        945.8,
+        547.9
+       ],
+       [
+        963.8,
+        542.0
+       ],
+       [
+        981.7,
+        535.8
+       ],
+       [
+        999.6,
+        529.2
+       ],
+       [
+        1017.5,
+        522.2
+       ],
+       [
+        1035.4,
+        514.7
+       ],
+       [
+        1053.3,
+        506.8
+       ],
+       [
+        1071.2,
+        498.4
+       ],
+       [
+        1089.2,
+        489.5
+       ],
+       [
+        1107.1,
+        480.1
+       ],
+       [
+        1125.0,
+        470.0
+       ],
+       [
+        1142.9,
+        459.4
+       ],
+       [
+        1160.8,
+        448.2
+       ],
+       [
+        1178.8,
+        436.2
+       ],
+       [
+        1196.7,
+        423.5
+       ],
+       [
+        1214.6,
+        410.0
+       ],
+       [
+        1232.5,
+        395.7
+       ],
+       [
+        1250.4,
+        380.5
+       ],
+       [
+        1268.3,
+        364.4
+       ],
+       [
+        1286.2,
+        347.2
+       ],
+       [
+        1304.2,
+        329.0
+       ],
+       [
+        1322.1,
+        309.6
+       ],
+       [
+        1340.0,
+        289.0
+       ]
+      ],
+      "color": 0,
+      "width": 8
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "cl",
+      "type": "text",
+      "text": "$e^{x^2}$",
+      "x": 1390,
+      "y": 330,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x0",
+      "type": "text",
+      "text": "0",
+      "x": 480,
+      "y": 856,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "x1",
+      "type": "text",
+      "text": "1",
+      "x": 1340,
+      "y": 856,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a",
+      "type": "poly",
+      "pts": [
+       [
+        480.0,
+        612.0
+       ],
+       [
+        506.9,
+        611.8
+       ],
+       [
+        533.8,
+        611.3
+       ],
+       [
+        560.6,
+        610.3
+       ],
+       [
+        587.5,
+        609.0
+       ],
+       [
+        614.4,
+        607.4
+       ],
+       [
+        641.2,
+        605.3
+       ],
+       [
+        668.1,
+        602.8
+       ],
+       [
+        695.0,
+        599.9
+       ],
+       [
+        721.9,
+        596.5
+       ],
+       [
+        748.8,
+        592.7
+       ],
+       [
+        775.6,
+        588.4
+       ],
+       [
+        802.5,
+        583.6
+       ],
+       [
+        829.4,
+        578.3
+       ],
+       [
+        856.2,
+        572.3
+       ],
+       [
+        883.1,
+        565.8
+       ],
+       [
+        910.0,
+        558.6
+       ],
+       [
+        936.9,
+        550.7
+       ],
+       [
+        963.8,
+        542.0
+       ],
+       [
+        990.6,
+        532.5
+       ],
+       [
+        1017.5,
+        522.2
+       ],
+       [
+        1044.4,
+        510.8
+       ],
+       [
+        1071.2,
+        498.4
+       ],
+       [
+        1098.1,
+        484.9
+       ],
+       [
+        1125.0,
+        470.0
+       ],
+       [
+        1151.9,
+        453.9
+       ],
+       [
+        1178.8,
+        436.2
+       ],
+       [
+        1205.6,
+        416.9
+       ],
+       [
+        1232.5,
+        395.7
+       ],
+       [
+        1259.4,
+        372.6
+       ],
+       [
+        1286.2,
+        347.2
+       ],
+       [
+        1313.1,
+        319.5
+       ],
+       [
+        1340.0,
+        289.0
+       ],
+       [
+        1340.0,
+        800
+       ],
+       [
+        1313.1,
+        800
+       ],
+       [
+        1286.2,
+        800
+       ],
+       [
+        1259.4,
+        800
+       ],
+       [
+        1232.5,
+        800
+       ],
+       [
+        1205.6,
+        800
+       ],
+       [
+        1178.8,
+        800
+       ],
+       [
+        1151.9,
+        800
+       ],
+       [
+        1125.0,
+        800
+       ],
+       [
+        1098.1,
+        800
+       ],
+       [
+        1071.2,
+        800
+       ],
+       [
+        1044.4,
+        800
+       ],
+       [
+        1017.5,
+        800
+       ],
+       [
+        990.6,
+        800
+       ],
+       [
+        963.8,
+        800
+       ],
+       [
+        936.9,
+        800
+       ],
+       [
+        910.0,
+        800
+       ],
+       [
+        883.1,
+        800
+       ],
+       [
+        856.2,
+        800
+       ],
+       [
+        829.4,
+        800
+       ],
+       [
+        802.5,
+        800
+       ],
+       [
+        775.6,
+        800
+       ],
+       [
+        748.8,
+        800
+       ],
+       [
+        721.9,
+        800
+       ],
+       [
+        695.0,
+        800
+       ],
+       [
+        668.1,
+        800
+       ],
+       [
+        641.2,
+        800
+       ],
+       [
+        614.4,
+        800
+       ],
+       [
+        587.5,
+        800
+       ],
+       [
+        560.6,
+        800
+       ],
+       [
+        533.8,
+        800
+       ],
+       [
+        506.9,
+        800
+       ],
+       [
+        480.0,
+        800
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So swap the curve for shapes you can add. Cut the area into strips of equal width. The easiest shape: a rectangle, as high as the curve in the middle of the strip.",
+   "cap": "*Midpoint rule*: rectangles, as high as the curve in the middle",
+   "head": {
+    "small": "The idea",
+    "big": "Swap the curve for easy shapes"
+   },
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a"
+      ]
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "cut",
+      "type": "line",
+      "pts": [
+       [
+        910.0,
+        800
+       ],
+       [
+        910.0,
+        558.6032216627046
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "r0",
+      "type": "poly",
+      "pts": [
+       [
+        480.0,
+        599.9
+       ],
+       [
+        910.0,
+        599.9
+       ],
+       [
+        910.0,
+        800
+       ],
+       [
+        480.0,
+        800
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "r1",
+      "type": "poly",
+      "pts": [
+       [
+        910.0,
+        470.0
+       ],
+       [
+        1340.0,
+        470.0
+       ],
+       [
+        1340.0,
+        800
+       ],
+       [
+        910.0,
+        800
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "m0",
+      "type": "pt",
+      "at": [
+       695.0,
+       599.8750417234425
+      ],
+      "r": 13
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "m1",
+      "type": "pt",
+      "at": [
+       1125.0,
+       470.0497244914639
+      ],
+      "r": 13
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Or join points on the curve with straight lines. Each strip is now a trapezoid. Its area is the width, times the average of its two sides.",
+   "cap": "*Trapezoidal rule*: width × average of the two sides",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "r0",
+       "r1",
+       "m0",
+       "m1"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "d0",
+      "type": "pt",
+      "at": [
+       480.0,
+       612.0
+      ],
+      "r": 13
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "d1",
+      "type": "pt",
+      "at": [
+       910.0,
+       558.6032216627046
+      ],
+      "r": 13
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d2",
+      "type": "pt",
+      "at": [
+       1340.0,
+       288.96301624969954
+      ],
+      "r": 13
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "t0",
+      "type": "poly",
+      "pts": [
+       [
+        480.0,
+        612.0
+       ],
+       [
+        910.0,
+        558.6
+       ],
+       [
+        910.0,
+        800
+       ],
+       [
+        480.0,
+        800
+       ]
+      ],
+      "color": 1
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "t1",
+      "type": "poly",
+      "pts": [
+       [
+        910.0,
+        558.6
+       ],
+       [
+        1340.0,
+        289.0
+       ],
+       [
+        1340.0,
+        800
+       ],
+       [
+        910.0,
+        800
+       ]
+      ],
+      "color": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t1",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Or bend the top. Simpson's rule puts a parabola through three points, so it always needs two strips together. It hugs the curve much better.",
+   "cap": "*Simpson's rule*: a parabola through 3 points, over 2 strips",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "t0",
+       "t1"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "poly",
+      "pts": [
+       [
+        480.0,
+        612.0
+       ],
+       [
+        506.9,
+        615.0
+       ],
+       [
+        533.8,
+        617.2
+       ],
+       [
+        560.6,
+        618.5
+       ],
+       [
+        587.5,
+        618.9
+       ],
+       [
+        614.4,
+        618.5
+       ],
+       [
+        641.2,
+        617.3
+       ],
+       [
+        668.1,
+        615.2
+       ],
+       [
+        695.0,
+        612.3
+       ],
+       [
+        721.9,
+        608.6
+       ],
+       [
+        748.8,
+        604.0
+       ],
+       [
+        775.6,
+        598.5
+       ],
+       [
+        802.5,
+        592.2
+       ],
+       [
+        829.4,
+        585.1
+       ],
+       [
+        856.2,
+        577.1
+       ],
+       [
+        883.1,
+        568.3
+       ],
+       [
+        910.0,
+        558.6
+       ],
+       [
+        936.9,
+        548.1
+       ],
+       [
+        963.8,
+        536.7
+       ],
+       [
+        990.6,
+        524.5
+       ],
+       [
+        1017.5,
+        511.5
+       ],
+       [
+        1044.4,
+        497.6
+       ],
+       [
+        1071.2,
+        482.8
+       ],
+       [
+        1098.1,
+        467.2
+       ],
+       [
+        1125.0,
+        450.8
+       ],
+       [
+        1151.9,
+        433.5
+       ],
+       [
+        1178.8,
+        415.4
+       ],
+       [
+        1205.6,
+        396.5
+       ],
+       [
+        1232.5,
+        376.6
+       ],
+       [
+        1259.4,
+        356.0
+       ],
+       [
+        1286.2,
+        334.5
+       ],
+       [
+        1313.1,
+        312.2
+       ],
+       [
+        1340.0,
+        289.0
+       ],
+       [
+        1340.0,
+        800
+       ],
+       [
+        1313.1,
+        800
+       ],
+       [
+        1286.2,
+        800
+       ],
+       [
+        1259.4,
+        800
+       ],
+       [
+        1232.5,
+        800
+       ],
+       [
+        1205.6,
+        800
+       ],
+       [
+        1178.8,
+        800
+       ],
+       [
+        1151.9,
+        800
+       ],
+       [
+        1125.0,
+        800
+       ],
+       [
+        1098.1,
+        800
+       ],
+       [
+        1071.2,
+        800
+       ],
+       [
+        1044.4,
+        800
+       ],
+       [
+        1017.5,
+        800
+       ],
+       [
+        990.6,
+        800
+       ],
+       [
+        963.8,
+        800
+       ],
+       [
+        936.9,
+        800
+       ],
+       [
+        910.0,
+        800
+       ],
+       [
+        883.1,
+        800
+       ],
+       [
+        856.2,
+        800
+       ],
+       [
+        829.4,
+        800
+       ],
+       [
+        802.5,
+        800
+       ],
+       [
+        775.6,
+        800
+       ],
+       [
+        748.8,
+        800
+       ],
+       [
+        721.9,
+        800
+       ],
+       [
+        695.0,
+        800
+       ],
+       [
+        668.1,
+        800
+       ],
+       [
+        641.2,
+        800
+       ],
+       [
+        614.4,
+        800
+       ],
+       [
+        587.5,
+        800
+       ],
+       [
+        560.6,
+        800
+       ],
+       [
+        533.8,
+        800
+       ],
+       [
+        506.9,
+        800
+       ],
+       [
+        480.0,
+        800
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "d0",
+      "dur": 1
+     }
+    ],
+    [
+     0.44,
+     "hl",
+     {
+      "id": "d1",
+      "dur": 1
+     }
+    ],
+    [
+     0.48,
+     "hl",
+     {
+      "id": "d2",
+      "dur": 1
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four trapezoids. Every inner side belongs to two strips, so it counts twice. The two ends belong to only one, so they count once.",
+   "cap": "Inner heights count *twice*, the two ends *once*",
+   "head": {
+    "small": "The rule",
+    "big": "Who counts twice?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        290,
+        760
+       ],
+       [
+        1480,
+        760
+       ]
+      ],
+      "color": "dim",
+      "width": 4
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "z0",
+      "type": "poly",
+      "pts": [
+       [
+        330.0,
+        760
+       ],
+       [
+        330.0,
+        380.0
+       ],
+       [
+        605.0,
+        456.0
+       ],
+       [
+        605.0,
+        760
+       ]
+      ],
+      "color": 1
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "z1",
+      "type": "poly",
+      "pts": [
+       [
+        605.0,
+        760
+       ],
+       [
+        605.0,
+        456.0
+       ],
+       [
+        880.0,
+        506.6666666666667
+       ],
+       [
+        880.0,
+        760
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "z2",
+      "type": "poly",
+      "pts": [
+       [
+        880.0,
+        760
+       ],
+       [
+        880.0,
+        506.6666666666667
+       ],
+       [
+        1155.0,
+        542.8571428571429
+       ],
+       [
+        1155.0,
+        760
+       ]
+      ],
+      "color": 1
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "z3",
+      "type": "poly",
+      "pts": [
+       [
+        1155.0,
+        760
+       ],
+       [
+        1155.0,
+        542.8571428571429
+       ],
+       [
+        1430.0,
+        570.0
+       ],
+       [
+        1430.0,
+        760
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "xl0",
+      "type": "text",
+      "text": "1",
+      "x": 330.0,
+      "y": 822,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "xl1",
+      "type": "text",
+      "text": "1.25",
+      "x": 605.0,
+      "y": 822,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.11,
+     "add",
+     {
+      "id": "xl2",
+      "type": "text",
+      "text": "1.5",
+      "x": 880.0,
+      "y": 822,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "xl3",
+      "type": "text",
+      "text": "1.75",
+      "x": 1155.0,
+      "y": 822,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "xl4",
+      "type": "text",
+      "text": "2",
+      "x": 1430.0,
+      "y": 822,
+      "size": 46,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "2",
+      "x": 605.0,
+      "y": 422.0,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "2",
+      "x": 880.0,
+      "y": 472.6666666666667,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "2",
+      "x": 1155.0,
+      "y": 508.8571428571429,
+      "size": 76,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "1",
+      "x": 330.0,
+      "y": 346.0,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "1",
+      "x": 1430.0,
+      "y": 536.0,
+      "size": 76,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1400,
+       520
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Use it for one over x, from one to two, with four strips. The width is one divided by four: zero point two five. Then the five heights.",
+   "cap": "$\\int_1^2\\frac1x\\,dx$ with $n=4$: $\\Delta x=\\frac{2-1}{4}=$ *0.25*",
+   "head": {
+    "small": "The example",
+    "big": "One table, two rules"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$x$",
+        "1",
+        "1.25",
+        "1.5",
+        "1.75",
+        "2"
+       ],
+       [
+        "height $1/x$",
+        "1",
+        "0.8",
+        "0.6667",
+        "0.5714",
+        "0.5"
+       ],
+       [
+        "trapezoid",
+        "1",
+        "2",
+        "2",
+        "2",
+        "1"
+       ],
+       [
+        "Simpson",
+        "1",
+        "4",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "x": 235,
+      "y": 250,
+      "size": 56,
+      "rowh": 92,
+      "colw": [
+       350,
+       220,
+       220,
+       220,
+       220,
+       220
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.76,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Trapezoid: one, two, two, two, one. Height times count, add it all: five point five seven six. Times half the width. Zero point six nine seven.",
+   "cap": "*Trapezoid*: half the width × the sum $\\approx$ *0.6970*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "T",
+      "type": "tex",
+      "tex": "T_4=\\frac{0.25}{2}\\cdot 5.576\\approx \\cssId{r}{0.6970}",
+      "x": 235,
+      "y": 745,
+      "size": 76
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "T",
+      "part": "r",
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Simpson: one parabola counts its three points one, four, one. Where two parabolas meet, one plus one makes two. So: one, four, two, four, one.",
+   "cap": "1, 4, 1 and 1, 4, 1 together: *1, 4, 2, 4, 1*",
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "T"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "p1",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "4",
+       "1"
+      ],
+      "x": 653,
+      "y": 650,
+      "cell": 84,
+      "gap": 136,
+      "size": 56
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p2",
+      "type": "tiles",
+      "cells": [
+       "1",
+       "4",
+       "1"
+      ],
+      "x": 1093,
+      "y": 750,
+      "cell": 84,
+      "gap": 136,
+      "size": 56
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "p1",
+      "cells": [
+       2
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "p2",
+      "cells": [
+       0
+      ],
+      "dur": 2
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The sum is eight point three one nine. Times a third of the width: zero point six nine three three. The true value is zero point six nine three one. So close.",
+   "cap": "*Simpson*: a third of the width × the sum $\\approx$ *0.6933*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p1",
+       "p2"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "S",
+      "type": "tex",
+      "tex": "S_4=\\frac{0.25}{3}\\cdot 8.319\\approx \\cssId{r}{0.6933}",
+      "x": 235,
+      "y": 745,
+      "size": 76
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "S",
+      "part": "r",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "tr",
+      "type": "text",
+      "text": "true: $\\ln 2\\approx 0.6931$",
+      "x": 1230,
+      "y": 735,
+      "size": 52,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The usual mistake: you double the ends too. Test it on a flat line at height one, over a width of one. The area is one.",
+   "cap": "Test: a flat line, *area 1*",
+   "head": {
+    "small": "Watch out",
+    "big": "The ends count once",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "fl",
+      "type": "poly",
+      "pts": [
+       [
+        330,
+        810
+       ],
+       [
+        810,
+        810
+       ],
+       [
+        810,
+        350
+       ],
+       [
+        330,
+        350
+       ]
+      ],
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "fa",
+      "type": "text",
+      "text": "area 1",
+      "x": 570.0,
+      "y": 872,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "v1",
+      "type": "line",
+      "pts": [
+       [
+        450.0,
+        810
+       ],
+       [
+        450.0,
+        350
+       ]
+      ],
+      "color": 0,
+      "width": 3
+     }
+    ],
+    [
+     0.39999999999999997,
+     "add",
+     {
+      "id": "v2",
+      "type": "line",
+      "pts": [
+       [
+        570.0,
+        810
+       ],
+       [
+        570.0,
+        350
+       ]
+      ],
+      "color": 0,
+      "width": 3
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "v3",
+      "type": "line",
+      "pts": [
+       [
+        690.0,
+        810
+       ],
+       [
+        690.0,
+        350
+       ]
+      ],
+      "color": 0,
+      "width": 3
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "m0",
+      "type": "text",
+      "text": "2",
+      "x": 330.0,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "2",
+      "x": 450.0,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.6799999999999999,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "2",
+      "x": 570.0,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.71,
+     "add",
+     {
+      "id": "m3",
+      "type": "text",
+      "text": "2",
+      "x": 690.0,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "m4",
+      "type": "text",
+      "text": "2",
+      "x": 810.0,
+      "y": 320,
+      "size": 68,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.86,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "With all of them doubled, you count ten. Times half the width, that's one point two five. Too much. Ends once: eight times zero point one two five is exactly one.",
+   "cap": "$10\\cdot 0.125=1.25$ is wrong, $8\\cdot 0.125=$ *1* is right",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "b",
+      "type": "tex",
+      "tex": "10\\cdot 0.125=1.25",
+      "x": 960,
+      "y": 480,
+      "size": 88
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.52,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "m0",
+      "text": "1",
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "m4",
+      "text": "1",
+      "color": 2
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "8\\cdot 0.125=1",
+      "x": 960,
+      "y": 660,
+      "size": 88,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, make the table first: x, height, count. Ends once. And for Simpson, check that the number of strips is even.",
+   "cap": "Table first. *Ends once.* Simpson: $n$ must be *even*.",
+   "head": {
+    "small": "Remember",
+    "big": "Table, count, multiply",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "1.  table: $x$, height, count",
+      "x": 330,
+      "y": 400,
+      "size": 78
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "2.  the ends count once",
+      "x": 330,
+      "y": 550,
+      "size": 78
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "3.  Simpson: $n$ even",
+      "x": 330,
+      "y": 700,
+      "size": 78
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "If you can't find an antiderivative, replace the curve by simple shapes: rectangles, trapezoids or parabolas. You only need the heights at a few points.",
+  "remember": [
+   "Trapezoid: Tₙ = (Δx/2)·[f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)], with Δx = (b − a)/n.",
+   "Simpson (n even): Sₙ = (Δx/3)·[f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ)].",
+   "Midpoint: Mₙ = Δx·[sum of the heights in the middle of each strip]. No extra factors."
+  ],
+  "trap": "Doubling the two end values, or using Simpson with an odd number of strips.",
+  "check": {
+   "q": "Estimate ∫₀⁴ √x dx with n = 4: first the trapezoidal rule, then Simpson's rule (3 decimals).",
+   "a": "Δx = 1, heights 0, 1, 1.4142, 1.7321, 2. T₄ = ½·(0 + 2 + 2.8284 + 3.4641 + 2) ≈ **5.146**. S₄ = ⅓·(0 + 4 + 2.8284 + 6.9282 + 2) ≈ **5.252**. (Exact: 16/3 ≈ 5.333.)"
+  }
+ }
+}

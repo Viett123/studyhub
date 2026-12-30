@@ -27,6 +27,12 @@ def net(id, layers, x=300, y=240, dx=360, h=560, names=None, **k):
     N = {f'{i}.{j}': [x + i * dx, y + h * (j + .5) / n] for i, n in enumerate(layers) for j in range(n)}
     E = [f'{i}.{a}>{i + 1}.{b}' for i in range(len(layers) - 1) for a in range(layers[i]) for b in range(layers[i + 1])]
     return add(id, 'graph', nodes=N, edges=E, names={**{n: '' for n in N}, **(names or {})}, **{'stagger': .03, **k})
+def curve(f, a, b, x, y, u, v=None, n=48):
+    """Pixel points of y = f(x) on [a, b] for a plane whose origin is at x, y with unit u (v = other unit upwards). add("c", "line", pts=curve(...), color=0, width=7)"""
+    v = v or u; return [[round(x + u * t, 1), round(y - v * f(t), 1)] for t in (a + (b - a) * i / n for i in range(n + 1))]
+def area(f, g, a, b, x, y, u, v=None, n=32):
+    """Corners of the region between f and g on [a, b], for a poly in pixels: add("r", "poly", pts=area(...), color=1)"""
+    return curve(f, a, b, x, y, u, v, n) + curve(g, a, b, x, y, u, v, n)[::-1]
 class Video:
     def __init__(s, id, topic, title, part=None, next=None, course=None, **k):
         course = course or id.split('-')[0]; label = {'algebra': 'Algebra', 'ics': 'Intro CS', 'calc': 'Calculus', 'prog': 'Programming', 'law': 'Law', 'ca': 'Comp. Arch.'}.get(course, course)

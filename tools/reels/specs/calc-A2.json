@@ -1,0 +1,1731 @@
+{
+ "id": "calc-A2",
+ "course": "calc",
+ "topic": "A2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Maxima and minima on an interval",
+ "part": null,
+ "end": {
+  "small": "Calculus A2",
+  "big": "Maxima and minima on an interval",
+  "next": "Next: related rates"
+ },
+ "lines": [
+  {
+   "say": "A road between two fences. Where is its highest point? Most people say: where the slope is zero. Is that right?",
+   "cap": "Is the highest point where the *slope is 0*?",
+   "head": {
+    "small": "The question",
+    "big": "Where is the highest point?"
+   },
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        300,
+        750
+       ],
+       [
+        1310,
+        750
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        340,
+        800
+       ],
+       [
+        340,
+        300
+       ]
+      ],
+      "color": 1,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        1240,
+        800
+       ],
+       [
+        1240,
+        300
+       ]
+      ],
+      "color": 1,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        340.0,
+        360.0
+       ],
+       [
+        358.8,
+        373.4
+       ],
+       [
+        377.5,
+        387.1
+       ],
+       [
+        396.2,
+        401.3
+       ],
+       [
+        415.0,
+        415.8
+       ],
+       [
+        433.8,
+        430.6
+       ],
+       [
+        452.5,
+        445.6
+       ],
+       [
+        471.2,
+        460.8
+       ],
+       [
+        490.0,
+        476.2
+       ],
+       [
+        508.8,
+        491.8
+       ],
+       [
+        527.5,
+        507.4
+       ],
+       [
+        546.2,
+        523.0
+       ],
+       [
+        565.0,
+        538.6
+       ],
+       [
+        583.8,
+        554.1
+       ],
+       [
+        602.5,
+        569.6
+       ],
+       [
+        621.2,
+        584.9
+       ],
+       [
+        640.0,
+        600.0
+       ],
+       [
+        658.8,
+        614.9
+       ],
+       [
+        677.5,
+        629.5
+       ],
+       [
+        696.2,
+        643.7
+       ],
+       [
+        715.0,
+        657.7
+       ],
+       [
+        733.8,
+        671.2
+       ],
+       [
+        752.5,
+        684.2
+       ],
+       [
+        771.2,
+        696.7
+       ],
+       [
+        790.0,
+        708.8
+       ],
+       [
+        808.8,
+        720.2
+       ],
+       [
+        827.5,
+        731.0
+       ],
+       [
+        846.2,
+        741.1
+       ],
+       [
+        865.0,
+        750.5
+       ],
+       [
+        883.8,
+        759.1
+       ],
+       [
+        902.5,
+        766.9
+       ],
+       [
+        921.2,
+        773.9
+       ],
+       [
+        940.0,
+        780.0
+       ],
+       [
+        958.8,
+        785.1
+       ],
+       [
+        977.5,
+        789.3
+       ],
+       [
+        996.2,
+        792.5
+       ],
+       [
+        1015.0,
+        794.5
+       ],
+       [
+        1033.8,
+        795.5
+       ],
+       [
+        1052.5,
+        795.3
+       ],
+       [
+        1071.2,
+        793.9
+       ],
+       [
+        1090.0,
+        791.2
+       ],
+       [
+        1108.8,
+        787.3
+       ],
+       [
+        1127.5,
+        782.1
+       ],
+       [
+        1146.2,
+        775.4
+       ],
+       [
+        1165.0,
+        767.3
+       ],
+       [
+        1183.8,
+        757.8
+       ],
+       [
+        1202.5,
+        746.8
+       ],
+       [
+        1221.2,
+        734.2
+       ],
+       [
+        1240.0,
+        720.0
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q",
+      "type": "tex",
+      "tex": "f'(x)=0\\;?",
+      "x": 1530,
+      "y": 430,
+      "size": 84,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The slope is zero down here. That's the lowest point. The highest one is at the left fence, and there the road is steep.",
+   "cap": "The top is at the *fence*, and the slope there is not 0",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "lo",
+      "type": "shape",
+      "x": 1040,
+      "y": 796,
+      "r": 15,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "fl",
+      "type": "line",
+      "pts": [
+       [
+        910,
+        796
+       ],
+       [
+        1170,
+        796
+       ]
+      ],
+      "color": 3,
+      "width": 5,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "hi",
+      "type": "shape",
+      "x": 340,
+      "y": 360,
+      "r": 17,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "wow",
+      "look": [
+       340,
+       360
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So where can a highest or lowest point be? There are only three kinds of places. One: the slope is zero, like on top of a hill.",
+   "cap": "1. The slope is 0: $f'(x)=0$",
+   "head": {
+    "small": "The idea",
+    "big": "Only three kinds of places"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "a",
+      "type": "line",
+      "pts": [
+       [
+        187.5,
+        695.6
+       ],
+       [
+        196.4,
+        674.0
+       ],
+       [
+        205.2,
+        653.2
+       ],
+       [
+        214.1,
+        633.4
+       ],
+       [
+        222.9,
+        614.5
+       ],
+       [
+        231.8,
+        596.5
+       ],
+       [
+        240.6,
+        579.4
+       ],
+       [
+        249.5,
+        563.3
+       ],
+       [
+        258.3,
+        548.1
+       ],
+       [
+        267.2,
+        533.8
+       ],
+       [
+        276.0,
+        520.4
+       ],
+       [
+        284.9,
+        507.9
+       ],
+       [
+        293.8,
+        496.4
+       ],
+       [
+        302.6,
+        485.8
+       ],
+       [
+        311.5,
+        476.1
+       ],
+       [
+        320.3,
+        467.4
+       ],
+       [
+        329.2,
+        459.5
+       ],
+       [
+        338.0,
+        452.6
+       ],
+       [
+        346.9,
+        446.6
+       ],
+       [
+        355.7,
+        441.5
+       ],
+       [
+        364.6,
+        437.4
+       ],
+       [
+        373.4,
+        434.2
+       ],
+       [
+        382.3,
+        431.8
+       ],
+       [
+        391.1,
+        430.5
+       ],
+       [
+        400.0,
+        430.0
+       ],
+       [
+        408.9,
+        430.5
+       ],
+       [
+        417.7,
+        431.8
+       ],
+       [
+        426.6,
+        434.2
+       ],
+       [
+        435.4,
+        437.4
+       ],
+       [
+        444.3,
+        441.5
+       ],
+       [
+        453.1,
+        446.6
+       ],
+       [
+        462.0,
+        452.6
+       ],
+       [
+        470.8,
+        459.5
+       ],
+       [
+        479.7,
+        467.4
+       ],
+       [
+        488.5,
+        476.1
+       ],
+       [
+        497.4,
+        485.8
+       ],
+       [
+        506.2,
+        496.4
+       ],
+       [
+        515.1,
+        507.9
+       ],
+       [
+        524.0,
+        520.4
+       ],
+       [
+        532.8,
+        533.8
+       ],
+       [
+        541.7,
+        548.1
+       ],
+       [
+        550.5,
+        563.3
+       ],
+       [
+        559.4,
+        579.4
+       ],
+       [
+        568.2,
+        596.5
+       ],
+       [
+        577.1,
+        614.5
+       ],
+       [
+        585.9,
+        633.4
+       ],
+       [
+        594.8,
+        653.2
+       ],
+       [
+        603.6,
+        674.0
+       ],
+       [
+        612.5,
+        695.6
+       ]
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "al",
+      "type": "line",
+      "pts": [
+       [
+        290,
+        430
+       ],
+       [
+        510,
+        430
+       ]
+      ],
+      "color": 3,
+      "width": 6,
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "at",
+      "type": "text",
+      "text": "slope 0",
+      "x": 400,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: there's a sharp corner, so there's no slope at all. One and two together are called critical numbers. And three: at an end, a fence.",
+   "cap": "$f'=0$ or no slope: *critical numbers*. And the *ends*.",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "b",
+      "type": "line",
+      "pts": [
+       [
+        750,
+        700
+       ],
+       [
+        930,
+        430
+       ],
+       [
+        1110,
+        700
+       ]
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "bt",
+      "type": "text",
+      "text": "no slope",
+      "x": 930,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "br",
+      "type": "shape",
+      "kind": "rect",
+      "x": 665,
+      "y": 610,
+      "w": 1010,
+      "h": 520,
+      "fill": 0.05,
+      "dash": true,
+      "color": "cyan",
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "bl",
+      "type": "text",
+      "text": "critical numbers",
+      "x": 665,
+      "y": 320,
+      "size": 54,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "e",
+      "type": "line",
+      "pts": [
+       [
+        1220.0,
+        700.0
+       ],
+       [
+        1224.2,
+        699.9
+       ],
+       [
+        1228.3,
+        699.5
+       ],
+       [
+        1232.5,
+        698.9
+       ],
+       [
+        1236.7,
+        698.1
+       ],
+       [
+        1240.9,
+        697.1
+       ],
+       [
+        1245.0,
+        695.8
+       ],
+       [
+        1249.2,
+        694.2
+       ],
+       [
+        1253.4,
+        692.5
+       ],
+       [
+        1257.5,
+        690.5
+       ],
+       [
+        1261.7,
+        688.3
+       ],
+       [
+        1265.9,
+        685.8
+       ],
+       [
+        1270.0,
+        683.1
+       ],
+       [
+        1274.2,
+        680.2
+       ],
+       [
+        1278.4,
+        677.0
+       ],
+       [
+        1282.6,
+        673.6
+       ],
+       [
+        1286.7,
+        670.0
+       ],
+       [
+        1290.9,
+        666.1
+       ],
+       [
+        1295.1,
+        662.0
+       ],
+       [
+        1299.2,
+        657.6
+       ],
+       [
+        1303.4,
+        653.1
+       ],
+       [
+        1307.6,
+        648.2
+       ],
+       [
+        1311.8,
+        643.2
+       ],
+       [
+        1315.9,
+        637.9
+       ],
+       [
+        1320.1,
+        632.4
+       ],
+       [
+        1324.3,
+        626.6
+       ],
+       [
+        1328.4,
+        620.7
+       ],
+       [
+        1332.6,
+        614.4
+       ],
+       [
+        1336.8,
+        608.0
+       ],
+       [
+        1341.0,
+        601.3
+       ],
+       [
+        1345.1,
+        594.4
+       ],
+       [
+        1349.3,
+        587.2
+       ],
+       [
+        1353.5,
+        579.8
+       ],
+       [
+        1357.6,
+        572.2
+       ],
+       [
+        1361.8,
+        564.3
+       ],
+       [
+        1366.0,
+        556.2
+       ],
+       [
+        1370.2,
+        547.9
+       ],
+       [
+        1374.3,
+        539.3
+       ],
+       [
+        1378.5,
+        530.5
+       ],
+       [
+        1382.7,
+        521.5
+       ],
+       [
+        1386.8,
+        512.2
+       ],
+       [
+        1391.0,
+        502.7
+       ],
+       [
+        1395.2,
+        493.0
+       ],
+       [
+        1399.3,
+        483.0
+       ],
+       [
+        1403.5,
+        472.8
+       ],
+       [
+        1407.7,
+        462.3
+       ],
+       [
+        1411.9,
+        451.7
+       ],
+       [
+        1416.0,
+        440.7
+       ],
+       [
+        1420.2,
+        429.6
+       ]
+      ],
+      "color": 0,
+      "width": 9
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "ew",
+      "type": "line",
+      "pts": [
+       [
+        1420,
+        740
+       ],
+       [
+        1420,
+        360
+       ]
+      ],
+      "color": 1,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "et",
+      "type": "text",
+      "text": "an end",
+      "x": 1370,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That gives you a simple method. Differentiate. Collect the critical numbers inside the interval. Add both ends. Put all of them into f, and compare.",
+   "cap": "Critical numbers inside $+$ both ends, into $f$, *compare*",
+   "head": {
+    "small": "The method",
+    "big": "Collect and compare"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.17,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  $f'(x)=0$: critical numbers inside",
+      "x": 300,
+      "y": 400,
+      "size": 74
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  add both ends",
+      "x": 300,
+      "y": 550,
+      "size": 74
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  put them into $f$ and compare",
+      "x": 300,
+      "y": 700,
+      "size": 74
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam example. Find the largest and the smallest value of this function between minus two and three.",
+   "cap": "Largest and smallest value on $[-2,3]$",
+   "head": {
+    "small": "The example",
+    "big": "Four values to compare"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       [
+        "f(x)&=2x^3-3x^2-12x+1",
+        ""
+       ],
+       [
+        "f'(x)&=6x^2-6x-12",
+        ""
+       ],
+       [
+        "&=6(x-2)(x+1)",
+        ""
+       ],
+       [
+        "x&=2\\quad\\text{or}\\quad x=-1",
+        ""
+       ]
+      ],
+      "x": 230,
+      "y": 360,
+      "size": 76,
+      "lh": 0.5
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Differentiate: six x squared, minus six x, minus twelve. Take six out and factor. It's zero at two and at minus one. Both are inside.",
+   "cap": "$f'(x)=0$ at $x=2$ and $x=-1$, *both inside*",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a table: both ends and both critical numbers. Put them into f, not into f prime. You get minus three, eight, minus nineteen and minus eight.",
+   "cap": "Into $f$, *not* into $f'$",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "$x$",
+        "$-2$",
+        "$-1$",
+        "$2$",
+        "$3$"
+       ],
+       [
+        "",
+        "end",
+        "critical",
+        "critical",
+        "end"
+       ],
+       [
+        "$f(x)$",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "x": 230,
+      "y": 340,
+      "size": 64,
+      "rowh": 130,
+      "colw": [
+       260,
+       270,
+       270,
+       270,
+       270
+      ],
+      "n": 2,
+      "vline": 1
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "val": "$-3$"
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "val": "$8$"
+     }
+    ],
+    [
+     0.77,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       3
+      ],
+      "val": "$-19$"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       4
+      ],
+      "val": "$-8$"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Eight is the largest, minus nineteen is the smallest. The maximum is eight at minus one, the minimum is minus nineteen at two.",
+   "cap": "Maximum *8* at $x=-1$, minimum *−19* at $x=2$",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        2
+       ]
+      ],
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        3
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to our road. If you forget the ends, you only have one number, and you miss the top completely. It was thirteen, at the fence.",
+   "cap": "Without the ends you miss the *13*",
+   "head": {
+    "small": "Watch out",
+    "big": "Don't forget the ends",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        300,
+        750
+       ],
+       [
+        1310,
+        750
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "w1",
+      "type": "line",
+      "pts": [
+       [
+        340,
+        800
+       ],
+       [
+        340,
+        300
+       ]
+      ],
+      "color": 1,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "w2",
+      "type": "line",
+      "pts": [
+       [
+        1240,
+        800
+       ],
+       [
+        1240,
+        300
+       ]
+      ],
+      "color": 1,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        340.0,
+        360.0
+       ],
+       [
+        358.8,
+        373.4
+       ],
+       [
+        377.5,
+        387.1
+       ],
+       [
+        396.2,
+        401.3
+       ],
+       [
+        415.0,
+        415.8
+       ],
+       [
+        433.8,
+        430.6
+       ],
+       [
+        452.5,
+        445.6
+       ],
+       [
+        471.2,
+        460.8
+       ],
+       [
+        490.0,
+        476.2
+       ],
+       [
+        508.8,
+        491.8
+       ],
+       [
+        527.5,
+        507.4
+       ],
+       [
+        546.2,
+        523.0
+       ],
+       [
+        565.0,
+        538.6
+       ],
+       [
+        583.8,
+        554.1
+       ],
+       [
+        602.5,
+        569.6
+       ],
+       [
+        621.2,
+        584.9
+       ],
+       [
+        640.0,
+        600.0
+       ],
+       [
+        658.8,
+        614.9
+       ],
+       [
+        677.5,
+        629.5
+       ],
+       [
+        696.2,
+        643.7
+       ],
+       [
+        715.0,
+        657.7
+       ],
+       [
+        733.8,
+        671.2
+       ],
+       [
+        752.5,
+        684.2
+       ],
+       [
+        771.2,
+        696.7
+       ],
+       [
+        790.0,
+        708.8
+       ],
+       [
+        808.8,
+        720.2
+       ],
+       [
+        827.5,
+        731.0
+       ],
+       [
+        846.2,
+        741.1
+       ],
+       [
+        865.0,
+        750.5
+       ],
+       [
+        883.8,
+        759.1
+       ],
+       [
+        902.5,
+        766.9
+       ],
+       [
+        921.2,
+        773.9
+       ],
+       [
+        940.0,
+        780.0
+       ],
+       [
+        958.8,
+        785.1
+       ],
+       [
+        977.5,
+        789.3
+       ],
+       [
+        996.2,
+        792.5
+       ],
+       [
+        1015.0,
+        794.5
+       ],
+       [
+        1033.8,
+        795.5
+       ],
+       [
+        1052.5,
+        795.3
+       ],
+       [
+        1071.2,
+        793.9
+       ],
+       [
+        1090.0,
+        791.2
+       ],
+       [
+        1108.8,
+        787.3
+       ],
+       [
+        1127.5,
+        782.1
+       ],
+       [
+        1146.2,
+        775.4
+       ],
+       [
+        1165.0,
+        767.3
+       ],
+       [
+        1183.8,
+        757.8
+       ],
+       [
+        1202.5,
+        746.8
+       ],
+       [
+        1221.2,
+        734.2
+       ],
+       [
+        1240.0,
+        720.0
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "lo",
+      "type": "shape",
+      "x": 1040,
+      "y": 796,
+      "r": 15,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "ll",
+      "type": "text",
+      "text": "$-1.52$",
+      "x": 1040,
+      "y": 874,
+      "size": 56,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "hi",
+      "type": "shape",
+      "x": 340,
+      "y": 360,
+      "r": 17,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "hl",
+      "type": "text",
+      "text": "13",
+      "x": 380,
+      "y": 366,
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And a critical number outside the interval doesn't count. So write this on your paper: critical numbers inside, both ends, compare.",
+   "cap": "*Critical numbers inside, both ends, compare*",
+   "head": {
+    "small": "Remember",
+    "big": "Both fences count",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "o",
+      "type": "text",
+      "text": "outside the interval: leave it out",
+      "x": 960,
+      "y": 400,
+      "size": 70,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "critical numbers inside",
+      "x": 960,
+      "y": 560,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "+  both ends",
+      "x": 960,
+      "y": 690,
+      "size": 80,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 0,
+ "notes": {
+  "understand": "On a closed interval, the highest and the lowest point can only be where the slope is 0, where there is no slope, or at an end. So you collect those few x values and compare them.",
+  "remember": [
+   "Critical numbers: f′(x) = 0 or f′(x) doesn't exist.",
+   "Put the critical numbers inside the interval and both ends into f, then compare.",
+   "Word problem: first write what should be largest or smallest as a formula with one letter."
+  ],
+  "trap": "Forgetting the ends of the interval, or putting the numbers into f′ instead of f.",
+  "check": {
+   "q": "Find the largest and smallest value of f(x) = x³ − 6x² + 5 on [−3, 5].",
+   "a": "f′(x) = 3x² − 12x = 3x(x − 4), so x = 0 and x = 4. f(−3) = −76, f(0) = 5, f(4) = −27, f(5) = −20. Largest **5**, smallest **−76**."
+  }
+ }
+}

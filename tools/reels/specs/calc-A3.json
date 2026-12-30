@@ -1,0 +1,1020 @@
+{
+ "id": "calc-A3",
+ "course": "calc",
+ "topic": "A3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The Mean Value Theorem",
+ "part": null,
+ "end": {
+  "small": "Calculus A3",
+  "big": "The Mean Value Theorem",
+  "next": "Next: Taylor series"
+ },
+ "lines": [
+  {
+   "say": "You drive one hundred and twenty kilometres in exactly one hour. The limit is one hundred. No camera ever saw you too fast. You still get a fine. Is that fair?",
+   "cap": "120 km in 1 hour, the limit is 100. *A fine?*",
+   "head": {
+    "small": "The question",
+    "big": "Can they prove you were too fast?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "camera",
+      "x": 330,
+      "y": 420,
+      "size": 170,
+      "color": "cyan",
+      "label": "12:00"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "camera",
+      "x": 1430,
+      "y": 420,
+      "size": 170,
+      "color": "cyan",
+      "label": "13:00"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "rd",
+      "type": "line",
+      "pts": [
+       [
+        330,
+        720
+       ],
+       [
+        1430,
+        720
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "car",
+      "type": "icon",
+      "name": "car",
+      "x": 360,
+      "y": 660,
+      "size": 120,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "move",
+     {
+      "id": "car",
+      "x": 880
+     }
+    ],
+    [
+     0.35,
+     "move",
+     {
+      "id": "car",
+      "x": 1400
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "km",
+      "type": "text",
+      "text": "120 km",
+      "x": 880,
+      "y": 400,
+      "size": 84,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "lim",
+      "type": "text",
+      "text": "limit: 100 km/h",
+      "x": 880,
+      "y": 510,
+      "size": 58,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes. Your average speed was one hundred and twenty. And if that's the average, then at some moment you were driving exactly one hundred and twenty.",
+   "cap": "Average 120: at some moment your speed was *exactly 120*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "av",
+      "type": "text",
+      "text": "average: 120 km/h",
+      "x": 880,
+      "y": 600,
+      "size": 58,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "av",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here's why. This is your trip: the time goes to the right, the distance goes up. You drive slowly, then fast, then slowly again.",
+   "cap": "Time to the right, *distance* up",
+   "head": {
+    "small": "The idea",
+    "big": "Slide the straight line"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        300,
+        284
+       ],
+       [
+        300,
+        840
+       ],
+       [
+        972,
+        840
+       ]
+      ],
+      "color": "dim",
+      "width": 5
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "tl",
+      "type": "text",
+      "text": "time",
+      "x": 992,
+      "y": 852,
+      "size": 48,
+      "color": "dim"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "dl",
+      "type": "text",
+      "text": "distance",
+      "x": 324,
+      "y": 310,
+      "size": 48,
+      "color": "dim"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "line",
+      "pts": [
+       [
+        300.0,
+        840.0
+       ],
+       [
+        313.1,
+        837.3
+       ],
+       [
+        326.2,
+        834.4
+       ],
+       [
+        339.4,
+        831.3
+       ],
+       [
+        352.5,
+        827.8
+       ],
+       [
+        365.6,
+        823.7
+       ],
+       [
+        378.8,
+        818.9
+       ],
+       [
+        391.9,
+        813.4
+       ],
+       [
+        405.0,
+        807.1
+       ],
+       [
+        418.1,
+        799.8
+       ],
+       [
+        431.2,
+        791.5
+       ],
+       [
+        444.4,
+        782.1
+       ],
+       [
+        457.5,
+        771.8
+       ],
+       [
+        470.6,
+        760.3
+       ],
+       [
+        483.8,
+        747.7
+       ],
+       [
+        496.9,
+        734.1
+       ],
+       [
+        510.0,
+        719.6
+       ],
+       [
+        523.1,
+        704.0
+       ],
+       [
+        536.2,
+        687.7
+       ],
+       [
+        549.4,
+        670.5
+       ],
+       [
+        562.5,
+        652.8
+       ],
+       [
+        575.6,
+        634.4
+       ],
+       [
+        588.8,
+        615.7
+       ],
+       [
+        601.9,
+        596.7
+       ],
+       [
+        615.0,
+        577.5
+       ],
+       [
+        628.1,
+        558.3
+       ],
+       [
+        641.2,
+        539.3
+       ],
+       [
+        654.4,
+        520.6
+       ],
+       [
+        667.5,
+        502.2
+       ],
+       [
+        680.6,
+        484.5
+       ],
+       [
+        693.8,
+        467.3
+       ],
+       [
+        706.9,
+        451.0
+       ],
+       [
+        720.0,
+        435.4
+       ],
+       [
+        733.1,
+        420.9
+       ],
+       [
+        746.2,
+        407.3
+       ],
+       [
+        759.4,
+        394.7
+       ],
+       [
+        772.5,
+        383.3
+       ],
+       [
+        785.6,
+        372.9
+       ],
+       [
+        798.8,
+        363.5
+       ],
+       [
+        811.9,
+        355.2
+       ],
+       [
+        825.0,
+        347.9
+       ],
+       [
+        838.1,
+        341.6
+       ],
+       [
+        851.2,
+        336.1
+       ],
+       [
+        864.4,
+        331.3
+       ],
+       [
+        877.5,
+        327.2
+       ],
+       [
+        890.6,
+        323.7
+       ],
+       [
+        903.8,
+        320.6
+       ],
+       [
+        916.9,
+        317.7
+       ],
+       [
+        930.0,
+        315.0
+       ]
+      ],
+      "color": 0,
+      "width": 9,
+      "over": true
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Join the start and the end with a straight line. Its slope is the total distance over the total time. That's your average speed.",
+   "cap": "Slope of the straight line $=$ *average speed*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "sec",
+      "type": "poly",
+      "pts": [
+       [
+        300,
+        840
+       ],
+       [
+        930,
+        315
+       ]
+      ],
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s0",
+      "type": "shape",
+      "x": 300,
+      "y": 840,
+      "r": 14,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "s1",
+      "type": "shape",
+      "x": 930,
+      "y": 315,
+      "r": 14,
+      "fill": 1,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "avg",
+      "type": "text",
+      "text": "average speed",
+      "x": 1080,
+      "y": 430,
+      "size": 62,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "sec",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now slide this line up without turning it, until it only just touches the curve. There it's the tangent. So at that moment your speed equals the average.",
+   "cap": "Here the *tangent* has the same slope",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "sec",
+      "flat": [
+       615,
+       514,
+       930,
+       252
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "t",
+      "type": "shape",
+      "x": 772,
+      "y": 383,
+      "r": 14,
+      "fill": 1,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "tt",
+      "type": "text",
+      "text": "speed here = average",
+      "x": 1080,
+      "y": 560,
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "tt",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's the Mean Value Theorem. Somewhere between a and b there's a c, where f prime of c is the average slope.",
+   "cap": "*Mean Value Theorem*: tangent slope $=$ average slope",
+   "head": {
+    "small": "The rule",
+    "big": "Somewhere you drive the average"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r",
+      "type": "tex",
+      "tex": "f'(c)=\\frac{f(b)-f(a)}{b-a}",
+      "x": 960,
+      "y": 500,
+      "size": 130,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "r",
+      "dur": 2
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It needs two things. The curve has no gap, and it has no corner. In exam words: continuous on the closed interval, differentiable inside.",
+   "cap": "*Continuous* on $[a,b]$, *differentiable* on $(a,b)$",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "no gap:  continuous on $[a,b]$",
+      "x": 960,
+      "y": 700,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "no corner:  differentiable on $(a,b)$",
+      "x": 960,
+      "y": 800,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The example. Find every c that the theorem promises here. It's a polynomial, so there are no gaps and no corners. Write that down first.",
+   "cap": "A *polynomial* is continuous and differentiable",
+   "head": {
+    "small": "The example",
+    "big": "Find every c"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "e",
+      "type": "tex",
+      "tex": "f(x)=x^3-3x+2\\quad\\text{on }[-2,2]",
+      "x": 200,
+      "y": 310,
+      "size": 80,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1480,
+      "y": 285,
+      "size": 80
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First the average slope. f of two is four, and f of minus two is zero. Four over four is one.",
+   "cap": "Average slope: $\\dfrac{4-0}{2-(-2)}=$ *1*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "steps",
+      "lines": [
+       [
+        "\\frac{f(2)-f(-2)}{2-(-2)}&=\\frac{4-0}{4}=1",
+        ""
+       ],
+       [
+        "3c^2-3&=1",
+        ""
+       ],
+       [
+        "c^2&=\\frac43",
+        ""
+       ],
+       [
+        "c&=\\pm\\frac{2}{\\sqrt3}\\approx\\pm1.155",
+        ""
+       ]
+      ],
+      "x": 200,
+      "y": 475,
+      "size": 58,
+      "lh": 0.36
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now f prime of c has to be one. f prime is three c squared minus three.",
+   "cap": "Now set $f'(c)=1$",
+   "gap": 0.4,
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "s",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So c squared is four thirds, and c is plus or minus two over root three. That's about one point one five five.",
+   "cap": "$c=\\pm\\dfrac{2}{\\sqrt3}$",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "s",
+      "n": 3
+     }
+    ],
+    [
+     0.35,
+     "set",
+     {
+      "id": "s",
+      "n": 4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "line": 3,
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Last check: both lie between minus two and two. So both count.",
+   "cap": "Both are inside $(-2,2)$: *both count*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "in",
+      "type": "text",
+      "text": "inside!",
+      "x": 1330,
+      "y": 850,
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That last check matters. Here, with equal heights at both ends, you need slope zero. You get minus two thirds and two. But two is the end itself, not inside. Cross it out.",
+   "cap": "$c$ must be *inside*, not at the end",
+   "head": {
+    "small": "Watch out",
+    "big": "Is c really inside?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "g",
+      "type": "tex",
+      "tex": "x^3-2x^2-4x+2\\quad\\text{on }[-2,2]",
+      "x": 960,
+      "y": 380,
+      "size": 76,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "c1",
+      "type": "tex",
+      "tex": "c=-\\frac23",
+      "x": 560,
+      "y": 640,
+      "size": 110,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "c2",
+      "type": "tex",
+      "tex": "c=2",
+      "x": 1240,
+      "y": 640,
+      "size": 110,
+      "align": "center"
+     }
+    ],
+    [
+     0.66,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.88,
+     "cross",
+     {
+      "id": "c2"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Equal heights and slope zero: that special case is called Rolle's theorem. So: check no gap and no corner, average slope, f prime of c, and keep only the c inside.",
+   "cap": "Check, average slope, $f'(c)$, *keep c inside*",
+   "head": {
+    "small": "Remember",
+    "big": "Four small steps",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  no gap, no corner",
+      "x": 330,
+      "y": 370,
+      "size": 74
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  average slope",
+      "x": 330,
+      "y": 500,
+      "size": 74
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "3.  $f'(c)=$ average slope",
+      "x": 330,
+      "y": 630,
+      "size": 74
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "4.  keep only the $c$ inside",
+      "x": 330,
+      "y": 760,
+      "size": 74,
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 4,
+ "notes": {
+  "understand": "Somewhere between the start and the end, the slope of the curve is exactly the average slope. Like in a car: if you averaged 120, you once drove exactly 120.",
+  "remember": [
+   "Conditions: continuous on [a, b], differentiable on (a, b). Write them down first.",
+   "f′(c) = (f(b) − f(a))/(b − a), with c strictly between a and b.",
+   "Rolle: f(a) = f(b), so f′(c) = 0."
+  ],
+  "trap": "Keeping a c that is outside the interval or at its end, or using the theorem for a curve with a gap or a corner.",
+  "check": {
+   "q": "Find the c that the Mean Value Theorem promises for f(x) = √x on [0, 4].",
+   "a": "Average slope: (2 − 0)/4 = 1/2. f′(c) = 1/(2√c) = 1/2, so √c = 1 and **c = 1**, which is inside (0, 4)."
+  }
+ }
+}

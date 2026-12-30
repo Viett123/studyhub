@@ -22,7 +22,7 @@ def LIM(no,at,inner,x0,d,val,num=None,den=None,pre=None,exp_=False,f=None,**o):
     h_,k=hop(num,den,x0,d,at); st+=h_; lim_=limit(E(num)/E(den),x,x0,d)
     if k==0: BAD.append(('no rule used',no))
     st.append(('Read off the limit',f'The new quotient tends to {M(lim_)}.'))
-    if exp_: st.append(('Undo the logarithm',f'That was the limit of {m(r"\ln y")}, so {m(r"y\to e^{%s}=%s"%(tx(lim_),tx(val)))}.'))
+    if exp_: st.append(('Undo the logarithm',f'That was the limit of {m(r"\ln y")}, so {m(r"y\to e^{%s}"%tx(lim_)+("" if tx(val)=="e^{%s}"%tx(lim_) else "="+tx(val)))}.'))
     part=NONE(r'\lim =',u='No finite limit') if val in('oo','-oo') else V(val,L,r'\lim =')
     if val in('oo','-oo') and L!=E(val): BAD.append((no,L))
     q=(r'\lim_{%s} %s'%(at,inner)); 
