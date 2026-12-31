@@ -1,0 +1,1608 @@
+{
+ "id": "law-R1",
+ "course": "law",
+ "topic": "R1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The seven principles of Article 5",
+ "part": null,
+ "end": {
+  "small": "Law R1",
+  "big": "The seven principles of Article 5",
+  "next": "Next: purpose limitation"
+ },
+ "lines": [
+  {
+   "say": "You install the app of your new gym. It wants to know your income. It keeps your data for ever. It reports your visits to your boss. And its member list has no password.",
+   "cap": "One gym app, *four problems*",
+   "head": {
+    "small": "The question",
+    "big": "What exactly is wrong here?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "ph",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 420,
+      "y": 530,
+      "size": 330,
+      "color": "cyan",
+      "label": "gym app"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 800,
+      "y": 270,
+      "w": 560,
+      "h": 120,
+      "value": "your income?",
+      "color": 0,
+      "size": 58
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 800,
+      "y": 415,
+      "w": 560,
+      "h": 120,
+      "value": "kept for ever",
+      "color": 1,
+      "size": 58
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 800,
+      "y": 560,
+      "w": 760,
+      "h": 120,
+      "value": "visits sent to your boss",
+      "color": 2,
+      "size": 58
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 800,
+      "y": 705,
+      "w": 560,
+      "h": 120,
+      "value": "no password",
+      "color": 4,
+      "size": 58
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You feel that this is wrong. But a feeling gets no points in the exam. You need the name of the principle, and its article.",
+   "cap": "Name the *principle* and its *article*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.45,
+     "set",
+     {
+      "id": "a",
+      "value": "?"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "b",
+      "value": "?"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "c",
+      "value": "?"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "d",
+      "value": "?"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Article five gives you seven principles. Imagine seven lamps. Each lamp goes on when you hear its signal word.",
+   "cap": "Seven principles, *seven signal words*",
+   "head": {
+    "small": "The idea",
+    "big": "Seven lamps"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "l0",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 250,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.22999999999999998,
+     "add",
+     {
+      "id": "l1",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 487,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "l2",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 724,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.33,
+     "add",
+     {
+      "id": "l3",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 961,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "l4",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1198,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "l5",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1435,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.48000000000000004,
+     "add",
+     {
+      "id": "l6",
+      "type": "icon",
+      "name": "lightbulb",
+      "x": 1672,
+      "y": 360,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.75,
+     "set",
+     {
+      "id": "l3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Lamp one: lawful, fair and transparent. Is there a legal basis, is it fair, and were people told?",
+   "cap": "*Lawful, fair and transparent*",
+   "head": {
+    "small": "The rule",
+    "big": "Article 5, one lamp each"
+   },
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "l0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "s0",
+      "type": "text",
+      "text": "told?",
+      "x": 250,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "a0",
+      "type": "text",
+      "text": "5(1)(a)",
+      "x": 250,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Lamp two, purpose limitation: is there a new use? Lamp three, data minimisation: is it too much?",
+   "cap": "*Purpose limitation* and *data minimisation*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "l1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "new use?",
+      "x": 487,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "5(1)(b)",
+      "x": 487,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "l2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5700000000000001,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "too much?",
+      "x": 724,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.5900000000000001,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "5(1)(c)",
+      "x": 724,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Lamp four, accuracy: is it wrong? Lamp five, storage limitation: is it for ever? Lamp six, integrity and confidentiality: is it unprotected?",
+   "cap": "*Accuracy*, *storage limitation*, *integrity and confidentiality*",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "l3",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12000000000000001,
+     "add",
+     {
+      "id": "s3",
+      "type": "text",
+      "text": "wrong?",
+      "x": 961,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "5(1)(d)",
+      "x": 961,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "l4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42000000000000004,
+     "add",
+     {
+      "id": "s4",
+      "type": "text",
+      "text": "for ever?",
+      "x": 1198,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "a4",
+      "type": "text",
+      "text": "5(1)(e)",
+      "x": 1198,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "set",
+     {
+      "id": "l5",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8200000000000001,
+     "add",
+     {
+      "id": "s5",
+      "type": "text",
+      "text": "not safe?",
+      "x": 1435,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.8400000000000001,
+     "add",
+     {
+      "id": "a5",
+      "type": "text",
+      "text": "5(1)(f)",
+      "x": 1435,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And lamp seven, accountability: can you prove all this? The first six stand in Article five, one, a to f. Accountability has its own place: Article five, two.",
+   "cap": "*Accountability* is Art. 5(2): can you prove it?",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "l6",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s6",
+      "type": "text",
+      "text": "proof?",
+      "x": 1672,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a6",
+      "type": "text",
+      "text": "5(2)",
+      "x": 1672,
+      "y": 555,
+      "size": 40,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "Art. 5(1)(a) to (f)",
+      "x": 840,
+      "y": 740,
+      "size": 76,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "accountability: Art. 5(2)",
+      "x": 840,
+      "y": 840,
+      "size": 64,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "s6",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Let's try it. A recruitment agency keeps the CVs of unsuccessful applicants for ever. For ever: that's lamp five, storage limitation.",
+   "cap": "“For ever” $\\rightarrow$ *storage limitation*, Art. 5(1)(e)",
+   "head": {
+    "small": "The example",
+    "big": "Four short cases"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "l0",
+       "s0",
+       "a0",
+       "l1",
+       "s1",
+       "a1",
+       "l2",
+       "s2",
+       "a2",
+       "l3",
+       "s3",
+       "a3",
+       "l4",
+       "s4",
+       "a4",
+       "l5",
+       "s5",
+       "a5",
+       "l6",
+       "s6",
+       "a6"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l0",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l2",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l4",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l5",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l6",
+      "color": "dim"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "archive",
+      "x": 330,
+      "y": 700,
+      "size": 160,
+      "color": 1,
+      "label": "old CVs"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "l4",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "storage limitation, 5(1)(e)",
+      "x": 520,
+      "y": 725,
+      "size": 72,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A café has a Wi-Fi button. One click also signs you up for a partner's adverts, and nobody tells you. Not told: lamp one.",
+   "cap": "“Nobody tells you” $\\rightarrow$ *transparency*, Art. 5(1)(a)",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "l0",
+       "s0",
+       "a0",
+       "l1",
+       "s1",
+       "a1",
+       "l2",
+       "s2",
+       "a2",
+       "l3",
+       "s3",
+       "a3",
+       "l4",
+       "s4",
+       "a4",
+       "l5",
+       "s5",
+       "a5",
+       "l6",
+       "s6",
+       "a6"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l0",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l2",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l4",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l5",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l6",
+      "color": "dim"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c2",
+      "type": "icon",
+      "name": "wifi",
+      "x": 330,
+      "y": 700,
+      "size": 160,
+      "color": 0,
+      "label": "café Wi-Fi"
+     }
+    ],
+    [
+     0.76,
+     "set",
+     {
+      "id": "l0",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.78,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "transparency, 5(1)(a)",
+      "x": 520,
+      "y": 725,
+      "size": 72,
+      "color": "yellow",
+      "align": "left"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A bank says it probably checked the risks of a new tool. But it has no record. No proof: lamp seven, accountability.",
+   "cap": "“No record” $\\rightarrow$ *accountability*, Art. 5(2)",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "l0",
+       "s0",
+       "a0",
+       "l1",
+       "s1",
+       "a1",
+       "l2",
+       "s2",
+       "a2",
+       "l3",
+       "s3",
+       "a3",
+       "l4",
+       "s4",
+       "a4",
+       "l5",
+       "s5",
+       "a5",
+       "l6",
+       "s6",
+       "a6"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l0",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l2",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l4",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l5",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l6",
+      "color": "dim"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c3",
+      "type": "icon",
+      "name": "landmark",
+      "x": 330,
+      "y": 700,
+      "size": 160,
+      "color": 3,
+      "label": "bank"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "l6",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "s6",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "accountability, 5(2)",
+      "x": 520,
+      "y": 725,
+      "size": 72,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the case where most points get lost. A shoe shop wants to know if you're married and how many children you have, before you can pay. Is that purpose limitation?",
+   "cap": "Married? Children? Is it *purpose limitation*?",
+   "head": {
+    "small": "Watch out",
+    "big": "New use, or too much?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "l0",
+       "s0",
+       "a0",
+       "l1",
+       "s1",
+       "a1",
+       "l2",
+       "s2",
+       "a2",
+       "l3",
+       "s3",
+       "a3",
+       "l4",
+       "s4",
+       "a4",
+       "l5",
+       "s5",
+       "a5",
+       "l6",
+       "s6",
+       "a6"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l0",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l2",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l4",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l5",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l6",
+      "color": "dim"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c4",
+      "type": "icon",
+      "name": "shopping-bag",
+      "x": 330,
+      "y": 700,
+      "size": 160,
+      "color": 2,
+      "label": "shoe shop"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "q1",
+      "type": "box",
+      "x": 520,
+      "y": 650,
+      "w": 330,
+      "h": 110,
+      "value": "married?",
+      "color": 0,
+      "size": 52
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "q2",
+      "type": "box",
+      "x": 890,
+      "y": 650,
+      "w": 330,
+      "h": 110,
+      "value": "children?",
+      "color": 0,
+      "size": 52
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "l1",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No. Purpose limitation needs old data with a new job. Here nothing is used again. The shop just asks for too much. So it's data minimisation, five, one, c.",
+   "cap": "Too many questions $\\rightarrow$ *data minimisation*, Art. 5(1)(c)",
+   "do": [
+    [
+     0.02,
+     "cross",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     0.05,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "l2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.64,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "v4",
+      "type": "text",
+      "text": "data minimisation, 5(1)(c)",
+      "x": 520,
+      "y": 850,
+      "size": 64,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Compare it with a library that uses its security cameras to check how long the staff take for lunch. That's old data with a new job: purpose limitation.",
+   "cap": "Security video, used to check staff $\\rightarrow$ *purpose limitation*, Art. 5(1)(b)",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "l0",
+       "s0",
+       "a0",
+       "l1",
+       "s1",
+       "a1",
+       "l2",
+       "s2",
+       "a2",
+       "l3",
+       "s3",
+       "a3",
+       "l4",
+       "s4",
+       "a4",
+       "l5",
+       "s5",
+       "a5",
+       "l6",
+       "s6",
+       "a6"
+      ]
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l0",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l1",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l2",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l3",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l4",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l5",
+      "color": "dim"
+     }
+    ],
+    [
+     0,
+     "set",
+     {
+      "id": "l6",
+      "color": "dim"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c5",
+      "type": "icon",
+      "name": "cctv",
+      "x": 330,
+      "y": 700,
+      "size": 160,
+      "color": 4,
+      "label": "library camera"
+     }
+    ],
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "s1"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "z1",
+      "type": "text",
+      "text": "new use?",
+      "x": 487,
+      "y": 495,
+      "size": 44,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "x",
+      "type": "arrow",
+      "from": [
+       450,
+       700
+      ],
+      "to": [
+       640,
+       700
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "lu",
+      "type": "icon",
+      "name": "utensils",
+      "x": 750,
+      "y": 700,
+      "size": 150,
+      "color": 2,
+      "label": "staff at lunch"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "l1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.74,
+     "hl",
+     {
+      "id": "z1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "v5",
+      "type": "text",
+      "text": "purpose limitation",
+      "x": 1240,
+      "y": 725,
+      "size": 72,
+      "color": "yellow",
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the gym app. Income: too much. For ever: storage. Your boss: a new use. No password: security. Find the signal word, name the principle, write the article.",
+   "cap": "Signal word $\\rightarrow$ principle $\\rightarrow$ *article*",
+   "head": {
+    "small": "Remember",
+    "big": "Word, principle, article",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Signal word",
+        "Principle",
+        "Article"
+       ],
+       [
+        "income: too much",
+        "data minimisation",
+        "5(1)(c)"
+       ],
+       [
+        "for ever",
+        "storage limitation",
+        "5(1)(e)"
+       ],
+       [
+        "boss: a new use",
+        "purpose limitation",
+        "5(1)(b)"
+       ],
+       [
+        "no password",
+        "integrity, confidentiality",
+        "5(1)(f)"
+       ]
+      ],
+      "x": 180,
+      "y": 280,
+      "size": 52,
+      "rowh": 110,
+      "colw": [
+       480,
+       640,
+       260
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.24,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.68,
+     "hl",
+     {
+      "id": "t",
+      "col": 0,
+      "dur": 1
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 1
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.94,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "Article 5 is a checklist of seven principles for every use of personal data. In a case, one signal word usually tells you which principle is meant.",
+  "remember": [
+   "Art. 5(1)(a) to (f): lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality.",
+   "Art. 5(2): accountability. The controller must be able to prove compliance.",
+   "Lawful, fair and transparent must all three be true at the same time."
+  ],
+  "trap": "Mixing up two neighbours. **Purpose limitation**: old data, new use. **Data minimisation**: too many data from the start.",
+  "check": {
+   "q": "An online shop proves nothing, but says: “We are sure that we follow the GDPR.” And its form asks for your religion before you can order. Which two principles are infringed?",
+   "a": "**Accountability**, Art. 5(2): the shop must be able to demonstrate compliance, being sure isn't enough. **Data minimisation**, Art. 5(1)(c): religion isn't necessary for an order."
+  }
+ }
+}

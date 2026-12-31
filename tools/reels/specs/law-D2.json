@@ -1,0 +1,1178 @@
+{
+ "id": "law-D2",
+ "course": "law",
+ "topic": "D2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Score the risk, twice",
+ "part": null,
+ "end": {
+  "small": "Law D2",
+  "big": "Score the risk, twice",
+  "next": "Next: is it a transfer?"
+ },
+ "lines": [
+  {
+   "say": "You look out of the window. Dark clouds, and you're wearing your only good shoes. So you take an umbrella. You've just done a risk assessment.",
+   "cap": "Dark clouds, good shoes: *take an umbrella*",
+   "head": {
+    "small": "The question",
+    "big": "What did you just do?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cloud-rain",
+      "x": 420,
+      "y": 420,
+      "size": 240,
+      "color": 0
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "footprints",
+      "x": 900,
+      "y": 420,
+      "size": 200,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "umbrella",
+      "x": 1380,
+      "y": 420,
+      "size": 240,
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "a risk assessment",
+      "x": 900,
+      "y": 740,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "You asked two things. How likely is the rain? And how bad would it be? Then you took a measure, and the risk went down. What's left is called the residual risk.",
+   "cap": "*Likely?* × *bad?* Then a measure. The rest: *residual risk*",
+   "head": {
+    "small": "The idea",
+    "big": "Likely, bad, umbrella"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 190.0,
+      "y": 295.0,
+      "w": 480,
+      "h": 130,
+      "value": "how likely?",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "×",
+      "x": 750,
+      "y": 385,
+      "size": 90,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 830.0,
+      "y": 295.0,
+      "w": 480,
+      "h": 130,
+      "value": "how bad?",
+      "size": 64,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "umbrella",
+      "x": 430,
+      "y": 640,
+      "size": 200,
+      "color": 3,
+      "label": "measure"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       580,
+       640
+      ],
+      "to": [
+       760,
+       640
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "residual risk",
+      "x": 1070,
+      "y": 660,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An impact assessment for data does the same, in eight steps. Today we need the heart of it: the risk, the measures, and what happens when the risk stays high.",
+   "cap": "Eight steps. The heart: *risk and measures*",
+   "head": {
+    "small": "The rule",
+    "big": "The eight steps of a DPIA"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 130,
+      "y": 310,
+      "w": 350,
+      "h": 150,
+      "value": "1 screening",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.23,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 515,
+      "y": 310,
+      "w": 350,
+      "h": 150,
+      "value": "2 description",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 900,
+      "y": 310,
+      "w": 350,
+      "h": 150,
+      "value": "3 necessity",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.29000000000000004,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1285,
+      "y": 310,
+      "w": 350,
+      "h": 150,
+      "value": "4 risk",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "s4",
+      "type": "box",
+      "x": 130,
+      "y": 540,
+      "w": 350,
+      "h": 150,
+      "value": "5 mitigation",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s5",
+      "type": "box",
+      "x": 515,
+      "y": 540,
+      "w": 350,
+      "h": 150,
+      "value": "6 consultation",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "s6",
+      "type": "box",
+      "x": 900,
+      "y": 540,
+      "w": 350,
+      "h": 150,
+      "value": "7 documentation",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.41000000000000003,
+     "add",
+     {
+      "id": "s7",
+      "type": "box",
+      "x": 1285,
+      "y": 540,
+      "w": 350,
+      "h": 150,
+      "value": "8 review",
+      "size": 42,
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "s3",
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "s4",
+      "color": 3
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "s5",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Write every risk as one sentence with three parts. What happens, the event. Who or what causes it, the source. And what it does to people, the impact.",
+   "cap": "*Event* + *source* $\\to$ *impact*",
+   "head": {
+    "small": "The method",
+    "big": "One sentence, three parts"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "one risk = one sentence",
+      "x": 890,
+      "y": 300,
+      "size": 64,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 420.0,
+      "w": 460,
+      "h": 160,
+      "value": "event",
+      "size": 76,
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s",
+      "type": "box",
+      "x": 660.0,
+      "y": 420.0,
+      "w": 460,
+      "h": 160,
+      "value": "source",
+      "size": 76,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "i",
+      "type": "box",
+      "x": 1170.0,
+      "y": 420.0,
+      "w": 460,
+      "h": 160,
+      "value": "impact",
+      "size": 76,
+      "color": 1
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "what happens",
+      "x": 380,
+      "y": 680,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "who or what",
+      "x": 890,
+      "y": 680,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "i1",
+      "type": "text",
+      "text": "harm to people",
+      "x": 1400,
+      "y": 680,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A running app shows every run on a public map. That's the event. Anyone can open it, that's the source. And the map shows where you live. A stalker could wait there.",
+   "cap": "Public map $\\to$ home address $\\to$ *stalking*",
+   "head": {
+    "small": "The example",
+    "big": "The running app"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 330,
+      "y": 440,
+      "size": 210,
+      "color": "cyan",
+      "label": "running app"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "map",
+      "x": 760,
+      "y": 440,
+      "size": 210,
+      "color": 4,
+      "label": "public map"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "globe",
+      "x": 1130,
+      "y": 440,
+      "size": 180,
+      "color": 2,
+      "label": "anyone"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "house",
+      "x": 1500,
+      "y": 440,
+      "size": 190,
+      "color": 1,
+      "label": "your home"
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "st",
+      "type": "text",
+      "text": "impact: stalking",
+      "x": 900,
+      "y": 770,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now score it, from one to four. Likely? Three. Bad? Four, the worst. Three times four is twelve. From eight on, a risk is high.",
+   "cap": "$3\\times4=12$: *high*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "likely: 3",
+      "x": 420,
+      "y": 360,
+      "size": 80,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "bad: 4",
+      "x": 1000,
+      "y": 360,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "3 × 4 = 12",
+      "x": 700,
+      "y": 510,
+      "size": 110,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "z0",
+      "type": "box",
+      "x": 140,
+      "y": 640,
+      "w": 470,
+      "h": 120,
+      "value": "1-3 low",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "z1",
+      "type": "box",
+      "x": 640,
+      "y": 640,
+      "w": 470,
+      "h": 120,
+      "value": "4-6 medium",
+      "size": 56,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7999999999999999,
+     "add",
+     {
+      "id": "z2",
+      "type": "box",
+      "x": 1140,
+      "y": 640,
+      "w": 470,
+      "h": 120,
+      "value": "8-16 high",
+      "size": 56,
+      "color": 4
+     }
+    ],
+    [
+     0.92,
+     "hl",
+     {
+      "id": "z2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.93,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Take the umbrella. Runs are private by default. And privacy zones hide the start and the end near your home. Score again: the risk falls to four. That's medium.",
+   "cap": "Private by default, privacy zones: *12 $\\to$ 4*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "z0",
+       "z1",
+       "z2"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "umbrella",
+      "x": 300,
+      "y": 420,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m1",
+      "type": "box",
+      "x": 480.0,
+      "y": 275.0,
+      "w": 600,
+      "h": 110,
+      "value": "private by default",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "m2",
+      "type": "box",
+      "x": 480.0,
+      "y": 425.0,
+      "w": 600,
+      "h": 110,
+      "value": "privacy zones",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "12",
+      "x": 1370,
+      "y": 440,
+      "size": 130,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.78,
+     "set",
+     {
+      "id": "n",
+      "text": "4",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "z1",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Medium may stay. Accept it, write it down, and keep watching. The umbrella worked.",
+   "cap": "Medium: *accept, record, monitor*",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "ok",
+      "type": "text",
+      "text": "accept, record, monitor",
+      "x": 780,
+      "y": 610,
+      "size": 58,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "u",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But sometimes the score stays at twelve, whatever you do. The boss says: we start anyway, and watch it closely.",
+   "cap": "Still high. “We *start anyway* and watch closely.”",
+   "head": {
+    "small": "Watch out",
+    "big": "When the risk stays high",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "12",
+      "x": 420,
+      "y": 480,
+      "size": 220,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "still high",
+      "x": 420,
+      "y": 620,
+      "size": 64,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "“Start anyway,",
+      "x": 1150,
+      "y": 420,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "watch closely.”",
+      "x": 1150,
+      "y": 530,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No. First try more measures. If the risk still stays high, you must ask the authority before you start.",
+   "cap": "Still high? Ask the authority *before* the start",
+   "do": [
+    [
+     0.02,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.04,
+     "cross",
+     {
+      "id": "q2"
+     }
+    ],
+    [
+     0.05,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 860,
+      "y": 720,
+      "size": 150,
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "ask first, Art. 36",
+      "x": 1270,
+      "y": 700,
+      "size": 66,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's prior consultation, Article thirty-six. The authority has eight weeks to answer, or six more if it's complex.",
+   "cap": "*Prior consultation*, Art. 36: 8 weeks, plus 6 if complex",
+   "gap": 0.9,
+   "do": [
+    [
+     0.2,
+     "hl",
+     {
+      "id": "a1",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "8 weeks (+ 6)",
+      "x": 1270,
+      "y": 800,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Only then, though. If the rest is low or medium, nobody has to ask the authority. And who signs? The management. The data protection officer advises.",
+   "cap": "Low or medium: *no consultation*. Management signs",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "l",
+      "type": "box",
+      "x": 430.0,
+      "y": 295.0,
+      "w": 860,
+      "h": 130,
+      "value": "low or medium: don't ask",
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "signature",
+      "x": 520,
+      "y": 620,
+      "size": 200,
+      "color": 0,
+      "label": "management signs"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "message-square-text",
+      "x": 1200,
+      "y": 620,
+      "size": 190,
+      "color": 1,
+      "label": "DPO advises"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So score every risk twice, before and after the umbrella. Is the rest still high? Then don't start. Ask first.",
+   "cap": "Score *twice*. Still high? *Ask before you start*",
+   "head": {
+    "small": "Remember",
+    "big": "Score it twice",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "umbrella",
+      "x": 400,
+      "y": 500,
+      "size": 320,
+      "color": 3
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  score",
+      "x": 800,
+      "y": 370,
+      "size": 74,
+      "align": "left"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  measures",
+      "x": 800,
+      "y": 490,
+      "size": 74,
+      "align": "left",
+      "color": 3
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  score again",
+      "x": 800,
+      "y": 610,
+      "size": 74,
+      "align": "left"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "still high: ask first, Art. 36",
+      "x": 800,
+      "y": 750,
+      "size": 66,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "A risk is how likely something is, times how bad it would be for people. Measures push the number down, and what is left decides if you may start.",
+  "remember": [
+   "One sentence per risk: event + source, then impact on people. Likelihood × severity, each 1 to 4: 1-3 low, 4-6 medium, 8-16 high.",
+   "Low or medium left: accept, record, monitor. High but reducible: more measures.",
+   "High and not reducible: prior consultation before the start, Art. 36. Answer within 8 weeks, plus 6 if complex."
+  ],
+  "trap": "Asking the authority after every DPIA, or starting although a high risk remains. Consultation is only for a high residual risk, and it comes before the start.",
+  "check": {
+   "q": "A school app could leak pupils' reports: likelihood 2, severity 4. With encryption and access control, likelihood falls to 1. Must the school consult the authority?",
+   "a": "First score: 2 × 4 = **8, high**. After the measures: 1 × 4 = **4, medium**. **No consultation**: only a high residual risk leads to Art. 36. The school accepts, records and monitors it."
+  }
+ }
+}

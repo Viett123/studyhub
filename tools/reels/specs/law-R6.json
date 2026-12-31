@@ -1,0 +1,1121 @@
+{
+ "id": "law-R6",
+ "course": "law",
+ "topic": "R6",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "A basis is not enough",
+ "part": null,
+ "end": {
+  "small": "Law R6",
+  "big": "A basis is not enough",
+  "next": "Next: the right to be informed"
+ },
+ "lines": [
+  {
+   "say": "A recruiter buys a pile of CVs from a stranger. She writes to everybody on it and offers them jobs. Job seekers like offers, she thinks. So nobody will complain.",
+   "cap": "She buys CVs and *writes to everybody*",
+   "head": {
+    "small": "The question",
+    "big": "Can she use these CVs?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "user-round",
+      "x": 960,
+      "y": 430,
+      "size": 220,
+      "color": "cyan",
+      "label": "recruiter"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "hat-glasses",
+      "x": 330,
+      "y": 430,
+      "size": 220,
+      "color": 4,
+      "label": "stranger"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "cv",
+      "type": "icon",
+      "name": "files",
+      "x": 560,
+      "y": 430,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "move",
+     {
+      "id": "cv",
+      "x": 750
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "users",
+      "x": 1530,
+      "y": 430,
+      "size": 220,
+      "color": 0,
+      "label": "candidates"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "mail",
+      "x": 1130,
+      "y": 430,
+      "size": 120,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "m",
+      "x": 1330
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "“They want jobs anyway.”",
+      "x": 900,
+      "y": 760,
+      "size": 66,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But where did he get them? He copied them from a portal behind a password. That's a crime. And she never asked.",
+   "cap": "Copied from a *protected portal*: a crime",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "p",
+       "m",
+       "t"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "cv",
+      "x": 560
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "po",
+      "type": "icon",
+      "name": "server",
+      "x": 1530,
+      "y": 430,
+      "size": 220,
+      "color": 1,
+      "label": "portal"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "lo",
+      "type": "icon",
+      "name": "lock",
+      "x": 1290,
+      "y": 430,
+      "size": 110,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "a crime",
+      "x": 330,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "never checked",
+      "x": 960,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The word lawful means two gates. Gate one: there's a basis from Article six. Gate two: no other law is broken. You need both. That's Article five, one, a.",
+   "cap": "*Lawful*, Art. 5(1)(a) = basis *and* no other law broken",
+   "head": {
+    "small": "The idea",
+    "big": "Two gates, not one"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "cv",
+      "type": "icon",
+      "name": "files",
+      "x": 260,
+      "y": 440,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "g1",
+      "type": "icon",
+      "name": "fence",
+      "x": 600,
+      "y": 440,
+      "size": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "1.  a basis, Art. 6",
+      "x": 600,
+      "y": 740,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "fence",
+      "x": 1330,
+      "y": 440,
+      "size": 260,
+      "color": 1
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "2.  no other law broken",
+      "x": 1330,
+      "y": 740,
+      "size": 60,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ar",
+      "type": "text",
+      "text": "Art. 5(1)(a)",
+      "x": 950,
+      "y": 850,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Say she finds a nice basis for gate one. It doesn't help. Data from a crime stop at gate two.",
+   "cap": "Stolen data *stop at gate two*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "cv",
+      "x": 970
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "x",
+      "type": "mark",
+      "kind": "no",
+      "x": 1330,
+      "y": 440,
+      "size": 200,
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Seven things can close gate two. A crime. A broken secret, like a doctor who gossips about a patient. Copyright. A contract that forbids it.",
+   "cap": "Crime, *broken secret*, copyright, contract",
+   "head": {
+    "small": "The rule",
+    "big": "Seven ways to be unlawful"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "s0",
+      "type": "icon",
+      "name": "skull",
+      "x": 350,
+      "y": 380,
+      "size": 180,
+      "color": 4,
+      "label": "crime"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "s1",
+      "type": "icon",
+      "name": "message-circle-warning",
+      "x": 750,
+      "y": 380,
+      "size": 180,
+      "color": 2,
+      "label": "broken secret"
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "copyright",
+      "x": 1150,
+      "y": 380,
+      "size": 180,
+      "color": 0,
+      "label": "copyright"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "s3",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 1550,
+      "y": 380,
+      "size": 180,
+      "color": 1,
+      "label": "contract"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An official who goes beyond his powers. Special rules for one industry. And human rights, when the state watches everybody without a reason.",
+   "cap": "Beyond powers, sector rules, *human rights*",
+   "gap": 1,
+   "do": [
+    [
+     0.04,
+     "add",
+     {
+      "id": "s4",
+      "type": "icon",
+      "name": "badge-alert",
+      "x": 550,
+      "y": 690,
+      "size": 180,
+      "color": "yellow",
+      "label": "beyond powers"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "s5",
+      "type": "icon",
+      "name": "factory",
+      "x": 950,
+      "y": 690,
+      "size": 180,
+      "color": 3,
+      "label": "sector rules"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "s6",
+      "type": "icon",
+      "name": "scale",
+      "x": 1350,
+      "y": 690,
+      "size": 180,
+      "color": "cyan",
+      "label": "human rights"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam case. For two years a shop sent newsletters to people whose box was already ticked. After a complaint it says: from today we use legitimate interests. So the past is fine too.",
+   "cap": "“From today: *legitimate interests*. So the past is fine.”",
+   "head": {
+    "small": "The example",
+    "big": "The stamp that comes too late"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ln",
+      "type": "line",
+      "pts": [
+       [
+        260,
+        620
+       ],
+       [
+        1640,
+        620
+       ]
+      ],
+      "color": "dim",
+      "width": 9
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "two years ago",
+      "x": 400,
+      "y": 710,
+      "size": 52,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "today",
+      "x": 1250,
+      "y": 710,
+      "size": 52,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "m0",
+      "type": "icon",
+      "name": "mail",
+      "x": 400,
+      "y": 530,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.21000000000000002,
+     "add",
+     {
+      "id": "m1",
+      "type": "icon",
+      "name": "mail",
+      "x": 610,
+      "y": 530,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "m2",
+      "type": "icon",
+      "name": "mail",
+      "x": 820,
+      "y": 530,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.31000000000000005,
+     "add",
+     {
+      "id": "m3",
+      "type": "icon",
+      "name": "mail",
+      "x": 1030,
+      "y": 530,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "stamp",
+      "x": 1250,
+      "y": 480,
+      "size": 200,
+      "color": 3
+     }
+    ],
+    [
+     0.86,
+     "move",
+     {
+      "id": "st",
+      "x": 720,
+      "y": 370,
+      "s": 1
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at the rule. Each mail is judged at the time it was sent. A box that's already ticked was never consent. So these mails were unlawful, and they stay unlawful.",
+   "cap": "Judged *at the time* of processing: unlawful",
+   "do": [
+    [
+     0.04,
+     "move",
+     {
+      "id": "st",
+      "x": 1250,
+      "y": 480
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "m0",
+      "color": 4
+     }
+    ],
+    [
+     0.46,
+     "set",
+     {
+      "id": "m1",
+      "color": 4
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "m2",
+      "color": 4
+     }
+    ],
+    [
+     0.5800000000000001,
+     "set",
+     {
+      "id": "m3",
+      "color": 4
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "u",
+      "type": "text",
+      "text": "unlawful",
+      "x": 715,
+      "y": 380,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A stamp from today can't travel back. And the shop can't simply swap its failed consent for a new basis.",
+   "cap": "*No cure* afterwards, no simple swap",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "w",
+      "type": "arrow",
+      "from": [
+       1130,
+       440
+      ],
+      "to": [
+       940,
+       370
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.25,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "sw",
+      "type": "text",
+      "text": "consent → new basis",
+      "x": 960,
+      "y": 830,
+      "size": 64,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "sw"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What can the subscribers do? Ask for erasure: delete my data. Article seventeen, one, d. Or for restriction: keep them, but don't use them. Article eighteen, one, b.",
+   "cap": "*Erasure* Art. 17(1)(d) or *restriction* Art. 18(1)(b)",
+   "head": {
+    "small": "The method",
+    "big": "Delete it, or freeze it"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "What can the subscribers do?",
+      "x": 855,
+      "y": 290,
+      "size": 56,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 480,
+      "y": 430,
+      "size": 230,
+      "color": 4,
+      "label": "erasure"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "Art. 17(1)(d)",
+      "x": 480,
+      "y": 740,
+      "size": 68,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "snowflake",
+      "x": 1230,
+      "y": 430,
+      "size": 230,
+      "color": 0,
+      "label": "restriction"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "Art. 18(1)(b)",
+      "x": 1230,
+      "y": 740,
+      "size": 68,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Why would anybody keep unlawful data? Because they're evidence. If you go to court, deleted data can't prove anything.",
+   "cap": "Freeze it when you need *evidence*",
+   "gap": 0.9,
+   "do": [
+    [
+     0.35,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1530,
+      "y": 430,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "r2",
+      "dur": 2
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't promise them money too fast. Compensation isn't automatic. It needs real damage, and a link to the breach.",
+   "cap": "Compensation (Art. 82) is *not automatic*",
+   "head": {
+    "small": "Watch out",
+    "big": "Money is not automatic",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "banknote",
+      "x": 480,
+      "y": 460,
+      "size": 260,
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "“automatic”",
+      "x": 480,
+      "y": 760,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.52,
+     "cross",
+     {
+      "id": "c1"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 1000.0,
+      "y": 340.0,
+      "w": 460,
+      "h": 120,
+      "value": "damage",
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "l",
+      "type": "box",
+      "x": 950.0,
+      "y": 530.0,
+      "w": 560,
+      "h": 120,
+      "value": "link to the breach",
+      "size": 60,
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the recruiter? She's stopped at gate two, and the candidates can have their CVs deleted. In the exam, check both gates, at the time of the processing.",
+   "cap": "*Both gates*, at the time of processing",
+   "head": {
+    "small": "Remember",
+    "big": "Check both gates",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "cv",
+      "type": "icon",
+      "name": "files",
+      "x": 380,
+      "y": 480,
+      "size": 200,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "x",
+      "type": "mark",
+      "kind": "no",
+      "x": 640,
+      "y": 480,
+      "size": 130
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 380,
+      "y": 750,
+      "size": 130,
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  a basis, Art. 6?",
+      "x": 860,
+      "y": 440,
+      "size": 72,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  no other law broken?",
+      "x": 860,
+      "y": 580,
+      "size": 72,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "at that time!",
+      "x": 860,
+      "y": 720,
+      "size": 72,
+      "align": "left",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "“Lawful” asks two questions: is there a basis from Art. 6, and is every other law respected? Both are answered for the moment when the data were processed.",
+  "remember": [
+   "Art. 5(1)(a): a basis and no breach of another law (crime, confidence, powers, copyright, contract, sector rules, human rights).",
+   "A basis found later doesn't cure the past. The controller chooses its basis before it starts (Art. 5(2)).",
+   "Unlawful processing: erasure, Art. 17(1)(d), or restriction, Art. 18(1)(b)."
+  ],
+  "trap": "“We have a legitimate interest now, so everything is fine.” At most, a new basis covers the time from then on, and only if it really fits.",
+  "check": {
+   "q": "A nurse tells her friends which singer was treated in her hospital. The hospital says: “We had a basis for treating the patient's data.” Is the disclosure lawful?",
+   "a": "**No.** The basis covers the treatment, not the gossip. Telling friends is a **breach of confidence**, so gate two is closed: Art. 5(1)(a) is violated. And there was no basis for this disclosure either."
+  }
+ }
+}

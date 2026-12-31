@@ -1,0 +1,1164 @@
+{
+ "id": "law-W1",
+ "course": "law",
+ "topic": "W1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What makes a rule a law?",
+ "part": null,
+ "end": {
+  "small": "Law W1",
+  "big": "What makes a rule a law?",
+  "next": "Next: what law is like, and what it does"
+ },
+ "lines": [
+  {
+   "say": "Three rules. Stand up when the teacher comes in. No phones at dinner. Wear a helmet on your motorbike. All three make sense. But only one of them is law. Which one?",
+   "cap": "Three good rules. *Only one is law*",
+   "head": {
+    "small": "The question",
+    "big": "Which rule is law?"
+   },
+   "do": [
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "school",
+      "x": 380,
+      "y": 440,
+      "size": 230,
+      "color": 0,
+      "label": "stand up for the teacher"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "utensils",
+      "x": 960,
+      "y": 440,
+      "size": 230,
+      "color": 1,
+      "label": "no phones at dinner"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "hard-hat",
+      "x": 1540,
+      "y": 440,
+      "size": 230,
+      "color": 2,
+      "label": "wear a helmet"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "Which one is law?",
+      "x": 860,
+      "y": 780,
+      "size": 84,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Maybe the one that everybody follows? Try it. In class, everybody stands up. But if you stay on your chair, no police officer comes. You only get an angry look.",
+   "cap": "“Everybody follows it, *so it's law*”",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "a"
+      ]
+     }
+    ],
+    [
+     0.0,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“Everybody follows it”",
+      "x": 1080,
+      "y": 440,
+      "size": 84,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "siren",
+      "x": 860,
+      "y": 680,
+      "size": 170,
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "cross",
+     {
+      "id": "p"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "angry",
+      "x": 1280,
+      "y": 680,
+      "size": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So it doesn't matter how good a rule is, or how many people follow it. A rule becomes law with four stamps.",
+   "cap": "A rule needs *four stamps* to be law",
+   "head": {
+    "small": "The idea",
+    "big": "Four stamps on the card"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-text",
+      "x": 400,
+      "y": 500,
+      "size": 320,
+      "color": "cyan",
+      "label": "the rule"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "stamp",
+      "x": 1740,
+      "y": 307,
+      "size": 150,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 720,
+      "y": 250,
+      "w": 760,
+      "h": 115,
+      "value": "1.  made by the state",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.6900000000000001,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 720,
+      "y": 378,
+      "w": 760,
+      "h": 115,
+      "value": "2.  in a legal document",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.7000000000000001,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 720,
+      "y": 506,
+      "w": 760,
+      "h": 115,
+      "value": "3.  enforced by the state",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.7100000000000001,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 720,
+      "y": 634,
+      "w": 760,
+      "h": 115,
+      "value": "4.  brings order to society",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Stamp one: the state made the rule, or recognised it. Stamp two: it's written down in a legal document.",
+   "cap": "*Issuing entity*: the state. *Form*: a legal document",
+   "head": {
+    "small": "The rule",
+    "big": "The four elements of law"
+   },
+   "do": [
+    [
+     0.1,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 307
+     }
+    ],
+    [
+     0.22,
+     "set",
+     {
+      "id": "s0",
+      "color": 3
+     }
+    ],
+    [
+     0.22,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.24000000000000002,
+     "add",
+     {
+      "id": "m0",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 307,
+      "size": 90
+     }
+    ],
+    [
+     0.6,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 435
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "s1",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 435,
+      "size": 90
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Stamp three, the guarantee: the state educates, persuades, and in the end it uses force.",
+   "cap": "*Guarantee*: education, persuasion, in the end force",
+   "do": [
+    [
+     0.3,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 563
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "s2",
+      "color": 3
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 563,
+      "size": 90
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Stamp four, the purpose: it regulates how people live together.",
+   "cap": "*Purpose*: social order",
+   "gap": 0.9,
+   "do": [
+    [
+     0.35,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 691
+     }
+    ],
+    [
+     0.47,
+     "set",
+     {
+      "id": "s3",
+      "color": 3
+     }
+    ],
+    [
+     0.47,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.49,
+     "add",
+     {
+      "id": "m3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 691,
+      "size": 90
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the definition for the exam. Law is a system of general rules, issued or recognised by the state, enforced by the state, to regulate social relations.",
+   "cap": "*Law*: general rules, by the state, enforced by the state, for social order",
+   "gap": 1,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.34,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The other rules are morality and custom. They come from society and conscience, they're mostly unwritten, and conscience and social pressure keep them alive.",
+   "cap": "*Morality and custom*: society, unwritten, social pressure",
+   "head": {
+    "small": "The method",
+    "big": "Law or morality?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "Law",
+        "Morality, custom"
+       ],
+       [
+        "from",
+        "the state",
+        "society, conscience"
+       ],
+       [
+        "form",
+        "legal documents",
+        "mostly unwritten"
+       ],
+       [
+        "behind it",
+        "state force",
+        "social pressure"
+       ]
+      ],
+      "x": 230,
+      "y": 310,
+      "size": 56,
+      "rowh": 125,
+      "colw": [
+       300,
+       480,
+       600
+      ],
+      "vline": 1,
+      "n": 1
+     }
+    ],
+    [
+     0.25,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Exam question. An online community bans members who post spam. It's written in the community rules, and it works. Is this ban law?",
+   "cap": "The community bans spammers. *Is that law?*",
+   "head": {
+    "small": "The example",
+    "big": "Is the spam ban law?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "message-circle-x",
+      "x": 400,
+      "y": 480,
+      "size": 290,
+      "color": 2,
+      "label": "spam ban"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "stamp",
+      "x": 1740,
+      "y": 307,
+      "size": 150,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 720,
+      "y": 250,
+      "w": 760,
+      "h": 115,
+      "value": "1.  made by the state",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.43,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 720,
+      "y": 378,
+      "w": 760,
+      "h": 115,
+      "value": "2.  in a legal document",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 720,
+      "y": 506,
+      "w": 760,
+      "h": 115,
+      "value": "3.  enforced by the state",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.44999999999999996,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 720,
+      "y": 634,
+      "w": 760,
+      "h": 115,
+      "value": "4.  brings order to society",
+      "color": "dim",
+      "size": 52
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Go through the stamps. Made by the state? No, by a private community. In a legal document? No, only in house rules. Enforced by the state? No, the moderators do it.",
+   "cap": "No state, no legal document, *no state force*",
+   "do": [
+    [
+     0.15,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 307
+     }
+    ],
+    [
+     0.27,
+     "set",
+     {
+      "id": "s0",
+      "color": 4
+     }
+    ],
+    [
+     0.27,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.29000000000000004,
+     "add",
+     {
+      "id": "m0",
+      "type": "mark",
+      "kind": "no",
+      "x": 1570,
+      "y": 307,
+      "size": 90
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 435
+     }
+    ],
+    [
+     0.54,
+     "set",
+     {
+      "id": "s1",
+      "color": 4
+     }
+    ],
+    [
+     0.54,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "m1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1570,
+      "y": 435,
+      "size": 90
+     }
+    ],
+    [
+     0.7,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 563
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "s2",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "m2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1570,
+      "y": 563,
+      "size": 90
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It does bring order, but one stamp isn't enough. So: not law. It's a private rule, like the terms of a contract.",
+   "cap": "Order alone isn't enough: *a private rule, not law*",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "move",
+     {
+      "id": "st",
+      "x": 1590,
+      "y": 691
+     }
+    ],
+    [
+     0.16999999999999998,
+     "set",
+     {
+      "id": "s3",
+      "color": 3
+     }
+    ],
+    [
+     0.16999999999999998,
+     "move",
+     {
+      "id": "st",
+      "x": 1740,
+      "y": 307
+     }
+    ],
+    [
+     0.19,
+     "add",
+     {
+      "id": "m3",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1570,
+      "y": 691,
+      "size": 90
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "not law",
+      "x": 400,
+      "y": 800,
+      "size": 92,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One surprise: a rule can change sides. Being fair with artificial intelligence was only ethics for a long time. Then the state picked it up: the EU AI Act of twenty twenty-four.",
+   "cap": "Ethics became law: the *EU AI Act 2024*",
+   "head": {
+    "small": "Watch out",
+    "big": "A rule can change sides",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "heart-handshake",
+      "x": 420,
+      "y": 460,
+      "size": 230,
+      "color": 1,
+      "label": "AI ethics"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       600,
+       460
+      ],
+      "to": [
+       780,
+       460
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "stamp",
+      "x": 940,
+      "y": 460,
+      "size": 210,
+      "color": "yellow",
+      "label": "the state"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b",
+      "type": "arrow",
+      "from": [
+       1090,
+       460
+      ],
+      "to": [
+       1270,
+       460
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "scale",
+      "x": 1460,
+      "y": 460,
+      "size": 230,
+      "color": 3,
+      "label": "EU AI Act 2024"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So don't ask if a rule is good. Ask who made it, where it's written, and who enforces it. The helmet has all four stamps. The teacher and the dinner don't.",
+   "cap": "Who *made* it, where is it *written*, who *enforces* it?",
+   "head": {
+    "small": "Remember",
+    "big": "Ask for the stamps",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "school",
+      "x": 380,
+      "y": 400,
+      "size": 200,
+      "color": "dim",
+      "label": "teacher"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "utensils",
+      "x": 960,
+      "y": 400,
+      "size": 200,
+      "color": "dim",
+      "label": "dinner"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "hard-hat",
+      "x": 1540,
+      "y": 400,
+      "size": 200,
+      "color": 3,
+      "label": "helmet"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "who made it?   written?   enforced?",
+      "x": 860,
+      "y": 790,
+      "size": 72,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1540,
+      "y": 630,
+      "size": 110
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 380,
+      "y": 630,
+      "size": 100
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 960,
+      "y": 630,
+      "size": 100
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 7,
+ "notes": {
+  "understand": "What makes a rule law is not that it is good or popular. The state must stand behind it: it issues or recognises the rule and enforces it.",
+  "remember": [
+   "Four elements: issuing entity (state), form (legal documents), guarantee (education, persuasion, coercion), purpose (regulating social relations).",
+   "Morality and custom: from society and conscience, largely unwritten, social pressure.",
+   "Theories of origin: divine will (theocracy), social contract (Rousseau, Locke), natural law (Aquinas, Grotius), private property and classes (the slides)."
+  ],
+  "trap": "“Everybody follows it, so it is law.” Look for the state instead.",
+  "check": {
+   "q": "A sports club fines members who come late to training. The amount is printed in the club rules, and everybody pays. Is this law?",
+   "a": "**No.** The rule is written and people follow it, but it was made by a **private club**, not by the state, and the **state doesn't enforce it** as law. It is a private rule."
+  }
+ }
+}

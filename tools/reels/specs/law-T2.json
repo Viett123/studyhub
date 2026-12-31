@@ -1,0 +1,1075 @@
+{
+ "id": "law-T2",
+ "course": "law",
+ "topic": "T2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Signed, but not finished",
+ "part": null,
+ "end": {
+  "small": "Law T2",
+  "big": "Signed, but not finished",
+  "next": "Next: the emergency exit"
+ },
+ "lines": [
+  {
+   "say": "Two companies sign a perfect contract. Your data will be safe with us, it says. A week later, the secret service of that country knocks at the door and copies everything.",
+   "cap": "A perfect contract. Then the *secret service* comes",
+   "head": {
+    "small": "The question",
+    "big": "What can a contract stop?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "building-2",
+      "x": 340,
+      "y": 420,
+      "size": 210,
+      "color": 0,
+      "label": "company in the EU"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "building",
+      "x": 1180,
+      "y": 420,
+      "size": 210,
+      "color": 2,
+      "label": "company abroad"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 760,
+      "y": 420,
+      "size": 190,
+      "color": 3,
+      "label": "contract"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "hat-glasses",
+      "x": 1540,
+      "y": 420,
+      "size": 180,
+      "color": 4,
+      "label": "secret service"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "database",
+      "x": 1180,
+      "y": 730,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.84,
+     "move",
+     {
+      "id": "d",
+      "x": 1500
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.86,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the contract? It can't stop that. A contract binds only those who signed it. The state never signed.",
+   "cap": "It binds *the two firms*, not the state",
+   "gap": 0.9,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "c",
+      "color": "dim"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "x",
+      "type": "box",
+      "x": 610.0,
+      "y": 680.0,
+      "w": 300,
+      "h": 100,
+      "value": "bound",
+      "size": 58,
+      "color": 3
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "not bound",
+      "x": 1500,
+      "y": 640,
+      "size": 56,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.78,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a contract as a fence with a hole. The hole is the law of the other country. So you need the fence, but you also check the hole.",
+   "cap": "The fence has a hole: the *law of the country*",
+   "head": {
+    "small": "The idea",
+    "big": "A fence with a hole"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f0",
+      "type": "icon",
+      "name": "fence",
+      "x": 330,
+      "y": 480,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "f1",
+      "type": "icon",
+      "name": "fence",
+      "x": 580,
+      "y": 480,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "fence",
+      "x": 1090,
+      "y": 480,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "f3",
+      "type": "icon",
+      "name": "fence",
+      "x": 1340,
+      "y": 480,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "h",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 835,
+      "y": 480,
+      "rx": 135,
+      "ry": 130,
+      "fill": 0.12,
+      "dash": true,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "law of the country",
+      "x": 835,
+      "y": 740,
+      "size": 66,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "search",
+      "x": 835,
+      "y": 480,
+      "size": 130,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The fence is called standard contractual clauses. The European Commission wrote them, for countries without adequacy. Both sides sign, and no authority has to approve.",
+   "cap": "*SCCs*, Art. 46(2)(c): written by the Commission",
+   "head": {
+    "small": "The rule",
+    "big": "Fence plus check"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 420,
+      "y": 480,
+      "size": 270,
+      "color": 0,
+      "label": "SCCs"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 730.0,
+      "y": 280.0,
+      "w": 860,
+      "h": 120,
+      "value": "written by the Commission",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 730.0,
+      "y": 450.0,
+      "w": 860,
+      "h": 120,
+      "value": "both parties sign",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 730.0,
+      "y": 620.0,
+      "w": 860,
+      "h": 120,
+      "value": "no permit needed",
+      "size": 60,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are four modules. You choose by the roles. Controller to controller, controller to processor, processor to processor, or processor to controller.",
+   "cap": "Four modules: only the *roles* decide",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Module",
+        "From",
+        "To"
+       ],
+       [
+        "1",
+        "controller",
+        "controller"
+       ],
+       [
+        "2",
+        "controller",
+        "processor"
+       ],
+       [
+        "3",
+        "processor",
+        "processor"
+       ],
+       [
+        "4",
+        "processor",
+        "controller"
+       ]
+      ],
+      "x": 300,
+      "y": 270,
+      "size": 56,
+      "rowh": 105,
+      "colw": [
+       260,
+       460,
+       460
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.38,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.54,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then you check the hole. That's the transfer impact assessment, T I A. Does the law over there let the company keep its promises?",
+   "cap": "*TIA*: check law and practice abroad",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "TIA (Schrems II, C-311/18)",
+      "x": 860,
+      "y": 310,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "search",
+      "x": 380,
+      "y": 540,
+      "size": 220,
+      "color": "yellow",
+      "label": "check law and practice"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If not, add protection, like encryption. If nothing helps, you must stop.",
+   "cap": "Add *measures*, or stop the transfer",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "lock-keyhole",
+      "x": 900,
+      "y": 540,
+      "size": 220,
+      "color": 3,
+      "label": "add protection"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "x",
+      "type": "icon",
+      "name": "octagon-x",
+      "x": 1400,
+      "y": 540,
+      "size": 220,
+      "color": 4,
+      "label": "or stop"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam case. A parent company in Hamburg sends the payroll of its staff to its subsidiary in Hanoi, every month. Is that a transfer? Yes. One group is no exception.",
+   "cap": "Hamburg to Hanoi, *every month*: a transfer",
+   "head": {
+    "small": "The example",
+    "big": "The payroll for Hanoi"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "building-2",
+      "x": 360,
+      "y": 400,
+      "size": 220,
+      "color": 0,
+      "label": "parent, Hamburg"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "building",
+      "x": 1360,
+      "y": 400,
+      "size": 220,
+      "color": 2,
+      "label": "subsidiary, Hanoi"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "banknote",
+      "x": 580,
+      "y": 400,
+      "size": 130,
+      "color": "yellow",
+      "label": "payroll"
+     }
+    ],
+    [
+     0.46,
+     "move",
+     {
+      "id": "p",
+      "x": 1110
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "transfer?  yes",
+      "x": 940,
+      "y": 690,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does Vietnam have an adequacy decision? No. So they sign the clauses. Pip puts a stamp on it: finished! Is it?",
+   "cap": "No adequacy, so *SCCs*. “Finished!”",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "adequacy?  no",
+      "x": 940,
+      "y": 780,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 300,
+      "y": 740,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "stamp",
+      "x": 560,
+      "y": 740,
+      "size": 150,
+      "color": 3
+     }
+    ],
+    [
+     0.76,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Not yet. The company must first check the law and practice in Vietnam. Only clauses plus check, and measures if needed, are enough.",
+   "cap": "Not finished: SCCs *plus TIA*",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "cross",
+     {
+      "id": "st"
+     }
+    ],
+    [
+     0.04,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.3,
+     "rm",
+     {
+      "id": [
+       "q",
+       "q2"
+      ]
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "search",
+      "x": 860,
+      "y": 740,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "law and practice",
+      "x": 1230,
+      "y": 760,
+      "size": 62,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A real case shows the price. TikTok's staff in China could open European data. The company hadn't checked Chinese law properly. The fine: five hundred and thirty million euros.",
+   "cap": "TikTok, Irish DPC 2025: *€530 million*",
+   "head": {
+    "small": "Watch out",
+    "big": "Signing is not checking",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "users",
+      "x": 380,
+      "y": 440,
+      "size": 220,
+      "color": 2,
+      "label": "staff in China"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "database",
+      "x": 1060,
+      "y": 440,
+      "size": 200,
+      "color": 0,
+      "label": "European data"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "l",
+      "type": "arrow",
+      "from": [
+       540,
+       440
+      ],
+      "to": [
+       920,
+       440
+      ],
+      "color": "yellow",
+      "width": 9
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "law not checked properly",
+      "x": 720,
+      "y": 700,
+      "size": 62,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "€530 million",
+      "x": 1400,
+      "y": 700,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And don't cut new holes. A company adds: we protect the data only if it's commercially reasonable. That contradicts the clauses.",
+   "cap": "Extra terms must not *contradict* the clauses",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 380,
+      "y": 500,
+      "size": 260,
+      "color": 0
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "sc",
+      "type": "icon",
+      "name": "scissors",
+      "x": 640,
+      "y": 500,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "“only if commercially",
+      "x": 1150,
+      "y": 440,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "reasonable”",
+      "x": 1150,
+      "y": 540,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.88,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a signature is only half of the job. Clauses bind the companies, the check looks at the state. In the exam, always write both.",
+   "cap": "*SCCs + TIA*: always write both",
+   "head": {
+    "small": "Remember",
+    "big": "Always write both",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 420,
+      "y": 430,
+      "size": 240,
+      "color": 0,
+      "label": "binds the companies"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "+",
+      "x": 840,
+      "y": 460,
+      "size": 140,
+      "align": "center"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "search",
+      "x": 1260,
+      "y": 430,
+      "size": 240,
+      "color": "yellow",
+      "label": "looks at the state"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "SCCs + TIA",
+      "x": 840,
+      "y": 770,
+      "size": 100,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "A contract protects data against the people who signed it. The foreign state didn't sign, so the exporter has to look at its laws too, and add protection where needed.",
+  "remember": [
+   "SCCs, Art. 46(2)(c): text of the Commission, four modules by role, signed by both, no permit. Extra terms must not contradict them.",
+   "Since Schrems II (C-311/18): SCCs plus a transfer impact assessment, plus measures if needed. If nothing helps, suspend the transfer.",
+   "BCRs, Art. 47: rules for transfers inside one group, approved by the lead authority."
+  ],
+  "trap": "“We signed the clauses, so we are safe.” The clauses don't bind the foreign state. The check of its law and practice is missing.",
+  "check": {
+   "q": "A French firm hires a call centre in India. Which module of the SCCs, and what else is needed?",
+   "a": "**Module 2**: controller to processor. India has no adequacy decision, so the firm also needs a **transfer impact assessment** of Indian law and practice, and extra **measures** such as encryption if the check shows a problem."
+  }
+ }
+}

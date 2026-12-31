@@ -1,0 +1,308 @@
+{
+ "R2": {
+  "q": "A library keeps e-mail addresses to send reminders. Now it wants to sell the list to a bookshop. No one was asked. What is right?",
+  "o": [
+   "Not allowed: new purpose, no consent, no law, not compatible",
+   "Allowed: the library collected the addresses lawfully",
+   "Allowed: a bookshop and a library both deal with books"
+  ],
+  "why": "Lawful collection covers only the reminders. A sale is a new purpose nobody expects, and none of the three doors is open."
+ },
+ "W1": {
+  "q": "In a village, everybody brings a gift to a wedding. Nobody wrote this down, and guests without a gift feel ashamed. What is this rule?",
+  "o": [
+   "Custom: society made it, and only shame enforces it",
+   "Law: everybody in the village follows this rule",
+   "Law: breaking the rule has a bad consequence"
+  ],
+  "why": "The state didn't issue or recognise this rule and doesn't enforce it. Many followers and a feeling of shame don't make a law."
+ },
+ "W2": {
+  "q": "Imagine a law that says: “Shops must keep invoices for ten years.” The number tells every shop exactly what to do. Which characteristic is this?",
+  "o": [
+   "Strict formal determinism: the wording is precise",
+   "Universality: the rule is valid for every shop",
+   "State guarantee: the state punishes a mistake"
+  ],
+  "why": "All three can be true for a law, but the question points at the exact number. Precise wording is strict formal determinism."
+ },
+ "W3": {
+  "q": "The police want to use drones with face recognition. No law forbids it, and no law permits it. May they do it?",
+  "o": [
+   "No: a state body needs a law that permits it",
+   "Yes: everything that isn't prohibited is allowed",
+   "Yes: the police work for the safety of all people"
+  ],
+  "why": "“Not prohibited, so allowed” is the rule for citizens. The police are a state body, and a good aim doesn't replace a permission in law."
+ },
+ "B1": {
+  "q": "A photo app shows pictures from an artist's website without asking. The artist goes to court. Which legal risk is this first of all?",
+  "o": [
+   "Intellectual property: it uses the works of others",
+   "Contractual: the artist and the app have a dispute",
+   "Strategic: the app must change its business model"
+  ],
+  "why": "There is a dispute, but no contract. The problem is that the app used protected works without permission."
+ },
+ "B2": {
+  "q": "A taxi app has one open question: are its drivers employees or independent? In which area is this risk?",
+  "o": [
+   "G, labour and AI: it's about the status of workers",
+   "F, consumer protection: the drivers use the app",
+   "C, e-commerce: the rides are booked online"
+  ],
+  "why": "Consumers and e-commerce apply to the app too, but this question is about work. Gig workers belong to G."
+ },
+ "P1": {
+  "q": "A pharmacy app is well encrypted. It also reads all the photos on your phone and tells nobody why. What is right?",
+  "o": [
+   "Good security, but data protection is not respected",
+   "Everything is fine, because the photos are encrypted",
+   "Bad security, because the app reads your photos"
+  ],
+  "why": "Encryption answers only how data are kept safe. The first question is whether the app may have the photos at all, and it doesn't need them."
+ },
+ "P2": {
+  "q": "A shop in Brazil has no office in the EU. Its website offers delivery to Italy and shows prices in euros. Does the GDPR apply?",
+  "o": [
+   "Yes: it offers goods to people in the EU, Art. 3(2)",
+   "No: the company and its servers are in Brazil",
+   "Only for customers who have an EU passport"
+  ],
+  "why": "The office and the passport don't matter. Delivery to Italy and prices in euros show that the shop targets people in the EU."
+ },
+ "G1": {
+  "q": "A school keeps test results with student numbers only. The secretary has the list of numbers and names. Are the test results personal data?",
+  "o": [
+   "Yes: the school can put the two lists together",
+   "No: the test results don't show a single name",
+   "No: the list of names is kept in another office"
+  ],
+  "why": "The school has both lists, so each result can lead to one living student. That is identifiable, Art. 4(1), wherever the second list is kept."
+ },
+ "G2": {
+  "q": "A gym sends its training data to a research team, with codes instead of names. The gym keeps the list of codes. What is right?",
+  "o": [
+   "Pseudonymised: still personal data, the list exists",
+   "Anonymised: outside the GDPR, no name is visible",
+   "Protected by a code: outside the GDPR, like encryption"
+  ],
+  "why": "The list brings the names back, so there is a way back. Codes and encryption lower the risk, but they are no exit from the GDPR."
+ },
+ "R1": {
+  "q": "A dentist collected mobile numbers to remind patients. Now the numbers are used to advertise a friend's travel agency. Which principle is broken first?",
+  "o": [
+   "Purpose limitation, 5(1)(b): old data, new use",
+   "Data minimisation, 5(1)(c): too many data",
+   "Storage limitation, 5(1)(e): kept too long"
+  ],
+  "why": "The number was needed for reminders, and time isn't the problem. It gets a new job that nobody agreed to: purpose limitation."
+ },
+ "R3": {
+  "q": "A cinema wants your date of birth, your job and your address for an online ticket. It says: “Maybe we'll need it one day.” What is right?",
+  "o": [
+   "Infringes data minimisation: a ticket doesn't need it",
+   "Infringes accuracy: the data may change one day",
+   "No infringement: a possible future use is enough"
+  ],
+  "why": "The ticket works without these data, so they are not necessary: Art. 5(1)(c). “One day” is not a purpose."
+ },
+ "R4": {
+  "q": "A hotel loses a list of guests' passport copies on Monday at 9:00 and knows it at once. The boss blames the IT firm. What is right?",
+  "o": [
+   "The hotel tells the authority, by Thursday 9:00 if feasible",
+   "The IT firm must report it, because it runs the system",
+   "The hotel has one month, as for requests from guests"
+  ],
+  "why": "The hotel is the controller, so it can't pass the duty on. Art. 33: without undue delay and, where feasible, within 72 hours of becoming aware."
+ },
+ "X1": {
+  "q": "A student writes: “Art. 5(1)(c) demands only necessary data. So the hotel violates it.” Which step is missing most clearly?",
+  "o": [
+   "Apply: the facts of the case are not used",
+   "Rule: the article for the principle is not named",
+   "Conclusion: it's not said if the law is violated"
+  ],
+  "why": "The rule and the result are there. But which data did the hotel ask for, and why weren't they needed? That is the step Apply."
+ },
+ "X2": {
+  "q": "Is it lawful to post staff photos online for a joke? All options say no. Which one do you choose?",
+  "o": [
+   "No, because there is no legal basis for this purpose",
+   "No, because photos are not personal data",
+   "No, because photos of staff can never be published"
+  ],
+  "why": "All three say no, so the reason decides. A photo of a person is personal data, and “never” is too absolute: with valid consent, for example, it can be allowed."
+ },
+ "R5": {
+  "q": "A phone company must store certain invoices because an accounting law requires it. A customer says: “I never agreed to that.” Which basis fits?",
+  "o": [
+   "Legal obligation: a law requires it, no consent needed",
+   "Consent: the customer has to agree first",
+   "Legitimate interests: the company needs its invoices"
+  ],
+  "why": "“A law requires it” is the clue. Then nobody has to be asked, and nothing has to be weighed."
+ },
+ "R6": {
+  "q": "A driver uses the client list of his old firm, although his contract forbids it. Later all the clients agree to his mails. Were the first mails lawful?",
+  "o": [
+   "No: a contract was broken, and later consent cures nothing",
+   "Yes: the later consent also covers the first mails",
+   "Yes: he only used names and addresses, not secrets"
+  ],
+  "why": "Lawfulness is judged at the time of processing. The contract closed gate two, and a basis found later only counts from then on."
+ },
+ "S1": {
+  "q": "A travel firm buys e-mail addresses on 3 June. On 5 June it sends the people a first offer. When must they know where their addresses came from?",
+  "o": [
+   "By 5 June, with the first message",
+   "By 3 July, one month after the purchase",
+   "On 3 June, on the day of the purchase"
+  ],
+  "why": "One month is only the maximum. The first contact comes earlier here, so it counts. “At once” is the rule for data that come from the person."
+ },
+ "S2": {
+  "q": "A man leaves his fitness studio and wants all his data deleted. A tax law says the studio must keep his invoices. What is right?",
+  "o": [
+   "Delete the profile, keep the invoices, tell him why",
+   "Delete everything, because he asked for it",
+   "Keep everything, because one law protects the invoices"
+  ],
+  "why": "The exception protects only what the law really needs. The rest has a ground for erasure: it's no longer necessary."
+ },
+ "S3": {
+  "q": "A shop has your data on the basis of legitimate interests. You object to its advertising calls. It says: “These calls bring half of our sales.” What now?",
+  "o": [
+   "It must stop: advertising has no exception",
+   "It may go on: that's a compelling ground",
+   "It may go on until it has checked the balance"
+  ],
+  "why": "Compelling grounds are only weighed for other uses. An objection to direct marketing always wins, at once: Art. 21(3)."
+ },
+ "K1": {
+  "q": "A company keeps a list of employees who are often ill. It says: “We have a legitimate interest, Article 6.” Is that enough?",
+  "o": [
+   "No: health data also need an exception of Art. 9(2)",
+   "Yes: one basis from Art. 6 is always enough",
+   "Yes: illness at work isn't on the list of Art. 9"
+  ],
+  "why": "Health is one of the eight categories. Lock one may open with Art. 6, but lock two needs an exception, and legitimate interests isn't one."
+ },
+ "K2": {
+  "q": "A user visits the website of a church every week. An advertiser tags the user as “religious”: “The visits were public.” What is right?",
+  "o": [
+   "Not allowed: a belief is concluded, and visits aren't public",
+   "Allowed: the user made it public by visiting the site",
+   "Allowed: only visits were stored, no belief was asked for"
+  ],
+  "why": "The shadow counts: the tag reveals a belief, so Art. 9 applies. And a visit is not a deliberate choice to tell everybody."
+ },
+ "E1": {
+  "q": "A man in Poland complains about a Polish shop to the authority. The case is still open. Now he also wants to sue the shop. What is right?",
+  "o": [
+   "He may sue now: both ways are open at the same time",
+   "He must wait: the authority has to decide first",
+   "He must choose: after a complaint no lawsuit is possible"
+  ],
+  "why": "Complaint and lawsuit are independent, C-132/21. There is no order and no either-or."
+ },
+ "E2": {
+  "q": "A shop sends one newsletter without a valid consent. The customer deletes it, isn't worried and lost nothing. Can the customer claim money?",
+  "o": [
+   "No: there is a breach, but no damage",
+   "Yes: every breach of the GDPR pays",
+   "No: only lost money counts as damage"
+  ],
+  "why": "The middle link is missing. The last option is wrong too: fear or distress can be damage, but here there is none."
+ },
+ "E3": {
+  "q": "A firm with €50 million worldwide turnover keeps no records of its processing. That's a duty of the lower tier. What is the maximum fine?",
+  "o": [
+   "€10 million, because 2% would be only €1 million",
+   "€1 million, because that is 2% of its turnover",
+   "€20 million, because the higher sum always counts"
+  ],
+  "why": "Compare inside the right tier: 2% of 50 million is 1 million, less than 10 million. €20 million belongs to the higher tier."
+ },
+ "D1": {
+  "q": "A town wants cameras with face recognition in all its bus stations. The mayor says: “We test it for a year, then we write the DPIA.” What is right?",
+  "o": [
+   "The DPIA comes first: a public place is watched on a large scale",
+   "A year is fine: only real data show the real risks",
+   "No DPIA is needed: the town wants to protect people"
+  ],
+  "why": "It is case (c) of Art. 35(3), so a DPIA is a must. And it must be finished before the first camera runs."
+ },
+ "D2": {
+  "q": "A risk has the score 9. After encryption and strict access it is 3. What does the company have to do before it starts?",
+  "o": [
+   "Accept the rest and write it down, no authority needed",
+   "Consult the authority, because the first score was high",
+   "Wait eight weeks, because every DPIA has to be checked"
+  ],
+  "why": "The residual risk counts, not the first score. 3 is low, so Art. 36 doesn't apply."
+ },
+ "T1": {
+  "q": "An Italian museum lets a firm in Singapore look after its database online. The files stay in Rome. Its basis is fine. What is missing?",
+  "o": [
+   "A transfer tool: reading from Singapore is a transfer",
+   "Nothing: the files stay in Rome, so there's no transfer",
+   "Nothing: a good basis also covers the way abroad"
+  ],
+  "why": "Making data available outside the EEA is enough. The basis opens only barrier one. Singapore has no adequacy decision, so a safeguard is needed."
+ },
+ "T2": {
+  "q": "A Dutch shop and a firm in India sign the standard clauses without changes. Next Monday the data should go. What must the shop still do?",
+  "o": [
+   "Check the law and practice in India, add measures if needed",
+   "Ask the authority for a permit before Monday",
+   "Nothing more, because both parties have signed"
+  ],
+  "why": "The clauses don't bind the Indian state, so the check is needed. A permit isn't: the Commission wrote the clauses."
+ },
+ "T3": {
+  "q": "An online shop sends all its customer data to an analysis firm abroad every week. It says: “We need it for our contracts.” Does Article 49 help?",
+  "o": [
+   "No: it's regular, and the analysis isn't necessary",
+   "Yes: every customer has a contract with the shop",
+   "Yes: Article 49 is meant for countries without protection"
+  ],
+  "why": "Derogations are for necessary and occasional transfers. Every week, all customers: that calls for a safeguard such as SCCs."
+ },
+ "V1": {
+  "q": "A language app from Canada has no office in Vietnam and never advertised there. It stores the learning data of Vietnamese citizens. Does the PDPL apply?",
+  "o": [
+   "Yes: it processes the data of Vietnamese citizens",
+   "No: it doesn't target people in Vietnam",
+   "No: without an office no Vietnamese law applies"
+  ],
+  "why": "Vietnam asks whose data they are. Targeting is the question of the GDPR, and an office isn't needed."
+ },
+ "V2": {
+  "q": "In Hue, a customer asks a shop on a Monday to correct her address. No processor is involved. Which deadlines count?",
+  "o": [
+   "Reply in 2 working days, correct within 10 days",
+   "Reply and correct within one month",
+   "Reply in 2 working days, correct within 20 days"
+  ],
+  "why": "One month is the EU clock. Twenty days are for deletion. Viewing and correcting take ten."
+ },
+ "V3": {
+  "q": "A small firm in Hanoi with 15 employees stores bank card data of 2,000 customers. May it skip the impact dossier until 2031?",
+  "o": [
+   "No: bank data are sensitive, so the relief is lost",
+   "Yes: 2,000 people are far below 100,000",
+   "Yes: small enterprises never have to file anything"
+  ],
+  "why": "One of the three cases is enough. In Vietnam bank data are on the sensitive list, so the dossier is due within 60 days."
+ },
+ "V4": {
+  "q": "A firm in Vietnam breaks the transfer rules. Its revenue last year was 100 billion VND. What is the ceiling of the fine?",
+  "o": [
+   "5 billion VND, because 5% is above the floor",
+   "3 billion VND, because that is the ceiling for everything",
+   "1,000 billion VND, because it is 10 × the revenue"
+  ],
+  "why": "Transfer rules: 5% of last year's revenue, here 5 billion, more than the floor of 3. Ten times is for selling data, and only counts the money from the sale."
+ }
+}

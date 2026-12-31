@@ -1,0 +1,1215 @@
+{
+ "id": "law-S2",
+ "course": "law",
+ "topic": "S2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "See it, correct it, delete it",
+ "part": null,
+ "end": {
+  "small": "Law S2",
+  "big": "See it, correct it, delete it",
+  "next": "Next: freeze, move, say stop"
+ },
+ "lines": [
+  {
+   "say": "Three years ago, a woman was in hospital. Now she writes: please delete my whole file. They're her data and it's her body. Must the hospital press delete?",
+   "cap": "“Please *delete* my hospital file.”",
+   "head": {
+    "small": "The question",
+    "big": "Must they delete her file?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "user-round",
+      "x": 380,
+      "y": 450,
+      "size": 230,
+      "color": "cyan",
+      "label": "patient"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "hospital",
+      "x": 1420,
+      "y": 450,
+      "size": 260,
+      "color": 0,
+      "label": "hospital"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-heart",
+      "x": 1080,
+      "y": 450,
+      "size": 180,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "mail",
+      "x": 620,
+      "y": 450,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "m",
+      "x": 860
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "delete everything?",
+      "x": 900,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a folder with your name on it. Every organisation that has your data has one. You may do three things: look inside, correct it, and ask them to delete it.",
+   "cap": "Look inside, *correct*, delete",
+   "head": {
+    "small": "The idea",
+    "big": "A folder with your name"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder",
+      "x": 480,
+      "y": 520,
+      "size": 420,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "your name",
+      "x": 480,
+      "y": 560,
+      "size": 54,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "eye",
+      "x": 1000,
+      "y": 330,
+      "size": 140,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "Art. 15  access",
+      "x": 1130,
+      "y": 350,
+      "size": 62,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "pencil",
+      "x": 1000,
+      "y": 530,
+      "size": 140,
+      "color": 1
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "Art. 16  rectification",
+      "x": 1130,
+      "y": 550,
+      "size": 62,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 1000,
+      "y": 730,
+      "size": 140,
+      "color": 4
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "d1",
+      "type": "text",
+      "text": "Art. 17  erasure",
+      "x": 1130,
+      "y": 750,
+      "size": 62,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Looking inside means access. They must say if they have your data, give you a copy, and explain it. What for? Who gets it? How long? Where from?",
+   "cap": "*Access*, Art. 15: yes or no, a copy, an explanation",
+   "head": {
+    "small": "The rule",
+    "big": "Art. 15 and 16: see and correct"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-open",
+      "x": 400,
+      "y": 500,
+      "size": 300,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 780.0,
+      "y": 280.0,
+      "w": 700,
+      "h": 120,
+      "value": "“Yes, we have data.”",
+      "size": 58,
+      "color": 0
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 780.0,
+      "y": 450.0,
+      "w": 700,
+      "h": 120,
+      "value": "a copy",
+      "size": 58,
+      "color": 0
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 750.0,
+      "y": 620.0,
+      "w": 760,
+      "h": 120,
+      "value": "why, who, how long, source",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A shop wants twenty-five euros for the first copy. Not allowed. The first copy is free.",
+   "cap": "€25 for the first copy? *Violates* Arts. 12(5), 15(3)",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "f"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 1450,
+      "y": 470,
+      "size": 230,
+      "color": 2,
+      "label": "shop"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 810.0,
+      "y": 400.0,
+      "w": 300,
+      "h": 140,
+      "value": "€25",
+      "size": 90,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "e"
+     }
+    ],
+    [
+     0.52,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "first copy: free",
+      "x": 960,
+      "y": 740,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Correcting is called rectification. A bank has your old address and needs four months to change it, without a reason. Too slow. It has one month.",
+   "cap": "Four months for an address? *Too slow*, Art. 12(3)",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "landmark",
+      "x": 400,
+      "y": 460,
+      "size": 240,
+      "color": 1,
+      "label": "bank"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "o",
+      "type": "box",
+      "x": 640.0,
+      "y": 325.0,
+      "w": 440,
+      "h": 110,
+      "value": "old address",
+      "size": 56,
+      "color": "dim"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "n",
+      "type": "box",
+      "x": 640.0,
+      "y": 505.0,
+      "w": 440,
+      "h": 110,
+      "value": "new address",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "calendar-x-2",
+      "x": 1430,
+      "y": 460,
+      "size": 220,
+      "color": 4
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "4 months",
+      "x": 1430,
+      "y": 740,
+      "size": 70,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.68,
+     "cross",
+     {
+      "id": "m"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "m2",
+      "type": "text",
+      "text": "max. 1 month",
+      "x": 860,
+      "y": 760,
+      "size": 70,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now deleting. It isn't a magic button. You check two things.",
+   "cap": "Deleting: *two checks*",
+   "head": {
+    "small": "The method",
+    "big": "A ground, and no exception"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "circle-power",
+      "x": 880,
+      "y": 510,
+      "size": 330,
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "two checks",
+      "x": 880,
+      "y": 800,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "First: is there a ground? For example, the data aren't needed any more, or you took back your consent, or the use was unlawful.",
+   "cap": "First: is there a *ground*? Art. 17(1)",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "h1",
+      "type": "text",
+      "text": "1.  a ground?",
+      "x": 480,
+      "y": 310,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "g0",
+      "type": "box",
+      "x": 160.0,
+      "y": 376.0,
+      "w": 640,
+      "h": 88,
+      "value": "no longer needed",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "g1",
+      "type": "box",
+      "x": 160.0,
+      "y": 481.0,
+      "w": 640,
+      "h": 88,
+      "value": "consent withdrawn",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "g2",
+      "type": "box",
+      "x": 160.0,
+      "y": 586.0,
+      "w": 640,
+      "h": 88,
+      "value": "used unlawfully",
+      "size": 46,
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "mo",
+      "type": "text",
+      "text": "+ objection, law, child online",
+      "x": 480,
+      "y": 770,
+      "size": 48,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second: is there an exception that protects the data? A law says they must stay. Or they're needed for public health, research, free speech, or a court case.",
+   "cap": "Second: is there an *exception*? Art. 17(3)",
+   "gap": 1,
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "h2",
+      "type": "text",
+      "text": "2.  an exception?",
+      "x": 1290,
+      "y": 310,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "x0",
+      "type": "box",
+      "x": 970.0,
+      "y": 376.0,
+      "w": 640,
+      "h": 88,
+      "value": "a law or public task",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 970.0,
+      "y": 481.0,
+      "w": 640,
+      "h": 88,
+      "value": "public health",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 970.0,
+      "y": 586.0,
+      "w": 640,
+      "h": 88,
+      "value": "research, free speech",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "x3",
+      "type": "box",
+      "x": 970.0,
+      "y": 691.0,
+      "w": 640,
+      "h": 88,
+      "value": "legal claims",
+      "size": 46,
+      "color": 2
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the hospital. Is there a ground? She says: the treatment is over, nobody needs the file. That could be a ground.",
+   "cap": "Ground: “*no longer needed*”?",
+   "head": {
+    "small": "The example",
+    "big": "The hospital file"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-heart",
+      "x": 400,
+      "y": 440,
+      "size": 250,
+      "color": "yellow",
+      "label": "her file"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  a ground?",
+      "x": 760,
+      "y": 370,
+      "size": 72,
+      "align": "left"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "perhaps",
+      "x": 1300,
+      "y": 370,
+      "size": 72,
+      "align": "left",
+      "color": 3
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 400,
+      "y": 740,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.78,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exception? Yes. By law, hospitals must keep medical records for a certain time. And public health needs them. So the medical file stays.",
+   "cap": "Exception: the *law* says keep it, Art. 17(3)(b), (c)",
+   "do": [
+    [
+     0.06,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  an exception?",
+      "x": 760,
+      "y": 520,
+      "size": 72,
+      "align": "left"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "yes!",
+      "x": 1420,
+      "y": 520,
+      "size": 72,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "law: keep records",
+      "x": 760,
+      "y": 650,
+      "size": 60,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b4",
+      "type": "text",
+      "text": "public health",
+      "x": 1330,
+      "y": 650,
+      "size": 60,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "t",
+      "fade": 0.25
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "lock",
+      "x": 620,
+      "y": 740,
+      "size": 120,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But they can't just stay silent. They delete what has no reason to stay, and they tell her why the rest is kept.",
+   "cap": "Refused *in part*, and they must say *why*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "f"
+      ]
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 690.0,
+      "y": 320.0,
+      "w": 540,
+      "h": 120,
+      "value": "no reason to stay",
+      "size": 56,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t",
+      "type": "icon",
+      "name": "trash-2",
+      "x": 1430,
+      "y": 380,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 690.0,
+      "y": 540.0,
+      "w": 540,
+      "h": 120,
+      "value": "the law says: keep",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "lock",
+      "x": 1430,
+      "y": 600,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "+ they tell her why",
+      "x": 960,
+      "y": 790,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One famous case. A Spanish man wanted old news about his debts to disappear from Google. The Court of Justice said: Google must remove the link. But the newspaper could keep its article.",
+   "cap": "*Google Spain*, C-131/12: the link goes, the article stays",
+   "head": {
+    "small": "Watch out",
+    "big": "The link, not the article",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n",
+      "type": "icon",
+      "name": "newspaper",
+      "x": 1380,
+      "y": 450,
+      "size": 260,
+      "color": 0,
+      "label": "newspaper"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "search",
+      "x": 420,
+      "y": 450,
+      "size": 240,
+      "color": 2,
+      "label": "search engine"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       600,
+       450
+      ],
+      "to": [
+       1190,
+       450
+      ],
+      "color": "yellow",
+      "width": 10
+     }
+    ],
+    [
+     0.7,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "x",
+      "type": "text",
+      "text": "link removed",
+      "x": 895,
+      "y": 360,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "article stays",
+      "x": 1380,
+      "y": 760,
+      "size": 66,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So nobody can promise you: we always delete. For every request to delete, write three things: the ground, the exception, and the reason they give.",
+   "cap": "*Ground, exception, reason*",
+   "head": {
+    "small": "Remember",
+    "big": "No magic delete button",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-check",
+      "x": 420,
+      "y": 520,
+      "size": 330,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  the ground, 17(1)",
+      "x": 800,
+      "y": 400,
+      "size": 72,
+      "align": "left",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  the exception, 17(3)",
+      "x": 800,
+      "y": 550,
+      "size": 72,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  tell the person why",
+      "x": 800,
+      "y": 700,
+      "size": 72,
+      "align": "left",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "People may look into their data, have mistakes corrected, and ask for deletion. Deletion needs a ground from the list, and it fails where an exception protects the data.",
+  "remember": [
+   "Access, Art. 15: confirmation, a copy (the first one is free), and information. Rectification, Art. 16: without undue delay.",
+   "Erasure, Art. 17(1): a ground such as no longer necessary, consent withdrawn, objection, unlawful processing.",
+   "Exceptions, Art. 17(3): free expression, legal obligation or public task, public health, archiving and research, legal claims."
+  ],
+  "trap": "“I want it deleted, so it must be deleted.” Without a ground there's no erasure, and with an exception the data stay, even if there is a ground.",
+  "check": {
+   "q": "A former customer withdraws her consent to marketing and wants all her data deleted. The shop must keep invoices for tax law. What must it do?",
+   "a": "Delete the **marketing data** (consent withdrawn, Art. 17(1)(b)), **keep the invoices** only as long as the law requires (Art. 17(3)(b)), and tell her why."
+  }
+ }
+}

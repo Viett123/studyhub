@@ -1,0 +1,1231 @@
+{
+ "id": "law-R5",
+ "course": "law",
+ "topic": "R5",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Six keys: the lawful bases",
+ "part": null,
+ "end": {
+  "small": "Law R5",
+  "big": "Six keys: the lawful bases",
+  "next": "Next: when a basis is not enough"
+ },
+ "lines": [
+  {
+   "say": "You buy a laptop online. The shop needs your address. One manager says: always ask for consent. Another one bets: here you don't ask at all. Who's right?",
+   "cap": "The shop needs your address. *Ask for consent, or not?*",
+   "head": {
+    "small": "The question",
+    "big": "Is consent always the best?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "user",
+      "x": 380,
+      "y": 420,
+      "size": 220,
+      "color": "cyan",
+      "label": "you"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "lap",
+      "type": "icon",
+      "name": "laptop",
+      "x": 1440,
+      "y": 420,
+      "size": 240,
+      "color": 2,
+      "label": "laptop"
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "ad",
+      "type": "box",
+      "x": 515.0,
+      "y": 375.0,
+      "w": 250,
+      "h": 90,
+      "value": "address",
+      "size": 46,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "move",
+     {
+      "id": "ad",
+      "x": 1010
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "m1",
+      "type": "box",
+      "x": 310.0,
+      "y": 685.0,
+      "w": 500,
+      "h": 110,
+      "value": "“Always ask!”",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "m2",
+      "type": "box",
+      "x": 890.0,
+      "y": 685.0,
+      "w": 560,
+      "h": 110,
+      "value": "“Don't ask here.”",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try it. The shop asks: may we use your address? You say no. Now nobody can deliver your laptop. The question made no sense.",
+   "cap": "You say no, and *nothing can be delivered*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "m1",
+       "m2",
+       "ad"
+      ]
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "q",
+      "type": "box",
+      "x": 750.0,
+      "y": 290.0,
+      "w": 300,
+      "h": 100,
+      "value": "May we?",
+      "size": 52,
+      "color": 0
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "no",
+      "type": "box",
+      "x": 750.0,
+      "y": 450.0,
+      "w": 300,
+      "h": 100,
+      "value": "No.",
+      "size": 56,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "truck",
+      "x": 900,
+      "y": 730,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.62,
+     "cross",
+     {
+      "id": "tr"
+     }
+    ],
+    [
+     0.66,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of your data behind a locked door. The law has six keys. A company needs at least one that fits. Otherwise the door stays shut.",
+   "cap": "Six keys. *At least one* must fit",
+   "head": {
+    "small": "The idea",
+    "big": "One key must fit"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "door-closed-locked",
+      "x": 420,
+      "y": 540,
+      "size": 380,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "k0",
+      "type": "icon",
+      "name": "key-round",
+      "x": 890,
+      "y": 420,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.29000000000000004,
+     "add",
+     {
+      "id": "k1",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1190,
+      "y": 420,
+      "size": 170,
+      "color": 2
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "k2",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1490,
+      "y": 420,
+      "size": 170,
+      "color": 1
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k3",
+      "type": "icon",
+      "name": "key-round",
+      "x": 890,
+      "y": 650,
+      "size": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "k4",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1190,
+      "y": 650,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.41000000000000003,
+     "add",
+     {
+      "id": "k5",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1490,
+      "y": 650,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "move",
+     {
+      "id": "k1",
+      "x": 700,
+      "y": 560,
+      "s": 0.7
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.72,
+     "set",
+     {
+      "id": "d",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "They're in Article six, one. Consent: you have a real choice. Contract: the deal can't work without the data. Legal obligation: a law says, you must.",
+   "cap": "Consent, contract, *legal obligation*",
+   "head": {
+    "small": "The rule",
+    "big": "Article 6(1), six bases"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Art. 6(1)",
+        "The key fits when ..."
+       ],
+       [
+        "(a) consent",
+        "you have a real choice"
+       ],
+       [
+        "(b) contract",
+        "the deal can't work without it"
+       ],
+       [
+        "(c) legal obligation",
+        "a law says: you must"
+       ],
+       [
+        "(d) vital interests",
+        "a life is in danger"
+       ],
+       [
+        "(e) public task",
+        "the law gives this job, often to the state"
+       ],
+       [
+        "(f) legitimate interests",
+        "a good reason, weighed against rights"
+       ]
+      ],
+      "x": 130,
+      "y": 250,
+      "size": 46,
+      "rowh": 84,
+      "colw": [
+       560,
+       940
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.74,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Vital interests: a life is in danger. Public task: the law gives this job. And legitimate interests: a good reason, weighed against your rights.",
+   "cap": "Vital interests, public task, *legitimate interests*",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.34,
+     "set",
+     {
+      "id": "t",
+      "n": 6
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "n": 7
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "row": 6,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, one word gives the key away. A runner has collapsed. Paramedics read his medical card. The clue is: collapsed. His life is in danger. Vital interests.",
+   "cap": "“Collapsed” $\\to$ *vital interests*, Art. 6(1)(d)",
+   "head": {
+    "small": "The example",
+    "big": "Find the clue word"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 420,
+      "y": 470,
+      "size": 240,
+      "color": 4,
+      "label": "runner"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "id-card",
+      "x": 800,
+      "y": 470,
+      "size": 190,
+      "color": "cyan",
+      "label": "medical card"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L",
+      "type": "icon",
+      "name": "lock",
+      "x": 1310,
+      "y": 470,
+      "size": 240,
+      "color": "dim"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“collapsed”",
+      "x": 610,
+      "y": 760,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "L",
+      "name": "lock-open",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "vital interests",
+      "x": 1310,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.56,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A city council handles parking permits under a city ordinance, a local law. A public body with a job from the law: public task.",
+   "cap": "“Council” + “ordinance” $\\to$ *public task*, Art. 6(1)(e)",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "landmark",
+      "x": 420,
+      "y": 470,
+      "size": 240,
+      "color": 1,
+      "label": "city council"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "L",
+      "type": "icon",
+      "name": "lock",
+      "x": 1310,
+      "y": 470,
+      "size": 240,
+      "color": "dim"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "square-parking",
+      "x": 800,
+      "y": 470,
+      "size": 190,
+      "color": "cyan",
+      "label": "permits"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“city ordinance”",
+      "x": 610,
+      "y": 760,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "set",
+     {
+      "id": "L",
+      "color": 3
+     }
+    ],
+    [
+     0.9,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "public task",
+      "x": 1310,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A supermarket puts cameras at the tills. It weighs the privacy of its staff and limits the angles. Pip says: just ask the staff!",
+   "cap": "Cameras at the tills: just *ask the staff?*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "cctv",
+      "x": 420,
+      "y": 450,
+      "size": 240,
+      "color": 0,
+      "label": "supermarket"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "users",
+      "x": 840,
+      "y": 450,
+      "size": 210,
+      "color": "cyan",
+      "label": "staff"
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“weighs”, “limits”",
+      "x": 610,
+      "y": 770,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "q",
+      "type": "box",
+      "x": 1100.0,
+      "y": 390.0,
+      "w": 420,
+      "h": 120,
+      "value": "consent?",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But who says no to the boss? A yes under pressure isn't free, so it doesn't count. The clue words are weighs and limits: legitimate interests.",
+   "cap": "Not free. “Weighs” $\\to$ *legitimate interests*, Art. 6(1)(f)",
+   "gap": 1,
+   "do": [
+    [
+     0.3,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.32,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "w",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "legitimate interests",
+      "x": 1320,
+      "y": 745,
+      "size": 70,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Valid consent is freely given, specific, informed and unambiguous. So: you can say no, it's for one purpose, you know what happens, and you did something to say yes.",
+   "cap": "Art. 4(11): *free, specific, informed, unambiguous*",
+   "head": {
+    "small": "The method",
+    "big": "Four tests for a real yes"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "b0",
+      "type": "box",
+      "x": 230,
+      "y": 250,
+      "w": 560,
+      "h": 115,
+      "value": "freely given",
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "b1",
+      "type": "box",
+      "x": 230,
+      "y": 395,
+      "w": 560,
+      "h": 115,
+      "value": "specific",
+      "size": 56,
+      "color": 1
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "b2",
+      "type": "box",
+      "x": 230,
+      "y": 540,
+      "w": 560,
+      "h": 115,
+      "value": "informed",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "b3",
+      "type": "box",
+      "x": 230,
+      "y": 685,
+      "w": 560,
+      "h": 115,
+      "value": "unambiguous",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "e0",
+      "type": "text",
+      "text": "you can say no",
+      "x": 850,
+      "y": 327,
+      "size": 54,
+      "align": "left"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "one purpose",
+      "x": 850,
+      "y": 472,
+      "size": 54,
+      "align": "left"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "you know what happens",
+      "x": 850,
+      "y": 617,
+      "size": 54,
+      "align": "left"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "you do something",
+      "x": 850,
+      "y": 762,
+      "size": 54,
+      "align": "left"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A box that's already ticked? Not valid, you did nothing. That's the case Planet forty-nine. And taking your yes back must be as easy as giving it.",
+   "cap": "Pre-ticked box: *invalid* (Planet49, C-673/17)",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "square-check",
+      "x": 540,
+      "y": 460,
+      "size": 250,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.27,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "Planet49",
+      "x": 540,
+      "y": 760,
+      "size": 70,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "y",
+      "type": "icon",
+      "name": "toggle-right",
+      "x": 1100,
+      "y": 460,
+      "size": 220,
+      "color": 3,
+      "label": "yes"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "n",
+      "type": "icon",
+      "name": "toggle-left",
+      "x": 1430,
+      "y": 460,
+      "size": 220,
+      "color": 0,
+      "label": "no"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "eq",
+      "type": "text",
+      "text": "equally easy, Art. 7(3)",
+      "x": 1265,
+      "y": 760,
+      "size": 60,
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Public authorities can't use legitimate interests for their tasks. And a private firm can't take public task just because its project sounds nice. The law must give the task.",
+   "cap": "Authority: *no (f)*. Private firm without a mandate: *no (e)*",
+   "head": {
+    "small": "Watch out",
+    "big": "Keys for special hands",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 420,
+      "y": 380,
+      "size": 200,
+      "color": 1,
+      "label": "public authority"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "legitimate interests",
+      "x": 1060,
+      "y": 400,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.36,
+     "cross",
+     {
+      "id": "a2"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "building-2",
+      "x": 420,
+      "y": 700,
+      "size": 200,
+      "color": 2,
+      "label": "private firm"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "f2",
+      "type": "text",
+      "text": "public task",
+      "x": 1060,
+      "y": 720,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "cross",
+     {
+      "id": "f2"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the laptop? No address, no delivery, so the key is contract. Find the clue word, then choose the key. Take consent only if a no would really be okay.",
+   "cap": "*Clue word first*, then the key",
+   "head": {
+    "small": "Remember",
+    "big": "Clue word, then key",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "laptop",
+      "x": 420,
+      "y": 420,
+      "size": 230,
+      "color": 2,
+      "label": "laptop"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "key-round",
+      "x": 800,
+      "y": 420,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "contract, Art. 6(1)(b)",
+      "x": 1260,
+      "y": 440,
+      "size": 64,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "1.  find the clue word",
+      "x": 330,
+      "y": 690,
+      "size": 70,
+      "align": "left"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "2.  choose the key",
+      "x": 330,
+      "y": 810,
+      "size": 70,
+      "align": "left"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "Nobody may use personal data without a reason that the law accepts. There are six such reasons, and the facts of the case show which one fits.",
+  "remember": [
+   "Art. 6(1): consent (a), contract (b), legal obligation (c), vital interests (d), public task (e), legitimate interests (f). At least one must apply.",
+   "Valid consent: freely given, specific, informed, unambiguous (Art. 4(11)). Withdrawing is as easy as giving (Art. 7(3)).",
+   "Legitimate interests: a real interest, necessary, and balanced against the person's rights. Not for public authorities performing their tasks."
+  ],
+  "trap": "Choosing consent because the case says “nobody was asked”. First check whether a law, a contract, an emergency, a public task or a balanced interest already covers it.",
+  "check": {
+   "q": "A company must send its employees' wage data to the tax office because tax law requires it. One employee says: “I never agreed.” Is the company acting lawfully?",
+   "a": "**Yes.** The basis is **legal obligation, Art. 6(1)(c)**. The clue words are “tax law requires”. Consent isn't needed, so the missing agreement changes nothing."
+  }
+ }
+}

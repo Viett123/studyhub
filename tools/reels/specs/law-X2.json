@@ -1,0 +1,1010 @@
+{
+ "id": "law-X2",
+ "course": "law",
+ "topic": "X2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Beating the multiple choice",
+ "part": null,
+ "end": {
+  "small": "Law X2",
+  "big": "Beating the multiple choice",
+  "next": "Next: practise with the class quiz"
+ },
+ "lines": [
+  {
+   "say": "A dating app keeps the private messages of people who deleted their account. The reason it gives: to improve the service. Is that lawful?",
+   "cap": "Messages kept *after the account is deleted*",
+   "head": {
+    "small": "The question",
+    "big": "Four options, all sound right"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "heart",
+      "x": 380,
+      "y": 440,
+      "size": 230,
+      "color": 4,
+      "label": "dating app"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "messages-square",
+      "x": 960,
+      "y": 440,
+      "size": 230,
+      "color": 0,
+      "label": "private messages"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "user-x",
+      "x": 1500,
+      "y": 440,
+      "size": 230,
+      "color": "dim",
+      "label": "account deleted"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "“to improve the service”",
+      "x": 800,
+      "y": 780,
+      "size": 72,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Here are the four options. Two say yes, two say no. And every one sounds like law. No wonder: the wrong ones are made to sound right.",
+   "cap": "Wrong options are *made to sound right*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "o0",
+      "type": "box",
+      "x": 130,
+      "y": 280,
+      "w": 1440,
+      "h": 118,
+      "value": "A   Yes, because users accepted the privacy policy.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "o1",
+      "type": "box",
+      "x": 130,
+      "y": 415,
+      "w": 1440,
+      "h": 118,
+      "value": "B   No, because messages are not personal data.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.29,
+     "add",
+     {
+      "id": "o2",
+      "type": "box",
+      "x": 130,
+      "y": 550,
+      "w": 1440,
+      "h": 118,
+      "value": "C   No, because in principle they are no longer needed.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.41,
+     "add",
+     {
+      "id": "o3",
+      "type": "box",
+      "x": 130,
+      "y": 685,
+      "w": 1440,
+      "h": 118,
+      "value": "D   Yes, because a firm may always improve its service.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "o0",
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "o3",
+      "color": 3
+     }
+    ],
+    [
+     0.56,
+     "set",
+     {
+      "id": "o1",
+      "color": 4
+     }
+    ],
+    [
+     0.58,
+     "set",
+     {
+      "id": "o2",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So cover them. If you read the options first, they think for you. Decide the rule yourself, and only then look.",
+   "cap": "First decide *the rule*, then read the options",
+   "head": {
+    "small": "The idea",
+    "big": "Cover the options first"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "o0",
+      "type": "box",
+      "x": 130,
+      "y": 280,
+      "w": 1440,
+      "h": 118,
+      "value": "A   ?",
+      "color": "dim",
+      "size": 50
+     }
+    ],
+    [
+     0.09,
+     "add",
+     {
+      "id": "o1",
+      "type": "box",
+      "x": 130,
+      "y": 415,
+      "w": 1440,
+      "h": 118,
+      "value": "B   ?",
+      "color": "dim",
+      "size": 50
+     }
+    ],
+    [
+     0.13,
+     "add",
+     {
+      "id": "o2",
+      "type": "box",
+      "x": 130,
+      "y": 550,
+      "w": 1440,
+      "h": 118,
+      "value": "C   ?",
+      "color": "dim",
+      "size": 50
+     }
+    ],
+    [
+     0.16999999999999998,
+     "add",
+     {
+      "id": "o3",
+      "type": "box",
+      "x": 130,
+      "y": 685,
+      "w": 1440,
+      "h": 118,
+      "value": "D   ?",
+      "color": "dim",
+      "size": 50
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "eye-off",
+      "x": 1700,
+      "y": 420,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The routine has four steps. Read the last line. Mark the clue words. Answer in your head. Then cross out the traps.",
+   "cap": "Last line, clue words, *your answer*, then the traps",
+   "head": {
+    "small": "The method",
+    "big": "Four steps, every time"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  read the last line",
+      "x": 330,
+      "y": 360,
+      "size": 78,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  mark the clue words",
+      "x": 330,
+      "y": 490,
+      "size": 78,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  answer in your head",
+      "x": 330,
+      "y": 620,
+      "size": 78,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "4.  cross out the traps",
+      "x": 330,
+      "y": 750,
+      "size": 78,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Our question. The last line: is it lawful, yes or no? The clue words: deleted account, keeps the messages. So this is about time.",
+   "cap": "Clue words: *deleted account*, *keeps*",
+   "head": {
+    "small": "The example",
+    "big": "Now do it for real"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "l",
+      "type": "box",
+      "x": 530,
+      "y": 270,
+      "w": 760,
+      "h": 120,
+      "value": "lawful? yes or no",
+      "color": "yellow",
+      "size": 62
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "k1",
+      "type": "box",
+      "x": 250,
+      "y": 470,
+      "w": 620,
+      "h": 120,
+      "value": "deleted account",
+      "color": 0,
+      "size": 62
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "k2",
+      "type": "box",
+      "x": 930,
+      "y": 470,
+      "w": 700,
+      "h": 120,
+      "value": "keeps the messages",
+      "color": 0,
+      "size": 62
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "cl",
+      "type": "icon",
+      "name": "clock",
+      "x": 900,
+      "y": 730,
+      "size": 180,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your own answer: not longer than necessary. That's storage limitation, Article five, one, e. So: no. Now open the options.",
+   "cap": "In your head: *no*, storage limitation, Art. 5(1)(e)",
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "cl"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "no: storage limitation, Art. 5(1)(e)",
+      "x": 930,
+      "y": 760,
+      "size": 76,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Option A. Yes, because users accepted the privacy policy. That's an excuse. A privacy policy isn't a legal basis. Out.",
+   "cap": "A: an *excuse*, a policy is no legal basis",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.0,
+     "add",
+     {
+      "id": "o0",
+      "type": "box",
+      "x": 130,
+      "y": 280,
+      "w": 1440,
+      "h": 118,
+      "value": "A   Yes, because users accepted the privacy policy.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "o1",
+      "type": "box",
+      "x": 130,
+      "y": 415,
+      "w": 1440,
+      "h": 118,
+      "value": "B   No, because messages are not personal data.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "o2",
+      "type": "box",
+      "x": 130,
+      "y": 550,
+      "w": 1440,
+      "h": 118,
+      "value": "C   No, because in principle they are no longer needed.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "o3",
+      "type": "box",
+      "x": 130,
+      "y": 685,
+      "w": 1440,
+      "h": 118,
+      "value": "D   Yes, because a firm may always improve its service.",
+      "color": 0,
+      "size": 50
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "o0",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.85,
+     "cross",
+     {
+      "id": "o0"
+     }
+    ],
+    [
+     0.88,
+     "set",
+     {
+      "id": "o0",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Option D. Yes, because a firm may always improve its service. Hear that word? Always. Law has conditions and exceptions, so sweeping words are nearly always wrong. Out.",
+   "cap": "D: *“always”*, an absolute word",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "o3",
+      "dur": 2.6
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "sp",
+      "type": "icon",
+      "name": "megaphone",
+      "x": 1700,
+      "y": 695,
+      "size": 120,
+      "color": 4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "o3",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.87,
+     "rm",
+     {
+      "id": [
+       "sp"
+      ]
+     }
+    ],
+    [
+     0.88,
+     "cross",
+     {
+      "id": "o3"
+     }
+    ],
+    [
+     0.92,
+     "set",
+     {
+      "id": "o3",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two options say no. Your answer is no as well. So take the first one and move on? Stop. Compare the reasons.",
+   "cap": "Two times “No”: *compare the reasons*",
+   "head": {
+    "small": "Watch out",
+    "big": "Right answer, wrong reason",
+    "color": 4
+   },
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "o1",
+      "dur": 2
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "o2",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "o1",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "o2",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Option B: messages aren't personal data. That's false. A message leads to the person who wrote it. The no is right, but the reason is wrong. Out.",
+   "cap": "B: right “No”, *false reason*",
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "o1",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "o1"
+     }
+    ],
+    [
+     0.84,
+     "set",
+     {
+      "id": "o1",
+      "fade": 0.35
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Option C stays. Right answer, right reason. Look at the wording: in principle. Careful words usually win against sweeping ones.",
+   "cap": "C: right answer, *right reason*, careful words",
+   "gap": 1,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "o2",
+      "color": 3
+     }
+    ],
+    [
+     0.08,
+     "hl",
+     {
+      "id": "o2",
+      "dur": 2.4
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1690,
+      "y": 609,
+      "size": 130
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more thing. Read the question line twice. A small word like not, least or except turns everything around.",
+   "cap": "*not, least, except*: read the line twice",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w0",
+      "type": "box",
+      "x": 210,
+      "y": 460,
+      "w": 460,
+      "h": 160,
+      "value": "not",
+      "color": 4,
+      "size": 84
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "w1",
+      "type": "box",
+      "x": 720,
+      "y": 460,
+      "w": 460,
+      "h": 160,
+      "value": "least",
+      "color": 4,
+      "size": 84
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "w2",
+      "type": "box",
+      "x": 1230,
+      "y": 460,
+      "w": 460,
+      "h": 160,
+      "value": "except",
+      "color": 4,
+      "size": 84
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "glasses",
+      "x": 960,
+      "y": 330,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "refresh-cw",
+      "x": 960,
+      "y": 750,
+      "size": 130,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So: cover the options, name the rule, cross out the traps, and between two equal answers choose the true reason.",
+   "cap": "Cover, *name the rule*, cross out, compare the reasons",
+   "head": {
+    "small": "Remember",
+    "big": "The rule comes first",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "eye-off",
+      "x": 350,
+      "y": 500,
+      "size": 270,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "cover the options",
+      "x": 700,
+      "y": 370,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "name the rule",
+      "x": 700,
+      "y": 500,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "cross out the traps",
+      "x": 700,
+      "y": 630,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "compare the reasons",
+      "x": 700,
+      "y": 760,
+      "size": 80,
+      "color": 3,
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 8,
+ "notes": {
+  "understand": "Three of the four options are built to tempt you. Someone who already knows the rule only has to find it. Someone who doesn't gets chosen by the options.",
+  "remember": [
+   "Routine: last line, clue words, own answer with the article, cross out traps.",
+   "Trap words: always, never, only, all. Trap reasons: “accepted the policy”, “already online”, “not personal data”.",
+   "Two options with the same yes or no: only one gives a true reason."
+  ],
+  "trap": "Taking the first option with the right yes or no, without checking its reason.",
+  "check": {
+   "q": "A library puts its members' reading lists online. Is this lawful? (a) No, because reading lists are not personal data. (b) Yes, because the members use the library voluntarily. (c) No, because publishing them is not necessary to lend books. (d) Yes, because public libraries may always inform the public. Name each trap.",
+   "a": "**(c)** is right: not necessary for the purpose, Art. 5(1)(c). (a) right “no”, but a false fact. (b) is an excuse, using a library is no permission to publish. (d) has the absolute word “always”."
+  }
+ }
+}

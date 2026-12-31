@@ -1,0 +1,1026 @@
+{
+ "id": "law-V1",
+ "course": "law",
+ "topic": "V1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Vietnam's own data law",
+ "part": null,
+ "end": {
+  "small": "Law V1",
+  "big": "Vietnam's own data law",
+  "next": "Next: consent and three clocks"
+ },
+ "lines": [
+  {
+   "say": "An online shop in Singapore sells phone cases. It has no office in Vietnam. But Vietnamese citizens order there, and the shop stores their data.",
+   "cap": "No office, but data of *Vietnamese citizens*",
+   "head": {
+    "small": "The question",
+    "big": "Does a border protect the shop?"
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 380,
+      "y": 420,
+      "size": 230,
+      "color": 1,
+      "label": "shop, Singapore"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 640,
+      "y": 420,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "users",
+      "x": 1440,
+      "y": 420,
+      "size": 230,
+      "color": 2,
+      "label": "Vietnamese citizens"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "p",
+      "x": 1200
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "database",
+      "x": 380,
+      "y": 730,
+      "size": 140,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does Vietnam's law apply? Pip bets: no office, no law.",
+   "cap": "*Does Vietnam's law apply?*",
+   "do": [
+    [
+     0.2,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "“no office, no law”",
+      "x": 950,
+      "y": 740,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "He uses the European question. The GDPR asks: where is the company, or whom does it target? This shop has no office here, and it never aimed at Vietnam.",
+   "cap": "The *EU* asks: where are you, or whom do you target?",
+   "head": {
+    "small": "The idea",
+    "big": "Two laws, two questions"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "eu",
+      "type": "box",
+      "x": 120.0,
+      "y": 250.0,
+      "w": 700,
+      "h": 100,
+      "value": "EU: GDPR",
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "where is the company?",
+      "x": 470,
+      "y": 450,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "whom does it target?",
+      "x": 470,
+      "y": 550,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "e3",
+      "type": "text",
+      "text": "no office, no targeting",
+      "x": 470,
+      "y": 720,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But Vietnam asks something else. Whose data are they? They belong to Vietnamese citizens. That's enough. The law applies, and Pip loses.",
+   "cap": "*Vietnam* asks: whose data are they?",
+   "gap": 1,
+   "do": [
+    [
+     0.06,
+     "add",
+     {
+      "id": "vn",
+      "type": "box",
+      "x": 920.0,
+      "y": 250.0,
+      "w": 700,
+      "h": 100,
+      "value": "Vietnam: PDPL",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "whose data are they?",
+      "x": 1270,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "Vietnamese citizens",
+      "x": 1270,
+      "y": 550,
+      "size": 58,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "the PDPL applies",
+      "x": 1270,
+      "y": 720,
+      "size": 68,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Its name is the Personal Data Protection Law, P D P L. It's been in force since the first of January twenty twenty-six. A decree, number three five six, adds the details.",
+   "cap": "PDPL + Decree 356/2025, in force since *1 January 2026*",
+   "head": {
+    "small": "The rule",
+    "big": "One law, one decree"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "book-open-text",
+      "x": 400,
+      "y": 480,
+      "size": 260,
+      "color": 2,
+      "label": "PDPL, Law 91/2025"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "1 January 2026",
+      "x": 1130,
+      "y": 420,
+      "size": 100,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "de",
+      "type": "box",
+      "x": 660.0,
+      "y": 550.0,
+      "w": 940,
+      "h": 120,
+      "value": "Decree 356: lists, deadlines, forms",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Can both laws apply together? Yes. A firm in Hanoi sells its app to people in Spain. Vietnam's law, because it sits there. And the GDPR, because it targets people in the EU.",
+   "cap": "Hanoi firm, customers in Spain: *both laws*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1340,
+      "y": 420,
+      "size": 220,
+      "color": 2,
+      "label": "firm in Hanoi"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "app-window",
+      "x": 1080,
+      "y": 420,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "move",
+     {
+      "id": "a",
+      "x": 680
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "users",
+      "x": 400,
+      "y": 420,
+      "size": 220,
+      "color": 0,
+      "label": "people in Spain"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "PDPL: it sits there",
+      "x": 1300,
+      "y": 730,
+      "size": 58,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "GDPR: it targets the EU",
+      "x": 470,
+      "y": 730,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the data. Both laws have a list of sensitive data. Health, beliefs, origin, genes, fingerprints for identification, sex life: they're on both lists.",
+   "cap": "On *both* lists: health, beliefs, origin, biometrics",
+   "head": {
+    "small": "The method",
+    "big": "Which list is it on?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "eu",
+      "type": "box",
+      "x": 120.0,
+      "y": 250.0,
+      "w": 700,
+      "h": 100,
+      "value": "EU: GDPR",
+      "size": 56,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "vn",
+      "type": "box",
+      "x": 920.0,
+      "y": 250.0,
+      "w": 700,
+      "h": 100,
+      "value": "Vietnam: PDPL",
+      "size": 56,
+      "color": 2
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "b0",
+      "type": "text",
+      "text": "health, genes",
+      "x": 870,
+      "y": 440,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "beliefs, origin",
+      "x": 870,
+      "y": 525,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.5800000000000001,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "biometrics",
+      "x": 870,
+      "y": 610,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "sex life",
+      "x": 870,
+      "y": 695,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But Vietnam's list is longer. Twelve categories. Also your location, your bank data, the picture of your ID card, and tracking of what you do online.",
+   "cap": "Only *Vietnam*: location, bank data, ID pictures, tracking",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "b0",
+       "b1",
+       "b2",
+       "b3"
+      ]
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "health, beliefs, ...",
+      "x": 470,
+      "y": 440,
+      "size": 54,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "health, beliefs, ...",
+      "x": 1270,
+      "y": 440,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "v0",
+      "type": "text",
+      "text": "+ location",
+      "x": 1270,
+      "y": 525,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "+ bank data",
+      "x": 1270,
+      "y": 605,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "+ picture of the ID card",
+      "x": 1270,
+      "y": 685,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "+ online tracking",
+      "x": 1270,
+      "y": 765,
+      "size": 56,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try a taxi app. It stores your phone number, your route and your card. The phone number is basic data in Vietnam, and ordinary in the EU.",
+   "cap": "Phone number: *ordinary* in the EU, *basic* in Vietnam",
+   "head": {
+    "small": "The example",
+    "big": "The taxi app"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "taxi app",
+        "EU",
+        "Vietnam"
+       ],
+       [
+        "phone number",
+        "ordinary",
+        "basic"
+       ],
+       [
+        "route",
+        "ordinary",
+        "sensitive"
+       ],
+       [
+        "bank card",
+        "ordinary",
+        "sensitive"
+       ]
+      ],
+      "x": 230,
+      "y": 290,
+      "size": 58,
+      "rowh": 120,
+      "colw": [
+       440,
+       420,
+       420
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Your route is location, and your card is bank data. Ordinary for the GDPR, but sensitive in Vietnam. There the app must tell you that they're sensitive.",
+   "cap": "Route and card: *sensitive in Vietnam*",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "mark": [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "tell the person: sensitive!",
+      "x": 870,
+      "y": 850,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A small trap. The number of your ID card is basic. A picture of the card is sensitive.",
+   "cap": "ID *number*: basic. ID *picture*: sensitive",
+   "head": {
+    "small": "Watch out",
+    "big": "Number or picture?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "n",
+      "type": "box",
+      "x": 220.0,
+      "y": 375.0,
+      "w": 520,
+      "h": 150,
+      "value": "ID no. 1234 ...",
+      "size": 62,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "basic",
+      "x": 480,
+      "y": 640,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "id-card",
+      "x": 1240,
+      "y": 450,
+      "size": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "sensitive",
+      "x": 1240,
+      "y": 640,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And encryption doesn't help you out. Encrypted data are still personal data, in Hanoi and in Berlin.",
+   "cap": "Encrypted data *stay personal*, in both laws",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "lock",
+      "x": 880,
+      "y": 740,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "still personal",
+      "x": 1240,
+      "y": 780,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So for Vietnam, don't look for an office. Ask whose data they are. Then ask if they're on the longer list.",
+   "cap": "*Whose data?* Then: on the *longer list*?",
+   "head": {
+    "small": "Remember",
+    "big": "Whose data are they?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 380,
+      "y": 480,
+      "size": 240,
+      "color": 1
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "office?",
+      "x": 380,
+      "y": 730,
+      "size": 70,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.32,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "1.  whose data?",
+      "x": 760,
+      "y": 420,
+      "size": 84,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "2.  on the longer list?",
+      "x": 760,
+      "y": 590,
+      "size": 84,
+      "align": "left",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Vietnam's law follows the data of its citizens, wherever the company sits. And it treats more kinds of data as sensitive than the GDPR does.",
+  "remember": [
+   "PDPL (Law 91/2025) and Decree 356/2025, in force since 1 January 2026.",
+   "Art. 1(2): everybody in Vietnam, and foreign companies directly involved in processing data of Vietnamese citizens. No targeting test.",
+   "Sensitive only in Vietnam: location, bank and credit data, images of ID cards, e-ID login data, online tracking. Trade union membership is named only in the GDPR."
+  ],
+  "trap": "Using the GDPR's targeting test for Vietnam, or the GDPR's list of special categories for Vietnamese data.",
+  "check": {
+   "q": "A sports app from Sydney without an office in Vietnam records the location of its users. Many of them are Vietnamese citizens. Does the PDPL apply, and what kind of data is the location in both systems?",
+   "a": "**Yes**, because the app processes data of **Vietnamese citizens**, Art. 1(2)(c). Location is **sensitive** in Vietnam (Decree 356, Art. 4) and usually **ordinary** personal data under the GDPR."
+  }
+ }
+}

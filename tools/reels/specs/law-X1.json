@@ -1,0 +1,943 @@
+{
+ "id": "law-X1",
+ "course": "law",
+ "topic": "X1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Four sentences that bring the points",
+ "part": null,
+ "end": {
+  "small": "Law X1",
+  "big": "Four sentences that bring the points",
+  "next": "Next: beating the multiple choice"
+ },
+ "lines": [
+  {
+   "say": "One case, two answers. A boss uses software that takes a picture of every employee's screen, every five minutes.",
+   "cap": "A picture of your screen, *every 5 minutes*",
+   "head": {
+    "small": "The question",
+    "big": "Which answer wins?"
+   },
+   "do": [
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "monitor",
+      "x": 960,
+      "y": 370,
+      "size": 200,
+      "color": 4,
+      "label": "a picture every 5 min"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ca",
+      "type": "icon",
+      "name": "camera",
+      "x": 1400,
+      "y": 370,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "m",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "ca",
+      "dur": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Student one writes: that's illegal, it's spying! Student two writes four sentences. Who gets more points?",
+   "cap": "Same case, two answers. *Who gets more points?*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 180,
+      "y": 640,
+      "w": 680,
+      "h": 170,
+      "value": "“Illegal! It's spying!”",
+      "color": 2,
+      "size": 58
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 930,
+      "y": 640,
+      "w": 680,
+      "h": 170,
+      "value": "four sentences",
+      "color": 3,
+      "size": 58
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Student one is probably right. But look for the article. There's none. Look for the facts. None. So it's only an opinion. Nobody can see how you got there.",
+   "cap": "No *article*, no *facts*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 180,
+      "y": 330,
+      "w": 760,
+      "h": 170,
+      "value": "“Illegal! It's spying!”",
+      "color": 2,
+      "size": 64
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "article?",
+      "x": 330,
+      "y": 660,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 760,
+      "y": 635,
+      "size": 100
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "facts?",
+      "x": 960,
+      "y": 660,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1330,
+      "y": 635,
+      "size": 100
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's like maths. The result alone isn't enough, you have to show the way. In law, the way has four steps: issue, rule, apply, conclusion.",
+   "cap": "*Issue, rule, apply, conclusion*",
+   "head": {
+    "small": "The idea",
+    "big": "Show the way, not only the result"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 150,
+      "y": 460,
+      "w": 350,
+      "h": 150,
+      "value": "issue",
+      "color": 0,
+      "size": 58
+     }
+    ],
+    [
+     0.61,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 555,
+      "y": 460,
+      "w": 350,
+      "h": 150,
+      "value": "rule",
+      "color": 1,
+      "size": 58
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 960,
+      "y": 460,
+      "w": 350,
+      "h": 150,
+      "value": "apply",
+      "color": 2,
+      "size": 58
+     }
+    ],
+    [
+     0.8300000000000001,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1365,
+      "y": 460,
+      "w": 350,
+      "h": 150,
+      "value": "conclusion",
+      "color": 3,
+      "size": 58
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "r0",
+      "type": "arrow",
+      "from": [
+       505,
+       535
+      ],
+      "to": [
+       550,
+       535
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.71,
+     "add",
+     {
+      "id": "r1",
+      "type": "arrow",
+      "from": [
+       910,
+       535
+      ],
+      "to": [
+       955,
+       535
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "r2",
+      "type": "arrow",
+      "from": [
+       1315,
+       535
+      ],
+      "to": [
+       1360,
+       535
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "show the way",
+      "x": 960,
+      "y": 360,
+      "size": 84,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Issue: which legal question is this? Rule: which article answers it?",
+   "cap": "*Issue*: the question. *Rule*: the article",
+   "head": {
+    "small": "The method",
+    "big": "Four steps, four questions"
+   },
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a0",
+      "type": "text",
+      "text": "which question?",
+      "x": 325,
+      "y": 700,
+      "size": 48,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "which article?",
+      "x": 730,
+      "y": 700,
+      "size": 48,
+      "color": "ink",
+      "align": "center"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Apply: what do the facts of the case say about this rule? Conclusion: what's the result, and what should they do now?",
+   "cap": "*Apply*: the facts. *Conclusion*: result and advice",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "which facts?",
+      "x": 1135,
+      "y": 700,
+      "size": 48,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "a3",
+      "type": "text",
+      "text": "result + advice",
+      "x": 1540,
+      "y": 700,
+      "size": 48,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now fill the answer sheet for the screenshots. Issue. Turn the case into one question: may a boss take a picture of the screens every five minutes?",
+   "cap": "*Issue*: one clear question",
+   "head": {
+    "small": "The example",
+    "big": "Fill the answer sheet"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Step",
+        "Your sentence"
+       ],
+       [
+        "Issue",
+        "Are screenshots every 5 minutes lawful?"
+       ],
+       [
+        "Rule",
+        "Art. 5(1)(c), Art. 6(1)(f)"
+       ],
+       [
+        "Apply",
+        "private messages, milder way exists"
+       ],
+       [
+        "Conclusion",
+        "likely violates minimisation"
+       ]
+      ],
+      "x": 130,
+      "y": 300,
+      "size": 54,
+      "rowh": 112,
+      "colw": [
+       380,
+       1100
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Rule. Article five, one, c: only data that are necessary. And Article six, one, f: a legitimate interest, weighed against the interests of the employees.",
+   "cap": "*Rule*: Art. 5(1)(c) and Art. 6(1)(f)",
+   "do": [
+    [
+     0.03,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.15,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "sc",
+      "type": "icon",
+      "name": "scale",
+      "x": 1700,
+      "y": 440,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What about consent? Leave it. Employees can rarely say no to their boss, so it's rarely free.",
+   "cap": "Consent? At work it's *rarely free*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "consent?",
+      "x": 1728,
+      "y": 680,
+      "size": 46,
+      "color": "dim",
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "cross",
+     {
+      "id": "c"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Apply. Here you use the facts. One picture every five minutes, that's twelve an hour. They catch private messages too. And there's a milder way: a simple list of tasks.",
+   "cap": "*Apply*: far more than needed, and a milder way exists",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "tw",
+      "type": "text",
+      "text": "12 / hour",
+      "x": 1728,
+      "y": 680,
+      "size": 46,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Conclusion. The software likely violates data minimisation, and the interests of the employees weigh more. Advice: only targeted checks, and tell people openly.",
+   "cap": "*Conclusion*: likely violates Art. 5(1)(c), plus advice",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "tw"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.2,
+     "hl",
+     {
+      "id": "t",
+      "row": 4,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two holes lose points. Hole one: the conclusion stands there without an article. Hole two: the article is there, but the facts of the case never appear.",
+   "cap": "No article, or no facts: *points are lost*",
+   "head": {
+    "small": "Watch out",
+    "big": "Two holes in the answer",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "x1",
+      "type": "box",
+      "x": 250,
+      "y": 340,
+      "w": 520,
+      "h": 130,
+      "value": "conclusion",
+      "color": 3,
+      "size": 60
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "y1",
+      "type": "text",
+      "text": "without an article",
+      "x": 860,
+      "y": 425,
+      "size": 76,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1590,
+      "y": 405,
+      "size": 100
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "x2",
+      "type": "box",
+      "x": 250,
+      "y": 580,
+      "w": 520,
+      "h": 130,
+      "value": "article",
+      "color": 1,
+      "size": 60
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "y2",
+      "type": "text",
+      "text": "without the facts",
+      "x": 860,
+      "y": 665,
+      "size": 76,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1590,
+      "y": 645,
+      "size": 100
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write four short sentences, even when you're tired. What's the question? Which article? Which facts? What's the result?",
+   "cap": "Four short sentences: *question, article, facts, result*",
+   "head": {
+    "small": "Remember",
+    "big": "Four sentences",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "file-pen-line",
+      "x": 380,
+      "y": 520,
+      "size": 330,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  Issue: the question",
+      "x": 760,
+      "y": 370,
+      "size": 72,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  Rule: the article",
+      "x": 760,
+      "y": 490,
+      "size": 72,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  Apply: the facts",
+      "x": 760,
+      "y": 610,
+      "size": 72,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "4.  Conclusion: the result",
+      "x": 760,
+      "y": 730,
+      "size": 72,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 10,
+ "notes": {
+  "understand": "A written answer shows the way from the question to the result. The article and the facts in the middle are what makes it an answer in law and not an opinion.",
+  "remember": [
+   "Issue, rule, apply, conclusion.",
+   "Rule = article number. Apply = facts from the case, one by one.",
+   "End with the result and what the organisation should do."
+  ],
+  "trap": "Writing only the conclusion, or quoting the article without using the facts.",
+  "check": {
+   "q": "Four steps, one sentence each: a kindergarten puts photos of the children, with full names, on its public website to inform the parents.",
+   "a": "**Issue:** may it publish names and photos of children for everybody? **Rule:** only data that are necessary, Art. 5(1)(c), and a legal basis under Art. 6(1). **Apply:** the parents can be informed without showing children to the whole internet, for example in a protected parents' area. **Conclusion:** it likely violates data minimisation; use the protected area."
+  }
+ }
+}

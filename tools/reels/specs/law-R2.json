@@ -1,0 +1,1192 @@
+{
+ "id": "law-R2",
+ "course": "law",
+ "topic": "R2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Purpose limitation",
+ "part": null,
+ "end": {
+  "small": "Law R2",
+  "big": "Purpose limitation",
+  "next": "Next: only the data you need"
+ },
+ "lines": [
+  {
+   "say": "You order a pizza and give your phone number, so the driver can find you. Next week a gym texts you an offer. You never gave that gym your number. Is this allowed?",
+   "cap": "Your number was *for the pizza*. Now a gym texts you",
+   "head": {
+    "small": "The question",
+    "big": "Who may use your number?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "you",
+      "type": "icon",
+      "name": "user",
+      "x": 330,
+      "y": 470,
+      "size": 180,
+      "color": "cyan",
+      "label": "you"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "piz",
+      "type": "icon",
+      "name": "pizza",
+      "x": 960,
+      "y": 470,
+      "size": 190,
+      "color": 2,
+      "label": "pizza shop"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "num",
+      "type": "box",
+      "x": 400,
+      "y": 640,
+      "w": 250,
+      "h": 90,
+      "value": "phone number",
+      "size": 36,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.24,
+     "move",
+     {
+      "id": "num",
+      "x": 835,
+      "y": 640
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "gym",
+      "type": "icon",
+      "name": "dumbbell",
+      "x": 1580,
+      "y": 470,
+      "size": 180,
+      "color": 4,
+      "label": "gym"
+     }
+    ],
+    [
+     0.58,
+     "move",
+     {
+      "id": "num",
+      "x": 1455,
+      "y": 640
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The shop says: we collected the number legally, so now it's ours. That sounds logical. But it's wrong.",
+   "cap": "“Collected legally, so it's ours.” *Wrong*",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "piz",
+      "type": "icon",
+      "name": "pizza",
+      "x": 420,
+      "y": 500,
+      "size": 190,
+      "color": 2,
+      "label": "pizza shop"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "say",
+      "type": "text",
+      "text": "“We collected it legally.",
+      "x": 700,
+      "y": 450,
+      "size": 68
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "say2",
+      "type": "text",
+      "text": "Now it's ours.”",
+      "x": 700,
+      "y": 550,
+      "size": 68
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "say2"
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of data as a parcel with a label. The label says what the data are for. That's the purpose. Here it says: delivery.",
+   "cap": "Data carry a label: the *purpose*",
+   "head": {
+    "small": "The idea",
+    "big": "Every parcel has a label"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "par",
+      "type": "icon",
+      "name": "package",
+      "x": 620,
+      "y": 540,
+      "size": 330,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "lab",
+      "type": "box",
+      "x": 880,
+      "y": 480,
+      "w": 460,
+      "h": 120,
+      "value": "for: delivery",
+      "size": 60,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point",
+      "look": [
+       1100,
+       540
+      ]
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "lab",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Whoever holds the parcel is bound by its label. You can't open it later and use it for something else, just because it's in your house.",
+   "cap": "The label *stays on*, whoever holds the data",
+   "do": [
+    [
+     0.1,
+     "move",
+     {
+      "id": "par",
+      "x": 520,
+      "y": 540
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ads",
+      "type": "box",
+      "x": 880,
+      "y": 650,
+      "w": 460,
+      "h": 120,
+      "value": "for: gym ads",
+      "size": 60,
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "ads"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The law calls this purpose limitation. Article five, one, b. The purpose must be specified, explicit and legitimate. So: clear, said openly, and lawful. And it's fixed before you collect.",
+   "cap": "*Purpose limitation*, Art. 5(1)(b): fixed *before* collection",
+   "head": {
+    "small": "The rule",
+    "big": "Specified, explicit, legitimate"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "art",
+      "type": "text",
+      "text": "Art. 5(1)(b)",
+      "x": 960,
+      "y": 330,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 180,
+      "y": 430,
+      "w": 480,
+      "h": 130,
+      "value": "specified",
+      "size": 62,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 720,
+      "y": 430,
+      "w": 480,
+      "h": 130,
+      "value": "explicit",
+      "size": 62,
+      "color": 1
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 1260,
+      "y": 430,
+      "w": 480,
+      "h": 130,
+      "value": "legitimate",
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "clear",
+      "x": 420,
+      "y": 640,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.67,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "said openly",
+      "x": 960,
+      "y": 640,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "lawful",
+      "x": 1500,
+      "y": 640,
+      "size": 56,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "To improve our services? That's too vague. Nobody can tell what will happen with the data.",
+   "cap": "“To improve our services” is *too vague*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "“to improve our services”",
+      "x": 860,
+      "y": 800,
+      "size": 66,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "v"
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Can the purpose ever change? Yes, through one of three doors. The person agrees to the new purpose. A law allows it. Or the new purpose is compatible with the old one.",
+   "cap": "New purpose: *consent*, a *law*, or *compatible*",
+   "head": {
+    "small": "The method",
+    "big": "Three doors to a new purpose"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d0",
+      "type": "icon",
+      "name": "door-open",
+      "x": 960,
+      "y": 330,
+      "size": 130,
+      "color": "yellow",
+      "label": "new purpose"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "d1",
+      "type": "icon",
+      "name": "pen-line",
+      "x": 400,
+      "y": 620,
+      "size": 150,
+      "color": 0,
+      "label": "new consent"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "d2",
+      "type": "icon",
+      "name": "scale",
+      "x": 960,
+      "y": 620,
+      "size": 150,
+      "color": 1,
+      "label": "a law"
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "d3",
+      "type": "icon",
+      "name": "link",
+      "x": 1520,
+      "y": 620,
+      "size": 150,
+      "color": 3,
+      "label": "compatible"
+     }
+    ],
+    [
+     0.38,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What does compatible mean? Article six, four gives you five questions. How close is the link? What do people expect? How sensitive are the data? What could happen to them? And are there safeguards?",
+   "cap": "Art. 6(4): link, expectations, data, consequences, safeguards",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Art. 6(4)",
+        "Ask"
+       ],
+       [
+        "link",
+        "How close are old and new purpose?"
+       ],
+       [
+        "context",
+        "What do people expect?"
+       ],
+       [
+        "data",
+        "How sensitive are they?"
+       ],
+       [
+        "consequences",
+        "What could happen to people?"
+       ],
+       [
+        "safeguards",
+        "Codes, encryption?"
+       ]
+      ],
+      "x": 250,
+      "y": 270,
+      "size": 48,
+      "rowh": 96,
+      "colw": [
+       400,
+       940
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "t",
+      "n": 6
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam question. A running app records your route and your heart rate, to show you your own statistics. Later it shares them with advertisers. Users aren't told.",
+   "cap": "Purpose: *your statistics*. New use: *advertisers*",
+   "head": {
+    "small": "The example",
+    "big": "The running app"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "run",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 380,
+      "y": 480,
+      "size": 200,
+      "color": "cyan",
+      "label": "running app"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "map-pin",
+      "x": 760,
+      "y": 390,
+      "size": 110,
+      "color": 0,
+      "label": "route"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 760,
+      "y": 610,
+      "size": 110,
+      "color": 4,
+      "label": "heart rate"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "chart-column",
+      "x": 1130,
+      "y": 480,
+      "size": 170,
+      "color": 3,
+      "label": "your statistics"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "ad",
+      "type": "icon",
+      "name": "megaphone",
+      "x": 1560,
+      "y": 480,
+      "size": 170,
+      "color": 4,
+      "label": "advertisers"
+     }
+    ],
+    [
+     0.66,
+     "move",
+     {
+      "id": "m",
+      "x": 1390,
+      "y": 330
+     }
+    ],
+    [
+     0.7,
+     "move",
+     {
+      "id": "h",
+      "x": 1390,
+      "y": 690
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Try the doors. Did users consent to this? No, they weren't even told. Is there a law that allows it? No.",
+   "cap": "Consent? *No.* A law? *No.*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "new consent?",
+      "x": 420,
+      "y": 370,
+      "size": 76
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "x1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1180,
+      "y": 345,
+      "size": 90
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "a law?",
+      "x": 420,
+      "y": 500,
+      "size": 76
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "x2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1180,
+      "y": 475,
+      "size": 90
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So, compatible? There's no real link to somebody's adverts. Nobody expects it. Heart rate is health data. It could harm people. And there are no safeguards.",
+   "cap": "No link, not expected, *health data*, no safeguards",
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "compatible?",
+      "x": 420,
+      "y": 630,
+      "size": 76
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "r1",
+      "type": "text",
+      "text": "no link",
+      "x": 560,
+      "y": 740,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "r2",
+      "type": "text",
+      "text": "not expected",
+      "x": 860,
+      "y": 740,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "r3",
+      "type": "text",
+      "text": "health data",
+      "x": 1270,
+      "y": 740,
+      "size": 50,
+      "color": 4
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "r4",
+      "type": "text",
+      "text": "can harm",
+      "x": 560,
+      "y": 830,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "r5",
+      "type": "text",
+      "text": "no safeguards",
+      "x": 860,
+      "y": 830,
+      "size": 50,
+      "color": "dim"
+     }
+    ],
+    [
+     0.93,
+     "add",
+     {
+      "id": "x3",
+      "type": "mark",
+      "kind": "no",
+      "x": 1180,
+      "y": 605,
+      "size": 90
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "All three doors stay closed. The app breaks purpose limitation, Article five, one, b. In the exam, name the article and the facts behind it.",
+   "cap": "Three doors closed: *violates Art. 5(1)(b)*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "k0",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 560,
+      "y": 420,
+      "size": 170,
+      "color": 4,
+      "label": "consent"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "k1",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 960,
+      "y": 420,
+      "size": 170,
+      "color": 4,
+      "label": "law"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "k2",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 1360,
+      "y": 420,
+      "size": 170,
+      "color": 4,
+      "label": "compatible"
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "vio",
+      "type": "text",
+      "text": "violates Art. 5(1)(b)",
+      "x": 960,
+      "y": 720,
+      "size": 92,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Don't fall into the opposite trap. A new purpose isn't always forbidden. Research and statistics count as compatible, but only with safeguards, such as codes instead of names.",
+   "cap": "Research and statistics are *compatible*, with safeguards",
+   "head": {
+    "small": "Watch out",
+    "big": "New isn't always forbidden",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“new purpose = always forbidden”",
+      "x": 900,
+      "y": 370,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.36,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "mi",
+      "type": "icon",
+      "name": "microscope",
+      "x": 480,
+      "y": 610,
+      "size": 170,
+      "color": 3,
+      "label": "research"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ch",
+      "type": "icon",
+      "name": "chart-pie",
+      "x": 900,
+      "y": 610,
+      "size": 170,
+      "color": 3,
+      "label": "statistics"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "sh",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 1320,
+      "y": 610,
+      "size": 170,
+      "color": 0,
+      "label": "safeguards"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So read the label on the data. New purpose? Look for consent, a law, or a compatible purpose. The pizza shop had none of them, so it can't pass on your number.",
+   "cap": "New purpose? *Consent, law, or compatible*",
+   "head": {
+    "small": "Remember",
+    "big": "Read the label first",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "l",
+      "type": "box",
+      "x": 300,
+      "y": 290,
+      "w": 560,
+      "h": 120,
+      "value": "for: delivery",
+      "size": 60,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  new consent",
+      "x": 330,
+      "y": 530,
+      "size": 72
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  a law",
+      "x": 330,
+      "y": 650,
+      "size": 72
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  compatible, Art. 6(4)",
+      "x": 330,
+      "y": 770,
+      "size": 72
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "dumbbell",
+      "x": 1430,
+      "y": 420,
+      "size": 190,
+      "color": 4,
+      "label": "gym"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "gx",
+      "type": "mark",
+      "kind": "no",
+      "x": 1430,
+      "y": 690,
+      "size": 120
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 5,
+ "notes": {
+  "understand": "Data are collected for one named purpose, and that purpose stays attached to them. Using them for something else needs a reason of its own.",
+  "remember": [
+   "Art. 5(1)(b): purposes must be specified, explicit and legitimate, and fixed before collection.",
+   "A new purpose needs new consent, a law, or compatibility under Art. 6(4): link, context, nature of the data, consequences, safeguards.",
+   "Archiving in the public interest, research and statistics count as compatible, with the safeguards of Art. 89(1)."
+  ],
+  "trap": "“We collected the data lawfully, so we may use them for anything.” Lawful collection covers only the purpose you named.",
+  "check": {
+   "q": "A hotel took e-mail addresses for bookings. Now it wants to send a newsletter. When is that compliant, and when not?",
+   "a": "A separate, unticked box with a clear explanation and an easy way to unsubscribe: **compliant**, new consent. Simply sending it to every guest: **not compliant**, a new purpose that nobody was asked about."
+  }
+ }
+}

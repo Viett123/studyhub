@@ -1,0 +1,1191 @@
+{
+ "id": "law-V3",
+ "course": "law",
+ "topic": "V3",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "File it, even when you are small",
+ "part": null,
+ "end": {
+  "small": "Law V3",
+  "big": "File it, even when you are small",
+  "next": "Next: transfers and fines"
+ },
+ "lines": [
+  {
+   "say": "Three friends sell tea online in Da Nang. They store names and addresses, nothing special.",
+   "cap": "A small tea shop in *Da Nang*",
+   "head": {
+    "small": "The question",
+    "big": "Do small shops owe paper?"
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "store",
+      "x": 1320,
+      "y": 400,
+      "size": 210,
+      "color": 2,
+      "label": "Da Nang: 3 friends"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "coffee",
+      "x": 1590,
+      "y": 400,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "contact",
+      "x": 1050,
+      "y": 400,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "names, addresses",
+      "x": 1230,
+      "y": 690,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A friend in Vienna does the same and says: my risk is low, so I owe no impact assessment. Is that true in Da Nang too?",
+   "cap": "Low risk, so *no paperwork?* In Vienna and in Da Nang",
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "store",
+      "x": 400,
+      "y": 400,
+      "size": 210,
+      "color": 0,
+      "label": "Vienna"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "d2",
+      "type": "icon",
+      "name": "contact",
+      "x": 670,
+      "y": 400,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "low risk: no assessment",
+      "x": 480,
+      "y": 690,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "and here?",
+      "x": 1320,
+      "y": 800,
+      "size": 72,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the EU, an impact assessment is only for a high risk, and it stays in your drawer. In Vietnam, it's a general duty. And you hand it in.",
+   "cap": "EU: high risk, *drawer*. Vietnam: general duty, *hand it in*",
+   "head": {
+    "small": "The idea",
+    "big": "Drawer or counter?"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "EU",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "v",
+      "type": "box",
+      "x": 950.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "Vietnam",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "only for a high risk",
+      "x": 470,
+      "y": 430,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "dr",
+      "type": "icon",
+      "name": "archive",
+      "x": 470,
+      "y": 580,
+      "size": 200,
+      "color": 0,
+      "label": "stays inside"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "general duty",
+      "x": 1270,
+      "y": 430,
+      "size": 58,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1420,
+      "y": 580,
+      "size": 200,
+      "color": 2,
+      "label": "authority"
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder",
+      "x": 1000,
+      "y": 580,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.84,
+     "move",
+     {
+      "id": "f",
+      "x": 1220
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The clock: sixty days after the processing starts, the dossier must be with the authority. The authority looks at it, and you keep it up to date.",
+   "cap": "Dossier *filed within 60 days* (PDPL Art. 21)",
+   "head": {
+    "small": "The rule",
+    "big": "Three duties"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "calendar-days",
+      "x": 420,
+      "y": 440,
+      "size": 260,
+      "color": 2
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "60 days",
+      "x": 420,
+      "y": 720,
+      "size": 110,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 770.0,
+      "y": 320.0,
+      "w": 780,
+      "h": 120,
+      "value": "filed with the authority",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 770.0,
+      "y": 490.0,
+      "w": 780,
+      "h": 120,
+      "value": "authority looks at it",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 770.0,
+      "y": 660.0,
+      "w": 780,
+      "h": 120,
+      "value": "keep it up to date",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second duty: data protection staff. In Vietnam every organisation needs a person, a team, or a service it hires. The EU asks for an officer only in listed cases.",
+   "cap": "Vietnam: *every* organisation. EU: only *listed cases*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "EU",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v",
+      "type": "box",
+      "x": 950.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "Vietnam",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "user-round-check",
+      "x": 1270,
+      "y": 500,
+      "size": 210,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "every organisation",
+      "x": 1270,
+      "y": 710,
+      "size": 62,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "o",
+      "type": "icon",
+      "name": "user-round-check",
+      "x": 470,
+      "y": 500,
+      "size": 210,
+      "color": 0
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "o1",
+      "type": "text",
+      "text": "only listed cases",
+      "x": 470,
+      "y": 710,
+      "size": 62,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Third duty: a data breach. Here the clock is the same: seventy-two hours to the authority.",
+   "cap": "*72 hours* to the authority, in both systems",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "e",
+       "v"
+      ]
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "72 hours",
+      "x": 870,
+      "y": 450,
+      "size": 110,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But the trigger isn't. The EU looks at the risk for people. Vietnam has a list: life, health, honour, property, or national security.",
+   "cap": "The *trigger* is different",
+   "gap": 1,
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "risk for people",
+      "x": 470,
+      "y": 600,
+      "size": 60,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "v2",
+      "type": "text",
+      "text": "harm to listed interests:",
+      "x": 1270,
+      "y": 600,
+      "size": 54,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "v3",
+      "type": "text",
+      "text": "life, health, property, security",
+      "x": 1230,
+      "y": 690,
+      "size": 50,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now the small ones. A household business or a micro-enterprise: no dossier, no staff. A small enterprise or a start-up may skip both until the first of January twenty thirty-one.",
+   "cap": "Micro: *no dossier, no staff*. Small: skip until *1 Jan 2031*",
+   "head": {
+    "small": "The method",
+    "big": "How small are you?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 160.0,
+      "y": 275.0,
+      "w": 640,
+      "h": 130,
+      "value": "household, micro",
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "no dossier, no staff",
+      "x": 1230,
+      "y": 360,
+      "size": 62,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "s",
+      "type": "box",
+      "x": 160.0,
+      "y": 495.0,
+      "w": 640,
+      "h": 130,
+      "value": "small, start-up",
+      "size": 62,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "s1",
+      "type": "text",
+      "text": "may skip both",
+      "x": 1230,
+      "y": 540,
+      "size": 62,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "until 1 January 2031",
+      "x": 1230,
+      "y": 630,
+      "size": 62,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But this gift is lost in three cases. You process sensitive data directly. You process data as a service for others. Or you've had the data of a hundred thousand people.",
+   "cap": "Lost with *sensitive data*, services, or *100,000 people*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gift",
+      "x": 860,
+      "y": 340,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.2,
+     "cross",
+     {
+      "id": "g"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 380,
+      "y": 640,
+      "size": 190,
+      "color": 4,
+      "label": "sensitive data"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "server-cog",
+      "x": 860,
+      "y": 640,
+      "size": 190,
+      "color": 4,
+      "label": "service for others"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "users",
+      "x": 1340,
+      "y": 640,
+      "size": 190,
+      "color": 4,
+      "label": "100,000 people"
+     }
+    ],
+    [
+     0.35,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to the tea shop. Say it counts as a micro-enterprise. Names and addresses are basic data. So no dossier and no staff. All other duties stay, like consent and the seventy-two hours.",
+   "cap": "Tea shop: *no dossier, no staff*, all other duties stay",
+   "head": {
+    "small": "The example",
+    "big": "The tea shop grows"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 380,
+      "y": 440,
+      "size": 230,
+      "color": 2,
+      "label": "tea shop, micro"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "contact",
+      "x": 680,
+      "y": 440,
+      "size": 140,
+      "color": "yellow",
+      "label": "basic data"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "dossier",
+      "x": 1180,
+      "y": 360,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.54,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "staff",
+      "x": 1180,
+      "y": 480,
+      "size": 68,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "consent, 72 hours: stay",
+      "x": 1180,
+      "y": 640,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then it offers health teas and stores the illnesses of five hundred customers. Pip says: five hundred is far below a hundred thousand, so relax.",
+   "cap": "500 customers with health data. “*Relax?*”",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "s"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 680,
+      "y": 440,
+      "size": 170,
+      "color": 4,
+      "label": "illnesses"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "500 people",
+      "x": 680,
+      "y": 740,
+      "size": 70,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "“500 < 100,000”",
+      "x": 1230,
+      "y": 460,
+      "size": 80,
+      "align": "center"
+     }
+    ],
+    [
+     0.65,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.95,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Wrong. One of the three cases is enough. Health data are sensitive, so the gift is gone. Dossier within sixty days, and staff.",
+   "cap": "Sensitive data: *dossier in 60 days, and staff*",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.04,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "h",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 910.0,
+      "y": 565.0,
+      "w": 640,
+      "h": 110,
+      "value": "dossier: 60 days",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 910.0,
+      "y": 705.0,
+      "w": 640,
+      "h": 110,
+      "value": "+ staff",
+      "size": 60,
+      "color": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another trap. A processor finds a leak. Whom does it call first? Not the newspaper. It informs the controller, promptly.",
+   "cap": "Processor finds a leak: *controller first*",
+   "head": {
+    "small": "Watch out",
+    "big": "Who hears it first?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "server-cog",
+      "x": 420,
+      "y": 460,
+      "size": 230,
+      "color": 1,
+      "label": "processor"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "droplets",
+      "x": 420,
+      "y": 720,
+      "size": 120,
+      "color": 4
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "n",
+      "type": "icon",
+      "name": "newspaper",
+      "x": 1340,
+      "y": 340,
+      "size": 180,
+      "color": "dim"
+     }
+    ],
+    [
+     0.56,
+     "cross",
+     {
+      "id": "n"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1340,
+      "y": 640,
+      "size": 210,
+      "color": 2,
+      "label": "controller"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       600,
+       480
+      ],
+      "to": [
+       1180,
+       630
+      ],
+      "color": "yellow",
+      "width": 10
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So in Vietnam, start with yes, we file it, within sixty days. Then ask: are we small enough, and are the data really harmless?",
+   "cap": "*File it*, unless small *and* no sensitive data",
+   "head": {
+    "small": "Remember",
+    "big": "Yes first, then the exception",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-check",
+      "x": 400,
+      "y": 500,
+      "size": 300,
+      "color": 2
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  file it: 60 days",
+      "x": 760,
+      "y": 390,
+      "size": 76,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  small enough?",
+      "x": 760,
+      "y": 540,
+      "size": 76,
+      "align": "left"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  no sensitive data?",
+      "x": 760,
+      "y": 690,
+      "size": 76,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "In the EU, an impact assessment is for risky projects and stays with the company. In Vietnam, handing in a dossier is the normal case, and only small firms with harmless data are let off.",
+  "remember": [
+   "Dossier, PDPL Art. 21: general duty for controllers, filed with the authority within 60 days after the start.",
+   "Breach: 72 hours to the authority in both systems. EU: risk to individuals. Vietnam: harm to listed interests.",
+   "Household and micro: no dossier, no staff. Small and start-up: may opt out until 1 January 2031. Not with sensitive data, processing services or 100,000 people."
+  ],
+  "trap": "“We are far below 100,000 people, so we are free.” One of the three cases is enough. Sensitive data alone cancel the relief.",
+  "check": {
+   "q": "A start-up in Can Tho with 12 employees runs an app that shows bus stops near you. It stores the location of 8,000 users. Can it skip the dossier until 2031?",
+   "a": "**No.** Location is **sensitive** data in Vietnam (Decree 356, Art. 4), and the start-up processes it directly. So the relief is lost: **dossier within 60 days** and data protection staff, although 8,000 is far below 100,000."
+  }
+ }
+}

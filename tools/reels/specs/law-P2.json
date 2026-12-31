@@ -1,0 +1,1052 @@
+{
+ "id": "law-P2",
+ "course": "law",
+ "topic": "P2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Who must follow the GDPR?",
+ "part": null,
+ "end": {
+  "small": "Law P2",
+  "big": "Who must follow the GDPR?",
+  "next": "Next: what is personal data?"
+ },
+ "lines": [
+  {
+   "say": "A running app from the United States. It has no office in Europe, and no server in Europe. A user in Spain starts it, and the app follows every step. Does European law care?",
+   "cap": "A US app, *no office in the EU*, a user in Spain",
+   "head": {
+    "small": "The question",
+    "big": "Does EU law reach this far?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "eu",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1310,
+      "y": 530,
+      "w": 760,
+      "h": 520,
+      "fill": 0.08,
+      "dash": true,
+      "color": 0
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "eul",
+      "type": "text",
+      "text": "EU",
+      "x": 1000,
+      "y": 345,
+      "size": 64,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "us",
+      "type": "icon",
+      "name": "building-2",
+      "x": 420,
+      "y": 480,
+      "size": 240,
+      "color": 2,
+      "label": "US company"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "person-running",
+      "x": 1320,
+      "y": 500,
+      "size": 230,
+      "color": "cyan",
+      "label": "user in Spain"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "d",
+      "type": "box",
+      "x": 1160,
+      "y": 670,
+      "w": 320,
+      "h": 100,
+      "value": "every step",
+      "color": "yellow",
+      "size": 48
+     }
+    ],
+    [
+     0.74,
+     "move",
+     {
+      "id": "d",
+      "x": 260,
+      "y": 670
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Many people look at the office. It's in America, so the pin goes there, and the GDPR doesn't apply. That's the classic mistake.",
+   "cap": "“No office in the EU, *so no GDPR*”",
+   "gap": 0.7,
+   "do": [
+    [
+     0.0,
+     "rm",
+     {
+      "id": [
+       "d"
+      ]
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "pin",
+      "type": "icon",
+      "name": "map-pin",
+      "x": 420,
+      "y": 290,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“no GDPR”",
+      "x": 420,
+      "y": 740,
+      "size": 76,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.78,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Look at the person instead. The person is in the EU, so the pin goes here. The GDPR follows people in the EU, not the address of the company.",
+   "cap": "The GDPR follows *people in the EU*",
+   "head": {
+    "small": "The idea",
+    "big": "Put the pin on the person"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "w"
+      ]
+     }
+    ],
+    [
+     0.25,
+     "move",
+     {
+      "id": "pin",
+      "x": 1320,
+      "y": 310
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "u",
+      "dur": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "u",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are two ways into the GDPR. Way one: the organisation is established in the EU. Then it applies, even if the data sit on a server in Singapore.",
+   "cap": "Way 1: *established in the EU*, wherever the data are",
+   "head": {
+    "small": "The rule",
+    "big": "Two ways into the GDPR"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "eu",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1310,
+      "y": 530,
+      "w": 760,
+      "h": 520,
+      "fill": 0.08,
+      "dash": true,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "eul",
+      "type": "text",
+      "text": "EU",
+      "x": 1000,
+      "y": 345,
+      "size": 64,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "o",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1310,
+      "y": 480,
+      "size": 230,
+      "color": 3,
+      "label": "firm in the EU"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "server",
+      "x": 420,
+      "y": 480,
+      "size": 210,
+      "color": "dim",
+      "label": "server in Singapore"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "a",
+      "type": "arrow",
+      "from": [
+       1130,
+       480
+      ],
+      "to": [
+       590,
+       480
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "GDPR applies",
+      "x": 1310,
+      "y": 730,
+      "size": 72,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way two, Article three, two: the organisation is outside. But it offers goods or services to people in the EU, or it monitors their behaviour there.",
+   "cap": "Way 2, Art. 3(2): *offers* to people in the EU, or *monitors* them",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "eu",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1310,
+      "y": 530,
+      "w": 760,
+      "h": 520,
+      "fill": 0.08,
+      "dash": true,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "eul",
+      "type": "text",
+      "text": "EU",
+      "x": 1000,
+      "y": 345,
+      "size": 64,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "o",
+      "type": "icon",
+      "name": "building-2",
+      "x": 420,
+      "y": 440,
+      "size": 210,
+      "color": 2,
+      "label": "firm outside"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "users",
+      "x": 1420,
+      "y": 480,
+      "size": 230,
+      "color": "cyan",
+      "label": "people in the EU"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "sh",
+      "type": "icon",
+      "name": "shopping-cart",
+      "x": 420,
+      "y": 720,
+      "size": 140,
+      "color": 3
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "sh",
+      "x": 1130,
+      "y": 460
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "offers",
+      "x": 1130,
+      "y": 585,
+      "size": 48,
+      "color": 3,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "ey",
+      "type": "icon",
+      "name": "eye",
+      "x": 420,
+      "y": 720,
+      "size": 140,
+      "color": 4
+     }
+    ],
+    [
+     0.78,
+     "move",
+     {
+      "id": "ey",
+      "x": 1130,
+      "y": 670
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "monitors",
+      "x": 1130,
+      "y": 775,
+      "size": 48,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Notice the words: in the EU. Nobody asks for a passport. A tourist from Japan who is in Spain counts too.",
+   "cap": "*In* the EU. The passport doesn't matter",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "sh",
+       "ey",
+       "t1",
+       "t2"
+      ]
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "eul",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "id-card",
+      "x": 1090,
+      "y": 490,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "px",
+      "type": "mark",
+      "kind": "no",
+      "x": 1090,
+      "y": 490,
+      "size": 150
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam question with four cases. One: a French bakery and its customer list. Established in the EU, so yes.",
+   "cap": "French bakery: *yes*, established in the EU",
+   "head": {
+    "small": "The example",
+    "big": "Four cases, yes or no?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Case",
+        "GDPR?",
+        "Why"
+       ],
+       [
+        "French bakery, customers",
+        "yes",
+        "established in the EU"
+       ],
+       [
+        "US app, users in Spain",
+        "yes",
+        "monitors behaviour"
+       ],
+       [
+        "private phone contacts",
+        "no",
+        "household"
+       ],
+       [
+        "police investigation",
+        "no",
+        "Law Enforcement Directive"
+       ]
+      ],
+      "x": 110,
+      "y": 290,
+      "size": 50,
+      "rowh": 112,
+      "colw": [
+       650,
+       190,
+       680
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.4,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       1,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two: our American app that tracks users in Spain. It monitors their behaviour in the EU, so yes again.",
+   "cap": "US app: *yes*, it monitors behaviour in the EU",
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       1
+      ],
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three: a woman in Berlin has private contacts in her phone. She's in the EU, so yes? No. Purely personal things, like your contacts or a family album, are outside. That's the household exemption.",
+   "cap": "Private contacts: *no*, household exemption",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.45,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       3,
+       2
+      ],
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Four: a police database for criminal investigations. No. The police have their own rules, the Law Enforcement Directive. National security is outside too.",
+   "cap": "Police: *no*, they have the Law Enforcement Directive",
+   "gap": 1,
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       1
+      ],
+      "dur": 1.4
+     }
+    ],
+    [
+     0.65,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "dur": 1.8
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One trap is left. A school in Ho Chi Minh City sells online courses, in euros, to students in Germany. That's an offer to people in the EU, so yes.",
+   "cap": "Courses in euros for Germany: *GDPR applies*",
+   "head": {
+    "small": "Watch out",
+    "big": "Is the EU really the target?",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.01,
+     "add",
+     {
+      "id": "eu",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1310,
+      "y": 530,
+      "w": 760,
+      "h": 520,
+      "fill": 0.08,
+      "dash": true,
+      "color": 0
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "eul",
+      "type": "text",
+      "text": "EU",
+      "x": 1000,
+      "y": 345,
+      "size": 64,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "sc",
+      "type": "icon",
+      "name": "school",
+      "x": 420,
+      "y": 480,
+      "size": 230,
+      "color": 2,
+      "label": "Ho Chi Minh City"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 180,
+      "y": 700,
+      "w": 480,
+      "h": 100,
+      "value": "course, in euros",
+      "color": "yellow",
+      "size": 48
+     }
+    ],
+    [
+     0.55,
+     "move",
+     {
+      "id": "c",
+      "x": 1070,
+      "y": 660
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "st",
+      "type": "icon",
+      "name": "graduation-cap",
+      "x": 1310,
+      "y": 450,
+      "size": 210,
+      "color": "cyan",
+      "label": "students in Germany"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But if it only serves students in Vietnam, and one European signs up by chance? Then it isn't targeting the EU. So no.",
+   "cap": "One European by chance: *not targeting* the EU",
+   "gap": 1,
+   "do": [
+    [
+     0.1,
+     "rm",
+     {
+      "id": [
+       "c",
+       "st"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "vn",
+      "type": "icon",
+      "name": "users",
+      "x": 420,
+      "y": 740,
+      "size": 170,
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "on",
+      "type": "icon",
+      "name": "user",
+      "x": 1310,
+      "y": 480,
+      "size": 200,
+      "color": "dim",
+      "label": "one, by chance"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "not targeting",
+      "x": 1310,
+      "y": 720,
+      "size": 72,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Is the firm in the EU? If not, does it offer something to people in the EU, or monitor them? Then the GDPR applies, unless it's household, police or national security.",
+   "cap": "In the EU? *Offers? Monitors?* Then the GDPR applies",
+   "head": {
+    "small": "Remember",
+    "big": "Look for the people",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "pin",
+      "type": "icon",
+      "name": "map-pin",
+      "x": 330,
+      "y": 480,
+      "size": 280,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "1.  firm in the EU?",
+      "x": 640,
+      "y": 340,
+      "size": 76,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "2.  offers to people in the EU?",
+      "x": 640,
+      "y": 470,
+      "size": 76,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "3.  monitors them?",
+      "x": 640,
+      "y": 600,
+      "size": 76,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "q4",
+      "type": "text",
+      "text": "not: household, police, security",
+      "x": 640,
+      "y": 750,
+      "size": 64,
+      "color": 4,
+      "align": "left"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "The GDPR protects people in the EU. So a company far away must follow it too, if it aims at them or watches what they do.",
+  "remember": [
+   "Established in the EU: the GDPR applies, wherever the processing happens.",
+   "Not established: Art. 3(2), offering goods or services to people in the EU, or monitoring their behaviour there.",
+   "Outside: purely personal or household activity, police and criminal justice (Law Enforcement Directive), national security."
+  ],
+  "trap": "“The company has no office and no server in the EU, so the GDPR doesn't apply.” Ask where the people are and whether the company targets or monitors them.",
+  "check": {
+   "q": "A shop in Canada has a website in French with prices in euros and delivery to Lyon and Lille. It has no office in Europe. Does the GDPR apply?",
+   "a": "**Yes, Art. 3(2).** Prices in euros and delivery to French cities show that it offers goods to people in the EU. The missing office doesn't matter."
+  }
+ }
+}

@@ -1,0 +1,1221 @@
+{
+ "id": "law-E2",
+ "course": "law",
+ "topic": "E2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Compensation: three links",
+ "part": null,
+ "end": {
+  "small": "Law E2",
+  "big": "Compensation: three links",
+  "next": "Next: fines"
+ },
+ "lines": [
+  {
+   "say": "Hackers put a tax agency's files on the internet. Yours is one of them. So far nobody has stolen a cent. Can you still get money for this? Pip bets: never.",
+   "cap": "No money lost. *Still compensation?*",
+   "head": {
+    "small": "The question",
+    "big": "No loss, no money?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 380,
+      "y": 420,
+      "size": 230,
+      "color": 1,
+      "label": "tax agency"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "hat-glasses",
+      "x": 1430,
+      "y": 420,
+      "size": 200,
+      "color": 4,
+      "label": "hackers"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "file-user",
+      "x": 620,
+      "y": 420,
+      "size": 140,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.18,
+     "move",
+     {
+      "id": "f",
+      "x": 1200
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "lost: €0",
+      "x": 640,
+      "y": 760,
+      "size": 84,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "money for you?",
+      "x": 1170,
+      "y": 760,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Compensation hangs on a chain with three links. There was a breach of the GDPR. You suffered damage. And the breach caused that damage. If one link is missing, you get nothing.",
+   "cap": "*Breach + damage + cause*, Art. 82",
+   "head": {
+    "small": "The idea",
+    "big": "A chain with three links"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 430,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 860,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 1290,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.27,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "breach",
+      "x": 430,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.47000000000000003,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "damage",
+      "x": 860,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "cause",
+      "x": 1290,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "m",
+      "type": "text",
+      "text": "one missing = €0",
+      "x": 860,
+      "y": 740,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's Article eighty-two and the case Austrian Post. Damage can be two things. Material damage is money: a lost job, a stolen payment.",
+   "cap": "*Material* damage: money",
+   "head": {
+    "small": "The rule",
+    "big": "Two kinds of damage"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "Art. 82(1), C-300/21",
+      "x": 900,
+      "y": 290,
+      "size": 64,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "wallet",
+      "x": 480,
+      "y": 490,
+      "size": 230,
+      "color": 3,
+      "label": "material"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "m1",
+      "type": "text",
+      "text": "lost job, stolen payment",
+      "x": 480,
+      "y": 780,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Non-material damage is what you feel: distress, embarrassment, lost control over your data. How big must it be? There's no minimum. But it must be real, and you must prove it.",
+   "cap": "*Non-material*: no minimum, but *real and proven*",
+   "gap": 1,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "n",
+      "type": "icon",
+      "name": "heart-crack",
+      "x": 1300,
+      "y": 490,
+      "size": 230,
+      "color": 2,
+      "label": "non-material"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "distress, lost control",
+      "x": 1300,
+      "y": 780,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "k",
+      "type": "text",
+      "text": "no minimum, but proven",
+      "x": 900,
+      "y": 875,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Back to your tax file. Link one: a breach. After a hack the agency must prove that its security was good enough. Let's say it can't.",
+   "cap": "Link 1: the agency must *prove* its security was appropriate",
+   "head": {
+    "small": "The example",
+    "big": "The hacked tax agency"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 430,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 860,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 1290,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "breach",
+      "x": 430,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "damage",
+      "x": 860,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "cause",
+      "x": 1290,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 300,
+      "y": 720,
+      "size": 170,
+      "color": 1
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "shield-off",
+      "x": 560,
+      "y": 720,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "set",
+     {
+      "id": "c0",
+      "color": 3
+     }
+    ],
+    [
+     0.86,
+     "set",
+     {
+      "id": "n0",
+      "text": "breach",
+      "color": 3
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Link two: damage. You lost no money, but you're afraid that somebody uses your identity. Can fear be damage?",
+   "cap": "No money lost, but *fear*",
+   "do": [
+    [
+     0.2,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "wallet",
+      "x": 900,
+      "y": 720,
+      "size": 120,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "fe",
+      "type": "icon",
+      "name": "ghost",
+      "x": 1140,
+      "y": 720,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Yes, if it's well-founded. Your data are in the hands of criminals. That's more than a bad feeling.",
+   "cap": "*Well-founded fear* can be damage, C-340/21",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "set",
+     {
+      "id": "c1",
+      "color": 3
+     }
+    ],
+    [
+     0.12,
+     "set",
+     {
+      "id": "n1",
+      "text": "damage",
+      "color": 3
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "wf",
+      "type": "text",
+      "text": "well-founded",
+      "x": 1420,
+      "y": 740,
+      "size": 58,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "fe",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Link three: the cause. You're afraid because of this leak, and not because of something else. So compensation is possible. Pip loses his bet.",
+   "cap": "All three links: *compensation is possible*",
+   "gap": 1,
+   "do": [
+    [
+     0.4,
+     "set",
+     {
+      "id": "c2",
+      "color": 3
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "n2",
+      "text": "cause",
+      "color": 3
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "ok",
+      "type": "text",
+      "text": "compensation possible",
+      "x": 860,
+      "y": 875,
+      "size": 66,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a firm that kept a customer's data much too long. He noticed nothing and suffered nothing. The middle link is missing. No damage, no compensation. The authority can still fine the firm.",
+   "cap": "*No damage, no compensation*. A fine is still possible",
+   "head": {
+    "small": "Watch out",
+    "big": "Not every breach pays",
+    "color": 4
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 430,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 860,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 1290,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "breach",
+      "x": 430,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "damage",
+      "x": 860,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "cause",
+      "x": 1290,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "cl",
+      "type": "icon",
+      "name": "calendar-clock",
+      "x": 430,
+      "y": 700,
+      "size": 160,
+      "color": 4
+     }
+    ],
+    [
+     0.44,
+     "set",
+     {
+      "id": "c1",
+      "color": "dim"
+     }
+    ],
+    [
+     0.45,
+     "cross",
+     {
+      "id": "n1"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "€0",
+      "x": 860,
+      "y": 730,
+      "size": 100,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "fi",
+      "type": "text",
+      "text": "fine: possible",
+      "x": 1290,
+      "y": 730,
+      "size": 62,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But they did it on purpose! So the court doubles the sum? No. Compensation repairs your damage. It doesn't punish. Punishing is the job of the fine.",
+   "cap": "It *repairs*, it doesn't punish: C-741/21",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "“on purpose, so double!”",
+      "x": 900,
+      "y": 330,
+      "size": 76,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.38,
+     "cross",
+     {
+      "id": "p"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "bandage",
+      "x": 520,
+      "y": 570,
+      "size": 230,
+      "color": 3,
+      "label": "compensation repairs"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1260,
+      "y": 570,
+      "size": 230,
+      "color": 2,
+      "label": "a fine punishes"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Who pays? The controller. A processor pays only if it broke its own duties or ignored its instructions.",
+   "cap": "*Controller* pays, the processor only for *its own* breach",
+   "head": {
+    "small": "The method",
+    "big": "Who has to pay?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "building-2",
+      "x": 400,
+      "y": 430,
+      "size": 220,
+      "color": 0,
+      "label": "controller"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "pr",
+      "type": "icon",
+      "name": "server-cog",
+      "x": 900,
+      "y": 430,
+      "size": 200,
+      "color": 1,
+      "label": "processor"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "p1",
+      "type": "text",
+      "text": "own duty broken?",
+      "x": 900,
+      "y": 700,
+      "size": 56,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "instructions ignored?",
+      "x": 900,
+      "y": 780,
+      "size": 56,
+      "align": "center",
+      "color": 1
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "If several are responsible, you can ask one of them for everything. They share it later.",
+   "cap": "Several: each owes the *whole* sum, Art. 82(4)",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "y",
+      "type": "icon",
+      "name": "user",
+      "x": 1430,
+      "y": 430,
+      "size": 200,
+      "color": "cyan",
+      "label": "you"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 545.0,
+      "y": 380.0,
+      "w": 190,
+      "h": 100,
+      "value": "100%",
+      "size": 56,
+      "color": 3
+     }
+    ],
+    [
+     0.55,
+     "move",
+     {
+      "id": "e",
+      "x": 1100
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, test the three links one by one. Breach, damage, cause. The damage may be small, but it must be real. And never write that the money punishes.",
+   "cap": "*Breach, damage, cause*. Small is enough, real is a must",
+   "head": {
+    "small": "Remember",
+    "big": "Test every link",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "c0",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 430,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.38,
+     "add",
+     {
+      "id": "c1",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 860,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "c2",
+      "type": "shape",
+      "kind": "ellipse",
+      "x": 1290,
+      "y": 430,
+      "rx": 250,
+      "ry": 130,
+      "fill": 0.1,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "breach",
+      "x": 430,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "damage",
+      "x": 860,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 2,
+      "over": true
+     }
+    ],
+    [
+     0.48000000000000004,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "cause",
+      "x": 1290,
+      "y": 450,
+      "size": 62,
+      "align": "center",
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "small: okay",
+      "x": 560,
+      "y": 720,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "not real: €0",
+      "x": 1160,
+      "y": 720,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "link",
+      "x": 860,
+      "y": 720,
+      "size": 110,
+      "color": "dim"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Compensation repairs what a breach did to a person. So there must be a breach, a damage that really happened, and a connection between the two.",
+  "remember": [
+   "Art. 82(1), C-300/21: infringement + damage (material or non-material) + causal link. No minimum, but the damage must be proven.",
+   "C-340/21: a well-founded fear of misuse can be damage. The controller must prove that its security was appropriate.",
+   "C-741/21: compensation repairs, it doesn't punish. Art. 82(4): each responsible party owes the whole sum."
+  ],
+  "trap": "“They broke the GDPR, so I get money.” A breach alone is not enough: no damage, no compensation.",
+  "check": {
+   "q": "A mailing firm sends newsletters exactly as a shop told it. The shop had no consent. A customer can prove damage. Who must pay?",
+   "a": "The **shop**, as controller: the missing basis is its responsibility, **Art. 82(2)**. The mailing firm followed its instructions and its own duties, so it isn't liable."
+  }
+ }
+}

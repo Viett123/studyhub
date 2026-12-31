@@ -1,0 +1,1422 @@
+{
+ "id": "law-G1",
+ "course": "law",
+ "topic": "G1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "What is personal data?",
+ "part": null,
+ "end": {
+  "small": "Law G1",
+  "big": "What is personal data?",
+  "next": "Next: codes, keys and anonymous data"
+ },
+ "lines": [
+  {
+   "say": "This list comes from a doctor in a small village. Age, gender, postcode, illness. No names anywhere. Is it still personal data?",
+   "cap": "No names in the list. Still *personal data*?",
+   "head": {
+    "small": "The question",
+    "big": "A list without names"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "age",
+        "gender",
+        "postcode",
+        "illness"
+       ],
+       [
+        "34",
+        "man",
+        "2207",
+        "flu"
+       ],
+       [
+        "71",
+        "woman",
+        "2207",
+        "rare disease"
+       ],
+       [
+        "52",
+        "man",
+        "2207",
+        "flu"
+       ]
+      ],
+      "x": 260,
+      "y": 300,
+      "size": 56,
+      "rowh": 110,
+      "colw": [
+       230,
+       280,
+       330,
+       460
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No name, so no problem? Let's try. We look for a woman, seventy-one, with this rare disease. In this village there's only one. Now everybody knows who's ill.",
+   "cap": "Only one person fits. We *found her*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u0",
+      "type": "icon",
+      "name": "user",
+      "x": 260,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.032,
+     "add",
+     {
+      "id": "u1",
+      "type": "icon",
+      "name": "user",
+      "x": 470,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.044,
+     "add",
+     {
+      "id": "u2",
+      "type": "icon",
+      "name": "user",
+      "x": 680,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.05600000000000001,
+     "add",
+     {
+      "id": "u3",
+      "type": "icon",
+      "name": "user",
+      "x": 890,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.068,
+     "add",
+     {
+      "id": "u4",
+      "type": "icon",
+      "name": "user",
+      "x": 1100,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "u5",
+      "type": "icon",
+      "name": "user",
+      "x": 1310,
+      "y": 400,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.09200000000000001,
+     "add",
+     {
+      "id": "u6",
+      "type": "icon",
+      "name": "user",
+      "x": 260,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.10400000000000001,
+     "add",
+     {
+      "id": "u7",
+      "type": "icon",
+      "name": "user",
+      "x": 470,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.116,
+     "add",
+     {
+      "id": "u8",
+      "type": "icon",
+      "name": "user",
+      "x": 680,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.128,
+     "add",
+     {
+      "id": "u9",
+      "type": "icon",
+      "name": "user",
+      "x": 890,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.13999999999999999,
+     "add",
+     {
+      "id": "u10",
+      "type": "icon",
+      "name": "user",
+      "x": 1100,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.152,
+     "add",
+     {
+      "id": "u11",
+      "type": "icon",
+      "name": "user",
+      "x": 1310,
+      "y": 640,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "no",
+      "type": "text",
+      "text": "“No name, no problem”",
+      "x": 790,
+      "y": 840,
+      "size": 60,
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "lens",
+      "type": "icon",
+      "name": "search",
+      "x": 330,
+      "y": 420,
+      "size": 250,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.32,
+     "move",
+     {
+      "id": "lens",
+      "x": 970,
+      "y": 430
+     }
+    ],
+    [
+     0.46,
+     "move",
+     {
+      "id": "lens",
+      "x": 560,
+      "y": 670
+     }
+    ],
+    [
+     0.6,
+     "move",
+     {
+      "id": "lens",
+      "x": 1110,
+      "y": 652
+     }
+    ],
+    [
+     0.7,
+     "set",
+     {
+      "id": "u10",
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "no"
+     }
+    ],
+    [
+     0.84,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So don't ask: is there a name? Ask: can this lead to one living person? That's your magnifying glass.",
+   "cap": "Does it lead to *one living person*?",
+   "head": {
+    "small": "The idea",
+    "big": "Not a name, but a way to find you"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "lens",
+      "type": "icon",
+      "name": "search",
+      "x": 400,
+      "y": 520,
+      "size": 330,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "Is there a name?",
+      "x": 760,
+      "y": 450,
+      "size": 76,
+      "color": "dim",
+      "align": "left"
+     }
+    ],
+    [
+     0.24,
+     "cross",
+     {
+      "id": "q1"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "Does it lead to one living person?",
+      "x": 640,
+      "y": 620,
+      "size": 70,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "q2",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The law says it in Article four, one. Personal data is any information, relating to, an identified or identifiable natural person. You need all three.",
+   "cap": "Art. 4(1): *any information* + *relating to* + *identifiable person*",
+   "head": {
+    "small": "The rule",
+    "big": "Three parts, all needed"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "art",
+      "type": "text",
+      "text": "Art. 4(1)",
+      "x": 960,
+      "y": 330,
+      "size": 84,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 150,
+      "y": 430,
+      "w": 500,
+      "h": 140,
+      "value": "any information",
+      "color": 0,
+      "size": 54
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 710,
+      "y": 430,
+      "w": 420,
+      "h": 140,
+      "value": "relating to",
+      "color": 1,
+      "size": 54
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 1190,
+      "y": 430,
+      "w": 560,
+      "h": 140,
+      "value": "identifiable person",
+      "color": 3,
+      "size": 54
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.91,
+     "hl",
+     {
+      "id": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Any information really means any. Text, a photo, a voice message, even a paper file. The format doesn't matter.",
+   "cap": "Text, photo, voice, paper file: *any format*",
+   "do": [
+    [
+     0.22,
+     "add",
+     {
+      "id": "i1",
+      "type": "icon",
+      "name": "file-text",
+      "x": 300,
+      "y": 700,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "i2",
+      "type": "icon",
+      "name": "camera",
+      "x": 620,
+      "y": 700,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "i3",
+      "type": "icon",
+      "name": "mic",
+      "x": 940,
+      "y": 700,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "i4",
+      "type": "icon",
+      "name": "folder",
+      "x": 1260,
+      "y": 700,
+      "size": 130,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now relating to. A machine log is about a machine. But when the boss uses it to rate the worker, it relates to the worker too.",
+   "cap": "Used to rate a worker: it *relates to* the worker",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "cog",
+      "x": 360,
+      "y": 480,
+      "size": 230,
+      "color": "dim",
+      "label": "machine"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "log",
+      "type": "box",
+      "x": 520,
+      "y": 720,
+      "w": 340,
+      "h": 100,
+      "value": "machine log",
+      "color": "yellow",
+      "size": 48
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "bo",
+      "type": "icon",
+      "name": "clipboard-check",
+      "x": 960,
+      "y": 480,
+      "size": 200,
+      "color": 2,
+      "label": "rating"
+     }
+    ],
+    [
+     0.48,
+     "move",
+     {
+      "id": "log",
+      "x": 790,
+      "y": 720
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "hard-hat",
+      "x": 1500,
+      "y": 480,
+      "size": 220,
+      "color": 4,
+      "label": "worker"
+     }
+    ],
+    [
+     0.76,
+     "move",
+     {
+      "id": "log",
+      "x": 1270,
+      "y": 670
+     }
+    ],
+    [
+     0.86,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A natural person is a living human. A company isn't one. Someone who has died isn't one either.",
+   "cap": "A *living* human: no company, nobody deceased",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "user",
+      "x": 420,
+      "y": 490,
+      "size": 230,
+      "color": 3,
+      "label": "living person"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 760,
+      "size": 100
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "co",
+      "type": "icon",
+      "name": "building-2",
+      "x": 960,
+      "y": 490,
+      "size": 230,
+      "color": "dim",
+      "label": "company"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 960,
+      "y": 760,
+      "size": 100
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "de",
+      "type": "icon",
+      "name": "flower",
+      "x": 1480,
+      "y": 490,
+      "size": 230,
+      "color": "dim",
+      "label": "deceased person"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1480,
+      "y": 760,
+      "size": 100
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In a case, sort it into one of three groups. Identified: you see at once who it is. Identifiable: you need one more piece. Not identifiable: nobody can find out, by any reasonable means.",
+   "cap": "Identified, *identifiable*, or not identifiable",
+   "head": {
+    "small": "The method",
+    "big": "Sort it into three groups"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Group",
+        "Who is it?",
+        "GDPR?"
+       ],
+       [
+        "identified",
+        "you see it at once",
+        "yes"
+       ],
+       [
+        "identifiable",
+        "with one more piece",
+        "yes"
+       ],
+       [
+        "not identifiable",
+        "nobody can find out",
+        "no"
+       ]
+      ],
+      "x": 200,
+      "y": 310,
+      "size": 56,
+      "rowh": 120,
+      "colw": [
+       470,
+       600,
+       280
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.28,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.48,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.68,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 1.8
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now a typical exam case. The marketing team has a table with customer numbers and orders. The names are on a list in the sales team. Is that personal data?",
+   "cap": "Marketing has *numbers*. Sales has the *names*",
+   "head": {
+    "small": "The example",
+    "big": "Numbers, but whose?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "ta",
+      "type": "table",
+      "rows": [
+       [
+        "number",
+        "order"
+       ],
+       [
+        "4711",
+        "tent"
+       ],
+       [
+        "4712",
+        "boots"
+       ]
+      ],
+      "x": 180,
+      "y": 390,
+      "size": 54,
+      "rowh": 100,
+      "colw": [
+       270,
+       270
+      ]
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "ma",
+      "type": "text",
+      "text": "marketing",
+      "x": 450,
+      "y": 350,
+      "size": 52,
+      "color": 0,
+      "align": "center"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "na",
+      "type": "table",
+      "rows": [
+       [
+        "number",
+        "name"
+       ],
+       [
+        "4711",
+        "Mai"
+       ],
+       [
+        "4712",
+        "Jonas"
+       ]
+      ],
+      "x": 1160,
+      "y": 390,
+      "size": 54,
+      "rowh": 100,
+      "colw": [
+       270,
+       270
+      ]
+     }
+    ],
+    [
+     0.57,
+     "add",
+     {
+      "id": "sa",
+      "type": "text",
+      "text": "sales",
+      "x": 1430,
+      "y": 350,
+      "size": 52,
+      "color": 2,
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It's only numbers, you might say. But the company has both lists. Put them side by side, and four seven one one is Mai, who bought a tent.",
+   "cap": "Both lists together: 4711 is *Mai*",
+   "do": [
+    [
+     0.3,
+     "move",
+     {
+      "id": "na",
+      "x": 740,
+      "y": 390
+     }
+    ],
+    [
+     0.3,
+     "move",
+     {
+      "id": "sa",
+      "x": 1010,
+      "y": 350
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "ta",
+      "row": 1,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.66,
+     "hl",
+     {
+      "id": "na",
+      "row": 1,
+      "dur": 2.4
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One more piece, and we have the person. So: identifiable, Article four, one, and the GDPR applies.",
+   "cap": "*Identifiable*, Art. 4(1): the GDPR applies",
+   "gap": 1,
+   "do": [
+    [
+     0.4,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "identifiable, Art. 4(1)",
+      "x": 800,
+      "y": 810,
+      "size": 84,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Second case. Sixty-two percent of five thousand customers were satisfied. The raw answers are destroyed. Now there's nobody to find. So it's not identifiable, and the GDPR doesn't apply.",
+   "cap": "Only a total, raw answers destroyed: *not identifiable*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "62%",
+      "x": 620,
+      "y": 540,
+      "size": 230,
+      "color": 3,
+      "align": "center"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "p2",
+      "type": "text",
+      "text": "of 5,000 were satisfied",
+      "x": 620,
+      "y": 650,
+      "size": 60,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "tr",
+      "type": "icon",
+      "name": "file-x",
+      "x": 1400,
+      "y": 380,
+      "size": 170,
+      "color": "dim",
+      "label": "raw answers"
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "lens",
+      "type": "icon",
+      "name": "search",
+      "x": 1400,
+      "y": 690,
+      "size": 200,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.52,
+     "move",
+     {
+      "id": "lens",
+      "x": 1100,
+      "y": 690
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "lens",
+      "x": 1250,
+      "y": 690
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "v",
+      "type": "text",
+      "text": "not identifiable",
+      "x": 620,
+      "y": 800,
+      "size": 76,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Watch out for things that only look anonymous. An IP address, a GPS position, the ID of your phone. No name anywhere, but each one can lead to you.",
+   "cap": "IP address, GPS, device ID: *personal data*",
+   "head": {
+    "small": "Watch out",
+    "big": "It only looks anonymous",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "wifi",
+      "x": 420,
+      "y": 420,
+      "size": 200,
+      "color": 0,
+      "label": "IP address"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "map-pin",
+      "x": 960,
+      "y": 420,
+      "size": 200,
+      "color": 2,
+      "label": "GPS position"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 1500,
+      "y": 420,
+      "size": 200,
+      "color": 1,
+      "label": "device ID"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "no name = anonymous",
+      "x": 860,
+      "y": 760,
+      "size": 76,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.86,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.72,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So in the exam, forget the name. Ask if someone, by reasonable means, can find one living person. If yes, it's personal data.",
+   "cap": "Can anyone find *one living person*? Then it's personal data",
+   "head": {
+    "small": "Remember",
+    "big": "Look for the person",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u0",
+      "type": "icon",
+      "name": "user",
+      "x": 380,
+      "y": 430,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u1",
+      "type": "icon",
+      "name": "user",
+      "x": 670,
+      "y": 430,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u2",
+      "type": "icon",
+      "name": "user",
+      "x": 960,
+      "y": 430,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u3",
+      "type": "icon",
+      "name": "user",
+      "x": 1250,
+      "y": 430,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "u4",
+      "type": "icon",
+      "name": "user",
+      "x": 1540,
+      "y": 430,
+      "size": 190,
+      "color": "dim"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "lens",
+      "type": "icon",
+      "name": "search",
+      "x": 430,
+      "y": 460,
+      "size": 310,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.35,
+     "move",
+     {
+      "id": "lens",
+      "x": 1264,
+      "y": 445
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "u3",
+      "color": 3
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "Art. 4(1): personal data",
+      "x": 960,
+      "y": 780,
+      "size": 88,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Information is personal data as soon as it can lead to one living person, directly or with one more piece of information. A name isn't needed.",
+  "remember": [
+   "Art. 4(1): any information + relating to + an identified or identifiable natural person.",
+   "“Relating to” works through content, purpose or result.",
+   "Outside: companies, deceased persons, and totals from which nobody can be found again."
+  ],
+  "trap": "“There is no name, so it isn't personal data.” A customer number, an IP address or a rare combination can also lead to one person.",
+  "check": {
+   "q": "A taxi company reads the speed logs of its cars every week and decides which drivers get a bonus. Is a log personal data?",
+   "a": "**Yes.** The log is about a car, but it is used to evaluate the driver and it affects the driver's pay. So it relates to the driver by **purpose and result**, and the company knows who drove the car: Art. 4(1)."
+  }
+ }
+}

@@ -1,0 +1,1126 @@
+{
+ "id": "law-B1",
+ "course": "law",
+ "topic": "B1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Five levels of legal risk",
+ "part": null,
+ "end": {
+  "small": "Law B1",
+  "big": "Five levels of legal risk",
+  "next": "Next: the seven areas of law"
+ },
+ "lines": [
+  {
+   "say": "Three friends launch an app. Users love it. None of the three has read a single law. We'll do that later, they say. Law only costs money.",
+   "cap": "“Law? Later. It *only costs money*”",
+   "head": {
+    "small": "The question",
+    "big": "What can go wrong?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "users",
+      "x": 420,
+      "y": 470,
+      "size": 250,
+      "color": 3,
+      "label": "three friends"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 960,
+      "y": 470,
+      "size": 270,
+      "color": "cyan",
+      "label": "their app"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "heart",
+      "x": 1230,
+      "y": 340,
+      "size": 120,
+      "color": 4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "book-x",
+      "x": 1540,
+      "y": 470,
+      "size": 220,
+      "color": "dim",
+      "label": "no law read"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "“Law only costs money.”",
+      "x": 860,
+      "y": 800,
+      "size": 76,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Then a staircase begins. Every step is a legal risk. And usually, the higher the app climbs, the more is at stake: first a fine, at the top the whole business.",
+   "cap": "From a fine up to *the whole business*",
+   "head": {
+    "small": "The idea",
+    "big": "A staircase of risks"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 100,
+      "y": 770,
+      "w": 300,
+      "h": 100,
+      "value": "compliance",
+      "color": 0,
+      "size": 48
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 405,
+      "y": 670,
+      "w": 300,
+      "h": 100,
+      "value": "contract",
+      "color": 1,
+      "size": 48
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 710,
+      "y": 570,
+      "w": 300,
+      "h": 100,
+      "value": "IP",
+      "color": 2,
+      "size": 48
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1015,
+      "y": 470,
+      "w": 300,
+      "h": 100,
+      "value": "reputation",
+      "color": 4,
+      "size": 48
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "s4",
+      "type": "box",
+      "x": 1320,
+      "y": 370,
+      "w": 300,
+      "h": 100,
+      "value": "strategy",
+      "color": "yellow",
+      "size": 48
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "app",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 250,
+      "y": 708,
+      "size": 100,
+      "color": "cyan",
+      "over": true
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step one, compliance risk. You break a rule, and you pay. Under Vietnam's Personal Data Protection Law, sending data abroad wrongly can cost up to five percent of last year's revenue.",
+   "cap": "*Compliance*: PDPL 2025, up to 5% of revenue",
+   "head": {
+    "small": "The rule",
+    "big": "Five steps, five examples"
+   },
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "n0",
+      "type": "text",
+      "text": "a rule is broken",
+      "x": 500,
+      "y": 330,
+      "size": 64,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k0",
+      "type": "text",
+      "text": "up to 5% of revenue",
+      "x": 500,
+      "y": 430,
+      "size": 56,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step two, contractual risk. Who owns the customer data, you or your cloud partner? If the contract doesn't say it, you fight about it.",
+   "cap": "*Contractual*: who owns the customer data?",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "n0",
+       "k0"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "app",
+      "x": 555,
+      "y": 608
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "n1",
+      "type": "text",
+      "text": "who owns the data?",
+      "x": 500,
+      "y": 330,
+      "size": 64,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k1",
+      "type": "text",
+      "text": "the contract must say it",
+      "x": 500,
+      "y": 430,
+      "size": 56,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step three, intellectual property. You use what others created. The example: the New York Times against OpenAI, about articles used as training data.",
+   "cap": "*Intellectual property*: NYT v. OpenAI (2023)",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "n1",
+       "k1"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "app",
+      "x": 860,
+      "y": 508
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n2",
+      "type": "text",
+      "text": "using others' works",
+      "x": 500,
+      "y": 330,
+      "size": 64,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k2",
+      "type": "text",
+      "text": "NYT v. OpenAI, 2023",
+      "x": 500,
+      "y": 430,
+      "size": 56,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step four, reputation. A scandal, and trust is gone. After Cambridge Analytica, Facebook lost over one hundred billion dollars in market value.",
+   "cap": "*Reputation*: Cambridge Analytica (2018)",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "n2",
+       "k2"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "app",
+      "x": 1165,
+      "y": 408
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "n3",
+      "type": "text",
+      "text": "trust is gone",
+      "x": 500,
+      "y": 330,
+      "size": 64,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k3",
+      "type": "text",
+      "text": "over USD 100 billion lost",
+      "x": 500,
+      "y": 430,
+      "size": 56,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Step five, strategic risk. A new law changes how a whole business earns its money. The examples are the GDPR and the Digital Markets Act.",
+   "cap": "*Strategic*: GDPR (2018), DMA (2022)",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "n3",
+       "k3"
+      ]
+     }
+    ],
+    [
+     0.03,
+     "move",
+     {
+      "id": "app",
+      "x": 1470,
+      "y": 308
+     }
+    ],
+    [
+     0.1,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n4",
+      "type": "text",
+      "text": "the whole model changes",
+      "x": 500,
+      "y": 330,
+      "size": 64,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "k4",
+      "type": "text",
+      "text": "GDPR 2018, DMA 2022",
+      "x": 500,
+      "y": 430,
+      "size": 56,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now you. Case one: the app and its supplier argue about who may use the customer data. A fight about an agreement. So: contract.",
+   "cap": "Who may use the data? *Contractual risk*",
+   "head": {
+    "small": "The example",
+    "big": "Put the cases on the stairs"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ]
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "app and supplier argue",
+      "x": 480,
+      "y": 330,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "c1b",
+      "type": "text",
+      "text": "about the customer data",
+      "x": 480,
+      "y": 420,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "app",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 555,
+      "y": 608,
+      "size": 100,
+      "color": "cyan",
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Case two: the news report a data scandal, and thousands of users delete the app. Nobody has paid a fine yet. Trust is gone: reputation.",
+   "cap": "Users leave after a scandal: *reputation risk*",
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c1",
+       "c1b"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "scandal in the news,",
+      "x": 480,
+      "y": 330,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c2b",
+      "type": "text",
+      "text": "users delete the app",
+      "x": 480,
+      "y": 420,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "move",
+     {
+      "id": "app",
+      "x": 1165,
+      "y": 408
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Case three: a new EU law forbids exactly the way the app earns its money. That's not only a fine. The whole model must change: strategic risk.",
+   "cap": "The way of earning money is forbidden: *strategic risk*",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "c2",
+       "c2b"
+      ]
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "a new law forbids",
+      "x": 480,
+      "y": 330,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c3b",
+      "type": "text",
+      "text": "how the app earns money",
+      "x": 480,
+      "y": 420,
+      "size": 62,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.75,
+     "move",
+     {
+      "id": "app",
+      "x": 1470,
+      "y": 308
+     }
+    ],
+    [
+     0.82,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And does law only cost money? No. It's also the floor you build on. It says what you own, it makes contracts work, it gives you courts, and it keeps markets open.",
+   "cap": "Law is *infrastructure*: property, contracts, courts, markets",
+   "head": {
+    "small": "Watch out",
+    "big": "Law isn't only a cost",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“Law only costs money.”",
+      "x": 860,
+      "y": 330,
+      "size": 80,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.2,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "key-round",
+      "x": 330,
+      "y": 590,
+      "size": 190,
+      "color": 0,
+      "label": "property"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "handshake",
+      "x": 750,
+      "y": 590,
+      "size": 190,
+      "color": 1,
+      "label": "contracts"
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1170,
+      "y": 590,
+      "size": 190,
+      "color": 2,
+      "label": "courts"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "store",
+      "x": 1590,
+      "y": 570,
+      "size": 190,
+      "color": 3,
+      "label": "open markets"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Big customers check how you handle data before they sign. If your answers are good, you win the deal. So compliance can be an advantage.",
+   "cap": "Good compliance *wins customers*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "building-2",
+      "x": 420,
+      "y": 470,
+      "size": 230,
+      "color": 0,
+      "label": "big customer"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "q",
+      "type": "icon",
+      "name": "clipboard-list",
+      "x": 960,
+      "y": 470,
+      "size": 220,
+      "color": "yellow",
+      "label": "questions"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 960,
+      "y": 770,
+      "size": 120
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "handshake",
+      "x": 1500,
+      "y": 470,
+      "size": 230,
+      "color": 3,
+      "label": "deal"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So for every case ask: what's lost here? Money for a broken rule, a contract, an idea, a good name, or the whole business? That's your step.",
+   "cap": "*What is lost here?* That's your step",
+   "head": {
+    "small": "Remember",
+    "big": "Ask what is lost",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s0",
+      "type": "box",
+      "x": 100,
+      "y": 770,
+      "w": 300,
+      "h": 100,
+      "value": "compliance",
+      "color": 0,
+      "size": 48
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "s1",
+      "type": "box",
+      "x": 405,
+      "y": 670,
+      "w": 300,
+      "h": 100,
+      "value": "contract",
+      "color": 1,
+      "size": 48
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "s2",
+      "type": "box",
+      "x": 710,
+      "y": 570,
+      "w": 300,
+      "h": 100,
+      "value": "IP",
+      "color": 2,
+      "size": 48
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "s3",
+      "type": "box",
+      "x": 1015,
+      "y": 470,
+      "w": 300,
+      "h": 100,
+      "value": "reputation",
+      "color": 4,
+      "size": 48
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s4",
+      "type": "box",
+      "x": 1320,
+      "y": 370,
+      "w": 300,
+      "h": 100,
+      "value": "strategy",
+      "color": "yellow",
+      "size": 48
+     }
+    ],
+    [
+     0.25,
+     "hl",
+     {
+      "id": "s0",
+      "dur": 1
+     }
+    ],
+    [
+     0.42,
+     "hl",
+     {
+      "id": "s1",
+      "dur": 1
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "s2",
+      "dur": 1
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "s3",
+      "dur": 1
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "s4",
+      "dur": 1.4
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "What is lost?",
+      "x": 480,
+      "y": 370,
+      "size": 90,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 9,
+ "notes": {
+  "understand": "Legal risk is more than a fine. It goes from a broken rule up to a law that changes your whole business.",
+  "remember": [
+   "Five levels: compliance, contractual, intellectual property, reputation, strategic.",
+   "Examples from the slides: PDPL up to 5% of revenue; ownership of customer data; NYT v. OpenAI; Cambridge Analytica; GDPR and DMA.",
+   "Law is infrastructure for innovation: property, contracts, dispute resolution, open markets."
+  ],
+  "trap": "Calling every problem compliance risk because a law is somewhere in it. Ask what the company loses.",
+  "check": {
+   "q": "A music app uses songs without asking the artists. At the same time, its contract with a radio station doesn't say who may keep the listeners' data. Which two risks?",
+   "a": "Songs without permission: **intellectual property risk**. Nothing in the contract about the data: **contractual risk**."
+  }
+ }
+}

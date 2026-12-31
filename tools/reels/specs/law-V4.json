@@ -1,0 +1,997 @@
+{
+ "id": "law-V4",
+ "course": "law",
+ "topic": "V4",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Two gates and a fine",
+ "part": null,
+ "end": {
+  "small": "Law V4",
+  "big": "Two gates and a fine",
+  "next": "Next: how to answer a case"
+ },
+ "lines": [
+  {
+   "say": "Two shops put their customer data into the same cloud in Singapore. One is in Berlin, the other in Hanoi. Same cloud, same kind of data. Do both have to do the same?",
+   "cap": "Same cloud. *Same duty* in Berlin and in Hanoi?",
+   "head": {
+    "small": "The question",
+    "big": "One cloud, two laws"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "store",
+      "x": 350,
+      "y": 440,
+      "size": 220,
+      "color": 0,
+      "label": "Berlin"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "store",
+      "x": 1430,
+      "y": 440,
+      "size": 220,
+      "color": 2,
+      "label": "Hanoi"
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cloud",
+      "x": 890,
+      "y": 400,
+      "size": 280,
+      "color": "cyan",
+      "label": "Singapore"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "d1",
+      "type": "icon",
+      "name": "file-text",
+      "x": 540,
+      "y": 700,
+      "size": 120,
+      "color": 0
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "d2",
+      "type": "icon",
+      "name": "file-text",
+      "x": 1240,
+      "y": 700,
+      "size": 120,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "move",
+     {
+      "id": "d1",
+      "x": 800,
+      "y": 700
+     }
+    ],
+    [
+     0.48,
+     "move",
+     {
+      "id": "d2",
+      "x": 980,
+      "y": 700
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of two gates. The European gate is closed. It opens only with a tool: adequacy, a safeguard, or an exception.",
+   "cap": "*EU*: closed, unless a tool opens it",
+   "head": {
+    "small": "The idea",
+    "big": "Closed gate, open gate"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "EU",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "door-closed-locked",
+      "x": 470,
+      "y": 510,
+      "size": 250,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "adequacy, safeguard,",
+      "x": 470,
+      "y": 740,
+      "size": 54,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "e2",
+      "type": "text",
+      "text": "derogation",
+      "x": 470,
+      "y": 815,
+      "size": 54,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The Vietnamese gate is open. You may send the data. But you must file a transfer dossier, within sixty days after the first transfer.",
+   "cap": "*Vietnam*: open, but *file a dossier* in 60 days",
+   "gap": 1,
+   "do": [
+    [
+     0.04,
+     "add",
+     {
+      "id": "v",
+      "type": "box",
+      "x": 950.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "Vietnam",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "door-open",
+      "x": 1270,
+      "y": 510,
+      "size": 250,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "dossier: 60 days",
+      "x": 1270,
+      "y": 740,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When is it a transfer in Vietnam? You store data abroad. You send them abroad. Or you use a platform abroad for data collected in Vietnam.",
+   "cap": "Art. 20(1): *store*, *send*, or *use a platform* abroad",
+   "head": {
+    "small": "The rule",
+    "big": "What Vietnam wants"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "hard-drive",
+      "x": 400,
+      "y": 480,
+      "size": 230,
+      "color": 2,
+      "label": "store abroad"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "send",
+      "x": 880,
+      "y": 480,
+      "size": 230,
+      "color": 2,
+      "label": "send abroad"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "app-window",
+      "x": 1360,
+      "y": 480,
+      "size": 230,
+      "color": 2,
+      "label": "use a platform abroad"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The Hanoi shop says: we signed the European standard clauses. Surely that's enough? No. Clauses open the European gate. The Vietnamese authority still waits for its dossier.",
+   "cap": "SCCs *don't replace* the Vietnamese dossier",
+   "head": {
+    "small": "Watch out",
+    "big": "One paper for each gate",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "EU",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "v",
+      "type": "box",
+      "x": 950.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "Vietnam",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 470,
+      "y": 520,
+      "size": 210,
+      "color": 0,
+      "label": "standard clauses"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "s2",
+      "type": "icon",
+      "name": "file-signature",
+      "x": 1270,
+      "y": 520,
+      "size": 210,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "s2"
+     }
+    ],
+    [
+     0.44,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-clock",
+      "x": 1270,
+      "y": 760,
+      "size": 140,
+      "color": 2
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "e",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.86,
+     "hl",
+     {
+      "id": "v",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the other way round: a Vietnamese dossier never opens the European gate. Berlin still needs its tool.",
+   "cap": "And a dossier *never opens* the EU gate",
+   "gap": 1,
+   "do": [
+    [
+     0.3,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "folder",
+      "x": 470,
+      "y": 760,
+      "size": 130,
+      "color": 2
+     }
+    ],
+    [
+     0.5,
+     "cross",
+     {
+      "id": "f2"
+     }
+    ],
+    [
+     0.75,
+     "hl",
+     {
+      "id": "s",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "What does a mistake cost in Vietnam? For selling data, ten times the money earned with it. For transfers, five percent of last year's revenue.",
+   "cap": "Selling: *10 ×*. Transfers: *5%* (PDPL Art. 8)",
+   "head": {
+    "small": "The method",
+    "big": "The ceiling of a fine"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Violation",
+        "Ceiling in Vietnam"
+       ],
+       [
+        "selling data",
+        "10 × the money from it"
+       ],
+       [
+        "transfer rules",
+        "5% of last year's revenue"
+       ],
+       [
+        "everything else",
+        "3 billion VND"
+       ]
+      ],
+      "x": 230,
+      "y": 270,
+      "size": 58,
+      "rowh": 120,
+      "colw": [
+       500,
+       820
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.3,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.66,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For everything else, up to three billion dong. All these are ceilings, not the real fine.",
+   "cap": "Everything else: *3 billion VND*",
+   "do": [
+    [
+     0.08,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "cell": [
+       0,
+       1
+      ],
+      "val": "Highest possible fine"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And there's a floor. If the calculation gives less than three billion, the ceiling is still three billion.",
+   "cap": "Less than 3 billion? Then *3 billion* is the ceiling",
+   "gap": 0.9,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "fl",
+      "type": "text",
+      "text": "never below 3 billion VND",
+      "x": 890,
+      "y": 835,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 1.6
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Work it out. The Hanoi shop never filed its dossier. Last year it had a revenue of forty billion dong. Five percent of that is two billion.",
+   "cap": "5% of 40 billion = *2 billion VND*",
+   "head": {
+    "small": "The example",
+    "big": "The missing dossier"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 300,
+      "y": 400,
+      "size": 180,
+      "color": 2,
+      "label": "Hanoi shop"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "40 billion",
+      "x": 300,
+      "y": 660,
+      "size": 66,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ax",
+      "type": "line",
+      "pts": [
+       [
+        620,
+        760
+       ],
+       [
+        1560,
+        760
+       ]
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "b1",
+      "type": "shape",
+      "kind": "rect",
+      "x": 820,
+      "y": 660,
+      "w": 240,
+      "h": 200,
+      "fill": 0.35,
+      "color": 2
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "l1",
+      "type": "text",
+      "text": "5% = 2 bn",
+      "x": 820,
+      "y": 520,
+      "size": 60,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two billion? No, that's below the floor. So the ceiling is three billion dong.",
+   "cap": "2 billion $<$ 3 billion: ceiling *3 billion VND*",
+   "gap": 1,
+   "do": [
+    [
+     0.12,
+     "cross",
+     {
+      "id": "l1"
+     }
+    ],
+    [
+     0.14,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b2",
+      "type": "shape",
+      "kind": "rect",
+      "x": 1260,
+      "y": 610,
+      "w": 240,
+      "h": 300,
+      "fill": 0.35,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "l2",
+      "type": "text",
+      "text": "floor: 3 bn",
+      "x": 1260,
+      "y": 420,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 400,
+      "size": 110
+     }
+    ]
+   ]
+  },
+  {
+   "say": "For a shop with two hundred billion, five percent is ten billion. That's above the floor, so ten counts. And for a private person, everything is cut in half.",
+   "cap": "200 billion: 5% = *10 billion*. Individuals: *half*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "building-2",
+      "x": 380,
+      "y": 420,
+      "size": 220,
+      "color": 2,
+      "label": "200 billion"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "5% = 10 bn",
+      "x": 960,
+      "y": 390,
+      "size": 80,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "10 bn > 3 bn",
+      "x": 960,
+      "y": 510,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "user",
+      "x": 380,
+      "y": 740,
+      "size": 140,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "a person: half",
+      "x": 960,
+      "y": 760,
+      "size": 70,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So ask first: which gate? The European one needs a tool. The Vietnamese one needs a dossier in sixty days. And for the fine: calculate, then look at the floor.",
+   "cap": "*EU: a tool. Vietnam: a dossier.* Then check the floor",
+   "head": {
+    "small": "Remember",
+    "big": "Which gate is it?",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e",
+      "type": "box",
+      "x": 150.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "EU",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "v",
+      "type": "box",
+      "x": 950.0,
+      "y": 250.0,
+      "w": 640,
+      "h": 100,
+      "value": "Vietnam",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "a tool",
+      "x": 470,
+      "y": 440,
+      "size": 84,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "v1",
+      "type": "text",
+      "text": "a dossier: 60 days",
+      "x": 1270,
+      "y": 440,
+      "size": 68,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.76,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "fine: 5%, but look at the floor",
+      "x": 870,
+      "y": 650,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "The EU forbids transfers until a tool protects the data. Vietnam allows them, but wants to see a dossier. Whoever falls under both laws needs both.",
+  "remember": [
+   "Vietnam, Art. 20 PDPL: storing abroad, sending abroad or using a platform abroad. Dossier within 60 days of the first transfer.",
+   "EU: adequacy, safeguard or derogation. A Vietnamese dossier never replaces it, and SCCs never replace the dossier.",
+   "Ceilings, Art. 8 PDPL: 10 × revenue from selling data, 5% of last year's revenue for transfers, otherwise 3 billion VND. Never below 3 billion. Individuals: half."
+  ],
+  "trap": "Forgetting the floor, or taking 5% of the money from the violation. It's 5% of last year's total revenue.",
+  "check": {
+   "q": "A company in Da Nang sold customer lists and earned 150 million VND with them. What is the highest possible fine? And what if one private person had done it?",
+   "a": "Selling data: 10 × 150 million = **1.5 billion VND**. That is below the floor, so the ceiling is **3 billion VND**. For an individual: half, so **1.5 billion VND**."
+  }
+ }
+}

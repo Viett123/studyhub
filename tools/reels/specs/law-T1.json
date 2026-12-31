@@ -1,0 +1,1128 @@
+{
+ "id": "law-T1",
+ "course": "law",
+ "topic": "T1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "A look is enough: transfers",
+ "part": null,
+ "end": {
+  "small": "Law T1",
+  "big": "A look is enough: transfers",
+  "next": "Next: contracts and secret services"
+ },
+ "lines": [
+  {
+   "say": "A shop in Amsterdam keeps its customer data on a server in Amsterdam. At night, a support team in India logs in and reads them.",
+   "cap": "Data in Amsterdam, *read in India*",
+   "head": {
+    "small": "The question",
+    "big": "Does anything leave?"
+   },
+   "gap": 0.4,
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 340,
+      "y": 420,
+      "size": 210,
+      "color": 0,
+      "label": "shop, Amsterdam"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "server",
+      "x": 780,
+      "y": 420,
+      "size": 200,
+      "color": "cyan",
+      "label": "server"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "i",
+      "type": "icon",
+      "name": "headset",
+      "x": 1440,
+      "y": 420,
+      "size": 210,
+      "color": 2,
+      "label": "support, India"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "l",
+      "type": "line",
+      "pts": [
+       [
+        1300,
+        420
+       ],
+       [
+        920,
+        420
+       ]
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No file ever leaves the server. Is that a transfer?",
+   "cap": "No file moves. *Is it a transfer?*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "0 files moved",
+      "x": 780,
+      "y": 730,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pip bets: no, the server doesn't move. But think of a window. You don't carry anything out of a house, if you let somebody look in. They still know everything.",
+   "cap": "A *window* is enough: they see it all",
+   "head": {
+    "small": "The idea",
+    "big": "The open window"
+   },
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "p",
+      "type": "text",
+      "text": "“nothing moves”",
+      "x": 860,
+      "y": 320,
+      "size": 76,
+      "align": "center"
+     }
+    ],
+    [
+     0.22,
+     "cross",
+     {
+      "id": "p"
+     }
+    ],
+    [
+     0.25,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "h",
+      "type": "icon",
+      "name": "house",
+      "x": 480,
+      "y": 580,
+      "size": 260,
+      "color": "cyan",
+      "label": "the data"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "eye",
+      "x": 1240,
+      "y": 580,
+      "size": 220,
+      "color": 2,
+      "label": "looks in"
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "l",
+      "type": "arrow",
+      "from": [
+       1090,
+       580
+      ],
+      "to": [
+       660,
+       580
+      ],
+      "color": "yellow",
+      "width": 10
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a look from abroad is a transfer. The rule has three parts. Somebody bound by the GDPR sends data, or makes them available, to a recipient outside the EEA.",
+   "cap": "Sends *or makes available*, outside the *EEA* (Art. 44)",
+   "head": {
+    "small": "The rule",
+    "big": "Three parts of a transfer"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 310.0,
+      "y": 265.0,
+      "w": 1100,
+      "h": 130,
+      "value": "exporter: bound by GDPR",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 310.0,
+      "y": 455.0,
+      "w": 1100,
+      "h": 130,
+      "value": "sends or makes available",
+      "size": 64,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 310.0,
+      "y": 645.0,
+      "w": 1100,
+      "h": 130,
+      "value": "importer: outside the EEA",
+      "size": 64,
+      "color": 2
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The EEA is the EU plus Iceland, Liechtenstein and Norway. Inside it, data move freely.",
+   "cap": "EEA = EU + *Iceland, Liechtenstein, Norway*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "z",
+      "type": "shape",
+      "kind": "rect",
+      "x": 860,
+      "y": 540,
+      "w": 1300,
+      "h": 500,
+      "fill": 0.08,
+      "dash": true,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "e",
+      "type": "text",
+      "text": "EEA",
+      "x": 860,
+      "y": 380,
+      "size": 90,
+      "align": "center",
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "u",
+      "type": "box",
+      "x": 260.0,
+      "y": 485.0,
+      "w": 320,
+      "h": 150,
+      "value": "EU",
+      "size": 76,
+      "color": 0,
+      "over": true
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "i",
+      "type": "text",
+      "text": "Iceland",
+      "x": 1050,
+      "y": 520,
+      "size": 64,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "l",
+      "type": "text",
+      "text": "Liechtenstein",
+      "x": 1050,
+      "y": 610,
+      "size": 64,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "Norway",
+      "x": 1050,
+      "y": 700,
+      "size": 64,
+      "align": "center",
+      "over": true
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A transfer must pass a border with two barriers. Barrier one: the normal rules. You need a lawful basis, and you inform people. Barrier two: a transfer tool from chapter five.",
+   "cap": "1. normal GDPR rules, 2. a *transfer tool* (Chapter V)",
+   "head": {
+    "small": "The method",
+    "big": "Two barriers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "file-text",
+      "x": 260,
+      "y": 450,
+      "size": 160,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.28,
+     "add",
+     {
+      "id": "g1",
+      "type": "icon",
+      "name": "construction",
+      "x": 640,
+      "y": 450,
+      "size": 230,
+      "color": 0
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "1.  normal rules",
+      "x": 640,
+      "y": 690,
+      "size": 64,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "t1b",
+      "type": "text",
+      "text": "basis, information",
+      "x": 640,
+      "y": 780,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "construction",
+      "x": 1240,
+      "y": 450,
+      "size": 230,
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "2.  a tool",
+      "x": 1240,
+      "y": 690,
+      "size": 64,
+      "align": "center",
+      "color": 2
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "t2b",
+      "type": "text",
+      "text": "Arts. 45 to 49",
+      "x": 1240,
+      "y": 780,
+      "size": 52,
+      "align": "center"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Which tool? Always in this order. First adequacy: the Commission says the country protects data as well as the EU. If not, a safeguard, like a contract. And only at the end an exception.",
+   "cap": "*Adequacy* $\\to$ *safeguard* $\\to$ *derogation*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 210.0,
+      "y": 280.0,
+      "w": 860,
+      "h": 120,
+      "value": "1  adequacy, Art. 45",
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "country is safe enough",
+      "x": 1370,
+      "y": 360,
+      "size": 50,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 210.0,
+      "y": 460.0,
+      "w": 860,
+      "h": 120,
+      "value": "2  safeguard, Art. 46",
+      "size": 62,
+      "color": 0
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "a contract",
+      "x": 1370,
+      "y": 540,
+      "size": 50,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 210.0,
+      "y": 640.0,
+      "w": 860,
+      "h": 120,
+      "value": "3  derogation, Art. 49",
+      "size": 62,
+      "color": 2
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "c1",
+      "type": "text",
+      "text": "exceptions",
+      "x": 1370,
+      "y": 720,
+      "size": 50,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now solve the shop's case. The team in India can read the data, so it's a transfer. Barrier one: the shop needs a basis, and it tells its customers. Let's say both are fine.",
+   "cap": "India: *a transfer*. Barrier 1: basis and information",
+   "head": {
+    "small": "The example",
+    "big": "The night team"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "file-text",
+      "x": 260,
+      "y": 420,
+      "size": 160,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g1",
+      "type": "icon",
+      "name": "construction",
+      "x": 640,
+      "y": 420,
+      "size": 220,
+      "color": 0
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "construction",
+      "x": 1100,
+      "y": 420,
+      "size": 220,
+      "color": 2
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "i",
+      "type": "icon",
+      "name": "headset",
+      "x": 1520,
+      "y": 420,
+      "size": 180,
+      "color": 2,
+      "label": "India"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "basis, information",
+      "x": 640,
+      "y": 640,
+      "size": 58,
+      "align": "center",
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 640,
+      "y": 740,
+      "size": 110
+     }
+    ],
+    [
+     0.76,
+     "rm",
+     {
+      "id": [
+       "f"
+      ]
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "f2",
+      "type": "icon",
+      "name": "file-text",
+      "x": 870,
+      "y": 420,
+      "size": 160,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Barrier two. Adequacy? India has no such decision. So the shop needs a safeguard, for example standard contractual clauses. Without one, the team may not look.",
+   "cap": "India: no adequacy, so a *safeguard* (Art. 46)",
+   "gap": 1,
+   "do": [
+    [
+     0.14,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "adequacy?",
+      "x": 1130,
+      "y": 640,
+      "size": 58,
+      "align": "center"
+     }
+    ],
+    [
+     0.34,
+     "cross",
+     {
+      "id": "t2"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t3",
+      "type": "text",
+      "text": "safeguard: clauses",
+      "x": 1200,
+      "y": 740,
+      "size": 58,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Another shop has perfect clauses, but no lawful basis for its data. Is that enough?",
+   "cap": "Perfect clauses, but *no lawful basis*",
+   "head": {
+    "small": "Watch out",
+    "big": "Not every yes is a yes",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "file-text",
+      "x": 260,
+      "y": 450,
+      "size": 160,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g1",
+      "type": "icon",
+      "name": "construction",
+      "x": 700,
+      "y": 450,
+      "size": 230,
+      "color": 4
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g2",
+      "type": "icon",
+      "name": "construction",
+      "x": 1240,
+      "y": 450,
+      "size": 230,
+      "color": 3
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "perfect clauses",
+      "x": 1240,
+      "y": 690,
+      "size": 62,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "no lawful basis",
+      "x": 700,
+      "y": 690,
+      "size": 62,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.85,
+     "move",
+     {
+      "id": "f",
+      "x": 490
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "No. The second barrier never repairs a mistake at the first one.",
+   "cap": "Step 2 *never repairs* step 1",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "x",
+      "type": "mark",
+      "kind": "no",
+      "x": 700,
+      "y": 790,
+      "size": 110
+     }
+    ],
+    [
+     0.08,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "g2",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t2",
+      "fade": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And adequacy can cover only a part. In Canada, only commercial organisations. In Japan, only the private sector. In the USA, only companies on the list of the Data Privacy Framework.",
+   "cap": "Check the *scope*: Canada, Japan, USA",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Country",
+        "Adequacy covers only"
+       ],
+       [
+        "Canada",
+        "commercial organisations"
+       ],
+       [
+        "Japan",
+        "the private sector"
+       ],
+       [
+        "USA",
+        "companies on the DPF list"
+       ]
+      ],
+      "x": 250,
+      "y": 300,
+      "size": 56,
+      "rowh": 115,
+      "colw": [
+       380,
+       860
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.18,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.42,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.62,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So a look is enough. Outside the EEA, stop at two barriers: first the normal rules, then a tool. And never start with the exception.",
+   "cap": "A look is enough. *First the rules, then the tool*",
+   "head": {
+    "small": "Remember",
+    "big": "Two barriers",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "e",
+      "type": "icon",
+      "name": "eye",
+      "x": 420,
+      "y": 480,
+      "size": 300,
+      "color": 2
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "e1",
+      "type": "text",
+      "text": "a look = transfer",
+      "x": 420,
+      "y": 740,
+      "size": 62,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  normal rules",
+      "x": 820,
+      "y": 420,
+      "size": 76,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  a tool, in order:",
+      "x": 820,
+      "y": 560,
+      "size": 76,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "45, then 46, then 49",
+      "x": 900,
+      "y": 680,
+      "size": 68,
+      "align": "left"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Data leave the EEA as soon as somebody outside can see them. Then the normal rules must be right, and in addition there must be a tool that keeps the data protected abroad.",
+  "remember": [
+   "Transfer: exporter under the GDPR + sending or making available + importer outside the EEA (EU, Iceland, Liechtenstein, Norway).",
+   "Two steps: normal GDPR rules first, then Chapter V. The tool never repairs a missing basis.",
+   "Order of tools: adequacy (Art. 45), safeguards (Arts. 46-47), derogations (Art. 49). Check the scope: Canada, Japan, USA."
+  ],
+  "trap": "“The files stay on our server, so there is no transfer.” Remote access from outside the EEA is a transfer.",
+  "check": {
+   "q": "A Greek school lets a firm in Oslo host its pupils' data. A Greek hotel lets a firm in Singapore read its guest list. Which one needs a transfer tool?",
+   "a": "Only the **hotel**. Oslo is in **Norway**, so inside the **EEA**: no tool, but the normal rules apply. **Singapore** is a third country without an adequacy decision, and reading is making available: a **safeguard, Art. 46**, is needed."
+  }
+ }
+}

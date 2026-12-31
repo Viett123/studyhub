@@ -1,0 +1,1055 @@
+{
+ "id": "law-G2",
+ "course": "law",
+ "topic": "G2",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Codes, keys and anonymous data",
+ "part": null,
+ "end": {
+  "small": "Law G2",
+  "big": "Codes, keys and anonymous data",
+  "next": "Next: the seven principles"
+ },
+ "lines": [
+  {
+   "say": "Place your bet. Three hospitals hide the names of their patients. One uses codes and keeps the list. One encrypts everything. One publishes only totals. Which one leaves the GDPR?",
+   "cap": "Codes, encryption, or totals: which one *leaves the GDPR*?",
+   "head": {
+    "small": "The question",
+    "big": "Three ways to hide a name"
+   },
+   "do": [
+    [
+     0,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "hash",
+      "x": 380,
+      "y": 440,
+      "size": 230,
+      "color": 0,
+      "label": "codes, list kept"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "file-lock",
+      "x": 960,
+      "y": 440,
+      "size": 230,
+      "color": 1,
+      "label": "encrypted"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "chart-column",
+      "x": 1540,
+      "y": 440,
+      "size": 230,
+      "color": 3,
+      "label": "only totals"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "GDPR or not?",
+      "x": 960,
+      "y": 780,
+      "size": 84,
+      "color": "yellow",
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Start with a real name. John becomes q zero f d. That looks anonymous, doesn't it? Nobody can read John in there.",
+   "cap": "John $\\rightarrow$ q0fdGL: looks *anonymous*",
+   "head": {
+    "small": "The idea",
+    "big": "Is there a way back?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "n",
+      "type": "box",
+      "x": 300,
+      "y": 440,
+      "w": 420,
+      "h": 170,
+      "value": "John",
+      "color": 0,
+      "size": 90
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       750,
+       525
+      ],
+      "to": [
+       1090,
+       525
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "k",
+      "type": "box",
+      "x": 1120,
+      "y": 440,
+      "w": 480,
+      "h": 170,
+      "value": "q0fdGL",
+      "color": 1,
+      "size": 90
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But in a drawer there's a key: the list that says who q zero f d is. With that key we go straight back, and John is there again.",
+   "cap": "With the *key* we get John back",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "key",
+      "type": "icon",
+      "name": "key-round",
+      "x": 1360,
+      "y": 730,
+      "size": 170,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.3,
+     "hl",
+     {
+      "id": "key",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.5,
+     "move",
+     {
+      "id": "key",
+      "x": 920,
+      "y": 750
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "ab",
+      "type": "arrow",
+      "from": [
+       1360,
+       645
+      ],
+      "to": [
+       510,
+       645
+      ],
+      "color": "yellow",
+      "width": 8,
+      "over": true
+     }
+    ],
+    [
+     0.72,
+     "move",
+     {
+      "id": "key",
+      "x": 510,
+      "y": 750
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "n",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.84,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the test is simple. Not: are the names gone? But: is there a way back to the person, by any reasonable means?",
+   "cap": "Not “are the names gone?” but “*is there a way back?*”",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "key",
+      "type": "icon",
+      "name": "key-round",
+      "x": 340,
+      "y": 520,
+      "size": 300,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "Are the names gone?",
+      "x": 660,
+      "y": 440,
+      "size": 80,
+      "color": "dim",
+      "align": "left"
+     }
+    ],
+    [
+     0.42,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "Is there a way back?",
+      "x": 660,
+      "y": 640,
+      "size": 92,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The law has two words for this. Pseudonymised means: a code, and somebody keeps the key. It's still personal data, and the GDPR applies fully.",
+   "cap": "*Pseudonymised*, Art. 4(5): the key exists, the GDPR applies",
+   "head": {
+    "small": "The rule",
+    "big": "Two words, two results"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "",
+        "pseudonymised",
+        "anonymised"
+       ],
+       [
+        "example",
+        "John → q0fdGL",
+        "John → xxxxx"
+       ],
+       [
+        "way back?",
+        "yes, with the key",
+        "no, never"
+       ],
+       [
+        "personal data?",
+        "yes",
+        "no"
+       ],
+       [
+        "GDPR?",
+        "applies fully",
+        "does not apply"
+       ]
+      ],
+      "x": 160,
+      "y": 290,
+      "size": 52,
+      "rowh": 108,
+      "colw": [
+       440,
+       520,
+       480
+      ],
+      "vline": 1,
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.5,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.82,
+     "set",
+     {
+      "id": "t",
+      "n": 5
+     }
+    ],
+    [
+     0.3,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.9,
+     "hl",
+     {
+      "id": "t",
+      "col": 1,
+      "dur": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Anonymised means: there's no way back, for anyone, ever. That isn't personal data any more, so the GDPR doesn't apply.",
+   "cap": "*Anonymised*: no way back, outside the GDPR",
+   "gap": 0.9,
+   "do": [
+    [
+     0.1,
+     "hl",
+     {
+      "id": "t",
+      "col": 2,
+      "dur": 2
+     }
+    ],
+    [
+     0.5,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       2,
+       2
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "t",
+      "cell": [
+       4,
+       2
+      ],
+      "dur": 1.5
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam question. A start-up says: we encrypted our customer data, so the GDPR doesn't apply to us. Are they right?",
+   "cap": "“Our data are encrypted, so *no GDPR*”",
+   "head": {
+    "small": "The example",
+    "big": "Who holds the key?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "ro",
+      "type": "icon",
+      "name": "rocket",
+      "x": 380,
+      "y": 470,
+      "size": 240,
+      "color": 2,
+      "label": "start-up"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "fi",
+      "type": "icon",
+      "name": "file-lock",
+      "x": 860,
+      "y": 470,
+      "size": 220,
+      "color": 1,
+      "label": "customer data"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "“no GDPR”",
+      "x": 1400,
+      "y": 490,
+      "size": 90,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Ask your question: is there a way back? Of course. The start-up must read its own data, so it holds the key. One turn, and all the customers are back.",
+   "cap": "The start-up *holds the key*",
+   "do": [
+    [
+     0.25,
+     "add",
+     {
+      "id": "key",
+      "type": "icon",
+      "name": "key-round",
+      "x": 560,
+      "y": 760,
+      "size": 150,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.55,
+     "move",
+     {
+      "id": "key",
+      "x": 860,
+      "y": 760
+     }
+    ],
+    [
+     0.72,
+     "rm",
+     {
+      "id": [
+       "fi"
+      ]
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "fo",
+      "type": "icon",
+      "name": "file-user",
+      "x": 860,
+      "y": 470,
+      "size": 220,
+      "color": 4,
+      "label": "customers again"
+     }
+    ],
+    [
+     0.8,
+     "cross",
+     {
+      "id": "s"
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So write: encrypted data stay personal data while the controller, or somebody else, holds the key.",
+   "cap": "Key exists: *still personal data*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 250,
+      "y": 330,
+      "w": 480,
+      "h": 130,
+      "value": "key exists",
+      "color": "yellow",
+      "size": 60
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       750,
+       395
+      ],
+      "to": [
+       930,
+       395
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 960,
+      "y": 330,
+      "w": 660,
+      "h": 130,
+      "value": "still personal data",
+      "color": 4,
+      "size": 60
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Encryption is a security measure, Article thirty-two. It lowers the risk. But it's no exit from the GDPR.",
+   "cap": "Encryption = *security*, Art. 32, and no exit from the GDPR",
+   "gap": 1,
+   "do": [
+    [
+     0.15,
+     "add",
+     {
+      "id": "sh",
+      "type": "icon",
+      "name": "shield-check",
+      "x": 490,
+      "y": 650,
+      "size": 200,
+      "color": 0,
+      "label": "security, Art. 32"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "ex",
+      "type": "icon",
+      "name": "door-closed",
+      "x": 1290,
+      "y": 650,
+      "size": 200,
+      "color": 4,
+      "label": "no exit"
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the hospitals from the bet? Codes: the list exists. Encryption: the key exists. Only the totals are out, if the raw answers are really deleted.",
+   "cap": "Only *totals*, raw answers deleted: outside the GDPR",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "hash",
+      "x": 380,
+      "y": 440,
+      "size": 230,
+      "color": 0,
+      "label": "codes, list kept"
+     }
+    ],
+    [
+     0.04,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "file-lock",
+      "x": 960,
+      "y": 440,
+      "size": 230,
+      "color": 1,
+      "label": "encrypted"
+     }
+    ],
+    [
+     0.06,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "chart-column",
+      "x": 1540,
+      "y": 440,
+      "size": 230,
+      "color": 3,
+      "label": "only totals"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "k1",
+      "type": "icon",
+      "name": "key-round",
+      "x": 380,
+      "y": 740,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "k2",
+      "type": "icon",
+      "name": "key-round",
+      "x": 960,
+      "y": 740,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "o",
+      "type": "text",
+      "text": "outside",
+      "x": 1500,
+      "y": 740,
+      "size": 76,
+      "color": 3,
+      "align": "center"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One warning. Removing the names isn't enough. In two thousand six, Netflix published viewing data without names. Researchers compared them with public film reviews, and found people again.",
+   "cap": "Names removed, but people were *found again*",
+   "head": {
+    "small": "Watch out",
+    "big": "No names isn't anonymous",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "tv",
+      "type": "icon",
+      "name": "tv",
+      "x": 380,
+      "y": 470,
+      "size": 230,
+      "color": "dim",
+      "label": "viewing data, no names"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "re",
+      "type": "icon",
+      "name": "star",
+      "x": 1500,
+      "y": 470,
+      "size": 220,
+      "color": 2,
+      "label": "public film reviews"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "l1",
+      "type": "line",
+      "pts": [
+       [
+        530,
+        470
+       ],
+       [
+        800,
+        470
+       ]
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "l2",
+      "type": "line",
+      "pts": [
+       [
+        1350,
+        470
+       ],
+       [
+        1090,
+        470
+       ]
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "user-search",
+      "x": 945,
+      "y": 470,
+      "size": 240,
+      "color": 4,
+      "label": "found"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So look for the key. If there's a way back, it's personal data and the GDPR applies. Only when nobody can go back, it doesn't.",
+   "cap": "*Key exists?* Then the GDPR applies",
+   "head": {
+    "small": "Remember",
+    "big": "Look for the key",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "key",
+      "type": "icon",
+      "name": "key-round",
+      "x": 330,
+      "y": 440,
+      "size": 250,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "way back",
+      "x": 560,
+      "y": 410,
+      "size": 84,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "personal data, GDPR applies",
+      "x": 560,
+      "y": 510,
+      "size": 68,
+      "color": 4,
+      "align": "left"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "no",
+      "type": "icon",
+      "name": "eraser",
+      "x": 330,
+      "y": 720,
+      "size": 200,
+      "color": "dim"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "no way back",
+      "x": 560,
+      "y": 700,
+      "size": 84,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "anonymous, outside",
+      "x": 560,
+      "y": 800,
+      "size": 68,
+      "color": 3,
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 3,
+ "notes": {
+  "understand": "What counts isn't whether you can see a name, but whether anyone can get back to the person. As long as a list or a key exists, the data stay personal data.",
+  "remember": [
+   "Pseudonymised (Art. 4(5)): reversible with a key, still personal data, the GDPR applies fully.",
+   "Anonymised: irreversible by any reasonable means, not personal data, the GDPR doesn't apply.",
+   "Encryption is a security measure (Art. 32), not an exit from the GDPR."
+  ],
+  "trap": "“We encrypted it” or “we removed the names, so it's anonymous.” Look for the key, the list, or other data that bring the person back.",
+  "check": {
+   "q": "A university replaces student names with numbers before a study. The exam office keeps the list of numbers. After the study the list and all single answers are destroyed, and only averages remain. What applies when?",
+   "a": "While the list exists: **pseudonymised**, still personal data, the GDPR applies. After everything is destroyed and only averages are left: **anonymised**, outside the GDPR, because nobody can find a single student by reasonable means."
+  }
+ }
+}

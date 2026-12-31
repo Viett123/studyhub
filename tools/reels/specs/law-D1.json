@@ -1,0 +1,1254 @@
+{
+ "id": "law-D1",
+ "course": "law",
+ "topic": "D1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Stop before you start: the DPIA",
+ "part": null,
+ "end": {
+  "small": "Law D1",
+  "big": "Stop before you start: the DPIA",
+  "next": "Next: how to score a risk"
+ },
+ "lines": [
+  {
+   "say": "A supermarket launches an app that follows you through the store. A week later the data leak. Now a woman's boss knows how long she stood at the medicine shelf.",
+   "cap": "The app follows shoppers. Then *her boss knows*",
+   "head": {
+    "small": "The question",
+    "big": "Could they have known before?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "store",
+      "x": 340,
+      "y": 420,
+      "size": 220,
+      "color": 2,
+      "label": "supermarket"
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "smartphone",
+      "x": 740,
+      "y": 420,
+      "size": 170,
+      "color": 0,
+      "label": "app"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "r",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        760
+       ],
+       [
+        760,
+        700
+       ],
+       [
+        950,
+        790
+       ],
+       [
+        1180,
+        700
+       ]
+      ],
+      "color": "yellow",
+      "width": 8
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "pill",
+      "x": 1290,
+      "y": 700,
+      "size": 130,
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "user-round-search",
+      "x": 1440,
+      "y": 420,
+      "size": 210,
+      "color": 4,
+      "label": "her boss"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now they want to rebuild everything. For her, that's too late.",
+   "cap": "After the launch it's *too late*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "hammer",
+      "x": 1040,
+      "y": 420,
+      "size": 150,
+      "color": "dim"
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.65,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "too late",
+      "x": 1040,
+      "y": 620,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "That's why the law puts a traffic light before the start. You stop and ask three things. What do we record? Do we really need it? And how could it hurt somebody?",
+   "cap": "Before the start: *stop and ask*",
+   "head": {
+    "small": "The idea",
+    "big": "A traffic light before the start"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "post",
+      "type": "shape",
+      "kind": "rect",
+      "x": 400,
+      "y": 530,
+      "w": 230,
+      "h": 560,
+      "fill": 0.12,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "l0",
+      "type": "shape",
+      "x": 400,
+      "y": 345,
+      "r": 75,
+      "fill": 0.85,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.19999999999999998,
+     "add",
+     {
+      "id": "l1",
+      "type": "shape",
+      "x": 400,
+      "y": 530,
+      "r": 75,
+      "fill": 0.12,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "l2",
+      "type": "shape",
+      "x": 400,
+      "y": 715,
+      "r": 75,
+      "fill": 0.12,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "What do we record?",
+      "x": 740,
+      "y": 380,
+      "size": 72,
+      "align": "left"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "Do we really need it?",
+      "x": 740,
+      "y": 540,
+      "size": 72,
+      "align": "left"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "How could it hurt somebody?",
+      "x": 740,
+      "y": 700,
+      "size": 72,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Written down, that's a data protection impact assessment, a D P I A. And it's about harm to people. Bad press for the company isn't the question.",
+   "cap": "*DPIA*: harm to *people*, not to the company",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "d",
+      "type": "text",
+      "text": "DPIA, Art. 35",
+      "x": 900,
+      "y": 330,
+      "size": 92,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "users",
+      "x": 520,
+      "y": 560,
+      "size": 230,
+      "color": 3,
+      "label": "harm to people"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 520,
+      "y": 825,
+      "size": 110
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1260,
+      "y": 560,
+      "size": 230,
+      "color": "dim",
+      "label": "harm to the company"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "n",
+      "type": "mark",
+      "kind": "no",
+      "x": 1260,
+      "y": 825,
+      "size": 110
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When do you need one? When a high risk for people is likely. And in three cases, always.",
+   "cap": "When a *high risk* is likely, Art. 35(1)",
+   "head": {
+    "small": "The rule",
+    "big": "When is it a must?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "h",
+      "type": "text",
+      "text": "high risk likely, Art. 35(1)",
+      "x": 860,
+      "y": 310,
+      "size": 68,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "h3",
+      "type": "text",
+      "text": "3 cases: always",
+      "x": 860,
+      "y": 580,
+      "size": 100,
+      "align": "center",
+      "color": "ink"
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A machine decides about people. Sensitive data on a large scale. Or watching a public place on a large scale.",
+   "cap": "Art. 35(3): *three cases* always need a DPIA",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "h3"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "bot",
+      "x": 380,
+      "y": 540,
+      "size": 210,
+      "color": 1,
+      "label": "machine decides"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "folder-heart",
+      "x": 860,
+      "y": 540,
+      "size": 210,
+      "color": 4,
+      "label": "sensitive, large scale"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "cctv",
+      "x": 1340,
+      "y": 540,
+      "size": 210,
+      "color": 0,
+      "label": "public place, large scale"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In all other cases, count. There are nine criteria on a list. Two or more? Then you usually need one.",
+   "cap": "Nine EDPB criteria: *two or more* usually mean yes",
+   "head": {
+    "small": "The method",
+    "big": "Count to two"
+   },
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "c0",
+      "type": "box",
+      "x": 110,
+      "y": 250,
+      "w": 500,
+      "h": 120,
+      "value": "scoring",
+      "size": 50,
+      "color": 1
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "c1",
+      "type": "box",
+      "x": 640,
+      "y": 250,
+      "w": 500,
+      "h": 120,
+      "value": "machine decision",
+      "size": 50,
+      "color": 1
+     }
+    ],
+    [
+     0.30000000000000004,
+     "add",
+     {
+      "id": "c2",
+      "type": "box",
+      "x": 1170,
+      "y": 250,
+      "w": 500,
+      "h": 120,
+      "value": "monitoring",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.35000000000000003,
+     "add",
+     {
+      "id": "c3",
+      "type": "box",
+      "x": 110,
+      "y": 400,
+      "w": 500,
+      "h": 120,
+      "value": "sensitive data",
+      "size": 50,
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "c4",
+      "type": "box",
+      "x": 640,
+      "y": 400,
+      "w": 500,
+      "h": 120,
+      "value": "large scale",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "c5",
+      "type": "box",
+      "x": 1170,
+      "y": 400,
+      "w": 500,
+      "h": 120,
+      "value": "combined datasets",
+      "size": 50,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "c6",
+      "type": "box",
+      "x": 110,
+      "y": 550,
+      "w": 500,
+      "h": 120,
+      "value": "vulnerable people",
+      "size": 50,
+      "color": 2
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "c7",
+      "type": "box",
+      "x": 640,
+      "y": 550,
+      "w": 500,
+      "h": 120,
+      "value": "new technology",
+      "size": 50,
+      "color": 3
+     }
+    ],
+    [
+     0.6000000000000001,
+     "add",
+     {
+      "id": "c8",
+      "type": "box",
+      "x": 1170,
+      "y": 550,
+      "w": 500,
+      "h": 120,
+      "value": "blocks a service",
+      "size": 50,
+      "color": 4
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "t",
+      "type": "text",
+      "text": "2 or more = DPIA",
+      "x": 890,
+      "y": 810,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.82,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam case. A university wants software for online exams. It turns on the webcam and records every key you press. Does it need a D P I A?",
+   "cap": "Webcam and keystrokes in an *online exam*",
+   "head": {
+    "small": "The example",
+    "big": "The exam software"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.14,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "university",
+      "x": 380,
+      "y": 430,
+      "size": 220,
+      "color": 1,
+      "label": "university"
+     }
+    ],
+    [
+     0.34,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "laptop",
+      "x": 900,
+      "y": 430,
+      "size": 240,
+      "color": "cyan",
+      "label": "online exam"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "webcam",
+      "x": 1330,
+      "y": 330,
+      "size": 150,
+      "color": 4,
+      "label": "webcam"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "keyboard",
+      "x": 1330,
+      "y": 590,
+      "size": 150,
+      "color": 4,
+      "label": "every key"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One of the three cases? Not clearly. So count. Students are watched: monitoring. They depend on the university: vulnerable people. And the technology is new. That's three.",
+   "cap": "Monitoring, *vulnerable*, new technology: *3 criteria*",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "w",
+       "k"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "one of the three cases?",
+      "x": 180,
+      "y": 330,
+      "size": 56,
+      "align": "left",
+      "color": "dim"
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "a2",
+      "type": "text",
+      "text": "not clearly",
+      "x": 880,
+      "y": 330,
+      "size": 56,
+      "align": "left",
+      "color": "dim"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "c1",
+      "type": "box",
+      "x": 180.0,
+      "y": 392.5,
+      "w": 600,
+      "h": 115,
+      "value": "monitoring",
+      "size": 58,
+      "color": 0
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "c2",
+      "type": "box",
+      "x": 180.0,
+      "y": 537.5,
+      "w": 600,
+      "h": 115,
+      "value": "vulnerable people",
+      "size": 58,
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "c3",
+      "type": "box",
+      "x": 180.0,
+      "y": 682.5,
+      "w": 600,
+      "h": 115,
+      "value": "new technology",
+      "size": 58,
+      "color": 3
+     }
+    ],
+    [
+     0.92,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "3",
+      "x": 980,
+      "y": 660,
+      "size": 200,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.94,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three is more than two, so yes. The university must do it, because it's the controller. Its data protection officer gives advice, but doesn't decide.",
+   "cap": "DPIA required. The *controller* does it, the DPO advises",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "3 criteria",
+      "x": 900,
+      "y": 590,
+      "size": 76,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.2,
+     "add",
+     {
+      "id": "y",
+      "type": "text",
+      "text": "DPIA required",
+      "x": 900,
+      "y": 330,
+      "size": 76,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "u",
+      "type": "icon",
+      "name": "university",
+      "x": 420,
+      "y": 470,
+      "size": 230,
+      "color": 1,
+      "label": "controller: does it"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "message-square-text",
+      "x": 1430,
+      "y": 550,
+      "size": 190,
+      "color": 0,
+      "label": "DPO: advises"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The boss says: let's start now and do the paper later, when we have real data. No! It must be finished before the processing starts. Red light means stop.",
+   "cap": "“Start now, *paper later*.” No: before the start",
+   "head": {
+    "small": "Watch out",
+    "big": "Too late and too much",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "r",
+      "type": "icon",
+      "name": "rocket",
+      "x": 420,
+      "y": 460,
+      "size": 240,
+      "color": 2,
+      "label": "start now"
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "“Start now, paper later.”",
+      "x": 1080,
+      "y": 400,
+      "size": 74,
+      "align": "center"
+     }
+    ],
+    [
+     0.44,
+     "cross",
+     {
+      "id": "q"
+     }
+    ],
+    [
+     0.46,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ],
+    [
+     0.48,
+     "cross",
+     {
+      "id": "r"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "first the DPIA, then the start",
+      "x": 1080,
+      "y": 580,
+      "size": 66,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And it isn't always needed. A single doctor has health data, but only of her own patients. That's not a large scale. She writes down why she needs none.",
+   "cap": "One doctor: *not on a large scale*, no DPIA",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "stethoscope",
+      "x": 420,
+      "y": 480,
+      "size": 240,
+      "color": 3,
+      "label": "a single doctor"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f",
+      "type": "icon",
+      "name": "folder-heart",
+      "x": 860,
+      "y": 480,
+      "size": 180,
+      "color": 4,
+      "label": "her patients"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "not a large scale",
+      "x": 1320,
+      "y": 460,
+      "size": 66,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "but record the decision",
+      "x": 1330,
+      "y": 640,
+      "size": 54,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So before you start: is it one of the three cases? If not, count to two. And think of the people, not of the company.",
+   "cap": "*Three cases*, then *count to two*, before the start",
+   "head": {
+    "small": "Remember",
+    "big": "Before the light turns green",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "post",
+      "type": "shape",
+      "kind": "rect",
+      "x": 400,
+      "y": 530,
+      "w": 230,
+      "h": 560,
+      "fill": 0.12,
+      "color": "dim",
+      "over": true
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "l0",
+      "type": "shape",
+      "x": 400,
+      "y": 345,
+      "r": 75,
+      "fill": 0.85,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "l1",
+      "type": "shape",
+      "x": 400,
+      "y": 530,
+      "r": 75,
+      "fill": 0.12,
+      "color": "yellow",
+      "over": true
+     }
+    ],
+    [
+     0.07,
+     "add",
+     {
+      "id": "l2",
+      "type": "shape",
+      "x": 400,
+      "y": 715,
+      "r": 75,
+      "fill": 0.12,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.25,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  one of the three cases?",
+      "x": 720,
+      "y": 400,
+      "size": 70,
+      "align": "left"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  two or more criteria?",
+      "x": 720,
+      "y": 550,
+      "size": 70,
+      "align": "left"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "3.  harm to people",
+      "x": 720,
+      "y": 700,
+      "size": 70,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.86,
+     "rm",
+     {
+      "id": [
+       "l0"
+      ]
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "l3",
+      "type": "shape",
+      "x": 400,
+      "y": 715,
+      "r": 75,
+      "fill": 0.85,
+      "color": 3,
+      "over": true
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "A DPIA is a written check before a project starts: what happens to the data, is it needed, and how could it hurt people. If a high risk is likely, it is a duty.",
+  "remember": [
+   "Art. 35(1): before the processing, when a high risk to people is likely. The controller is responsible, the DPO advises.",
+   "Art. 35(3): (a) automated evaluation with significant effects, (b) special or criminal data on a large scale, (c) systematic monitoring of a public area on a large scale.",
+   "Otherwise the nine EDPB criteria: two or more usually mean a DPIA. Record the decision either way."
+  ],
+  "trap": "“We'll do it when real data are available.” The DPIA must be finished before the first data are processed.",
+  "check": {
+   "q": "A delivery company wants to track the location of all its 4,000 drivers all day and to score them. Is a DPIA needed?",
+   "a": "**Yes.** Count the criteria: evaluation or **scoring** (C1), systematic **monitoring** (C3), **large scale** (C5), and **vulnerable people**, because employees depend on their employer (C7). That's more than two, so a DPIA is needed before the tracking starts."
+  }
+ }
+}

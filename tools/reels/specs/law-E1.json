@@ -1,0 +1,1231 @@
+{
+ "id": "law-E1",
+ "course": "law",
+ "topic": "E1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Complain or go to court",
+ "part": null,
+ "end": {
+  "small": "Law E1",
+  "big": "Complain or go to court",
+  "next": "Next: who pays for the damage?"
+ },
+ "lines": [
+  {
+   "say": "A firm puts a woman's private data online by mistake. She complains to the data protection authority. One month passes. Two. Three. Four. No answer. Is she stuck?",
+   "cap": "*Four months* of silence. Is she stuck?",
+   "head": {
+    "small": "The question",
+    "big": "Nobody answers. What now?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "user-round",
+      "x": 360,
+      "y": 420,
+      "size": 220,
+      "color": "cyan",
+      "label": "the woman"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1450,
+      "y": 420,
+      "size": 230,
+      "color": 1,
+      "label": "authority"
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "mail",
+      "x": 600,
+      "y": 420,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.34,
+     "move",
+     {
+      "id": "m",
+      "x": 1220
+     }
+    ],
+    [
+     0.46,
+     "add",
+     {
+      "id": "c0",
+      "type": "icon",
+      "name": "calendar",
+      "x": 480,
+      "y": 730,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "calendar",
+      "x": 760,
+      "y": 730,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c2",
+      "type": "icon",
+      "name": "calendar",
+      "x": 1040,
+      "y": 730,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "c3",
+      "type": "icon",
+      "name": "calendar",
+      "x": 1320,
+      "y": 730,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Think of a road that splits. One way leads to the authority. The other way leads to a court, against the firm itself. And she may walk both ways at the same time.",
+   "cap": "Two ways, *at the same time*",
+   "head": {
+    "small": "The idea",
+    "big": "A road that splits"
+   },
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "user-round",
+      "x": 260,
+      "y": 420,
+      "size": 150,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r0",
+      "type": "line",
+      "pts": [
+       [
+        180,
+        540
+       ],
+       [
+        560,
+        540
+       ]
+      ],
+      "color": "dim",
+      "width": 14
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        540
+       ],
+       [
+        820,
+        360
+       ],
+       [
+        1180,
+        360
+       ]
+      ],
+      "color": 1,
+      "width": 14
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        540
+       ],
+       [
+        820,
+        730
+       ],
+       [
+        1180,
+        730
+       ]
+      ],
+      "color": 2,
+      "width": 14
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1360,
+      "y": 360,
+      "size": 200,
+      "color": 1,
+      "label": "authority"
+     }
+    ],
+    [
+     0.56,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1360,
+      "y": 720,
+      "size": 200,
+      "color": 2,
+      "label": "court, against the firm"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "w1",
+      "type": "icon",
+      "name": "footprints",
+      "x": 960,
+      "y": 290,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "w2",
+      "type": "icon",
+      "name": "footprints",
+      "x": 960,
+      "y": 660,
+      "size": 90,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way one: the complaint, Article seventy-seven. It's free. She chooses the place: where she lives, where she works, or where the breach happened.",
+   "cap": "*Complaint*, Art. 77: free, she chooses the place",
+   "head": {
+    "small": "The rule",
+    "big": "Way one and way two"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 380,
+      "y": 480,
+      "size": 250,
+      "color": 1,
+      "label": "complaint"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "free",
+      "x": 380,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 800.0,
+      "y": 280.0,
+      "w": 660,
+      "h": 120,
+      "value": "where she lives",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 800.0,
+      "y": 450.0,
+      "w": 660,
+      "h": 120,
+      "value": "where she works",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "p3",
+      "type": "box",
+      "x": 800.0,
+      "y": 620.0,
+      "w": 660,
+      "h": 120,
+      "value": "where it happened",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The authority has three months to deal with it, or at least to tell her something. After that, she can take the authority itself to court. Article seventy-eight, two.",
+   "cap": "Three months without news: *sue the authority*, Art. 78(2)",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c0",
+      "type": "icon",
+      "name": "calendar",
+      "x": 330,
+      "y": 400,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.16,
+     "add",
+     {
+      "id": "c1",
+      "type": "icon",
+      "name": "calendar",
+      "x": 590,
+      "y": 400,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "c2",
+      "type": "icon",
+      "name": "calendar",
+      "x": 850,
+      "y": 400,
+      "size": 170,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "c3",
+      "type": "icon",
+      "name": "calendar-x-2",
+      "x": 1110,
+      "y": 400,
+      "size": 170,
+      "color": 4
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "no news",
+      "x": 1110,
+      "y": 580,
+      "size": 60,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1480,
+      "y": 400,
+      "size": 200,
+      "color": 1,
+      "label": "authority"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1480,
+      "y": 690,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "Art. 78(2)",
+      "x": 720,
+      "y": 740,
+      "size": 84,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Way two: she sues the firm, Article seventy-nine. Either where the firm has an establishment, or where she lives.",
+   "cap": "*Court*, Art. 79: where the firm is, or where *she lives*",
+   "gap": 0.9,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "g",
+      "type": "icon",
+      "name": "gavel",
+      "x": 380,
+      "y": 480,
+      "size": 250,
+      "color": 2,
+      "label": "court"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "p1",
+      "type": "box",
+      "x": 800.0,
+      "y": 335.0,
+      "w": 660,
+      "h": 130,
+      "value": "where the firm is",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "p2",
+      "type": "box",
+      "x": 800.0,
+      "y": 535.0,
+      "w": 660,
+      "h": 130,
+      "value": "where she lives",
+      "size": 60,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "Art. 79",
+      "x": 380,
+      "y": 760,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pip thinks there's an order: first the authority, then the court. So he puts up a barrier.",
+   "cap": "“*First* the authority, *then* the court”?",
+   "head": {
+    "small": "Watch out",
+    "big": "There is no order",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "user-round",
+      "x": 260,
+      "y": 420,
+      "size": 150,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "r0",
+      "type": "line",
+      "pts": [
+       [
+        180,
+        540
+       ],
+       [
+        560,
+        540
+       ]
+      ],
+      "color": "dim",
+      "width": 14
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "r1",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        540
+       ],
+       [
+        820,
+        360
+       ],
+       [
+        1180,
+        360
+       ]
+      ],
+      "color": 1,
+      "width": 14
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "r2",
+      "type": "line",
+      "pts": [
+       [
+        560,
+        540
+       ],
+       [
+        820,
+        730
+       ],
+       [
+        1180,
+        730
+       ]
+      ],
+      "color": 2,
+      "width": 14
+     }
+    ],
+    [
+     0.35,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1360,
+      "y": 360,
+      "size": 200,
+      "color": 1,
+      "label": "authority"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "k",
+      "type": "icon",
+      "name": "gavel",
+      "x": 1360,
+      "y": 720,
+      "size": 200,
+      "color": 2,
+      "label": "court"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "bar",
+      "type": "icon",
+      "name": "construction",
+      "x": 1000,
+      "y": 730,
+      "size": 180,
+      "color": 4,
+      "over": true
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The Court of Justice takes it away. Both ways are independent and open at the same time.",
+   "cap": "Independent and *in parallel*, C-132/21",
+   "do": [
+    [
+     0.12,
+     "cross",
+     {
+      "id": "bar"
+     }
+    ],
+    [
+     0.2,
+     "rm",
+     {
+      "id": [
+       "bar"
+      ]
+     }
+    ],
+    [
+     0.22,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "r1",
+      "color": 3
+     }
+    ],
+    [
+     0.65,
+     "set",
+     {
+      "id": "r2",
+      "color": 3
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So after four silent months she can sue the authority, and also the firm.",
+   "cap": "She can sue *the authority and the firm*",
+   "gap": 1,
+   "do": [
+    [
+     0.45,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "ea",
+      "type": "text",
+      "text": "78(2)",
+      "x": 960,
+      "y": 330,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "hl",
+     {
+      "id": "k",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "ek",
+      "type": "text",
+      "text": "79",
+      "x": 960,
+      "y": 700,
+      "size": 60,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now an exam case. A woman lives in Austria. The Italian tax authority makes a mistake with her data while it works out her Italian tax. Where can she sue it?",
+   "cap": "She lives in *Austria*, the tax authority is in *Italy*",
+   "head": {
+    "small": "The example",
+    "big": "Austria or Italy?"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "w",
+      "type": "icon",
+      "name": "house",
+      "x": 400,
+      "y": 430,
+      "size": 220,
+      "color": "cyan",
+      "label": "Austria"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "i",
+      "type": "icon",
+      "name": "landmark",
+      "x": 1400,
+      "y": 430,
+      "size": 230,
+      "color": 1,
+      "label": "Italian tax authority"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "d",
+      "type": "icon",
+      "name": "file-warning",
+      "x": 1100,
+      "y": 430,
+      "size": 130,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "q",
+      "type": "text",
+      "text": "sue where?",
+      "x": 900,
+      "y": 760,
+      "size": 80,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Where she lives, says way two. But here's an exception. The controller is a public authority, and it uses its public powers: it sets taxes. Then only its own courts decide.",
+   "cap": "Exception, Art. 79(2): a public authority using *public powers*",
+   "do": [
+    [
+     0.08,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "Austria?",
+      "x": 400,
+      "y": 700,
+      "size": 72,
+      "align": "center",
+      "color": "cyan"
+     }
+    ],
+    [
+     0.36,
+     "set",
+     {
+      "id": "q",
+      "text": "public powers",
+      "color": 1
+     }
+    ],
+    [
+     0.62,
+     "hl",
+     {
+      "id": "i",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.82,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.86,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "only Italy",
+      "x": 1400,
+      "y": 700,
+      "size": 72,
+      "align": "center",
+      "color": 3
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So she must go to an Italian court. With a normal firm, she could have stayed at home.",
+   "cap": "Only *Italian* courts. A firm: also at home",
+   "gap": 1,
+   "do": [
+    [
+     0.3,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.8
+     }
+    ],
+    [
+     0.55,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "n",
+      "type": "text",
+      "text": "a normal firm: also Austria",
+      "x": 900,
+      "y": 850,
+      "size": 58,
+      "align": "center",
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does a complaint always end with a fine? No. If there's a breach, the authority must act, but it chooses the measure.",
+   "cap": "The authority must *act*, but it *chooses* how (C-768/21)",
+   "head": {
+    "small": "The method",
+    "big": "What the authority must do"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "landmark",
+      "x": 400,
+      "y": 470,
+      "size": 240,
+      "color": 1,
+      "label": "authority"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "always a fine",
+      "x": 1130,
+      "y": 360,
+      "size": 72,
+      "align": "center"
+     }
+    ],
+    [
+     0.38,
+     "cross",
+     {
+      "id": "f"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 850.0,
+      "y": 460.0,
+      "w": 560,
+      "h": 120,
+      "value": "must act",
+      "size": 62,
+      "color": 3
+     }
+    ],
+    [
+     0.84,
+     "add",
+     {
+      "id": "c",
+      "type": "box",
+      "x": 790.0,
+      "y": 630.0,
+      "w": 680,
+      "h": 120,
+      "value": "chooses the measure",
+      "size": 60,
+      "color": 0
+     }
+    ],
+    [
+     0.42,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two ways, no order. For a case, write who she goes against, the article, and the place. And always check: is it a public authority with public powers?",
+   "cap": "*Against whom, which article, which place*",
+   "head": {
+    "small": "Remember",
+    "big": "Two ways, no order",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "signpost",
+      "x": 400,
+      "y": 500,
+      "size": 320,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.32,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "authority silent: 78(2)",
+      "x": 780,
+      "y": 420,
+      "size": 66,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "z",
+      "type": "text",
+      "text": "complaint: 77",
+      "x": 780,
+      "y": 300,
+      "size": 66,
+      "align": "left",
+      "color": 1
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "the firm: 79",
+      "x": 780,
+      "y": 540,
+      "size": 66,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "public powers? its own courts",
+      "x": 780,
+      "y": 680,
+      "size": 62,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 1,
+ "notes": {
+  "understand": "Somebody whose data were misused can complain to an authority and go to court. The two ways don't wait for each other.",
+  "remember": [
+   "Complaint, Art. 77: free, where you live, work, or where the breach happened. No news within three months: action against the authority, Art. 78(2).",
+   "Court action against the controller, Art. 79: at its establishment or at your home. Exception: a public authority using public powers, only its own courts.",
+   "Both ways in parallel: C-132/21. The authority must act but chooses the measure: C-768/21."
+  ],
+  "trap": "“First complain, then sue.” There is no such order. Complaint and lawsuit are independent.",
+  "check": {
+   "q": "A man lives in Spain and works in Portugal. A shop with its only establishment in France loses his data. Where can he complain, and where can he sue the shop?",
+   "a": "Complain, **Art. 77**: in **Spain** (home), **Portugal** (work) or **France** (place of the infringement). Sue the shop, **Art. 79**: in **France** (establishment) or **Spain** (home). Portugal is only possible for the complaint."
+  }
+ }
+}

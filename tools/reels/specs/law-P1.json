@@ -1,0 +1,927 @@
+{
+ "id": "law-P1",
+ "course": "law",
+ "topic": "P1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "Privacy, data protection, data security",
+ "part": null,
+ "end": {
+  "small": "Law P1",
+  "big": "Privacy, data protection, data security",
+  "next": "Next: who must follow the GDPR?"
+ },
+ "lines": [
+  {
+   "say": "SafeBox rents out storage rooms. Its customer database is a fortress. Encryption, firewalls, and somebody watching day and night. No hacker gets in. Perfect, isn't it?",
+   "cap": "SafeBox: *perfect locks*",
+   "head": {
+    "small": "The question",
+    "big": "Safe, but is it allowed?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "vault",
+      "x": 960,
+      "y": 480,
+      "size": 340,
+      "color": "cyan",
+      "label": "SafeBox database"
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "file-lock",
+      "x": 420,
+      "y": 370,
+      "size": 170,
+      "color": 0,
+      "label": "encryption"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "brick-wall-shield",
+      "x": 420,
+      "y": 670,
+      "size": 170,
+      "color": 2,
+      "label": "firewall"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "eye",
+      "x": 1500,
+      "y": 370,
+      "size": 170,
+      "color": 1,
+      "label": "watched 24/7"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1500,
+      "y": 660,
+      "size": 150
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Now open the safe. There's a copy of your ID card. And there's the phone number of your mother. Your mother? You only wanted a room for your old bike.",
+   "cap": "Why do they have *your mother's number*?",
+   "gap": 0.8,
+   "do": [
+    [
+     0,
+     "rm",
+     {
+      "id": [
+       "a",
+       "b",
+       "c",
+       "ok"
+      ]
+     }
+    ],
+    [
+     0.05,
+     "move",
+     {
+      "id": "v",
+      "x": 400,
+      "y": 520
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "i",
+      "type": "box",
+      "x": 760,
+      "y": 330,
+      "w": 760,
+      "h": 130,
+      "value": "copy of your ID card",
+      "color": 0,
+      "size": 62
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 760,
+      "y": 510,
+      "w": 760,
+      "h": 130,
+      "value": "your mother's number",
+      "color": 4,
+      "size": 62
+     }
+    ],
+    [
+     0.6,
+     "hl",
+     {
+      "id": "m",
+      "dur": 2
+     }
+    ],
+    [
+     0.62,
+     "bot",
+     {
+      "mood": "wow"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "bi",
+      "type": "icon",
+      "name": "bike",
+      "x": 1140,
+      "y": 760,
+      "size": 170,
+      "color": "dim"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The lock is fine. The problem is what's behind the lock. That's why the law has two different questions, and students mix them up.",
+   "cap": "The lock is fine. *What's inside* is the problem",
+   "gap": 0.8,
+   "do": [
+    [
+     0.02,
+     "add",
+     {
+      "id": "y",
+      "type": "mark",
+      "kind": "yes",
+      "x": 400,
+      "y": 825,
+      "size": 90
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "n1",
+      "type": "mark",
+      "kind": "no",
+      "x": 1600,
+      "y": 395,
+      "size": 100
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "n2",
+      "type": "mark",
+      "kind": "no",
+      "x": 1600,
+      "y": 575,
+      "size": 100
+     }
+    ],
+    [
+     0.75,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Three words. Privacy is the value: what you want to keep for yourself. An illness in the family, for example, or being left alone.",
+   "cap": "*Privacy*: the value",
+   "head": {
+    "small": "The idea",
+    "big": "Value, rules, tools"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.08,
+     "add",
+     {
+      "id": "t",
+      "type": "table",
+      "rows": [
+       [
+        "Word",
+        "What it is",
+        "Example"
+       ],
+       [
+        "privacy",
+        "the value",
+        "an illness in your family"
+       ],
+       [
+        "data protection",
+        "the rules",
+        "a law, a right to a copy"
+       ],
+       [
+        "data security",
+        "the tools",
+        "encryption, backups, login"
+       ]
+      ],
+      "x": 130,
+      "y": 310,
+      "size": 52,
+      "rowh": 125,
+      "colw": [
+       450,
+       320,
+       740
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.2,
+     "set",
+     {
+      "id": "t",
+      "n": 2
+     }
+    ],
+    [
+     0.55,
+     "hl",
+     {
+      "id": "t",
+      "row": 1,
+      "dur": 2
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Data protection is the rules: who may use your data, and what for. For example, a law gives you the right to a copy.",
+   "cap": "*Data protection*: the rules",
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 3
+     }
+    ],
+    [
+     0.4,
+     "hl",
+     {
+      "id": "t",
+      "row": 2,
+      "dur": 2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Data security is the tools. Everything you can buy or install: encryption, backups, a login.",
+   "cap": "*Data security*: the tools",
+   "gap": 0.9,
+   "do": [
+    [
+     0.05,
+     "set",
+     {
+      "id": "t",
+      "n": 4
+     }
+    ],
+    [
+     0.45,
+     "hl",
+     {
+      "id": "t",
+      "row": 3,
+      "dur": 2
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the GDPR, these rules have two sides. The people get rights. The organisations that use their data get responsibilities.",
+   "cap": "People get *rights*, organisations get *responsibilities*",
+   "head": {
+    "small": "The rule",
+    "big": "Rights and responsibilities"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "users",
+      "x": 480,
+      "y": 420,
+      "size": 230,
+      "color": "cyan",
+      "label": "data subjects"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "rights",
+      "x": 480,
+      "y": 720,
+      "size": 96,
+      "color": 3,
+      "align": "center"
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "o",
+      "type": "icon",
+      "name": "building-2",
+      "x": 1330,
+      "y": 420,
+      "size": 230,
+      "color": 2,
+      "label": "controllers, processors"
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "s",
+      "type": "text",
+      "text": "responsibilities",
+      "x": 1330,
+      "y": 720,
+      "size": 96,
+      "color": 4,
+      "align": "center"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So ask in this order. First: may they have these data at all? Only then: how do they keep them safe? The first question is data protection. The second is security.",
+   "cap": "First *whether*, then *how*",
+   "head": {
+    "small": "The method",
+    "big": "First whether, then how"
+   },
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 240,
+      "y": 310,
+      "w": 560,
+      "h": 150,
+      "value": "1.  Whether?",
+      "color": "yellow",
+      "size": 72
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "may they have the data?",
+      "x": 860,
+      "y": 405,
+      "size": 68,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "b",
+      "type": "box",
+      "x": 240,
+      "y": 560,
+      "w": 560,
+      "h": 150,
+      "value": "2.  How?",
+      "color": 0,
+      "size": 72
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "how are they kept safe?",
+      "x": 860,
+      "y": 655,
+      "size": 68,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.7,
+     "hl",
+     {
+      "id": "a",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.88,
+     "hl",
+     {
+      "id": "b",
+      "dur": 1.6
+     }
+    ],
+    [
+     0.6,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Solve SafeBox like in the exam. Is its data security good? Yes. The facts: encryption, firewalls, watched around the clock.",
+   "cap": "(a) Security: *yes*, strong protection",
+   "head": {
+    "small": "The example",
+    "big": "Solve SafeBox"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "vault",
+      "x": 330,
+      "y": 450,
+      "size": 230,
+      "color": "cyan",
+      "label": "SafeBox"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "security",
+      "x": 640,
+      "y": 360,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "ay",
+      "type": "mark",
+      "kind": "yes",
+      "x": 1130,
+      "y": 335,
+      "size": 110
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "encryption, firewall, watched",
+      "x": 640,
+      "y": 460,
+      "size": 56,
+      "color": "dim",
+      "align": "left"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Does it respect data protection? ID copies and your mother's number aren't needed to rent a room. That's too much: data minimisation.",
+   "cap": "(b) Too many data: *data minimisation*",
+   "do": [
+    [
+     0.1,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "data protection",
+      "x": 640,
+      "y": 620,
+      "size": 80,
+      "color": "ink",
+      "align": "left"
+     }
+    ],
+    [
+     0.72,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "too much",
+      "x": 640,
+      "y": 720,
+      "size": 60,
+      "color": 4,
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "It keeps everything for ever: storage limitation. And it tells nobody why: transparency. So the second answer is no.",
+   "cap": "Kept for ever, nobody told: *(b) no*",
+   "gap": 1,
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "for ever",
+      "x": 960,
+      "y": 720,
+      "size": 60,
+      "color": 4,
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b3",
+      "type": "text",
+      "text": "nobody told",
+      "x": 1250,
+      "y": 720,
+      "size": 60,
+      "color": 4,
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "bn",
+      "type": "mark",
+      "kind": "no",
+      "x": 1400,
+      "y": 595,
+      "size": 110
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So this sentence is wrong: it's encrypted, so it's legal. Encryption hides your mother's number from hackers. But SafeBox still has it, without a good reason.",
+   "cap": "“It's encrypted, so it's legal.” *Wrong*",
+   "head": {
+    "small": "Watch out",
+    "big": "Encrypted isn't legal",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "w",
+      "type": "text",
+      "text": "“It's encrypted, so it's legal.”",
+      "x": 900,
+      "y": 370,
+      "size": 84,
+      "color": "ink",
+      "align": "center"
+     }
+    ],
+    [
+     0.32,
+     "cross",
+     {
+      "id": "w"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "m",
+      "type": "box",
+      "x": 180,
+      "y": 560,
+      "w": 760,
+      "h": 130,
+      "value": "your mother's number",
+      "color": 4,
+      "size": 58
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "l",
+      "type": "icon",
+      "name": "lock",
+      "x": 1130,
+      "y": 620,
+      "size": 170,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.75,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "vault",
+      "x": 1440,
+      "y": 620,
+      "size": 190,
+      "color": "dim",
+      "label": "still there"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In the exam, first ask whether they may have the data. Then ask how they protect them. A perfect lock doesn't answer the first question.",
+   "cap": "*Whether* before *how*",
+   "head": {
+    "small": "Remember",
+    "big": "Whether, then how",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "v",
+      "type": "icon",
+      "name": "vault",
+      "x": 420,
+      "y": 500,
+      "size": 320,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "1.  Whether?",
+      "x": 760,
+      "y": 400,
+      "size": 100,
+      "color": "yellow",
+      "align": "left"
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "a1",
+      "type": "text",
+      "text": "data protection",
+      "x": 830,
+      "y": 490,
+      "size": 60,
+      "color": "dim",
+      "align": "left"
+     }
+    ],
+    [
+     0.48,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "2.  How?",
+      "x": 760,
+      "y": 640,
+      "size": 100,
+      "color": 0,
+      "align": "left"
+     }
+    ],
+    [
+     0.55,
+     "add",
+     {
+      "id": "b1",
+      "type": "text",
+      "text": "data security",
+      "x": 830,
+      "y": 730,
+      "size": 60,
+      "color": "dim",
+      "align": "left"
+     }
+    ],
+    [
+     0.85,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "Security keeps strangers out. Data protection first asks whether the organisation itself may have and use the data. Good security can't repair a collection that was never allowed.",
+  "remember": [
+   "Privacy = the value, data protection = the rules, data security = the tools.",
+   "Data protection under the GDPR: rights for data subjects, responsibilities for controllers and processors.",
+   "Security is only one of the principles of data protection."
+  ],
+  "trap": "“The data are encrypted, so everything is legal.” First ask if the data may be collected and kept at all.",
+  "check": {
+   "q": "A language app stores its data on well-protected servers. It also reads the contacts in your phone and keeps them for ever. Is its security good? Does it respect data protection?",
+   "a": "**Security: yes**, the servers are well protected. **Data protection: no.** The contacts aren't needed to learn a language (data minimisation), and nothing should be kept for ever (storage limitation)."
+  }
+ }
+}

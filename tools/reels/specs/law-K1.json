@@ -1,0 +1,1098 @@
+{
+ "id": "law-K1",
+ "course": "law",
+ "topic": "K1",
+ "kit": "math",
+ "voice": "am_adam",
+ "title": "The locked cabinet: special data",
+ "part": null,
+ "end": {
+  "small": "Law K1",
+  "big": "The locked cabinet: special data",
+  "next": "Next: what data reveal"
+ },
+ "lines": [
+  {
+   "say": "Two company canteens count their halal meals. One writes: forty-two today. The other writes every order next to the worker's name. One of them breaks the law. Which one?",
+   "cap": "Two canteens count halal meals. *Which one breaks the law?*",
+   "head": {
+    "small": "The question",
+    "big": "What does a meal tell?"
+   },
+   "do": [
+    [
+     0,
+     "add",
+     {
+      "id": "a",
+      "type": "icon",
+      "name": "utensils",
+      "x": 480,
+      "y": 340,
+      "size": 170,
+      "color": 0,
+      "label": "canteen A"
+     }
+    ],
+    [
+     0.03,
+     "add",
+     {
+      "id": "b",
+      "type": "icon",
+      "name": "utensils",
+      "x": 1290,
+      "y": 340,
+      "size": 170,
+      "color": 2,
+      "label": "canteen B"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "a1",
+      "type": "box",
+      "x": 250.0,
+      "y": 550.0,
+      "w": 460,
+      "h": 120,
+      "value": "halal: 42",
+      "size": 64,
+      "color": 0
+     }
+    ],
+    [
+     0.44,
+     "add",
+     {
+      "id": "b1",
+      "type": "table",
+      "rows": [
+       [
+        "name",
+        "meal"
+       ],
+       [
+        "worker 1",
+        "halal"
+       ],
+       [
+        "worker 2",
+        "halal"
+       ]
+      ],
+      "x": 1010,
+      "y": 530,
+      "size": 48,
+      "rowh": 78,
+      "colw": [
+       300,
+       260
+      ],
+      "n": 1
+     }
+    ],
+    [
+     0.52,
+     "set",
+     {
+      "id": "b1",
+      "n": 2
+     }
+    ],
+    [
+     0.6,
+     "set",
+     {
+      "id": "b1",
+      "n": 3
+     }
+    ],
+    [
+     0.02,
+     "bot",
+     {
+      "mood": "wave"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The second one. A name next to a halal meal says something about a person's religion. And that can be used against people.",
+   "cap": "Name + halal meal = *religion*",
+   "gap": 0.8,
+   "do": [
+    [
+     0.05,
+     "hl",
+     {
+      "id": "b1",
+      "row": 1,
+      "dur": 1.4
+     }
+    ],
+    [
+     0.45,
+     "add",
+     {
+      "id": "r",
+      "type": "text",
+      "text": "religion",
+      "x": 900,
+      "y": 830,
+      "size": 80,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "a",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.55,
+     "set",
+     {
+      "id": "a1",
+      "fade": 0.3
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the law keeps such data in a locked cabinet with eight drawers. Origin. Political opinions. Religion and beliefs. And trade union membership.",
+   "cap": "Eight *special categories*, Art. 9(1)",
+   "head": {
+    "small": "The idea",
+    "big": "A cabinet with eight drawers"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.12,
+     "add",
+     {
+      "id": "cab",
+      "type": "icon",
+      "name": "lock",
+      "x": 855,
+      "y": 520,
+      "size": 300,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.36,
+     "rm",
+     {
+      "id": [
+       "cab"
+      ]
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "d0",
+      "type": "icon",
+      "name": "globe",
+      "x": 330,
+      "y": 370,
+      "size": 170,
+      "color": 0,
+      "label": "origin"
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "d1",
+      "type": "icon",
+      "name": "vote",
+      "x": 710,
+      "y": 370,
+      "size": 170,
+      "color": 1,
+      "label": "politics"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "d2",
+      "type": "icon",
+      "name": "church",
+      "x": 1090,
+      "y": 370,
+      "size": 170,
+      "color": 2,
+      "label": "belief"
+     }
+    ],
+    [
+     0.85,
+     "add",
+     {
+      "id": "d3",
+      "type": "icon",
+      "name": "handshake",
+      "x": 1470,
+      "y": 370,
+      "size": 170,
+      "color": 3,
+      "label": "trade union"
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Genetic data. Biometric data that identify you, like an iris scan. Health. And sex life or sexual orientation. That's all eight.",
+   "cap": "Genes, *biometrics*, health, sex life or orientation",
+   "gap": 0.9,
+   "do": [
+    [
+     0.03,
+     "add",
+     {
+      "id": "d4",
+      "type": "icon",
+      "name": "dna",
+      "x": 330,
+      "y": 670,
+      "size": 170,
+      "color": 4,
+      "label": "genes"
+     }
+    ],
+    [
+     0.18,
+     "add",
+     {
+      "id": "d5",
+      "type": "icon",
+      "name": "fingerprint",
+      "x": 710,
+      "y": 670,
+      "size": 170,
+      "color": "yellow",
+      "label": "body scan"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "d6",
+      "type": "icon",
+      "name": "heart-pulse",
+      "x": 1090,
+      "y": 670,
+      "size": 170,
+      "color": "cyan",
+      "label": "health"
+     }
+    ],
+    [
+     0.64,
+     "add",
+     {
+      "id": "d7",
+      "type": "icon",
+      "name": "venus-and-mars",
+      "x": 1470,
+      "y": 670,
+      "size": 170,
+      "color": 1,
+      "label": "sex life"
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The cabinet has two locks. Lock one: a basis from Article six, as always. Lock two: an exception from Article nine, two. Without both, using these data is forbidden.",
+   "cap": "*Art. 6* and *Art. 9(2)*: you need both",
+   "head": {
+    "small": "The rule",
+    "big": "Two locks, not one"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "archive",
+      "x": 400,
+      "y": 500,
+      "size": 320,
+      "color": "cyan"
+     }
+    ],
+    [
+     0.22,
+     "add",
+     {
+      "id": "l1",
+      "type": "icon",
+      "name": "lock",
+      "x": 830,
+      "y": 370,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.26,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "Art. 6: a basis",
+      "x": 950,
+      "y": 395,
+      "size": 68,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.5,
+     "add",
+     {
+      "id": "l2",
+      "type": "icon",
+      "name": "lock",
+      "x": 830,
+      "y": 640,
+      "size": 150,
+      "color": 2
+     }
+    ],
+    [
+     0.54,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "Art. 9(2): an exception",
+      "x": 950,
+      "y": 665,
+      "size": 68,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.85,
+     "hl",
+     {
+      "id": "c",
+      "dur": 1.5
+     }
+    ],
+    [
+     0.86,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "There are ten exceptions. These help most often. Explicit consent. A law about work and social security. A life in danger, and the person can't answer.",
+   "cap": "Ten *exceptions* in Art. 9(2)",
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "ten",
+      "type": "text",
+      "text": "10 exceptions, Art. 9(2)",
+      "x": 910,
+      "y": 860,
+      "size": 54,
+      "align": "center",
+      "color": "dim"
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e0",
+      "type": "box",
+      "x": 130,
+      "y": 260,
+      "w": 740,
+      "h": 150,
+      "value": "explicit consent",
+      "size": 54,
+      "color": 0
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "e1",
+      "type": "box",
+      "x": 910,
+      "y": 260,
+      "w": 740,
+      "h": 150,
+      "value": "work and social law",
+      "size": 54,
+      "color": 1
+     }
+    ],
+    [
+     0.74,
+     "add",
+     {
+      "id": "e2",
+      "type": "box",
+      "x": 130,
+      "y": 450,
+      "w": 740,
+      "h": 150,
+      "value": "life in danger, can't answer",
+      "size": 54,
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "write"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Data the person made public. Health care. Or a law, for an important public interest.",
+   "cap": "Made public, health care, *a law*",
+   "gap": 1,
+   "do": [
+    [
+     0.04,
+     "add",
+     {
+      "id": "e3",
+      "type": "box",
+      "x": 910,
+      "y": 450,
+      "w": 740,
+      "h": 150,
+      "value": "made public by the person",
+      "size": 54,
+      "color": 2
+     }
+    ],
+    [
+     0.4,
+     "add",
+     {
+      "id": "e4",
+      "type": "box",
+      "x": 130,
+      "y": 640,
+      "w": 740,
+      "h": 150,
+      "value": "health care",
+      "size": 54,
+      "color": 3
+     }
+    ],
+    [
+     0.58,
+     "add",
+     {
+      "id": "e5",
+      "type": "box",
+      "x": 910,
+      "y": 640,
+      "w": 740,
+      "h": 150,
+      "value": "a law, public interest",
+      "size": 54,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.8,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "An exam case. A manager notes: this worker joined the strike on the twelfth of March. Later he uses that note to decide about promotions.",
+   "cap": "“Joined strike on 12 March”, used for *promotions*",
+   "head": {
+    "small": "The example",
+    "big": "The strike note"
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.1,
+     "add",
+     {
+      "id": "m",
+      "type": "icon",
+      "name": "user-round-pen",
+      "x": 380,
+      "y": 420,
+      "size": 210,
+      "color": "cyan",
+      "label": "manager"
+     }
+    ],
+    [
+     0.24,
+     "add",
+     {
+      "id": "n",
+      "type": "box",
+      "x": 590.0,
+      "y": 355.0,
+      "w": 480,
+      "h": 130,
+      "value": "strike, 12 March",
+      "size": 58,
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "move",
+     {
+      "id": "n",
+      "x": 800
+     }
+    ],
+    [
+     0.8,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "trending-up",
+      "x": 1430,
+      "y": 420,
+      "size": 200,
+      "color": 3,
+      "label": "promotion"
+     }
+    ],
+    [
+     0.88,
+     "bot",
+     {
+      "mood": "think"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Pip says: a company needs to know its people. That's a legitimate interest, Article six. Finished! Not so fast. That opens only lock one.",
+   "cap": "Art. 6 alone opens only *lock one*",
+   "do": [
+    [
+     0.12,
+     "add",
+     {
+      "id": "l1",
+      "type": "icon",
+      "name": "lock-open",
+      "x": 480,
+      "y": 700,
+      "size": 150,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "Art. 6?",
+      "x": 600,
+      "y": 725,
+      "size": 68,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "l2",
+      "type": "icon",
+      "name": "lock",
+      "x": 1080,
+      "y": 700,
+      "size": 150,
+      "color": 4
+     }
+    ],
+    [
+     0.66,
+     "add",
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "Art. 9(2)?",
+      "x": 1200,
+      "y": 725,
+      "size": 68,
+      "align": "left",
+      "color": 4
+     }
+    ],
+    [
+     0.1,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ],
+    [
+     0.64,
+     "bot",
+     {
+      "mood": "worried"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A strike shows trade union activity. That's drawer four. Is there an exception? The worker never agreed, no law asks for this note, and nobody made it public. So it's forbidden.",
+   "cap": "Trade union, no exception: *forbidden*, Art. 9(1)",
+   "gap": 1,
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": [
+       "n"
+      ]
+     }
+    ],
+    [
+     0.02,
+     "add",
+     {
+      "id": "d3",
+      "type": "icon",
+      "name": "handshake",
+      "x": 400,
+      "y": 420,
+      "size": 210,
+      "color": 3,
+      "label": "trade union"
+     }
+    ],
+    [
+     0.36,
+     "add",
+     {
+      "id": "a",
+      "type": "text",
+      "text": "explicit consent?",
+      "x": 330,
+      "y": 690,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.44,
+     "cross",
+     {
+      "id": "a"
+     }
+    ],
+    [
+     0.52,
+     "add",
+     {
+      "id": "b",
+      "type": "text",
+      "text": "a law?",
+      "x": 910,
+      "y": 690,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.6,
+     "cross",
+     {
+      "id": "b"
+     }
+    ],
+    [
+     0.7,
+     "add",
+     {
+      "id": "c",
+      "type": "text",
+      "text": "made public?",
+      "x": 1190,
+      "y": 690,
+      "size": 60,
+      "align": "left"
+     }
+    ],
+    [
+     0.78,
+     "cross",
+     {
+      "id": "c"
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "f",
+      "type": "text",
+      "text": "forbidden, Art. 9(1)",
+      "x": 900,
+      "y": 830,
+      "size": 72,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.9,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Two traps. A normal staff photo isn't in the cabinet. Only face recognition makes it biometric.",
+   "cap": "A photo becomes biometric only with *face recognition*",
+   "head": {
+    "small": "Watch out",
+    "big": "Not everything is a drawer",
+    "color": 4
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.15,
+     "add",
+     {
+      "id": "p",
+      "type": "icon",
+      "name": "image",
+      "x": 330,
+      "y": 390,
+      "size": 190,
+      "color": "cyan",
+      "label": "photo"
+     }
+    ],
+    [
+     0.6,
+     "add",
+     {
+      "id": "s",
+      "type": "icon",
+      "name": "scan-face",
+      "x": 760,
+      "y": 390,
+      "size": 190,
+      "color": 4,
+      "label": "face recognition"
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "ar",
+      "type": "arrow",
+      "from": [
+       470,
+       390
+      ],
+      "to": [
+       620,
+       390
+      ],
+      "color": "dim",
+      "width": 8
+     }
+    ],
+    [
+     0.82,
+     "add",
+     {
+      "id": "s2",
+      "type": "text",
+      "text": "biometric, Art. 9",
+      "x": 1230,
+      "y": 410,
+      "size": 62,
+      "align": "center",
+      "color": 4
+     }
+    ],
+    [
+     0.4,
+     "bot",
+     {
+      "mood": "point"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And criminal records have their own rule, Article ten: only under official authority, or when a law allows it.",
+   "cap": "Criminal data: *Art. 10*",
+   "do": [
+    [
+     0.05,
+     "add",
+     {
+      "id": "c",
+      "type": "icon",
+      "name": "gavel",
+      "x": 330,
+      "y": 700,
+      "size": 170,
+      "color": 1,
+      "label": "crime"
+     }
+    ],
+    [
+     0.42,
+     "add",
+     {
+      "id": "c2",
+      "type": "text",
+      "text": "Art. 10",
+      "x": 640,
+      "y": 720,
+      "size": 72,
+      "align": "center",
+      "color": "yellow"
+     }
+    ],
+    [
+     0.62,
+     "add",
+     {
+      "id": "c3",
+      "type": "text",
+      "text": "authority or a law",
+      "x": 1150,
+      "y": 720,
+      "size": 62,
+      "align": "center"
+     }
+    ],
+    [
+     0.7,
+     "bot",
+     {
+      "mood": "nod"
+     }
+    ]
+   ]
+  },
+  {
+   "say": "And the canteens? The first one has only a number, no person. That's fine. For every case ask three things: which drawer, which basis, which exception?",
+   "cap": "*Drawer, basis, exception*",
+   "head": {
+    "small": "Remember",
+    "big": "Three questions",
+    "color": 3
+   },
+   "do": [
+    [
+     0,
+     "clear",
+     {
+      "keep": []
+     }
+    ],
+    [
+     0.05,
+     "add",
+     {
+      "id": "a",
+      "type": "box",
+      "x": 210.0,
+      "y": 355.0,
+      "w": 420,
+      "h": 130,
+      "value": "halal: 42",
+      "size": 68,
+      "color": 0
+     }
+    ],
+    [
+     0.3,
+     "add",
+     {
+      "id": "ok",
+      "type": "mark",
+      "kind": "yes",
+      "x": 420,
+      "y": 620,
+      "size": 120
+     }
+    ],
+    [
+     0.68,
+     "add",
+     {
+      "id": "q1",
+      "type": "text",
+      "text": "1.  which drawer? Art. 9(1)",
+      "x": 760,
+      "y": 400,
+      "size": 66,
+      "align": "left"
+     }
+    ],
+    [
+     0.78,
+     "add",
+     {
+      "id": "q2",
+      "type": "text",
+      "text": "2.  which basis? Art. 6",
+      "x": 760,
+      "y": 550,
+      "size": 66,
+      "align": "left",
+      "color": 0
+     }
+    ],
+    [
+     0.88,
+     "add",
+     {
+      "id": "q3",
+      "type": "text",
+      "text": "3.  which exception? Art. 9(2)",
+      "x": 760,
+      "y": 700,
+      "size": 66,
+      "align": "left",
+      "color": 2
+     }
+    ],
+    [
+     0.92,
+     "bot",
+     {
+      "mood": "cheer"
+     }
+    ]
+   ]
+  }
+ ],
+ "poster": 2,
+ "notes": {
+  "understand": "Some data can easily be used against people, so their use is forbidden from the start. It becomes possible only when a listed exception fits, and a normal basis is needed as well.",
+  "remember": [
+   "Art. 9(1), eight categories: origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data for identification, health, sex life or orientation.",
+   "You need both: a basis (Art. 6) and one of the ten exceptions (Art. 9(2)).",
+   "Criminal convictions and offences: Art. 10, only under official authority or a law with safeguards."
+  ],
+  "trap": "Stopping after Art. 6. “We have a legitimate interest” never opens special categories: it isn't one of the exceptions in Art. 9(2).",
+  "check": {
+   "q": "An office opens its doors only with fingerprints. Employees sign a consent form, and there's no other way in. Allowed under Art. 9?",
+   "a": "**No.** Fingerprints used to identify people are **biometric data**. The exception would be explicit consent, **Art. 9(2)(a)**, but without an alternative, and with the employer's power, it isn't freely given. Offering a card as well would help."
+  }
+ }
+}
