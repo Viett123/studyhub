@@ -6,7 +6,9 @@ The online site loads its videos from Cloudflare Pages: project `studyhub-videos
 - `ca-ULT.mp4` (34 MB) stays on GitHub: the limit is 25 MB per file.
 
 ## New videos
-1. Copy the new .mp4 and .jpg from `content/media/reels` into `_old/cloudflare-videos/reels`.
-2. Cloudflare: Workers & Pages > studyhub-videos > Create a new deployment > drag in the WHOLE folder (a deployment is always the complete set).
-3. Check one new video on the address, then push the site.
+1. Put the .mp4 and .jpg into `content/media/reels`, register them, commit.
+2. Double-click `publish.bat`. It fills the upload folder, asks the live address which videos are missing (by size), uploads with Cloudflare's tool (wrangler, login in the browser the first time), checks them online, then runs `git push`.
+3. By hand, if that fails: Cloudflare > Workers & Pages > studyhub-videos > Create a new deployment > drag in the WHOLE folder (an upload is always the complete set).
+
+Always keep every video on the laptop, in `content/media/reels` and in the upload folder. When the videos leave GitHub, use `git rm --cached`, never delete the files.
 Creating a project again: use "Continue to Pages", not "Upload your static files" (that makes a Worker and ignores `_worker.js`).
