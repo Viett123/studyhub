@@ -1,3 +1,4 @@
+import { media, poster, withCopy } from '../lib/media';
 import { useEffect, useRef, useState } from 'react';
 
 export interface Review { src: string; title: string; note?: string; chapters: [number, string][] }
@@ -14,7 +15,7 @@ export function ReviewVideo({ id, review }: { id: string; review: Review }) {
     <section className="rv" aria-label={review.title}>
       <div className="rv-head"><h2>{review.title}</h2>{review.note && <p>{review.note}</p>}</div>
       <div className="rv-body">
-        <video ref={ref} controls playsInline preload="metadata" poster={review.src.replace(/\.mp4$/, '.jpg')} src={review.src}
+        <video ref={ref} controls playsInline preload="metadata" poster={poster(review.src)} src={media(review.src)} onError={withCopy(review.src)}
           onLoadedMetadata={e => { const v = e.currentTarget; if (saved.current && saved.current < v.duration - 5) v.currentTime = saved.current; }}
           onTimeUpdate={e => { const s = e.currentTarget.currentTime; setT(s); try { localStorage.setItem(key, String(Math.floor(s))); } catch { /* ignore */ } }} />
         <ol className="rv-ch">{review.chapters.map(([s, n], i) => (

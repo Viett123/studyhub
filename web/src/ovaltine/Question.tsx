@@ -1,3 +1,4 @@
+import { media, poster, withCopy } from '../lib/media';
 import { Sheet } from './Sheet';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Answer, givenText } from './Answer';
@@ -40,7 +41,7 @@ export function Aids({ deck, q, course, on, lead }: { deck: Deck; q: Q; course: 
   if (!on || (!vid && !mv)) return null;
   const b = (k: 'v' | 'm', l: string) => <button type="button" className={'btn sm' + (open === k ? ' on' : '')} aria-expanded={open === k} onClick={() => setOpen(open === k ? '' : k)}>{l}</button>;
   return <section className={'ov-aids' + (lead ? ' lead' : '')}>{lead && <p>{lead}</p>}<div className="ov-do">{vid && b('v', 'Watch: ' + vid.v.title)}{mv && b('m', 'See it move: ' + MOVES[mv].name)}</div>
-    {open === 'v' && vid && <div className="ov-vid ov-in"><video controls autoPlay playsInline src={vid.v.src} poster={vid.v.src.replace(/\.mp4$/, '.jpg')} /><a href={href(`/c/${course}/t/${vid.t.id}`)}>Open the whole lesson</a></div>}
+    {open === 'v' && vid && <div className="ov-vid ov-in"><video controls autoPlay playsInline src={media(vid.v.src)} poster={poster(vid.v.src)} onError={withCopy(vid.v.src)} /><a href={href(`/c/${course}/t/${vid.t.id}`)}>Open the whole lesson</a></div>}
     {open === 'm' && mv && <div className="ov-in"><Move id={mv} /></div>}</section>;
 }
 

@@ -1,3 +1,4 @@
+import { media, poster, withCopy } from '../lib/media';
 import { useEffect, useRef, useState } from 'react';
 import type { Course, Micro, Topic } from '../lib/types';
 import { href, go } from '../lib/router';
@@ -33,7 +34,7 @@ export function Player({ course, v, onEnd, auto }: { course: string; v: Micro; o
   };
   const jump = (t: number) => { const x = vid.current; if (!x) return; setStop(null); x.currentTime = t; x.play().catch(() => { }); };
   const seen = () => { if (done.current) return; done.current = true; update(s => { (s.watched ||= {})[tkey(course, v.id)] = Date.now(); }); };
-  return <div className="vbox"><div className="vwrap"><video ref={vid} key={v.src} controls playsInline autoPlay={auto} preload="none" poster={v.src.replace(/\.mp4$/, '.jpg')} src={v.src}
+  return <div className="vbox"><div className="vwrap"><video ref={vid} key={v.src} controls playsInline autoPlay={auto} preload="none" poster={poster(v.src)} src={media(v.src)} onError={withCopy(v.src)}
     onTimeUpdate={e => { const x = e.currentTarget; tick(x); if (x.duration && x.currentTime > x.duration * .85) seen(); }} onEnded={() => { seen(); onEnd?.(); }} />
     {stop != null && v.ask?.[stop] && <Stop key={stop} a={v.ask[stop]} go={() => { setStop(null); vid.current?.play().catch(() => { }); }} />}</div>
     {v.ch && v.ch.length > 1 && <ol className="vch" aria-label="Parts of this video">{v.ch.map(([t, n], k) => <li key={k}><button className={k === part ? 'on' : ''} onClick={() => jump(t)}><small>{mmss(t)}</small><F s={n} /></button></li>)}</ol>}
