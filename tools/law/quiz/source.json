@@ -1,0 +1,2643 @@
+{
+ "Demo_Test.txt": [
+  {
+   "q": "SCENARIO: MekongMart is an online marketplace based in Singapore. It has no office in Vietnam but serves many Vietnamese buyers and records which products each of them views and for how long. MekongMart also receives customer data from a German partner. The two companies have agreed to use the EU standard contractual clauses. QUESTION: How is the tracking of individual buyers’ viewing behaviour classified under the two systems?",
+   "o": [
+    "Ordinary data in Vietnam, but a special category of data under the GDPR",
+    "Sensitive data in Vietnam, but usually ordinary personal data under the GDPR",
+    "Not personal data under either system, because it concerns products and not people",
+    "Sensitive data under both systems, because all tracking is a special category"
+   ],
+   "fb": "The correct answer is: Sensitive data in Vietnam, but usually ordinary personal data under the GDPR",
+   "st": "Correct"
+  },
+  {
+   "q": "During an impact assessment the data protection officer advises against the project. Who takes the final decision?",
+   "o": [
+    "The controller’s management, which records its reasons",
+    "The IT department, since it will have to operate the system",
+    "The data protection officer, whose advice is legally binding",
+    "The people affected, by means of a majority vote"
+   ],
+   "fb": "The correct answer is: The controller’s management, which records its reasons",
+   "st": "Correct"
+  },
+  {
+   "q": "To cut costs, a Dutch company moves the monthly payroll of all its staff to a provider in a country without adequacy. It relies on the derogation for contracts with the employees. This is:",
+   "o": [
+    "wrong, because derogations may be used only by public authorities",
+    "right, because each employee will benefit from lower administrative costs",
+    "wrong, because regular outsourcing is a business choice, not a necessity",
+    "right, because an employment contract cannot exist without the payment of wages"
+   ],
+   "fb": "The correct answer is: wrong, because regular outsourcing is a business choice, not a necessity",
+   "st": "Correct"
+  },
+  {
+   "q": "A parish keeps a register of its members for its own religious activities and never passes it on. A former member says that such a register is illegal without written consent. Which argument BEST defends the parish?",
+   "o": [
+    "Religious organisations are not subject to the GDPR, because freedom of religion prevails over data protection in every case",
+    "A not-for-profit religious body may process data of its members and former members internally, with safeguards",
+    "Membership of a parish is known to the neighbours, so it has manifestly been made public by each member",
+    "Religious belief is a private matter and is therefore not one of the special categories of personal data"
+   ],
+   "fb": "The correct answer is: A not-for-profit religious body may process data of its members and former members internally, with safeguards",
+   "st": "Correct"
+  },
+  {
+   "q": "A politician announces her party membership at a public rally. A data company then uses the information to build and sell a profile of her. Which view is the most accurate?",
+   "o": [
+    "The use is prohibited, since political opinions may not be processed",
+    "The use depends only on whether the company attended the rally itself",
+    "The use is free, since the information has lost its protection for good",
+    "The prohibition may be lifted, but a lawful basis is still needed"
+   ],
+   "fb": "The correct answer is: The prohibition may be lifted, but a lawful basis is still needed",
+   "st": "Correct"
+  },
+  {
+   "q": "A manager says: “Data protection is only another word for IT security.” What is the best correction?",
+   "o": [
+    "The two are the same, since a secure system is a lawful one",
+    "Data protection concerns only government bodies, not companies",
+    "IT security concerns people, while data protection concerns systems",
+    "Security is one part; people’s rights and lawful use also matter"
+   ],
+   "fb": "The correct answer is: Security is one part; people’s rights and lawful use also matter",
+   "st": "Incorrect"
+  },
+  {
+   "q": "SCENARIO: EduWatch supplies software for online examinations to a university in Ireland. The webcam records the student during the examination. In addition, a program converts the student’s face into a digital template and compares it with a stored template in order to confirm identity. The university has not yet decided whether to use the second function. QUESTION: How should the two functions be classified?",
+   "o": [
+    "Neither is biometric, because the students are known to the university anyway",
+    "Only the face comparison involves biometric data used for identification",
+    "Both are biometric, because each of them captures an image of the student’s face",
+    "Only the webcam recording is biometric, because it lasts for the whole examination"
+   ],
+   "fb": "The correct answer is: Only the face comparison involves biometric data used for identification",
+   "st": "Correct"
+  },
+  {
+   "q": "How does the reach of Vietnam’s law over foreign companies differ from that of the GDPR?",
+   "o": [
+    "It looks at whose data are processed, without a targeting test",
+    "It copies the targeting test of the GDPR without any change",
+    "It applies only where the company has opened an office in Vietnam",
+    "It applies only where the company’s servers are located in Vietnam"
+   ],
+   "fb": "The correct answer is: It looks at whose data are processed, without a targeting test",
+   "st": "Correct"
+  },
+  {
+   "q": "SCENARIO: EduWatch supplies software for online examinations to a university in Ireland. The webcam records the student during the examination. In addition, a program converts the student’s face into a digital template and compares it with a stored template in order to confirm identity. The university has not yet decided whether to use the second function. QUESTION: In the necessity part of the impact assessment, which question matters most?",
+   "o": [
+    "Is the software cheaper than its competitors?",
+    "Would a less intrusive check be sufficient?",
+    "Would the software make staff more productive?",
+    "Do other universities already use the software?"
+   ],
+   "fb": "The correct answer is: Would a less intrusive check be sufficient?",
+   "st": "Correct"
+  },
+  {
+   "q": "A subsidiary with a small turnover breaks the GDPR. Its parent group is very large. Why may the maximum fine be calculated on the group’s turnover?",
+   "o": [
+    "“Undertaking” means the whole economic unit, as in competition law",
+    "A subsidiary has no legal personality and therefore cannot be fined",
+    "A parent company is presumed to have ordered the breach itself",
+    "The turnover of the group replaces the need to prove any infringement"
+   ],
+   "fb": "The correct answer is: “Undertaking” means the whole economic unit, as in competition law",
+   "st": "Correct"
+  },
+  {
+   "q": "A payment service checks transactions for fraud on the basis of its legitimate interests. A customer objects on grounds relating to his situation, but the service continues the checks. Which argument BEST defends the service?",
+   "o": [
+    "The right to object exists only for advertising, so an objection to any other processing has no legal effect whatsoever",
+    "A customer who objects can simply close his account, which means that he has no real interest worth protecting",
+    "The checks are made by a computer and not by a person, so the customer’s privacy is not affected by them at all",
+    "Preventing fraud is a compelling ground which, on a documented assessment, outweighs this customer’s interests"
+   ],
+   "fb": "The correct answer is: Preventing fraud is a compelling ground which, on a documented assessment, outweighs this customer’s interests",
+   "st": "Correct"
+  },
+  {
+   "q": "A bank wants to use data for a new purpose without new consent. Which question is most relevant to whether the new purpose is compatible?",
+   "o": [
+    "Would customers expect this use, given why the data were collected?",
+    "Would the new use bring the bank a higher income than the original one?",
+    "Have other banks in the same country already begun to do the same?",
+    "Are the data stored in the same computer system as before?"
+   ],
+   "fb": "The correct answer is: Would customers expect this use, given why the data were collected?",
+   "st": "Correct"
+  },
+  {
+   "q": "A city transport authority reads the number plates of cars entering the centre in order to collect a congestion charge laid down in a statute. A driver argues that he never gave consent. Which argument BEST defends the authority?",
+   "o": [
+    "The processing is necessary for a public task that is laid down by law, and data of paid journeys are quickly deleted",
+    "Public authorities may process any data they regard as useful, because they always act in the general interest of citizens",
+    "Number plates are visible to everyone on the street, so reading them does not count as the processing of personal data",
+    "By driving into the centre the motorist has entered into a contract with the city and has accepted all of its conditions"
+   ],
+   "fb": "The correct answer is: The processing is necessary for a public task that is laid down by law, and data of paid journeys are quickly deleted",
+   "st": "Correct"
+  },
+  {
+   "q": "A developer builds an app for a bank and later shows real customer records from the project to other clients, although the agreement forbade this. Which legal risk is illustrated most directly?",
+   "o": [
+    "Strategic risk, because a new law has changed the business model",
+    "No legal risk, because the developer already had access to the records",
+    "Intellectual property risk, because the source code of the app was copied",
+    "Contractual risk, because agreed limits on data use were ignored"
+   ],
+   "fb": "The correct answer is: Contractual risk, because agreed limits on data use were ignored",
+   "st": "Correct"
+  },
+  {
+   "q": "What is the main function of compensation under the GDPR?",
+   "o": [
+    "To make good the damage that was suffered",
+    "To replace the fines imposed by the authority",
+    "To finance the work of the supervisory authority",
+    "To punish the controller as severely as possible"
+   ],
+   "fb": "The correct answer is: To make good the damage that was suffered",
+   "st": "Correct"
+  },
+  {
+   "q": "A research team replaces patients’ names by codes and keeps the key in a separate, locked system. Which statement is correct?",
+   "o": [
+    "The data are still personal; the measure is a safeguard",
+    "The measure has no value, since the names could be restored",
+    "The data are anonymous, so the team is free from the GDPR",
+    "The data are personal only for persons outside the team"
+   ],
+   "fb": "The correct answer is: The data are still personal; the measure is a safeguard",
+   "st": "Correct"
+  },
+  {
+   "q": "A company buys an address list from a broker who had stolen it. The company did not know this and has a genuine interest in finding customers. Its use of the list is:",
+   "o": [
+    "unlawful, because a good purpose does not cure the illegal origin",
+    "lawful, because the company has a legitimate interest and acted in good faith",
+    "unlawful, because buying data from another company is prohibited",
+    "lawful, because only the broker who stole the list broke the law"
+   ],
+   "fb": "The correct answer is: unlawful, because a good purpose does not cure the illegal origin",
+   "st": "Correct"
+  },
+  {
+   "q": "SCENARIO: MekongMart is an online marketplace based in Singapore. It has no office in Vietnam but serves many Vietnamese buyers and records which products each of them views and for how long. MekongMart also receives customer data from a German partner. The two companies have agreed to use the EU standard contractual clauses. QUESTION: MekongMart wants to add a clause saying that its duties to the individuals under the standard clauses “apply only if commercially reasonable”. This addition is:",
+   "o": [
+    "allowed, if the German partner informs its customers of the change",
+    "not allowed, because it contradicts the protection given by the clauses",
+    "allowed, because the parties are always free to change any part of their contract",
+    "not allowed, because no extra clause of any kind may ever be added"
+   ],
+   "fb": "The correct answer is: not allowed, because it contradicts the protection given by the clauses",
+   "st": "Correct"
+  },
+  {
+   "q": "A Vietnamese website states: “If you do not reply, we will assume that you agree.” Under Vietnamese law this is:",
+   "o": [
+    "invalid, because consent must always be given on paper",
+    "valid, if the message was sent to the correct address",
+    "invalid, because silence does not amount to consent",
+    "valid, if the data concerned are only basic data"
+   ],
+   "fb": "The correct answer is: invalid, because silence does not amount to consent",
+   "st": "Correct"
+  },
+  {
+   "q": "A tenant asks a landlord to erase all data about unpaid rent, while the landlord is suing her for that rent. The landlord may:",
+   "o": [
+    "keep the data only if the tenant gives her consent",
+    "keep the tenant’s complete file for as long as he likes",
+    "erase the data at once, since erasure requests must be followed",
+    "keep the data that are needed for the legal claim"
+   ],
+   "fb": "The correct answer is: keep the data that are needed for the legal claim",
+   "st": "Correct"
+  },
+  {
+   "q": "How does “explicit” consent for special categories go beyond ordinary consent?",
+   "o": [
+    "It can no longer be withdrawn once the processing has started",
+    "It has to be given again at the beginning of every month",
+    "It requires a document certified by a notary or a public body",
+    "It requires an express statement, not just a clear act"
+   ],
+   "fb": "The correct answer is: It requires an express statement, not just a clear act",
+   "st": "Correct"
+  },
+  {
+   "q": "A Danish clinic sends test results to a laboratory in Norway. Which statement is correct?",
+   "o": [
+    "Standard clauses are needed, because Norway is not an EU member",
+    "No transfer tool is needed, but ordinary GDPR rules apply",
+    "An adequacy decision is needed, because health data are involved",
+    "The GDPR does not apply, because Norway is outside the EU"
+   ],
+   "fb": "The correct answer is: No transfer tool is needed, but ordinary GDPR rules apply",
+   "st": "Correct"
+  },
+  {
+   "q": "SCENARIO: PicShare is a social network established in Belgium. Clara, now an adult, wants the photographs which she posted at the age of thirteen to be erased. PicShare had made the pictures public, and several partner sites have copied them. A consumer association has heard of many similar cases and wishes to take PicShare to court, although no user has asked it to do so. QUESTION: Can the consumer association sue PicShare without a mandate from the users?",
+   "o": [
+    "Only if the supervisory authority has first given its written permission",
+    "Yes, any association may do so in all Member States and claim full damages",
+    "No, court action is reserved for the data subjects themselves in every case",
+    "Only if national law allows it, and not to claim damages for the users"
+   ],
+   "fb": "The correct answer is: Only if national law allows it, and not to claim damages for the users",
+   "st": "Correct"
+  },
+  {
+   "q": "SCENARIO: PicShare is a social network established in Belgium. Clara, now an adult, wants the photographs which she posted at the age of thirteen to be erased. PicShare had made the pictures public, and several partner sites have copied them. A consumer association has heard of many similar cases and wishes to take PicShare to court, although no user has asked it to do so. QUESTION: What must PicShare do if Clara’s request is justified?",
+   "o": [
+    "Erase the photographs and take reasonable steps to inform the partner sites",
+    "Refuse, because Clara agreed to the terms of use at the age of thirteen",
+    "Hide the photographs from strangers but keep them visible for Clara’s own contacts",
+    "Erase the photographs only after all partner sites have done so"
+   ],
+   "fb": "The correct answer is: Erase the photographs and take reasonable steps to inform the partner sites",
+   "st": "Correct"
+  },
+  {
+   "q": "A company completes an impact assessment. After its measures, the remaining risk is medium. It launches the service without consulting the supervisory authority, and a journalist calls this unlawful. Which argument BEST defends the company?",
+   "o": [
+    "The data protection officer has signed the assessment, and this signature replaces the opinion of the authority",
+    "Consultation is purely voluntary, so a company may launch any service whatever level of risk its own impact assessment has shown",
+    "Prior consultation is required only where a high risk remains after the measures, and the assessment shows that this is not so",
+    "The authority can read the company’s privacy notice on its website, and this has the same effect as a formal consultation"
+   ],
+   "fb": "The correct answer is: Prior consultation is required only where a high risk remains after the measures, and the assessment shows that this is not so",
+   "st": "Correct"
+  },
+  {
+   "q": "SCENARIO: ShopSense manages shopping centres in Austria. Sensors register the unique Wi-Fi address of every phone that passes and follow its route from shop to shop. At night, the system produces a map that shows only how many visitors were in each area per hour. The map is all that ShopSense needs to plan cleaning and security. The raw logs are nevertheless kept without any time limit, “in case they become useful”. QUESTION: What is the best legal objection to keeping the raw logs?",
+   "o": [
+    "The logs may be kept only if they are first transferred to a public archive",
+    "The logs may be kept without limit, provided that they are encrypted and locked away",
+    "The logs are lawful, since a shopping centre is a private place",
+    "The purpose is met by the map, so the logs should be erased or anonymised"
+   ],
+   "fb": "The correct answer is: The purpose is met by the map, so the logs should be erased or anonymised",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A video platform for children explains its data use in long legal sentences. Which requirement is missed most clearly?",
+   "o": [
+    "Information must be intelligible for its audience",
+    "Information must be translated into every EU language",
+    "Information must be delivered on paper to each child",
+    "Information must be signed by a lawyer before publication"
+   ],
+   "fb": "The correct answer is: Information must be intelligible for its audience",
+   "st": "Correct"
+  },
+  {
+   "q": "A report on “anonymous” staff health states that, in a team of three people, one has diabetes. Why may this not be truly anonymous?",
+   "o": [
+    "The word “diabetes” is in itself an identifier of a natural person",
+    "A report is anonymous only if every employee has agreed to it",
+    "Colleagues could work out who the person is by reasonable means",
+    "Health data cannot be made anonymous by technical means"
+   ],
+   "fb": "The correct answer is: Colleagues could work out who the person is by reasonable means",
+   "st": "Incorrect"
+  },
+  {
+   "q": "What must a company show in addition to having a genuine interest if it relies on “legitimate interests”?",
+   "o": [
+    "That a supervisory authority has approved the interest in advance",
+    "That the interest is laid down in a law adopted by parliament",
+    "That the processing is necessary and not overridden by people’s rights",
+    "That the people concerned have been offered some form of payment for it"
+   ],
+   "fb": "The correct answer is: That the processing is necessary and not overridden by people’s rights",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A firm respects all the rules, but it has no records, policies or documented decisions. Which principle does it breach?",
+   "o": [
+    "Accountability, because it cannot demonstrate its compliance",
+    "Transparency, because the public has a right to see its internal records",
+    "Accuracy, because its files give an incomplete picture of the firm",
+    "None, because actual compliance is what the GDPR requires"
+   ],
+   "fb": "The correct answer is: Accountability, because it cannot demonstrate its compliance",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A decision is “solely automated” when it is taken:",
+   "o": [
+    "with the help of a computer in some way",
+    "by a private company and not by the state",
+    "without any meaningful human involvement",
+    "without the person having been informed beforehand"
+   ],
+   "fb": "The correct answer is: without any meaningful human involvement",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A hotel guest is found unconscious. The receptionist looks for a contact in the guest’s booking and telephones his wife so that the doctors can learn at once about his illnesses and medicines. The guest later complains about this disclosure. Which argument BEST defends the hotel?",
+   "o": [
+    "The disclosure was necessary to protect the life of a person who could not be asked for consent",
+    "The hotel has a contract with the guest, which allows it to share his data with his relatives whenever it wishes",
+    "The guest had given his wife’s number himself, which counts as consent to any call for any reason",
+    "A husband and wife share all their personal data, so telling one of them about the other is never a disclosure"
+   ],
+   "fb": "The correct answer is: The disclosure was necessary to protect the life of a person who could not be asked for consent",
+   "st": "Incorrect"
+  },
+  {
+   "q": "Which example shows indirect identification?",
+   "o": [
+    "“Mr Karl Berg, born in Vienna” in a hospital file",
+    "“More than half of our customers prefer cash” in a survey",
+    "“The mayor’s youngest son” in a report on a small town",
+    "A passport photograph placed next to its owner’s name"
+   ],
+   "fb": "The correct answer is: “The mayor’s youngest son” in a report on a small town",
+   "st": "Correct"
+  },
+  {
+   "q": "A Spanish company is a party to arbitration in a country without adequacy. It sends its foreign lawyers selected e-mails of two employees who were involved in the dispute. Which argument BEST supports the transfer?",
+   "o": [
+    "The e-mails are necessary to defend a specific legal claim, and only relevant documents were sent",
+    "A company may send its whole e-mail archive abroad, because legal disputes can arise at any moment",
+    "Lawyers are bound by professional secrecy, so data sent to a law firm never count as an international transfer",
+    "Business e-mails belong to the company and do not contain any personal data about the employees who wrote them"
+   ],
+   "fb": "The correct answer is: The e-mails are necessary to defend a specific legal claim, and only relevant documents were sent",
+   "st": "Incorrect"
+  },
+  {
+   "q": "In a socialist rule-of-law state such as Vietnam, which document stands above all other legal documents?",
+   "o": [
+    "The Penal Code",
+    "The Law on Enterprises",
+    "The Constitution",
+    "The Civil Code"
+   ],
+   "fb": "The correct answer is: The Constitution",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A retailer discovers a breach, reports it itself, warns customers at once, resets passwords and cooperates fully. The authority is considering a very high fine. Which argument BEST supports a lower fine?",
+   "o": [
+    "The customers have changed their passwords, so the breach must be treated as if it had never occurred at all",
+    "Self-reporting, rapid mitigation and cooperation are factors which the authority must take into account",
+    "Fines may be imposed only where customers have proved before a court that they lost money",
+    "A company that reports its own breach is protected by law from any kind of fine or corrective order"
+   ],
+   "fb": "The correct answer is: Self-reporting, rapid mitigation and cooperation are factors which the authority must take into account",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A customer asks her bank by e-mail to change the family name on her account. The bank asks for an official document before making the change, and she complains of delay. Which argument BEST defends the bank?",
+   "o": [
+    "Accuracy is the customer’s own responsibility, so a bank is never obliged to change the data which it holds",
+    "The right to rectification covers only spelling mistakes made by the bank and not changes in a customer’s personal life",
+    "A bank may refuse any request sent by e-mail, because the GDPR recognises only requests that are made in person",
+    "The name is legally significant, so the bank may ask for proof and will act without undue delay once it receives it"
+   ],
+   "fb": "The correct answer is: The name is legally significant, so the bank may ask for proof and will act without undue delay once it receives it",
+   "st": "Incorrect"
+  },
+  {
+   "q": "Which project is least likely to require a data protection impact assessment?",
+   "o": [
+    "A bank that rejects loan applications automatically on the basis of a score",
+    "An online magazine that e-mails a daily summary to its subscribers",
+    "A railway company that films all its stations day and night with smart cameras",
+    "A hospital group that combines the genetic data of its patients"
+   ],
+   "fb": "The correct answer is: An online magazine that e-mails a daily summary to its subscribers",
+   "st": "Incorrect"
+  },
+  {
+   "q": "SCENARIO: ShopSense manages shopping centres in Austria. Sensors register the unique Wi-Fi address of every phone that passes and follow its route from shop to shop. At night, the system produces a map that shows only how many visitors were in each area per hour. The map is all that ShopSense needs to plan cleaning and security. The raw logs are nevertheless kept without any time limit, “in case they become useful”. QUESTION: Which statement about ShopSense’s two sets of data is correct?",
+   "o": [
+    "Both sets are personal data, because they come from the same sensors",
+    "The raw logs are personal data; the hourly totals are not",
+    "Neither is personal data, because no names are recorded at any stage",
+    "The hourly totals are personal data; the raw logs are only technical data"
+   ],
+   "fb": "The correct answer is: The raw logs are personal data; the hourly totals are not",
+   "st": "Incorrect"
+  },
+  {
+   "q": "Which of the following can identify a person online even though it contains no name?",
+   "o": [
+    "The name of the company that runs a site",
+    "The average age of a site’s users",
+    "The device number of a mobile phone",
+    "The total number of visits to a site"
+   ],
+   "fb": "The correct answer is: The device number of a mobile phone",
+   "st": "Incorrect"
+  }
+ ],
+ "GDPR_Principles_Quiz_1.txt": [
+  {
+   "q": "28. A company claims a legitimate interest in selling employees’ health data to advertisers. It does not assess the impact on employees or consider alternatives. Is this lawful?",
+   "o": [
+    "No, because a legitimate interest must be balanced against the rights and freedoms of data subjects and be necessary",
+    "Yes, because health data is not personal data",
+    "Yes, because the company has a commercial interest",
+    "No, because only public authorities may use legitimate interests"
+   ],
+   "fb": "The correct answer is: No, because a legitimate interest must be balanced against the rights and freedoms of data subjects and be necessary",
+   "st": "Correct"
+  },
+  {
+   "q": "29. A marketing firm buys a database of 100,000 contacts from a broker. The broker obtained the data by hacking a competitor’s CRM system. The firm does not verify the source and sends promotional messages. What is the correct conclusion?",
+   "o": [
+    "The processing is lawful if the firm has a legitimate business purpose",
+    "The processing is lawful because marketing is a legitimate interest",
+    "The processing is lawful if recipients can unsubscribe",
+    "The processing is unlawful because the data was obtained illegally and the firm did not verify its source"
+   ],
+   "fb": "The correct answer is: The processing is unlawful because the data was obtained illegally and the firm did not verify its source",
+   "st": "Correct"
+  },
+  {
+   "q": "3. Which statement best describes the relationship between lawfulness, fairness and transparency under Article 5(1)(a) GDPR?",
+   "o": [
+    "A controller may choose any one element to satisfy",
+    "Fairness replaces the need for a lawful basis",
+    "Transparency applies only to public authorities",
+    "All three elements must be satisfied together"
+   ],
+   "fb": "The correct answer is: All three elements must be satisfied together",
+   "st": "Correct"
+  },
+  {
+   "q": "30. A fitness app collected health data with explicit consent for fitness tracking. Its policy promised deletion after two years of inactivity, but it kept the data and later sold it to a pharmaceutical company for research. Why is this unlawful?",
+   "o": [
+    "Because the consent had expired, the retention promise was breached, and the new purpose was never consented to",
+    "Because health data can never be processed",
+    "Because pharmaceutical companies cannot receive personal data under any circumstances",
+    "Only because the app did not obtain a contract"
+   ],
+   "fb": "The correct answer is: Because the consent had expired, the retention promise was breached, and the new purpose was never consented to",
+   "st": "Correct"
+  },
+  {
+   "q": "31. A fake loan website collects applicants’ identity and bank details, then uses them to create fraudulent identities and open bank accounts. Which conclusion is correct?",
+   "o": [
+    "The processing is lawful under legitimate interests",
+    "The processing is lawful because applicants submitted the data voluntarily",
+    "The processing is lawful because the website has a privacy policy",
+    "The processing is unlawful because it is part of a criminal scheme"
+   ],
+   "fb": "The correct answer is: The processing is unlawful because it is part of a criminal scheme",
+   "st": "Correct"
+  },
+  {
+   "q": "32. A hacker steals dating-site users’ private messages and threatens to disclose them unless they pay money. Which statement is correct?",
+   "o": [
+    "The processing is lawful because the users chose to use the site",
+    "The processing is unlawful because hacking, disclosure threats and blackmail are unlawful",
+    "The processing is lawful if the hacker deletes the data after payment",
+    "The processing is lawful because the messages were already online"
+   ],
+   "fb": "The correct answer is: The processing is unlawful because hacking, disclosure threats and blackmail are unlawful",
+   "st": "Correct"
+  },
+  {
+   "q": "33. A doctor tells a neighbour, in casual conversation, that a patient is receiving HIV treatment, despite a duty of confidentiality. The patient later suffers stigma and loses her job. Why is the processing unlawful?",
+   "o": [
+    "Because doctors may never process patient data",
+    "Because the neighbour is a data controller",
+    "Because the doctor lacked a lawful basis and breached a duty of confidence",
+    "Because HIV data is not personal data"
+   ],
+   "fb": "The correct answer is: Because the doctor lacked a lawful basis and breached a duty of confidence",
+   "st": "Correct"
+  },
+  {
+   "q": "34. A police officer authorised to access security cameras for serious-crime investigations instead monitors his ex-girlfriend’s movements and saves footage for private viewing. Why is this unlawful?",
+   "o": [
+    "Because he exceeds his legal powers and uses them improperly for a private purpose",
+    "Because camera footage is not personal data",
+    "Because police officers can never access camera footage",
+    "Because he should have obtained consent from the ex-girlfriend"
+   ],
+   "fb": "The correct answer is: Because he exceeds his legal powers and uses them improperly for a private purpose",
+   "st": "Correct"
+  },
+  {
+   "q": "35. A training company photocopies an entire copyrighted book, scans it, and emails it to 500 students while storing their contact details for distribution. Which issue makes the processing unlawful?",
+   "o": [
+    "The students’ email addresses are not personal data",
+    "The company should have relied on vital interests",
+    "A breach of copyright, alongside possible issues with the personal data processing",
+    "Copyright law prevents all use of student data"
+   ],
+   "fb": "The correct answer is: A breach of copyright, alongside possible issues with the personal data processing",
+   "st": "Correct"
+  },
+  {
+   "q": "36. An IT contractor is contractually prohibited from retaining or sharing a bank’s customer data after developing an app. It keeps a copy of 10,000 customer records to demonstrate the product to prospective clients. Why is this unlawful?",
+   "o": [
+    "Because banks must always share customer data with contractors",
+    "Because contractual restrictions cannot apply to personal data",
+    "Because the contractor has a legitimate interest in demonstrating its product",
+    "Because it breaches an enforceable contractual agreement and processes data beyond the agreed purpose"
+   ],
+   "fb": "The correct answer is: Because it breaches an enforceable contractual agreement and processes data beyond the agreed purpose",
+   "st": "Correct"
+  },
+  {
+   "q": "37. A telecom company retains full call histories of five million customers for five years although industry rules permit retention for only six months absent a law-enforcement request. Why is this unlawful?",
+   "o": [
+    "Because telecom companies may never store call data",
+    "Because call logs are not personal data",
+    "Because it breaches industry-specific legislation or regulations",
+    "Because the company should have obtained consent from every caller"
+   ],
+   "fb": "The correct answer is: Because it breaches industry-specific legislation or regulations",
+   "st": "Correct"
+  },
+  {
+   "q": "38. A government requires intelligence agencies to collect and store all citizens’ phone, internet, location and email data for two years, without individualised suspicion or judicial authorisation. Why may this be unlawful?",
+   "o": [
+    "Because citizens were not asked for consent",
+    "Because mass surveillance is always permitted for security",
+    "Because the interference may breach the European Convention on Human Rights as unnecessary and disproportionate",
+    "Because the ECHR prohibits all government data processing"
+   ],
+   "fb": "The correct answer is: Because the interference may breach the European Convention on Human Rights as unnecessary and disproportionate",
+   "st": "Correct"
+  },
+  {
+   "q": "39. After unlawfully processing a person’s data, a company later identifies a valid lawful basis and continues processing. Can this cure the earlier unlawfulness?",
+   "o": [
+    "Yes, if the company updates its privacy notice",
+    "Yes, if the person does not complain",
+    "No; the controller cannot cure an earlier breach simply by finding a lawful basis afterwards",
+    "Yes, because a lawful basis can be added at any time"
+   ],
+   "fb": "The correct answer is: No; the controller cannot cure an earlier breach simply by finding a lawful basis afterwards",
+   "st": "Correct"
+  },
+  {
+   "q": "4. Which of the following can constitute valid GDPR consent?",
+   "o": [
+    "Continued use of a website",
+    "A pre-ticked box in an online form",
+    "Silence after receiving a privacy notice",
+    "A clear affirmative action, such as ticking an unticked box"
+   ],
+   "fb": "The correct answer is: A clear affirmative action, such as ticking an unticked box",
+   "st": "Correct"
+  },
+  {
+   "q": "40. A person’s data has been processed unlawfully. Which rights may follow automatically from that unlawfulness?",
+   "o": [
+    "Only the right to access the data",
+    "No rights arise unless a court orders them",
+    "The right to erasure and, alternatively, the right to restriction of processing",
+    "Only the right to receive compensation"
+   ],
+   "fb": "The correct answer is: The right to erasure and, alternatively, the right to restriction of processing",
+   "st": "Correct"
+  },
+  {
+   "q": "5. Which element of valid consent requires that the individual has a genuine and voluntary choice?",
+   "o": [
+    "Unambiguous",
+    "Documented",
+    "Freely given",
+    "Specific"
+   ],
+   "fb": "The correct answer is: Freely given",
+   "st": "Correct"
+  },
+  {
+   "q": "6. For consent to be informed, the data subject must be told, among other matters, that:",
+   "o": [
+    "Consent may be withdrawn at any time",
+    "Consent applies automatically to all future purposes",
+    "Consent cannot be withdrawn once given",
+    "Withdrawal requires a court order"
+   ],
+   "fb": "The correct answer is: Consent may be withdrawn at any time",
+   "st": "Correct"
+  },
+  {
+   "q": "7. Which lawful basis requires a balancing test between the controller’s interest and the rights and freedoms of the data subject?",
+   "o": [
+    "Legitimate interests",
+    "Vital interests",
+    "Consent",
+    "Legal obligation"
+   ],
+   "fb": "The correct answer is: Legitimate interests",
+   "st": "Correct"
+  },
+  {
+   "q": "8. Which lawful basis is generally reserved for genuine emergencies where processing is necessary to protect someone’s life?",
+   "o": [
+    "Vital interests",
+    "Public task",
+    "Legitimate interests",
+    "Contract"
+   ],
+   "fb": "The correct answer is: Vital interests",
+   "st": "Correct"
+  },
+  {
+   "q": "9. An online shop requires customers to accept marketing emails, transfer of data to non-EU providers, and sharing data with partners in one combined consent box before completing a purchase. What is the main consent problem?",
+   "o": [
+    "The shop has no legal obligation to process orders",
+    "The customers are not data subjects",
+    "The consent is not freely given because it bundles distinct purposes",
+    "Marketing is always prohibited under the GDPR"
+   ],
+   "fb": "The correct answer is: The consent is not freely given because it bundles distinct purposes",
+   "st": "Correct"
+  },
+  {
+   "q": "1. Under Article 6 GDPR, how many lawful bases must a controller satisfy before processing personal data?",
+   "o": [
+    "None, if the data is anonymous",
+    "At least one",
+    "Exactly two",
+    "All six"
+   ],
+   "fb": "The correct answer is: At least one",
+   "st": "Correct"
+  },
+  {
+   "q": "10. A website uses a pre-ticked box stating: “I agree to receive personalised advertisements.” Users who do not change it receive ads. Is this valid consent?",
+   "o": [
+    "No, because consent cannot be inferred from a pre-ticked box",
+    "Yes, because the box is visible",
+    "Yes, because use of the website implies agreement",
+    "No, because advertising requires a contract"
+   ],
+   "fb": "The correct answer is: No, because consent cannot be inferred from a pre-ticked box",
+   "st": "Correct"
+  },
+  {
+   "q": "11. An employer tells staff that they must consent to continuous location tracking or lose access to the staff canteen. Many employees agree because they fear losing a workplace benefit. What is the most likely issue?",
+   "o": [
+    "The consent is not freely given because there is no genuine choice",
+    "The employer has a legal obligation to track staff",
+    "The employer must rely on vital interests",
+    "Location data is not personal data"
+   ],
+   "fb": "The correct answer is: The consent is not freely given because there is no genuine choice",
+   "st": "Correct"
+  },
+  {
+   "q": "12. A fitness app asks users to consent separately to fitness tracking, marketing emails, and sharing data with named research partners. Each request has its own unticked box and can be refused independently. How should this be assessed?",
+   "o": [
+    "Valid only if the app obtains consent from a public authority",
+    "Valid in principle, because the purposes are separated and refusal is possible",
+    "Invalid, because there are too many consent requests",
+    "Invalid, because consent must be written on paper"
+   ],
+   "fb": "The correct answer is: Valid in principle, because the purposes are separated and refusal is possible",
+   "st": "Correct"
+  },
+  {
+   "q": "13. A company collects email addresses for order confirmations but later uses them for political campaigning without fresh consent or another appropriate basis. What is the best conclusion?",
+   "o": [
+    "The company may rely on vital interests",
+    "The new use is unlawful because it exceeds the original specific consent",
+    "The new use is lawful because the emails were already collected",
+    "The company may rely on public task"
+   ],
+   "fb": "The correct answer is: The new use is unlawful because it exceeds the original specific consent",
+   "st": "Correct"
+  },
+  {
+   "q": "14. A user clicks “Accept all cookies” after a clear notice explains that advertising cookies will be used, by whom, and how to withdraw consent. The box is unticked by default. What is the likely status of consent?",
+   "o": [
+    "Invalid because cookies always require a contract",
+    "Invalid because consent must be notarised",
+    "Valid in principle because it is specific, informed and given by clear affirmative action",
+    "Valid because silence is sufficient"
+   ],
+   "fb": "The correct answer is: Valid in principle because it is specific, informed and given by clear affirmative action",
+   "st": "Correct"
+  },
+  {
+   "q": "15. A company’s privacy notice says that consent may be withdrawn only by sending a registered letter and waiting 90 days. What is wrong?",
+   "o": [
+    "The company must obtain consent from the supervisory authority",
+    "Withdrawal is impossible once processing has begun",
+    "Consent withdrawal must be as easy as giving consent",
+    "Nothing; withdrawal may always be made difficult"
+   ],
+   "fb": "The correct answer is: Consent withdrawal must be as easy as giving consent",
+   "st": "Correct"
+  },
+  {
+   "q": "16. A customer buys a laptop online. The retailer processes the customer’s name, delivery address and payment details to fulfil and deliver the order. Which lawful basis is most appropriate?",
+   "o": [
+    "Contract",
+    "Vital interests",
+    "Public task",
+    "Consent"
+   ],
+   "fb": "The correct answer is: Contract",
+   "st": "Correct"
+  },
+  {
+   "q": "17. Before opening a bank account, an applicant provides identity documents so the bank can carry out identity-verification steps at the applicant’s request. Which lawful basis best fits the processing?",
+   "o": [
+    "Legal obligation",
+    "Consent",
+    "Legitimate interests",
+    "Contract / steps at the data subject’s request before entering a contract"
+   ],
+   "fb": "The correct answer is: Contract / steps at the data subject’s request before entering a contract",
+   "st": "Correct"
+  },
+  {
+   "q": "18. A retailer uses customers’ purchase history to send them unsolicited political advertisements. The customers only expected order-related communications. Which lawful basis is least appropriate?",
+   "o": [
+    "Public task, because retailers exercise official authority",
+    "Contract, because the processing is not necessary to perform the purchase contract",
+    "Vital interests, because customers may be interested",
+    "Legal obligation, because retailers must send political adverts"
+   ],
+   "fb": "The correct answer is: Contract, because the processing is not necessary to perform the purchase contract",
+   "st": "Correct"
+  },
+  {
+   "q": "19. A payroll department reports employees’ salary and tax data to the tax authority because tax law requires it. Which lawful basis applies?",
+   "o": [
+    "Legal obligation",
+    "Consent",
+    "Vital interests",
+    "Legitimate interests"
+   ],
+   "fb": "The correct answer is: Legal obligation",
+   "st": "Correct"
+  },
+  {
+   "q": "2. Which of the following is NOT one of the six lawful bases in Article 6 GDPR?",
+   "o": [
+    "Consent",
+    "Contract",
+    "Legal obligation",
+    "Data minimisation"
+   ],
+   "fb": "The correct answer is: Data minimisation",
+   "st": "Correct"
+  },
+  {
+   "q": "20. A company wishes to retain customer transaction records for seven years because financial regulations require it. Employees have not been asked for consent. Is the retention lawful on this basis?",
+   "o": [
+    "Yes, because the company has a legitimate interest",
+    "No, because legal obligations cannot justify processing",
+    "No, because consent is always required",
+    "Yes, if retention is necessary to comply with the legal obligation"
+   ],
+   "fb": "The correct answer is: Yes, if retention is necessary to comply with the legal obligation",
+   "st": "Incorrect"
+  },
+  {
+   "q": "21. A man collapses unconscious in a shopping mall. Paramedics read his medical-alert card to learn about a severe drug allergy and contact his wife. Which lawful basis is most appropriate?",
+   "o": [
+    "Vital interests",
+    "Consent",
+    "Legitimate interests",
+    "Contract"
+   ],
+   "fb": "The correct answer is: Vital interests",
+   "st": "Incorrect"
+  },
+  {
+   "q": "22. A hospital accesses an unconscious patient’s medical records to provide urgent, life-saving treatment. The patient cannot give consent. Which basis is most appropriate?",
+   "o": [
+    "Contract",
+    "Legitimate interests",
+    "Vital interests",
+    "Public task"
+   ],
+   "fb": "The correct answer is: Vital interests",
+   "st": "Correct"
+  },
+  {
+   "q": "23. A government vehicle-registration agency processes driver and vehicle data to perform licensing and road-safety functions assigned to it by legislation. Which lawful basis applies?",
+   "o": [
+    "Vital interests",
+    "Consent",
+    "Public task",
+    "Contract"
+   ],
+   "fb": "The correct answer is: Public task",
+   "st": "Correct"
+  },
+  {
+   "q": "24. A city council processes residents’ data to administer a statutory housing-benefit scheme. The task is established by law and the processing is necessary. Which lawful basis applies?",
+   "o": [
+    "Consent",
+    "Vital interests",
+    "Public task",
+    "Legitimate interests"
+   ],
+   "fb": "The correct answer is: Public task",
+   "st": "Correct"
+  },
+  {
+   "q": "25. A private company decides, without any legal mandate, to collect residents’ data for a general “public benefit” project. Can it rely on public task?",
+   "o": [
+    "Yes, because its purpose is beneficial",
+    "No, because public task requires consent",
+    "No, because the task must be in the public interest or involve official authority and be established by law",
+    "Yes, because all companies exercise public authority"
+   ],
+   "fb": "The correct answer is: No, because the task must be in the public interest or involve official authority and be established by law",
+   "st": "Correct"
+  },
+  {
+   "q": "26. A company installs CCTV in common workplace areas to prevent theft and protect safety. It assesses whether the intrusion is necessary and balances it against employees’ rights. Which lawful basis may be appropriate?",
+   "o": [
+    "Consent",
+    "Legitimate interests",
+    "Vital interests",
+    "Legal obligation"
+   ],
+   "fb": "The correct answer is: Legitimate interests",
+   "st": "Incorrect"
+  },
+  {
+   "q": "27. A news website uses visitors’ browsing data to improve site security and prevent fraudulent accounts. It documents its interest, considers less intrusive alternatives, and offers an opt-out. Which basis may be appropriate?",
+   "o": [
+    "Contract",
+    "Public task",
+    "Vital interests",
+    "Legitimate interests"
+   ],
+   "fb": "The correct answer is: Legitimate interests",
+   "st": "Incorrect"
+  }
+ ],
+ "GDPR_Principles_Quiz_2.txt": [
+  {
+   "q": "A shop states its purpose to customers in clear terms at the start. This helps make the purpose ______.",
+   "o": [
+    "pseudonymised",
+    "accurate",
+    "temporary",
+    "explicit"
+   ],
+   "fb": "The correct answer is: explicit",
+   "st": "Incorrect"
+  },
+  {
+   "q": "An airline collected passenger data to issue tickets. Before reusing it for an unrelated credit-scoring product, it checks whether the reuse is what passengers would reasonably ______.",
+   "o": [
+    "refuse",
+    "forget",
+    "expect",
+    "ignore"
+   ],
+   "fb": "The correct answer is: expect",
+   "st": "Correct"
+  },
+  {
+   "q": "Personal data must be collected for specified, explicit and ______ purposes.",
+   "o": [
+    "optional",
+    "legitimate",
+    "temporary",
+    "commercial"
+   ],
+   "fb": "The correct answer is: legitimate",
+   "st": "Correct"
+  },
+  {
+   "q": "A research team wants to reuse participants' data for further public-interest research without any safeguards. Which statement is correct?",
+   "o": [
+    "The presumption of compatibility applies only if the data is made public.",
+    "The presumption of compatibility still requires appropriate safeguards such as pseudonymisation or anonymisation.",
+    "The presumption of compatibility applies only to commercial research.",
+    "The presumption of compatibility removes the need for any safeguards."
+   ],
+   "fb": "The correct answer is: The presumption of compatibility still requires appropriate safeguards such as pseudonymisation or anonymisation.",
+   "st": "Correct"
+  },
+  {
+   "q": "A company holds the blood groups of all 800 staff, but only 60 do hazardous work. Which statement is correct?",
+   "o": [
+    "Holding blood groups of the other staff is likely excessive and irrelevant.",
+    "Holding every blood group is justified because the staff did not object.",
+    "Holding every blood group is justified because accidents can happen anywhere.",
+    "Holding every blood group is justified if the HR team can access them."
+   ],
+   "fb": "The correct answer is: Holding blood groups of the other staff is likely excessive and irrelevant.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A bank assesses whether a new use of customer data is incompatible. Which statement is INCORRECT?",
+   "o": [
+    "A new purpose is likely incompatible if it is very different from the original.",
+    "A new purpose is likely incompatible if it has an unjustified impact.",
+    "A new purpose is incompatible only if it meets all three descriptions at once.",
+    "A new purpose is likely incompatible if the data subject would not expect it."
+   ],
+   "fb": "The correct answer is: A new purpose is incompatible only if it meets all three descriptions at once.",
+   "st": "Correct"
+  },
+  {
+   "q": "Which term describes the rule that nothing should be collected on the off-chance that it may be useful?",
+   "o": [
+    "relevant",
+    "accurate",
+    "limited",
+    "adequate"
+   ],
+   "fb": "The correct answer is: limited",
+   "st": "Correct"
+  },
+  {
+   "q": "A manager asks whether a less intrusive alternative could reasonably fulfil the purpose. If it could, collecting the data is not ______.",
+   "o": [
+    "necessary",
+    "recorded",
+    "permanent",
+    "secret"
+   ],
+   "fb": "The correct answer is: necessary",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A system holds the hobbies, religion and income of every customer 'just in case'. Such data is both irrelevant and ______.",
+   "o": [
+    "limited",
+    "adequate",
+    "accurate",
+    "excessive"
+   ],
+   "fb": "The correct answer is: excessive",
+   "st": "Correct"
+  },
+  {
+   "q": "A ride-hailing app records location only while a ride is in progress. Which statement is INCORRECT?",
+   "o": [
+    "Collecting location during the ride is linked to the purpose.",
+    "Limiting collection to the ride period reflects data minimisation.",
+    "Location outside the ride would need its own justification.",
+    "The app satisfies data minimisation only if it also stores past locations for future features."
+   ],
+   "fb": "The correct answer is: The app satisfies data minimisation only if it also stores past locations for future features.",
+   "st": "Correct"
+  },
+  {
+   "q": "Before a new project, a team lists the compatibility factors. The factor that asks whether the data is particularly sensitive is the ______ of the data.",
+   "o": [
+    "volume",
+    "age",
+    "source",
+    "nature"
+   ],
+   "fb": "The correct answer is: nature",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A GP passes his patient list to his wife's travel agency to offer recuperation holidays. Which statement is INCORRECT?",
+   "o": [
+    "Patients would not expect their list to be used this way.",
+    "The disclosure is compatible because recuperation is health-related.",
+    "The disclosure is likely incompatible with the original purpose.",
+    "The link between medical treatment and holiday offers is weak."
+   ],
+   "fb": "The correct answer is: The disclosure is compatible because recuperation is health-related.",
+   "st": "Correct"
+  },
+  {
+   "q": "A start-up collects employees' shoe size, religion and hobbies just in case. Which statement is INCORRECT?",
+   "o": [
+    "Irrelevant fields should not be collected at all.",
+    "Each field should have a link to a stated purpose.",
+    "Collecting on the off-chance is acceptable if the data might be useful someday.",
+    "Data collected on the off-chance is likely excessive."
+   ],
+   "fb": "The correct answer is: Collecting on the off-chance is acceptable if the data might be useful someday.",
+   "st": "Correct"
+  },
+  {
+   "q": "A debt collector found its debtor and ruled out two namesakes. It keeps only a basic record of them and deletes the rest, because holding more would exceed what is needed to achieve the ______.",
+   "o": [
+    "purpose",
+    "profit",
+    "audit",
+    "claim"
+   ],
+   "fb": "The correct answer is: purpose",
+   "st": "Correct"
+  },
+  {
+   "q": "A bakery's order form asks for name, phone number and pickup time. Which statement is INCORRECT?",
+   "o": [
+    "The bakery should also collect home addresses, to be safe.",
+    "The name and phone number support handling the order.",
+    "Collecting only what is necessary reflects data minimisation.",
+    "The pickup time is relevant to the purpose."
+   ],
+   "fb": "The correct answer is: The bakery should also collect home addresses, to be safe.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A hospital intake form collects too little data to treat patients safely. The data is ______ for the purpose.",
+   "o": [
+    "irrelevant",
+    "inadequate",
+    "excessive",
+    "anonymous"
+   ],
+   "fb": "The correct answer is: inadequate",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A city council collected residents' data for waste collection. A new law requires the council to use it to organise flood warnings in the public interest. Which statement is correct?",
+   "o": [
+    "The new use needs the consent of every resident in every case.",
+    "The new use is allowed only if the council deletes the data first.",
+    "The new use is banned, because the council can never change a purpose.",
+    "A clear legal provision can permit the new purpose."
+   ],
+   "fb": "The correct answer is: A clear legal provision can permit the new purpose.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A survey team asks whether each question is relevant to its research aim. Which statement reflects data minimisation?",
+   "o": [
+    "Every field is acceptable once respondents agree to answer it.",
+    "Every field must earn its place by linking to the purpose.",
+    "Every field is acceptable if the answers are stored for a short time.",
+    "Every field should be kept, in case it is useful in another project."
+   ],
+   "fb": "The correct answer is: Every field must earn its place by linking to the purpose.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A small bakery's online order form asks only for name, phone number and pickup time. The bakery therefore collects only data that is adequate, relevant and ______.",
+   "o": [
+    "limited",
+    "permanent",
+    "public",
+    "optional"
+   ],
+   "fb": "The correct answer is: limited",
+   "st": "Correct"
+  },
+  {
+   "q": "Processing must be proportionate and must not ______ interfere with the interests, rights and freedoms of the data subject.",
+   "o": [
+    "lawfully",
+    "disproportionately",
+    "openly",
+    "rarely"
+   ],
+   "fb": "The correct answer is: disproportionately",
+   "st": "Correct"
+  },
+  {
+   "q": "A delivery app switches off location collection when the app is closed. Collecting location only when needed keeps data ______.",
+   "o": [
+    "limited",
+    "unlimited",
+    "inaccurate",
+    "permanent"
+   ],
+   "fb": "The correct answer is: limited",
+   "st": "Correct"
+  },
+  {
+   "q": "A new purpose is acceptable only in three situations: it is compatible, there is specific consent, or there is a clear ______ provision.",
+   "o": [
+    "verbal",
+    "internal",
+    "legal",
+    "commercial"
+   ],
+   "fb": "The correct answer is: legal",
+   "st": "Correct"
+  },
+  {
+   "q": "A founder says 'we may need this data someday'. As a reason for collecting more data, that argument is ______.",
+   "o": [
+    "lawful",
+    "sufficient",
+    "insufficient",
+    "required"
+   ],
+   "fb": "The correct answer is: insufficient",
+   "st": "Correct"
+  },
+  {
+   "q": "A tax authority gives fully anonymised, aggregated income data to the national statistics office for reports on poverty. Which statement is correct?",
+   "o": [
+    "The statistical use is compatible only if the data is first made public.",
+    "The statistical use needs the consent of each taxpayer in every case.",
+    "The statistical use is deemed compatible, especially with anonymisation as a safeguard.",
+    "The statistical use is incompatible, because tax data is only for taxes."
+   ],
+   "fb": "The correct answer is: The statistical use is deemed compatible, especially with anonymisation as a safeguard.",
+   "st": "Correct"
+  },
+  {
+   "q": "Which statement about data minimisation is INCORRECT?",
+   "o": [
+    "A controller satisfies it by collecting maximum data now and deleting it later.",
+    "Data must be adequate, relevant and limited.",
+    "Each field should be justified by the purpose.",
+    "Data should not be collected just in case."
+   ],
+   "fb": "The correct answer is: A controller satisfies it by collecting maximum data now and deleting it later.",
+   "st": "Correct"
+  },
+  {
+   "q": "A hospital archives anonymised, encrypted patient records in a national archive for public-interest purposes. The GDPR treats such archiving as ______ with the original treatment purpose, subject to safeguards.",
+   "o": [
+    "identical",
+    "incompatible",
+    "unrelated",
+    "compatible"
+   ],
+   "fb": "The correct answer is: compatible",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A ride-hailing app collects phone numbers so that drivers can contact riders. It later wants to share the numbers with advertising partners. Which statement is correct?",
+   "o": [
+    "Sharing with advertisers is a new purpose that needs a justification such as compatibility or specific consent.",
+    "Sharing is automatically allowed because riders gave the numbers to the app.",
+    "Sharing is allowed if the advertisers promise not to call riders at night.",
+    "Sharing is allowed because advertising is always compatible with contacting riders."
+   ],
+   "fb": "The correct answer is: Sharing with advertisers is a new purpose that needs a justification such as compatibility or specific consent.",
+   "st": "Correct"
+  },
+  {
+   "q": "Which statement about purpose limitation is INCORRECT?",
+   "o": [
+    "Further processing must not be incompatible with the original purpose.",
+    "Archiving, research and statistics are not considered incompatible, with safeguards.",
+    "Purposes must be specified, explicit and legitimate.",
+    "It forbids any reuse of data for archiving, research or statistics in all circumstances."
+   ],
+   "fb": "The correct answer is: It forbids any reuse of data for archiving, research or statistics in all circumstances.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A university anonymises student data and obtains ethics approval before using it for research. Which statement is INCORRECT?",
+   "o": [
+    "Ethics approval supports the responsible handling of the data.",
+    "Anonymisation is an appropriate safeguard in this situation.",
+    "Research use is deemed compatible even if no safeguards are applied.",
+    "Research purposes are not considered incompatible with the original purpose."
+   ],
+   "fb": "The correct answer is: Research use is deemed compatible even if no safeguards are applied.",
+   "st": "Incorrect"
+  },
+  {
+   "q": "A shop asks for a customer's full ID for a discount card. Which statement is INCORRECT?",
+   "o": [
+    "The shop should ask whether the discount works without the ID.",
+    "Excess data fails the necessity test even when it is volunteered.",
+    "Because the customer volunteers the ID, the data cannot be excessive.",
+    "The shop should keep only the fields the purpose needs."
+   ],
+   "fb": "The correct answer is: Because the customer volunteers the ID, the data cannot be excessive.",
+   "st": "Correct"
+  },
+  {
+   "q": "An e-commerce site tells customers 'we use your data to improve our services'. A regulator calls this too vague. Which statement is correct?",
+   "o": [
+    "The purpose must be specific and identifiable, not left in vague general terms.",
+    "A broad statement is enough if it is placed at the bottom of the page.",
+    "A broad statement is enough, because the site can narrow it later.",
+    "A broad statement is enough because purposes need not be written down."
+   ],
+   "fb": "The correct answer is: The purpose must be specific and identifiable, not left in vague general terms.",
+   "st": "Correct"
+  },
+  {
+   "q": "A firm applies encryption and pseudonymisation when reusing customer data for statistical analysis. These measures are ______ that help show a new purpose is compatible.",
+   "o": [
+    "penalties",
+    "invoices",
+    "licences",
+    "safeguards"
+   ],
+   "fb": "The correct answer is: safeguards",
+   "st": "Correct"
+  },
+  {
+   "q": "A hospital's archiving of anonymised records is allowed provided safeguards such as ______ are applied.",
+   "o": [
+    "publication",
+    "sale",
+    "duplication",
+    "anonymisation"
+   ],
+   "fb": "The correct answer is: anonymisation",
+   "st": "Correct"
+  },
+  {
+   "q": "A fitness app collected health data for 'fitness tracking' and sold the database to a pharmaceutical company. Which statement is INCORRECT?",
+   "o": [
+    "Specific consent could have made the new purpose permissible.",
+    "Because the original consent covered fitness tracking, the sale was automatically compatible.",
+    "Users were never asked to consent to the new purpose.",
+    "Pharmaceutical research is a new purpose for the data."
+   ],
+   "fb": "The correct answer is: Because the original consent covered fitness tracking, the sale was automatically compatible.",
+   "st": "Correct"
+  },
+  {
+   "q": "A bank assesses whether using loan data for a new product is compatible. The first factor it checks is any ______ between the original purpose and the new one.",
+   "o": [
+    "fee",
+    "link",
+    "copy",
+    "delay"
+   ],
+   "fb": "The correct answer is: link",
+   "st": "Not answered"
+  },
+  {
+   "q": "A pharmacy's loyalty app asks for a customer's name and email. Developers also want to collect 'chronic conditions' in case of future offers. Which statement is correct?",
+   "o": [
+    "Health conditions may be collected because customers use a pharmacy anyway.",
+    "Health conditions may be collected if the database is later encrypted.",
+    "Health conditions should not be collected unless the stated purpose truly needs them.",
+    "Health conditions may be collected because they might be useful someday."
+   ],
+   "fb": "The correct answer is: Health conditions should not be collected unless the stated purpose truly needs them.",
+   "st": "Not answered"
+  },
+  {
+   "q": "A fitness app collected health data with consent for 'fitness tracking' and then sold the database to a pharmaceutical company. The sale breaches purpose limitation because users never ______ to this new purpose.",
+   "o": [
+    "subscribed",
+    "applied",
+    "consented",
+    "objected"
+   ],
+   "fb": "The correct answer is: consented",
+   "st": "Not answered"
+  },
+  {
+   "q": "A club's early data (names and emails) becomes insufficient as membership grows and payments must be tracked. The data is no longer ______ for the purpose.",
+   "o": [
+    "excessive",
+    "accurate",
+    "anonymous",
+    "adequate"
+   ],
+   "fb": "The correct answer is: adequate",
+   "st": "Not answered"
+  },
+  {
+   "q": "A newsletter sign-up form asks for email, birthday, home address and employer. What is the best corrective action?",
+   "o": [
+    "Keep all four fields, but label the extra ones as optional and store them anyway.",
+    "Keep only the email, since the other fields are not needed to send the newsletter.",
+    "Keep all four fields so the marketing team can segment the audience later.",
+    "Keep all four fields, because each one is stored securely. 1."
+   ],
+   "fb": "",
+   "st": "Not answered"
+  }
+ ],
+ "GDPR_Quiz_on_DPIA.txt": [
+  {
+   "q": "The three cases listed in Art. 35(3) GDPR are best described as:",
+   "o": [
+    "Cases in which a DPIA is optional but recommended",
+    "Cases in which prior consultation is always required",
+    "Examples, not a complete list of high-risk cases",
+    "The only cases in which a DPIA is ever required"
+   ],
+   "fb": "The correct answer is: Examples, not a complete list of high-risk cases",
+   "st": "Correct"
+  },
+  {
+   "q": "Why are employees often treated as vulnerable data subjects in a DPIA?",
+   "o": [
+    "They cannot exercise any data protection rights at work",
+    "There is an imbalance of power with the employer",
+    "Their personal data are always special category data",
+    "They usually process data on behalf of customers"
+   ],
+   "fb": "The correct answer is: There is an imbalance of power with the employer",
+   "st": "Correct"
+  },
+  {
+   "q": "Who is legally responsible for ensuring that a DPIA is carried out?",
+   "o": [
+    "The data protection officer",
+    "The processor",
+    "The controller",
+    "The supervisory authority"
+   ],
+   "fb": "The correct answer is: The controller",
+   "st": "Correct"
+  },
+  {
+   "q": "Which of the following can be a risk source in a DPIA?",
+   "o": [
+    "Only processors located outside the European Union",
+    "Only external hackers who attack the system",
+    "The controller itself, e.g. through function creep",
+    "Only natural disasters such as floods or fires"
+   ],
+   "fb": "The correct answer is: The controller itself, e.g. through function creep",
+   "st": "Correct"
+  },
+  {
+   "q": "What is the processor's role in a controller's DPIA?",
+   "o": [
+    "It has no role, as a DPIA is purely internal",
+    "It must assist the controller with information",
+    "It must sign off the DPIA instead of management",
+    "It must carry out the whole DPIA on its own"
+   ],
+   "fb": "The correct answer is: It must assist the controller with information",
+   "st": "Correct"
+  },
+  {
+   "q": "After measures are applied, a high residual risk remains and cannot be reduced. What must the controller do?",
+   "o": [
+    "Start processing and monitor the results very closely",
+    "Inform the users about the risk after the service launches",
+    "Consult the supervisory authority before processing",
+    "Ask the processor to formally accept the remaining risk"
+   ],
+   "fb": "The correct answer is: Consult the supervisory authority before processing",
+   "st": "Correct"
+  },
+  {
+   "q": "What is the main focus of a DPIA?",
+   "o": [
+    "Risks to the rights and freedoms of individuals",
+    "Financial and reputational risks to the controller",
+    "Security risks to the organisation's IT infrastructure",
+    "Commercial risks of sharing data with business partners"
+   ],
+   "fb": "The correct answer is: Risks to the rights and freedoms of individuals",
+   "st": "Correct"
+  },
+  {
+   "q": "A running app makes all runs private by default and lets users choose to share them. Which principle does this apply?",
+   "o": [
+    "Data protection by default",
+    "The right to data portability",
+    "Lawfulness based on contract",
+    "Storage limitation"
+   ],
+   "fb": "The correct answer is: Data protection by default",
+   "st": "Correct"
+  },
+  {
+   "q": "What is the main difference between a DPIA and a transfer impact assessment (TIA)?",
+   "o": [
+    "A TIA measures risks to the company's own information assets",
+    "A TIA is required only for fully automated decisions",
+    "A TIA examines protection in the destination country",
+    "A TIA replaces the DPIA for all cloud-based services"
+   ],
+   "fb": "The correct answer is: A TIA examines protection in the destination country",
+   "st": "Correct"
+  },
+  {
+   "q": "How should a risk be written in a DPIA?",
+   "o": [
+    "As a list of the IT systems involved in the project",
+    "As a cost estimate of possible losses for the company",
+    "As the legal basis relied on for the processing",
+    "As an event, its source and its impact on people"
+   ],
+   "fb": "The correct answer is: As an event, its source and its impact on people",
+   "st": "Correct"
+  },
+  {
+   "q": "During the necessity step, a team asks whether every data field collected is really needed. Which principle is it applying?",
+   "o": [
+    "Accountability",
+    "Integrity and confidentiality",
+    "Storage limitation",
+    "Data minimisation"
+   ],
+   "fb": "The correct answer is: Data minimisation",
+   "st": "Correct"
+  },
+  {
+   "q": "Which task belongs to the 'description of the processing' step?",
+   "o": [
+    "Sending the DPIA to the supervisory authority",
+    "Scoring each risk for likelihood and severity",
+    "Choosing encryption and access-control measures",
+    "Mapping data flows from collection to deletion"
+   ],
+   "fb": "The correct answer is: Mapping data flows from collection to deletion",
+   "st": "Correct"
+  },
+  {
+   "q": "When should a DPIA be carried out?",
+   "o": [
+    "Before the processing begins, at the design stage",
+    "Only after a personal data breach has occurred",
+    "After launch, once real user data are available",
+    "Only when the supervisory authority formally requests one"
+   ],
+   "fb": "The correct answer is: Before the processing begins, at the design stage",
+   "st": "Correct"
+  },
+  {
+   "q": "A controller screens a new project and concludes that no DPIA is needed. What is good practice?",
+   "o": [
+    "Delete the screening notes to avoid any later liability",
+    "Ask every data subject to approve the screening decision",
+    "Record the screening decision and the reasons for it",
+    "Notify the supervisory authority that no DPIA will be done"
+   ],
+   "fb": "The correct answer is: Record the screening decision and the reasons for it",
+   "st": "Correct"
+  },
+  {
+   "q": "When can a controller rely on an existing DPIA instead of carrying out a new one?",
+   "o": [
+    "When a similar operation with similar risks was assessed",
+    "When the earlier DPIA found that the risk was high",
+    "When the DPO was not involved in the earlier assessment",
+    "When the new operation uses a completely different technology"
+   ],
+   "fb": "The correct answer is: When a similar operation with similar risks was assessed",
+   "st": "Correct"
+  },
+  {
+   "q": "According to good practice, how should prior consultation with the authority be viewed?",
+   "o": [
+    "As an exception, used when redesign cannot reduce risk",
+    "As a routine step that must follow every completed DPIA",
+    "As a way to transfer legal liability to the authority",
+    "As a substitute for carrying out a DPIA internally"
+   ],
+   "fb": "The correct answer is: As an exception, used when redesign cannot reduce risk",
+   "st": "Not answered"
+  },
+  {
+   "q": "When should a controller seek the views of data subjects in a DPIA?",
+   "o": [
+    "Where appropriate, for example through a survey",
+    "Never, because a DPIA is a confidential document",
+    "Only after the processing has already started",
+    "Only when the supervisory authority orders it"
+   ],
+   "fb": "The correct answer is: Where appropriate, for example through a survey",
+   "st": "Not answered"
+  },
+  {
+   "q": "What is the key question in the necessity and proportionality step?",
+   "o": [
+    "Will the processing increase the company's overall revenue?",
+    "Could the purpose be achieved in a less intrusive way?",
+    "Which cloud provider offers the lowest price for hosting?",
+    "How much will the processing cost the company each year?"
+   ],
+   "fb": "The correct answer is: Could the purpose be achieved in a less intrusive way?",
+   "st": "Not answered"
+  },
+  {
+   "q": "Who should formally decide on and sign off a DPIA?",
+   "o": [
+    "The DPO, acting on behalf of the authority",
+    "Senior management of the controller",
+    "The IT team that built the system itself",
+    "The processor that hosts the personal data"
+   ],
+   "fb": "The correct answer is: Senior management of the controller",
+   "st": "Not answered"
+  },
+  {
+   "q": "According to the EDPB rule of thumb, when is a DPIA required in most cases?",
+   "o": [
+    "When two or more of the nine criteria are met",
+    "Only when all nine criteria are met at the same time",
+    "Whenever the controller uses more than one processor",
+    "Only when special categories of data are processed"
+   ],
+   "fb": "The correct answer is: When two or more of the nine criteria are met",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which event should trigger a review of an existing DPIA?",
+   "o": [
+    "A change of the company's logo and colours",
+    "A new receptionist joining the company",
+    "A new purpose for the same personal data",
+    "A routine increase in the office rent"
+   ],
+   "fb": "The correct answer is: A new purpose for the same personal data",
+   "st": "Not answered"
+  },
+  {
+   "q": "Why does a single doctor processing her own patients' health data usually not need a DPIA?",
+   "o": [
+    "Doctors are entirely exempt from the GDPR's obligations",
+    "Patients always give explicit consent to their doctor",
+    "Health data are not treated as sensitive under the GDPR",
+    "The processing is not carried out on a large scale"
+   ],
+   "fb": "The correct answer is: The processing is not carried out on a large scale",
+   "st": "Not answered"
+  },
+  {
+   "q": "Constant tracking leads employees to avoid attending a union meeting. Which type of harm is this?",
+   "o": [
+    "Loss of rights, such as a chilling effect",
+    "Physical harm, such as stalking or injury",
+    "No harm, since no data were disclosed",
+    "Material harm, such as a financial loss"
+   ],
+   "fb": "The correct answer is: Loss of rights, such as a chilling effect",
+   "st": "Not answered"
+  },
+  {
+   "q": "After mitigation, all residual risks are low or medium. What is the appropriate next step?",
+   "o": [
+    "Repeat the screening step from the very beginning",
+    "Consult the authority before starting the processing",
+    "Accept them, record the decision and monitor",
+    "Stop the project, as some risk still remains"
+   ],
+   "fb": "The correct answer is: Accept them, record the decision and monitor",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which situation meets the EDPB criterion of 'matching or combining datasets'?",
+   "o": [
+    "Storing the same customer database in two separate backup copies",
+    "Merging loyalty-card data with data bought from a broker",
+    "Sending a single dataset to an EU-based processor",
+    "Deleting old records at the end of the retention period"
+   ],
+   "fb": "The correct answer is: Merging loyalty-card data with data bought from a broker",
+   "st": "Not answered"
+  },
+  {
+   "q": "Why is a DPIA described as a 'living' document?",
+   "o": [
+    "It is rewritten each time a new employee joins",
+    "It must be published online for public comment",
+    "It must be reviewed whenever the risks change",
+    "It expires automatically after a fixed period"
+   ],
+   "fb": "The correct answer is: It must be reviewed whenever the risks change",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which is an example of systematic monitoring of a publicly accessible area on a large scale?",
+   "o": [
+    "CCTV covering every station of a city's metro system",
+    "A school storing its pupils' exam results on a server",
+    "A single camera inside a manager's private office",
+    "A shop keeping paper receipts of its daily sales"
+   ],
+   "fb": "The correct answer is: CCTV covering every station of a city's metro system",
+   "st": "Not answered"
+  },
+  {
+   "q": "What should every mitigation measure in a DPIA be linked to?",
+   "o": [
+    "A risk, an owner and a deadline",
+    "A marketing goal and a budget line",
+    "A data subject and their consent",
+    "A supplier and a software licence"
+   ],
+   "fb": "The correct answer is: A risk, an owner and a deadline",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which processing falls under 'automated evaluation with legal or similarly significant effects'?",
+   "o": [
+    "A payroll system that pays fixed salaries every month",
+    "A credit-scoring system that automatically rejects loans",
+    "A visitor log kept at the reception of a small office",
+    "A newsletter sent to customers who have subscribed to it"
+   ],
+   "fb": "The correct answer is: A credit-scoring system that automatically rejects loans",
+   "st": "Not answered"
+  },
+  {
+   "q": "How is the level of a risk usually determined in a DPIA?",
+   "o": [
+    "By counting the number of data fields that are used",
+    "By combining its likelihood and its severity",
+    "By the number of staff working on the project",
+    "By the cost of the measures needed to address it"
+   ],
+   "fb": "The correct answer is: By combining its likelihood and its severity",
+   "st": "Not answered"
+  }
+ ],
+ "GDPR_Remedies_Liability_and_Compensation.txt": [
+  {
+   "q": "After a cyberattack, a controller says criminals, not the company, caused the damage. When is it exempt from liability?",
+   "o": [
+    "Only if the hackers are identified and convicted",
+    "Always, because a crime breaks the causal link",
+    "If it proves it was not in any way responsible",
+    "If the data subject cannot prove who the hackers were"
+   ],
+   "fb": "The correct answer is: If it proves it was not in any way responsible",
+   "st": "Correct"
+  },
+  {
+   "q": "A Spanish retailer is fined €200,000 by the Spanish authority for unlawful CCTV and considers the fine excessive. Which statement is correct?",
+   "o": [
+    "It has no remedy, as only data subjects may appeal",
+    "It must appeal to the EDPB within 30 days",
+    "It must appeal directly to the Court of Justice",
+    "It may challenge the decision before Spanish courts"
+   ],
+   "fb": "The correct answer is: It may challenge the decision before Spanish courts",
+   "st": "Correct"
+  },
+  {
+   "q": "Schrems II (C-311/18) started with a complaint against Facebook in Ireland. What did the CJEU do with the EU-US Privacy Shield?",
+   "o": [
+    "It referred it to the Commission",
+    "It suspended it for one year",
+    "It confirmed it as valid",
+    "It declared it invalid"
+   ],
+   "fb": "The correct answer is: It declared it invalid",
+   "st": "Correct"
+  },
+  {
+   "q": "A mailing firm sent a retailer's newsletter exactly as instructed. The retailer had no legal basis for the list. Who is liable for the unlawful processing?",
+   "o": [
+    "The mailing firm, as processor",
+    "Neither of them, as no fine was imposed",
+    "The recipients who opened the e-mail",
+    "The retailer, as controller"
+   ],
+   "fb": "The correct answer is: The retailer, as controller",
+   "st": "Correct"
+  },
+  {
+   "q": "A court sets compensation for a disclosed medical file. Which approach is correct under Art. 82 and C-741/21?",
+   "o": [
+    "Add an extra amount to punish the clinic",
+    "Repair the whole harm, without adding a penalty",
+    "Award a symbolic euro whatever the harm",
+    "Increase the amount because the breach was serious"
+   ],
+   "fb": "The correct answer is: Repair the whole harm, without adding a penalty",
+   "st": "Correct"
+  },
+  {
+   "q": "In 2023 the Irish DPC fined Meta €1.2 billion over Facebook data transfers to the US. What else did it order?",
+   "o": [
+    "To suspend the transfers to the US",
+    "To appoint a new DPO in each State",
+    "To pay compensation to all users",
+    "To close Facebook in the EU"
+   ],
+   "fb": "The correct answer is: To suspend the transfers to the US",
+   "st": "Correct"
+  },
+  {
+   "q": "Which of the following is an example of non-material damage?",
+   "o": [
+    "Money stolen after a data breach",
+    "A higher loan rate due to wrong data",
+    "Distress after intimate data are disclosed",
+    "Losing a job after an unlawful disclosure"
+   ],
+   "fb": "The correct answer is: Distress after intimate data are disclosed",
+   "st": "Correct"
+  },
+  {
+   "q": "A controller argues that a claimant's damage is too minor to be compensated. What did the CJEU decide?",
+   "o": [
+    "Only damage above €1,000 is compensated",
+    "Minor damage is left to national law",
+    "There is no threshold of seriousness",
+    "Only serious damage is compensated"
+   ],
+   "fb": "The correct answer is: There is no threshold of seriousness",
+   "st": "Correct"
+  },
+  {
+   "q": "After hackers published files of the Bulgarian tax agency, a taxpayer with no financial loss fears identity fraud. Following C-340/21, can this fear be compensated?",
+   "o": [
+    "No, only financial losses count",
+    "No, unless the data were misused",
+    "Yes, if the fear is well-founded",
+    "Yes, automatically for every taxpayer"
+   ],
+   "fb": "The correct answer is: Yes, if the fear is well-founded",
+   "st": "Correct"
+  },
+  {
+   "q": "In a preliminary ruling procedure, what may the CJEU rule on?",
+   "o": [
+    "The validity of national data protection legislation",
+    "The amount of compensation owed",
+    "The facts of the national dispute",
+    "The interpretation and validity of EU law"
+   ],
+   "fb": "The correct answer is: The interpretation and validity of EU law",
+   "st": "Correct"
+  },
+  {
+   "q": "Lucía lives in Madrid. A US social network with its EU establishment in Dublin processed her data unlawfully. Where may she sue it under Art. 79?",
+   "o": [
+    "Only in Ireland",
+    "Only in the United States",
+    "Only before the Court of Justice",
+    "In Spain or in Ireland"
+   ],
+   "fb": "The correct answer is: In Spain or in Ireland",
+   "st": "Correct"
+  },
+  {
+   "q": "A shop sent a customer's documents to the wrong person, who never opened them. The customer claims damages for a purely hypothetical risk of misuse. Following C-687/21, what is the likely result?",
+   "o": [
+    "Compensation equal to a fixed tariff",
+    "Full compensation, as any risk of misuse is enough",
+    "A fine paid to the customer by the shop",
+    "No compensation for a purely hypothetical risk"
+   ],
+   "fb": "The correct answer is: No compensation for a purely hypothetical risk",
+   "st": "Correct"
+  },
+  {
+   "q": "In March 2023 the Italian Garante acted against OpenAI's ChatGPT. Which corrective power did it use?",
+   "o": [
+    "A permanent ban on the service",
+    "A criminal conviction of its managers",
+    "A €1.2 billion administrative fine",
+    "A temporary limitation on processing"
+   ],
+   "fb": "The correct answer is: A temporary limitation on processing",
+   "st": "Correct"
+  },
+  {
+   "q": "A trainee at an EU agency wants to complain that the agency kept her data unlawfully. To which body should she complain first?",
+   "o": [
+    "The authority of the agency's host State",
+    "The European Data Protection Supervisor",
+    "The European Data Protection Board",
+    "The European Commission's legal service"
+   ],
+   "fb": "The correct answer is: The European Data Protection Supervisor",
+   "st": "Correct"
+  },
+  {
+   "q": "A student wants to complain to his national data protection authority about a gym that ignored his erasure request. The gym says he must first pay a filing fee. What is the correct position?",
+   "o": [
+    "Handling the complaint is free of charge for him",
+    "He must first ask the gym to pay the fee",
+    "He must first sue the gym in a national court",
+    "He must pay a small fee set by the authority"
+   ],
+   "fb": "The correct answer is: Handling the complaint is free of charge for him",
+   "st": "Correct"
+  },
+  {
+   "q": "Danish subsidiary ILVA is fined. According to C-383/23, whose turnover sets the maximum fine?",
+   "o": [
+    "Only the parent's EU business",
+    "Only the Danish subsidiary",
+    "Only the sales in Denmark",
+    "The whole group it belongs to"
+   ],
+   "fb": "The correct answer is: The whole group it belongs to",
+   "st": "Correct"
+  },
+  {
+   "q": "A Belgian resident wants to sue the Dutch tax administration, which processed her data while exercising its public powers. Where must she bring the action?",
+   "o": [
+    "Before either Belgian or Dutch courts",
+    "Before the Belgian courts, where she lives",
+    "Only before the European Court of Human Rights",
+    "Only before the Dutch courts"
+   ],
+   "fb": "The correct answer is: Only before the Dutch courts",
+   "st": "Correct"
+  },
+  {
+   "q": "A data subject wants to challenge a decision of the French authority that rejected her complaint. Which courts are competent?",
+   "o": [
+    "Any court of her choice anywhere in the EU",
+    "The courts of France, where the authority is established",
+    "Only the General Court of the European Union",
+    "The courts of the State where the controller has its head office"
+   ],
+   "fb": "The correct answer is: The courts of France, where the authority is established",
+   "st": "Correct"
+  },
+  {
+   "q": "A German consumer association sues Meta over its App Center without any user mandate. According to C-319/20, when is this possible?",
+   "o": [
+    "Never, because a mandate is always required",
+    "Only if the authority has fined Meta first",
+    "When national law allows such actions",
+    "Only if each affected user later agrees"
+   ],
+   "fb": "The correct answer is: When national law allows such actions",
+   "st": "Correct"
+  },
+  {
+   "q": "An NGO acts under Art. 80(2) without any mandate from data subjects. Which claim can it NOT bring in that capacity?",
+   "o": [
+    "An action against the controller in court",
+    "A claim for compensation for the users",
+    "A complaint to a supervisory authority",
+    "An action against the authority's decision"
+   ],
+   "fb": "The correct answer is: A claim for compensation for the users",
+   "st": "Correct"
+  },
+  {
+   "q": "An official of the European Commission unlawfully discloses staff health records. Which rules govern this processing?",
+   "o": [
+    "The GDPR, Regulation (EU) 2016/679",
+    "The national law of Belgium",
+    "Directive (EU) 2016/680",
+    "Regulation (EU) 2018/1725"
+   ],
+   "fb": "The correct answer is: Regulation (EU) 2018/1725",
+   "st": "Correct"
+  },
+  {
+   "q": "A company kept a customer's data too long. The customer sues but proves no harm. What follows?",
+   "o": [
+    "No compensation, though a fine remains possible",
+    "Compensation equal to the profit made",
+    "An order to pay the customer's legal fees only",
+    "Automatic compensation of at least €500"
+   ],
+   "fb": "The correct answer is: No compensation, though a fine remains possible",
+   "st": "Not answered"
+  },
+  {
+   "q": "Marco complained to the Italian authority in January. By late April he has received no information at all. What can he do?",
+   "o": [
+    "Complain to the European Ombudsman only",
+    "Bring a court action against the authority itself",
+    "Nothing until the authority closes the file",
+    "Ask the EDPB to take over and decide his complaint"
+   ],
+   "fb": "The correct answer is: Bring a court action against the authority itself",
+   "st": "Not answered"
+  },
+  {
+   "q": "An online shop stored card data unencrypted; hackers stole it and a customer lost €900. What type of damage is the €900?",
+   "o": [
+    "Non-material damage",
+    "Hypothetical damage",
+    "Punitive damage",
+    "Material damage"
+   ],
+   "fb": "The correct answer is: Material damage",
+   "st": "Not answered"
+  },
+  {
+   "q": "Following the CJEU judgment in SCHUFA (C-26/22 and C-64/22), how should a supervisory authority's decision on a complaint be treated?",
+   "o": [
+    "As a final decision that no court may change",
+    "As a binding decision subject to full judicial review",
+    "As a mere petition that national courts cannot review",
+    "As an opinion that the controller may ignore"
+   ],
+   "fb": "The correct answer is: As a binding decision subject to full judicial review",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hospital and its IT provider both contributed to a breach. The patient claims the full €10,000 from the hospital only. Is this possible?",
+   "o": [
+    "Yes, but only for half of the amount",
+    "No, she can only sue the IT provider",
+    "Yes, each is liable for the entire damage",
+    "No, she must split the claim between them"
+   ],
+   "fb": "The correct answer is: Yes, each is liable for the entire damage",
+   "st": "Not answered"
+  },
+  {
+   "q": "A retailer finds a breach, notifies the authority within 72 hours, warns customers and resets passwords. How will this likely affect the fine?",
+   "o": [
+    "It tends to reduce the fine",
+    "It increases the fine, as it admits fault",
+    "It has no effect on the fine",
+    "It cancels the fine automatically"
+   ],
+   "fb": "The correct answer is: It tends to reduce the fine",
+   "st": "Not answered"
+  },
+  {
+   "q": "Under Deutsche Wohnen (C-807/21), when may a company be fined under Art. 83?",
+   "o": [
+    "When the infringement was intentional or negligent",
+    "Only when a manager is identified as responsible",
+    "Whenever an infringement occurred, even without fault",
+    "Only when the company has profited from it"
+   ],
+   "fb": "The correct answer is: When the infringement was intentional or negligent",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hospital paid a patient €10,000 for a breach mainly caused by its processor's unpatched server. What can the hospital do next?",
+   "o": [
+    "Nothing, as payment ends the matter",
+    "Claim back the processor's share of responsibility",
+    "Ask the patient to return part of the money",
+    "Ask the authority to fine the processor instead of paying"
+   ],
+   "fb": "The correct answer is: Claim back the processor's share of responsibility",
+   "st": "Not answered"
+  },
+  {
+   "q": "During a GDPR damages case, the claimant insists that the Austrian court ask the CJEU a question. Who decides whether a reference is made?",
+   "o": [
+    "The national court hearing the case",
+    "The Court of Justice on its own motion",
+    "The supervisory authority involved",
+    "The claimant, by filing a request"
+   ],
+   "fb": "The correct answer is: The national court hearing the case",
+   "st": "Not answered"
+  },
+  {
+   "q": "A start-up with €5 million turnover begins large-scale health processing without a DPIA. What is the maximum fine?",
+   "o": [
+    "€100,000",
+    "€200,000",
+    "€20 million",
+    "€10 million"
+   ],
+   "fb": "The correct answer is: €10 million",
+   "st": "Not answered"
+  },
+  {
+   "q": "Two hundred users of a streaming service sign mandates allowing a privacy NGO to act for them. Which condition must the NGO meet under Art. 80(1)?",
+   "o": [
+    "Be a law firm registered in each Member State",
+    "Be non-profit and active in data protection",
+    "Represent at least 1,000 data subjects",
+    "Be approved by the European Commission"
+   ],
+   "fb": "The correct answer is: Be non-profit and active in data protection",
+   "st": "Not answered"
+  },
+  {
+   "q": "A Polish user complains to the Polish authority about a social network whose EU main establishment is in Ireland. Which authority will normally lead the investigation?",
+   "o": [
+    "The European Commission, as guardian of the Treaties",
+    "The Polish authority, because it received the complaint",
+    "The Court of Justice of the EU, as final arbiter",
+    "The Irish authority, as lead supervisory authority"
+   ],
+   "fb": "The correct answer is: The Irish authority, as lead supervisory authority",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hospital in Lisbon processed a patient's data unlawfully. Before the patient can go to court, what must she do?",
+   "o": [
+    "First obtain a mandate from a consumer body",
+    "Nothing; she can go to court directly",
+    "First ask the EDPB for an opinion",
+    "First complain to the supervisory authority"
+   ],
+   "fb": "The correct answer is: Nothing; she can go to court directly",
+   "st": "Not answered"
+  },
+  {
+   "q": "After receiving a complaint, a supervisory authority must keep the complainant informed. What must it tell the complainant?",
+   "o": [
+    "The progress and the outcome of the complaint",
+    "Only whether the controller admitted the breach",
+    "Nothing, because the case is confidential",
+    "Only the amount of any fine that is imposed"
+   ],
+   "fb": "The correct answer is: The progress and the outcome of the complaint",
+   "st": "Not answered"
+  },
+  {
+   "q": "According to Österreichische Post (C-300/21), what must a claimant show to obtain compensation under Art. 82?",
+   "o": [
+    "Intentional misconduct by the controller",
+    "Only an infringement of the GDPR",
+    "An infringement, damage and a causal link",
+    "Damage of a certain level of seriousness"
+   ],
+   "fb": "The correct answer is: An infringement, damage and a causal link",
+   "st": "Not answered"
+  },
+  {
+   "q": "A cloud provider was instructed by a hospital to delete old files but kept them; they later leaked. Is the processor liable under Art. 82(2)?",
+   "o": [
+    "Yes, but only if it profited from the data",
+    "Yes, it acted contrary to lawful instructions",
+    "No, because the hospital chose the provider",
+    "No, only controllers are ever liable"
+   ],
+   "fb": "The correct answer is: Yes, it acted contrary to lawful instructions",
+   "st": "Not answered"
+  },
+  {
+   "q": "A data subject has a complaint pending before the Hungarian authority and also sues the controller in a Hungarian court on the same facts. Is this allowed?",
+   "o": [
+    "Yes, but only with the authority's approval",
+    "No, he must withdraw the complaint first",
+    "No, the court must wait for the authority",
+    "Yes, both remedies can run in parallel"
+   ],
+   "fb": "The correct answer is: Yes, both remedies can run in parallel",
+   "st": "Not answered"
+  },
+  {
+   "q": "Anna lives in Vienna, works in Bratislava, and believes a German online shop misused her data in Germany. Where may she lodge a complaint under Art. 77 GDPR?",
+   "o": [
+    "Only with the European Data Protection Board",
+    "With the authority in Austria, Slovakia or Germany",
+    "Only with the Austrian authority, where she lives",
+    "Only with the German authority, where the shop is based"
+   ],
+   "fb": "The correct answer is: With the authority in Austria, Slovakia or Germany",
+   "st": "Not answered"
+  },
+  {
+   "q": "A group with €2 billion worldwide turnover processes data on invalid consent. What is the maximum administrative fine?",
+   "o": [
+    "€80 million",
+    "€10 million",
+    "€20 million",
+    "€40 million"
+   ],
+   "fb": "The correct answer is: €80 million",
+   "st": "Not answered"
+  }
+ ],
+ "In-Class_Activity_for_Chapter_09.txt": [
+  {
+   "q": "Which body of rules forms the core of personal data protection in Vietnam today?",
+   "o": [
+    "A dedicated law, with a decree that sets out the details",
+    "A government decree that has not yet been replaced by a law",
+    "A chapter of the Civil Code, with guidance issued by the courts",
+    "The GDPR, which Vietnam has incorporated into its national law"
+   ],
+   "fb": "The correct answer is: A dedicated law, with a decree that sets out the details",
+   "st": "Correct"
+  },
+  {
+   "q": "A customer asks a telecom company in Vietnam to delete data that another law obliges the company to keep. The company should:",
+   "o": [
+    "delete the data and send a copy to the authority for safekeeping",
+    "delete the data, because the request of the customer has priority",
+    "decline for now and tell the customer the reason",
+    "keep the data and ignore the request, because it has no legal effect"
+   ],
+   "fb": "The correct answer is: decline for now and tell the customer the reason",
+   "st": "Not answered"
+  },
+  {
+   "q": "How do the two systems organise the time allowed for answering a data subject’s request?",
+   "o": [
+    "Both systems leave the time to an agreement between the parties",
+    "Vietnam sets different periods by type of request; the GDPR has one general period",
+    "Vietnam leaves the time to the controller; the GDPR sets a period for each right",
+    "Both systems use one identical period, which cannot be extended"
+   ],
+   "fb": "The correct answer is: Vietnam sets different periods by type of request; the GDPR has one general period",
+   "st": "Not answered"
+  },
+  {
+   "q": "An online shop tracks visitors in order to show them personalised advertising. How do the two systems approach this?",
+   "o": [
+    "Vietnam allows tracking without limits; EU law prohibits every form of personalised advertising on websites",
+    "Both systems treat tracking as a purely technical matter that lies outside data protection law",
+    "Vietnam requires consent and a way to refuse; EU law requires consent for cookies and allows objection",
+    "Vietnam requires a licence for each advertisement; EU law requires a contract with each visitor"
+   ],
+   "fb": "The correct answer is: Vietnam requires consent and a way to refuse; EU law requires consent for cookies and allows objection",
+   "st": "Not answered"
+  },
+  {
+   "q": "A start-up in Vietnam plans to record customers’ telephone numbers on a public blockchain. The best advice is to:",
+   "o": [
+    "avoid blockchain, because Vietnamese law does not allow it for any purpose",
+    "keep the numbers off the chain and store only hashes or de-identified data on it",
+    "store the numbers on the chain, because its blocks are protected against any later change",
+    "store the numbers on the chain once the customers have been told about it"
+   ],
+   "fb": "The correct answer is: keep the numbers off the chain and store only hashes or de-identified data on it",
+   "st": "Not answered"
+  },
+  {
+   "q": "A company buys a de-identified dataset and tries to find out who the people are. What is the position under the PDPL?",
+   "o": [
+    "Re-identification is prohibited unless the law permits it",
+    "Re-identification is permitted, because the data have left the law",
+    "Re-identification is prohibited only for data about children",
+    "Re-identification is permitted if the results are kept secret"
+   ],
+   "fb": "The correct answer is: Re-identification is prohibited unless the law permits it",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which organisations must have data protection staff or hire a service for this task?",
+   "o": [
+    "In Vietnam organisations in general; under the GDPR only those in listed cases",
+    "In both systems only companies that sell personal data to other companies",
+    "In Vietnam only public bodies; under the GDPR all organisations of any size",
+    "In both systems only companies with a website that is open to foreigners"
+   ],
+   "fb": "The correct answer is: In Vietnam organisations in general; under the GDPR only those in listed cases",
+   "st": "Not answered"
+  },
+  {
+   "q": "A user in Vietnam wants to move her data to a competing service. Which statement is correct?",
+   "o": [
+    "The PDPL does not name portability, but she can ask to be given her data",
+    "The PDPL grants portability in the same words and on exactly the same conditions as the GDPR",
+    "The PDPL allows this only if both companies belong to one group",
+    "The PDPL prohibits a company from handing a person’s data back to that person"
+   ],
+   "fb": "The correct answer is: The PDPL does not name portability, but she can ask to be given her data",
+   "st": "Not answered"
+  },
+  {
+   "q": "Under the PDPL, when may a processor receive personal data from a controller?",
+   "o": [
+    "After the data subjects have met the processor",
+    "After a processing agreement has been concluded",
+    "After the data have been published by the controller",
+    "After the first payment has been made"
+   ],
+   "fb": "The correct answer is: After a processing agreement has been concluded",
+   "st": "Not answered"
+  },
+  {
+   "q": "A medium-sized Vietnamese retailer processes ordinary customer data with no particular risk. How do the duties to assess impact compare?",
+   "o": [
+    "Both systems require one, because every retailer creates a high risk",
+    "The GDPR would require a DPIA; no dossier is due under Vietnamese law",
+    "A dossier is due in Vietnam; the GDPR would probably not require a DPIA",
+    "Neither system requires one, because the data are not sensitive"
+   ],
+   "fb": "The correct answer is: A dossier is due in Vietnam; the GDPR would probably not require a DPIA",
+   "st": "Not answered"
+  },
+  {
+   "q": "What do the PDPL and the GDPR have in common as regards valid consent?",
+   "o": [
+    "Consent must be renewed whenever the company changes its management",
+    "Consent must be given on paper and signed in front of a witness",
+    "Consent must be registered with the competent authority before it is used",
+    "Consent must be voluntary, informed and tied to a specific purpose"
+   ],
+   "fb": "The correct answer is: Consent must be voluntary, informed and tied to a specific purpose",
+   "st": "Not answered"
+  },
+  {
+   "q": "What does the GDPR say expressly about the data protection officer that the Vietnamese rules do not state in the same way?",
+   "o": [
+    "The officer must have relevant training and professional experience",
+    "The officer advises the organisation on its data protection duties",
+    "The officer may come from an external service provider",
+    "The officer must be independent and must not receive instructions"
+   ],
+   "fb": "The correct answer is: The officer must be independent and must not receive instructions",
+   "st": "Not answered"
+  },
+  {
+   "q": "How do the supervisory authorities compare?",
+   "o": [
+    "In the EU they are independent bodies; in Vietnam the task lies with a ministry",
+    "In both systems the task lies with an association of private companies",
+    "In the EU the task lies with the police; in Vietnam with an independent court",
+    "In the EU the task lies with a ministry; in Vietnam with an independent data body"
+   ],
+   "fb": "The correct answer is: In the EU they are independent bodies; in Vietnam the task lies with a ministry",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which feature of the PDPL’s principles has no direct equivalent in the GDPR’s list of principles?",
+   "o": [
+    "Data must be kept only as long as the purpose requires",
+    "Data must be accurate and corrected where this is necessary",
+    "Data must be processed for a specific and lawful purpose",
+    "Data protection is linked to national interests and development"
+   ],
+   "fb": "The correct answer is: Data protection is linked to national interests and development",
+   "st": "Not answered"
+  },
+  {
+   "q": "A Vietnamese hospital wants to send a patient’s records to an insurance company. What does the PDPL normally require?",
+   "o": [
+    "A notice on the hospital’s website",
+    "A written request from the patient",
+    "A decision by the head of the hospital",
+    "An oral order from the insurance company"
+   ],
+   "fb": "The correct answer is: A written request from the patient",
+   "st": "Not answered"
+  },
+  {
+   "q": "A processor in Vietnam discovers that customer data have been leaked. What must it do first under the PDPL?",
+   "o": [
+    "Inform the press and all customers",
+    "Delete the traces so that the leak cannot spread",
+    "Inform the controller promptly",
+    "Wait until the controller asks a question"
+   ],
+   "fb": "The correct answer is: Inform the controller promptly",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hospital in Vietnam uses a patient’s data without consent in an emergency. What does the PDPL require of the hospital in addition?",
+   "o": [
+    "It must be able to prove that the exception really applied",
+    "It must delete the data as soon as the emergency has ended",
+    "It must obtain consent from the patient’s employer afterwards",
+    "It must have received permission from the authority beforehand"
+   ],
+   "fb": "The correct answer is: It must be able to prove that the exception really applied",
+   "st": "Not answered"
+  },
+  {
+   "q": "A firm decides why and how customer data are used and also carries out the processing itself. How does the PDPL label this firm?",
+   "o": [
+    "As a controlling and processing party, with both sets of duties",
+    "As a joint controller, because two functions are carried out together",
+    "As a processing party, because it handles the data in practice",
+    "As a third party, because it combines two different functions"
+   ],
+   "fb": "The correct answer is: As a controlling and processing party, with both sets of duties",
+   "st": "Not answered"
+  },
+  {
+   "q": "A Vietnamese company uses a foreign online platform to process data collected in Vietnam. Under the PDPL this is:",
+   "o": [
+    "a domestic activity, provided that the platform has a Vietnamese website",
+    "a cross-border transfer only if the data are later sold to the foreign platform",
+    "a cross-border transfer, even though the company itself stays in Vietnam",
+    "a domestic activity, because the data were collected inside Vietnam"
+   ],
+   "fb": "The correct answer is: a cross-border transfer, even though the company itself stays in Vietnam",
+   "st": "Not answered"
+  },
+  {
+   "q": "How does the legal form of the GDPR differ from that of Vietnam’s Personal Data Protection Law (PDPL)?",
+   "o": [
+    "The GDPR applies directly in several states; the PDPL is a national law",
+    "The GDPR binds only EU institutions; the PDPL binds only private companies",
+    "The GDPR needs a national decree in each state; the PDPL needs no further rules",
+    "The GDPR is only a recommendation; the PDPL is legally binding on companies"
+   ],
+   "fb": "The correct answer is: The GDPR applies directly in several states; the PDPL is a national law",
+   "st": "Not answered"
+  },
+  {
+   "q": "A social network asks its Vietnamese users to upload a photograph of their identity card to verify their accounts. Under the PDPL this is:",
+   "o": [
+    "allowed, because the photograph shows that the user is a real person",
+    "allowed, if the photograph is deleted when the account is closed",
+    "not allowed, because only state agencies may operate social networks",
+    "not allowed, because the law expressly prohibits this demand"
+   ],
+   "fb": "The correct answer is: not allowed, because the law expressly prohibits this demand",
+   "st": "Not answered"
+  },
+  {
+   "q": "A shop publishes this statement: “Most of our buyers are young adults.” The figures were de-identified and nobody can be recognised. Under both systems the statement is:",
+   "o": [
+    "personal data in Vietnam, but anonymous information in the EU",
+    "outside the rules, because it no longer concerns an identifiable person",
+    "still personal data, because it was calculated from customers’ files",
+    "sensitive data, because it reveals the age of the shop’s customers"
+   ],
+   "fb": "The correct answer is: outside the rules, because it no longer concerns an identifiable person",
+   "st": "Not answered"
+  },
+  {
+   "q": "A rental platform stores photographs of the identity cards of its customers in Vietnam and in France. Its lawyer wants one classification for both countries. The best advice is that such photographs are:",
+   "o": [
+    "sensitive in Vietnam; under the GDPR usually ordinary personal data",
+    "sensitive in both countries, because every official document is secret",
+    "sensitive in France; in Vietnam ordinary unless a customer objects",
+    "ordinary in both countries, because identity cards are shown every day"
+   ],
+   "fb": "The correct answer is: sensitive in Vietnam; under the GDPR usually ordinary personal data",
+   "st": "Not answered"
+  },
+  {
+   "q": "A courier in Hue needs a buyer’s address to deliver goods that the buyer has ordered. Why is separate consent not required under the PDPL?",
+   "o": [
+    "The processing is needed to perform an agreement with the buyer",
+    "The buyer has made the address public by placing the order",
+    "The address is basic data, and basic data may be used freely",
+    "The courier has a legitimate interest that outweighs the buyer’s"
+   ],
+   "fb": "The correct answer is: The processing is needed to perform an agreement with the buyer",
+   "st": "Not answered"
+  },
+  {
+   "q": "A research group separates names from its files and stores them apart, so that the working files show no names. The names can be restored. Which comparison is correct?",
+   "o": [
+    "The files remain personal data under both systems",
+    "The files leave the law in Vietnam but remain personal data in the EU",
+    "The files leave the law in the EU but remain personal data in Vietnam",
+    "The files leave both systems as long as the names are kept apart"
+   ],
+   "fb": "The correct answer is: The files remain personal data under both systems",
+   "st": "Not answered"
+  },
+  {
+   "q": "A company has completed an impact assessment under the PDPL. Another data law also requires a risk assessment for the same processing. What does the PDPL provide?",
+   "o": [
+    "The assessment under the other law replaces the one made under the PDPL",
+    "The company must ask a court which of the two laws takes priority",
+    "The assessment under the PDPL is sufficient and need not be repeated",
+    "Both assessments must be prepared separately and then merged into one file"
+   ],
+   "fb": "The correct answer is: The assessment under the PDPL is sufficient and need not be repeated",
+   "st": "Not answered"
+  },
+  {
+   "q": "Under the PDPL, which of the following is basic rather than sensitive personal data?",
+   "o": [
+    "A person’s fingerprint template",
+    "A person’s political opinions",
+    "A person’s full name and date of birth",
+    "A person’s bank transaction history"
+   ],
+   "fb": "The correct answer is: A person’s full name and date of birth",
+   "st": "Not answered"
+  },
+  {
+   "q": "After completing its impact assessment, a company asks what to do with the document. Which answer is correct?",
+   "o": [
+    "Keep it internally in Vietnam; in the EU always file it with the authority",
+    "Send it to every data subject in Vietnam; in the EU destroy it after use",
+    "File it with the authority in Vietnam; in the EU normally keep it internally",
+    "Publish it on the company’s website in Vietnam; in the EU send it to all data subjects"
+   ],
+   "fb": "The correct answer is: File it with the authority in Vietnam; in the EU normally keep it internally",
+   "st": "Not answered"
+  },
+  {
+   "q": "Cameras record a public festival in Vietnam. Which duty applies even if the visitors’ consent is not required?",
+   "o": [
+    "Paying a fee to those who appear in the recording",
+    "Publishing the recording for everyone to check",
+    "Collecting the names of all the visitors",
+    "Informing people that they are being recorded"
+   ],
+   "fb": "The correct answer is: Informing people that they are being recorded",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which action can express valid consent under both the PDPL and the GDPR?",
+   "o": [
+    "Staying a customer of the company",
+    "Ignoring the request",
+    "Ticking an empty box",
+    "Leaving a pre-ticked box unchanged"
+   ],
+   "fb": "The correct answer is: Ticking an empty box",
+   "st": "Not answered"
+  },
+  {
+   "q": "A customer withdraws consent today. What happens to the processing that was completed last month?",
+   "o": [
+    "It becomes unlawful in the EU but remains lawful in Vietnam",
+    "It becomes unlawful under both laws",
+    "It becomes unlawful in Vietnam but remains lawful in the EU",
+    "It remains lawful under both laws"
+   ],
+   "fb": "The correct answer is: It remains lawful under both laws",
+   "st": "Not answered"
+  },
+  {
+   "q": "A bank’s customer file contains card data and credit history but nothing about health or beliefs. How is it classified?",
+   "o": [
+    "Sensitive data under both systems, because money is a private matter",
+    "Sensitive data in Vietnam, but not a special category under the GDPR",
+    "A special category under the GDPR, but only basic data in Vietnam",
+    "Ordinary data under both systems, because banks need it for contracts"
+   ],
+   "fb": "The correct answer is: Sensitive data in Vietnam, but not a special category under the GDPR",
+   "st": "Not answered"
+  },
+  {
+   "q": "A company in Vietnam has rejected a job applicant. What should happen to the application documents?",
+   "o": [
+    "They should be deleted, unless the applicant agreed otherwise",
+    "They may be kept, because the applicant sent them voluntarily",
+    "They should be sent to the authority together with the reasons",
+    "They may be passed to other employers who are looking for staff"
+   ],
+   "fb": "The correct answer is: They should be deleted, unless the applicant agreed otherwise",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which comparison of the maximum administrative fines is correct in principle?",
+   "o": [
+    "Vietnam varies the basis with the type of violation; the GDPR uses two tiers",
+    "Both leave the maximum to the victim, who sets the amount in the claim",
+    "Both use a fixed amount only, without looking at the turnover of a company",
+    "Vietnam uses two general tiers; the GDPR varies the basis with the type of violation"
+   ],
+   "fb": "The correct answer is: Vietnam varies the basis with the type of violation; the GDPR uses two tiers",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which item appears in the GDPR’s special categories but is not named separately in Vietnam’s list of sensitive data?",
+   "o": [
+    "Biometric and genetic data",
+    "Racial or ethnic origin",
+    "Data about a person’s health",
+    "Trade union membership"
+   ],
+   "fb": "The correct answer is: Trade union membership",
+   "st": "Not answered"
+  },
+  {
+   "q": "Which right exists under both the PDPL and the GDPR?",
+   "o": [
+    "The right to use another person’s data",
+    "The right to be paid for one’s data",
+    "The right to choose the authority’s staff",
+    "The right to withdraw consent"
+   ],
+   "fb": "The correct answer is: The right to withdraw consent",
+   "st": "Not answered"
+  },
+  {
+   "q": "A European firm uses “legitimate interests” for its fraud checks in Germany. It wants to use the same ground for the same checks in Vietnam. The best advice is to:",
+   "o": [
+    "use the same ground, since fraud prevention is accepted by every legal system",
+    "look for consent or a listed exception, since the PDPL has no such general ground",
+    "ask the Vietnamese authority to recognise the firm’s balancing test in advance",
+    "rely on the German ground, since the parent company is established in the EU"
+   ],
+   "fb": "The correct answer is: look for consent or a listed exception, since the PDPL has no such general ground",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hotel in Da Nang keeps the passport details of a tourist from Germany. The hotel does not advertise in the EU. Which law applies to the hotel’s records?",
+   "o": [
+    "Neither law, because the tourist is only staying for a short time",
+    "The GDPR, because the hotel’s guest is a citizen of an EU Member State abroad",
+    "Both laws, because a passport is issued by a foreign public authority",
+    "The PDPL, because the processing is carried out by an organisation in Vietnam"
+   ],
+   "fb": "The correct answer is: The PDPL, because the processing is carried out by an organisation in Vietnam",
+   "st": "Not answered"
+  },
+  {
+   "q": "A dispute arises over whether a customer really agreed to the processing. Who must prove the consent?",
+   "o": [
+    "The controller in the EU, but the customer in Vietnam",
+    "The customer in the EU, but the controller in Vietnam",
+    "The customer, under both laws, unless the data in dispute are sensitive",
+    "The controller, under both laws"
+   ],
+   "fb": "The correct answer is: The controller, under both laws",
+   "st": "Not answered"
+  },
+  {
+   "q": "What is unusual about the PDPL, compared with the GDPR, as regards the position of data subjects?",
+   "o": [
+    "It protects data subjects only if they are registered with the authority",
+    "It allows data subjects to sell their rights to another person",
+    "It lists duties of data subjects as well as their rights",
+    "It gives rights to companies in their role as data subjects"
+   ],
+   "fb": "The correct answer is: It lists duties of data subjects as well as their rights",
+   "st": "Not answered"
+  },
+  {
+   "q": "How does the condition for notifying the authority of an incident differ?",
+   "o": [
+    "Vietnam covers only attacks from abroad; the GDPR covers only mistakes made by staff",
+    "Vietnam looks at listed interests that may be harmed; the GDPR looks at risk to individuals",
+    "Vietnam requires proof of financial loss; the GDPR requires a complaint by a data subject",
+    "Vietnam leaves notification to the company; the GDPR leaves it to the national courts"
+   ],
+   "fb": "The correct answer is: Vietnam looks at listed interests that may be harmed; the GDPR looks at risk to individuals",
+   "st": "Not answered"
+  },
+  {
+   "q": "Automated credit decisions are used in both Vietnam and the EU. Which comparison is the most accurate?",
+   "o": [
+    "The GDPR has a general right not to be subject to them; Vietnam has rules on explanation and opt-out",
+    "Vietnam has the same general right as the GDPR; only the wording and the numbering of the provisions are different",
+    "The GDPR permits them without conditions; Vietnam bans them in the banking sector altogether",
+    "Neither system contains any rule on automated processing, so contracts alone decide on the matter"
+   ],
+   "fb": "The correct answer is: The GDPR has a general right not to be subject to them; Vietnam has rules on explanation and opt-out",
+   "st": "Not answered"
+  },
+  {
+   "q": "A neighbourhood tailor in Vietnam, run as a household business, keeps customers’ names and telephone numbers. Which statement is correct?",
+   "o": [
+    "It need not file an impact dossier, but other duties under the PDPL remain",
+    "It may postpone all duties under the PDPL until it becomes a company",
+    "It must file an impact dossier, because the law makes no difference by size",
+    "It is entirely outside the PDPL, because a household is not an organisation"
+   ],
+   "fb": "The correct answer is: It need not file an impact dossier, but other duties under the PDPL remain",
+   "st": "Not answered"
+  },
+  {
+   "q": "An older special law contains a data protection rule that differs from the PDPL. According to the PDPL, the older rule:",
+   "o": [
+    "continues to apply if it does not conflict with the principles of the PDPL",
+    "is repealed automatically, because a newer law takes the place of an older one",
+    "applies only after a court has confirmed that it is compatible with the PDPL",
+    "prevails in every case, because special laws rank above general laws"
+   ],
+   "fb": "The correct answer is: continues to apply if it does not conflict with the principles of the PDPL",
+   "st": "Not answered"
+  },
+  {
+   "q": "Two companies jointly decide on the purposes of a customer database. Which comparison is correct?",
+   "o": [
+    "The GDPR has express rules on joint controllers; the PDPL does not",
+    "Both laws prohibit two companies from deciding on purposes together",
+    "The PDPL has express rules on joint controllers; the GDPR does not",
+    "Both laws require the larger company to take over all of the duties"
+   ],
+   "fb": "The correct answer is: The GDPR has express rules on joint controllers; the PDPL does not",
+   "st": "Not answered"
+  },
+  {
+   "q": "A company in Ho Chi Minh City wants to accept consent by text message using a fixed reply code. Is this possible under Vietnamese law?",
+   "o": [
+    "Yes, and in that case the company need not state the purpose at all",
+    "No, because consent is valid only with a handwritten signature",
+    "Yes, if the person was properly informed and the reply can be verified",
+    "No, because electronic consent is recognised only by the GDPR"
+   ],
+   "fb": "The correct answer is: Yes, if the person was properly informed and the reply can be verified",
+   "st": "Not answered"
+  },
+  {
+   "q": "A manager argues: “Once an exception to consent applies, the PDPL leaves us alone.” What is the best reply?",
+   "o": [
+    "Procedures, risk checks and a channel for feedback are still required",
+    "The exceptions are limited to state agencies, so companies cannot use them",
+    "He is right, provided that only basic personal data are being processed",
+    "He is right, because the exceptions remove the processing from the law"
+   ],
+   "fb": "The correct answer is: Procedures, risk checks and a channel for feedback are still required",
+   "st": "Not answered"
+  },
+  {
+   "q": "A software firm in Hanoi processes data only of consumers in Spain, to whom it sells its app. Which statement is the most accurate?",
+   "o": [
+    "Only the GDPR applies, since no Vietnamese person’s data are processed",
+    "Only the PDPL applies, since the firm has no branch in any Member State",
+    "Both laws can apply: one through establishment, the other through targeting",
+    "The firm may choose one law and exclude the other in its terms of use"
+   ],
+   "fb": "The correct answer is: Both laws can apply: one through establishment, the other through targeting",
+   "st": "Not answered"
+  },
+  {
+   "q": "A hacker offers a stolen list of Vietnamese customers for sale, and a trader buys it. How does the PDPL deal with this?",
+   "o": [
+    "Trading is permitted if the list contains only basic personal data",
+    "Buying and selling personal data is prohibited unless a law allows it",
+    "Trading is permitted if the buyer promises not to resell the list",
+    "Only the hacker breaks the law, because the trader paid a price"
+   ],
+   "fb": "The correct answer is: Buying and selling personal data is prohibited unless a law allows it",
+   "st": "Not answered"
+  },
+  {
+   "q": "An employer in Vietnam stores its employees’ data on a cloud service abroad. Is a transfer impact dossier needed?",
+   "o": [
+    "Yes, because employees are in a weak position; the GDPR would exempt the same case instead",
+    "No, because the PDPL exempts this case; under the GDPR a transfer tool would still be needed",
+    "Yes, because each employee has to file one; the GDPR leaves the matter to the employer alone",
+    "No, because cloud storage is not a transfer; the GDPR takes exactly the same view of this point"
+   ],
+   "fb": "The correct answer is: No, because the PDPL exempts this case; under the GDPR a transfer tool would still be needed",
+   "st": "Not answered"
+  }
+ ]
+}

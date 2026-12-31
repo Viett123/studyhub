@@ -1,0 +1,40 @@
+1|V1|Tracking behaviour on online services is on Vietnam's sensitive list (Decree 356, Art. 4(1)(l)); Art. 9 GDPR does not name it. Remember the four Vietnamese extras: location, ID images, finance, tracking.
+2|D2|The DPO's advice must be heard and recorded (Art. 35(2)), but it is not binding. The controller's management decides and documents its reasons.
+3|T3|Outsourcing is a business choice and happens every month, so it is neither necessary for the employment contracts nor occasional. It needs SCCs with a TIA.
+4|K1|Art. 9(2)(d): a not-for-profit body with a religious aim may process data of members and former members internally, with safeguards and without disclosure outside.
+5|K2|Art. 9(2)(e) lifts the ban for data manifestly made public, but the company still needs an Art. 6 basis and must respect purpose and fairness.
+6|P1|Security is only one of the principles. Data protection also asks: may we use the data at all, and which rights do people have?
+7|K1|Biometric data need a technical process that identifies a person uniquely (Art. 4(14)). The template comparison does that; a plain video does not.
+8|V1|PDPL Art. 1(2)(c): data of Vietnamese citizens are enough. The GDPR asks for targeting or monitoring (Art. 3(2)).
+9|D2|Necessity means: is there a less intrusive way, such as an ID check at the start? Cheaper, more productive or popular is not the test.
+10|E3|Art. 83 uses “undertaking” in the sense of competition law: the whole economic unit (ILVA, C-383/23).
+11|S3|After an objection (Art. 21(1)) the controller may continue only with compelling legitimate grounds that override the person's interests. Fraud prevention with a documented assessment can be one.
+12|R2|Reasonable expectations and the context of the collection are factors of Art. 6(4). Income, competitors and the computer system are not.
+13|R5|A task in the public interest laid down by law: Art. 6(1)(e). Consent is not needed. Visible number plates are still personal data.
+14|B1|The agreement limited the use of the data. Breaking it is a contractual risk.
+15|E2|Compensation makes good the damage. Punishment is the job of fines (C-741/21).
+16|G2|Names replaced by codes with a separate key = pseudonymisation, Art. 4(5). The data stay personal, for everybody who could use the key.
+17|R6|Data from a theft can't be processed lawfully. A genuine interest does not cure the illegal origin, and the firm did not check it.
+18|T2|SCCs may not be weakened. Extra terms are allowed only if they don't contradict the clauses.
+19|V2|PDPL Art. 9(4)(d): silence or no response is not consent.
+20|S2|Art. 17(3)(e): data needed for legal claims may be kept, but only those data, not the complete file for ever.
+21|K1|Explicit = an express statement about these data. No notary and no monthly renewal; it can still be withdrawn.
+22|T1|Norway is in the EEA, so no transfer tool. Health data still need an Art. 9 condition.
+23|E1|Art. 80(2): only if national law allows it, and never to claim damages for the users.
+24|S2|Erasure, plus reasonable steps to inform others who copied the pictures (Art. 17(1)(f), 17(2)). Data from childhood get special protection.
+25|D2|Art. 36: consultation only if a high residual risk remains after the measures. Medium is not high.
+26|R3|Storage limitation: once the hourly map exists, the raw logs are not needed any more. “In case they become useful” is no purpose.
+27|S1|Art. 12(1): information must be concise, intelligible and in clear language, in particular for children.
+28|G2|In a team of three, colleagues can find out who it is by reasonable means (Recital 26). Small groups break anonymity.
+29|R5|Three-part test: interest, necessity, balancing. Having an interest is only the first part.
+30|R4|Art. 5(2): the controller must be able to demonstrate compliance. No records, no proof.
+31|S3|Art. 22 needs a decision without meaningful human involvement. A computer that only helps is not enough.
+32|R5|Vital interests, Art. 6(1)(d) (and Art. 9(2)(c) for health): life at stake, and the guest could not be asked.
+33|G1|Nobody is named, but in a small town everybody knows who it is: indirect identification. The passport photo beside the name is direct.
+34|T3|Art. 49(1)(e): necessary for a real legal claim, and only relevant e-mails. Not the whole archive.
+35|W3|The Constitution has the highest legal force in the state. Codes and laws must agree with it.
+36|E3|Art. 83(2): how the breach became known, mitigation and cooperation are factors. They lower the fine but don't cancel it.
+37|S2|Art. 12(6): in case of reasonable doubt the controller may ask for information to confirm. After the proof it must correct without undue delay (Art. 16).
+38|D1|A daily e-mail to subscribers has no sensitive data, no monitoring and no decision. The other three are the three cases of Art. 35(3).
+39|G2|A device address with a route points to one person. Totals per hour do not.
+40|G1|Online identifiers such as device numbers can identify a person (Art. 4(1), Recital 30).
