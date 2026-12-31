@@ -4,14 +4,16 @@ import { motion } from 'motion/react';
 import type { Card } from '../lib/learn';
 import { plain, schedule, shuffle } from '../lib/learn';
 import { update } from '../lib/store';
+import { typedOk } from '../lib/typed';
 import { F } from './ui';
+import { WordBox } from './WordBox';
 
 export type Q = { card: Card; type: 'mcq'; options: string[]; answer: string } | { card: Card; type: 'type'; answer: string };
 export const norm = (s: string) => plain(s).toLowerCase().replace(/[\s.,;:'"()\[\]]+/g, ' ').trim();
 export const firstLine = (s: string) => s.split('\n')[0];
 
-/** A typed term counts when it is the answer or clearly contains it. */
-export function sameTerm(given: string, ans: string) { const t = norm(given), a = norm(ans); return !!t && (t === a || (a.length > 3 && (a.includes(t) && t.length >= a.length * .6 || t.includes(a)))); }
+/** A typed term counts when it says the same as the answer, however its symbols are typed (lib/typed.ts). */
+export const sameTerm = (given: string, ans: string) => typedOk(plain(given), plain(ans));
 
 export function build(cards: Card[], n = 5): Q[] {
   // distractors only come from the same family: authored terms with terms, rows of one table with rows of that table
@@ -62,6 +64,11 @@ export function Checkpoint({ course, topic, cards }: { course: string; topic: st
     if (tried[i]) return; setTried(t => ({ ...t, [i]: 1 }));   // only the first attempt counts for the flashcard schedule
     update(st => { st.cards[c.id] = schedule(st.cards[c.id], ok ? 'good' : 'again'); st.log.push({ at: Date.now(), course: c.course, kind: 'check', topic: c.topic, ok: ok ? 1 : 0 }); });
   }
+  /** Same words, but the checker didn't see it: count it as right. */
+  function mineWasRight(i: number) {
+    setRes(r => ({ ...r, [i]: { ok: true } })); const c = qs[i].card;
+    update(st => { const s = st.cards[c.id]; st.cards[c.id] = schedule(s && { ...s, reps: Math.max(0, s.reps - 1), lapses: Math.max(0, s.lapses - 1) }, 'good'); const l = [...st.log].reverse().find(x => x.kind === 'check' && x.topic === c.topic); if (l) l.ok = 1; });
+  }
   const checkTyped = (i: number, ans: string) => mark(i, sameTerm(typed[i] || '', ans));
   if (!qs.length) return null;
   return (
@@ -72,11 +79,11 @@ export function Checkpoint({ course, topic, cards }: { course: string; topic: st
           {q.type === 'mcq' ? <div className="cq-opts">{q.options.map(o => (
             <button key={o} disabled={!!r} className={'cq-opt' + (r ? (o === q.answer ? ' right' : o === r.pick ? ' wrong' : ' dim') : '')} onClick={() => mark(i, o === q.answer, o)}><F s={o} /></button>))}</div>
             : <form className="cq-type" onSubmit={e => { e.preventDefault(); checkTyped(i, q.answer); }}>
-              <input value={typed[i] || ''} disabled={!!r} onChange={e => setTyped({ ...typed, [i]: e.target.value })} placeholder="Type the missing term" aria-label="Missing term" />
+              <WordBox ans={q.answer} value={typed[i] || ''} disabled={!!r} onChange={v => setTyped(t => ({ ...t, [i]: v }))} onEnter={() => checkTyped(i, q.answer)} />
               {!r && <><button className="btn">Check</button><button type="button" className="btn ghost" onClick={() => mark(i, false)}>I don't know</button></>}
             </form>}
           {r && <motion.div className="cq-fb" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
-            {r.ok ? <b>Right.</b> : <><b>Not quite.</b> <button className="btn sm" onClick={() => retry(i)}>Try again</button></>}
+            {r.ok ? <b>Right.</b> : <><b>Not quite.</b> {q.type === 'type' && (typed[i] || '').trim() && <button className="btn sm" onClick={() => mineWasRight(i)}>I typed the same thing</button>} <button className="btn sm" onClick={() => retry(i)}>Try again</button></>}
             {!r.ok && r.pick && (() => { const o = cards.find(x => x !== q.card && norm(firstLine(x.back)) === norm(r.pick!)); return o ? <p className="cq-whyno">Your pick, “<F s={r.pick} />”, is the answer to a different question: <F s={o.front} /></p> : null; })()}
             {r.ok ? <KeyBox q={q} /> : <details className="cq-show"><summary>Show the key</summary><KeyBox q={q} /></details>}
           </motion.div>}

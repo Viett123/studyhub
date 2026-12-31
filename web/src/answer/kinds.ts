@@ -14,7 +14,7 @@ export type Spec = S0
 export interface Part { x?: string; l?: string; s: Spec; r?: string; u?: string }
 export type Given = G0 | number[] | { o: string };
 export type Result = R0;
-const code = (s: string, lz?: 1) => { let x = s.normalize('NFKD').replace(/₍.*$/, '').replace(/[\s_.]/g, '').toUpperCase().replace(/^0X/, ''); if (lz) x = x.replace(/^0+(?=.)/, ''); return x; };
+const code = (s: string, lz?: 1) => { let x = s.normalize('NFKD').replace(/₍.*$/, '').replace(/[\s_.,;|'-]/g, '').toUpperCase().replace(/^0X/, ''); if (lz) x = x.replace(/^0+(?=.)/, ''); return x; };
 const names = (r: Record<string, boolean>, L: Lang) => Object.entries(r).map(([k, v]) => `${k} = ${L === 'alg' ? +v : L === 'set' ? v ? 'in' : 'out' : v ? 'T' : 'F'}`).join(', ');
 
 export function checkAny(s: Spec, g: Given): Result {

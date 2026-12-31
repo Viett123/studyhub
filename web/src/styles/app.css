@@ -509,7 +509,7 @@ iframe.lab{width:100%;height:calc(100vh - 260px);min-height:600px;border:1px sol
 .cq-opt{text-align:left;border:1px solid var(--rule);background:var(--bg);border-radius:9px;padding:8px 12px;font-size:14px}
 .cq-opt:hover:not(:disabled){border-color:var(--accent)}
 .cq-opt.right{border-color:var(--T);background:var(--T-wash)}.cq-opt.wrong{border-color:var(--F);background:var(--F-wash)}.cq-opt.dim{opacity:.5}
-.cq-type{display:flex;gap:8px}
+.cq-type{display:flex;flex-wrap:wrap;gap:8px}
 .cq-type input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:9px;background:var(--bg);color:var(--ink);padding:8px 12px;font:inherit}
 .cq-fb{margin-top:8px;font-size:14px}
 .cq-end{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}

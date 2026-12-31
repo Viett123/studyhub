@@ -49,3 +49,13 @@
 .xc-sq{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:46%}.xc-sq button{width:26px;height:26px;border:0;border-radius:6px;font-size:11.5px;font-weight:600;color:#fff}.xc-sq .x-none{color:var(--muted);background:var(--rule2)}.xc-sq .x-help{color:#2a1c00}.xc-sq button:hover{outline:2px solid var(--accent);outline-offset:1px}
 .surel{list-style:none;margin:0 0 12px;padding:0}.surel li{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--rule2);font-size:14.5px}.surel p{margin:0}.surel a{flex:none;min-width:40px;font:600 12.5px/1.9 var(--font-mono)}
 @media (max-width:820px){.class{padding:0 16px 150px}.class-bar{left:0;padding:10px 14px}.class-bar .pip p{font-size:13px}.phases span{display:none}.startrow{grid-template-columns:1fr}.xc-row{flex-direction:column;align-items:flex-start}.xc-sq{max-width:none;justify-content:flex-start}}
+
+/* Answering: the same everywhere. pan + zoom without "manipulation": a pen tap opens the field, not Windows handwriting. */
+input:not([type=range]),textarea,math-field{touch-action:pan-x pan-y pinch-zoom!important}
+button,summary,[role=button]{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.wbox{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:8px}.wbox>input{width:100%}
+.wbox-bits{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.wbox-bits button{min-height:40px;min-width:40px;padding:4px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.wbox-bits button:hover{border-color:var(--accent)}.wbox-bits button:disabled{opacity:.45;cursor:default}
+.btn.mine{margin:2px 0 12px}
+input,textarea,.asis{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0} /* show => as typed, not as an arrow */

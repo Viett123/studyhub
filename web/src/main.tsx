@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import './lib/mathtext';
+import './lib/pen';
 import './styles/tokens.css';
 import './styles/legacy.css';
 import './styles/palettes.css';
