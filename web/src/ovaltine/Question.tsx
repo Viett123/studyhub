@@ -10,6 +10,7 @@ import { card } from './tex.ts';
 import { MOVES, moveFor, useVideo } from './links.ts';
 import { Move } from './Moves';
 import { href } from '../lib/router';
+import { Law } from './Law';
 
 export const Card = ({ html, className = '' }: { html: string; className?: string }) => { const h = useMemo(() => card(html), [html]); return <div className={'ov-card ' + className} dangerouslySetInnerHTML={{ __html: h }} />; };
 const mathsOf = (html: string) => [...html.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)].map(m => m[1] ?? m[2]);
@@ -71,9 +72,9 @@ interface Props { deck: Deck; q: Q; course: CourseId; exam?: string; onNext: (o:
 export function Question({ deck, q, course, exam, onNext, onMark, like, last, inner, arena }: Props) {
   const [given, setGiven] = useState<Given[]>(() => (q.p || []).map(() => null)), [res, setRes] = useState<{ r: Result[]; verdict: string } | null>(null);
   const [tries, setTries] = useState(0), [steps, setSteps] = useState(0), [done, setDone] = useState<Outcome | null>(null), [shown, setShown] = useState(false);
-  const [txt, setTxt] = useState(''), [sheet, setSheet] = useState(false); const [stuck, setStuck] = useState<('hint' | 'first' | 'like')[]>([]), [side, setSide] = useState<Q | null>(null), [later, setLater] = useState(0); const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
+  const [txt, setTxt] = useState(''), [sheet, setSheet] = useState(false), [law, setLaw] = useState(false); const [stuck, setStuck] = useState<('hint' | 'first' | 'like')[]>([]), [side, setSide] = useState<Q | null>(null), [later, setLater] = useState(0); const next = useRef<HTMLButtonElement>(null), solved = !!done || shown, hints = q.h || 0, spent = !!arena?.one && tries > 0;
   // "I'm stuck": how to start, then the first step, then a similar question, then the solution step by step
-  const start = !hints && !inner ? deck.tp?.[q.g?.[0] ?? -1]?.h : undefined, begin = useMemo(() => firstStep(q), [q]), alike = useMemo(() => { const x = inner ? undefined : similar(deck, q, []); return x && (!q.g || x.g?.[0] === q.g[0]) ? x : undefined; }, [q]), helped = steps > 0 || stuck.length > 0;
+  const start = !hints && !inner ? deck.tp?.[q.g?.[0] ?? -1]?.h : undefined, begin = useMemo(() => firstStep(q), [q]), alike = useMemo(() => { const x = inner ? undefined : similar(deck, q, []); return x && (!q.g || x.g?.[0] === q.g[0]) ? x : undefined; }, [q]), helped = steps > 0 || stuck.length > 0 || law; // opening the law text is a hint, except where the question is to read it
   const way: 'hint' | 'first' | 'like' | 'step' | '' = start && !stuck.includes('hint') ? 'hint' : steps < hints && steps + 1 < q.e.length ? 'step' : !inner && begin && !stuck.includes('first') && steps <= hints ? 'first' : alike && !stuck.includes('like') ? 'like' : steps + 1 < q.e.length ? 'step' : '';
   const asked = stuck.length + steps, waited = useSeconds(!solved && !side && !arena?.one, later), nudge = !solved && !side && !arena?.one && !!way && waited >= WAIT;
   const help = () => { setLater(x => x + 1); if (way === 'step') return step(); if (!way) return; setStuck(l => [...l, way]); if (way === 'like') setSide(alike!); };
@@ -101,6 +102,7 @@ export function Question({ deck, q, course, exam, onNext, onMark, like, last, in
   return <article className="ov-question">
     <header className="ov-meta"><span>{deck.chapters[q.c].name}</span>{q.s && q.s !== 'Slides' && <span>{q.s}</span>}<CopyAI deck={deck} q={q} course={course} given={text} solved={solved} feedback={say} /></header>
     <Card html={q.q} className="ov-q" />
+    {q.law && (!arena?.one || solved) && <Law key={q.id} deck={deck} q={q} solved={solved} onOpen={() => setLaw(true)} />}
     {q.p ? <><Answer parts={q.p} given={given} set={set} results={res?.r} locked={!!done || spent} onEnter={submit} />{q.w && <WrittenBox value={txt} set={setTxt} locked={!!done} />}</> : q.w ? <WrittenBox value={txt} set={setTxt} locked={shown} /> : !shown && <p className="ov-self">Work this one out on paper, then compare it with the solution.</p>}
 
     {stuck.includes('hint') && !solved && <section className="ov-steps" aria-live="polite"><h3>How to start</h3><Card html={'<p>' + start + '</p>'} /></section>}

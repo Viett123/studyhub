@@ -4,9 +4,9 @@ import { schedule, today, DAY, shuffle } from '../lib/learn';
 import { getState, update } from '../lib/store';
 import type { Part } from './check.ts';
 
-export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1; /** written answer: one line per mark */ w?: string[]; /** places on the cheat sheet: page, title, position, group, tip */ cs?: [number, string, string, string, string?][]; /** what the cheat sheet does not have */ csx?: string; /** exam papers: heading of the part this question belongs to */ pt?: string; /** video id, if not the topic's */ v?: string }
-export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string; /** how to start, for "I'm stuck" */ h?: string }[]; /** minutes for a practice paper */ min?: number; /** topics the lecturer listed for the final */ ex?: number[]; /** Arena: share of new questions that each of these kinds should have */ mix?: Partial<Record<KindId, number>> }
-export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' }, ics: { name: 'Intro CS', mono: 'CS', hue: 'amber' } } as const;
+export interface Q { id: string; c: number; q: string; a: string; e: string[]; h?: number; p?: Part[]; m?: 1; k?: number[]; s?: string; t: number; d?: string; g?: number[]; r?: number; b?: 1; /** written answer: one line per mark */ w?: string[]; /** places on the cheat sheet: page, title, position, group, tip */ cs?: [number, string, string, string, string?][]; /** what the cheat sheet does not have */ csx?: string; /** exam papers: heading of the part this question belongs to */ pt?: string; /** video id, if not the topic's */ v?: string; /** the articles it is about: keys in Deck.laws */ law?: string[] }
+export interface Deck { course: string; chapters: { name: string; exam?: 1; n: number; /** minutes, if not the deck's */ min?: number }[]; skills: string[]; q: Q[]; tp?: { n: string; c: number; v?: string; l?: string; /** how to start, for "I'm stuck" */ h?: string; /** the whole group of articles */ law?: string[] }[]; /** law texts: citation, name, text */ laws?: Record<string, [string, string, string]>; /** minutes for a practice paper */ min?: number; /** topics the lecturer listed for the final */ ex?: number[]; /** Arena: share of new questions that each of these kinds should have */ mix?: Partial<Record<KindId, number>> }
+export const COURSES = { algebra: { name: 'Algebra', mono: 'Σ', hue: 'violet' }, calc: { name: 'Calculus', mono: '∫', hue: 'teal' }, ics: { name: 'Intro CS', mono: 'CS', hue: 'amber' }, law: { name: 'Law', mono: '§', hue: 'rose' } } as const;
 export type CourseId = keyof typeof COURSES;
 export const isCourse = (x?: string): x is CourseId => !!x && x in COURSES;
 
@@ -65,7 +65,7 @@ export function weakTopics(d: Deck, s: AppState): Weak[] {
 }
 /** One topic: open questions first, about ten minutes' worth. Past-paper questions stay unseen. */
 export function topic(d: Deck, k: number, tile = false): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && (tile ? q.g : q.k)?.includes(k)), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return fill(shuffle(open.length ? open : all), 600); }
-// ---------- kinds of questions (Intro CS) ----------
+// ---------- kinds of questions (Intro CS, Law) ----------
 export const KINDS = { mcq: 'Multiple choice', tf: 'True or false', multi: 'Multiple select', fill: 'Fill in the blank', match: 'Nối từ and ordering', play: 'Circuits, bits and tables', short: 'Short and written answers' } as const;
 export type KindId = keyof typeof KINDS;
 export function kindOf(q: Q): KindId { const s = q.p?.[0].s; if (!s) return 'short'; return s.t === 'pick' ? s.o[0] === 'True' && s.o.length === 2 ? 'tf' : 'mcq' : s.t === 'many' ? 'multi' : s.t === 'match' || s.t === 'ord' ? 'match' : ['bits', 'tt', 'circ', 'wave', 'mat'].includes(s.t) ? 'play' : 'fill'; }

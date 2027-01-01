@@ -20,7 +20,7 @@ const VIDEO: Record<string, string> = {
 export function useVideo(course: CourseId, d: Deck, q: Q, on: boolean): { v: Micro; t: Topic } | null {
   const [r, set] = useState<{ v: Micro; t: Topic } | null>(null);
   useEffect(() => {
-    let live = true; set(null); const id = course === 'ics' ? q.v || d.tp?.[q.g?.[0] ?? -1]?.v : course === 'algebra' ? (q.k || []).map(k => VIDEO[d.skills[k]]).find(Boolean) : undefined; if (!on || !id) return;
+    let live = true; set(null); const id = course === 'ics' || course === 'law' ? q.v || d.tp?.[q.g?.[0] ?? -1]?.v : course === 'algebra' ? (q.k || []).map(k => VIDEO[d.skills[k]]).find(Boolean) : undefined; if (!on || !id) return;
     loadCourse(course).then(c => { if (!live) return; for (const t of c.topics) for (const v of t.videos || []) if (v.id === id) return set({ v, t }); }).catch(() => { });
     return () => { live = false; };
   }, [course, d, q, on]);

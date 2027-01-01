@@ -24,3 +24,14 @@ Arena's rules are at the top of `web/src/ovaltine/arena.ts` (`RULES`).
 ## Climb and "I'm stuck"
 - **Climb** (`web/src/ovaltine/climb.ts` decides, `Climb.tsx` draws): `#/ovaltine/<course>/climb/<topic>`. Example, easy (the basics), medium, exam level. The order within a topic comes from time, steps, answers and length of the solution, so a new deck gets levels by itself. Progress is in `climb` of the saved state. Mock test questions never come up.
 - **I'm stuck** (`Question.tsx`): the topic's hint (`tp[i].h`) or the question's own hints, the first step, a similar question of the same topic, then step by step. Offered after 5 minutes. Any use counts as "with help".
+
+## Law
+
+`sh tools/ovaltine/law/check.sh` builds `content/ovaltine/law.json` and checks every answer, citation and repeated question.
+
+- `laws.py`: the short law texts beside the questions (citation, name, text) and the group of articles of each topic. Shortened. 12 key GDPR articles were compared with gdpr-info.eu, the Vietnamese ones with the English text of Law 91/2025, the rest with the lessons and slides.
+- `s1.py`, `s2.py`: the lecturer's class sheets, word for word. They have no answer key, so answers and reasons are ours.
+- `teacher.py`: the lecturer's quizzes from the site's Law course, unchanged. It also finds the article for each question.
+- `q1.py`, `q2.py`, `q3.py`: topics with their "how to start" hint, and the new questions. One line per question, helpers in `dsl.py`.
+- A question shows its law text open if you type or write the answer. Everywhere else opening it counts as a hint.
+- Never open the Law Assignment folder. The assignment questions come from the lessons that were already on the site.

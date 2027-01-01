@@ -7,7 +7,7 @@ export type Play = Extract<Spec, { t: typeof PLAY[number] }>;
 export const isPlay = (s: Spec): s is Play => (PLAY as readonly string[]).includes(s.t);
 export const nums = (g: Given) => (typeof g === 'string' && g ? g.split(',') : []).map(x => x === '' ? -1 : +x);
 
-export const plain = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9.+%]+/g, ' ').replace(/\b(the|an|a)\b/g, ' ').replace(/\s+/g, ' ').replace(/^ | $|\.$/g, '');
+export const plain = (s: string) => { const t = s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9.+%]+/g, ' ').trim(), out = (x: string) => x.replace(/\s+/g, ' ').replace(/^ | $|\.$/g, ''); return out(t.replace(/\b(the|an|a)\b/g, ' ')) || out(t); }; // "a" alone is an answer: letter (a)
 /** One wrong, missing, extra or swapped letter. */
 function slip(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;

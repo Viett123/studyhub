@@ -16,10 +16,11 @@ export function forAI(d: Deck, q: Q, course: CourseId, o: { given: string; solve
   const out = ['/tutor', '', o.solved
     ? 'Help me understand this question. Start by asking which step is unclear, then explain one step at a time in simple words and check that I follow. Finish with one similar question for me to try.'
     : 'Help me solve this question myself. Do not give me the answer. Give one small hint at a time and wait for my reply.',
-    '(If you have no /tutor skill, act as a patient maths tutor and follow the line above.)', '',
+    '(If you have no /tutor skill, act as a patient tutor and follow the line above.)', '',
     `Course: ${COURSES[course].name}, chapter "${d.chapters[q.c].name}"${q.s && q.s !== 'Slides' ? ` (${q.s})` : ''}`];
   if (skills) out.push('Topic: ' + skills);
   out.push('', '## Question', toText(q.q), ...(q.p || []).map(p => sayOptions(p.s)).filter(Boolean), ...(q.w ? ['(written question)'] : []));
+  if (q.law && d.laws) out.push('', '## The law', ...q.law.map(k => `${d.laws![k][0]}, ${d.laws![k][1]}: ${toText(d.laws![k][2])}`));
   if (o.given) out.push('', '## My answer', o.given); if (o.feedback) out.push('', 'Feedback I got: ' + o.feedback);
   if (o.solved) { out.push('', '## Correct answer', toText(q.a)); if (q.e.length) out.push('', '## Worked solution from my course', q.e.map(toText).join('\n\n')); }
   return out.join('\n');

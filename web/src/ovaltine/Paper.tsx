@@ -1,4 +1,5 @@
 import { Sheet } from './Sheet';
+import { Law } from './Law';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { href } from '../lib/router';
 import { readSaved, sigOf, writeSaved } from '../lib/saved';
@@ -22,7 +23,7 @@ export function Paper({ deck, course, c, exam }: { deck: Deck; course: CourseId;
   useEffect(() => { writeSaved(id, sig, p.at ? p : null); }, [p, id, sig]);
   useEffect(() => { if (!p.at || p.done) return; const t = setInterval(() => tick(Date.now()), 1000); return () => clearInterval(t); }, [p.at, p.done]);
   const res = useMemo(() => p.done ? Object.fromEntries(qs.filter(q => q.p).map(q => [q.id, check(q, p.given[q.id] || q.p!.map(() => null))])) : {}, [p.done]);
-  const MIN = deck.min || 90, LEN = MIN * 60000, back = href('/ovaltine/' + course), name = deck.chapters[c].name, auto = qs.filter(q => q.p), left = Math.max(0, LEN - (now - p.at));
+  const MIN = deck.chapters[c].min || deck.min || 90, LEN = MIN * 60000, back = href('/ovaltine/' + course), name = deck.chapters[c].name, auto = qs.filter(q => q.p), left = Math.max(0, LEN - (now - p.at));
   const parts = [...new Set(qs.flatMap(q => q.pt || []))]; // the course final has named parts
   const filled = auto.filter(q => (p.given[q.id] || []).some(g => g != null && g !== '')).length;
   const handIn = () => { set(x => ({ ...x, done: Date.now() })); setAsk(false); for (const q of auto) record(course, q, check(q, p.given[q.id] || q.p!.map(() => null)).verdict === 'right' ? 'clean' : 'missed', exam); scrollTo({ top: 0 }); };
@@ -36,7 +37,7 @@ export function Paper({ deck, course, c, exam }: { deck: Deck; course: CourseId;
     <ol className="ov-list">{qs.map((q, n) => { const g = p.given[q.id] || (q.p || []).map(() => null), r = res[q.id], ok = r ? r.verdict === 'right' : p.self[q.id] === 'clean'; return <li key={q.id} className={p.done ? (q.p || p.self[q.id] ? ok ? 'ok' : 'no' : '') : ''}>{q.pt && q.pt !== qs[n - 1]?.pt && <h2 className="pl-part">{q.pt}</h2>}<Near>
       <Card html={q.q} className="ov-q" />
       {q.p ? <Answer parts={q.p} given={g} auto={false} locked={!!p.done} results={r?.r.map(x => x.need ? { ok: false } : x)} onEnter={() => { }} set={(i, v) => set(x => ({ ...x, given: { ...x.given, [q.id]: Object.assign([...g], { [i]: v }) } }))} /> : q.w ? <WrittenBox value={(g[0] as string) || ''} locked={!!p.done} set={v => set(x => ({ ...x, given: { ...x.given, [q.id]: [v] } }))} /> : !p.done && <p className="ov-self">Work this one out on paper.</p>}
-      {q.p && q.w && <WrittenBox value={(g[q.p.length] as string) || ''} locked={!!p.done} set={v => set(x => ({ ...x, given: { ...x.given, [q.id]: [...q.p!.map((_, i) => g[i] ?? null), v] } }))} />}{p.done && q.w && <Points q={q} />}{p.done && <><Solution q={q} open={!q.p} />{q.cs && <details className="ov-csd"><summary>Where on the cheat sheet?</summary><Sheet q={q} /></details>}<div className="ov-do">{!q.p && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn sm g-' + o + (p.self[q.id] === o ? ' on' : '')} onClick={() => { if (!p.self[q.id]) record(course, q, o, exam); set(x => ({ ...x, self: { ...x.self, [q.id]: o } })); }}>{l}</button>)}</div>}
+      {q.p && q.w && <WrittenBox value={(g[q.p.length] as string) || ''} locked={!!p.done} set={v => set(x => ({ ...x, given: { ...x.given, [q.id]: [...q.p!.map((_, i) => g[i] ?? null), v] } }))} />}{p.done && q.w && <Points q={q} />}{p.done && <><Solution q={q} open={!q.p} />{q.law && <Law deck={deck} q={q} solved />}{q.cs && <details className="ov-csd"><summary>Where on the cheat sheet?</summary><Sheet q={q} /></details>}<div className="ov-do">{!q.p && <div className="ov-grade"><span>How did yours compare?</span>{([['missed', 'Missed it'], ['helped', 'Partly right'], ['clean', 'Got it']] as [Outcome, string][]).map(([o, l]) => <button type="button" key={o} className={'btn sm g-' + o + (p.self[q.id] === o ? ' on' : '')} onClick={() => { if (!p.self[q.id]) record(course, q, o, exam); set(x => ({ ...x, self: { ...x.self, [q.id]: o } })); }}>{l}</button>)}</div>}
         <CopyAI deck={deck} q={q} course={course} given={q.p ? givenText(q.p, g) + (q.w && g[q.p.length] ? '\n' + g[q.p.length] : '') : (g[0] as string) || ''} solved /></div></>}
     </Near></li>; })}</ol>
   </div>;
