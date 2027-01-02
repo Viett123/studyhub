@@ -70,6 +70,9 @@ export const KINDS = { mcq: 'Multiple choice', tf: 'True or false', multi: 'Mult
 export type KindId = keyof typeof KINDS;
 export function kindOf(q: Q): KindId { const s = q.p?.[0].s; if (!s) return 'short'; return s.t === 'pick' ? s.o[0] === 'True' && s.o.length === 2 ? 'tf' : 'mcq' : s.t === 'many' ? 'multi' : s.t === 'match' || s.t === 'ord' ? 'match' : ['bits', 'tt', 'circ', 'wave', 'mat'].includes(s.t) ? 'play' : 'fill'; }
 /** One kind of question from every chapter: open ones first, about 15 at a time. */
+/** The multiple-choice set "Final Exam Prep" (ids fp-). */
+export const isPrep = (q: Q) => q.id.startsWith('fp-');
+export function prep(d: Deck): Q[] { const s = getState(), all = d.q.filter(isPrep), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return shuffle(open.length ? open : all).slice(0, 15); }
 export function ofKind(d: Deck, k: string): Q[] { const s = getState(), all = d.q.filter(q => !q.d && !d.chapters[q.c].exam && kindOf(q) === k), open = all.filter(q => { const x = stateOf(s, q); return !x || due(x); }); return shuffle(open.length ? open : all).slice(0, 15); }
 /** Another question on the same idea: the same exercise with other numbers, then the same main topic, then its neighbour in the deck. */
 export function similar(d: Deck, q: Q, skip: string[]): Q | undefined {

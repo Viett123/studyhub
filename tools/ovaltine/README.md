@@ -21,6 +21,8 @@ Arena's rules are at the top of `web/src/ovaltine/arena.ts` (`RULES`).
 
 `stewart8.py` turns the deck's numbers (from the 9th edition) into section, number and page of the course book, the 8th edition; `build.py` writes them as the source of every question. `hints.py` has one "how to start" hint per topic.
 
+`prep.py` adds the 185 multiple-choice questions "Final Exam Prep" (`prep.json`, from the deck of 1 Jan 2027) to the exam topics. Run it after `build.py`. `prep_check.py` recalculates 138 answers from the question; the other 47 (formulas, statements, pictures) were checked by hand.
+
 ## Climb and "I'm stuck"
 - **Climb** (`web/src/ovaltine/climb.ts` decides, `Climb.tsx` draws): `#/ovaltine/<course>/climb/<topic>`. Example, easy (the basics), medium, exam level. The order within a topic comes from time, steps, answers and length of the solution, so a new deck gets levels by itself. Progress is in `climb` of the saved state. Mock test questions never come up.
 - **I'm stuck** (`Question.tsx`): the topic's hint (`tp[i].h`) or the question's own hints, the first step, a similar question of the same topic, then step by step. Offered after 5 minutes. Any use counts as "with help".

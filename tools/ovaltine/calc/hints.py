@@ -36,7 +36,7 @@ HINTS = {
  'Tangents to implicit curves': 'Differentiate both sides by x, put the point in straight away, and solve for y′. That is the slope.',
  'Second derivative of an implicit curve': 'Find y′ first. Differentiate again, then replace y′ by what you found. The first equation often makes it shorter.',
  'Related rates': 'Draw it and name what changes. Write one equation that links the lengths, differentiate it by t, and only then put the numbers in.',
- 'Absolute maximum and minimum': r'Candidates: the points inside where \(f\,^{\prime}=0\) or doesn\'t exist, and both ends. Put them all into f and compare.',
+ 'Absolute maximum and minimum': r'Candidates: the points inside where \(f\,^{\prime}=0\) or does not exist, and both ends. Put them all into f and compare.',
  'Optimisation problems': 'What should become largest or smallest? Write it as a formula, use the condition to keep one letter, then set the derivative to 0.',
  'Increasing, decreasing, concavity': r'Factor \(f\,^{\prime}\) and look at its sign between the zeros. For concavity do the same with \(f\,^{\prime\prime}\).',
  "L'Hôpital's rule": r'Put the number in: which form is it? For \(\frac00\) or \(\frac{\infty}{\infty}\), differentiate top and bottom separately. For a product, a difference or a power, make a quotient first.',
@@ -59,5 +59,6 @@ HINTS = {
  'Volumes with shells': r'Strips parallel to the axis: \(2\pi\cdot\text{radius}\cdot\text{height}\). The radius is the distance to the axis.',
  'Taylor and Maclaurin series': r'Make a table: derivative, value at a, divided by n!. Or start from a series you know (\(e^x,\ \sin x,\ \frac{1}{1-x}\)) and put something in.',
  "Simpson's rule": r'The number of strips n must be even. Width \(\Delta x=\frac{b-a}{n}\), counts 1, 4, 2, 4, …, 4, 1, and in front \(\frac{\Delta x}{3}\).',
+ 'Volumes from cross-sections': r'Draw one slice. Its side is the height of the base region at x (or at y). Write its area \(A(x)\), for example side² for a square, and integrate: \(V=\int_a^bA(x)\,dx\). There is no π unless the slices are round.',
  'Improper integrals of Type 2': 'Where does the function blow up? Stop just before that point with a t, integrate, and let t run to it.',
 }

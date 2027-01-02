@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { MathBox, insert, keyboard } from './MathBox';
 import { PlayBlank } from './PlayBlank';
 import { isPlay, sayPlay } from './play.ts';
-import { tex } from './tex.ts';
+import { card, tex } from './tex.ts';
 import { comma, type Given, type Part, type Result, type Spec } from './check.ts';
 
 export const M = ({ s, className }: { s: string; className?: string }) => <span className={className} dangerouslySetInnerHTML={{ __html: tex(s) }} />;
@@ -35,7 +35,7 @@ function Blank({ p, g, set, r, locked, onEnter, auto, n }: { p: Part; g: Given; 
   if (isPlay(s)) return <PlayBlank s={s} g={g} set={set} r={r} locked={locked} name={name} onEnter={onEnter} auto={auto} />;
   if (s.t === 'pick') {
     const v = typeof g === 'object' && g && 'p' in g ? g.p : typeof g === 'number' ? g : -1, val = typeof g === 'object' && g && 'v' in g ? g.v : '';
-    return <span className={'ov-pick' + (s.col ? ' col' : '')} role="radiogroup" aria-label={name}>{s.o.map((o, i) => <button type="button" key={o} role="radio" aria-checked={v === i} disabled={locked} className={'ov-opt' + (v === i ? ' on ' + mark : '')} onClick={() => set(s.ask ? { p: i, v: val } : i)}><kbd>{i + 1}</kbd>{o}</button>)}
+    return <span className={'ov-pick' + (s.col ? ' col' : '')} role="radiogroup" aria-label={name}>{s.o.map((o, i) => <button type="button" key={o} role="radio" aria-checked={v === i} disabled={locked} className={'ov-opt' + (v === i ? ' on ' + mark : '')} onClick={() => set(s.ask ? { p: i, v: val } : i)}><kbd>{i + 1}</kbd>{o.includes('\\(') ? <span className="ov-om" dangerouslySetInnerHTML={{ __html: card(o) }} /> : o}</button>)}
       {s.ask && v === 0 && <span className="ov-ask"><span>{s.ask}</span><MathBox value={val} onChange={x => set({ p: 0, v: x })} onEnter={onEnter} label={s.ask} disabled={locked} mark={mark} auto /></span>}</span>;
   }
   if (s.t === 'mat' || (s.t === 'none' && p.free)) return <>{g !== 'DNE' && <Matrix spec={s} free={!!p.free} g={Array.isArray(g) ? g : null} set={set} r={r} locked={locked} onEnter={onEnter} auto={auto} name={name} />}{dne}</>;

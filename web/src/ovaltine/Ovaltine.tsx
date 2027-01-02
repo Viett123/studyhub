@@ -4,7 +4,7 @@ import type { Course } from '../lib/types';
 import { daysUntil, isPast } from '../lib/learn';
 import { href } from '../lib/router';
 import { useAppState } from '../lib/store';
-import { answeredToday, COURSES, due, KINDS, kindOf, type KindId, mistakes, weakTopics, GOAL, isCourse, isSolid, stateOf, undispute, useDeck, type CourseId, type Deck } from './data.ts';
+import { answeredToday, COURSES, due, isPrep, KINDS, kindOf, type KindId, mistakes, weakTopics, GOAL, isCourse, isSolid, stateOf, undispute, useDeck, type CourseId, type Deck } from './data.ts';
 import { Mug } from './Mug';
 import { Paper } from './Paper';
 import { Card } from './Question';
@@ -71,6 +71,8 @@ function CoursePage({ deck, c, course }: { deck: Deck; c: CourseId; course?: Cou
       <section><h2>Fix your mistakes</h2><p>{fix ? `${fix} question${fix === 1 ? '' : 's'} you got wrong and have not got right at the first try since.` : 'Nothing to fix. Questions you get wrong wait here until you get them right at the first try.'}</p>{fix > 0 && <a className="btn" href={href(`/ovaltine/${c}/go/fix`)}>Fix {Math.min(fix, 15)} now</a>}</section></div>
 
     <ClimbList deck={deck} course={c} />
+
+    {deck.q.some(isPrep) && <><h2 className="ov-sub">Final Exam Prep</h2><ul className="ov-papers"><li><div><b>Multiple choice on every exam topic</b><span>{deck.q.filter(q => isPrep(q) && stateOf(s, q)).length} of {deck.q.filter(isPrep).length} tried. They come up in Arena and Climb too</span></div><a className="btn sm" href={href(`/ovaltine/${c}/go/prep`)}>Do 15 questions</a></li></ul></>}
 
     <TopicMap deck={deck} course={c} />
 
